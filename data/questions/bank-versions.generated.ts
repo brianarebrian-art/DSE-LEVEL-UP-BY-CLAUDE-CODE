@@ -9,7 +9,7 @@
 /** 科目 id → 題庫內容版本號（與 Supabase question_bank_versions.version 同一算法）。 */
 export const BANK_VERSION: Record<string, string> = {
   "math": "0c59be87ffc70076",
-  "m2": "1da706447287dce7",
+  "m2": "ad389819071d1c6f",
   "m1": "6d06deab8e145972",
   "physics": "31851ae8fa1686a7",
   "chemistry": "39530a01384afbde",

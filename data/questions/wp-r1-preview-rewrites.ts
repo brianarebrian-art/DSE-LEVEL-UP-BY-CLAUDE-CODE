@@ -172,9 +172,12 @@ function minimum(q: WpR1StemQuestion): Patch {
     }
   }
   if (q.id.startsWith('m2_camin_')) {
+    // Keep the Chinese stem. These two items share a digit-only family with
+    // unrewritten siblings, and that family mixes medium and hard labels.
+    // A new Chinese skeleton would move them out and stale the override file.
     return {
-      content: `二次函數 $f(x) = ${body}$ 的極小值是多少？`,
-      contentEn: `What is the least value of the quadratic $f(x) = ${body}$?`,
+      content: q.content,
+      contentEn: `Find the minimum value of the quadratic $f(x) = ${body}$.`,
     }
   }
   return {
