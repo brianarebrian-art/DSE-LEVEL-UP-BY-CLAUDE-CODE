@@ -7,6 +7,7 @@ import { buildCatalog } from '../loop-engineering/catalog.ts'
 import { isLoopDisclosureRouteHidden, PREVIEW_ITEM_LABEL_ZH } from '../loop-engineering/disclosure.ts'
 import { decideAiReview } from '../loop-engineering/pipeline.ts'
 import { composite, meetsUpgradeTarget, profileComposite } from '../loop-engineering/rubric.ts'
+import { translateWeek58English } from '../loop-engineering/week58-english.ts'
 import { WEEK58_PROTECTED_SOURCE_IDS, isWeek58Eligible, selectWeek58Sample } from '../loop-engineering/week58-scope.ts'
 import {
   FAMILY_IDS,
@@ -213,6 +214,46 @@ test('已提交的第一批與生成器一致，而且隔離紀錄成立', { tim
   assert.equal(sha(before.content), isolation.baselineContentSha256)
   assert.equal(sha(after.content), isolation.overlaidContentSha256)
   assert.notEqual(isolation.baselineContentSha256, isolation.overlaidContentSha256)
+})
+
+test('英文模板按中文的數字次序還原，題意與答案仍然對得上', () => {
+  const committed = JSON.parse(readFileSync('data/loop-engineering/week58-drafts.json', 'utf8')) as {
+    drafts: Array<{ item: { draftId: string; content: string; explanation: string; referenceAnswer?: string; options?: string[] } }>
+  }
+  const numberPattern = /-?\d+(?:\.\d+)?/g
+  let posters = 0
+  let volunteers = 0
+  let stats = 0
+  for (const entry of committed.drafts) {
+    const item = entry.item
+    const fields = [item.content, item.explanation, item.referenceAnswer, ...(item.options ?? [])]
+    for (const field of fields) {
+      if (!field) continue
+      const english = translateWeek58English(field).replaceAll('3D', 'three-D')
+      assert.deepEqual(english.match(numberPattern), field.match(numberPattern), item.draftId)
+    }
+    const poster = item.content.match(/第 (\d+) 行有 (\d+) 張，其後每一行都少 (\d+) 張/)
+    if (poster) {
+      posters += 1
+      const english = translateWeek58English(item.content)
+      assert.match(english, new RegExp(`Row ${poster[1]} has ${poster[2]} sheets`))
+      assert.match(english, new RegExp(`${poster[3]} fewer`))
+    }
+    const chosen = item.content.match(/從 (\d+) 位同學選 (\d+) 人/)
+    if (chosen) {
+      volunteers += 1
+      assert.match(translateWeek58English(item.content), new RegExp(`From ${chosen[1]} students, choose ${chosen[2]} volunteers`))
+    }
+    const listed = item.content.match(/(\d+) 個數據由小至大是 ([0-9、]+)/)
+    if (listed) {
+      stats += 1
+      const values = listed[2].split('、').join(', ')
+      assert.match(translateWeek58English(item.content), new RegExp(`${listed[1]} values in ascending order are ${values}`))
+    }
+  }
+  assert.ok(posters > 0)
+  assert.ok(volunteers > 0)
+  assert.ok(stats > 0)
 })
 
 test('選擇題選項沒有重複句尾，而且長度不能標出正確答案', async () => {
