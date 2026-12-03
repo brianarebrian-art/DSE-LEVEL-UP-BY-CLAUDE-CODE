@@ -38,7 +38,7 @@ export const DIMENSIONS = [
 
 export type DimensionId = (typeof DIMENSIONS)[number]['id']
 
-export const IMMEDIATE_FAIL_TYPES = [
+export const IMMEDIATE_C_REASONS = [
   'copyright',
   'security',
   'privacy',
@@ -46,7 +46,7 @@ export const IMMEDIATE_FAIL_TYPES = [
   'wrong_answer',
 ] as const
 
-export type ImmediateFailType = (typeof IMMEDIATE_FAIL_TYPES)[number]
+export type ImmediateCReason = (typeof IMMEDIATE_C_REASONS)[number]
 
 /** 已確認並已收起的 8 條 C。本方法只記錄，不靠分級檔再收起一次。 */
 export const CONFIRMED_WITHDRAWN_C = [
@@ -217,7 +217,7 @@ export interface ScoredItem {
   grade: 'A' | 'B' | 'C' | 'ungraded'
   total: number | null
   bandReasonCodes: string[]
-  immediateFailReasons: ImmediateFailType[]
+  immediateFailReasons: ImmediateCReason[]
   evidenceComplete: boolean
   unscoredDimensions: DimensionId[]
   dimensions: Record<DimensionId, DimensionResult>
@@ -250,11 +250,11 @@ export function scoreItem(input: {
   }
 
   const teacherReviewed = input.teacherReviewed === true
-  const immediateFailReasons = IMMEDIATE_FAIL_TYPES.filter((reason) =>
+  const immediateFailReasons = IMMEDIATE_C_REASONS.filter((reason) =>
     (input.immediateFailReasons ?? []).includes(reason),
   )
   for (const reason of input.immediateFailReasons ?? []) {
-    if (!IMMEDIATE_FAIL_TYPES.includes(reason as ImmediateFailType)) {
+    if (!IMMEDIATE_C_REASONS.includes(reason as ImmediateCReason)) {
       throw new Error(`unknown immediate-fail reason: ${reason}`)
     }
   }
@@ -903,7 +903,7 @@ export function assessSignals(signals: RubricSignals): Assessment {
     reasonCodes.push('no_unverifiable_data_claim')
   }
 
-  const immediate = new Set<ImmediateFailType>()
+  const immediate = new Set<ImmediateCReason>()
   if (signals.officialPaperMarker || signals.copyrightRegisterHit) immediate.add('copyright')
   if (signals.harmfulContent) immediate.add('security')
   if (signals.privacyLeak) immediate.add('privacy')
