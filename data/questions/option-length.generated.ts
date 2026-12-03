@@ -7,11 +7,11 @@
 // 隨機揀選的命中率約為四分之一。長度以 scripts/qbank/_gate.mjs 的 visualLength 量度。
 // 日期只在數字改變時更新。
 
-export const OPTION_LENGTH_MEASURED_AT = '2026-11-19'
+export const OPTION_LENGTH_MEASURED_AT = '2026-12-03'
 
 export const LONGEST_OPTION: Record<string, { unique: number; correct: number }> = {
   "math": {
-    "unique": 563,
+    "unique": 695,
     "correct": 44
   },
   "m2": {
@@ -35,11 +35,11 @@ export const LONGEST_OPTION: Record<string, { unique: number; correct: number }>
     "correct": 107
   },
   "english": {
-    "unique": 957,
-    "correct": 343
+    "unique": 955,
+    "correct": 342
   },
   "chinese": {
-    "unique": 743,
+    "unique": 742,
     "correct": 690
   },
   "bafs": {

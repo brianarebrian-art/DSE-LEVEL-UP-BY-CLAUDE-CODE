@@ -7,8 +7,8 @@
 
 export const BANK_UPDATED_AT: Record<string, { version: string; date: string }> = {
   "math": {
-    "version": "1924043212a6d62d",
-    "date": "2026-11-27"
+    "version": "d321b89ef1a0379f",
+    "date": "2026-12-03"
   },
   "m2": {
     "version": "c4f4211b994b4f03",
@@ -31,20 +31,20 @@ export const BANK_UPDATED_AT: Record<string, { version: string; date: string }> 
     "date": "2026-10-09"
   },
   "english": {
-    "version": "03c7506362c20dc0",
-    "date": "2026-10-09"
+    "version": "15e7ee3e0fefb2bb",
+    "date": "2026-12-03"
   },
   "chinese": {
-    "version": "76af1fdb5877a87e",
-    "date": "2026-10-23"
+    "version": "0004ca979f5132e1",
+    "date": "2026-12-03"
   },
   "bafs": {
     "version": "20df67eecd94c703",
     "date": "2026-10-09"
   },
   "ict": {
-    "version": "2d7e827bdef14374",
-    "date": "2026-11-26"
+    "version": "8474815423402f54",
+    "date": "2026-12-03"
   },
   "economics": {
     "version": "9b7f0314995579f5",

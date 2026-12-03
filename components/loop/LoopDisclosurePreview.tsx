@@ -5,7 +5,7 @@ import {
   PREVIEW_ITEM_LABEL_ZH,
 } from '@/lib/loop-engineering/disclosure'
 
-/** 披露文案的可復用預覽。練習頁與成績頁在 P0 合併前不要掛上。文案只讀 disclosure.ts。 */
+/** 披露文案的內部預覽。學生畫面用 StudentBankDisclosure，文案只讀 disclosure.ts。 */
 export function LoopDisclosurePreview() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">

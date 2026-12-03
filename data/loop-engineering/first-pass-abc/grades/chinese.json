@@ -649,17 +649,6 @@
     "methodVersion": "first-pass-abc-v1"
   },
   {
-    "id": "zh_ch_106",
-    "subject": "chinese",
-    "itemType": "mc",
-    "topic": "chars_errors",
-    "grade": "C",
-    "reasonCodes": [
-      "duplicate_stem"
-    ],
-    "methodVersion": "first-pass-abc-v1"
-  },
-  {
     "id": "zh_ch_107",
     "subject": "chinese",
     "itemType": "mc",
@@ -693,17 +682,6 @@
     "methodVersion": "first-pass-abc-v1"
   },
   {
-    "id": "zh_ch_110",
-    "subject": "chinese",
-    "itemType": "mc",
-    "topic": "chars_errors",
-    "grade": "C",
-    "reasonCodes": [
-      "duplicate_stem"
-    ],
-    "methodVersion": "first-pass-abc-v1"
-  },
-  {
     "id": "zh_ch_111",
     "subject": "chinese",
     "itemType": "mc",
@@ -711,17 +689,6 @@
     "grade": "B",
     "reasonCodes": [
       "pending_subject_baseline"
-    ],
-    "methodVersion": "first-pass-abc-v1"
-  },
-  {
-    "id": "zh_ch_112",
-    "subject": "chinese",
-    "itemType": "mc",
-    "topic": "chars_errors",
-    "grade": "C",
-    "reasonCodes": [
-      "duplicate_stem"
     ],
     "methodVersion": "first-pass-abc-v1"
   },
@@ -799,17 +766,6 @@
     "grade": "B",
     "reasonCodes": [
       "pending_subject_baseline"
-    ],
-    "methodVersion": "first-pass-abc-v1"
-  },
-  {
-    "id": "zh_ch_120",
-    "subject": "chinese",
-    "itemType": "mc",
-    "topic": "chars_errors",
-    "grade": "C",
-    "reasonCodes": [
-      "duplicate_stem"
     ],
     "methodVersion": "first-pass-abc-v1"
   },

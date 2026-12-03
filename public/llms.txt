@@ -25,20 +25,20 @@ Contact: dselevelup@gmail.com
 ## Question-bank scope
 
 <!-- BEGIN GENERATED QUESTION SCOPE -->
-The generated question-bank summary lists 26,426 questions across 25 HKDSE subjects:
-25,365 multiple-choice and 1,061
+The generated question-bank summary lists 26,620 questions across 25 HKDSE subjects:
+25,529 multiple-choice and 1,091
 written questions. Subject totals are the default practice pool. Items recomputed by a
 program and not checked one by one are excluded from these totals; the transparency
 page is the single source for practice, withdrawn, and held-out counts. Subject totals:
 
-- math 1631
+- math 1831
 - m2 983
 - m1 898
 - physics 1120
 - chemistry 979
 - biology 1112
-- english 1051
-- chinese 1105
+- english 1049
+- chinese 1101
 - bafs 990
 - ict 1111
 - economics 1061
