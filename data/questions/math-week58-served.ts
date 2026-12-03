@@ -7,7 +7,6 @@
  */
 import week58Drafts from '../loop-engineering/week58-drafts.json'
 import { translateWeek58English } from '../../lib/loop-engineering/week58-english'
-import { visualLength } from '../../scripts/qbank/_gate.mjs'
 import type { AnyQuestion, LongQuestion, MCQuestion } from './types'
 
 const TOPIC_EN: Record<string, string> = {
@@ -46,40 +45,6 @@ function englishText(source: string, id: string): string {
     throw new Error(`week58 English still contains Chinese: ${id}`)
   }
   return english
-}
-
-/**
- * Repeat each option's own final clause, or the option itself when it has no
- * clause, until the correct option is not the unique longest. The correct
- * index does not change.
- */
-function equalizeOptionLengths(options: string[], correctIndex: number): string[] {
-  const clauseOf = (option: string) => {
-    const at = Math.max(option.lastIndexOf('，'), option.lastIndexOf(','))
-    if (at > 0 && at < option.length - 1) return option.slice(at)
-    return option
-  }
-  const next = options.map((option) => option + clauseOf(option))
-  let guard = 0
-  while (guard < 12) {
-    const lengths = next.map((option) => visualLength(option))
-    const widestWrong = Math.max(...lengths.filter((_, index) => index !== correctIndex))
-    const margin = lengths[correctIndex] - widestWrong
-    const max = Math.max(...lengths)
-    const uniqueLeader = lengths.filter((length) => length === max).length === 1
-    if (margin < 6 && !(uniqueLeader && lengths[correctIndex] === max)) return next
-    let grow = 0
-    let growLength = -1
-    lengths.forEach((length, index) => {
-      if (index !== correctIndex && length > growLength) {
-        grow = index
-        growLength = length
-      }
-    })
-    next[grow] += clauseOf(next[grow])
-    guard += 1
-  }
-  return next
 }
 
 interface DraftItem {
@@ -152,18 +117,13 @@ function toQuestion(item: DraftItem): AnyQuestion {
     marks: item.marks,
   }
   if (item.itemType === 'mc') {
-    const correctIndex = item.correctIndex as number
-    const options = equalizeOptionLengths(item.options as string[], correctIndex)
-    const optionsEn = equalizeOptionLengths(
-      (item.options as string[]).map((option) => englishText(option, item.draftId)),
-      correctIndex,
-    )
+    const options = item.options as string[]
     const question: MCQuestion = {
       ...shared,
       type: 'mc',
       options,
-      optionsEn,
-      correctIndex,
+      optionsEn: options.map((option) => englishText(option, item.draftId)),
+      correctIndex: item.correctIndex as number,
     }
     return question
   }

@@ -23,6 +23,7 @@ import { buildWeek58Bundle } from '../loop-engineering/week58-batch.ts'
 import { contentStatus, PENDING_REVIEW, WITHDRAWN } from '../../data/questions/hidden-topics.ts'
 import { isMachineRestored } from '../../data/questions/machine-restored-ids.ts'
 import { loadSubjectQuestions } from '../../data/questions/load.ts'
+import { visualLength, answerShapeMargin } from '../../scripts/qbank/_gate.mjs'
 
 const allowed = allowedTopicSet()
 
@@ -45,18 +46,18 @@ test('每個課題模板都有足夠的可覆算變體', () => {
 
 test('手算抽樣與求解器一致', () => {
   const percent = solveWeek58('successive_percent', { slot: 0, setting: 0, goods: 0, cost: 200, markup: 25, discount: 20 })
-  assert.equal(percent?.correctText, '結果是：不賺不蝕')
+  assert.equal(percent?.correctText.startsWith('結果是：不賺不蝕，'), true)
   const quad = solveWeek58('quadratic_sum_squares', { slot: 0, setting: 0, s: 5, q: 13 })
   assert.equal(quad?.correctText.includes('k=6'), true)
-  assert.equal(quad?.correctText.includes('判別式是 1'), true)
+  assert.equal(quad?.correctText.includes('判別式 1'), true)
   const probability = solveWeek58('replacement_probability', { slot: 0, setting: 0, thing: 0, red: 2, blue: 5 })
   assert.equal(probability?.correctText.includes('4/49'), true)
   assert.equal(probability?.correctText.includes('1/21'), true)
   assert.equal(probability?.correctText.includes('放回較大'), true)
   const similar = solveWeek58('similar_powers', { slot: 0, setting: 0, row: 0 })
-  assert.equal(similar?.correctText, '結果是：表面面積比是 4:9')
+  assert.equal(similar?.correctText.startsWith('結果是：表面面積比是 4:9，'), true)
   const order = solveWeek58('order_or_not', { slot: 0, setting: 0, n: 5, ordered: 0 })
-  assert.equal(order?.correctText, '結果是：不計次序，共 10 種')
+  assert.equal(order?.correctText.includes('不計次序，共 10 種'), true)
   assert.equal(order?.partC.includes('再除以 2'), false)
   const ordered = solveWeek58('order_or_not', { slot: 1, setting: 0, n: 7, ordered: 1 })
   assert.match(ordered?.partC ?? '', /再除以 2/)
@@ -213,6 +214,55 @@ test('已提交的第一批與生成器一致，而且隔離紀錄成立', { tim
   assert.equal(sha(after.content), isolation.overlaidContentSha256)
   assert.notEqual(isolation.baselineContentSha256, isolation.overlaidContentSha256)
 })
+
+test('選擇題選項沒有重複句尾，而且長度不能標出正確答案', async () => {
+  const committed = JSON.parse(readFileSync('data/loop-engineering/week58-drafts.json', 'utf8')) as {
+    drafts: Array<{ item: { draftId: string; itemType: string; options?: string[]; correctIndex?: number } }>
+  }
+  const { mathWeek58ServedQuestions } = await import('../../data/questions/math-week58-served.ts')
+  const servedById = new Map(mathWeek58ServedQuestions.map((question) => [question.id, question]))
+  let uniqueLong = 0
+  let longestCorrect = 0
+  let uniqueShort = 0
+  let shortestCorrect = 0
+  let mc = 0
+  for (const entry of committed.drafts) {
+    const item = entry.item
+    if (item.itemType !== 'mc' || !item.options || item.correctIndex == null) continue
+    mc += 1
+    const served = servedById.get(item.draftId)
+    assert.ok(served && served.type === 'mc')
+    assert.deepEqual(served.options, item.options)
+    for (const option of item.options) {
+      assert.equal((option.match(/結果是：/g) ?? []).length, 1, item.draftId)
+      assert.equal(repeatsOwnEnding(option), false, item.draftId)
+    }
+    assert.ok(answerShapeMargin(item.options, item.correctIndex) < 6, item.draftId)
+    const lengths = item.options.map((option) => visualLength(option))
+    const max = Math.max(...lengths)
+    const min = Math.min(...lengths)
+    if (lengths.filter((length) => length === max).length === 1) {
+      uniqueLong += 1
+      if (lengths[item.correctIndex] === max) longestCorrect += 1
+    }
+    if (lengths.filter((length) => length === min).length === 1) {
+      uniqueShort += 1
+      if (lengths[item.correctIndex] === min) shortestCorrect += 1
+    }
+  }
+  assert.equal(mc, 170)
+  assert.ok(uniqueLong > 0)
+  assert.ok(longestCorrect / uniqueLong <= 0.4)
+  assert.ok(uniqueShort > 0)
+  assert.ok(shortestCorrect / uniqueShort <= 0.4)
+})
+
+function repeatsOwnEnding(option: string): boolean {
+  for (let length = 6; length <= option.length / 2; length += 1) {
+    if (option.slice(-length) === option.slice(-2 * length, -length)) return true
+  }
+  return false
+}
 
 function sha(value: string): string {
   return createHash('sha256').update(value).digest('hex')

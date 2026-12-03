@@ -232,8 +232,13 @@ function solvePercent(p: Record<string, number>): SolvedDraft | null {
   const profitPct = ((sale - cost) * 100) / cost
   if (!Number.isInteger(profitPct)) return null
   const naive = markup - discount
-  const correct = result(percentOutcome(profitPct))
-  const traps = four(correct, result(percentOutcome(naive)), result(`虧蝕 ${discount}%`), result(`獲利 ${markup}%`))
+  const correct = result(`${percentOutcome(profitPct)}，先乘標價再乘折扣`)
+  const traps = four(
+    correct,
+    result(`${percentOutcome(naive)}，把加價與折扣相減`),
+    result(`虧蝕 ${discount}%，只看見折扣那一次`),
+    result(`獲利 ${markup}%，只看見加價那一次`),
+  )
   if (!traps) return null
   const good = GOODS[goods] ?? GOODS[0]
   const scenario = `用於${setting(settingIndex)}。一件${good}的成本是 $${cost}。賣家先把標價定為成本加 ${markup}%，其後再按標價給予 ${discount}% 的折扣。問相對成本的百分變化。`
@@ -275,12 +280,12 @@ function solveProbability(p: Record<string, number>): SolvedDraft | null {
   const withF = frac(withNum, withDen)
   const withoutF = frac(withoutNum, withoutDen)
   const thing = THINGS[p.thing] ?? THINGS[0]
-  const correct = result(`放回的概率是 ${withF}，不放回是 ${withoutF}，放回較大`)
+  const correct = result(`放回是 ${withF}，不放回是 ${withoutF}，放回較大`)
   const traps = four(
     correct,
-    result(`不放回的概率是 ${withF}，放回是 ${withoutF}，不放回較大`),
-    result(`兩次抽法的概率都是 ${withF}`),
-    result('不放回的抽法不能寫成分數'),
+    result(`放回是 ${withoutF}，不放回是 ${withF}，不放回較大`),
+    result(`放回是 ${withF}，不放回是 ${withF}，兩次相同`),
+    result(`放回不能寫成分數，不放回是 ${withoutF}，不放回較大`),
   )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。袋中有 ${red} 張紅${thing}與 ${blue} 張藍${thing}。甲每次抽出一張後放回，再抽第二次。乙不放回地連續抽兩張。比較兩人抽得兩張紅${thing}的概率。`
@@ -308,12 +313,12 @@ function solveQuadratic(p: Record<string, number>): SolvedDraft | null {
   const wrongA = (s * s + q) / 2
   const wrongB = s * s - q
   if (!Number.isInteger(k) || !Number.isInteger(wrongA) || k <= 0 || disc <= 0) return null
-  const correct = result(`k=${k}，判別式是 ${disc}，大於 0，所以有兩個相異實根`)
+  const correct = result(`k=${k}，判別式 ${disc} 大於 0，有兩個相異實根`)
   const traps = four(
     correct,
-    result(`k=${wrongA}，判別式大於 0，所以有兩個相異實根`),
-    result(`k=${wrongB}，判別式大於 0，所以有兩個相異實根`),
-    result(`k=${k}，判別式小於 0，所以沒有實根`),
+    result(`k=${wrongA}，把平方和寫成和的平方，當有兩實根`),
+    result(`k=${wrongB}，沒有減去兩倍的積，當有兩實根`),
+    result(`k=${k}，判別式 ${disc} 小於 0，所以沒有實根`),
   )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。二次方程 x^2 - ${s}x + k = 0 的兩根平方和是 ${q}。求 k，並判斷兩根是否為相異實根。`
@@ -347,12 +352,12 @@ function solveArithmetic(p: Record<string, number>): SolvedDraft | null {
   const next = a + last * d
   if (last < 2 || last > 15 || next > 0) return null
   if (a + step - step !== a) return null
-  const correct = result(`通項是 ${expr}，第 ${last} 項是正數，第 ${last + 1} 項不是`)
+  const correct = result(`通項 ${expr}，第 ${last} 行是正數，下一行不是`)
   const traps = four(
     correct,
-    result(`通項是 ${forgot}，第 ${Math.max(1, last - 1)} 項是最後的正數`),
-    result(`通項是 ${flipped}，第 ${last} 項是正數`),
-    result(`通項是 ${expr}，第 ${last + 1} 項仍是正數`),
+    result(`通項 ${forgot}，把首項直接減 n 乘公差`),
+    result(`通項 ${flipped}，把公差的正負號看反`),
+    result(`通項 ${expr}，第 ${last + 1} 行仍當成正數`),
   )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。壁報由上而下排列，第 1 行有 ${a} 張，其後每一行都少 ${step} 張。求通項，並求最後一個仍是正數的行數。`
@@ -405,8 +410,13 @@ const INDEX_TUPLES = buildIndexTuples()
 function solveIndex(p: Record<string, number>): SolvedDraft | null {
   const row = INDEX_TUPLES[p.row]
   if (!row) return null
-  const correct = result(`${row.b} 的 ${row.exp} 次冪`)
-  const traps = four(correct, result(`${row.b} 的 ${row.t1} 次冪`), result(`${row.b} 的 ${row.t2} 次冪`), result(`${row.b} 的 ${row.t3} 次冪`))
+  const correct = result(`${row.b} 的 ${row.exp} 次冪，先乘冪再相減`)
+  const traps = four(
+    correct,
+    result(`${row.b} 的 ${row.t1} 次冪，把指數改成相除`),
+    result(`${row.b} 的 ${row.t2} 次冪，把括號指數相加`),
+    result(`${row.b} 的 ${row.t3} 次冪，把指數改成相乘`),
+  )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。把（${row.b} 的 ${row.m} 次冪）的 ${row.n} 次冪，除以 ${row.b} 的 ${row.p} 次冪，寫成 ${row.b} 的單一冪。先用冪的冪，再用同底數相除。`
   if (ban(scenario)) return null
@@ -452,8 +462,13 @@ function solveLog(p: Record<string, number>): SolvedDraft | null {
   const diff = Math.abs(u - v)
   const arg = 2 ** sum
   if (sum === left || sum === right || new Set([sum, product, diff, arg]).size < 4) return null
-  const correct = result(`${sum}，也等於 log2(${arg})`)
-  const traps = four(correct, result(`${product}，因為把兩個對數值相乘`), result(`${arg}`), result(`${diff}，因為把兩個對數值相減`))
+  const correct = result(`${sum}，也等於 log2(${arg})，真數相乘`)
+  const traps = four(
+    correct,
+    result(`${product}，把兩個對數值相乘，不是真數`),
+    result(`${arg}，把真數本身當成對數的和`),
+    result(`${diff}，把兩個對數值相減，不是真數`),
+  )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。計算 log2(${left}) + log2(${right})。使用乘積定律，不要把真數或兩個對數值亂乘。`
   if (ban(scenario)) return null
@@ -493,12 +508,12 @@ const REMAINDER_TUPLES = buildRemainderTuples()
 function solveRemainder(p: Record<string, number>): SolvedDraft | null {
   const row = REMAINDER_TUPLES[p.row]
   if (!row) return null
-  const correct = result(`p=${row.p}，q=${row.q}`)
+  const correct = result(`p=${row.p}，q=${row.q}，兩式相減再除以 2`)
   const traps = four(
     correct,
-    result(`p=${row.q}，q=${row.p}`),
-    result(`p=${row.r1 - row.r2}，q=${row.q}`),
-    result(`p=${(row.r2 - row.r1) / 2}，q=${row.q}`),
+    result(`p=${row.q}，q=${row.p}，把兩個未知數對調`),
+    result(`p=${row.r1 - row.r2}，q=${row.q}，相減後沒除以 2`),
+    result(`p=${(row.r2 - row.r1) / 2}，q=${row.q}，相減時正負對調`),
   )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。f(x)=x^2+px+q。f(1)=${row.r1}，f(-1)=${row.r2}。用餘數定理求 p 與 q。`
@@ -528,10 +543,20 @@ function solveLine(p: Record<string, number>): SolvedDraft | null {
   const slope2 = parallel ? m : m + 1
   const eq2 = `y = ${slope2}x + ${c2}`
   const correct = parallel
-    ? result(`斜率都是 ${m}，截距不同，兩線不相交`)
-    : result(`斜率是 ${m} 與 ${m + 1}，兩線相交於一點`)
-  const traps = four(correct, result('兩線相交於一點'), result('兩線重合'), result('兩線互相垂直'))
-  const trapsIntersect = four(correct, result('兩線不相交'), result('兩線重合'), result('兩線互相垂直'))
+    ? result(`斜率都是 ${m}，截距是 ${c1} 與 ${c2}，兩線不相交`)
+    : result(`斜率是 ${m} 與 ${slope2}，截距不同，兩線相交於一點`)
+  const traps = four(
+    correct,
+    result(`斜率都是 ${m}，截距是 ${c1} 與 ${c2}，兩線相交於一點`),
+    result(`斜率都是 ${m}，截距都寫成 ${c1}，兩線完全重合`),
+    result(`斜率都是 ${m}，乘積不是 -1，卻說兩線垂直`),
+  )
+  const trapsIntersect = four(
+    correct,
+    result(`斜率是 ${m} 與 ${slope2}，截距不同，卻說兩線不相交`),
+    result(`斜率是 ${m} 與 ${slope2}，截距寫成相同，兩線重合`),
+    result(`斜率是 ${m} 與 ${slope2}，乘積不是 -1，卻說垂直`),
+  )
   const chosen = parallel ? traps : trapsIntersect
   if (!chosen) return null
   const scenario = `用於${setting(p.setting)}。兩條直線是 ${eq1} 與 ${eq2}。先化成 y = mx + c，再判斷斜率，以及它們是否相交。`
@@ -570,15 +595,16 @@ function solveCircle(p: Record<string, number>): SolvedDraft | null {
   if (h === 0 || k === 0 || r < 2) return null
   const x = mode === 0 ? h : h + r + (mode === 2 ? 1 : 0)
   const y = k
-  const correct =
-    mode === 0
-      ? result(`圓心是 ${pointText(h, k)}，該點是圓心，在圓內而不在圓周上`)
-      : mode === 1
-        ? result(`圓心是 ${pointText(h, k)}，該點在圓周上`)
-        : result(`圓心是 ${pointText(h, k)}，該點在圓外`)
-  const otherA = mode === 0 ? result(`圓心是 ${pointText(h, k)}，該點在圓周上`) : result(`圓心是 ${pointText(h, k)}，該點是圓心，在圓內而不在圓周上`)
-  const otherB = mode === 2 ? result(`圓心是 ${pointText(h, k)}，該點在圓周上`) : result(`圓心是 ${pointText(h, k)}，該點在圓外`)
-  const traps = four(correct, otherA, otherB, result(`圓心是 ${pointText(-h, -k)}，半徑是 ${r * r}`))
+  const centre = pointText(h, k)
+  const flipped = pointText(-h, -k)
+  const inside = `圓心是 ${centre}，該點在圓內，半徑是 ${r}`
+  const onRim = `圓心是 ${centre}，該點在圓周，半徑是 ${r}`
+  const outside = `圓心是 ${centre}，該點在圓外，半徑是 ${r}`
+  const wrongCentre = `圓心是 ${flipped}，該點在圓外，半徑是 ${r * r}`
+  const correct = result(mode === 0 ? inside : mode === 1 ? onRim : outside)
+  const otherA = result(mode === 0 ? onRim : inside)
+  const otherB = result(mode === 2 ? onRim : outside)
+  const traps = four(correct, otherA, otherB, result(wrongCentre))
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。圓的方程是 ${coordTerm('x', h)}^2+${coordTerm('y', k)}^2=${r * r}。已知點 ${pointText(x, y)}。判斷圓心，以及該點在圓內、圓周上還是圓外。`
   if (ban(scenario)) return null
@@ -600,12 +626,12 @@ function solveDomain(p: Record<string, number>): SolvedDraft | null {
   const a = p.a
   const b = p.b
   if (b <= a) return null
-  const correct = result(`x=${a} 在定義域內，x=${b} 不在`)
+  const correct = result(`x=${a} 在定義域內，x=${b} 使分母為 0`)
   const traps = four(
     correct,
-    result(`x=${a} 不在，因為有根號`),
-    result(`x=${b} 在定義域內`),
-    result(`x=${a} 與 x=${b} 都不在`),
+    result(`x=${a} 不在定義域，因為根號等於 0`),
+    result(`x=${b} 在定義域內，只檢查了根號`),
+    result(`x=${a} 與 x=${b} 都不在定義域內`),
   )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。f(x) = √(x-${a}) ÷ (x-${b})。分母是 x-${b}。x=${a} 與 x=${b} 是否在定義域內？`
@@ -627,12 +653,12 @@ function solveDomain(p: Record<string, number>): SolvedDraft | null {
 function solveTrig(p: Record<string, number>): SolvedDraft | null {
   const a = p.a
   if (a < 3) return null
-  const correct = result(`應使用餘弦公式，第三邊是 ${a} cm`)
+  const correct = result(`用餘弦公式，第三邊是 ${a} cm`)
   const traps = four(
     correct,
     result(`用勾股定理，第三邊是 ${a}√2 cm`),
     result(`用正弦定理，第三邊是 ${a}√3/2 cm`),
-    result(`第三邊是 ${2 * a} cm`),
+    result(`把兩邊相加，第三邊是 ${2 * a} cm`),
   )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。三角形有兩邊長都是 ${a} cm，夾角是 60°。應使用餘弦公式還是勾股定理？第三邊是多少？`
@@ -675,7 +701,12 @@ function solvePlane(p: Record<string, number>): SolvedDraft | null {
   const texts = [frac(h, c), frac(h, a), frac(h, b), frac(c, h)]
   if (new Set(texts).size < 4) return null
   const correct = result(`鄰邊是地板對角線 ${c}，正切是 ${texts[0]}`)
-  const traps = four(correct, result(`鄰邊是長 ${a}，正切是 ${texts[1]}`), result(`鄰邊是闊 ${b}，正切是 ${texts[2]}`), result(`正切是 ${texts[3]}`))
+  const traps = four(
+    correct,
+    result(`鄰邊是長方體的長 ${a}，正切是 ${texts[1]}`),
+    result(`鄰邊是長方體的闊 ${b}，正切是 ${texts[2]}`),
+    result(`把高當成鄰邊，正切寫成 ${texts[3]}`),
+  )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。長方體的長是 ${a}、闊是 ${b}、高是 ${h}。空間對角線與地板的夾角，其正切應以哪一條作鄰邊？該正切是多少？`
   if (ban(scenario)) return null
@@ -700,8 +731,13 @@ function solvePolygon(p: Record<string, number>): SolvedDraft | null {
   if (!n || 360 % n !== 0) return null
   const exterior = 360 / n
   const interior = 180 - exterior
-  const correct = result(`每個內角是 ${interior}°，每個外角是 ${exterior}°`)
-  const traps = four(correct, result(`每個內角是 180°`), result(`每個內角是 ${(n - 2) * 180}°`), result(`每個外角是 ${interior}°`))
+  const correct = result(`內角 ${interior}°，外角 ${exterior}°，先求外角再互補`)
+  const traps = four(
+    correct,
+    result(`內角 180°，外角 ${exterior}°，把平角當成內角`),
+    result(`內角 ${(n - 2) * 180}°，外角 ${exterior}°，和沒有除以邊數`),
+    result(`內角 ${exterior}°，外角 ${interior}°，把內外角對調`),
+  )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。正 ${n} 邊形的每個內角和每個外角分別是多少？`
   if (ban(scenario)) return null
@@ -726,10 +762,22 @@ function solveInequality(p: Record<string, number>): SolvedDraft | null {
   const low = empty ? 0 : -bound - 2 - (p.extra % 3)
   if (a < 2 || bound < 1) return null
   if (!empty && low >= -bound) return null
-  const correct = empty ? result('沒有實數同時滿足兩個條件') : result(`${low} ≤ x < ${-bound}`)
+  const correct = empty
+    ? result(`沒有實數同時滿足，交集是空集`)
+    : result(`${low} ≤ x < ${-bound}，兩個條件的交集`)
   const traps = empty
-    ? four(correct, result(`x < ${-bound}`), result(`x > ${-bound}`), result('x ≥ 0'))
-    : four(correct, result(`x < ${-bound}`), result(`x > ${-bound}`), result('沒有實數同時滿足兩個條件'))
+    ? four(
+      correct,
+      result(`x < ${-bound}，漏寫了第二個條件`),
+      result(`x > ${-bound}，除以負數沒有改向`),
+      result(`x ≥ 0，把不等號的方向看反`),
+    )
+    : four(
+      correct,
+      result(`x < ${-bound}，漏寫了第二個條件`),
+      result(`x > ${-bound}，除以負數沒有改向`),
+      result(`沒有實數同時滿足，把交集看成空集`),
+    )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。求同時滿足 -${a}x > ${a * bound} 和 x ≥ ${low} 的實數範圍。不等式兩邊的方向要一併處理。`
   if (ban(scenario)) return null
@@ -759,8 +807,13 @@ function solveVariation(p: Record<string, number>): SolvedDraft | null {
   const trapA = 6 * s
   const trapB = 12 * s
   const trapC = 768 * s
-  const correct = result(String(y2))
-  const traps = four(correct, result(String(trapA)), result(String(trapB)), result(String(trapC)))
+  const correct = result(`y 等於 ${y2}，先求 k 再代入新值`)
+  const traps = four(
+    correct,
+    result(`y 等於 ${trapA}，漏了 z 的平方`),
+    result(`y 等於 ${trapB}，把反變寫成正變`),
+    result(`y 等於 ${trapC}，把 z 的平方乘上去`),
+  )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。y 正變於 x，而且反變於 z 的平方。當 x=${x1}、z=${z1} 時，y=${y1}。當 x=${x2}、z=${z2} 時，y 是多少？`
   if (ban(scenario)) return null
@@ -787,8 +840,15 @@ function solveOrder(p: Record<string, number>): SolvedDraft | null {
   const square = n * n
   const sum = n + 2
   if (new Set([c, perm, square, sum]).size < 4) return null
-  const correct = ordered ? result(`職位不同，要計次序，共 ${perm} 種`) : result(`不計次序，共 ${c} 種`)
-  const traps = four(correct, result(ordered ? `不計次序，共 ${c} 種` : `職位不同，要計次序，共 ${perm} 種`), result(`共 ${square} 種`), result(`共 ${sum} 種`))
+  const correct = ordered
+    ? result(`職位不同要計次序，共 ${perm} 種`)
+    : result(`不設職位不計次序，共 ${c} 種`)
+  const traps = four(
+    correct,
+    result(ordered ? `不設職位不計次序，共 ${c} 種` : `職位不同要計次序，共 ${perm} 種`),
+    result(`把人數平方當成種數，共 ${square} 種`),
+    result(`把人數加 2 當成種數，共 ${sum} 種`),
+  )
   if (!traps) return null
   const scenario = ordered
     ? `用於${setting(p.setting)}。從 ${n} 位同學選出正副班長，兩個職位不同，要計次序。有多少種選法？`
@@ -826,8 +886,13 @@ function solveError(p: Record<string, number>): SolvedDraft | null {
   const upper = nominalTenths + 2
   const fullUnit = nominalTenths + 4
   const half = (length + width) * 10 + 1
-  const correct = result(`${oneDecimal(upper)} cm`)
-  const traps = four(correct, result(`${oneDecimal(nominalTenths)} cm`), result(`${oneDecimal(fullUnit)} cm`), result(`${oneDecimal(half)} cm`))
+  const correct = result(`周界最大是 ${oneDecimal(upper)} cm，四段各加 0.05`)
+  const traps = four(
+    correct,
+    result(`周界仍是 ${oneDecimal(nominalTenths)} cm，沒有加上誤差`),
+    result(`周界最大是 ${oneDecimal(fullUnit)} cm，四段各加 0.1`),
+    result(`周界最大是 ${oneDecimal(half)} cm，只加了一次 0.05`),
+  )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。長 ${length} cm、闊 ${width} cm，兩度都準確至 0.1 cm。最大絕對誤差是 0.05 cm。求長方形周界的最大可能值。`
   if (ban(scenario)) return null
@@ -850,12 +915,12 @@ const ANGLES = [20, 24, 28, 32, 36, 40, 42, 48, 18, 16, 30, 44]
 function solveInscribed(p: Record<string, number>): SolvedDraft | null {
   const theta = ANGLES[p.row]
   if (!theta || theta === 45 || theta % 2 !== 0) return null
-  const correct = result(`同弧圓心角是 ${2 * theta}°；該弦不是直徑，所以不是半圓上的圓周角`)
+  const correct = result(`圓心角是 ${2 * theta}°，該弦不是直徑`)
   const traps = four(
     correct,
-    result(`同弧圓心角是 ${theta}°`),
-    result(`同弧圓心角是 ${theta / 2}°`),
-    result('同弧圓心角是 90°，因為圓周角在半圓上'),
+    result(`圓心角是 ${theta}°，沒有把圓周角加倍`),
+    result(`圓心角是 ${theta / 2}°，把圓周角再減半`),
+    result(`圓心角是 90°，誤當成半圓上的角`),
   )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。圓周角是 ${theta}°，它所對的弦不是直徑。同弧的圓心角是多少？半圓上的圓周角定理適用嗎？`
@@ -886,7 +951,12 @@ function solveHcf(p: Record<string, number>): SolvedDraft | null {
   const l3 = (l2 / gcd(l2, c)) * c
   if (g3 * l3 === a * b * c) return null
   const correct = result(`${a} 與 ${b} 成立，加入 ${c} 之後不成立`)
-  const traps = four(correct, result('兩組都成立'), result('兩組都不成立'), result(`只在 ${a}、${b}、${c} 這三個數時成立`))
+  const traps = four(
+    correct,
+    result(`${a} 與 ${b} 成立，加入 ${c} 之後仍成立`),
+    result(`${a} 與 ${b} 不成立，加入 ${c} 之後也不成立`),
+    result(`只在 ${a}、${b}、${c} 這三個數時才成立`),
+  )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。對 ${a} 與 ${b}，H.C.F. 乘 L.C.M. 是否等於兩數乘積？對 ${a}、${b}、${c} 三個數又是否成立？`
   if (ban(scenario)) return null
@@ -911,8 +981,13 @@ function solveSurd(p: Record<string, number>): SolvedDraft | null {
   const y = 2
   const product = 2 * t
   const sum = x + y
-  const correct = result(`兩個因數都是無理數，乘積是有理數 ${product}`)
-  const traps = four(correct, result('乘積仍是無理數'), result(`乘積是 ${sum}`), result(`乘積是 √${sum}`))
+  const correct = result(`兩個都是無理數，乘積是有理數 ${product}`)
+  const traps = four(
+    correct,
+    result(`兩個都是無理數，乘積仍是無理數`),
+    result(`把兩數相加，乘積當成 ${sum}`),
+    result(`相加後再開方，乘積是 √${sum}`),
+  )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。√${x} 與 √${y} 都是無理數嗎？它們的乘積是有理數還是無理數？`
   if (ban(scenario)) return null
@@ -947,12 +1022,12 @@ function solveSimilar(p: Record<string, number>): SolvedDraft | null {
   const pair = SIMILAR_PAIRS[p.row]
   if (!pair) return null
   const [small, large] = pair
-  const correct = result(`表面面積比是 ${small * small}:${large * large}`)
+  const correct = result(`表面面積比是 ${small * small}:${large * large}，邊長比的平方`)
   const traps = four(
     correct,
-    result(`表面面積比是 ${small ** 3}:${large ** 3}`),
-    result(`表面面積比是 ${small}:${large}`),
-    result(`表面面積比是 ${small ** 4}:${large ** 4}`),
+    result(`表面面積比是 ${small ** 3}:${large ** 3}，把體積比直接搬來`),
+    result(`表面面積比是 ${small}:${large}，把邊長比直接搬來`),
+    result(`表面面積比是 ${small ** 4}:${large ** 4}，把邊長比取四次方`),
   )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。兩個相似立體的體積比是 ${small ** 3}:${large ** 3}。先求對應邊長比，再求表面面積比。`
@@ -988,8 +1063,13 @@ function solveStats(p: Record<string, number>): SolvedDraft | null {
   const mean = sum / 6
   const median = (c + d) / 2
   if (!Number.isInteger(median) || median === mean || mean === c) return null
-  const correct = result(`中位數是 ${median}，平均數是 ${mean}，中位數較少被 ${outlier} 拉高`)
-  const traps = four(correct, result(`中位數是 ${c}`), result(`中位數是 ${mean}`), result(`平均數是 ${median}`))
+  const correct = result(`中位數是 ${median}，平均數是 ${mean}，極端值拉高平均數`)
+  const traps = four(
+    correct,
+    result(`中位數是 ${c}，平均數是 ${mean}，取了中間偏左的一項`),
+    result(`中位數是 ${mean}，平均數是 ${median}，把兩個統計量對調`),
+    result(`中位數是 ${median}，平均數是 ${median}，以為兩者一定相等`),
+  )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。6 個數據由小至大是 ${data.join('、')}。哪一句同時講對中位數與平均數？`
   if (ban(scenario)) return null
@@ -1011,10 +1091,22 @@ function solveLocus(p: Record<string, number>): SolvedDraft | null {
   const distance = p.distance
   const vertical = p.vertical === 1
   if (distance < 1) return null
-  const correct = vertical ? result(`軌跡是直線 y=${distance}`) : result(`軌跡是直線 x=${distance}`)
+  const correct = vertical
+    ? result(`軌跡是直線 y=${distance}，兩點的垂直平分線`)
+    : result(`軌跡是直線 x=${distance}，兩點的垂直平分線`)
   const traps = vertical
-    ? four(correct, result(`軌跡是直線 x=${distance}`), result(`軌跡是直線 y=${2 * distance}`), result('軌跡是直線 y=0'))
-    : four(correct, result(`軌跡是直線 y=${distance}`), result(`軌跡是直線 x=${2 * distance}`), result('軌跡是直線 x=0'))
+    ? four(
+      correct,
+      result(`軌跡是直線 x=${distance}，把水平方向與垂直對調`),
+      result(`軌跡是直線 y=${2 * distance}，把中點寫成了端點`),
+      result(`軌跡是直線 y=0，寫成通過原點的軸`),
+    )
+    : four(
+      correct,
+      result(`軌跡是直線 y=${distance}，把水平方向與垂直對調`),
+      result(`軌跡是直線 x=${2 * distance}，把中點寫成了端點`),
+      result(`軌跡是直線 x=0，寫成通過原點的軸`),
+    )
   if (!traps) return null
   const scenario = vertical
     ? `用於${setting(p.setting)}。動點 P 與 A(0,0)、B(0,${2 * distance}) 的距離相等。它的軌跡是哪條直線？`
@@ -1042,8 +1134,13 @@ function solveGeometric(p: Record<string, number>): SolvedDraft | null {
   const sum = 2 * a
   const wrongRatio = (2 * a) / 3
   const half = a / 2
-  const correct = result(`公比絕對值小於 1，無窮和是 ${sum}`)
-  const traps = four(correct, result(`無窮和是 ${wrongRatio}`), result('沒有無窮和'), result(`無窮和是 ${half}`))
+  const correct = result(`無窮和是 ${sum}，因為公比絕對值小於 1`)
+  const traps = four(
+    correct,
+    result(`無窮和是 ${wrongRatio}，因為誤用了 1 加公比`),
+    result(`沒有無窮和，以為公比小於 1 就不收斂`),
+    result(`無窮和是 ${half}，因為只把首項除以 2`),
+  )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。等比數列首項是 ${a}，公比是 1/2。無窮和是否存在？若存在，和是多少？`
   if (ban(scenario)) return null
@@ -1066,12 +1163,12 @@ function solveSequence(p: Record<string, number>): SolvedDraft | null {
   const r = p.r
   if (u < 2 || r < 2) return null
   const terms = [u, u * r, u * r * r, u * r * r * r]
-  const correct = result(`這是等比數列，第 n 項是 ${u}×${r}^(n-1)`)
+  const correct = result(`等比數列，第 n 項是 ${u}×${r}^(n-1)`)
   const traps = four(
     correct,
-    result(`這是等差數列，第 n 項是 ${u}+${u * (r - 1)}(n-1)`),
-    result(`這是等比數列，第 n 項是 ${u}×${r}^n`),
-    result(`這是等差數列，第 n 項是 ${u}+${r}(n-1)`),
+    result(`等差數列，第 n 項是 ${u}+${u * (r - 1)}(n-1)`),
+    result(`等比數列，第 n 項是 ${u}×${r}^n，指數多了 1`),
+    result(`等差數列，第 n 項是 ${u}+${r}(n-1)，公差看成公比`),
   )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。數列的前四項是 ${terms.join('、')}。這是等差數列還是等比數列？第 n 項是甚麼？`

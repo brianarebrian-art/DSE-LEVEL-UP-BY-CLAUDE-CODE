@@ -7,7 +7,7 @@
 
 export const BANK_UPDATED_AT: Record<string, { version: string; date: string }> = {
   "math": {
-    "version": "d321b89ef1a0379f",
+    "version": "eca5bccdbec5e4bd",
     "date": "2026-12-03"
   },
   "m2": {
