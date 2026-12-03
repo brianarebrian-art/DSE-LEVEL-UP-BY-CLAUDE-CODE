@@ -897,13 +897,14 @@
     "itemType": "mc",
     "topic": "approximation",
     "grade": "C",
-    "total": 62,
+    "total": 59,
     "reasonCodes": [
       "syllabus_topic_prerequisite",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -913,7 +914,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -1103,13 +1104,14 @@
     "itemType": "mc",
     "topic": "indices",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -1119,7 +1121,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -1309,13 +1311,14 @@
     "itemType": "mc",
     "topic": "permutation_combination",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -1325,7 +1328,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -1367,13 +1370,14 @@
     "itemType": "mc",
     "topic": "polynomials",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -1383,7 +1387,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -1628,13 +1632,14 @@
     "itemType": "mc",
     "topic": "approximation",
     "grade": "C",
-    "total": 62,
+    "total": 59,
     "reasonCodes": [
       "syllabus_topic_prerequisite",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -1644,7 +1649,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -2097,13 +2102,14 @@
     "itemType": "mc",
     "topic": "polynomials",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -2113,7 +2119,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -2358,13 +2364,14 @@
     "itemType": "mc",
     "topic": "approximation",
     "grade": "C",
-    "total": 62,
+    "total": 59,
     "reasonCodes": [
       "syllabus_topic_prerequisite",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -2374,7 +2381,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -2768,13 +2775,14 @@
     "itemType": "mc",
     "topic": "permutation_combination",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -2784,7 +2792,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -2826,13 +2834,14 @@
     "itemType": "mc",
     "topic": "polynomials",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -2842,7 +2851,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -3087,13 +3096,14 @@
     "itemType": "mc",
     "topic": "approximation",
     "grade": "C",
-    "total": 62,
+    "total": 59,
     "reasonCodes": [
       "syllabus_topic_prerequisite",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -3103,7 +3113,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -3175,13 +3185,14 @@
     "itemType": "mc",
     "topic": "coordinate_geometry",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -3191,7 +3202,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -3556,13 +3567,14 @@
     "itemType": "mc",
     "topic": "polynomials",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -3572,7 +3584,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -3817,13 +3829,14 @@
     "itemType": "mc",
     "topic": "approximation",
     "grade": "C",
-    "total": 62,
+    "total": 59,
     "reasonCodes": [
       "syllabus_topic_prerequisite",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -3833,7 +3846,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -4228,13 +4241,14 @@
     "itemType": "mc",
     "topic": "permutation_combination",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -4244,7 +4258,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -4286,13 +4300,14 @@
     "itemType": "mc",
     "topic": "polynomials",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -4302,7 +4317,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -4548,13 +4563,14 @@
     "itemType": "mc",
     "topic": "approximation",
     "grade": "C",
-    "total": 62,
+    "total": 59,
     "reasonCodes": [
       "syllabus_topic_prerequisite",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -4564,7 +4580,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -4753,13 +4769,14 @@
     "itemType": "mc",
     "topic": "indices",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -4769,7 +4786,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -5016,13 +5033,14 @@
     "itemType": "mc",
     "topic": "polynomials",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -5032,7 +5050,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -5277,13 +5295,14 @@
     "itemType": "mc",
     "topic": "approximation",
     "grade": "C",
-    "total": 62,
+    "total": 59,
     "reasonCodes": [
       "syllabus_topic_prerequisite",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -5293,7 +5312,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -5688,13 +5707,14 @@
     "itemType": "mc",
     "topic": "permutation_combination",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -5704,7 +5724,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -5746,13 +5766,14 @@
     "itemType": "mc",
     "topic": "polynomials",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -5762,7 +5783,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3

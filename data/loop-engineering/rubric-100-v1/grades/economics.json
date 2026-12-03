@@ -9785,13 +9785,14 @@
     "itemType": "mc",
     "topic": "demand_supply",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -9801,7 +9802,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -9843,13 +9844,14 @@
     "itemType": "mc",
     "topic": "demand_supply",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -9859,7 +9861,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -9902,13 +9904,14 @@
     "itemType": "mc",
     "topic": "demand_supply",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -9918,7 +9921,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -10107,13 +10110,14 @@
     "itemType": "mc",
     "topic": "elasticity",
     "grade": "C",
-    "total": 66,
+    "total": 63,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -10123,7 +10127,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 3,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -10693,13 +10697,14 @@
     "itemType": "mc",
     "topic": "ppf",
     "grade": "C",
-    "total": 64,
+    "total": 61,
     "reasonCodes": [
       "syllabus_topic_elective",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -10709,7 +10714,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -11101,13 +11106,14 @@
     "itemType": "mc",
     "topic": "econ_trade_failure",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -11117,7 +11123,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -11480,13 +11486,14 @@
     "itemType": "mc",
     "topic": "demand_supply",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -11496,7 +11503,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -15433,13 +15440,14 @@
     "itemType": "mc",
     "topic": "macroeconomics",
     "grade": "C",
-    "total": 66,
+    "total": 63,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -15449,7 +15457,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 3,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -19044,13 +19052,14 @@
     "itemType": "mc",
     "topic": "market_failure",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -19060,7 +19069,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -19073,13 +19082,14 @@
     "itemType": "mc",
     "topic": "market_failure",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -19089,7 +19099,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -19102,13 +19112,14 @@
     "itemType": "mc",
     "topic": "market_failure",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -19118,7 +19129,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -19131,13 +19142,14 @@
     "itemType": "mc",
     "topic": "market_failure",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -19147,7 +19159,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -19160,13 +19172,14 @@
     "itemType": "mc",
     "topic": "market_failure",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -19176,7 +19189,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -19189,13 +19202,14 @@
     "itemType": "mc",
     "topic": "market_failure",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -19205,7 +19219,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -19218,13 +19232,14 @@
     "itemType": "mc",
     "topic": "market_failure",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -19234,7 +19249,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -19247,13 +19262,14 @@
     "itemType": "mc",
     "topic": "market_failure",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -19263,7 +19279,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -24294,13 +24310,14 @@
     "itemType": "mc",
     "topic": "ppf",
     "grade": "C",
-    "total": 65,
+    "total": 62,
     "reasonCodes": [
       "syllabus_topic_elective",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -24310,7 +24327,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -30002,13 +30019,14 @@
     "itemType": "mc",
     "topic": "market_structure",
     "grade": "C",
-    "total": 58,
+    "total": 55,
     "reasonCodes": [
       "syllabus_topic_partial",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -30018,7 +30036,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3

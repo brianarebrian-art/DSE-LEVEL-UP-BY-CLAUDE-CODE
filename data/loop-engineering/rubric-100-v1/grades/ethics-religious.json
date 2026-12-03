@@ -5674,13 +5674,14 @@
     "itemType": "mc",
     "topic": "buddhism",
     "grade": "C",
-    "total": 64,
+    "total": 61,
     "reasonCodes": [
       "syllabus_topic_elective",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -5690,7 +5691,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -5733,13 +5734,14 @@
     "itemType": "mc",
     "topic": "buddhism",
     "grade": "C",
-    "total": 62,
+    "total": 59,
     "reasonCodes": [
       "syllabus_topic_elective",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -5749,7 +5751,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 3,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20324,13 +20326,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20340,7 +20343,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20353,13 +20356,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20369,7 +20373,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20382,13 +20386,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20398,7 +20403,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20411,13 +20416,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20427,7 +20433,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20440,13 +20446,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20456,7 +20463,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20469,13 +20476,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20485,7 +20493,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20498,13 +20506,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20514,7 +20523,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20527,13 +20536,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20543,7 +20553,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20556,13 +20566,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20572,7 +20583,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20585,13 +20596,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20601,7 +20613,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20614,13 +20626,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20630,7 +20643,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20643,13 +20656,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20659,7 +20673,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20672,13 +20686,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20688,7 +20703,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20701,13 +20716,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20717,7 +20733,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20730,13 +20746,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20746,7 +20763,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20759,13 +20776,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20775,7 +20793,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20788,13 +20806,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20804,7 +20823,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20817,13 +20836,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20833,7 +20853,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20846,13 +20866,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20862,7 +20883,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20875,13 +20896,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20891,7 +20913,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20904,13 +20926,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20920,7 +20943,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20933,13 +20956,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20949,7 +20973,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20962,13 +20986,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -20978,7 +21003,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -20991,13 +21016,14 @@
     "itemType": "mc",
     "topic": "eth_theory_apply",
     "grade": "C",
-    "total": 69,
+    "total": 66,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -21007,7 +21033,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 6,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -22466,13 +22492,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -22482,7 +22509,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23401,13 +23428,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23417,7 +23445,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23430,13 +23458,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23446,7 +23475,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23459,13 +23488,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23475,7 +23505,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23488,13 +23518,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23504,7 +23535,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23517,13 +23548,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23533,7 +23565,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23546,13 +23578,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23562,7 +23595,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23575,13 +23608,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23591,7 +23625,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23604,13 +23638,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23620,7 +23655,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23633,13 +23668,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23649,7 +23685,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23662,13 +23698,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23678,7 +23715,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23691,13 +23728,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23707,7 +23745,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23720,13 +23758,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23736,7 +23775,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23749,13 +23788,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23765,7 +23805,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23778,13 +23818,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23794,7 +23835,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23807,13 +23848,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23823,7 +23865,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23836,13 +23878,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23852,7 +23895,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23865,13 +23908,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23881,7 +23925,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23894,13 +23938,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23910,7 +23955,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23923,13 +23968,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23939,7 +23985,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23952,13 +23998,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23968,7 +24015,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -23981,13 +24028,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -23997,7 +24045,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -24010,13 +24058,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -24026,7 +24075,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -24039,13 +24088,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -24055,7 +24105,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -24068,13 +24118,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -24084,7 +24135,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -24127,13 +24178,14 @@
     "itemType": "mc",
     "topic": "ethical_theories",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -24143,7 +24195,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -24865,13 +24917,14 @@
     "itemType": "mc",
     "topic": "buddhism",
     "grade": "C",
-    "total": 64,
+    "total": 61,
     "reasonCodes": [
       "syllabus_topic_elective",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -24881,7 +24934,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -25548,13 +25601,14 @@
     "itemType": "mc",
     "topic": "eth_meta_reason",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -25564,7 +25618,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -25727,13 +25781,14 @@
     "itemType": "mc",
     "topic": "moral_concepts",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -25743,7 +25798,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -25756,13 +25811,14 @@
     "itemType": "mc",
     "topic": "buddhism",
     "grade": "C",
-    "total": 64,
+    "total": 61,
     "reasonCodes": [
       "syllabus_topic_elective",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -25772,7 +25828,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -25785,13 +25841,14 @@
     "itemType": "mc",
     "topic": "buddhism",
     "grade": "C",
-    "total": 64,
+    "total": 61,
     "reasonCodes": [
       "syllabus_topic_elective",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -25801,7 +25858,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3

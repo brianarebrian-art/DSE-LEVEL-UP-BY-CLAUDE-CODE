@@ -15,6 +15,7 @@ import {
   assessSignals,
   bandFromTotal,
   correctIsUniqueLongest,
+  displayedCorrectIsUniqueLongest,
   extractSignals,
   hasNumericContradiction,
   hasOfficialPaperMarker,
@@ -359,6 +360,25 @@ test('來源旗標、重複題幹、最長選項與位置指稱會拉低分數',
   assert.equal(hasNumericContradiction('已知 x = 2，同時 x = 2'), false)
   assert.equal(correctIsUniqueLongest(['$\\frac{1}{9}$', '0.111', '0.5', '1'], 0), false)
   assert.equal(correctIsUniqueLongest(['a', 'bb', 'ccc', 'dddd'], 3), true)
+  assert.equal(displayedCorrectIsUniqueLongest(['aa', 'bb', 'cc', 'dd'], ['a', 'bb', 'ccc', 'dddd'], 3), true)
+  assert.equal(displayedCorrectIsUniqueLongest(['aa', 'bb', 'cc', 'dd'], ['only'], 0), false)
+  const englishOnly = extractSignals({
+    id: 'en_long_fixture',
+    topic: 'cells',
+    type: 'mc',
+    content: 'alpha beta gamma delta epsilon zeta eta theta iota kappa longer stem',
+    options: ['aa', 'bb', 'cc', 'dd'],
+    optionsEn: ['a', 'bb', 'ccc', 'dddd'],
+    correctIndex: 3,
+    explanation: 'because the stored note does not name a position',
+  }, {
+    subject: 'biology',
+    duplicateStem: false,
+    duplicateId: false,
+    syllabusClass: 'compulsory',
+    optionShufflePolicyKnown: true,
+  })
+  assert.equal(englishOnly.uniqueLongestCorrect, true)
   assert.ok(visualLength('$\\frac{1}{9}$') < visualLength('0.111'))
 
   const duplicate = assessSignals(cleanSignals({ duplicateStem: true }))

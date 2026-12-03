@@ -449,6 +449,7 @@ export interface RubricSourceItem {
   content?: string
   contentEn?: string
   options?: string[]
+  optionsEn?: string[]
   correctIndex?: number
   explanation?: string
   explanationEn?: string
@@ -545,6 +546,26 @@ export function correctIsUniqueLongest(options: readonly string[], correctIndex:
   const max = Math.max(...lengths)
   if (lengths.filter((length) => length === max).length !== 1) return false
   return lengths[correctIndex] === max
+}
+
+function optionListUsable(options: readonly string[] | undefined, correctIndex: number): options is readonly string[] {
+  return Array.isArray(options) &&
+    options.length >= 2 &&
+    correctIndex >= 0 &&
+    correctIndex < options.length &&
+    options.every((option) => option.trim().length > 0)
+}
+
+/** 中文或英文選項任一側，正確項是唯一最長，即算。英文練習讀 optionsEn。 */
+export function displayedCorrectIsUniqueLongest(
+  options: readonly string[] | undefined,
+  optionsEn: readonly string[] | undefined,
+  correctIndex: number,
+): boolean {
+  if (!Number.isInteger(correctIndex)) return false
+  return [options, optionsEn].some((list) =>
+    optionListUsable(list, correctIndex) && correctIsUniqueLongest(list, correctIndex),
+  )
 }
 
 export function hasPositionalOptionReference(text: string): boolean {
@@ -687,8 +708,8 @@ export function extractSignals(item: RubricSourceItem, context: ExtractContext):
     asksExplanation: ASK.test(stem),
     hasConditional: CONDITIONAL.test(stem),
     marks: typeof item.marks === 'number' ? item.marks : null,
-    uniqueLongestCorrect: isMc && Array.isArray(item.options) && Number.isInteger(item.correctIndex)
-      ? correctIsUniqueLongest(item.options, item.correctIndex as number)
+    uniqueLongestCorrect: isMc && Number.isInteger(item.correctIndex)
+      ? displayedCorrectIsUniqueLongest(item.options, item.optionsEn, item.correctIndex as number)
       : false,
     positionalRationale: hasPositionalOptionReference(prose),
     hasOptionNotes,

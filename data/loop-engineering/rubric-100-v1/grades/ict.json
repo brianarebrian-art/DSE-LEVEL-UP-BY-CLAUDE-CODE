@@ -4228,13 +4228,14 @@
     "itemType": "mc",
     "topic": "data_representation",
     "grade": "C",
-    "total": 66,
+    "total": 63,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -4244,7 +4245,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 3,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -5338,13 +5339,14 @@
     "itemType": "mc",
     "topic": "networking",
     "grade": "C",
-    "total": 66,
+    "total": 63,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -5354,7 +5356,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 3,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -5487,13 +5489,14 @@
     "itemType": "mc",
     "topic": "networking",
     "grade": "C",
-    "total": 66,
+    "total": 63,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -5503,7 +5506,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 3,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -5606,13 +5609,14 @@
     "itemType": "mc",
     "topic": "programming",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -5622,7 +5626,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -6504,13 +6508,14 @@
     "itemType": "mc",
     "topic": "computer_systems",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -6520,7 +6525,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -6562,13 +6567,14 @@
     "itemType": "mc",
     "topic": "computer_systems",
     "grade": "C",
-    "total": 66,
+    "total": 63,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -6578,7 +6584,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 3,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3

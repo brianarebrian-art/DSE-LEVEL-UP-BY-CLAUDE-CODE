@@ -25260,13 +25260,14 @@
     "itemType": "mc",
     "topic": "cold_war",
     "grade": "C",
-    "total": 66,
+    "total": 63,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -25276,7 +25277,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 3,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -25289,13 +25290,14 @@
     "itemType": "mc",
     "topic": "cold_war",
     "grade": "C",
-    "total": 66,
+    "total": 63,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -25305,7 +25307,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 3,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -25947,13 +25949,14 @@
     "itemType": "mc",
     "topic": "hist_causation",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -25963,7 +25966,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -26035,13 +26038,14 @@
     "itemType": "mc",
     "topic": "hist_causation",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -26051,7 +26055,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -26064,13 +26068,14 @@
     "itemType": "mc",
     "topic": "hist_causation",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -26080,7 +26085,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -26153,13 +26158,14 @@
     "itemType": "mc",
     "topic": "hk_mod",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -26169,7 +26175,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -26360,13 +26366,14 @@
     "itemType": "mc",
     "topic": "postwar_conflicts",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -26376,7 +26383,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -26718,13 +26725,14 @@
     "itemType": "mc",
     "topic": "hist_significance",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -26734,7 +26742,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -26777,13 +26785,14 @@
     "itemType": "mc",
     "topic": "hist_significance",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -26793,7 +26802,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -26924,13 +26933,14 @@
     "itemType": "mc",
     "topic": "hist_source",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -26940,7 +26950,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -27100,13 +27110,14 @@
     "itemType": "mc",
     "topic": "hist_source",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -27116,7 +27127,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -27159,13 +27170,14 @@
     "itemType": "mc",
     "topic": "hist_source",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -27175,7 +27187,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -27516,13 +27528,14 @@
     "itemType": "mc",
     "topic": "cold_war",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -27532,7 +27545,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -28053,13 +28066,14 @@
     "itemType": "mc",
     "topic": "hk_seasia",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -28069,7 +28083,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -28172,13 +28186,14 @@
     "itemType": "mc",
     "topic": "intl_coop",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "no_unverifiable_data_claim"
@@ -28188,7 +28203,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -31791,13 +31806,14 @@
     "itemType": "mc",
     "topic": "cold_war",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -31807,7 +31823,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -31820,13 +31836,14 @@
     "itemType": "mc",
     "topic": "intl_coop",
     "grade": "C",
-    "total": 68,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
+      "unique_longest_correct",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -31836,7 +31853,7 @@
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
-      "randomization": 6,
+      "randomization": 3,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
