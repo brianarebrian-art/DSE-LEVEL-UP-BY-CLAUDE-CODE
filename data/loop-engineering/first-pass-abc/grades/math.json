@@ -1,5 +1,2205 @@
 [
   {
+    "id": "loop-w58-001",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "quadratic_equations",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-002",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "percentage",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-003",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "arithmetic_sequence",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-004",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "polynomials",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-005",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "coordinate_geometry",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-006",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "trigonometry",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-007",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "statistics",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-008",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "circles",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-009",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "logarithms",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-010",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "probability",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-011",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "indices",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-012",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "sequences",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-013",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "polynomials",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-014",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "percentage",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-015",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "polynomials",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-016",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "polygons",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-017",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "statistics",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-018",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "similar_solids",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-019",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "trigonometry",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-020",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "arithmetic_sequence",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-021",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "circles",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-022",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "statistics",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-023",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "probability",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-024",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "variation",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-025",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "coordinate_geometry",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-026",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "quadratic_equations",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-027",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "logarithms",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-028",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "geometric_sequence",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-029",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "trig_3d",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-030",
+    "subject": "math",
+    "itemType": "long",
+    "topic": "permutation_combination",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-031",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "approximation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-032",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "arithmetic_sequence",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-033",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "circles",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-034",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "coordinate_geometry",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-035",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "factors_multiples",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-036",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "functions",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-037",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "geometric_sequence",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-038",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "indices",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-039",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "inequalities",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-040",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "linear_functions",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-041",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "locus",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-042",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "logarithms",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-043",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "number_systems",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-044",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "percentage",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-045",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "permutation_combination",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-046",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polygons",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-047",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polynomials",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-048",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "probability",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-049",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "quadratic_equations",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-050",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "sequences",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-051",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "similar_solids",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-052",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "statistics",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-053",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trig_3d",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-054",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trigonometry",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-055",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "variation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-056",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "approximation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-057",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "arithmetic_sequence",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-058",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "circles",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-059",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "coordinate_geometry",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-060",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "factors_multiples",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-061",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "functions",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-062",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "geometric_sequence",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-063",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "indices",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-064",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "inequalities",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-065",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "linear_functions",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-066",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "locus",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-067",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "logarithms",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-068",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "number_systems",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-069",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "percentage",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-070",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "permutation_combination",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-071",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polygons",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-072",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polynomials",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-073",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "probability",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-074",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "quadratic_equations",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-075",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "sequences",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-076",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "similar_solids",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-077",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "statistics",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-078",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trig_3d",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-079",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trigonometry",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-080",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "variation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-081",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "approximation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-082",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "arithmetic_sequence",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-083",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "circles",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-084",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "coordinate_geometry",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-085",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "factors_multiples",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-086",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "functions",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-087",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "geometric_sequence",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-088",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "indices",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-089",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "inequalities",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-090",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "linear_functions",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-091",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "locus",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-092",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "logarithms",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-093",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "number_systems",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-094",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "percentage",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-095",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "permutation_combination",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-096",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polygons",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-097",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polynomials",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-098",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "probability",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-099",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "quadratic_equations",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-100",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "sequences",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-101",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "similar_solids",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-102",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "statistics",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-103",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trig_3d",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-104",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trigonometry",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-105",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "variation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-106",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "approximation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-107",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "arithmetic_sequence",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-108",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "circles",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-109",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "coordinate_geometry",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-110",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "factors_multiples",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-111",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "functions",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-112",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "geometric_sequence",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-113",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "indices",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-114",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "inequalities",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-115",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "linear_functions",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-116",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "locus",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-117",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "logarithms",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-118",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "number_systems",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-119",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "percentage",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-120",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "permutation_combination",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-121",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polygons",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-122",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polynomials",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-123",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "probability",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-124",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "quadratic_equations",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-125",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "sequences",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-126",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "similar_solids",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-127",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "statistics",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-128",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trig_3d",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-129",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trigonometry",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-130",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "variation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-131",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "approximation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-132",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "arithmetic_sequence",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-133",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "circles",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-134",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "coordinate_geometry",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-135",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "factors_multiples",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-136",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "functions",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-137",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "geometric_sequence",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-138",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "indices",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-139",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "inequalities",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-140",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "linear_functions",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-141",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "locus",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-142",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "logarithms",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-143",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "number_systems",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-144",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "percentage",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-145",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "permutation_combination",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-146",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polygons",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-147",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polynomials",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-148",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "probability",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-149",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "quadratic_equations",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-150",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "sequences",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-151",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "similar_solids",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-152",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "statistics",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-153",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trig_3d",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-154",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trigonometry",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-155",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "variation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-156",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "approximation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-157",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "arithmetic_sequence",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-158",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "circles",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-159",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "coordinate_geometry",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-160",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "factors_multiples",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-161",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "functions",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-162",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "geometric_sequence",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-163",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "indices",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-164",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "inequalities",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-165",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "linear_functions",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-166",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "locus",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-167",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "logarithms",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-168",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "number_systems",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-169",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "percentage",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-170",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "permutation_combination",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-171",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polygons",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-172",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polynomials",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-173",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "probability",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-174",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "quadratic_equations",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-175",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "sequences",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-176",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "similar_solids",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-177",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "statistics",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-178",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trig_3d",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-179",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "trigonometry",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-180",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "variation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-181",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "approximation",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-182",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "arithmetic_sequence",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-183",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "circles",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-184",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "coordinate_geometry",
+    "grade": "B",
+    "reasonCodes": [
+      "above_close_band_unverified"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-185",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "factors_multiples",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-186",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "functions",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-187",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "geometric_sequence",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-188",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "indices",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-189",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "inequalities",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-190",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "linear_functions",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-191",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "locus",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-192",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "logarithms",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-193",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "number_systems",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-194",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "percentage",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-195",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "permutation_combination",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-196",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polygons",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-197",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "polynomials",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-198",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "probability",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-199",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "quadratic_equations",
+    "grade": "A",
+    "reasonCodes": [
+      "close_to_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
+    "id": "loop-w58-200",
+    "subject": "math",
+    "itemType": "mc",
+    "topic": "sequences",
+    "grade": "B",
+    "reasonCodes": [
+      "below_typical_demand_proxy"
+    ],
+    "methodVersion": "first-pass-abc-v1"
+  },
+  {
     "id": "math_circle_1",
     "subject": "math",
     "itemType": "mc",

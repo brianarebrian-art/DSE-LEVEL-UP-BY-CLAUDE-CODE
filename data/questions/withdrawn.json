@@ -1385,6 +1385,14 @@
     "floor8_p1_inf_04": {
       "date": "2026-09-29",
       "reason": "POSITIONAL_RATIONALE_REFERENCE"
+    },
+    "en_gr_1": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
+    },
+    "en_gr_2": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
     }
   },
   "ethics-religious": {
@@ -1631,6 +1639,22 @@
     "zh_fl_lx02": {
       "date": "2026-09-29",
       "reason": "POSITIONAL_RATIONALE_REFERENCE"
+    },
+    "zh_ch_106": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
+    },
+    "zh_ch_110": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
+    },
+    "zh_ch_112": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
+    },
+    "zh_ch_120": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
     }
   },
   "biology": {

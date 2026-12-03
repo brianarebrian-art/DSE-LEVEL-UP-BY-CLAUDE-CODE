@@ -8,6 +8,7 @@ import { writtenSnippet } from '@/lib/practice/checkClient'
 import TextQuestionCard from '@/components/TextQuestionCard'
 import LongQuestionCard from '@/components/LongQuestionCard'
 import { EnoughTodayButton } from '@/components/PracticeSupport'
+import { StudentBankDisclosure } from '@/components/practice/StudentBankDisclosure'
 import { A11yButton } from '@/components/A11yPanel'
 import { useLocale } from '@/lib/i18n'
 import { useAuthSession } from '@/lib/auth/session'
@@ -182,6 +183,9 @@ export default function LongPracticeSession({
     return (
       <div className="min-h-screen bg-surface px-4 pb-24 pt-16 text-ink sm:px-8">
  <div className="mx-auto max-w-2xl">
+ <div className="mb-6">
+ <StudentBankDisclosure />
+ </div>
  <h2 className="text-2xl font-medium mb-3">
             {tr(`你做完咗 ${assessed.length} 條長題目`, `You worked through ${assessed.length} written questions`)}
           </h2>
@@ -241,6 +245,10 @@ export default function LongPracticeSession({
             {/* 手機的無障礙入口（2026-09-30 Yuna 決定 1）；!inline-flex 令桌面頂欄亦顯示。 */}
             <A11yButton className="!inline-flex" />
           </span>
+        </div>
+
+        <div className="mb-4">
+          <StudentBankDisclosure />
         </div>
 
         {current.type === 'long' ? (

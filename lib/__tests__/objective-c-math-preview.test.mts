@@ -58,5 +58,11 @@ test('the two objective-C maths items stay in storage and leave every student lo
   assert.match(readFileSync('lib/recommendNext.ts', 'utf8'), /Published topics/)
 
   const chinese = await L.loadSubjectQuestions('chinese')
-  assert.equal(chinese.some((q: { id: string }) => q.id === 'zh_ch_106'), true, 'another subject C item must stay served')
+  assert.equal(chinese.some((q: { id: string }) => q.id === 'zh_ch_106'), false, 'zh_ch_106 is withdrawn')
+  assert.equal(chinese.some((q: { id: string }) => q.id === 'zh_fc_1'), true, 'a neighbouring Chinese item must stay served')
+  const english = await L.loadSubjectQuestions('english')
+  for (const id of ['en_gr_1', 'en_gr_2']) {
+    assert.equal(english.some((q: { id: string }) => q.id === id), false, `${id} is still served`)
+  }
+  assert.equal(english.some((q: { id: string }) => q.id === 'en_gr_3'), true)
 })

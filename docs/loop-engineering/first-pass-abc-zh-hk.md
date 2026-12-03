@@ -13,11 +13,11 @@
 
 ## 在練題集
 
-在練題是所有 `isActive` 科目經 `loadSubjectQuestions` 在伺服器路徑取出的題目：靜態題庫合併機器閘與實名批次，套用難度覆寫與全庫升級 overlay，再以 `withoutWithheld` 只留下 `published`。不讀雲端鏡像，不補雲端缺少的題，也不刪雲端多出的題。
+在練題是所有 `isActive` 科目經 `loadSubjectQuestions` 在伺服器路徑取出的題目：靜態題庫合併機器閘與實名批次，套用難度覆寫，不套用全庫升級 overlay（只在明確傳入 `skipUpgradeOverlay` 為 false 時回滾套用），再以 `withoutWithheld` 只留下 `published`。不讀雲端鏡像，不補雲端缺少的題，也不刪雲端多出的題。
 
 腳本會把這個集合的 id 與 `getSubjectQuestions` 的已發布題逐科比對，題數必須等於 `TOTAL_QUESTIONS`。對不上就失敗，不另造一個總數。
 
-本提交的在練題是 **26426** 條、**25** 科，與公開練習總數相同。`math_fl_ns04` 與 `mb_n1_5_2` 已由另一變更收起，不在在練題集。
+本提交的在練題是 **26620** 條、**25** 科，與公開練習總數相同。已收起的 8 條客觀 C 不在在練題集。
 
 ## 規則
 
@@ -44,9 +44,7 @@
 
 不把題庫裡的 `easy`／`medium`／`hard` 當成「太易」。不借用數學卷別剖面去判其他科超綱。不判斷答案在學科上對不對。
 
-`math_fl_ns04` 與 `mb_n1_5_2` 仍是已確認的 `duplicate_stem`。它們已由另一變更寫入 `withdrawn.json`，本方法只核對還原紀錄，不重複收起。
-
-相對既有 `data/loop-engineering/grade-c.json`，今次沒有新的客觀 C。該清單裡仍在練的 6 條也是 `duplicate_stem`，本輪同樣不收起：
+`math_fl_ns04` 與 `mb_n1_5_2` 仍是已確認的 `duplicate_stem`。它們已寫入 `withdrawn.json`。2026-12-03 另把下列 6 條以同一原因收起，還原紀錄在 `data/questions/archive/objective-c-known-2026-12-03.json`。本方法沒有按 A／B 分級隱藏題目。
 
 | 科目 | id |
 |---|---|
@@ -74,12 +72,12 @@ A 只表示「代理落在接近典型要求的區間」。它不是出示給學
 
 | 分級 | 題數 |
 |---|---:|
-| A | 240 |
-| B | 26180 |
-| C | 6 |
+| A | 291 |
+| B | 26329 |
+| C | 0 |
 | 未能分級 | 0 |
 
-A 的 240 條全部在必修數學。B 當中，24789 條是其他科目的 `pending_subject_baseline`，1381 條是數學低於區間，10 條是數學高於區間。C 的 6 條全部是 `duplicate_stem`，仍在練。分科數字在 `data/loop-engineering/first-pass-abc/summary.json`。
+A 的 291 條全部在必修數學。B 當中，24789 條是其他科目的 `pending_subject_baseline`，1515 條是數學低於區間，25 條是數學高於區間。在練題裡的客觀 C 是 0。這些分級沒有用來隱藏 B。分科數字在 `data/loop-engineering/first-pass-abc/summary.json`。數字與上一版不同，是因為學生路徑不再套用全庫升級 overlay，而且必修數學加入 200 條未驗證草稿、收起 6 條客觀 C。
 
 ## 產出
 

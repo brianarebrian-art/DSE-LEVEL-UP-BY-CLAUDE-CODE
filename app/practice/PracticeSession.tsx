@@ -33,6 +33,7 @@ import { notesInSeenOrder } from '@/lib/practice/publicQuestion'
 import { fetchMcCheck } from '@/lib/practice/checkClient'
 import { getSubject } from '@/data/subjects'
 import { predictGrade } from '@/lib/grading'
+import { StudentBankDisclosure } from '@/components/practice/StudentBankDisclosure'
 import { getPracticeCutoffs } from '@/data/cutoffs'
 import { recordAttempt } from '@/lib/progress'
 import { cameFromResult, sendPracticeCount } from '@/lib/practiceCount'
@@ -913,6 +914,9 @@ export default function PracticeSession({
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-surface px-4 pt-16 text-ink-soft">
  <div className="w-full max-w-md rounded-[var(--radius-card)] border border-line bg-surface-raised p-7 text-center shadow-[var(--shadow-float)]">
+ <div className="mb-4 text-left">
+ <StudentBankDisclosure />
+ </div>
  <Sprout size={36} aria-hidden className="mx-auto mb-3 text-success" />
  <h2 className="mb-2 text-lg font-semibold text-ink">
             {tr('你今日打開咗嚟，已經好叻。', 'You showed up today. That already counts.')}
@@ -1114,6 +1118,10 @@ export default function PracticeSession({
           </div>
  </div>
  </div>
+
+        <div className="mb-4">
+          <StudentBankDisclosure />
+        </div>
 
         {/* 2026-09-30（UX 循環 LOOP 8）：≥1024px 題目與回饋並排。1024×768 實測，題目卡只佔中間 672px、
             兩邊各約 170px 空白，答題後回饋由 y=668 開始，「下一題」在 y=1171，要捲約 500px。

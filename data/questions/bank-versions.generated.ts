@@ -8,16 +8,16 @@
 
 /** 科目 id → 題庫內容版本號（與 Supabase question_bank_versions.version 同一算法）。 */
 export const BANK_VERSION: Record<string, string> = {
-  "math": "1924043212a6d62d",
+  "math": "5cc539b2110a732d",
   "m2": "c4f4211b994b4f03",
   "m1": "c817f944f7c7128d",
   "physics": "e79c84ca65c58ae9",
   "chemistry": "8cd65430c4a3bd62",
   "biology": "ec6952ee80ef0b0a",
-  "english": "03c7506362c20dc0",
-  "chinese": "76af1fdb5877a87e",
+  "english": "15e7ee3e0fefb2bb",
+  "chinese": "0004ca979f5132e1",
   "bafs": "20df67eecd94c703",
-  "ict": "2d7e827bdef14374",
+  "ict": "8474815423402f54",
   "economics": "9b7f0314995579f5",
   "csd": "6100ab2ab6198fdb",
   "chinese-history": "0bf4bd4a84037fa1",

@@ -9,6 +9,7 @@ import {
   serverGradeReady,
 } from '@/lib/practice/serverSession'
 import { loadSubjectQuestions } from '@/data/questions/load'
+import { PREDICTION_DISCLOSURE_ZH } from '@/lib/loop-engineering/disclosure'
 import type { MCQuestion } from '@/data/questions/types'
 
 export const dynamic = 'force-dynamic'
@@ -99,8 +100,7 @@ export async function POST(request: Request) {
     total: graded.total,
     details: graded.details,
     explanations,
-    predictionDisclaimer:
-      '任何等級或表現估算均為 DSE Level Up 非官方預測，受樣本量與題目校準限制；非考評局評級。',
+    predictionDisclaimer: PREDICTION_DISCLOSURE_ZH,
     calibration: {
       written: false,
       reason: 'charter_2B_C3_unsigned',
