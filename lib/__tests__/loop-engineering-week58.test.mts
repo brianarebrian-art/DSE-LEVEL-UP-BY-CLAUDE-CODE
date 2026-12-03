@@ -62,7 +62,38 @@ test('手算抽樣與求解器一致', () => {
   assert.equal(order?.partC.includes('再除以 2'), false)
   const ordered = solveWeek58('order_or_not', { slot: 1, setting: 0, n: 7, ordered: 1 })
   assert.match(ordered?.partC ?? '', /再除以 2/)
+  let indexChecked = 0
+  for (let rowIndex = 0; rowIndex < 160; rowIndex += 1) {
+    const solved = solveWeek58('index_two_laws', { slot: rowIndex % 4, setting: rowIndex % 8, row: rowIndex })
+    if (!solved) continue
+    indexChecked += 1
+    assert.equal(solved.scenario.includes('先用冪的冪'), false)
+    const stem = solved.scenario.match(/把（(\d+) 的 (\d+) 次冪）的 (\d+) 次冪，除以 \d+ 的 (\d+) 次冪/)
+    assert.ok(stem)
+    const m = Number(stem[2])
+    const n = Number(stem[3])
+    const p = Number(stem[4])
+    for (const text of [solved.correctText, ...solved.traps]) {
+      const option = text.match(/的 (\d+) 次冪，(.+)$/)
+      assert.ok(option, text)
+      assert.equal(Number(option[1]), indexExponent(m, n, p, option[2]), text)
+    }
+  }
+  assert.ok(indexChecked >= 12)
+  const log = solveWeek58('log_product', { slot: 0, setting: 0, row: 0 })
+  assert.equal(log?.scenario.includes('乘積定律'), false)
+  assert.equal(log?.scenario.includes('不要把真數'), false)
 })
+
+function indexExponent(m: number, n: number, p: number, clause: string): number {
+  if (clause === '先乘冪再相減') return m * n - p
+  if (clause === '把指數改成相除') return (m * n) / p
+  if (clause === '把括號指數相加') return m + n - p
+  if (clause === '把相減寫成相加') return m * n + p
+  if (clause === '把乘冪寫成次方') return m ** n
+  if (clause === '把底與指數對調') return n ** m
+  return Number.NaN
+}
 
 test('軟項無法判斷不得寫成通過，也不單獨回爐', () => {
   const marks = marksFromChecklist({

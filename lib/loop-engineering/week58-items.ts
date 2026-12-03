@@ -376,7 +376,14 @@ function solveArithmetic(p: Record<string, number>): SolvedDraft | null {
   }
 }
 
-interface IndexTuple { b: number; m: number; n: number; p: number; exp: number; t1: number; t2: number; t3: number }
+interface IndexTuple {
+  b: number
+  m: number
+  n: number
+  p: number
+  exp: number
+  traps: Array<{ value: number; clause: string }>
+}
 
 function buildIndexTuples(): IndexTuple[] {
   const out: IndexTuple[] = []
@@ -387,17 +394,19 @@ function buildIndexTuples(): IndexTuple[] {
           const exp = m * n - p
           if (exp <= 0 || exp > 24) continue
           if (exp === m || exp === n || exp === p) continue
-          const candidates = [m * n + p, m + n - p, m ** n, n ** m]
-          if (m * n % p === 0) candidates.unshift((m * n) / p)
-          const traps: number[] = []
-          for (const value of candidates) {
-            if (!Number.isInteger(value) || value <= 0 || value > 80) continue
-            if (value === exp || traps.includes(value)) continue
-            traps.push(value)
-            if (traps.length === 3) break
+          const traps: Array<{ value: number; clause: string }> = []
+          const add = (value: number, clause: string) => {
+            if (!Number.isInteger(value) || value <= 0 || value > 80) return
+            if (value === exp || traps.some((row) => row.value === value)) return
+            traps.push({ value, clause })
           }
+          if (m * n % p === 0) add((m * n) / p, '把指數改成相除')
+          add(m + n - p, '把括號指數相加')
+          add(m * n + p, '把相減寫成相加')
+          add(m ** n, '把乘冪寫成次方')
+          add(n ** m, '把底與指數對調')
           if (traps.length < 3) continue
-          out.push({ b, m, n, p, exp, t1: traps[0], t2: traps[1], t3: traps[2] })
+          out.push({ b, m, n, p, exp, traps: traps.slice(0, 3) })
         }
       }
     }
@@ -413,12 +422,12 @@ function solveIndex(p: Record<string, number>): SolvedDraft | null {
   const correct = result(`${row.b} 的 ${row.exp} 次冪，先乘冪再相減`)
   const traps = four(
     correct,
-    result(`${row.b} 的 ${row.t1} 次冪，把指數改成相除`),
-    result(`${row.b} 的 ${row.t2} 次冪，把括號指數相加`),
-    result(`${row.b} 的 ${row.t3} 次冪，把指數改成相乘`),
+    result(`${row.b} 的 ${row.traps[0].value} 次冪，${row.traps[0].clause}`),
+    result(`${row.b} 的 ${row.traps[1].value} 次冪，${row.traps[1].clause}`),
+    result(`${row.b} 的 ${row.traps[2].value} 次冪，${row.traps[2].clause}`),
   )
   if (!traps) return null
-  const scenario = `用於${setting(p.setting)}。把（${row.b} 的 ${row.m} 次冪）的 ${row.n} 次冪，除以 ${row.b} 的 ${row.p} 次冪，寫成 ${row.b} 的單一冪。先用冪的冪，再用同底數相除。`
+  const scenario = `用於${setting(p.setting)}。把（${row.b} 的 ${row.m} 次冪）的 ${row.n} 次冪，除以 ${row.b} 的 ${row.p} 次冪，寫成 ${row.b} 的單一冪。`
   if (ban(scenario)) return null
   return {
     scenario,
@@ -470,7 +479,7 @@ function solveLog(p: Record<string, number>): SolvedDraft | null {
     result(`${diff}，把兩個對數值相減，不是真數`),
   )
   if (!traps) return null
-  const scenario = `用於${setting(p.setting)}。計算 log2(${left}) + log2(${right})。使用乘積定律，不要把真數或兩個對數值亂乘。`
+  const scenario = `用於${setting(p.setting)}。計算 log2(${left}) + log2(${right}) 的和。`
   if (ban(scenario)) return null
   return {
     scenario,
@@ -478,7 +487,7 @@ function solveLog(p: Record<string, number>): SolvedDraft | null {
     traps,
     why: `log2(${left})=${u}，log2(${right})=${v}，和是 ${sum}。乘積定律寫成 log2(${left * right}) = log2(${arg})。`,
     gist: '乘積定律把對數的和變成真數的積，不是把兩個對數值相乘。',
-    markers: ['log2', '乘積'],
+    markers: ['log2', '和'],
     partB: '說明為甚麼不能把兩個對數值相乘，或把答案寫成真數本身。',
     partC: '若兩項是相減而不是相加，為甚麼不能仍用乘積定律？',
     limitation: '對數相減對應真數相除；底數不同時，也不能直接把對數值相加。',
@@ -634,7 +643,7 @@ function solveDomain(p: Record<string, number>): SolvedDraft | null {
     result(`x=${a} 與 x=${b} 都不在定義域內`),
   )
   if (!traps) return null
-  const scenario = `用於${setting(p.setting)}。f(x) = √(x-${a}) ÷ (x-${b})。分母是 x-${b}。x=${a} 與 x=${b} 是否在定義域內？`
+  const scenario = `用於${setting(p.setting)}。f(x) = √(x-${a}) ÷ (x-${b})。考慮根號與分母，x=${a} 與 x=${b} 是否在定義域內？`
   if (ban(scenario)) return null
   return {
     scenario,
@@ -779,7 +788,7 @@ function solveInequality(p: Record<string, number>): SolvedDraft | null {
       result(`沒有實數同時滿足，把交集看成空集`),
     )
   if (!traps) return null
-  const scenario = `用於${setting(p.setting)}。求同時滿足 -${a}x > ${a * bound} 和 x ≥ ${low} 的實數範圍。不等式兩邊的方向要一併處理。`
+  const scenario = `用於${setting(p.setting)}。求同時滿足 -${a}x > ${a * bound} 和 x ≥ ${low} 的不等式的實數範圍。`
   if (ban(scenario)) return null
   return {
     scenario,
@@ -918,9 +927,9 @@ function solveInscribed(p: Record<string, number>): SolvedDraft | null {
   const correct = result(`圓心角是 ${2 * theta}°，該弦不是直徑`)
   const traps = four(
     correct,
-    result(`圓心角是 ${theta}°，沒有把圓周角加倍`),
-    result(`圓心角是 ${theta / 2}°，把圓周角再減半`),
-    result(`圓心角是 90°，誤當成半圓上的角`),
+    result(`圓心角是 ${theta}°，沒有加倍，該弦仍然不是直徑`),
+    result(`圓心角是 ${theta / 2}°，再減半，該弦仍然不是直徑`),
+    result(`圓心角是 90°，把不是直徑的弦當成半圓`),
   )
   if (!traps) return null
   const scenario = `用於${setting(p.setting)}。圓周角是 ${theta}°，它所對的弦不是直徑。同弧的圓心角是多少？半圓上的圓周角定理適用嗎？`
@@ -1030,7 +1039,7 @@ function solveSimilar(p: Record<string, number>): SolvedDraft | null {
     result(`表面面積比是 ${small ** 4}:${large ** 4}，把邊長比取四次方`),
   )
   if (!traps) return null
-  const scenario = `用於${setting(p.setting)}。兩個相似立體的體積比是 ${small ** 3}:${large ** 3}。先求對應邊長比，再求表面面積比。`
+  const scenario = `用於${setting(p.setting)}。兩個相似立體的體積比是 ${small ** 3}:${large ** 3}。求表面面積比。`
   if (ban(scenario)) return null
   return {
     scenario,

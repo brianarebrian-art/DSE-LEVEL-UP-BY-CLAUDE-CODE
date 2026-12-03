@@ -11,7 +11,7 @@ export const OPTION_LENGTH_MEASURED_AT = '2026-12-03'
 
 export const LONGEST_OPTION: Record<string, { unique: number; correct: number }> = {
   "math": {
-    "unique": 682,
+    "unique": 689,
     "correct": 79
   },
   "m2": {
