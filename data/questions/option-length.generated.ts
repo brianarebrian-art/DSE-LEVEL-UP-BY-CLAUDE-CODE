@@ -59,8 +59,8 @@ export const LONGEST_OPTION: Record<string, { unique: number; correct: number }>
     "correct": 716
   },
   "chinese-history": {
-    "unique": 1060,
-    "correct": 1004
+    "unique": 800,
+    "correct": 592
   },
   "history": {
     "unique": 335,
