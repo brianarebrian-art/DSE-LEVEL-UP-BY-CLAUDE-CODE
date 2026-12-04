@@ -1,6 +1,7 @@
 import type { Question, Topic } from './types'
 import { makeQ, topicList, type Pair, type TopicMeta, type FwMeta } from './_builder'
 import { historyHellQuestions, historyHellTopics } from './history-hell'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 // HKDSE History (modern world history) — 120 bilingual, causation/analysis level.
 const q = makeQ('history')
@@ -910,6 +911,7 @@ export const historyQuestions: Question[] = [
   ...ww1, ...ww2, ...cold, ...dictators, ...intl, ...china, ...japan, ...region,
   ...historyHellQuestions, // 5★★ hell set
 ]
+rewriteWpR1Bank(historyQuestions)
 
 export const historyTopics: Topic[] = topicList([
   { topic: T.ww1, fw: FW.cause, count: ww1.length },

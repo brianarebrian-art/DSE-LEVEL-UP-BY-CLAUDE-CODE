@@ -8,14 +8,14 @@
   "pilotFileUsed": false,
   "appliedToStudentPool": false,
   "servedSet": {
-    "itemCount": 26426,
+    "itemCount": 26620,
     "subjectCount": 25,
-    "definitionZh": "在練題是所有 isActive 科目經 loadSubjectQuestions 在伺服器路徑取出的題目：靜態題庫合併機器閘與實名批次，套用難度覆寫與全庫升級 overlay，再以 withoutWithheld 只留下 published。不讀雲端鏡像，不補雲端缺少的題，也不刪雲端多出的題。題數必須與 TOTAL_QUESTIONS 相同。"
+    "definitionZh": "在練題是所有 isActive 科目經 loadSubjectQuestions 在伺服器路徑取出的題目：靜態題庫合併機器閘與實名批次，套用難度覆寫，不套用全庫升級 overlay（只在明確傳入 skipUpgradeOverlay 為 false 時回滾套用），再以 withoutWithheld 只留下 published。不讀雲端鏡像，不補雲端缺少的題，也不刪雲端多出的題。題數必須與 TOTAL_QUESTIONS 相同。"
   },
   "byGrade": {
-    "A": 240,
-    "B": 26180,
-    "C": 6,
+    "A": 295,
+    "B": 26325,
+    "C": 0,
     "unable": 0
   },
   "bySubject": [
@@ -45,10 +45,10 @@
     },
     {
       "subject": "chinese",
-      "itemCount": 1105,
+      "itemCount": 1101,
       "A": 0,
       "B": 1101,
-      "C": 4,
+      "C": 0,
       "unable": 0
     },
     {
@@ -93,10 +93,10 @@
     },
     {
       "subject": "english",
-      "itemCount": 1051,
+      "itemCount": 1049,
       "A": 0,
       "B": 1049,
-      "C": 2,
+      "C": 0,
       "unable": 0
     },
     {
@@ -165,9 +165,9 @@
     },
     {
       "subject": "math",
-      "itemCount": 1631,
-      "A": 240,
-      "B": 1391,
+      "itemCount": 1831,
+      "A": 295,
+      "B": 1536,
       "C": 0,
       "unable": 0
     },
@@ -221,31 +221,14 @@
     }
   ],
   "reasonCounts": {
-    "above_close_band_unverified": 10,
-    "below_typical_demand_proxy": 1381,
-    "close_to_typical_demand_proxy": 240,
-    "duplicate_stem": 6,
+    "above_close_band_unverified": 25,
+    "below_typical_demand_proxy": 1511,
+    "close_to_typical_demand_proxy": 295,
     "pending_subject_baseline": 24789
   },
   "objectiveC": {
-    "total": 6,
+    "total": 0,
     "knownConfirmedWithdrawalPair": [
-      {
-        "id": "math_fl_ns04",
-        "subject": "math",
-        "reasonCodes": [
-          "duplicate_stem"
-        ]
-      },
-      {
-        "id": "mb_n1_5_2",
-        "subject": "math",
-        "reasonCodes": [
-          "duplicate_stem"
-        ]
-      }
-    ],
-    "alreadyInLoopGradeCInventory": [
       {
         "id": "zh_ch_106",
         "subject": "chinese",
@@ -287,8 +270,23 @@
         "reasonCodes": [
           "duplicate_stem"
         ]
+      },
+      {
+        "id": "math_fl_ns04",
+        "subject": "math",
+        "reasonCodes": [
+          "duplicate_stem"
+        ]
+      },
+      {
+        "id": "mb_n1_5_2",
+        "subject": "math",
+        "reasonCodes": [
+          "duplicate_stem"
+        ]
       }
     ],
+    "alreadyInLoopGradeCInventory": [],
     "newlyFound": []
   },
   "disclaimerZh": "這是未經核實、未經教師審核的首輪分級。沒有套用到學生練習、目錄或批改。正式環境不顯示此頁。這不是官方考試統計，也不是已驗證的難度提升。"

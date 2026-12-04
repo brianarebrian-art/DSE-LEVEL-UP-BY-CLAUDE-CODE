@@ -11,6 +11,7 @@ import { mathP1LongQuestions } from './math-p1-long'
 import { mathLongB1Questions } from './math-long-b1'
 import { mathFloorBatch1Questions } from './math-floor-batch1'
 import { mathHellQuestions } from './math-hell'
+import { mathWeek58ServedQuestions } from './math-week58-served'
 import { m1Questions, m1Topics } from './m1'
 import { m1BankQuestions } from './m1-bank'
 import { m2Questions, m2Topics } from './m2'
@@ -223,7 +224,7 @@ interface SubjectBank {
 // Registry of all subjects that have live question content
 const banks: Record<string, SubjectBank> = {
   // Hand-authored 120 + offline AI-generated (gate + LLM-judge verified) extras.
-  math: { questions: [...mathQuestions, ...mathGeneratedQuestions, ...mathParametricQuestions, ...mathImportedQuestions, ...mathBankQuestions, ...mathP1LongQuestions, ...mathLongB1Questions, ...mathFloorBatch1Questions, ...mathHellQuestions], topics: mathTopics },
+  math: { questions: [...mathQuestions, ...mathGeneratedQuestions, ...mathParametricQuestions, ...mathImportedQuestions, ...mathBankQuestions, ...mathP1LongQuestions, ...mathLongB1Questions, ...mathFloorBatch1Questions, ...mathHellQuestions, ...mathWeek58ServedQuestions], topics: mathTopics },
   m1: { questions: [...m1Questions, ...m1BankQuestions], topics: m1Topics },
   m2: { questions: [...m2Questions, ...m2BankQuestions], topics: m2Topics },
   physics: { questions: [...physicsQuestions, ...physicsBankQuestions], topics: physicsTopics },

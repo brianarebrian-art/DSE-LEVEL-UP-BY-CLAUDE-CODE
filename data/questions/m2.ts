@@ -2,6 +2,7 @@ import type { Question, Topic } from './types'
 import { makeQ, topicList, rnd, bi, type Pair, type TopicMeta, type FwMeta } from './_builder'
 import { m2HellQuestions, m2HellTopics } from './m2-hell'
 import { m2BankTopics } from './m2-bank'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 // HKDSE Mathematics Extended Module 2 (Algebra & Calculus) — 120 bilingual.
 const q = makeQ('m2')
@@ -474,6 +475,7 @@ export const m2Questions: Question[] = [
   ...diff, ...integ, ...limits, ...matrices, ...vectors, ...induction, ...binomial, ...calcapp,
   ...m2HellQuestions, // 5★★ hell set
 ]
+rewriteWpR1Bank(m2Questions)
 
 export const m2Topics: Topic[] = topicList([
   { topic: T.diff, fw: FW.rate, count: diff.length },

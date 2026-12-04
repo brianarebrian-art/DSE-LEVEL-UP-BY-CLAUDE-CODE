@@ -21,6 +21,20 @@ export const KNOWN_CONFIRMED_C = [
   { id: 'mb_n1_5_2', subject: 'math' },
 ] as const
 
+/** 2026-12-03 founder withdrawal. Same reason as the maths pair. Not a grade filter. */
+export const CONFIRMED_C_WITHDRAWN_2026_12_03 = [
+  { id: 'zh_ch_106', subject: 'chinese' },
+  { id: 'zh_ch_110', subject: 'chinese' },
+  { id: 'zh_ch_112', subject: 'chinese' },
+  { id: 'zh_ch_120', subject: 'chinese' },
+  { id: 'en_gr_1', subject: 'english' },
+  { id: 'en_gr_2', subject: 'english' },
+] as const
+
+export function confirmedWithdrawnC(): Array<{ id: string; subject: string }> {
+  return [...KNOWN_CONFIRMED_C, ...CONFIRMED_C_WITHDRAWN_2026_12_03]
+}
+
 export const OBJECTIVE_REASON_ORDER = [
   'missing_id',
   'missing_topic',
@@ -48,13 +62,13 @@ export const UNABLE_REASON_CODES = ['proxy_ratio_not_finite'] as const
 const KNOWN_ITEM_TYPES = new Set(['mc', 'text', 'long'])
 
 export const SERVED_SET_DEFINITION_ZH =
-  '在練題是所有 isActive 科目經 loadSubjectQuestions 在伺服器路徑取出的題目：靜態題庫合併機器閘與實名批次，套用難度覆寫與全庫升級 overlay，再以 withoutWithheld 只留下 published。不讀雲端鏡像，不補雲端缺少的題，也不刪雲端多出的題。題數必須與 TOTAL_QUESTIONS 相同。'
+  '在練題是所有 isActive 科目經 loadSubjectQuestions 在伺服器路徑取出的題目：靜態題庫合併機器閘與實名批次，套用難度覆寫，不套用全庫升級 overlay（只在明確傳入 skipUpgradeOverlay 為 false 時回滾套用），再以 withoutWithheld 只留下 published。不讀雲端鏡像，不補雲端缺少的題，也不刪雲端多出的題。題數必須與 TOTAL_QUESTIONS 相同。'
 
 export const FIRST_PASS_DISCLAIMER_ZH =
   '這是未經核實、未經教師審核的首輪分級。沒有套用到學生練習、目錄或批改。正式環境不顯示此頁。這不是官方考試統計，也不是已驗證的難度提升。'
 
 export const FIRST_PASS_FRAME_ZH =
-  '內部預覽。正式環境回 404。B 與 C 都未從練習池移除。'
+  '內部預覽。正式環境回 404。首輪分級沒有用來隱藏 B 或其他題。已另案收起的客觀 C 不在練習池。'
 
 export const FIRST_PASS_TITLE_ZH = '在練題首輪分級'
 
@@ -70,7 +84,7 @@ export const FIRST_PASS_LABELS = {
   unable: '未能分級',
   reasons: '原因碼',
   reasonCounts: '原因碼次數',
-  knownPair: '已確認並已由另一變更收起的兩條（不在在練題）',
+  knownPair: '已確認並已收起、不在在練題的客觀 C 級題',
   inventoried: '既有客觀 C 清單，仍在練、本輪不收起',
   newlyFound: '今次新發現的客觀 C',
   none: '0 條',
@@ -78,6 +92,7 @@ export const FIRST_PASS_LABELS = {
 } as const
 
 export const KNOWN_CONFIRMED_C_ARCHIVE = 'data/questions/archive/objective-c-math-2026-11-27.json'
+export const CONFIRMED_C_ARCHIVE_2026_12_03 = 'data/questions/archive/objective-c-known-2026-12-03.json'
 export const KNOWN_CONFIRMED_C_WITHDRAW_REASON = 'DUPLICATE_STEM'
 
 export type FirstPassGrade = 'A' | 'B' | 'C'
@@ -286,16 +301,17 @@ export function buildFirstPassSummary(input: {
 
   const keyOf = (row: { subject: string; id: string }) => `${row.subject}\t${row.id}`
   const objectiveKeys = new Set(input.objectiveC.map(keyOf))
-  const known = new Set(KNOWN_CONFIRMED_C.map(keyOf))
-  for (const knownItem of KNOWN_CONFIRMED_C) {
+  const knownItems = confirmedWithdrawnC()
+  const known = new Set(knownItems.map(keyOf))
+  for (const knownItem of knownItems) {
     if (objectiveKeys.has(keyOf(knownItem))) {
       throw new Error(`known withdrawn C is still in the served objective-C list: ${knownItem.subject}/${knownItem.id}`)
     }
   }
-  if (input.knownWithdrawnConfirmed.length !== KNOWN_CONFIRMED_C.length) {
-    throw new Error('known withdrawn C pair is incomplete')
+  if (input.knownWithdrawnConfirmed.length !== knownItems.length) {
+    throw new Error('known withdrawn C list is incomplete')
   }
-  for (const knownItem of KNOWN_CONFIRMED_C) {
+  for (const knownItem of knownItems) {
     const row = input.knownWithdrawnConfirmed.find(
       (candidate) => candidate.id === knownItem.id && candidate.subject === knownItem.subject,
     )

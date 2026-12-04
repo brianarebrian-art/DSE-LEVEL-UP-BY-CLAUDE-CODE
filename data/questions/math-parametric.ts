@@ -1,4 +1,5 @@
 import type { Question } from './types'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 // ═══════════════════════════════════════════════════════════════════════════
 // MATH 拔尖 5★★ KILLER ENGINE (parametric)
@@ -286,4 +287,5 @@ function countNumbers(digits: number[], pred: (num: number, ds: number[]) => boo
      `Fix $B>0$, deduce the signs of $A,C$ from slope $-A/B$ and intercept $-C/B$, then do sign arithmetic ⇒ $${expr} ${ans}$.`]))
 })
 
+rewriteWpR1Bank(out)
 export const mathParametricQuestions: Question[] = out

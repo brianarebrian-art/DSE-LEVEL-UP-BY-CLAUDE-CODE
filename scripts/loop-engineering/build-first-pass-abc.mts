@@ -33,15 +33,18 @@ const withdrawn = JSON.parse(readFileSync('data/questions/withdrawn.json', 'utf8
   string,
   Record<string, { reason?: string }>
 >
-const archive = JSON.parse(readFileSync(firstPass.KNOWN_CONFIRMED_C_ARCHIVE, 'utf8')) as {
-  withdrawReason?: string
-  items: Array<{ id: string; subject: string; gradeReasons?: string[] }>
+const archiveKeys = new Set<string>()
+for (const file of [firstPass.KNOWN_CONFIRMED_C_ARCHIVE, firstPass.CONFIRMED_C_ARCHIVE_2026_12_03]) {
+  const archive = JSON.parse(readFileSync(file, 'utf8')) as {
+    withdrawReason?: string
+    items: Array<{ id: string; subject: string }>
+  }
+  if (archive.withdrawReason !== firstPass.KNOWN_CONFIRMED_C_WITHDRAW_REASON) {
+    throw new Error(`known C archive withdraw reason drifted: ${file}`)
+  }
+  for (const item of archive.items) archiveKeys.add(`${item.subject}\t${item.id}`)
 }
-if (archive.withdrawReason !== firstPass.KNOWN_CONFIRMED_C_WITHDRAW_REASON) {
-  throw new Error('known C archive withdraw reason drifted')
-}
-const archiveKeys = new Set(archive.items.map((item) => `${item.subject}\t${item.id}`))
-const knownWithdrawnConfirmed = firstPass.KNOWN_CONFIRMED_C.map((item) => {
+const knownWithdrawnConfirmed = firstPass.confirmedWithdrawnC().map((item) => {
   const entry = withdrawn[item.subject]?.[item.id]
   if (!entry || entry.reason !== firstPass.KNOWN_CONFIRMED_C_WITHDRAW_REASON) {
     throw new Error(`known C is not withdrawn as ${firstPass.KNOWN_CONFIRMED_C_WITHDRAW_REASON}: ${item.subject}/${item.id}`)

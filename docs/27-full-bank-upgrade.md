@@ -21,7 +21,7 @@
 
 1. 腳本：`scripts/qbank/pipeline/cursor-upgrade-full-bank.mts`（由正本載入；升級至 σ-lift≥0.4）  
 2. Overlay：`data/questions/overlays/<subject>.json`（同 id 覆蓋欄位）  
-3. 載入：[`data/questions/load.ts`](../data/questions/load.ts) `applyFullUpgradeOverlay`；可用 `skipUpgradeOverlay` 取基線  
+3. 載入：[`data/questions/load.ts`](../data/questions/load.ts) 仍保留 `applyFullUpgradeOverlay`。2026-12-03 起學生練習預設不套用。回滾與客觀證明傳 `{ skipUpgradeOverlay: false }`。省略或 `true` 是基線。  
 4. 證明：`scripts/qbank/pipeline/prove-plus10-objective.mts` + `df-proxy.mts`  
 5. Ledger／簽署：`full-upgrade-*.json`、`signoff-pack-full-upgrade-ids.json`
 

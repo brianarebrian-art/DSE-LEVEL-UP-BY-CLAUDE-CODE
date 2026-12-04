@@ -1,5 +1,6 @@
 import type { Question } from './types'
 import { createBank, qty, type TopicMeta, type FwMeta } from './_parametric'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 // ═══════════════════════════════════════════════════════════════════════════
 // biology-bank2.ts —— 生物參數化母模板・第二批（2026-09-03）
@@ -324,4 +325,5 @@ for (const side of [1, 2, 3, 4, 5, 6, 8, 10, 12]) {
      `Surface area = $6 \\times ${side}^2 = ${sa}$ and volume = $${side}^3 = ${vol}$, so the ratio is $${sa} \\div ${vol} = ${ratio}$. As the side grows, surface area rises with the SQUARE while volume rises with the CUBE, so the ratio FALLS. Cells cannot grow without limit precisely because materials enter and leave by diffusion across the surface: enlarge the volume and the surface can no longer keep up.`])
 }
 
+rewriteWpR1Bank(b.bank)
 export const biologyBank4Questions: Question[] = b.bank

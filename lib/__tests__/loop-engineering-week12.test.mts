@@ -31,10 +31,14 @@ import {
   moveToTwoPersonReview,
 } from '../loop-engineering/pipeline.ts'
 import {
+  BANK_DISCLOSURE_EN,
   BANK_DISCLOSURE_ZH,
+  DIFFICULTY_DISCLOSURE_EN,
+  DIFFICULTY_DISCLOSURE_ZH,
   DISCLOSURE_COPY,
   DISCLOSURE_FINALIZED_ON,
   DISCLOSURE_STATUS,
+  PREDICTION_DISCLOSURE_EN,
   PREDICTION_DISCLOSURE_ZH,
   PREVIEW_ITEM_LABEL_ZH,
   STUDENT_ANSWER_USE,
@@ -221,37 +225,55 @@ test('Loop 5 維持待批准，而且不改變原狀態', () => {
   assert.equal(record.loop5.state, 'blocked')
 })
 
-test('披露文案已定稿，仍未接上學生練習或成績頁', () => {
+test('披露文案已定稿，並已接上學生練習與成績頁', () => {
   assert.equal(DISCLOSURE_STATUS, 'final')
   assert.equal(DISCLOSURE_FINALIZED_ON, '2026-11-27')
   assert.match(PREDICTION_DISCLOSURE_ZH, /非官方平台估算/)
   assert.match(PREDICTION_DISCLOSURE_ZH, /同一個畫面/)
+  assert.match(PREDICTION_DISCLOSURE_EN, /unofficial estimate/)
+  assert.match(PREDICTION_DISCLOSURE_EN, /not a grade from the Hong Kong Examinations and Assessment Authority/)
   assert.match(BANK_DISCLOSURE_ZH, /自編/)
   assert.match(BANK_DISCLOSURE_ZH, /不是香港考試及評核局的試題/)
   assert.match(BANK_DISCLOSURE_ZH, /未經 HKDSE 學科教師審核/)
+  assert.match(BANK_DISCLOSURE_EN, /not been reviewed by an HKDSE subject teacher/)
+  assert.match(DIFFICULTY_DISCLOSURE_ZH, /不是已驗證的官方文憑試難度/)
+  assert.match(DIFFICULTY_DISCLOSURE_ZH, /百分之十/)
+  assert.match(DIFFICULTY_DISCLOSURE_EN, /not a verified official DSE level/)
+  assert.match(DIFFICULTY_DISCLOSURE_EN, /10% harder/)
   assert.equal(PREVIEW_ITEM_LABEL_ZH, '未經 HKDSE 學科教師審核')
   assert.equal(STUDENT_ANSWER_USE.calibration, false)
   assert.equal(STUDENT_ANSWER_USE.ai, false)
-  assert.equal(DISCLOSURE_COPY.predictionOnResultScreen.wiredToProductionUi, false)
-  assert.equal(DISCLOSURE_COPY.bankOrigin.wiredToProductionUi, false)
+  assert.equal(DISCLOSURE_COPY.predictionOnResultScreen.wiredToProductionUi, true)
+  assert.equal(DISCLOSURE_COPY.bankOrigin.wiredToProductionUi, true)
+  assert.equal(DISCLOSURE_COPY.difficultyNotVerifiedPlus10.wiredToProductionUi, true)
   assert.equal(DISCLOSURE_COPY.predictionOnResultScreen.textZh, PREDICTION_DISCLOSURE_ZH)
   assert.equal(DISCLOSURE_COPY.bankOrigin.textZh, BANK_DISCLOSURE_ZH)
   const page = readFileSync('docs/loop-engineering/disclosure-zh-hk.md', 'utf8')
   assert.ok(page.includes(PREDICTION_DISCLOSURE_ZH))
   assert.ok(page.includes(BANK_DISCLOSURE_ZH))
+  assert.ok(page.includes(DIFFICULTY_DISCLOSURE_ZH))
   assert.match(page, /練習開始畫面或成績頁/)
   assert.match(page, /ResultPageClient/)
   const preview = readFileSync('components/loop/LoopDisclosurePreview.tsx', 'utf8')
   assert.match(preview, /PREDICTION_DISCLOSURE_ZH/)
   assert.match(preview, /BANK_DISCLOSURE_ZH/)
   assert.doesNotMatch(preview, /非官方平台估算/)
-  const practice = readFileSync('app/practice/page.tsx', 'utf8')
-  const practiceShell = readFileSync('app/practice/PracticeShell.tsx', 'utf8')
-  const result = readFileSync('app/result/ResultPageClient.tsx', 'utf8')
-  for (const source of [practice, practiceShell, result]) {
-    assert.equal(source.includes('LoopDisclosurePreview'), false)
-    assert.equal(source.includes('loop-engineering/disclosure'), false)
-    assert.equal(source.includes('PREDICTION_DISCLOSURE_ZH'), false)
+  const notice = readFileSync('components/practice/StudentBankDisclosure.tsx', 'utf8')
+  assert.match(notice, /BANK_DISCLOSURE_ZH/)
+  assert.match(notice, /BANK_DISCLOSURE_EN/)
+  assert.match(notice, /DIFFICULTY_DISCLOSURE_ZH/)
+  assert.match(notice, /DIFFICULTY_DISCLOSURE_EN/)
+  assert.match(notice, /PREDICTION_DISCLOSURE_ZH/)
+  assert.match(notice, /PREDICTION_DISCLOSURE_EN/)
+  for (const file of [
+    'app/practice/PracticeShell.tsx',
+    'app/practice/PracticeSession.tsx',
+    'app/practice/LongPracticeSession.tsx',
+    'app/result/ResultPageClient.tsx',
+  ]) {
+    const source = readFileSync(file, 'utf8')
+    assert.match(source, /StudentBankDisclosure/)
+    assert.equal(source.includes('LoopDisclosurePreview'), false, file)
   }
 })
 

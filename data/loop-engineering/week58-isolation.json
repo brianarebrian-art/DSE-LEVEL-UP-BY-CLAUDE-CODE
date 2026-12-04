@@ -1,0 +1,18 @@
+{
+  "verifiedDsePlus10": false,
+  "practiceLoaderAppliesOverlayByDefault": false,
+  "overlayOptIn": "loadSubjectQuestions(subject, { skipUpgradeOverlay: false })",
+  "evidenceZh": "2026-12-03 起，loadSubjectQuestions 預設不套用全庫升級 overlay。overlay 檔仍在，明確傳入 skipUpgradeOverlay 為 false 才套用，作為回滾與客觀證明。loadBank、練習 catalog 與 check 使用預設載入，因此學生練習不再吃到該 overlay。第 5–8 星期 200 條草稿經 data/questions/math-week58-served.ts 進入數學 loader 與 barrel。",
+  "baselineAndOverlayIdSetsMatch": true,
+  "sampleSourceId": "math_long_b1_01",
+  "baselineContentSha256": "bb2379e6aaf0febf6ac11ca387da240e6e04f9f46222c90085baedac08bb4328",
+  "overlaidContentSha256": "8a8063ebcd750a85608c447909255ef4e77ede59751c5cf5a16b2714eb725933",
+  "week58DraftIdsInMathOverlay": 0,
+  "draftIdPrefix": "loop-w58-",
+  "draftCount": 200,
+  "draftStore": "data/loop-engineering/week58-drafts.json",
+  "servedAdapter": "data/questions/math-week58-served.ts",
+  "previewRoute": "/dev/loop-week58",
+  "productionPreviewRoute": "404 when VERCEL_ENV=production",
+  "studentPath": "loadSubjectQuestions / loadBank /api/practice/catalog"
+}

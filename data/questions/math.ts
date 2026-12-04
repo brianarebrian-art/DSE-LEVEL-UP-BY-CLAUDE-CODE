@@ -1,5 +1,6 @@
 import type { Question, Topic } from './types'
 import { mathBankTopics } from './math-bank'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 // ───────────────────────────────────────────────────────────────────────────
 // HKDSE Mathematics（必修部分）— 120-question bilingual bank.
@@ -642,6 +643,7 @@ export const mathQuestions: Question[] = [
   ...logQs, ...seqQs, ...pctQs, ...coordQs, ...ineqQs,
   ...circleQs, ...trig3dQs, ...pcQs, ...locusQs,
 ]
+rewriteWpR1Bank(mathQuestions)
 
 export const mathTopics: Topic[] = [
   { id: 'quadratic_equations', zh: '二次方程', en: 'Quadratic Equations', framework: '轉化思維', frameworkEn: 'Transformative Thinking', emoji: '🔄', count: 22 },

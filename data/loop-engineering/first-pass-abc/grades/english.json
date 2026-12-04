@@ -1485,17 +1485,6 @@
     "methodVersion": "first-pass-abc-v1"
   },
   {
-    "id": "en_gr_1",
-    "subject": "english",
-    "itemType": "mc",
-    "topic": "grammar",
-    "grade": "C",
-    "reasonCodes": [
-      "duplicate_stem"
-    ],
-    "methodVersion": "first-pass-abc-v1"
-  },
-  {
     "id": "en_gr_1_0_0",
     "subject": "english",
     "itemType": "mc",
@@ -1690,17 +1679,6 @@
     "grade": "B",
     "reasonCodes": [
       "pending_subject_baseline"
-    ],
-    "methodVersion": "first-pass-abc-v1"
-  },
-  {
-    "id": "en_gr_2",
-    "subject": "english",
-    "itemType": "mc",
-    "topic": "grammar",
-    "grade": "C",
-    "reasonCodes": [
-      "duplicate_stem"
     ],
     "methodVersion": "first-pass-abc-v1"
   },

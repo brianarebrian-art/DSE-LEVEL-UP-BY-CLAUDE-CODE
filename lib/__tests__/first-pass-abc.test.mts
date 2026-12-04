@@ -98,7 +98,7 @@ test('正式環境隱藏預覽，preview 不隱藏', () => {
   assert.match(read('package.json'), /"loop:first-pass-abc":/)
 })
 
-test('分級檔覆蓋彙總，而且沒有題幹欄位', () => {
+test('分級檔覆蓋彙總，而且沒有題幹欄位', async () => {
   const summary = JSON.parse(read('data/loop-engineering/first-pass-abc/summary.json'))
   const unable = JSON.parse(read('data/loop-engineering/first-pass-abc/unable.json'))
   const candidates = JSON.parse(read('data/loop-engineering/first-pass-abc/objective-c-candidates.json'))
@@ -111,8 +111,9 @@ test('分級檔覆蓋彙總，而且沒有題幹欄位', () => {
   assert.equal(summary.appliedToStudentPool, false)
   assert.equal(summary.disclaimerZh, FIRST_PASS_DISCLAIMER_ZH)
   assert.equal(summary.servedSet.definitionZh, SERVED_SET_DEFINITION_ZH)
-  assert.equal(summary.servedSet.itemCount, 26426)
-  assert.equal(summary.byGrade.A + summary.byGrade.B + summary.byGrade.C + summary.byGrade.unable, 26426)
+  const { TOTAL_QUESTIONS } = await import('../../data/questions/summary.generated.ts')
+  assert.equal(summary.servedSet.itemCount, TOTAL_QUESTIONS)
+  assert.equal(summary.byGrade.A + summary.byGrade.B + summary.byGrade.C + summary.byGrade.unable, TOTAL_QUESTIONS)
   assert.equal(unable.itemCount, summary.byGrade.unable)
   assert.equal(unable.items.length, summary.byGrade.unable)
 
@@ -171,7 +172,7 @@ test('分級檔覆蓋彙總，而且沒有題幹欄位', () => {
   assert.equal(JSON.stringify(candidates).includes('化簡'), false)
   assert.deepEqual(
     candidates.knownConfirmedWithdrawalPair.map((row: { id: string }) => row.id),
-    ['math_fl_ns04', 'mb_n1_5_2'],
+    ['zh_ch_106', 'zh_ch_110', 'zh_ch_112', 'zh_ch_120', 'en_gr_1', 'en_gr_2', 'math_fl_ns04', 'mb_n1_5_2'],
   )
 })
 
@@ -211,8 +212,12 @@ test('學生載入器仍送出未套用分級的題；已收起的兩條不在�
   const withdrawn = JSON.parse(read('data/questions/withdrawn.json')) as Record<string, Record<string, { reason?: string }>>
   assert.equal(withdrawn.math?.math_fl_ns04?.reason, 'DUPLICATE_STEM')
   assert.equal(withdrawn.math?.mb_n1_5_2?.reason, 'DUPLICATE_STEM')
-  assert.equal(withdrawn.english?.en_gr_1, undefined)
-  assert.equal(withdrawn.chinese?.zh_ch_106, undefined)
+  assert.equal(withdrawn.english?.en_gr_1?.reason, 'DUPLICATE_STEM')
+  assert.equal(withdrawn.english?.en_gr_2?.reason, 'DUPLICATE_STEM')
+  assert.equal(withdrawn.chinese?.zh_ch_106?.reason, 'DUPLICATE_STEM')
+  assert.equal(withdrawn.chinese?.zh_ch_110?.reason, 'DUPLICATE_STEM')
+  assert.equal(withdrawn.chinese?.zh_ch_112?.reason, 'DUPLICATE_STEM')
+  assert.equal(withdrawn.chinese?.zh_ch_120?.reason, 'DUPLICATE_STEM')
 
   const { loadSubjectQuestions } = await import('../../data/questions/load.ts')
   const math = await loadSubjectQuestions('math')
@@ -220,12 +225,14 @@ test('學生載入器仍送出未套用分級的題；已收起的兩條不在�
   assert.equal(mathIds.has('math_fl_ns04'), false)
   assert.equal(mathIds.has('mb_n1_5_2'), false)
   const graded = JSON.parse(read('data/loop-engineering/first-pass-abc/grades/math.json')) as Array<{ id: string; grade: string }>
-  const stillServedB = graded.find((row) => row.grade === 'B' && mathIds.has(row.id))
+  const stillServedB = graded.find((row) => row.grade === 'B' && mathIds.has(row.id) && !row.id.startsWith('loop-w58-'))
   assert.ok(stillServedB)
   const english = await loadSubjectQuestions('english')
-  assert.equal(english.some((item) => item.id === 'en_gr_1'), true)
+  assert.equal(english.some((item) => item.id === 'en_gr_1'), false)
+  assert.equal(english.some((item) => item.id === 'en_gr_3'), true)
   const chinese = await loadSubjectQuestions('chinese')
-  assert.equal(chinese.some((item) => item.id === 'zh_ch_106'), true)
+  assert.equal(chinese.some((item) => item.id === 'zh_ch_106'), false)
+  assert.equal(chinese.some((item) => item.id === 'zh_fc_1'), true)
 })
 
 test('預覽頁只顯示彙總與候選 id', () => {
