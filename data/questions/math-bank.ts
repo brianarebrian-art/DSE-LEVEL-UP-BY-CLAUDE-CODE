@@ -1,6 +1,7 @@
 import type { Topic } from './types'
 import { topicList } from './_builder'
 import type { Question, Difficulty } from './types'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 // ═══════════════════════════════════════════════════════════════════════════
 // MATH — PARAMETRIC BANK (correct-by-construction, all three tiers)
@@ -788,6 +789,7 @@ for (const insc of [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75]) {
      `The central angle is TWICE the inscribed angle on the same arc: $\\angle AOC = 2 \\times ${insc}^\\circ = ${2 * insc}^\\circ$. The same theorem explains why an angle in a semicircle is a right angle, the central angle there being $180^\\circ$, and why all inscribed angles on one arc are equal. Traps: $${insc}^\\circ$ assumes the angles are equal; $${Math.round(insc / 2)}^\\circ$ inverts the relationship; $${180 - insc}^\\circ$ misapplies the cyclic-quadrilateral theorem about supplementary opposite angles.`])
 }
 
+rewriteWpR1Bank(bank)
 export const mathBankQuestions: Question[] = bank
 
 // ── 課題登記（2026-07-28 稽核修正）──────────────────────────────────────────

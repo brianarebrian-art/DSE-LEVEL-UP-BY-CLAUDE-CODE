@@ -2,6 +2,7 @@ import type { Topic } from './types'
 import { topicList } from './_builder'
 import type { Question } from './types'
 import { createBank, n, round, gcd, type TopicMeta, type FwMeta } from './_parametric'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CHEMISTRY — PARAMETRIC BANK (Mode A, correct-by-construction, 3-tier)
@@ -979,6 +980,7 @@ for (const vol of [50, 100, 150, 200, 250]) {
   }
 }
 
+rewriteWpR1Bank(bank)
 export const chemistryBankQuestions: Question[] = bank
 
 // ── 課題登記（2026-07-28 稽核修正）──────────────────────────────────────────

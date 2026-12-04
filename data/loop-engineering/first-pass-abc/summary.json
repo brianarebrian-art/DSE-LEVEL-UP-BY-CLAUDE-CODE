@@ -13,8 +13,8 @@
     "definitionZh": "在練題是所有 isActive 科目經 loadSubjectQuestions 在伺服器路徑取出的題目：靜態題庫合併機器閘與實名批次，套用難度覆寫，不套用全庫升級 overlay（只在明確傳入 skipUpgradeOverlay 為 false 時回滾套用），再以 withoutWithheld 只留下 published。不讀雲端鏡像，不補雲端缺少的題，也不刪雲端多出的題。題數必須與 TOTAL_QUESTIONS 相同。"
   },
   "byGrade": {
-    "A": 291,
-    "B": 26329,
+    "A": 295,
+    "B": 26325,
     "C": 0,
     "unable": 0
   },
@@ -166,8 +166,8 @@
     {
       "subject": "math",
       "itemCount": 1831,
-      "A": 291,
-      "B": 1540,
+      "A": 295,
+      "B": 1536,
       "C": 0,
       "unable": 0
     },
@@ -222,8 +222,8 @@
   ],
   "reasonCounts": {
     "above_close_band_unverified": 25,
-    "below_typical_demand_proxy": 1515,
-    "close_to_typical_demand_proxy": 291,
+    "below_typical_demand_proxy": 1511,
+    "close_to_typical_demand_proxy": 295,
     "pending_subject_baseline": 24789
   },
   "objectiveC": {

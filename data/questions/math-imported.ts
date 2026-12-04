@@ -16,6 +16,7 @@
 // 的「沒有最大值」屬中文，另譯為 "No maximum value"。
 // 中文內容、選項次序、correctIndex 一律零改動（腳本內設逐欄斷言把關）。
 import type { Question } from './types'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 export const mathImportedQuestions: Question[] = [
   {
@@ -794,3 +795,4 @@ export const mathImportedQuestions: Question[] = [
     "marks": 1
   }
 ]
+rewriteWpR1Bank(mathImportedQuestions)
