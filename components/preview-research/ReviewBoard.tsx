@@ -46,17 +46,25 @@ export default function ReviewBoard({
 
   async function remove(id: string) {
     setNotice('')
-    const res = await fetch(`/api/dev/research/responses/${id}`, {
-      method: 'DELETE',
-      credentials: 'same-origin',
-    })
-    if (res.ok) {
+    try {
+      const res = await fetch(`/api/dev/research/responses/${id}`, {
+        method: 'DELETE',
+        credentials: 'same-origin',
+      })
+      if (!res.ok) {
+        setNotice(showCopy(COPY.deleteFailed, en))
+        return
+      }
       setPendingId(null)
+      if (focusId) {
+        router.push('/dev/research/review')
+        return
+      }
       setNotice(showCopy(COPY.deleted, en))
       router.refresh()
-      return
+    } catch {
+      setNotice(showCopy(COPY.deleteFailed, en))
     }
-    setNotice(showCopy(COPY.deleteFailed, en))
   }
 
   return (

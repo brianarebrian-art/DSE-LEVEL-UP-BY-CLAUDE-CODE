@@ -96,20 +96,24 @@ export function stripIdentity(value: unknown): unknown {
   return out
 }
 
+function normalizeNote(value: string): string {
+  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/[ \t]{2,}/g, ' ').trim()
+}
+
 function cleanNote(value: unknown): { ok: true; note?: string; redacted: boolean } | { ok: false; error: 'too_long' | 'invalid' } {
   if (value == null || value === '') return { ok: true, redacted: false }
   if (typeof value !== 'string') return { ok: false, error: 'invalid' }
-  const original = value
+  const baseline = normalizeNote(value)
   let text = value
     .replace(new RegExp(EMAIL.source, 'gi'), ' ')
     .replace(new RegExp(PHONE.source, 'g'), ' ')
     .replace(new RegExp(HKID.source, 'g'), ' ')
     .replace(new RegExp(NAME_PATTERN.source, 'gi'), ' ')
-  text = text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/[ \t]{2,}/g, ' ').trim()
+  text = normalizeNote(text)
   if ([...text].length > NOTE_MAX) return { ok: false, error: 'too_long' }
-  const changed = text !== original.trim()
-  if (!text || text.includes('@')) return { ok: true, redacted: changed || original.includes('@') }
-  return { ok: true, note: text, redacted: changed }
+  const redacted = text !== baseline
+  if (!text || text.includes('@')) return { ok: true, redacted: redacted || value.includes('@') }
+  return { ok: true, note: text, redacted }
 }
 
 /** Rebuild a stored row from the parser so an edited file cannot keep an email. */

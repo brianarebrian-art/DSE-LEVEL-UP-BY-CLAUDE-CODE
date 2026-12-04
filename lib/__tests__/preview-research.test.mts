@@ -76,6 +76,16 @@ test('parser keeps the fixed answers and drops identity', () => {
   assert.equal(JSON.stringify(parsed.value).includes('example-school'), false)
 })
 
+test('extra spaces are not reported as removed personal data', () => {
+  const spaced = validBody()
+  ;(spaced.answers as { note: string }).note = '流程  清楚'
+  const parsed = parsePreviewSubmission(spaced)
+  assert.equal(parsed.ok, true)
+  if (!parsed.ok) return
+  assert.equal(parsed.value.noteRedacted, false)
+  assert.equal(parsed.value.answers.note, '流程 清楚')
+})
+
 test('parser rejects a missing boundary, a bad score, and a long note', () => {
   assert.equal(parsePreviewSubmission({ ...validBody(), consent: false }).ok, false)
   assert.equal(parsePreviewSubmission({ ...validBody(), consentVersion: 'old' }).ok, false)
@@ -214,6 +224,9 @@ test('the preview stays off student navigation and off the live database', () =>
   assert.equal(/user_id\s+uuid/i.test(sql), false)
   assert.equal(/references\s+auth\.users/i.test(sql), false)
   assert.match(sql, new RegExp(CONSENT_VERSION.replace(/\./g, '\\.')))
+  const board = read('components/preview-research/ReviewBoard.tsx')
+  assert.match(board, /if \(focusId\) \{\s*router\.push\('\/dev\/research\/review'\)/)
+  assert.match(board, /catch \{/)
   assert.equal(apiRouteClass('/api/dev/research/responses'), 'report')
   assert.equal(apiRouteClass('/api/dev/research/responses/11111111-1111-4111-8111-111111111111'), 'report')
   for (const question of QUESTIONS) {
