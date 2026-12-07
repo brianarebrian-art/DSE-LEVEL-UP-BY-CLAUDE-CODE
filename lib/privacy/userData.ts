@@ -22,6 +22,13 @@ export const USER_SCOPED_TABLES = [
   'learning_progress',
   'practice_attempts',
   'auth_identity_map',
+  'mock_exam_students',
+  'mock_exam_purchases',
+  'mock_exam_attempts',
+  'mock_exam_student_question_history',
+  'mock_exam_topic_performance',
+  'mock_exam_email_logs',
+  'mock_exam_profiles',
 ] as const
 
 /**
@@ -48,5 +55,5 @@ export type UserScopedTable = (typeof USER_SCOPED_TABLES)[number]
 
 /** Column used to scope a user-owned row. New `profiles` uses `id` = auth.uid(). */
 export function userScopeKey(table: UserScopedTable): 'user_id' | 'id' {
-  return table === 'profiles' ? 'id' : 'user_id'
+  return table === 'profiles' || table === 'mock_exam_profiles' ? 'id' : 'user_id'
 }

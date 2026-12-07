@@ -27,6 +27,17 @@ test('exact byte limit still accepts a valid body; one byte over rejects', async
   assert.equal((await R.readJsonLimited(req(exact + ' '), 10)).status, 413)
 })
 
+test('raw body helper preserves signed bytes and enforces actual size ceiling', async () => {
+  const bytes = new Uint8Array([0x7b, 0x22, 0x78, 0x22, 0x3a, 0x31, 0x7d])
+  const raw = await R.readRawBodyLimited(new Request('http://x/webhook', { method: 'POST', body: bytes }), bytes.byteLength)
+  assert.equal(raw.ok, true)
+  if (raw.ok) assert.deepEqual(raw.value, bytes)
+
+  const oversized = await R.readRawBodyLimited(req('x'.repeat(101)), 100)
+  assert.equal(oversized.ok, false)
+  if (!oversized.ok) assert.equal(oversized.status, 413)
+})
+
 test('lying Content-Length understates size — actual bytes still enforce the ceiling', async () => {
   const big = JSON.stringify({ a: 'x'.repeat(200) })
   const r = await R.readJsonLimited(req(big, { 'content-length': '10' }), 100)

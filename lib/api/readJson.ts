@@ -20,6 +20,7 @@ export const BODY_LIMIT = {
 } as const
 
 export type ReadResult<T> = { ok: true; value: T } | { ok: false; status: 400 | 413; error: string }
+export type RawReadResult = { ok: true; value: Uint8Array } | { ok: false; status: 400 | 413; error: string }
 
 function concatChunks(chunks: Uint8Array[], total: number): Uint8Array {
   const out = new Uint8Array(total)
@@ -74,4 +75,35 @@ export async function readJsonLimited<T = unknown>(request: Request, maxBytes: n
   } catch {
     return { ok: false, status: 400, error: 'invalid JSON body' }
   }
+}
+
+/** Reads bounded raw bytes for signed webhook verification without parsing or normalizing JSON. */
+export async function readRawBodyLimited(request: Request, maxBytes: number): Promise<RawReadResult> {
+  const declared = Number(request.headers.get('content-length'))
+  if (Number.isFinite(declared) && declared > maxBytes) {
+    return { ok: false, status: 413, error: 'body too large' }
+  }
+  const body = request.body
+  if (!body) return { ok: true, value: new Uint8Array() }
+
+  const reader = body.getReader()
+  const chunks: Uint8Array[] = []
+  let total = 0
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      if (!value || value.byteLength === 0) continue
+      total += value.byteLength
+      if (total > maxBytes) {
+        await reader.cancel('body too large').catch(() => {})
+        return { ok: false, status: 413, error: 'body too large' }
+      }
+      chunks.push(value)
+    }
+  } catch {
+    await reader.cancel('unreadable body').catch(() => {})
+    return { ok: false, status: 400, error: 'unreadable body' }
+  }
+  return { ok: true, value: concatChunks(chunks, total) }
 }
