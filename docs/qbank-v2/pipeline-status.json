@@ -1,25 +1,25 @@
 {
   "schema_version": "qbank-v2-progress-summary",
-  "updated_at_utc": "2026-12-08T10:26:06Z",
+  "updated_at_utc": "2026-12-08T10:53:05Z",
   "stop_condition": "ALL 26,620 questions individually verified Grade A by independent non-author review (no 24h cap)",
   "totals": {
     "target_questions": 26620,
     "target_topics": 296,
-    "generated_questions": 360,
+    "generated_questions": 1575,
     "reviewed_questions": 360,
-    "grade_a_questions": 358,
-    "grade_b_questions": 2,
+    "grade_a_questions": 360,
+    "grade_b_questions": 0,
     "grade_c_questions": 0,
-    "topics_100pct_a": 3,
-    "topics_in_progress": 1,
-    "topics_pending": 292
+    "topics_100pct_a": 4,
+    "topics_in_progress": 20,
+    "topics_pending": 272
   },
   "by_subject": {
     "bafs": {
       "topics_total": 13,
       "topics_100pct_a": 0,
       "quota": 1168,
-      "generated": 0,
+      "generated": 795,
       "grade_a": 0,
       "grade_b": 0,
       "grade_c": 0
@@ -28,7 +28,7 @@
       "topics_total": 11,
       "topics_100pct_a": 0,
       "quota": 990,
-      "generated": 0,
+      "generated": 420,
       "grade_a": 0,
       "grade_b": 0,
       "grade_c": 0
@@ -179,11 +179,11 @@
     },
     "math": {
       "topics_total": 25,
-      "topics_100pct_a": 0,
+      "topics_100pct_a": 1,
       "quota": 2248,
       "generated": 90,
-      "grade_a": 88,
-      "grade_b": 2,
+      "grade_a": 90,
+      "grade_b": 0,
       "grade_c": 0
     },
     "music": {
