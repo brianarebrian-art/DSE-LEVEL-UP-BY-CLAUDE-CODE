@@ -1,6 +1,4 @@
 import { completeSeoMetadata } from '@/lib/seo'
-import { notFound } from 'next/navigation'
-import { getSubjectTopics } from '@/data/questions'
 import { CANTONESE_TOPICS, type CantoneseTopic } from '@/data/cantonese'
 import { SITE_ORIGIN } from '@/lib/site'
 import { JsonLd } from '@/components/Seo/JsonLd'
@@ -39,7 +37,7 @@ import CantoneseView from './CantoneseView'
 
 export const metadata = completeSeoMetadata({
   title: '新來港・香港日常廣東話 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  description: '為新來港學生整理香港日常廣東話的十六個生活情境，提供九十六句粵語、粵拼、普通話及英文對照、溝通目的與詞語表；這是獨立生活支援課程，不屬中國語文科或任何 DSE 考試科目，協助學生在校園與社區溝通時理解常用說法和文化提示。各場景均配有文化提示，讓學習者可按自己的日常需要選擇並反覆閱讀，再熟習實際用法。', // i18n-exempt: zh-Hant fixed search metadata
+  description: '為新來港學生整理香港日常廣東話的生活情境，提供常用粵語、粵拼、普通話及英文對照、溝通目的與詞語表；這是獨立生活支援課程，不屬中國語文科或任何 DSE 考試科目，協助學生在校園與社區溝通時理解常用說法和文化提示。各場景均配有文化提示，讓學習者可按自己的日常需要選擇並反覆閱讀，再熟習實際用法。可隨時選讀。', // i18n-exempt: zh-Hant fixed search metadata
 }, '/cantonese')
 
 /**
@@ -49,16 +47,7 @@ export const metadata = completeSeoMetadata({
 const TOPICS: CantoneseTopic[] = CANTONESE_TOPICS
 
 export default function CantonesePage() {
-  // 逐個對返真課題 —— 對唔上寧可 404，唔好留一堆死掣。
-  //
-  // ⚠️ 只查【有綁課題嗰批】。日常生活場景冇 topicId：中文科十九個課題冇一個
-  //    載得起佢哋，留空好過夾硬綁（見 data/cantonese.ts 檔頭）。漏咗
-  //    `t.topicId &&` 呢半，`live.has(undefined)` 一定係 false，成版會即刻
-  //    404 —— 由八個校園主題改成全日常主題嗰陣真係撞到。
-  const live = new Set(getSubjectTopics('chinese').map((t) => t.id))
-  const missing = TOPICS.filter((t) => t.topicId && !live.has(t.topicId))
-  if (missing.length) notFound()
-
+  // Independent language content remains readable regardless of bank connectivity.
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -70,7 +59,7 @@ export default function CantonesePage() {
         // 聲明咗 zh-HK，所以呢兩句寫中文先至同結構化資料自己講嘅嘢一致。
         name: '新來港・香港日常廣東話 — DSE Level Up', // i18n-exempt: JSON-LD，server-only，唔跟 client locale
         description:
-          '為新來港學生而設的獨立非正規生活支援課程，涵蓋十六個日常生活場景、九十六句及詞語表。與任何科目課程無關。', // i18n-exempt: 同上
+          '為新來港學生而設的獨立非正規生活支援課程，提供日常生活場景、實用表達及詞語表。與任何科目課程無關。', // i18n-exempt: 同上
         learningResourceType: 'Supplementary reference',
         educationalLevel: 'Hong Kong Diploma of Secondary Education (HKDSE)',
         teaches: TOPICS.map((t) => t.zh),

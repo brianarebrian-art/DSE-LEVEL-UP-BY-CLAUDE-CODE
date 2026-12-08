@@ -3,7 +3,9 @@
 import Link from 'next/link'
 import { ArrowRight, ChevronDown, PenLine, BookOpenCheck, FileText, Search, Sparkles } from 'lucide-react'
 import { getActiveSubjects, type SubjectMeta } from '@/data/subjects'
-import type { Topic } from '@/data/questions'
+import { useMemo } from 'react'
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import { inventoryTopics, subjectInventory, inventoryStatus, type TopicLabel } from '../liveInventory'
 import { useLocale } from '@/lib/i18n'
 import { SESSION_SIZE, sessionMinutes } from '@/lib/entitlements'
 import ElectiveSelector from '@/components/ElectiveSelector'
@@ -12,23 +14,14 @@ import SubjectProgressPanel, { evidenceLine, useSubjectTopicTally } from '@/comp
 import { topicEvidence } from '@/lib/topicEvidence'
 import { isMCExamFormat, PAPER_STRUCTURE, QUESTION_KIND_LABELS } from '@/data/dse-paper-formats'
 import { notPractisedSentence } from '@/lib/notPractisedHere'
-import { subjectFaq } from '@/lib/faq'
+import { subjectGeneralFaq } from '../seoCopy'
 
-export default function SubjectDetailView({
-  meta,
-  questionsCount,
-  writtenCount,
-  typeCounts,
-  topics,
-}: {
-  meta: SubjectMeta
-  questionsCount: number
-  /** 現有題數，按題庫只分得出的三類：選擇題、短答題（text）、長題（long）。 */
-  typeCounts: { mc: number; text: number; long: number }
-  /** 書寫題（text／long）條數。0 亦照樣顯示入口 —— 見下方長題目卡的註釋。 */
-  writtenCount: number
-  topics: Topic[]
-}) {
+export default function SubjectDetailView({ meta, topicLabels }: { meta: SubjectMeta; topicLabels: TopicLabel[] }) {
+  const counts = useLiveBankCounts()
+  const inventory = subjectInventory(counts, meta.id)
+  const topics = useMemo(() => inventoryTopics(topicLabels, counts, meta.id) ?? [], [topicLabels, counts, meta.id])
+  const writtenCount = inventory?.written ?? null
+  const typeCounts = inventory === null ? null : { mc: inventory.mc, text: inventory.text, long: inventory.long }
   const { t, locale } = useLocale()
   const sd = t.subjectDetail
   const en = locale === 'en'
@@ -38,36 +31,12 @@ export default function SubjectDetailView({
   // 同實用寫作四個係空嘅 —— 下面啲 chip 本來就已經隔走佢哋（mcCount > 0），
   // 於是頁面一邊寫住「涵蓋全部 18 大課題」，一邊只顯示 14 個入口。
   // 數字由實際有題嘅課題計出，往後補題或加課題都唔使記得返嚟改。
-  const coveredTopics = topics.filter((t) => (t.mcCount ?? t.count) > 0 || (t.writtenCount ?? 0) > 0).length
+  const coveredTopics = topics.filter((t) => (t.mcCount ?? 0) > 0).length
   const name = en ? meta.nameEn : meta.name
   const short = en ? meta.shortEn : meta.short
   const description = en ? meta.descriptionEn : meta.description
   // 本科逐課題的本機統計（LOOP 32）。hook 必須在任何提早 return 之前呼叫。
   const tally = useSubjectTopicTally(meta.id)
-
-  // Subject exists but has no live content yet → coming soon view.
-  if (!meta.isActive || questionsCount === 0) {
-    return (
-      <div className="min-h-screen px-4 py-20 bg-surface text-ink-soft">
- <div className="max-w-xl mx-auto text-center">
- <p className="mb-3 text-sm font-medium uppercase tracking-wide text-ink-muted">{short}</p>
- <h1 className="text-3xl font-medium mb-3 text-ink">{name}</h1>
- <p className="text-ink-muted mb-2">{description}</p>
- <div className="inline-flex items-center gap-2 text-sm text-gold bg-surface-sunken border border-gold/20 rounded-full px-4 py-2 mt-4">
-            {sd.launchPrefix}{meta.launchDate ?? sd.launchTBA}
-          </div>
- <div className="mt-8">
- <Link
-              href="/subjects"
-              className="inline-flex items-center gap-2 bg-surface-raised hover:bg-surface-sunken border border-line-strong text-ink-soft px-5 py-3 rounded-xl transition-colors text-sm"
-            >
-              ← {sd.backToSubjects}
-            </Link>
- </div>
- </div>
- </div>
-    )
-  }
 
   // ⚠️ 2026-09-09 修正。原本寫 `const totalMarks = questionsCount` ——
   // questionsCount 係【成個科目題庫】嘅題數，唔係一節嘅題數。
@@ -79,18 +48,16 @@ export default function SubjectDetailView({
   const examHasMC = isMCExamFormat(meta.id)
   // Founders' reply 22a (audit #10): say which exam parts this site cannot practise.
   const notPractised = notPractisedSentence(meta.id, en)
-  const faq = subjectFaq(
-    { id: meta.id, name: meta.name, nameEn: meta.nameEn, mc: typeCounts.mc, written: writtenCount, topics },
-    en,
-  )
+  const faq = inventory === null ? subjectGeneralFaq(en) : [{ q: en ? `How many ${name} practice questions are there?` : `${name}有幾多條練習題？`, a: en ? `The live published bank has ${inventory.total} questions: ${inventory.mc} multiple-choice and ${inventory.written} written. Written answers are self-assessed. Session size is limited by the available questions.` : `即時公開題庫現有 ${inventory.total} 題：${inventory.mc} 條選擇題同 ${inventory.written} 條書寫題。書寫題由你自己評分；每節題數不會超過可用題目。` }, ...subjectGeneralFaq(en)]
   const structure = PAPER_STRUCTURE[meta.id]
   // 2026-09-29：此卡開始的是選擇題練習，所以只計選擇題。原本用全科總數（連書寫題），
   // 令數學科頁寫 1,624 題而科目總覽寫 1,594 條 MC，兩頁數字對不上。
-  const sessionQuestions = Math.min(SESSION_SIZE, typeCounts.mc)
+  const sessionQuestions = typeCounts === null ? null : Math.min(SESSION_SIZE, typeCounts.mc)
   const totalMarks = sessionQuestions
   // 每題約 1.5 分鐘，與首頁快速開始同一來源（lib/entitlements.ts 的 sessionMinutes）。
-  const estimatedMinutes = sessionMinutes(sessionQuestions)
+  const estimatedMinutes = sessionQuestions === null ? null : sessionMinutes(sessionQuestions)
   const activeShortNames = getActiveSubjects()
+    .filter((s) => counts !== null && (subjectInventory(counts, s.id)?.total ?? 0) > 0)
     .map((s) => (en ? s.shortEn : s.short))
     .join(en ? ', ' : '、')
 
@@ -115,10 +82,10 @@ export default function SubjectDetailView({
           </p>
  )}
  <p className="text-ink-muted text-sm">
-          {typeCounts.mc.toLocaleString()}{sd.quickDescA}{coveredTopics}
-          {examHasMC ? sd.quickDescB : (en ? ' topics · instant check · concept warm-up only' : ' 大課題 · 即時批改 · 只係概念熱身')}
+          {typeCounts === null ? inventoryStatus(en) : <>{typeCounts.mc.toLocaleString()}{sd.quickDescA}{coveredTopics}</>}
+          {typeCounts !== null && (examHasMC ? sd.quickDescB : (en ? ' topics · instant check · concept warm-up only' : ' 大課題 · 即時批改 · 只係概念熱身'))}
         </p>
- <div className="flex gap-3 mt-2 text-xs text-ink-muted flex-wrap">
+ {sessionQuestions !== null && sessionQuestions > 0 && <div className="flex gap-3 mt-2 text-xs text-ink-muted flex-wrap">
  <span>{sd.minutesAbout}{estimatedMinutes}{sd.minutesUnit}</span>
  <span>·</span>
           {examHasMC ? (
@@ -128,9 +95,9 @@ export default function SubjectDetailView({
  )}
  <span>·</span>
  <span>{sd.fullMarksA}{totalMarks}{sd.fullMarksB}</span>
+ </div>}
  </div>
- </div>
-      {(
+      {typeCounts !== null && typeCounts.mc > 0 && (
         <Link
           href={`/practice?subject=${meta.id}`}
           className={`shrink-0 inline-flex min-h-12 items-center gap-2 font-medium px-6 py-3 rounded-xl transition-[colors,transform] duration-100 active:scale-[0.97] ${examHasMC ? 'bg-accent-strong hover:bg-accent-hover text-on-accent' : 'bg-surface-raised hover:bg-surface-sunken border border-line-strong text-ink-soft'}`}
@@ -152,7 +119,7 @@ export default function SubjectDetailView({
     <Link
       href={`/practice?subject=${meta.id}&mode=long`}
       className={`group border rounded-2xl p-5 mb-4 flex items-center justify-between gap-4 transition-colors ${
- writtenCount > 0
+ (writtenCount !== null && writtenCount > 0)
  ? 'bg-accent/[0.06] hover:bg-accent/[0.10] border-accent/25 hover:border-accent/40'
  : 'bg-ink/[0.03] hover:bg-ink/[0.05] border-ink/10 hover:border-ink/20'
  }`}
@@ -160,12 +127,12 @@ export default function SubjectDetailView({
  <div className="flex items-center gap-3">
  <FileText
           size={20}
-          className={`shrink-0 ${writtenCount > 0 ? 'text-accent' : 'text-ink-muted'}`}
+          className={`shrink-0 ${(writtenCount !== null && writtenCount > 0) ? 'text-accent' : 'text-ink-muted'}`}
  />
  <div>
  <div className="font-medium text-ink">
             {en ? 'Written Paper · Long Questions' : '書寫卷・長題目'}
-            {writtenCount > 0 && (
+            {(writtenCount !== null && writtenCount > 0) && (
  <span className="ml-2 text-xs font-normal text-ink-muted">
                 {writtenCount}
                 {en ? ' available' : ' 題'}
@@ -173,10 +140,12 @@ export default function SubjectDetailView({
  )}
  </div>
  <p className="text-xs text-ink-muted mt-0.5 leading-relaxed">
-            {writtenCount > 0
+            {(writtenCount !== null && writtenCount > 0)
  ? en
  ? 'Write your own answer, then self-assess against the reference answer and marking scheme. Never machine-marked.'
  : '自己寫答案，交卷後對照參考答案同評分準則自評。機器永不批改。'
+ : writtenCount === null
+ ? inventoryStatus(en)
  : en
  ? 'Coming soon — no written questions for this subject yet.'
  : '準備中 —— 呢科暫時未有長題目。'}
@@ -186,7 +155,7 @@ export default function SubjectDetailView({
  <ArrowRight
         size={16}
         className={`shrink-0 group-hover:translate-x-0.5 transition-transform ${
- writtenCount > 0 ? 'text-accent' : 'text-ink-muted'
+ (writtenCount !== null && writtenCount > 0) ? 'text-accent' : 'text-ink-muted'
  }`}
  />
  </Link>
@@ -216,6 +185,7 @@ export default function SubjectDetailView({
             {name}
           </h1>
  <p className="text-ink-muted text-lg">{description}</p>
+          <p className="mt-2 text-sm text-ink-muted" role="status">{inventory === null ? inventoryStatus(en) : (en ? `Live published bank: ${inventory.total} questions · ${inventory.mc} MC · ${inventory.written} written` : `即時公開題庫：${inventory.total} 題 · MC ${inventory.mc} · 書寫 ${inventory.written}`)}</p>
           {notPractised && (
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">{notPractised}</p>
  )}
@@ -258,8 +228,8 @@ export default function SubjectDetailView({
  <div className="font-medium text-ink">{en ? 'Paper 1 · Reading Passages' : '卷一・閱讀理解篇章'}</div>
  <p className="text-xs text-ink-muted mt-0.5">
                   {en
-                    ? '3 original parallel passages (Dramatic Irony · Attitude · Metaphor) + 12 questions.'
-                    : '3 篇原創平行篇章（戲劇性反諷・態度・比喻）+ 12 道題。'}
+                    ? 'Original parallel reading passages with practice questions.'
+                    : '原創平行閱讀篇章與練習題。'}
                 </p>
  </div>
  </div>
@@ -325,7 +295,8 @@ export default function SubjectDetailView({
  </summary>
  <div className="px-5 pb-5">
  <div className="flex flex-wrap gap-2">
-              {([
+              {typeCounts === null && <p role="status">{inventoryStatus(en)}</p>}
+              {typeCounts !== null && ([
                 ['mc', en ? 'Multiple-choice' : '選擇題', typeCounts.mc],
                 ['text', en ? 'Short answer' : '短答題', typeCounts.text],
                 ['long', en ? 'Long questions' : '長題', typeCounts.long],
@@ -341,6 +312,7 @@ export default function SubjectDetailView({
  </span>
  ))}
  </div>
+ {inventory !== null && <p className="mt-3 text-sm text-ink-muted">{en ? `Foundation ${inventory.easy} · standard ${inventory.medium} · stretch ${inventory.hard}` : `補底 ${inventory.easy} · 普通 ${inventory.medium} · 拔尖 ${inventory.hard}`}</p>}
  <ul className="mt-4 divide-y divide-line text-sm">
               {structure.sections.map((sec, i) => {
                 const strandName = sec.strand
@@ -407,6 +379,7 @@ export default function SubjectDetailView({
             會完全冇入口 —— 中文科四個寫作課題入庫 46 條之後即時發生：
             四個課題各 10 條，練習頁 URL 亦服務得到，但科目頁一個都撳唔到。 */}
         <div className="grid sm:grid-cols-2 gap-3 mb-12">
+          {inventory === null && <p role="status">{inventoryStatus(en)}</p>}
           {topics.filter((t) => (t.mcCount ?? t.count) > 0 || (t.writtenCount ?? 0) > 0).map((topic) => {
             const mc = topic.mcCount ?? topic.count
             const written = topic.writtenCount ?? 0
@@ -432,7 +405,7 @@ export default function SubjectDetailView({
  </div>
  <div className="text-xs text-ink-muted">
                     {sd.topicFwPrefix}{en ? (topic.frameworkEn ?? topic.framework) : topic.framework}{sd.topicCountA}
-                    {writtenOnly ? `${written}${sd.topicWrittenCountB}` : `${topic.count}${sd.topicCountB}`}
+                    {writtenOnly ? `${written}${sd.topicWrittenCountB}` : `${mc}${sd.topicCountB}`}
                   </div>
                   {/* 本機答對率及題數（LOOP 32）。題數未夠只講題數，永不寫「已掌握」。 */}
                   {tally && tally[topic.id]?.total > 0 && (
@@ -474,7 +447,7 @@ export default function SubjectDetailView({
         <div className="bg-surface-sunken border border-line rounded-2xl p-5 flex items-center justify-between">
  <div>
  <div className="font-medium text-sm mb-0.5 text-ink">{sd.crossTitle}</div>
- <div className="text-xs text-ink-muted">{activeShortNames}{sd.crossLiveSuffix}</div>
+ <div className="text-xs text-ink-muted">{counts === null ? (en ? 'Browse subject pages' : '瀏覽科目頁') : <>{activeShortNames}{sd.crossLiveSuffix}</>}</div>
  </div>
  <Link
             href="/subjects"

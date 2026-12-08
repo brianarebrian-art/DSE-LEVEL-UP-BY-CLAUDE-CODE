@@ -83,15 +83,14 @@ test('pending review is exactly the class C list the positional check could not 
   assert.equal(CONTENT_STATS.pendingReview, want.length)
 })
 
-test('transparency shows the breakdown from the same source, passed from the server', () => {
+test('transparency shows only the live published total and omits unavailable status totals', () => {
   const page = read('app/transparency/page.tsx')
-  assert.match(page, /import \{ CONTENT_STATS \} from '@\/data\/questions\/summary\.generated'/)
-  assert.match(page, /content=\{CONTENT_STATS\}/)
+  assert.doesNotMatch(page, /CONTENT_STATS|content=|repairStats\(/)
   const client = read('app/transparency/TransparencyClient.tsx')
-  assert.doesNotMatch(client, /from '@\/data\/questions\/summary\.generated'/, 'the client gets numbers only, not the topic lists')
-  for (const k of ['published', 'withdrawn', 'withheldTopic', 'pendingReview', 'machineRestored', 'totalAuthored']) {
-    assert.match(client, new RegExp(`n\\(content\\.${k}\\)`), k)
-  }
+  assert.match(client, /import \{ useLiveBankCounts \} from '@\/lib\/counts\/useLiveBankCounts'/)
+  assert.match(client, /const total = counts === null \? '—' : counts\.total\.toLocaleString\(\)/)
+  assert.doesNotMatch(client, /summary\.generated|content\.|stats\.|WITHDRAWN_COUNT/)
+  assert.match(client, /Current withdrawn, held-topic, pending-review and program-recomputed totals are not available/)
   const visible = client.replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
   assert.doesNotMatch(visible, /照常出題|stay in practice until/, 'old copy said unclear questions stayed live')
 })

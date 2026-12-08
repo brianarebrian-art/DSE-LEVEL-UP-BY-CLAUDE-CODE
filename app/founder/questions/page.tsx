@@ -22,7 +22,7 @@ export default async function FounderQuestionsPage({
   const page = Number(typeof sp.page === 'string' ? sp.page : '1') || 1
   const sort = (typeof sp.sort === 'string' ? sp.sort : 'id') as 'id' | 'topic' | 'difficulty'
 
-  const data = listFounderQuestions({ q, subject, difficulty, page, sort, pageSize: 50 })
+  const data = await listFounderQuestions({ q, subject, difficulty, page, sort, pageSize: 50 })
 
   return (
     <ModuleFrame

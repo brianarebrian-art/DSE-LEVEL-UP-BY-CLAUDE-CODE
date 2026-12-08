@@ -2,8 +2,7 @@ import { PageBreadcrumb } from '@/components/Seo/SeoNavigation'
 import { completeSeoMetadata } from '@/lib/seo'
 import ArticleJsonLd from '@/components/Seo/ArticleJsonLd'
 import TransparencyClient from './TransparencyClient'
-import { repairStats, recentWithdrawals } from '@/data/questions/repair-stats'
-import { CONTENT_STATS } from '@/data/questions/summary.generated'
+import { recentWithdrawals } from '@/data/questions/repair-stats'
 
 // 2026-08-21：本版原本淨係一個 client component，冇自己嘅 metadata，所以喺搜尋
 // 結果同社交預覽入面同全站其他頁共用同一個泛用標題。老師／家長好多時就係由
@@ -20,8 +19,8 @@ export default function Page() {
   return (
     <>
       <PageBreadcrumb path="/transparency" title={String(metadata.title).replace(/\s*\|\s*DSE Level Up$/, '')} />
-      {/* 修復數字在 server 計算，只把數字傳到瀏覽器（data/questions/repair-stats.ts）。 */}
-      <TransparencyClient stats={repairStats()} content={CONTENT_STATS} withdrawals={recentWithdrawals()} />
+      {/* Dated withdrawal records are not current inventory totals. */}
+      <TransparencyClient withdrawals={recentWithdrawals()} />
       {/* Article 結構化資料 ＋ 頁底可見日期（日期由 lib/articleDates.ts 讀） */}
       <ArticleJsonLd route="/transparency" meta={metadata} visibleHeadline="透明度報告" />{/* i18n-exempt: zh-Hant visible H1 parity */}
     </>

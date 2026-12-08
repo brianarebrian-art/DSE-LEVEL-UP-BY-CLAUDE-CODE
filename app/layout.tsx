@@ -31,14 +31,7 @@ const noto = Noto_Sans_TC({
 // （public/robots.txt 為靜態檔，無法匯入，由 lib/__tests__/site-origin.test.mts 核對。）
 import { SITE_ORIGIN as SITE_URL, OFFICIAL_SOCIAL } from '@/lib/site'
 
-// 題數由真題庫衍生，唔手寫 —— 手寫嗰個版本喺呢度漂咗兩個星期（26,204 vs 27,321）。
-// `summary.generated.ts` 淨係數字同課題名（gzip 12KB），唔會拉題庫入 bundle；
-// 呢個檔本身就係為咗呢件事而存在（見該檔檔頭）。
-// 迴歸鎖：lib/__tests__/claim-parity.test.mts
-import { TOTAL_QUESTIONS } from '@/data/questions/summary.generated'
-import { getActiveSubjects } from '@/data/subjects'
-// 科目數目由科目表計算（UX 循環 LOOP 11），不在各處寫死「25」。
-const SUBJECT_COUNT = getActiveSubjects().length
+// Cached metadata deliberately omits volatile question-bank inventory.
 
 // 首頁及搜尋結果顯示的標題。創辦人 2026-10-09 指示改為三段，加入「DSE 溫習平台」。
 // Homepage route metadata is defined in app/page.tsx; this is the layout fallback.
@@ -76,7 +69,7 @@ export const metadata: Metadata = {
     locale: 'zh_HK',
     url: SITE_URL,
     title: SITE_TITLE, // i18n-exempt: 靜態 SEO OG title
-    description: `免費 DSE 練習平台，涵蓋 ${SUBJECT_COUNT} 科獨立改寫試題。選擇題只練判斷，唔等於成卷掌握。`, // i18n-exempt: 靜態 SEO OG description
+    description: '免費 DSE 練習平台，提供獨立改寫試題。選擇題只練判斷，唔等於成卷掌握。', // i18n-exempt: 靜態 SEO OG description
     // 刻意不在此宣告 images —— `app/opengraph-image.tsx` 屬 Next.js 檔案約定，
     // 建置時會自動注入 og:image / twitter:image（連 width／height／type）。
     // 兩邊都寫會產生重複標籤。
@@ -84,7 +77,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: SITE_TITLE, // i18n-exempt: 靜態 SEO Twitter title
-    description: `免費 DSE 練習平台，涵蓋 ${SUBJECT_COUNT} 科獨立改寫試題。`, // i18n-exempt: 靜態 SEO Twitter description
+    description: '免費 DSE 練習平台，提供獨立改寫試題。', // i18n-exempt: 靜態 SEO Twitter description
   },
 }
 
@@ -94,13 +87,6 @@ export const metadata: Metadata = {
 // 誠實紅線：`description` 只寫查證得到的事實，且明文載明與 HKEAA 無從屬關係
 // —— 與頁尾免責聲明、/llms.txt 三處一致。
 //
-// ⚠️ 2026-09-19：呢個數原本手寫死喺下面段 description，而真題庫一路行前咗
-// 一千幾百條，漂咗兩個星期都冇人知。上一版呢句註釋仲自己寫住「實測」加一個
-// 數字 —— 一句【自稱已核實】嘅聲稱本身過咗期，比冇日期更差（§16.D 同一個病）。
-// 改為由 TOTAL_QUESTIONS 衍生：手寫一次就會漂一次，衍生先至永遠對得返。
-//
-// 呢度【刻意唔重述嗰個舊數字】。claim-parity 連註釋一齊掃（原本個 bug 有一半
-// 就係喺註釋度），所以喺註釋寫返個過時數字，一樣會紅 —— 而咁樣係啱嘅。
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -139,7 +125,7 @@ const jsonLd = {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'HKD' },
       audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
       description:
-        `Free HKDSE revision platform with ${TOTAL_QUESTIONS.toLocaleString('en-US')} independently rewritten questions across ${SUBJECT_COUNT} subjects, printable paper-based mock sets, and accessibility features for students with SEN. Questions are original rewrites, not reproductions of HKEAA past papers.`,
+        'Free HKDSE revision platform with independently rewritten questions, printable paper-based mock sets, and accessibility features for students with SEN. Questions are original rewrites, not reproductions of HKEAA past papers.',
     },
   ],
 }

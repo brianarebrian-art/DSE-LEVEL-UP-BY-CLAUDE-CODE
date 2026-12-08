@@ -4,6 +4,7 @@ import { loadBank } from '@/lib/practice/bankCache'
 import { buildTopicNote } from '@/lib/notes/notes'
 import { noteCount } from '@/lib/practice/noteCount'
 import { SUBJECT_TOPICS } from '@/data/questions/summary.generated'
+import { readLiveBankCounts } from '@/lib/counts/server'
 import type { ReverseLogEntry } from '@/lib/reverseLog'
 import type { TopicStatEntry } from '@/lib/topicStats'
 
@@ -38,9 +39,14 @@ export async function POST(request: Request) {
   }
 
   const topic = (SUBJECT_TOPICS[subjectId] ?? []).find((t) => t.id === topicId)
-  if (!topic) return NextResponse.json({ error: 'unknown_topic' }, { status: 404 })
+  const counts = await readLiveBankCounts().catch(() => null)
+  if (!counts) {
+    return NextResponse.json({ error: 'bank_counts_unavailable' }, { status: 503, headers: { 'cache-control': 'no-store' } })
+  }
+  const topicCounts = counts.subjects[subjectId]?.topics[topicId]
+  if (!topicCounts) return NextResponse.json({ error: 'unknown_topic' }, { status: 404, headers: { 'cache-control': 'no-store' } })
 
-  const mistakes = normalizeMistakes(read.value?.mistakes, topicId, topic.zh)
+  const mistakes = normalizeMistakes(read.value?.mistakes, topicId, topic?.zh ?? topicId)
   const attempted = noteCount(read.value?.attempted)
   const wrong = noteCount(read.value?.wrong)
   const stat =
@@ -49,7 +55,9 @@ export async function POST(request: Request) {
       : ({ subjectId, topic: topicId, total: attempted, wrong: wrong ?? 0 } as TopicStatEntry)
 
   const bank = await loadBank(subjectId)
-  const note = buildTopicNote(topic.id, topic.zh, topic.emoji, bank, mistakes, stat)
+  const note = buildTopicNote(topicId, topic?.zh ?? topicId, topic?.emoji ?? '', bank, mistakes, stat)
+  note.total = topicCounts.total
+  note.difficulty = { easy: topicCounts.easy, medium: topicCounts.medium, hard: topicCounts.hard }
   return NextResponse.json({ note }, { headers: { 'cache-control': 'no-store' } })
 }
 

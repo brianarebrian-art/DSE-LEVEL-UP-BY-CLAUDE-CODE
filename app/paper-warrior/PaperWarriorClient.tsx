@@ -7,11 +7,9 @@ import { useLocale } from '@/lib/i18n'
 import { paperText } from '@/lib/localePreference'
 import MathText from '@/components/MathText'
 import { subjects } from '@/data/subjects'
-// 課題清單同「有冇書寫題」→ summary.generated（靜態）。
-// 出卷要嘅真題目 → load.ts 逐科 lazy loader，撳「生成試卷」先落嗰一科。
-// 兩者都唔行 barrel：barrel 靜態 import 齊 25 科，喺呢個 client 檔會將
-// 全部題庫 build 入瀏覽器 —— 為咗一份試卷落 25 科（2026-09-05 實測）。
-import { SUBJECT_SUMMARY, SUBJECT_TOPICS } from '@/data/questions/summary.generated'
+// Static metadata supplies names only; inventory comes from the live API.
+import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 import type { PublicPaperMc, PublicWritten } from '@/lib/practice/publicQuestion'
 import QRCode from '@/components/QRCode'
 import {
@@ -42,6 +40,7 @@ export default function PaperWarriorClient() {
   const en = locale === 'en'
   const tr = (zh: string, e: string) => (en ? e : zh)
 
+  const liveCounts = useLiveBankCounts()
  const [subject, setSubject] = useState(activeSubjects[0]?.id ?? 'math')
  const [topic, setTopic] = useState('')
  const [size, setSize] = useState<number>(20)
@@ -51,23 +50,17 @@ export default function PaperWarriorClient() {
  const [revealCode, setRevealCode] = useState(false)
  const [buildError, setBuildError] = useState(false)
 
-  // 乙部只喺真係有書寫題嘅科目出現（現時只有中文科 26 條 long）。
-  // 冇題就連個控制項都唔顯示 —— 好過畀人揀完先話「呢科冇」。
-  const subjectHasWritten = useMemo(() => {
-    try {
-      return (SUBJECT_SUMMARY[subject]?.written ?? 0) > 0
-    } catch {
-      return false
-    }
-  }, [subject])
+  const subjectCounts = liveCounts?.subjects[subject]
+  const subjectHasWritten = subjectCounts !== undefined && subjectCounts.written > 0
 
   const topics = useMemo(() => {
-    try {
-      return SUBJECT_TOPICS[subject] ?? []
-    } catch {
-      return []
-    }
-  }, [subject])
+    const labels = TOPIC_LABELS[subject] ?? []
+    if (!liveCounts) return labels.map((t) => ({ ...t, liveCount: null }))
+    return Object.entries(subjectCounts?.topics ?? {}).map(([id, counts]) => {
+      const label = labels.find((t) => t.id === id)
+      return { id, zh: label?.zh ?? id, en: label?.en ?? id, liveCount: counts.total }
+    })
+  }, [subject, subjectCounts, liveCounts])
 
   const [busy, setBusy] = useState(false)
   const requestSeq = useRef(0)
@@ -162,13 +155,18 @@ export default function PaperWarriorClient() {
  <option value="">{tr('全部課題', 'All topics')}</option>
                 {topics.map((t) => (
  <option key={t.id} value={t.id}>
-                    {en ? (t.en ?? t.zh) : t.zh}（{t.count}）
+                    {en ? (t.en ?? t.zh) : t.zh}（{t.liveCount ?? '—'}）
                   </option>
  ))}
  </select>
  </label>
  </div>
 
+          {!liveCounts && (
+            <p className="mt-3 text-xs text-ink-muted" role="status">
+              {tr('即時題數暫未取得；書寫題選項會在確認供應後顯示。', 'Live counts are not available yet; written options appear once availability is confirmed.')}
+            </p>
+          )}
  <div className="mt-4">
  <span className="mb-1.5 block text-sm font-medium text-ink-soft">{tr('題數', 'Questions')}</span>
  <div className="flex flex-wrap gap-2">

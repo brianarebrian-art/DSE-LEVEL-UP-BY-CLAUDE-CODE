@@ -116,11 +116,12 @@ test('a human decision names a reviewer alias, a date and a reason, and only say
   }
 })
 
-test('/transparency shows the two figures separately', () => {
+test('/transparency does not present generated cohort figures as current inventory', () => {
   const page = read('app/transparency/TransparencyClient.tsx')
-  for (const k of ['k.A', 'k.B', 'k.C', 'k.total', "c['positional-first']", "c['positional-machine']", "c['positional-handwritten']"]) {
-    assert.ok(page.includes(`n(${k})`), k)
-  }
+  assert.doesNotMatch(page, /stats\.|n\(k\.|n\(c\[/)
+  assert.match(page, /useLiveBankCounts\(\)/)
+  assert.match(page, /Dated withdrawal records/)
+  assert.match(page, /not current inventory totals/)
 })
 
 // ── The classifier ─────────────────────────────────────────────────────────

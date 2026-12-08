@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     return NextResponse.json(founderForbiddenBody(), { status: 403, headers: founderCacheHeaders() })
   }
   const url = new URL(request.url)
-  const data = listFounderQuestions({
+  const data = await listFounderQuestions({
     q: url.searchParams.get('q') ?? undefined,
     subject: url.searchParams.get('subject') ?? undefined,
     difficulty: url.searchParams.get('difficulty') ?? undefined,

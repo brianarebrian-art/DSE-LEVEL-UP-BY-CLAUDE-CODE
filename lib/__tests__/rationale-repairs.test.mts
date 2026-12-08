@@ -613,9 +613,10 @@ test('every machine-gate restore is from a computed batch recomputed in this fil
   for (const [id, r] of Object.entries(log)) if (r.restoreBasis === 'machine-gate') assert.ok(ok.has(r.batch ?? ''), `${id}: ${r.batch}`)
 })
 
-test('/transparency shows the repair progress from the log, not a hand-written number', () => {
+test('/transparency keeps dated records without claiming generated repair totals are live', () => {
   assert.match(read('data/questions/repair-stats.ts'), /from '\.\/rationale-repairs\.json'/)
-  assert.match(read('app/transparency/page.tsx'), /<TransparencyClient stats=\{repairStats\(\)\} content=\{CONTENT_STATS\} withdrawals=\{recentWithdrawals\(\)\} \/>/)
+  assert.match(read('app/transparency/page.tsx'), /<TransparencyClient withdrawals=\{recentWithdrawals\(\)\} \/>/)
   const page = read('app/transparency/TransparencyClient.tsx')
-  for (const k of ['stats.found', 'stats.rewritten', 'stats.restored']) assert.ok(page.includes(`n(${k})`), k)
+  assert.match(page, /useLiveBankCounts\(\)/)
+  assert.doesNotMatch(page, /stats\.(found|rewritten|restored)|CONTENT_STATS/)
 })

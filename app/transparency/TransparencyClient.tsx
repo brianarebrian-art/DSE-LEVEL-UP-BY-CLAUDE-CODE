@@ -2,12 +2,8 @@
 
 import { ShieldCheck, Database, AlertTriangle } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
-import { FLAGGED } from '@/data/qualityFlags'
-import type { RepairStats, WithdrawalBatch } from '@/data/questions/repair-stats'
-
-// 「待核」按介面語言分開計（同 components/QuestionProvenance.tsx 嘅 ZH_FLAGS／EN_FLAGS 一致）。
-const PENDING_ZH = Object.values(FLAGGED).filter((f) => f.includes('posref')).length
-const PENDING_EN = Object.values(FLAGGED).filter((f) => f.includes('posref-en')).length
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import type { WithdrawalBatch } from '@/data/questions/repair-stats'
 
 // Transparency page — deliberately HONEST. It does NOT claim "not AI-generated" or
 // "reviewed by frontline tutors"; the content is alumni + AI co-authored and passes
@@ -21,25 +17,6 @@ const PENDING_EN = Object.values(FLAGGED).filter((f) => f.includes('posref-en'))
 // 2026-09-29 (Yuna): "follow the style and reasoning of 2012–2025 past papers" was removed.
 // Until a lawyer or the HKEAA confirms it, no public text links AI to past papers
 // (the HKEAA copyright notice bars use of its publications with AI tools).
-// 撤回及修復數字由 server component（page.tsx）經 data/questions/repair-stats.ts 計好傳入，
-// 兩個 JSON 檔（約 450KB）因此不會送到瀏覽器。
-//
-// 2026-09-29 第四次決定（Yuna）：
-//   · 兩組數分開寫：「修復」＝已收起的位置式解析題；「候選」＝手寫題庫的位置詞命中。
-//     命中不等於有錯（「數列的第二項」是題目內容），混在一起學生會以為全部都錯。
-//   · 共收起的總數由程式按題號計聯集，不是把幾批相加。
-//   · Yuna 要求用「已修復」；此處用「已改寫」，因為改寫後未經真人內容覆核，
-//     不應暗示內容已確認正確（第三次決定：AI 不可自行宣稱解析內容正確）。
-export interface ContentCounts {
-  totalAuthored: number
-  published: number
-  withdrawn: number
-  withheldTopic: number
-  pendingReview: number
-  /** 程式重算後未經人手覆核，已暫停放入預設練習。與 pendingReview 不是同一批。 */
-  machineRestored: number
-}
-
 // Plain-words labels for the withdrawal log. Every key of WITHDRAW_CODES
 // (data/questions/hidden-topics.ts) needs a case here (withdrawal-log.test.mts); free-text
 // reasons arrive as OTHER and are shown only as the generic label.
@@ -63,22 +40,11 @@ function reasonLabel(code: string, en: boolean): string {
   }
 }
 
-export default function TransparencyClient({
-  stats,
-  content,
-  withdrawals,
-}: {
-  stats: RepairStats
-  content: ContentCounts
-  withdrawals: WithdrawalBatch[]
-}) {
+export default function TransparencyClient({ withdrawals }: { withdrawals: WithdrawalBatch[] }) {
   const { locale } = useLocale()
   const en = locale === 'en'
-  const WITHDRAWN_COUNT = stats.withdrawnNow
-  const stillOut = stats.found - stats.restored
-  const c = stats.byCohort
-  const k = stats.candidates
-  const n = (x: number) => x.toLocaleString()
+  const counts = useLiveBankCounts()
+  const total = counts === null ? '—' : counts.total.toLocaleString()
 
   const sections = [
     {
@@ -188,64 +154,26 @@ export default function TransparencyClient({
             ? 'Every question has an ID, shown under the explanation after you answer; quote it when you report a problem. Our question records do not store, question by question, which syllabus year a question was checked against or when it was last revised, so we do not show either.'
             : '每條題目都有題號，答完之後喺解析底部見到；報錯時引用題號就得。題目紀錄冇逐題記低對照邊一年嘅課綱、幾時最後修訂，所以題目度唔會標示呢兩樣。'}
         </p>
-        {/* 第三個狀態「待核」（2026-09-15）。數字由生成檔即時計，唔寫死 —— 題目修好一條，
-            呢度自動少一條。
-            2026-09-29（Yuna 決定）：待核題由「照常出題、掛徽章」改為撤回，故刪去原文
-            「我哋選擇攤出嚟，而唔係收埋」，並加上撤回段落。 */}
-        <p className="text-ink-soft leading-relaxed mb-5">
-          {PENDING_ZH + PENDING_EN === 0
-            ? en
-              ? 'No question is marked “Pending review” at the moment.'
-              : '而家冇題目標住「待核」。'
-            : en
-              ? `${PENDING_EN.toLocaleString()} questions are marked “Pending review” in the English interface and ${PENDING_ZH.toLocaleString()} in the Chinese interface. These are questions where our checks have found a specific problem that a person has not fixed yet: the explanation refers to an option by position, and because options are shuffled every time, that reference may point to the wrong one. The badge says so on the question itself.`
-              : `有 ${PENDING_ZH.toLocaleString()} 條題目喺中文介面、${PENDING_EN.toLocaleString()} 條喺英文介面標住「待核」。呢啲係機器已經驗出具體問題、但仲未有人手修正嘅題目：解析用位置講選項，而選項每次都會洗牌，所以嗰句可能指錯。徽章會喺題目度直接講明。`}
-        </p>
-        {/* 2026-09-30（UX 循環 LOOP 20）：題庫各狀態題數，與首頁、科目頁、練習頁同一來源
-            （summary.generated.ts 的 CONTENT_STATS）。五項相加等於已編寫題數，產生器不成立就不寫檔。 */}
-        <h3 className="text-base font-bold text-ink mb-2">{en ? 'Where every question stands' : '題庫數字'}</h3>
-        <dl className="mb-3 grid grid-cols-2 gap-3 rounded-xl border border-line bg-surface-raised p-4 sm:grid-cols-3 lg:grid-cols-5">
+        <h3 className="text-base font-bold text-ink mb-2">{en ? 'Live published inventory' : '即時已上線題數'}</h3>
+        <dl className="mb-3 rounded-xl border border-line bg-surface-raised p-4">
           <div>
-            <dt className="text-xs text-ink-muted">{en ? 'In practice' : '練習中'}</dt>
-            <dd className="text-2xl font-medium tabular-nums text-ink">{n(content.published)}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-ink-muted">{en ? 'Withdrawn' : '已收起'}</dt>
-            <dd className="text-2xl font-medium tabular-nums text-ink">{n(content.withdrawn)}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-ink-muted">{en ? 'Topic held back' : '課題暫緩'}</dt>
-            <dd className="text-2xl font-medium tabular-nums text-ink">{n(content.withheldTopic)}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-ink-muted">{en ? 'Awaiting a person' : '等人手判斷'}</dt>
-            <dd className="text-2xl font-medium tabular-nums text-ink">{n(content.pendingReview)}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-ink-muted">{en ? 'Not item-checked' : '未人手覆核'}</dt>
-            <dd className="text-2xl font-medium tabular-nums text-ink">{n(content.machineRestored)}</dd>
+            <dt className="text-xs text-ink-muted">{en ? 'Published practice questions' : '已上線練習題'}</dt>
+            <dd className="text-2xl font-medium tabular-nums text-ink">{total}</dd>
           </div>
         </dl>
         <p className="text-ink-muted text-sm leading-relaxed mb-5">
           {en
-            ? `${n(content.totalAuthored)} questions have been written. Each is counted once, so the five figures add up to that total. Only the ones in practice are shown in the default practice pool; every question count elsewhere on the site is that figure. “Topic held back”: whole topics that are not shown until each question in them is matched to the curriculum guide. “Not item-checked”: a program recomputed the answer and put the item back after automated checks. Those items stay out of the default pool until someone who knows the subject checks them. They are not the same list as “Awaiting a person”.`
-            : `題庫共編寫咗 ${n(content.totalAuthored)} 條題目，每條只計一次，所以五個數加埋就係呢個總數。只有「練習中」嘅題目會出喺預設練習，網站其他地方顯示嘅題數都係呢個數。「課題暫緩」：成個課題暫時唔出題，要逐題對返課程指引先會出。「未人手覆核」：程式重算咗答案，過咗自動檢查，但未經熟悉該科嘅人逐題核對，所以暫停放入預設練習。呢一批唔係「等人手判斷」。`}
+            ? 'This figure comes only from the live published-bank count service. Offline or unavailable counts are shown as —, never a local or generated fallback. Current withdrawn, held-topic, pending-review and program-recomputed totals are not available from this service, so no figures are shown for them. Program-recomputed items without individual review stay out of practice. Withdrawal does not always mean an answer error: reasons also include pure-recall replacement and duplicate stems.'
+            : '呢個數只取自即時已上線題庫統計。離線或服務未能提供數字時顯示 —，唔會用本機或生成檔補上。服務未提供目前已收起、課題暫緩、待核同程式重算題數，所以唔展示呢啲總數。程式重算後未經逐題人手覆核嘅題目唔會放入練習。收起唔一定代表答案錯誤，亦包括替換純背誦題同重複題幹。'}
         </p>
-        {WITHDRAWN_COUNT > 0 && (
-          <p className="text-ink-soft leading-relaxed mb-5">
-            {en
-              ? `${n(WITHDRAWN_COUNT)} questions have been withdrawn and no longer appear in practice. Withdrawn is not deleted: each stays in the bank with the date and reason recorded. ${stillOut === WITHDRAWN_COUNT ? 'All of them were' : `${n(stillOut)} of them were`} withdrawn because the explanation refers to an option by its position (“the second option”, “the last option”). Options are shuffled every time, so those words point at the wrong option, and leaving them in would teach the wrong thing.`
-              : `有 ${n(WITHDRAWN_COUNT)} 條題目已經收起，唔會再出現喺練習入面。收起唔係刪除：題目留喺題庫，每條都記低咗收起日期同原因。${stillOut === WITHDRAWN_COUNT ? '全部' : `其中 ${n(stillOut)} 條`}都係因為解析用位置講選項（例如「第二項」「最後一項」「第三個選項」）—— 選項每次都會洗牌，呢啲字眼會指錯，留住只會教錯。`}
-          </p>
-        )}
         {/* 最近退回紀錄（審計 #7，創辦人 2026-10-04 回覆 A7-3 A）：只列日期、原因、科目及條數，不列題目。 */}
         {withdrawals.length > 0 && (
           <>
-            <h3 className="text-base font-bold text-ink mb-2">{en ? 'Recent withdrawals' : '最近退回紀錄'}</h3>
+            <h3 className="text-base font-bold text-ink mb-2">{en ? 'Dated withdrawal records' : '附日期退回紀錄'}</h3>
             <p className="text-ink-muted text-sm leading-relaxed mb-3">
               {en
-                ? 'Each withdrawal by date and reason, newest first, with the number of questions per subject. The questions themselves are not listed.'
-                : '每次退回按日期同原因列出，最新嘅排先，附每科條數。唔會列出題目本身。'}
+                ? 'These dated records describe withdrawal reasons and affected subjects, not current inventory totals. The questions themselves are not listed.'
+                : '呢啲附日期紀錄只說明退回原因同涉及科目，唔係目前題庫總數。唔會列出題目本身。'}
             </p>
             <ul className="mb-6 space-y-3">
               {withdrawals.map((w) => (
@@ -254,78 +182,16 @@ export default function TransparencyClient({
                     <span className="text-sm font-medium text-ink">
                       <time dateTime={w.date} className="tabular-nums">{w.date}</time> · {reasonLabel(w.reason, en)}
                     </span>
-                    <span className="text-sm tabular-nums text-ink-muted">{en ? `${n(w.total)} questions` : `${n(w.total)} 條`}</span>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                    {w.subjects.map((x) => `${en ? x.en : x.zh} ${n(x.count)}`).join(en ? ', ' : '、')}
+                    {w.subjects.map((x) => en ? x.en : x.zh).join(en ? ', ' : '、')}
                   </p>
                 </li>
               ))}
             </ul>
           </>
         )}
-        {stats.found > 0 && (
-          <>
-            <h3 className="text-base font-bold text-ink mb-2">{en ? 'Repairing these explanations' : '修復進度'}</h3>
-            <dl className="mb-3 grid grid-cols-3 gap-3 rounded-xl border border-line bg-surface-raised p-4 text-center">
-              <div>
-                <dt className="text-xs text-ink-muted">{en ? 'In this batch' : '呢批題數'}</dt>
-                <dd className="text-2xl font-medium tabular-nums text-ink">{n(stats.found)}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-ink-muted">{en ? 'Rewritten' : '已改寫'}</dt>
-                <dd className="text-2xl font-medium tabular-nums text-ink">{n(stats.rewritten)}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-ink-muted">{en ? 'Back in practice' : '已重新上線'}</dt>
-                <dd className="text-2xl font-medium tabular-nums text-ink">{n(stats.restored)}</dd>
-                {stats.restoredUnreviewed > 0 && (
-                  <dd className="mt-1 text-xs text-ink-muted">
-                    {en ? `${n(stats.restoredUnreviewed)} not checked item by item; kept out of the default practice pool` : `其中 ${n(stats.restoredUnreviewed)} 條未經人手覆核，已暫停放入預設練習`}
-                  </dd>
-                )}
-              </div>
-            </dl>
-            <p className="text-ink-muted text-sm leading-relaxed mb-6">
-              {en
-                ? `“In this batch” (${n(stats.found)}) is the 29 September 2026 positional set. It is not the current withdrawn total (${n(content.withdrawn)}). Found in three rounds, counted by question with none counted twice: ${n(c['positional-first'])} in the first check, ${n(c['positional-machine'])} in the machine-generated banks, ${n(c['positional-handwritten'])} in the hand-written banks. Since 4 October 2026, a program may recompute a calculation item. Items recomputed that way and not checked one by one stay out of the default practice pool (${n(content.machineRestored)} in “Not item-checked” above). A text explanation still returns only after someone who knows the subject has checked it.`
-                : `「呢批題數」（${n(stats.found)}）係 2026 年 9 月 29 日位置詞嗰一批，唔係而家「已收起」嘅總數（${n(content.withdrawn)}）。分三次發現，按題號計，冇重複：第一次檢查 ${n(c['positional-first'])} 條、機器生成題庫 ${n(c['positional-machine'])} 條、手寫題庫 ${n(c['positional-handwritten'])} 條。由 2026 年 10 月 4 日起，計算題嘅答案可以由程式重算。重算之後未經人手逐題核對嘅題，暫停放入預設練習（見上面「未人手覆核」${n(content.machineRestored)} 條）。文字題嘅解析仍然要經熟悉該科嘅人核對，先會重新加入練習池。`}
-            </p>
-          </>
-        )}
-        {k.total > 0 && (
-          <>
-            <h3 className="text-base font-bold text-ink mb-2">{en ? 'Position words in the hand-written banks' : '手寫題庫嘅位置詞'}</h3>
-            <p className="text-ink-soft leading-relaxed mb-3">
-              {en
-                ? `Our check found ${n(k.total)} explanations in the hand-written banks that use a position word. A position word is not always about the options: “the second term of the sequence” is about the question itself and is correct. So each one was sorted, instead of withdrawing them all:`
-                : `檢查器喺手寫題庫搵到 ${n(k.total)} 條解析用咗位置詞。但位置詞唔一定係講選項：例如「數列的第二項」講嘅係題目內容，冇錯。所以我哋逐條分類，而唔係一次過全部收起：`}
-            </p>
-            <dl className="mb-3 grid grid-cols-3 gap-3 rounded-xl border border-line bg-surface-raised p-4 text-center">
-              {/* 標籤要短，375px 下每欄約 95px；狀態放在數字下面，三欄數字才對得齊。 */}
-              <div>
-                <dt className="text-xs text-ink-muted">{en ? 'About an option' : '講選項'}</dt>
-                <dd className="text-2xl font-medium tabular-nums text-ink">{n(k.A)}</dd>
-                <dd className="text-xs text-ink-muted">{en ? 'withdrawn' : '已收起'}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-ink-muted">{en ? 'About content' : '講題目內容'}</dt>
-                <dd className="text-2xl font-medium tabular-nums text-ink">{n(k.B)}</dd>
-                <dd className="text-xs text-ink-muted">{en ? 'kept' : '保留'}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-ink-muted">{en ? 'Unclear' : '未能判斷'}</dt>
-                <dd className="text-2xl font-medium tabular-nums text-ink">{n(k.C)}</dd>
-                <dd className="text-xs text-ink-muted">{en ? 'held back' : '暫時收起'}</dd>
-              </div>
-            </dl>
-            <p className="text-ink-muted text-sm leading-relaxed mb-5">
-              {en
-                ? 'Unclear questions are held back from practice until a person has looked at them. New questions may not use position words at all.'
-                : '未能判斷嘅題目，喺有人睇過之前暫時唔出題。新題一律唔准用位置詞。'}
-            </p>
-          </>
-        )}
+
       </section>
     </div>
   )

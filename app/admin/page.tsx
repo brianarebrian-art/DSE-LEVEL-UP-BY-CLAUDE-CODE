@@ -4,8 +4,7 @@ import { join } from 'node:path'
 import { redirect } from 'next/navigation'
 import { requireAdmin } from '@/lib/auth/adminAllowlist'
 import { getServiceSupabase } from '@/utils/supabase/server'
-import { getSubjectQuestions } from '@/data/questions'
-import { subjects } from '@/data/subjects'
+import LiveBankCount from '@/components/LiveBankCount'
 import { safeLog } from '@/lib/safeLog'
 import { ReviewPanel, type Batch, type HistoryRow } from './ReviewPanel'
 import UserOverview from '@/components/admin/UserOverview'
@@ -187,14 +186,8 @@ export default async function AdminPage() {
   const admin = await requireAdmin()
   if (!admin) redirect('/')
 
-  // ── 全站覆蓋率（實時由真題庫計，唔寫死數字）─────────────────────────────
-  let liveTotal = 0
-  let reviewedTotal = 0
-  for (const s of subjects) {
-    const qs = getSubjectQuestions(s.id)
-    liveTotal += qs.length
-    reviewedTotal += qs.filter((q) => q.framework === 'reviewed').length
-  }
+  // Live inventory does not include review provenance; do not mix a repository
+  // signature snapshot with the live denominator to invent current coverage.
 
   // ── 隊列 + 歷史（Supabase 未配置時降級為「本地 decisions only」照用）────
   const batches = [...loadBatches(), ...loadSenseiBatches()]
@@ -230,7 +223,6 @@ export default async function AdminPage() {
   }
 
   const pendingCount = batches.reduce((n, b) => n + b.rows.filter((r) => r.status === 'pending').length, 0)
-  const pct = liveTotal > 0 ? ((reviewedTotal / liveTotal) * 100).toFixed(2) : '0'
 
   return (
     // Light-first（憲章 §3，2026-07-22 遷移）：/admin 係最後一個仍為深色霓虹嘅內部工具，
@@ -263,11 +255,14 @@ export default async function AdminPage() {
             </a>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4" role="status" aria-live="polite">
-            <StatCard label="全站 Live 題數" /* i18n-exempt: admin */ value={liveTotal.toLocaleString()} className="text-accent" />
-            <StatCard label="人手簽名題數" /* i18n-exempt: admin */ value={reviewedTotal.toLocaleString()} className="text-violet" />
-            <StatCard label="覆蓋率" /* i18n-exempt: admin */ value={`${pct}%`} className="text-gold" />
+            <StatCard label="全站 Live 題數" /* i18n-exempt: admin */ value={<LiveBankCount />} className="text-accent" />
+            <StatCard label="人手簽名題數" /* i18n-exempt: admin */ value="—" className="text-violet" />
+            <StatCard label="覆蓋率" /* i18n-exempt: admin */ value="—" className="text-gold" />
             <StatCard label="待審題數" /* i18n-exempt: admin */ value={pendingCount.toLocaleString()} className="text-rose" />
           </div>
+          <p className="mt-2 text-xs text-ink-muted">
+            人手簽名題數與覆蓋率暫未有即時聚合資料，不以本地題庫估算。{/* i18n-exempt: admin */}
+          </p>
           {!dbOk && (
             <div
               className="mt-3 rounded-lg border border-gold/30 bg-surface-sunken p-3 text-sm text-gold-strong"
@@ -295,7 +290,7 @@ export default async function AdminPage() {
   )
 }
 
-function StatCard({ label, value, className }: { label: string; value: string; className: string }) {
+function StatCard({ label, value, className }: { label: string; value: React.ReactNode; className: string }) {
   return (
     <div className="rounded-xl border border-line bg-surface-raised px-4 py-3">
       <div className={`text-2xl font-semibold ${className}`}>{value}</div>

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState, useTransition } from 'react'
 import type { QuestionListResult } from '@/lib/founder/questions'
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 
 type Query = {
   q: string
@@ -23,6 +24,7 @@ export default function QuestionsWorkbench({
   const router = useRouter()
   const [q, setQ] = useState(query.q)
   const [pending, startTransition] = useTransition()
+  const liveCounts = useLiveBankCounts()
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -44,8 +46,6 @@ export default function QuestionsWorkbench({
       router.push(`/founder/questions?${params.toString()}`)
     })
   }
-
-  const totalPages = Math.max(1, Math.ceil(initial.total / initial.pageSize))
 
   return (
     <div className="space-y-3">
@@ -69,7 +69,7 @@ export default function QuestionsWorkbench({
           <option value="">全部活躍科目</option>
           {initial.subjects.map((s) => (
             <option key={s.id} value={s.id}>
-              {s.name}（{s.count}）
+              {s.name}（Live {liveCounts ? liveCounts.subjects[s.id]?.total ?? 0 : '—'}）
             </option>
           ))}
         </select>
@@ -97,7 +97,7 @@ export default function QuestionsWorkbench({
       </div>
 
       <p className="text-xs text-[var(--fos-muted)]">
-        共 <span className="tabular-nums text-[var(--fos-ink)]">{initial.total.toLocaleString('zh-HK')}</span> 題
+        全站即時已發布題數：<span className="tabular-nums text-[var(--fos-ink)]">{liveCounts?.total.toLocaleString('zh-HK') ?? '—'}</span>。下方搜尋只供查閱版本目錄，不是即時庫存。
         {pending ? ' · 更新中…' : ''} · 來源 {initial.source}
       </p>
 
@@ -110,7 +110,7 @@ export default function QuestionsWorkbench({
               <th className="px-3 py-2">課題</th>
               <th className="px-3 py-2">難度</th>
               <th className="px-3 py-2">題幹預覽</th>
-              <th className="px-3 py-2">狀態</th>
+              <th className="px-3 py-2">版本目錄狀態</th>
             </tr>
           </thead>
           <tbody>
@@ -132,7 +132,7 @@ export default function QuestionsWorkbench({
                   <td className="px-3 py-2">{row.topic || '—'}</td>
                   <td className="px-3 py-2 tabular-nums">{row.difficulty || '—'}</td>
                   <td className="max-w-xs truncate px-3 py-2 text-[var(--fos-muted)]">{row.stemPreview}</td>
-                  <td className="px-3 py-2 text-xs text-[var(--fos-ok)]">已發佈</td>
+                  <td className="px-3 py-2 text-xs text-[var(--fos-muted)]">本版本收錄</td>
                 </tr>
               ))
             )}
@@ -150,12 +150,12 @@ export default function QuestionsWorkbench({
           上一頁
         </button>
         <span className="tabular-nums text-[var(--fos-muted)]">
-          {query.page} / {totalPages}
+          目錄第 {query.page} 頁
         </span>
         <button
           type="button"
           className="rounded border border-[var(--fos-border-soft)] px-3 py-1 disabled:opacity-40"
-          disabled={query.page >= totalPages}
+          disabled={!initial.hasNextPage}
           onClick={() => push({ ...query, page: query.page + 1 })}
         >
           下一頁

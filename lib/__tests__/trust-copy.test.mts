@@ -25,12 +25,12 @@ test('the trust copy states curriculum and review status, and says first pass', 
   // 2026-10-02 founder decision (charter §12.1 constraint 1): the "not reviewed by hand"
   // half-sentence is gone; the copy still says the questions are machine-checked.
   assert.match(dict, /tagline2: '課題初步對照 2027 年文憑試課程指引；題目經自動檢查上線。',/)
-  // 2026-10-23 trust audit: the disclosure sits above the quick start, and the
-  // withdrawn total is CONTENT_STATS.withdrawn. WITHDRAWN_FOR_FAULT is only the fault subset.
-  assert.match(home, /題目經自動檢查上線，未經註冊教師審定。練習中 \$\{CONTENT_STATS\.published\.toLocaleString\(\)\} 條，已收起 \$\{CONTENT_STATS\.withdrawn\.toLocaleString\(\)\} 條/)
-  assert.match(home, /其中 \$\{WITHDRAWN_FOR_FAULT\.toLocaleString\(\)\} 條係發現有錯/)
-  assert.match(home, /其餘不是答案錯誤，包括已換走的純背誦題，以及題幹重複而收起的題/)
-  assert.match(home, /the rest are not answer errors, including pure-recall items that were replaced and duplicate stems that were withdrawn/)
+  // Inventory totals are live-only; withdrawal reasons remain qualitative.
+  assert.match(home, /題目經自動檢查上線，未經註冊教師審定。已上線練習題：\$\{total\} 條/)
+  assert.match(home, /收起原因不一定係答案錯誤/)
+  assert.match(home, /已換走的純背誦題同重複題幹/)
+  assert.match(home, /not necessarily answer errors: reasons include replaced pure-recall items and duplicate stems/)
+  assert.doesNotMatch(home, /CONTENT_STATS|WITHDRAWN_FOR_FAULT/)
   assert.doesNotMatch(home, /其餘係純背誦題，已經換走|the rest were pure recall and have been replaced/)
   // Link 可跨行；prefetch={false} 可夾喺 href 同 className 之間。
   assert.match(

@@ -26,12 +26,14 @@ test('/about emits FAQPage from the same list the page shows', () => {
   assert.equal(schema.mainEntity[0].acceptedAnswer.text, ABOUT_FAQS[0].aZh)
 })
 
-test('subject pages build the visible FAQ and FAQPage with the same function and counts', () => {
+test('cached subject FAQPage uses the same count-free answers as the visible FAQ', () => {
   const page = read('app/subjects/[subject]/page.tsx')
-  assert.match(page, /faqPageSchema\(faq,/)
-  assert.match(page, /subjectFaq\(\s*\{ id: meta\.id, name: meta\.name, nameEn: meta\.nameEn, mc: mcCount, written: writtenCount, topics \},\s*false,/)
+  assert.match(page, /faqPageSchema\(subjectGeneralFaq\(false\)/)
+  assert.doesNotMatch(page, /mcCount|writtenCount|SUBJECT_SUMMARY|readLiveBankCounts/)
   const view = read('app/subjects/[subject]/SubjectDetailView.tsx')
-  assert.match(view, /subjectFaq\(\s*\{ id: meta\.id, name: meta\.name, nameEn: meta\.nameEn, mc: typeCounts\.mc, written: writtenCount, topics \},\s*en,/)
+  assert.match(view, /subjectGeneralFaq\(en\)/)
+  assert.match(view, /inventory === null/)
+  assert.match(view, /inventory\.total/)
   assert.match(view, /faq\.map\(/)
 })
 

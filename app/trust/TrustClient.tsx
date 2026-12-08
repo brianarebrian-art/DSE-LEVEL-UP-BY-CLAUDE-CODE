@@ -3,13 +3,10 @@
 import Link from 'next/link'
 import { useLocale } from '@/lib/i18n'
 import { getActiveSubjects } from '@/data/subjects'
-import { SUBJECT_SUMMARY } from '@/data/questions/summary.generated'
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 import { CLOUD_PROGRESS_KEYS, CLOUD_SETTINGS_KEYS } from '@/components/StoredDataInspector'
 
 // 見 page.tsx 檔頭。呢版唔加新聲稱，只排列已存在嘅答案。
-//
-// 所有數字即時由題庫算 —— 硬編一個「5,201」落去，加減題嗰日呢版就會靜靜哋講錯，
-// 而錯嘅一定係呢版（因為冇人跑得起佢）。同 /transparency、首頁同一個做法。
 
 function Card({
   href,
@@ -37,10 +34,11 @@ function Card({
 export default function TrustClient() {
   const { locale } = useLocale()
   const en = locale === 'en'
+  const counts = useLiveBankCounts()
 
   const subjects = getActiveSubjects()
-  // 同 /transparency 一樣讀 summary.generated，唔好 import barrel。
-  const total = subjects.reduce((n, s) => n + (SUBJECT_SUMMARY[s.id]?.total ?? 0), 0)
+  const total = counts === null ? '—' : counts.total.toLocaleString()
+  const mcSubjects = counts === null ? '—' : String(subjects.filter((s) => (counts.subjects[s.id]?.mc ?? 0) > 0).length)
   const cloudCount = CLOUD_PROGRESS_KEYS.length + CLOUD_SETTINGS_KEYS.length
 
   return (
@@ -70,12 +68,11 @@ export default function TrustClient() {
         </ul>
       </div>
 
-      {/* Two figures computed live from the code. A third, "N% carry a named review
-          record", was removed on 2026-09-25 when the review records were deleted. */}
+      {/* Inventory values come only from the live published-bank snapshot. */}
       <div className="mb-8 grid grid-cols-2 gap-3">
         {[
-          { n: total.toLocaleString(), l: en ? 'rewritten questions' : '條改寫題目' },
-          { n: String(subjects.length), l: en ? 'subjects with MC practice' : '科有 MC 練習' },
+          { n: total, l: en ? 'published rewritten questions' : '條已上線改寫題目' },
+          { n: mcSubjects, l: en ? 'subjects with MC practice' : '科有 MC 練習' },
         ].map((s) => (
           <div key={s.l} className="rounded-xl border border-line bg-surface-raised p-3 text-center">
             <div className="text-lg font-medium text-ink">{s.n}</div>
