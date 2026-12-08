@@ -7,7 +7,6 @@ import { useLocale, useT } from '@/lib/i18n'
 import PracticeGate from './PracticeGate'
 import { parseCause } from '@/lib/causeMode'
 import PracticeSupport from '@/components/PracticeSupport'
-import { StudentBankDisclosure } from '@/components/practice/StudentBankDisclosure'
 // NTM 溫柔二次確認：開咗「今晚唔溫得」入嚟會先問一次（零強制，確認即放行）
 import NotTonightGate from '@/components/NotTonightGate'
 import { ArrowRight, BookOpen, Loader2 } from 'lucide-react'
@@ -45,9 +44,6 @@ function MissingSubject() {
           ? 'Practice needs a subject. Choose one from the list, or continue where you left off.'
           : '練習要指定科目。去科目總覽揀一科，或者由「開始練習」接返上次。'}
       </p>
-      <div className="w-full max-w-lg text-left">
-        <StudentBankDisclosure />
-      </div>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/subjects"

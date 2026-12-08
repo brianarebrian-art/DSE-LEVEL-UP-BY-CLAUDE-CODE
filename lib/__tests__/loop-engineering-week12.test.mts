@@ -269,12 +269,14 @@ test('披露文案已定稿，並已接上學生練習與成績頁', () => {
     'app/practice/PracticeShell.tsx',
     'app/practice/PracticeSession.tsx',
     'app/practice/LongPracticeSession.tsx',
-    'app/result/ResultPageClient.tsx',
   ]) {
     const source = readFileSync(file, 'utf8')
-    assert.match(source, /StudentBankDisclosure/)
+    assert.doesNotMatch(source, /StudentBankDisclosure/)
     assert.equal(source.includes('LoopDisclosurePreview'), false, file)
   }
+  const resultSource = readFileSync('app/result/ResultPageClient.tsx', 'utf8')
+  assert.match(resultSource, /StudentBankDisclosure/)
+  assert.equal(resultSource.includes('LoopDisclosurePreview'), false, 'app/result/ResultPageClient.tsx')
 })
 
 test('披露預覽在 production 404，在 preview 不 404', () => {
