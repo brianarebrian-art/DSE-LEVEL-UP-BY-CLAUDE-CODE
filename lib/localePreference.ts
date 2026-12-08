@@ -35,11 +35,50 @@ export function interfaceLanguageAnnouncement(locale: Locale): string {
   return locale === 'en' ? 'Interface language: English' : '介面語言：中文'
 }
 
-/** 考卷語言是英文的科目。其餘科目的題目原文是中文，英文欄只是介面翻譯。 */
-const ENGLISH_PAPER_SUBJECTS = new Set(['english', 'english-literature'])
+/** HKDSE 僅設中文試卷之科目（3 科）。 */
+export const CHINESE_ONLY_PAPER_SUBJECTS = new Set([
+  'chinese',
+  'chinese-history',
+  'chinese-literature',
+])
+
+/** HKDSE 僅設英文試卷之科目（2 科）。 */
+export const ENGLISH_PAPER_SUBJECTS = new Set(['english', 'english-literature'])
+
+/** HKDSE 設有中文版及英文版獨立試卷之科目（20 科，題庫必須齊備雙語）。 */
+export const BILINGUAL_PAPER_SUBJECTS = new Set([
+  'bafs',
+  'biology',
+  'chemistry',
+  'csd',
+  'design-tech',
+  'economics',
+  'ethics-religious',
+  'geography',
+  'health-management',
+  'history',
+  'ict',
+  'm1',
+  'm2',
+  'math',
+  'music',
+  'pe',
+  'physics',
+  'technology-living',
+  'ths',
+  'visual-arts',
+])
+
+export function isChineseOnlyPaperSubject(subjectId: string | null | undefined): boolean {
+  return !!subjectId && CHINESE_ONLY_PAPER_SUBJECTS.has(subjectId)
+}
 
 export function isEnglishPaperSubject(subjectId: string | null | undefined): boolean {
   return !!subjectId && ENGLISH_PAPER_SUBJECTS.has(subjectId)
+}
+
+export function hasBilingualDsePaper(subjectId: string | null | undefined): boolean {
+  return !!subjectId && BILINGUAL_PAPER_SUBJECTS.has(subjectId)
 }
 
 /**
@@ -64,6 +103,8 @@ export function practiceText(
   english: string | null | undefined,
   locale: Locale,
 ): string {
+  if (isChineseOnlyPaperSubject(subjectId)) return source ?? ''
+  if (isEnglishPaperSubject(subjectId)) return paperText(subjectId, source, english)
   const en = english ?? ''
   if (locale === 'en' && en.trim() !== '') return en
   return paperText(subjectId, source, english)

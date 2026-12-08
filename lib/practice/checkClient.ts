@@ -31,11 +31,13 @@ export function fetchMcCheck(
   subjectId: string,
   questionId: string,
   chosenText: string,
+  durationMs?: number,
 ): Promise<McCheckResult> {
   return postJson<McCheckResult>('/api/practice/check', {
     subjectId,
     questionId,
     chosenText,
+    ...(typeof durationMs === 'number' && Number.isFinite(durationMs) ? { durationMs: Math.round(durationMs) } : {}),
   })
 }
 

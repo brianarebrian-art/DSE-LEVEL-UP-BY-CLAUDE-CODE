@@ -54,6 +54,14 @@ export interface MCQuestion {
   steps?: string[]
   stepsEn?: string[]
   marks: number
+  /** DOCX Appendix 1 (Table 11) anti-cheat & pool stratification metadata */
+  knowledge_tags?: string[]
+  difficulty_level?: number
+  question_subtype?: 'calculation' | 'concept' | 'scenario'
+  expected_seconds?: number
+  param_template?: string
+  param_safe_ranges?: Record<string, unknown>
+  distractor_rules?: string[]
 }
 
 // ── Short free-text answer ────────────────────────────────────────────────────
@@ -80,6 +88,10 @@ export interface TextQuestion {
   explanation: string
   explanationEn?: string
   marks: number
+  knowledge_tags?: string[]
+  difficulty_level?: number
+  question_subtype?: 'calculation' | 'concept' | 'scenario'
+  expected_seconds?: number
 }
 
 // ── Long / structured response ──────────────────────────────────────────────────
@@ -111,6 +123,10 @@ export interface LongQuestion {
   explanationEn?: string
   suggestedMinutes?: number
   marks: number
+  knowledge_tags?: string[]
+  difficulty_level?: number
+  question_subtype?: 'calculation' | 'concept' | 'scenario'
+  expected_seconds?: number
 }
 
 // `Question` 為 MC 的別名，保留給明確只處理客觀題的呼叫點（練習流程、答題卡、

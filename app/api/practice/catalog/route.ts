@@ -1,32 +1,124 @@
 import { NextResponse } from 'next/server'
+import { randomBytes } from 'node:crypto'
 import { assertNoAnswerLeak } from '@/lib/practice/serverSession'
 import { loadMcBank, loadWrittenBank } from '@/lib/practice/bankCache'
-import { toPublicMc, toPublicWritten } from '@/lib/practice/publicQuestion'
+import { toPublicMcSeeded, toPublicWritten } from '@/lib/practice/publicQuestion'
+import {
+  checkCatalogRateLimit,
+  DEFAULT_CATALOG_SLICE,
+  MAX_CATALOG_SLICE,
+  selectAntiCheatSlice,
+  STUDENT_SEED_COOKIE,
+} from '@/lib/practice/antiCheat'
+import { getSyncUserId } from '@/lib/auth/server'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
 const SUBJECT_ID = /^[a-z0-9-]{1,40}$/
+const TOPIC_ID = /^[a-zA-Z0-9_-]{1,80}$/
+
+function parseCookie(header: string | null, name: string): string | null {
+  if (!header) return null
+  for (const part of header.split(';')) {
+    const [k, ...rest] = part.trim().split('=')
+    if (k === name) {
+      const val = rest.join('=').trim()
+      if (/^[a-f0-9]{16,64}$/i.test(val)) return val
+    }
+  }
+  return null
+}
+
+function clientIp(request: Request): string {
+  const fwd = request.headers.get('x-forwarded-for')
+  if (fwd) return fwd.split(',')[0]?.trim() || 'unknown'
+  return request.headers.get('x-real-ip')?.trim() || 'unknown'
+}
 
 /**
- * GET /api/practice/catalog?subject=math&kind=mc|written
- * Stems and options only. No correctIndex, explanation, or reference answer.
+ * GET /api/practice/catalog?subject=math&kind=mc|written&size=20&topic=...&exclude=id1,id2
+ *
+ * Anti-scraping & Anti-cheating design (v2.1):
+ * - Reads strictly from locked Supabase `public.questions` (service_role only).
+ * - Never returns the full subject bank: returns at most `MAX_CATALOG_SLICE` (25)
+ *   stratified questions per request (DOCX Layer 4 + anti-competitor defense).
+ * - Shuffles MC options deterministically per student via `hash(studentSeed + ":" + questionId)`
+ *   (DOCX Layer 1 + Layer 5).
+ * - Zero answer keys, explanations, or marking schemes in payload.
  */
 export async function GET(request: Request) {
   const url = new URL(request.url)
   const subjectId = url.searchParams.get('subject') ?? ''
   const kind = url.searchParams.get('kind') ?? 'mc'
+  const topicParam = url.searchParams.get('topic')
+  const sizeParam = url.searchParams.get('size')
+  const excludeParam = url.searchParams.get('exclude')
+
   if (!SUBJECT_ID.test(subjectId)) {
     return NextResponse.json({ error: 'invalid_subject' }, { status: 400 })
   }
   if (kind !== 'mc' && kind !== 'written') {
     return NextResponse.json({ error: 'invalid_kind' }, { status: 400 })
   }
+  const topicFilter = topicParam && TOPIC_ID.test(topicParam) ? topicParam : null
+  const parsedSize = sizeParam ? Number.parseInt(sizeParam, 10) : DEFAULT_CATALOG_SLICE
+  const limit = Number.isFinite(parsedSize)
+    ? Math.max(1, Math.min(MAX_CATALOG_SLICE, parsedSize))
+    : DEFAULT_CATALOG_SLICE
+
+  const excludeIds = new Set<string>()
+  if (excludeParam) {
+    for (const rawId of excludeParam.split(',').slice(0, 200)) {
+      const clean = rawId.trim()
+      if (clean && clean.length <= 120) excludeIds.add(clean)
+    }
+  }
+
+  // Resolve deterministic per-student seed (authenticated userId or HttpOnly guest cookie)
+  let authUserId: string | null = null
+  try {
+    authUserId = await getSyncUserId()
+  } catch {
+    authUserId = null
+  }
+  const cookieSeed = parseCookie(request.headers.get('cookie'), STUDENT_SEED_COOKIE)
+  const newGuestSeed = !authUserId && !cookieSeed ? randomBytes(16).toString('hex') : null
+  const studentSeed = authUserId ? `u:${authUserId}` : `g:${cookieSeed ?? newGuestSeed}`
+
+  // Rate limit per student/IP to deter automated bulk scraping
+  const rateKey = authUserId ? `u:${authUserId}` : `ip:${clientIp(request)}`
+  const rate = checkCatalogRateLimit(rateKey)
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: 'rate_limited', retryAfterSeconds: rate.retryAfterSeconds },
+      {
+        status: 429,
+        headers: {
+          'cache-control': 'no-store',
+          'retry-after': String(rate.retryAfterSeconds),
+        },
+      },
+    )
+  }
+
+  // Rotate pool salt per request batch while keeping option shuffle stable per (studentSeed, questionId)
+  const poolSeed = `${studentSeed}:${subjectId}:${kind}:${topicFilter ?? '*'}:${Math.floor(Date.now() / 60_000)}`
 
   const questions =
     kind === 'written'
-      ? (await loadWrittenBank(subjectId)).map(toPublicWritten)
-      : (await loadMcBank(subjectId)).map((q) => toPublicMc(q))
+      ? selectAntiCheatSlice(await loadWrittenBank(subjectId), {
+          seed: poolSeed,
+          limit,
+          topicFilter,
+          excludeIds,
+        }).map(toPublicWritten)
+      : selectAntiCheatSlice(await loadMcBank(subjectId), {
+          seed: poolSeed,
+          limit,
+          topicFilter,
+          excludeIds,
+        }).map((q) => toPublicMcSeeded(q, studentSeed))
 
   if (questions.length === 0) {
     return NextResponse.json({ error: 'empty_bank' }, { status: 404 })
@@ -37,7 +129,17 @@ export async function GET(request: Request) {
   if (leaks.length) {
     return NextResponse.json({ error: 'answer_leak_guard' }, { status: 500 })
   }
-  return NextResponse.json(body, {
+  const response = NextResponse.json(body, {
     headers: { 'cache-control': 'no-store' },
   })
+  if (newGuestSeed) {
+    response.cookies.set(STUDENT_SEED_COOKIE, newGuestSeed, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 30,
+    })
+  }
+  return response
 }

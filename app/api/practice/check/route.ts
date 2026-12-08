@@ -24,6 +24,7 @@ export async function POST(request: Request) {
     questionId?: unknown
     chosenText?: unknown
     submittedText?: unknown
+    durationMs?: unknown
   }>(request, BODY_LIMIT.small)
   if (!read.ok) {
     return NextResponse.json({ error: 'invalid_body' }, { status: read.status })
@@ -51,7 +52,12 @@ export async function POST(request: Request) {
     if (typeof chosenText !== 'string' || chosenText.length === 0 || chosenText.length > 4000) {
       return NextResponse.json({ error: 'invalid_choice' }, { status: 400 })
     }
-    const graded = checkMc(question, chosenText)
+    const rawDur = read.value?.durationMs
+    const durationMs =
+      typeof rawDur === 'number' && Number.isFinite(rawDur) && rawDur >= 0 && rawDur <= 3_600_000
+        ? rawDur
+        : undefined
+    const graded = checkMc(question, chosenText, { durationMs })
     if (!graded) {
       return NextResponse.json({ error: 'unknown_option' }, { status: 400 })
     }

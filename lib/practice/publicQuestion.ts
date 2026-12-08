@@ -11,6 +11,7 @@ import type {
   TextQuestion,
   WrittenQuestion,
 } from '@/data/questions/types'
+import { evaluateTimingFlag, seededOptionOrder, type TimingFlag } from './antiCheat'
 
 export type PublicMc = {
   id: string
@@ -31,6 +32,8 @@ export type PublicMc = {
   /** Already shuffled. Index 0 is not the stored correct option. */
   options: string[]
   optionsEn?: string[]
+  /** Canonical stored option indices matching the shuffled `options` order (DOCX Layer 1 & 5). */
+  optionIds?: number[]
 }
 
 export type PublicWritten = {
@@ -68,6 +71,8 @@ export type McCheckResult = {
   mcHack?: string
   mcHackEn?: string
   optionNotes?: OptionNotePublic[]
+  /** Non-punitive response-time telemetry flag for teacher review only (DOCX §7 P1). */
+  timingFlag?: TimingFlag
 }
 
 export type WrittenKeyResult = {
@@ -122,6 +127,38 @@ export function toPublicMc(q: MCQuestion, random: () => number = Math.random): P
     contentEn: q.contentEn,
     options: order.map((i) => q.options[i]),
     optionsEn,
+    optionIds: order,
+  }
+}
+
+/**
+ * Layer 1 + Layer 5: Deterministic per-student seeded option shuffle.
+ * Same student refreshing gets identical option order; distinct students get independent orders.
+ */
+export function toPublicMcSeeded(q: MCQuestion, studentSeed: string): PublicMc {
+  const order = seededOptionOrder(studentSeed, q.id, q.options.length)
+  const optionsEn = q.optionsEn
+    ? order.map((i) => q.optionsEn![i] ?? q.options[i])
+    : undefined
+  return {
+    id: q.id,
+    type: 'mc',
+    subject: q.subject,
+    topic: q.topic,
+    topicZh: q.topicZh,
+    topicEn: q.topicEn,
+    framework: q.framework,
+    frameworkZh: q.frameworkZh,
+    frameworkEn: q.frameworkEn,
+    frameworkEmoji: q.frameworkEmoji,
+    difficulty: q.difficulty,
+    year: q.year,
+    marks: q.marks,
+    content: q.content,
+    contentEn: q.contentEn,
+    options: order.map((i) => q.options[i]),
+    optionsEn,
+    optionIds: order,
   }
 }
 
@@ -194,12 +231,27 @@ export function toPublicWritten(q: WrittenQuestion): PublicWritten {
   }
 }
 
-export function checkMc(q: MCQuestion, chosenText: string): McCheckResult | null {
-  if (!q.options.includes(chosenText)) return null
+export function checkMc(
+  q: MCQuestion,
+  chosenText: string,
+  opts?: { durationMs?: number | null },
+): McCheckResult | null {
+  let matchedIndex = q.options.indexOf(chosenText)
+  if (matchedIndex === -1 && Array.isArray(q.optionsEn)) {
+    matchedIndex = q.optionsEn.indexOf(chosenText)
+  }
+  if (matchedIndex === -1) return null
   const correctText = q.options[q.correctIndex] ?? ''
+  const correct = matchedIndex === q.correctIndex
   const optionNotes = notesFor(q)
+  const timing = evaluateTimingFlag({
+    durationMs: opts?.durationMs,
+    expectedSeconds: q.expected_seconds,
+    difficulty: q.difficulty,
+    correct,
+  })
   return {
-    correct: chosenText === correctText,
+    correct,
     correctText,
     explanation: q.explanation,
     explanationEn: q.explanationEn,
@@ -208,6 +260,7 @@ export function checkMc(q: MCQuestion, chosenText: string): McCheckResult | null
     mcHack: q.mcHack,
     mcHackEn: q.mcHackEn,
     optionNotes,
+    timingFlag: timing.timingFlag,
   }
 }
 

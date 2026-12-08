@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { getSyncUserId } from '@/lib/auth/server'
-import { loadSubjectQuestions } from '@/data/questions/load'
+import { loadBank } from '@/lib/practice/bankCache'
 import type { MCQuestion } from '@/data/questions/types'
 import { SESSION_SIZE } from '@/lib/entitlements'
 import {
@@ -66,7 +66,7 @@ export async function POST(request: Request) {
       ? Math.floor(read.value.size)
       : SESSION_SIZE
 
-  const all = await loadSubjectQuestions(subjectId)
+  const all = await loadBank(subjectId)
   const mc = all.filter((q): q is MCQuestion => q.type === 'mc')
   if (mc.length === 0) {
     return NextResponse.json({ error: 'empty_bank' }, { status: 404 })

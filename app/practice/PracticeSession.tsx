@@ -123,7 +123,17 @@ function prepareQuestion(q: PublicMc): PreparedQuestion {
     explanation: '',
     marks: q.marks,
   }
-  return { ...stored, shuffledOptions: displayOptions(stored), correctZh: '' }
+  // DOCX Layer 1 + Layer 5: preserve server-side deterministic per-student seeded option order
+  // when `optionIds` is supplied by /api/practice/catalog so refreshing does not jump options.
+  const shuffledOptions: DisplayOption[] =
+    Array.isArray(q.optionIds) && q.optionIds.length === q.options.length
+      ? q.options.map((zh, i) => ({
+          zh,
+          en: q.optionsEn?.[i] ?? null,
+          optionId: q.optionIds![i],
+        }))
+      : displayOptions(stored)
+  return { ...stored, shuffledOptions, correctZh: '' }
 }
 
 // 3:5:2 draw lives in lib/sessionSample.ts (same ratios, plus a family skip so
@@ -469,13 +479,18 @@ export default function PracticeSession({
   const [flashIdx, setFlashIdx] = useState<number | null>(null)
  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => () => { if (flashTimer.current) clearTimeout(flashTimer.current) }, [])
+  const questionShownAtRef = useRef<number>(Date.now())
+  useEffect(() => {
+    questionShownAtRef.current = Date.now()
+  }, [currentQ?.id])
 
   const selectOption = useCallback(
     (zh: string, idx: number) => {
       if (answerState !== null || !currentQ || checking) return
       setChecking(true)
       setCheckNote(null)
-      void fetchMcCheck(subjectId, currentQ.id, zh)
+      const durationMs = Math.max(0, Date.now() - questionShownAtRef.current)
+      void fetchMcCheck(subjectId, currentQ.id, zh, durationMs)
         .then((graded) => {
           const isCorrect = graded.correct
           setReveal(graded)
