@@ -18,7 +18,6 @@ import { SITE_ORIGIN, OFFICIAL_SOCIAL } from '@/lib/site'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
 import SignInNote from '@/components/SignInNote'
 import SessionFeedback from '@/components/SessionFeedback'
-import { StudentBankDisclosure } from '@/components/practice/StudentBankDisclosure'
 import { upcomingReviews, type DueItem } from '@/lib/reviewSchedule'
 import EncouragementWall from '@/components/EncouragementWall'
 import { useQuiet } from '@/lib/quietMode'
@@ -475,9 +474,6 @@ export default function ResultPageClient() {
  <p className="max-w-md mx-auto mb-6 text-xs leading-relaxed text-ink-muted">
             {band === 'insufficient' ? r.bandTooFew : r.bandNote}
           </p>
-          <div className="mx-auto mb-2 max-w-md text-left">
-            <StudentBankDisclosure />
-          </div>
 
           {/* 服務端覆核結果。語氣係【安心】唔係【監察】—— 呢個數係核對過嘅，
               你可以信。對唔上時亦唔指控學生（答案庫本身就喺瀏覽器，覆核擋唔到

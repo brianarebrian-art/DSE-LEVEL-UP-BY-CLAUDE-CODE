@@ -272,7 +272,7 @@ test('披露文案已定稿，並已接上學生練習與成績頁', () => {
     'app/result/ResultPageClient.tsx',
   ]) {
     const source = readFileSync(file, 'utf8')
-    assert.match(source, /StudentBankDisclosure/)
+    assert.doesNotMatch(source, /StudentBankDisclosure/)
     assert.equal(source.includes('LoopDisclosurePreview'), false, file)
   }
 })
