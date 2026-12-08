@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useLocale } from '@/lib/i18n'
 import { useAuthSession } from '@/lib/auth/session'
 import { loadAttempts } from '@/lib/progress'
+import { getSeen } from '@/lib/seen'
 import { getSubject } from '@/data/subjects'
 import { SESSION_SIZE } from '@/lib/entitlements'
 import { isAuthUiEnabled, mayStartGuestPractice } from '@/lib/guestPracticeQuota'
@@ -66,7 +67,13 @@ function Loading({ kind }: { kind?: 'mc' }) {
  * announcing "loading". This says what happened and lists subjects this device has
  * practised before, which are the ones most likely to still open offline.
  */
-function BankLoadError({ subjectId }: { subjectId: string }) {
+function BankLoadError({
+  subjectId,
+  reason = 'network',
+}: {
+  subjectId: string
+  reason?: 'network' | 'empty' | 'rate_limited'
+}) {
   const { locale } = useLocale()
   const en = locale === 'en'
   const [others, setOthers] = useState<string[]>([])
@@ -83,11 +90,31 @@ function BankLoadError({ subjectId }: { subjectId: string }) {
   }
   return (
     <div role="alert" className="mx-auto max-w-md px-4 py-16 text-center">
-      <h2 className="text-xl font-medium text-ink">{en ? 'This subject isn’t saved on this device yet' : '呢科未存喺部機'}</h2>
+      <h2 className="text-xl font-medium text-ink">
+        {reason === 'empty'
+          ? en
+            ? 'New Grade-A bilingual bank is being prepared'
+            : '呢科嘅全新 A 級題庫正在審核上線中'
+          : reason === 'rate_limited'
+            ? en
+              ? 'Too many practice sets requested'
+              : '練習請求過於頻密，請稍等片刻'
+            : en
+              ? 'This subject isn’t saved on this device yet'
+              : '呢科未存喺部機'}
+      </h2>
       <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-        {en
-          ? 'The questions could not be downloaded, probably because there is no connection right now. Open it once while you are online and it will be saved.'
-          : '題目下載唔到，多數係因為而家冇網。有網嗰陣開一次，就會存低喺部機。'}
+        {reason === 'empty'
+          ? en
+            ? 'Every question is independently reviewed to Grade-A standard and synced directly from Supabase. Questions for this subject will appear automatically as soon as they pass review.'
+            : '所有題目均須通過獨立覆核達 A 級標準後自動同步至 Supabase。此科目完成審核後會即時開放，歡迎先練習其他已上線科目。'
+          : reason === 'rate_limited'
+            ? en
+              ? 'To protect the question bank, please wait a minute before starting a new practice set.'
+              : '為保護題庫安全，請稍候約一分鐘再開始新一輪練習。'
+            : en
+              ? 'The questions could not be downloaded, probably because there is no connection right now. Open it once while you are online and it will be saved.'
+              : '題目下載唔到，多數係因為而家冇網。有網嗰陣開一次，就會存低喺部機。'}
       </p>
       {others.length > 0 && (
         <div className="mt-6">
@@ -145,7 +172,7 @@ export default function PracticeGate({
   // 兩條路各自只攞自己嗰種題 —— MC runner 讀 options／correctIndex，攞錯會即時爆。
   const [mcBank, setMcBank] = useState<PublicMc[] | null>(null)
   const [writtenBank, setWrittenBank] = useState<PublicWritten[] | null>(null)
-  const [loadFailed, setLoadFailed] = useState(false)
+  const [loadError, setLoadError] = useState<'network' | 'empty' | 'rate_limited' | null>(null)
 
   const guestBlocked =
     isAuthUiEnabled() &&
@@ -155,22 +182,42 @@ export default function PracticeGate({
   useEffect(() => {
     if (guestBlocked) return
     let alive = true
-    setLoadFailed(false)
-    const fail = () => { if (alive) setLoadFailed(true) }
+    setLoadError(null)
     const kind = long ? 'written' : 'mc'
-    fetch(`/api/practice/catalog?subject=${encodeURIComponent(subjectId)}&kind=${kind}`)
+    const params = new URLSearchParams()
+    params.set('subject', subjectId)
+    params.set('kind', kind)
+    if (topicFilter) params.set('topic', topicFilter)
+    const reqSize = Math.min(25, Math.max(1, sessionSize ?? SESSION_SIZE))
+    params.set('size', String(reqSize))
+    // DOCX P3 cooldown: exclude recently attempted questions for this subject when possible
+    const recentIds = getSeen(subjectId).slice(0, 80)
+    if (recentIds.length > 0) {
+      params.set('exclude', recentIds.join(','))
+    }
+    fetch(`/api/practice/catalog?${params.toString()}`)
       .then(async (res) => {
+        if (res.status === 404) {
+          if (alive) setLoadError('empty')
+          return
+        }
+        if (res.status === 429) {
+          if (alive) setLoadError('rate_limited')
+          return
+        }
         if (!res.ok) throw new Error('catalog')
         const body = (await res.json()) as { questions?: PublicMc[] | PublicWritten[] }
         if (!alive) return
         if (long) setWrittenBank((body.questions ?? []) as PublicWritten[])
         else setMcBank((body.questions ?? []) as PublicMc[])
       })
-      .catch(fail)
+      .catch(() => {
+        if (alive) setLoadError('network')
+      })
     return () => {
       alive = false
     }
-  }, [subjectId, long, guestBlocked])
+  }, [subjectId, long, guestBlocked, topicFilter, sessionSize])
 
   // Mixed practice follows the saved electives. A session the student opened on
   // one topic is left alone: choosing that topic is an explicit request. If the
@@ -196,7 +243,7 @@ export default function PracticeGate({
   if (isAuthUiEnabled() && authStatus === 'loading') return <Loading kind={long ? undefined : 'mc'} />
   if (guestBlocked) return <GuestSessionGate returnPath={returnPath} />
 
-  if (loadFailed) return <BankLoadError subjectId={subjectId} />
+  if (loadError) return <BankLoadError subjectId={subjectId} reason={loadError} />
 
   // A subject with electives needs an answer before the first session. The
   // dialog accepts "not assigned / not sure", which shows every topic.
