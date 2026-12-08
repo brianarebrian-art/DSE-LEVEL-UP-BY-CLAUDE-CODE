@@ -1,12 +1,15 @@
 {
-  "schema": "wave-v2.1-progress/1",
-  "as_of_utc": "2026-12-08T12:07:52+00:00",
-  "phase": "authoring",
+  "schema": "wave-v2.1-progress/2",
+  "as_of_utc": "2026-12-08T12:53:15+00:00",
+  "phase": "authoring_and_review_queue",
   "subject_target": 25,
   "topic_target": 296,
   "question_target": 26620,
-  "topics_with_saved_initial_drafts": 20,
-  "initial_draft_rows_saved": 648,
-  "v21_published_questions_at_2026_12_08_1207_utc": 0,
-  "published_legacy_v2_at_same_check": 360
+  "topics_with_saved_drafts": 53,
+  "distinct_manifest_slots_with_saved_drafts": 3350,
+  "latest_drafts_with_exact_topic_quota": 17,
+  "latest_drafts_passing_strict_structure": 16,
+  "topics_with_complete_draft_review_receipt": 0,
+  "v21_published_questions": 0,
+  "legacy_v2_published_excluded": 360
 }
