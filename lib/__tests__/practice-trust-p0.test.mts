@@ -5,7 +5,8 @@ import type { MCQuestion } from '../../data/questions/types.ts'
 import { noteCount } from '../practice/noteCount.ts'
 import { projectPaperMc, toPublicMc, toStem, checkMc } from '../practice/publicQuestion.ts'
 import { conceptPreview } from '../practice/conceptPreview.ts'
-import { assertNoAnswerLeak } from '../practice/serverSession.ts'
+import '../practice/__tests__/serverOnlyFixture.mts'
+const { assertNoAnswerLeak } = await import('../practice/serverSession.ts')
 import { difficultyTier } from '../difficulty.ts'
 
 const sample: MCQuestion = {

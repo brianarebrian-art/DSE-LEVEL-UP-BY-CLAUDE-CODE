@@ -25,11 +25,11 @@ import QuestionProvenance from '@/components/QuestionProvenance'
 import BookmarkButton from '@/components/BookmarkButton'
 import StagedExplanation from '@/components/StagedExplanation'
 import OptionNotes from '@/components/OptionNotes'
-import { displayOptions, type DisplayOption } from '@/lib/optionNotes'
+import type { DisplayOption } from '@/lib/optionNotes'
 import { FOCUS_LIGHT_KEY } from '@/components/GlobalA11y'
 import type { Difficulty, Question } from '@/data/questions'
 import type { PublicMc, McCheckResult } from '@/lib/practice/publicQuestion'
-import { notesInSeenOrder } from '@/lib/practice/publicQuestion'
+import { notesInSeenOrder, seenOptions } from '@/lib/practice/browserQuestion'
 import { fetchMcCheck } from '@/lib/practice/checkClient'
 import { getSubject } from '@/data/subjects'
 import { predictGrade } from '@/lib/grading'
@@ -124,15 +124,8 @@ function prepareQuestion(q: PublicMc): PreparedQuestion {
     marks: q.marks,
   }
   // DOCX Layer 1 + Layer 5: preserve server-side deterministic per-student seeded option order
-  // when `optionIds` is supplied by /api/practice/catalog so refreshing does not jump options.
-  const shuffledOptions: DisplayOption[] =
-    Array.isArray(q.optionIds) && q.optionIds.length === q.options.length
-      ? q.options.map((zh, i) => ({
-          zh,
-          en: q.optionsEn?.[i] ?? null,
-          optionId: q.optionIds![i],
-        }))
-      : displayOptions(stored)
+  // Use display-only indices for presentation; canonical indices never reach the client.
+  const shuffledOptions: DisplayOption[] = seenOptions(q)
   return { ...stored, shuffledOptions, correctZh: '' }
 }
 
@@ -479,7 +472,7 @@ export default function PracticeSession({
   const [flashIdx, setFlashIdx] = useState<number | null>(null)
  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => () => { if (flashTimer.current) clearTimeout(flashTimer.current) }, [])
-  const questionShownAtRef = useRef<number>(Date.now())
+  const questionShownAtRef = useRef<number>(0)
   useEffect(() => {
     questionShownAtRef.current = Date.now()
   }, [currentQ?.id])

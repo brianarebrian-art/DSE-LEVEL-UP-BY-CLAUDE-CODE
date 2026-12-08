@@ -4,92 +4,36 @@ import { getSyncUserId } from '@/lib/auth/server'
 import { loadBank } from '@/lib/practice/bankCache'
 import type { MCQuestion } from '@/data/questions/types'
 import { SESSION_SIZE } from '@/lib/entitlements'
-import {
-  assertNoAnswerLeak,
-  buildSession,
-  isPilotSubject,
-  serverGradeEnabled,
-  serverGradeReady,
-} from '@/lib/practice/serverSession'
+import { assertNoAnswerLeak, buildSession, isPilotSubject, serverGradeEnabled, serverGradeReady } from '@/lib/practice/serverSession'
+import { allowPracticeRequest, MAX_PRACTICE_ITEMS, practiceBankReady, PRACTICE_NO_STORE, validPracticeSubject } from '@/lib/practice/access'
 
 export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs'
+const error = (code: string, status: number) => NextResponse.json({ error: code }, { status, headers: PRACTICE_NO_STORE })
 
-/**
- * POST /api/practice/session
- * Feature flag: PRACTICE_SERVER_GRADE=1 + PRACTICE_SESSION_HMAC_SECRET (≥32 chars)
- */
 export async function POST(request: Request) {
-  if (!serverGradeEnabled()) {
-    return NextResponse.json(
-      {
-        error: 'server_grade_disabled',
-        hint: 'Set PRACTICE_SERVER_GRADE=1 after charter 2B sign-off',
-      },
-      { status: 503 },
-    )
-  }
-  if (!serverGradeReady()) {
-    return NextResponse.json(
-      {
-        error: 'hmac_secret_required',
-        hint: 'Set PRACTICE_SESSION_HMAC_SECRET to a random string ≥32 characters',
-      },
-      { status: 503 },
-    )
-  }
-
+  if (!serverGradeEnabled() || !serverGradeReady() || !practiceBankReady()) return error('practice_unavailable', 503)
   const userId = await getSyncUserId()
-  if (!userId) {
-    return NextResponse.json({ error: 'unauthenticated' }, { status: 401 })
+  if (!allowPracticeRequest(request, 'session', userId ? `u:${userId}` : null)) {
+    return NextResponse.json({ error: 'rate_limited' }, { status: 429, headers: { ...PRACTICE_NO_STORE, 'retry-after': '600' } })
   }
-
-  const read = await readJsonLimited<{ subjectId?: unknown; size?: unknown }>(
-    request,
-    BODY_LIMIT.small,
-  )
-  if (!read.ok) {
-    return NextResponse.json({ error: 'invalid_body' }, { status: read.status })
-  }
+  if (!userId) return error('unauthenticated', 401)
+  const read = await readJsonLimited<{ subjectId?: unknown; size?: unknown }>(request, BODY_LIMIT.small)
+  if (!read.ok) return error('invalid_body', read.status)
   const subjectId = read.value?.subjectId
-  if (typeof subjectId !== 'string' || subjectId.length === 0 || subjectId.length > 60) {
-    return NextResponse.json({ error: 'invalid_subjectId' }, { status: 400 })
-  }
-  if (!isPilotSubject(subjectId)) {
-    return NextResponse.json(
-      { error: 'subject_not_in_pilot', subjectId },
-      { status: 400 },
-    )
-  }
-
-  const size =
-    typeof read.value?.size === 'number' && read.value.size > 0 && read.value.size <= 40
-      ? Math.floor(read.value.size)
-      : SESSION_SIZE
-
-  const all = await loadBank(subjectId)
-  const mc = all.filter((q): q is MCQuestion => q.type === 'mc')
-  if (mc.length === 0) {
-    return NextResponse.json({ error: 'empty_bank' }, { status: 404 })
-  }
-
-  let built: ReturnType<typeof buildSession>
+  if (!validPracticeSubject(subjectId)) return error('invalid_subject', 400)
+  if (!isPilotSubject(subjectId)) return error('subject_not_in_pilot', 400)
+  const requested = read.value?.size
+  if (requested !== undefined && (typeof requested !== 'number' || !Number.isInteger(requested) || requested < 1 || requested > MAX_PRACTICE_ITEMS)) return error('invalid_size', 400)
+  const size = typeof requested === 'number' ? requested : Math.min(SESSION_SIZE, MAX_PRACTICE_ITEMS)
   try {
-    built = buildSession(subjectId, mc, size)
+    const mc = (await loadBank(subjectId)).filter((q): q is MCQuestion => q.type === 'mc')
+    if (mc.length === 0) return error('empty_bank', 404)
+    const built = buildSession(subjectId, mc, size, `u:${userId}`)
+    const body = { sessionId: built.sessionId, subjectId, token: built.token, items: built.publicItems, disclaimer: 'DSE Level Up 非官方練習卷。答案鍵不在本回應內。題目未經註冊教師審定。' }
+    if (assertNoAnswerLeak(body).length) return error('answer_leak_guard', 500)
+    return NextResponse.json(body, { headers: PRACTICE_NO_STORE })
   } catch {
-    return NextResponse.json({ error: 'session_build_failed' }, { status: 500 })
+    return error('practice_unavailable', 503)
   }
-
-  const body = {
-    sessionId: built.sessionId,
-    subjectId,
-    token: built.token,
-    items: built.publicItems,
-    disclaimer:
-      'DSE Level Up 非官方練習卷。答案鍵不在本回應內。題目未經註冊教師審定。',
-  }
-  const leaks = assertNoAnswerLeak(body)
-  if (leaks.length) {
-    return NextResponse.json({ error: 'answer_leak_guard', leaks }, { status: 500 })
-  }
-  return NextResponse.json(body)
 }

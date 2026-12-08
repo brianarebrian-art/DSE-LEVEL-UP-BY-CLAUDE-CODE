@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import { describe, it, before } from 'node:test'
 import type { MCQuestion } from '../../../data/questions/types.ts'
-import {
+import './serverOnlyFixture.mts'
+const {
   assertNoAnswerLeak,
   buildSession,
   decodeSession,
   gradeSession,
-} from '../serverSession.ts'
+} = await import('../serverSession.ts')
 
 before(() => {
   process.env.PRACTICE_SESSION_HMAC_SECRET = 'test-secret-at-least-32-characters-long!!'

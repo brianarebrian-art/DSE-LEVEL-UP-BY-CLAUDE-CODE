@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { createRequire, Module } from 'node:module'
 import {
   BILINGUAL_PAPER_SUBJECTS,
   CHINESE_ONLY_PAPER_SUBJECTS,
@@ -19,38 +20,26 @@ import {
   selectAntiCheatSlice,
 } from '../practice/antiCheat.ts'
 import { checkMc, toPublicMcSeeded } from '../practice/publicQuestion.ts'
-import {
-  clearSupabaseBankCache,
-  isSupabaseQuestionSourceEnabled,
-  loadSubjectQuestionsFromSupabase,
-} from '../practice/supabaseBank.ts'
 import type { MCQuestion } from '../../data/questions/types.ts'
 
+// The standalone Node test runner does not use Next's server module resolver.
+const require = createRequire(import.meta.url)
+const boundaryId = require.resolve('server-only')
+const boundary = new Module(boundaryId)
+boundary.loaded = true
+require.cache[boundaryId] = boundary
+const { clearSupabaseBankCache, isSupabaseQuestionSourceEnabled, loadSubjectQuestionsFromSupabase } = await import('../practice/supabaseBank.ts')
+
 const SAMPLE_MC: MCQuestion = {
-  id: 'math_quad_v2_001',
-  type: 'mc',
-  subject: 'math',
-  topic: 'quadratic_equations',
-  topicZh: '二次方程',
-  topicEn: 'Quadratic Equations',
-  framework: 'algebra',
-  frameworkZh: '代數',
-  frameworkEn: 'Algebra',
-  frameworkEmoji: '📐',
-  difficulty: 'hard',
-  year: 2027,
-  marks: 1,
-  content: '若方程 x² - 6x + k = 0 有兩個相等實根，求 k 的值。',
-  contentEn: 'If the equation x² - 6x + k = 0 has two equal real roots, find the value of k.',
-  options: ['6', '9', '12', '36'],
-  optionsEn: ['6', '9', '12', '36'],
-  correctIndex: 1,
-  explanation: '判別式 Δ = (-6)² - 4(1)(k) = 0，故 k = 9。',
-  explanationEn: 'Discriminant Δ = (-6)² - 4(1)(k) = 0, therefore k = 9.',
-  expected_seconds: 90,
-  difficulty_level: 5,
-  question_subtype: 'calculation',
-  knowledge_tags: ['discriminant', 'quadratic_equations'],
+  id: 'synthetic-fixture', type: 'mc', subject: 'math', topic: 'fixture_topic',
+  topicZh: '測試分類', topicEn: 'Test topic', framework: 'fixture_framework',
+  frameworkZh: '測試範圍', frameworkEn: 'Test framework', frameworkEmoji: '',
+  difficulty: 'hard', year: 2027, marks: 1, content: '測試欄位', contentEn: 'Fixture field',
+  options: ['甲', '乙', '丙', '丁'], optionsEn: ['first', 'second', 'third', 'fourth'],
+  correctIndex: 1, explanation: '測試說明', explanationEn: 'Fixture explanation',
+  steps: ['測試步驟'], stepsEn: ['Fixture step'],
+  optionNotes: [0, 1, 2, 3].map(optionId => ({ optionId, zh: `測試 ${optionId}`, en: `Fixture ${optionId}` })),
+  expected_seconds: 90, difficulty_level: 5, question_subtype: 'concept', knowledge_tags: ['fixture-a', 'fixture-b'],
 }
 
 test('25-subject HKDSE language classification covers 3 zh-only + 2 en-only + 20 bilingual', () => {
@@ -82,8 +71,8 @@ test('25-subject HKDSE language classification covers 3 zh-only + 2 en-only + 20
 })
 
 test('DOCX Layer 1 + Layer 5: seededOptionOrder is deterministic per student and independent across students', () => {
-  const orderA1 = seededOptionOrder('u:student-alice', 'math_quad_v2_001', 4)
-  const orderA2 = seededOptionOrder('u:student-alice', 'math_quad_v2_001', 4)
+  const orderA1 = seededOptionOrder('u:student-alice', SAMPLE_MC.id, 4)
+  const orderA2 = seededOptionOrder('u:student-alice', SAMPLE_MC.id, 4)
   assert.deepEqual(orderA1, orderA2, 'Same student must see identical option order on refresh')
   assert.deepEqual([...orderA1].sort(), [0, 1, 2, 3])
 
@@ -91,8 +80,8 @@ test('DOCX Layer 1 + Layer 5: seededOptionOrder is deterministic per student and
   const posCounts = [0, 0, 0, 0]
   for (let i = 0; i < 400; i++) {
     const pub = toPublicMcSeeded(SAMPLE_MC, `u:student-${i}`)
-    assert.ok(Array.isArray(pub.optionIds) && pub.optionIds.length === 4)
-    const correctPos = pub.optionIds!.indexOf(SAMPLE_MC.correctIndex)
+    assert.equal('optionIds' in pub, false)
+    const correctPos = pub.options.indexOf(SAMPLE_MC.options[SAMPLE_MC.correctIndex])
     assert.ok(correctPos >= 0 && correctPos < 4)
     posCounts[correctPos]++
   }
@@ -179,7 +168,7 @@ test('Locked Supabase loader requires SUPABASE_SERVICE_ROLE_KEY and never querie
   try {
     clearSupabaseBankCache()
     delete process.env.QBANK_SOURCE
-    process.env.SUPABASE_URL = 'https://example.supabase.co'
+    process.env.SUPABASE_URL = 'https://synthetic.invalid'
     delete process.env.SUPABASE_SERVICE_ROLE_KEY
     assert.equal(isSupabaseQuestionSourceEnabled(), false, 'Must NOT enable without service_role key')
 

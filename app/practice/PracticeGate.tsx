@@ -10,7 +10,10 @@ import { getSeen } from '@/lib/seen'
 import { getSubject } from '@/data/subjects'
 import { SESSION_SIZE } from '@/lib/entitlements'
 import { isAuthUiEnabled, mayStartGuestPractice } from '@/lib/guestPracticeQuota'
-import { withheldWritten, type PublicMc, type PublicWritten } from '@/lib/practice/publicQuestion'
+import type { PublicMc, PublicWritten } from '@/lib/practice/publicQuestion'
+import { withheldWritten } from '@/lib/practice/browserQuestion'
+import { rememberQuestionGrants } from '@/lib/practice/checkClient'
+import { loadPracticeCatalog } from '@/lib/practice/catalogClient'
 import { PracticeSkeleton } from '@/components/Skeleton'
 import { A11yButton } from '@/components/A11yPanel'
 import ElectiveSelector, { useElectiveSelection } from '@/components/ElectiveSelector'
@@ -183,6 +186,8 @@ export default function PracticeGate({
     if (guestBlocked) return
     let alive = true
     setLoadError(null)
+    setMcBank(null)
+    setWrittenBank(null)
     const kind = long ? 'written' : 'mc'
     const params = new URLSearchParams()
     params.set('subject', subjectId)
@@ -195,29 +200,17 @@ export default function PracticeGate({
     if (recentIds.length > 0) {
       params.set('exclude', recentIds.join(','))
     }
-    fetch(`/api/practice/catalog?${params.toString()}`)
-      .then(async (res) => {
-        if (res.status === 404) {
-          if (alive) setLoadError('empty')
-          return
-        }
-        if (res.status === 429) {
-          if (alive) setLoadError('rate_limited')
-          return
-        }
-        if (!res.ok) throw new Error('catalog')
-        const body = (await res.json()) as { questions?: PublicMc[] | PublicWritten[] }
-        if (!alive) return
-        if (long) setWrittenBank((body.questions ?? []) as PublicWritten[])
-        else setMcBank((body.questions ?? []) as PublicMc[])
-      })
-      .catch(() => {
-        if (alive) setLoadError('network')
-      })
+    void loadPracticeCatalog(params).then((result) => {
+      if (!alive) return
+      if (!result.ok) { setLoadError(result.reason); return }
+      rememberQuestionGrants(subjectId, result.questions)
+      if (long) setWrittenBank(result.questions as PublicWritten[])
+      else setMcBank(result.questions as PublicMc[])
+    })
     return () => {
       alive = false
     }
-  }, [subjectId, long, guestBlocked, topicFilter, sessionSize])
+  }, [subjectId, long, guestBlocked, topicFilter, sessionSize, authStatus])
 
   // Mixed practice follows the saved electives. A session the student opened on
   // one topic is left alone: choosing that topic is an explicit request. If the
