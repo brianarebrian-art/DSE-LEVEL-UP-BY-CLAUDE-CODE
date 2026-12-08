@@ -1,15 +1,15 @@
 {
   "schema_version": "qbank-v2-progress-summary",
-  "updated_at_utc": "2026-12-08T08:50:52Z",
+  "updated_at_utc": "2026-12-08T09:33:45Z",
   "stop_condition": "ALL 26,620 questions individually verified Grade A by independent non-author review (no 24h cap)",
   "totals": {
     "target_questions": 26620,
     "target_topics": 296,
-    "generated_questions": 60,
-    "reviewed_questions": 0,
-    "grade_a_questions": 0,
-    "grade_b_questions": 0,
-    "grade_c_questions": 0,
+    "generated_questions": 270,
+    "reviewed_questions": 270,
+    "grade_a_questions": 53,
+    "grade_b_questions": 208,
+    "grade_c_questions": 9,
     "topics_100pct_a": 0,
     "topics_in_progress": 3,
     "topics_pending": 293
@@ -100,10 +100,10 @@
       "topics_total": 12,
       "topics_100pct_a": 0,
       "quota": 1079,
-      "generated": 15,
-      "grade_a": 0,
-      "grade_b": 0,
-      "grade_c": 0
+      "generated": 90,
+      "grade_a": 19,
+      "grade_b": 68,
+      "grade_c": 3
     },
     "english-literature": {
       "topics_total": 10,
@@ -181,10 +181,10 @@
       "topics_total": 25,
       "topics_100pct_a": 0,
       "quota": 2248,
-      "generated": 15,
-      "grade_a": 0,
-      "grade_b": 0,
-      "grade_c": 0
+      "generated": 90,
+      "grade_a": 14,
+      "grade_b": 73,
+      "grade_c": 3
     },
     "music": {
       "topics_total": 10,
@@ -208,10 +208,10 @@
       "topics_total": 13,
       "topics_100pct_a": 0,
       "quota": 1170,
-      "generated": 30,
-      "grade_a": 0,
-      "grade_b": 0,
-      "grade_c": 0
+      "generated": 90,
+      "grade_a": 20,
+      "grade_b": 67,
+      "grade_c": 3
     },
     "technology-living": {
       "topics_total": 10,
