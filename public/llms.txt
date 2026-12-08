@@ -25,37 +25,12 @@ Contact: dselevelup@gmail.com
 ## Question-bank scope
 
 <!-- BEGIN GENERATED QUESTION SCOPE -->
-The generated question-bank summary lists 26,620 questions across 25 HKDSE subjects:
-25,529 multiple-choice and 1,091
-written questions. Subject totals are the default practice pool. Items recomputed by a
-program and not checked one by one are excluded from these totals; the transparency
-page is the single source for practice, withdrawn, and held-out counts. Subject totals:
-
-- math 1831
-- m2 983
-- m1 898
-- physics 1120
-- chemistry 979
-- biology 1112
-- english 1049
-- chinese 1101
-- bafs 990
-- ict 1111
-- economics 1061
-- csd 984
-- chinese-history 1087
-- history 1089
-- geography 1108
-- chinese-literature 1055
-- english-literature 1027
-- ethics-religious 866
-- ths 1021
-- health-management 1021
-- design-tech 1022
-- visual-arts 1013
-- music 1027
-- pe 1032
-- technology-living 1033
+Published question counts are fetched live on the subject and transparency pages.
+When the live service is unavailable or the browser is offline, counts are unknown;
+no generated, cached or local-bank total is substituted. This static file intentionally
+contains no question inventory totals. Written responses are self-assessed against a
+reference answer. Withdrawn and held-out inventory totals are not provided by the
+published-bank count service and are not presented as current figures.
 <!-- END GENERATED QUESTION SCOPE -->
 
 There is no public third-party API or MCP server. Read public content pages;

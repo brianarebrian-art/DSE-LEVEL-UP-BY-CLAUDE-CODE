@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import type { Topic } from '@/data/questions'
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import { inventoryTopics, topicInventory, type TopicLabel } from '@/app/subjects/liveInventory'
 import { useLocale } from '@/lib/i18n'
 import { loadAttempts } from '@/lib/progress'
 import { getTopicStats } from '@/lib/topicStats'
-import { SESSION_SIZE } from '@/lib/entitlements'
+import { SESSION_SIZE, sessionMinutes } from '@/lib/entitlements'
 import { LEVEL_LABEL, type TopicEvidence } from '@/lib/topicEvidence'
 import { recommendNextPractice, type Recommendation } from '@/lib/recommendNext'
 import { getWrongAnswerLog } from '@/lib/reverseLog'
@@ -63,30 +64,34 @@ export default function SubjectProgressPanel({
   tally,
 }: {
   subjectId: string
-  topics: Topic[]
+  topics: TopicLabel[]
   tally: TopicTally | null
 }) {
   const { locale } = useLocale()
   const en = locale === 'en'
+  const counts = useLiveBankCounts()
+  const liveTopics = useMemo(() => inventoryTopics(topics, counts, subjectId), [topics, counts, subjectId])
   const [last, setLast] = useState<{ score: number; total: number; timestamp: number } | null>(null)
   const [rec, setRec] = useState<Recommendation | null>(null)
   useEffect(() => {
     const attempts = loadAttempts()
     const mine = attempts.filter((a) => a.subjectId === subjectId)
     setLast(mine.reduce<{ score: number; total: number; timestamp: number } | null>((a, b) => (!a || b.timestamp > a.timestamp ? b : a), null))
-    if (!tally) return
+    if (!tally || liveTopics === null) { setRec(null); return }
     // 改進循環 2（2026-09-30）：最近答錯、答對率、未試過三層，見 lib/recommendNext.ts。
     setRec(recommendNextPractice({
       subject: subjectId,
-      questionCounts: topics,
+      questionCounts: liveTopics,
       topicEvidence: tally,
       recentErrors: getWrongAnswerLog(),
       recentSessions: attempts,
     }))
-  }, [subjectId, topics, tally])
+  }, [subjectId, liveTopics, tally])
 
   if (!tally || (!last && Object.keys(tally).length === 0)) return null
-  const step = rec
+  const available = rec ? topicInventory(counts, subjectId, rec.topic) : null
+  const step = available !== null && available.mc > 0 ? rec : null
+  const size = step && available ? Math.min(SESSION_SIZE, available.mc) : null
   const topic = step && topics.find((t) => t.id === step.topic)
   const name = topic ? (en ? (topic.en ?? topic.zh) : topic.zh) : ''
   const date = last ? new Date(last.timestamp).toLocaleDateString(en ? 'en-GB' : 'zh-HK', { month: 'short', day: 'numeric' }) : ''
@@ -110,8 +115,8 @@ export default function SubjectProgressPanel({
             className="mt-3 inline-flex min-h-12 items-center rounded-xl bg-accent-strong px-4 text-sm font-medium text-on-accent hover:bg-accent-hover"
           >
             {en
-              ? `${SESSION_SIZE} questions on ${name} · about ${step.estimatedMinutes} min`
-              : `做 ${SESSION_SIZE} 題「${name}」· 約 ${step.estimatedMinutes} 分鐘`}
+              ? `${size} questions on ${name} · about ${sessionMinutes(size!)} min`
+              : `做 ${size} 題「${name}」· 約 ${sessionMinutes(size!)} 分鐘`}
           </Link>
         </div>
       )}

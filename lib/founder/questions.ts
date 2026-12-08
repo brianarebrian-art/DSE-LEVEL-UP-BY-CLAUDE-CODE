@@ -3,6 +3,7 @@ import { getActiveSubjects, subjects } from '@/data/subjects'
 import { getSubjectQuestions } from '@/data/questions'
 import type { AnyQuestion } from '@/data/questions/types'
 import { stripEmoji } from '@/lib/stripEmoji'
+import { readLiveBankCounts } from '@/lib/counts/server'
 
 export type FounderQuestionRow = {
   id: string
@@ -26,10 +27,10 @@ export type QuestionListQuery = {
 
 export type QuestionListResult = {
   rows: FounderQuestionRow[]
-  total: number
+  hasNextPage: boolean
   page: number
   pageSize: number
-  subjects: { id: string; name: string; count: number }[]
+  subjects: { id: string; name: string; count: number | null }[]
   updatedAt: string
   source: 'static_bank'
   note: string
@@ -50,14 +51,15 @@ function stemOf(q: AnyQuestion): string {
  * 題庫列表 —— 伺服器分頁／篩選，唔一次 dump 全庫去瀏覽器。
  * 現階段來源係靜態 barrel（同學生前台一致）；草稿／下架狀態需接 review／DB 後擴充。
  */
-export function listFounderQuestions(query: QuestionListQuery): QuestionListResult {
+export async function listFounderQuestions(query: QuestionListQuery): Promise<QuestionListResult> {
   const pageSize = Math.min(Math.max(query.pageSize ?? 50, 10), 100)
   const page = Math.max(query.page ?? 1, 1)
   const needle = (query.q ?? '').trim().toLowerCase()
   const subjectFilter = query.subject?.trim() || ''
   const difficultyFilter = query.difficulty?.trim() || ''
 
-  const counts: { id: string; name: string; count: number }[] = []
+  const liveCounts = await readLiveBankCounts().catch(() => null)
+  const counts: { id: string; name: string; count: number | null }[] = []
   const all: FounderQuestionRow[] = []
 
   const pool = subjectFilter
@@ -71,7 +73,7 @@ export function listFounderQuestions(query: QuestionListQuery): QuestionListResu
     } catch {
       qs = []
     }
-    counts.push({ id: s.id, name: s.name, count: qs.length })
+    counts.push({ id: s.id, name: s.name, count: liveCounts ? liveCounts.subjects[s.id]?.total ?? 0 : null })
     for (const q of qs) {
       const difficulty = String((q as { difficulty?: string }).difficulty ?? '')
       if (difficultyFilter && difficulty !== difficultyFilter) continue
@@ -99,11 +101,7 @@ export function listFounderQuestions(query: QuestionListQuery): QuestionListResu
   if (subjectFilter) {
     for (const s of getActiveSubjects()) {
       if (counts.some((c) => c.id === s.id)) continue
-      try {
-        counts.push({ id: s.id, name: s.name, count: getSubjectQuestions(s.id).length })
-      } catch {
-        counts.push({ id: s.id, name: s.name, count: 0 })
-      }
+      counts.push({ id: s.id, name: s.name, count: liveCounts ? liveCounts.subjects[s.id]?.total ?? 0 : null })
     }
   }
 
@@ -114,19 +112,18 @@ export function listFounderQuestions(query: QuestionListQuery): QuestionListResu
     return a.id.localeCompare(b.id)
   })
 
-  const total = all.length
   const start = (page - 1) * pageSize
   const rows = all.slice(start, start + pageSize)
 
   return {
     rows,
-    total,
+    hasNextPage: start + pageSize < all.length,
     page,
     pageSize,
     subjects: counts.sort((a, b) => a.name.localeCompare(b.name, 'zh-HK')),
     updatedAt: new Date().toISOString(),
     source: 'static_bank',
-    note: '目前讀取已發佈靜態題庫；草稿／下架／版本歷史需接 DB 擴充後寫入。編輯唔會直接改正式題庫檔。',
+    note: '題數來自即時已發布題庫；下方搜尋只供查閱本部署版本的目錄，不顯示版本目錄題數。編輯唔會直接改正式題庫檔。',
   }
 }
 

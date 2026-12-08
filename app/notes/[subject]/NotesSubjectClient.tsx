@@ -11,12 +11,14 @@ import QRCode from '@/components/QRCode'
 import { useLocale } from '@/lib/i18n'
 import MathText from '@/components/MathText'
 import { getSubject } from '@/data/subjects'
-import { SUBJECT_SUMMARY, SUBJECT_TOPICS } from '@/data/questions/summary.generated'
+import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import { subjectInventory, topicInventory, liveTopicLabels, livePracticePath, inventoryStatus } from '@/app/subjects/liveInventory'
+import { SITE_ORIGIN } from '@/lib/site'
 import { getReverseLog, type ReverseLogEntry } from '@/lib/reverseLog'
 import { getTopicStats, type TopicStatEntry } from '@/lib/topicStats'
 import { accuracy, type TopicNote } from '@/lib/notes/notes'
 import { getSubjectStudyNotes, type StudyNote } from '@/lib/notes/studyNotes'
-import { practiceTopicPath, practiceTopicUrl } from '@/lib/notes/practiceLink'
 import { topicExplainerSrc } from '@/data/notes/explainers'
 
 const CAUSE_LABEL: Record<'A' | 'B' | 'C', { zh: string; en: string }> = {
@@ -34,15 +36,22 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
   const router = useRouter()
 
   const meta = getSubject(subjectId)
-  const topics = useMemo(() => SUBJECT_TOPICS[subjectId] ?? [], [subjectId])
-  const questionCount = SUBJECT_SUMMARY[subjectId]?.total ?? 0
+  const counts = useLiveBankCounts()
+  const inventory = subjectInventory(counts, subjectId)
   const [note, setNote] = useState<TopicNote | null>(null)
-  const [noteState, setNoteState] = useState<'loading' | 'ready' | 'empty'>('loading')
+  const [noteState, setNoteState] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading')
 
   const [selected, setSelected] = useState<string>('')
   const [log, setLog] = useState<ReverseLogEntry[]>([])
   const [stats, setStats] = useState<TopicStatEntry[]>([])
   const [studyByTopic, setStudyByTopic] = useState<Record<string, StudyNote>>({})
+  const [studyState, setStudyState] = useState<'loading' | 'ready' | 'error'>('loading')
+  const topics = useMemo(() => {
+    const labels = TOPIC_LABELS[subjectId] ?? []
+    const known = new Set(labels.map((t) => t.id))
+    const noteLabels = Object.entries(studyByTopic).filter(([id]) => !known.has(id)).map(([id, note]) => ({ id, zh: note.titleZh, en: note.titleEn, framework: '' }))
+    return liveTopicLabels([...labels, ...noteLabels], counts, subjectId)
+  }, [subjectId, counts, studyByTopic])
 
   useEffect(() => {
     setLog(getReverseLog())
@@ -51,7 +60,10 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
 
   useEffect(() => {
     let alive = true
-    getSubjectStudyNotes(subjectId).then((notes) => { if (alive) setStudyByTopic(notes) })
+    setStudyState('loading')
+    setStudyByTopic({})
+    getSubjectStudyNotes(subjectId).then((notes) => { if (alive) { setStudyByTopic(notes); setStudyState('ready') } })
+      .catch(() => { if (alive) setStudyState('error') })
     return () => { alive = false }
   }, [subjectId])
 
@@ -97,7 +109,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
       .catch(() => {
         if (!alive) return
         setNote(null)
-        setNoteState('empty')
+        setNoteState('error')
       })
     return () => { alive = false }
   }, [topics, selected, stats, subjectId, log])
@@ -105,8 +117,10 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
   const study = selected ? (studyByTopic[selected] ?? null) : null
 
   const acc = note ? accuracy(note) : null
-  const practicePath = selected ? practiceTopicPath(subjectId, selected) : ''
-  const practiceUrl = selected ? practiceTopicUrl(subjectId, selected) : ''
+  const selectedInventory = selected ? topicInventory(counts, subjectId, selected) : null
+  const canPractice = selectedInventory !== null && selectedInventory.total > 0
+  const practicePath = selected ? livePracticePath(subjectId, selected, counts) : ''
+  const practiceUrl = selected ? `${SITE_ORIGIN}${practicePath}` : ''
   const explainer = selected
     ? topicExplainerSrc(subjectId, selected, study?.explainerSrc)
     : null
@@ -130,10 +144,10 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
           {en ? meta?.nameEn : meta?.name}
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
-          {tr(
-            `${topics.length} 個課題 · ${questionCount} 題 · 每課題一份可列印自學筆記`,
-            `${topics.length} topics · ${questionCount} questions · printable notes per topic`,
-          )}
+          {inventory === null ? inventoryStatus(en) : tr(`即時題庫：${inventory.total} 題 · ${Object.values(inventory.topics).filter((t) => t.total > 0).length} 個有題課題`, `Live bank: ${inventory.total} questions · ${Object.values(inventory.topics).filter((t) => t.total > 0).length} topics with questions`)}
+        </p>
+        <p className="mt-1 text-sm text-ink-muted">
+          {studyState === 'ready' ? tr(`${Object.keys(studyByTopic).length} 份可閱讀筆記（與題庫數量分開）`, `${Object.keys(studyByTopic).length} readable notes (separate from bank coverage)`) : tr('筆記內容可獨立閱讀', 'Notes can be read independently')}
         </p>
       </header>
 
@@ -158,6 +172,10 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
         ))}
       </div>
 
+      <p className="mb-4 text-sm text-ink-muted" role="status">
+        {selectedInventory === null ? inventoryStatus(en) : tr(`本課題即時題庫：${selectedInventory.total} 題（MC ${selectedInventory.mc} · 短答 ${selectedInventory.text} · 長題 ${selectedInventory.long}）· 補底 ${selectedInventory.easy} / 普通 ${selectedInventory.medium} / 拔尖 ${selectedInventory.hard}`, `Live topic bank: ${selectedInventory.total} questions (MC ${selectedInventory.mc} · short answer ${selectedInventory.text} · long ${selectedInventory.long}) · foundation ${selectedInventory.easy} / standard ${selectedInventory.medium} / stretch ${selectedInventory.hard}`)}
+      </p>
+
       {(study || note) && (
         <article className="print-keep space-y-4" id="study-note-print-root">
           {/* 螢幕工具列 */}
@@ -170,20 +188,20 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
               <Printer size={15} aria-hidden="true" />
               {tr('列印／儲存 PDF', 'Print / Save PDF')}
             </button>
-            <Link
+            {canPractice && <Link
               href={practicePath}
               className="inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded-lg border border-line bg-surface-raised px-4 py-2 text-sm font-medium text-ink hover:bg-line"
             >
               <Target size={15} aria-hidden="true" />
               {tr('即刻練呢個課題', 'Practise this topic')}
-            </Link>
-            <Link
+            </Link>}
+            {canPractice && <Link
               href={`/paper-warrior?subject=${encodeURIComponent(subjectId)}&topic=${encodeURIComponent(selected)}`}
               className="inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded-lg border border-line bg-surface-raised px-4 py-2 text-sm font-medium text-ink hover:bg-line"
             >
               <Download size={15} aria-hidden="true" />
               {tr('印紙筆卷', 'Print paper set')}
-            </Link>
+            </Link>}
           </div>
 
           {/* 自學筆記正文 */}
@@ -242,10 +260,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
                 {tr('題庫與你的進度', 'Bank & your progress')}
               </h3>
               <p className="mt-1.5 text-sm text-ink-muted">
-                {tr(
-                  `${note.total} 題 · 補底 ${note.difficulty.easy} / 普通 ${note.difficulty.medium} / 拔尖 ${note.difficulty.hard}`,
-                  `${note.total} questions · ${note.difficulty.easy} foundation / ${note.difficulty.medium} standard / ${note.difficulty.hard} stretch`,
-                )}
+                {selectedInventory === null ? inventoryStatus(en) : tr(`即時題庫：${selectedInventory.total} 題 · 補底 ${selectedInventory.easy} / 普通 ${selectedInventory.medium} / 拔尖 ${selectedInventory.hard}`, `Live bank: ${selectedInventory.total} questions · ${selectedInventory.easy} foundation / ${selectedInventory.medium} standard / ${selectedInventory.hard} stretch`)}
               </p>
               <p className="mt-1 text-sm">
                 {acc !== null ? (
@@ -306,7 +321,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
           )}
 
           {/* 列印末頁：QR → 練習 */}
-          <footer className="print-keep print-qr-break mt-6 rounded-2xl border border-line bg-white p-5 text-black">
+          {canPractice && <footer className="print-keep print-qr-break mt-6 rounded-2xl border border-line bg-white p-5 text-black">
             <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
               <QRCode value={practiceUrl} size={128} className="shrink-0" />
               <div className="text-center sm:text-left">
@@ -328,20 +343,22 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
                 </p>
               </div>
             </div>
-          </footer>
+          </footer>}
         </article>
       )}
 
       {!study && !note && (
         <p className="rounded-2xl border border-line bg-surface-raised p-8 text-center text-sm text-ink-muted">
-          {noteState === 'loading'
+          {noteState === 'loading' || studyState === 'loading'
             ? tr('載入筆記中…', 'Loading notes…')
-            : tr('呢科暫時未有課題資料。', 'No topic data for this subject yet.')}
+            : noteState === 'error' || studyState === 'error'
+              ? tr('暫時未能載入筆記。這不代表筆記或題庫沒有內容。', 'Notes could not be loaded. This does not mean notes or the bank are empty.')
+              : tr('呢個課題暫未有可閱讀筆記。', 'No readable notes for this topic yet.')}
         </p>
       )}
 
       {/* 手機固定操作列 */}
-      {selected ? (
+      {selected && (study || note) ? (
         <div className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur supports-[padding:max(0px)]:pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
           <div className="mx-auto flex max-w-4xl gap-2">
             <button
@@ -352,13 +369,13 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
               <Printer size={15} aria-hidden="true" />
               {tr('列印', 'Print')}
             </button>
-            <Link
+            {canPractice && <Link
               href={practicePath}
               className="inline-flex min-h-11 flex-1 touch-manipulation items-center justify-center gap-1.5 rounded-lg bg-accent-strong text-sm font-medium text-on-accent"
             >
               <Target size={15} aria-hidden="true" />
               {tr('練習', 'Practise')}
-            </Link>
+            </Link>}
           </div>
         </div>
       ) : null}

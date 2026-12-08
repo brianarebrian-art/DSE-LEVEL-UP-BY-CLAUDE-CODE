@@ -48,6 +48,8 @@ test('① 只攔同源 GET 頁面同靜態資源；/api、跨域、HMR、sw.js �
   assert.equal(shouldHandle(req(`${O}/practice?subject=math`), O), true)
   assert.equal(shouldHandle(req(`${O}/_next/static/chunks/app/page-abc.js`), O), true)
   assert.equal(shouldHandle(req(`${O}/api/progress`), O), false, '/api 被攔 —— 斷網時同步會食舊回應')
+  assert.equal(shouldHandle(req(`${O}/api/bank-counts`), O), false, 'Live inventory must never use the offline cache')
+  assert.equal(shouldHandle(req(`${O}/api/bank-counts?refresh=1`), O), false)
   assert.equal(shouldHandle(req(`${O}/api/sync/session`, 'POST'), O), false)
   assert.equal(shouldHandle(req(`${O}/practice`, 'POST'), O), false, '非 GET 被攔')
   assert.equal(

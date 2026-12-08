@@ -110,8 +110,9 @@ test('celebration and the spectrum name attempts separately from correct answers
   assert.doesNotMatch(result, /MasteryEstimate/)
   assert.match(result, /formatStudyDay\(/)
   assert.match(readFileSync('components/DailySpectrum.tsx', 'utf8'), /已練習/)
-  assert.match(readFileSync('app/HomePageClient.tsx', 'utf8'), /CONTENT_STATS\.withdrawn/)
-  assert.match(readFileSync('app/HomePageClient.tsx', 'utf8'), /CONTENT_STATS\.machineRestored/)
+  assert.match(readFileSync('app/HomePageClient.tsx', 'utf8'), /useLiveBankCounts\(\)/)
+  assert.match(readFileSync('app/HomePageClient.tsx', 'utf8'), /Program-recomputed items without individual review are kept out of practice/)
+  assert.doesNotMatch(readFileSync('app/HomePageClient.tsx', 'utf8'), /CONTENT_STATS/)
 })
 
 test('zh_cmp is not in the Chinese bank, and generic writing notes are not shown as a mark scheme', async () => {

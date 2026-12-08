@@ -7,8 +7,8 @@ import { ArrowRight, BookOpen, TrendingUp } from 'lucide-react'
 import CountdownBanner from '@/components/CountdownBanner'
 import InstallHint from '@/components/InstallHint'
 import ContinueCard from '@/components/ContinueCard'
-import { subjects, getActiveSubjects } from '@/data/subjects'
-import { CONTENT_STATS, TOTAL_QUESTIONS, WITHDRAWN_FOR_FAULT } from '@/data/questions/summary.generated'
+import { getActiveSubjects } from '@/data/subjects'
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 import { SESSION_SIZE, sessionMinutes } from '@/lib/entitlements'
 import { quickStartSubjects, quickStartHref } from '@/lib/quickStart'
 import { useLocale } from '@/lib/i18n'
@@ -20,7 +20,6 @@ import BlindTestQuestion from '@/components/BlindTestQuestion'
 const activeSubjects = getActiveSubjects()
 const quickSubjects = quickStartSubjects()
 const sessionMins = sessionMinutes()
-const statNums = [TOTAL_QUESTIONS, SESSION_SIZE, 0]
 
 function QuickStartGrid({ labelledBy, en }: { labelledBy: string; en: boolean }) {
   return (
@@ -43,6 +42,9 @@ function QuickStartGrid({ labelledBy, en }: { labelledBy: string; en: boolean })
 export default function HomePage() {
   const { t, locale } = useLocale()
   const h = t.home
+  const counts = useLiveBankCounts()
+  const total = counts === null ? '—' : counts.total.toLocaleString()
+  const publishedSubjects = counts === null ? '—' : activeSubjects.filter((s) => (counts.subjects[s.id]?.total ?? 0) > 0).length
   const en = locale === 'en'
   const hero = getSeasonalHero(getCurrentSeason(), locale === 'en')
   const pathname = usePathname()
@@ -53,9 +55,6 @@ export default function HomePage() {
     if (browserPath !== '/start' && pathname !== '/start') return
     document.getElementById('quick-start')?.scrollIntoView({ block: 'start' })
   }, [pathname])
-
-  void subjects.length
-  void statNums
 
   return (
     <div className="min-h-[100svh] bg-surface text-ink-soft">
@@ -88,11 +87,11 @@ export default function HomePage() {
             </p>
             <div className="mx-auto mb-5 max-w-md rounded-[var(--radius-control)] bg-surface-sunken px-2 py-2.5 text-center text-xs leading-relaxed text-ink-muted md:mx-0">
               <p>
-                {TOTAL_QUESTIONS.toLocaleString()}
-                {en ? ' rewritten questions' : ' 條改寫題目'}
+                {total}
+                {en ? ' published rewritten questions' : ' 條已上線改寫題目'}
                 <span aria-hidden> · </span>
-                {activeSubjects.length}
-                {en ? ' subjects' : ' 科'}
+                {publishedSubjects}
+                {en ? ' subjects with practice' : ' 科有練習'}
                 <span aria-hidden> · </span>
                 {en ? 'Not affiliated with the HKEAA' : '與考評局無從屬關係'}
                 <span aria-hidden> · </span>
@@ -131,7 +130,7 @@ export default function HomePage() {
                   href={hero.ctaStartHref}
                   className="inline-flex min-h-12 items-center justify-center gap-1.5 px-2 text-[15px] font-bold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  {en ? `All ${activeSubjects.length} subjects` : `全部 ${activeSubjects.length} 科`}
+                  {en ? 'Browse subjects' : '瀏覽科目'}
                   <span aria-hidden>{' →'}</span>
                 </Link>
               </div>
@@ -157,14 +156,14 @@ export default function HomePage() {
       <section className="border-y border-line bg-surface-sunken px-4 py-5">
         <p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-ink-muted">
           {locale === 'en'
-            ? `Questions go live after automated checks and have not been reviewed by registered teachers. ${CONTENT_STATS.published.toLocaleString()} are in practice and ${CONTENT_STATS.withdrawn.toLocaleString()} are withdrawn (${WITHDRAWN_FOR_FAULT.toLocaleString()} because a fault was found; the rest are not answer errors, including pure-recall items that were replaced and duplicate stems that were withdrawn). Another ${CONTENT_STATS.machineRestored.toLocaleString()} were recomputed by a program and are kept out of practice until someone who knows the subject checks them. `
-            : `題目經自動檢查上線，未經註冊教師審定。練習中 ${CONTENT_STATS.published.toLocaleString()} 條，已收起 ${CONTENT_STATS.withdrawn.toLocaleString()} 條（其中 ${WITHDRAWN_FOR_FAULT.toLocaleString()} 條係發現有錯；其餘不是答案錯誤，包括已換走的純背誦題，以及題幹重複而收起的題）。另有 ${CONTENT_STATS.machineRestored.toLocaleString()} 條由程式重算、未經人手覆核，已暫停放入練習。`}
+            ? `Questions go live after automated checks and have not been reviewed by registered teachers. Published practice questions: ${total}. Withdrawn questions are not necessarily answer errors: reasons include replaced pure-recall items and duplicate stems. Program-recomputed items without individual review are kept out of practice. `
+            : `題目經自動檢查上線，未經註冊教師審定。已上線練習題：${total} 條。收起原因不一定係答案錯誤，亦包括已換走的純背誦題同重複題幹。由程式重算、未經逐題人手覆核嘅題目唔會放入練習。`}
           <Link
             href="/transparency"
             prefetch={false}
             className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-accent"
           >
-            {locale === 'en' ? 'Same figures on the transparency page' : '同透明度頁同一個數'}
+            {locale === 'en' ? 'Live counts and limitations' : '即時題數同限制'}
           </Link>
           <span aria-hidden> · </span>
           <Link
@@ -230,7 +229,7 @@ export default function HomePage() {
               href="/subjects"
               className="pressable mt-3 inline-flex h-14 min-h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-control)] border border-line-strong bg-transparent px-4 text-sm font-semibold text-ink hover:border-accent hover:bg-surface-raised focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              {en ? `All ${activeSubjects.length} subjects` : `全部 ${activeSubjects.length} 科`}
+              {en ? 'Browse subjects' : '瀏覽科目'}
               <ArrowRight size={14} aria-hidden />
             </Link>
           </div>

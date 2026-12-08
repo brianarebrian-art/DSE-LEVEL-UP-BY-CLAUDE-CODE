@@ -30,6 +30,7 @@ test('school-based assessment is named where it exists', () => {
 test('the subject page shows the sentence under the title, not inside the collapsed table', () => {
   const view = readFileSync('app/subjects/[subject]/SubjectDetailView.tsx', 'utf8')
   assert.match(view, /const notPractised = notPractisedSentence\(meta\.id, en\)/)
-  const title = view.indexOf('{description}</p>\n          {notPractised && (')
-  assert.ok(title > 0 && title < view.indexOf('<details'), 'the sentence must sit under the title, above the collapsed exam table')
+  const title = view.indexOf('{description}</p>')
+  const disclosure = view.indexOf('{notPractised && (')
+  assert.ok(title > 0 && disclosure > title && disclosure < view.indexOf('<details'), 'the sentence must sit under the title, above the collapsed exam table')
 })

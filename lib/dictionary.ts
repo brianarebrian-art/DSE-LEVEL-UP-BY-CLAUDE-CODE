@@ -260,7 +260,7 @@ const zh = {
     roadmapB: ' 科路線圖',
     ctaTitle: '準備好開始？',
     ctaSub: '揀一科，即刻開始你嘅 DSE 溫習',
-    ctaNote: '所有科目嘅練習題 · 選擇題即時批改 + 練習表現估算',
+    ctaNote: '按科目揀練習題 · 選擇題即時批改 + 練習表現估算',
   },
   subjectsList: {
     title: '科目總覽',
@@ -669,11 +669,11 @@ const en: typeof zh = {
     roadmapB: ' subjects',
     ctaTitle: 'Ready to start?',
     ctaSub: 'Pick a subject and start your DSE revision',
-    ctaNote: 'Practice questions for every subject · instant marking for multiple choice + practice performance estimate',
+    ctaNote: 'Subject-based practice questions · instant marking for multiple choice + practice performance estimate',
   },
   subjectsList: {
     title: 'All Subjects',
-    introA: 'HKDSE Category A subjects (M1 and M2 counted separately) — all ',
+    introA: 'HKDSE Category A subjects (M1 and M2 counted separately) — ',
     introLiveA: ' subjects have multiple-choice practice',
     introWrittenA: '; written questions, self-marked against a reference answer, range from ',
     introWrittenB: ' to ',

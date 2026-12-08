@@ -2,20 +2,18 @@ import { completeSeoMetadata, breadcrumbJsonLd, articleJsonLd } from '@/lib/seo'
 import { topicNotesSeoDescription } from '@/lib/dynamicSeoDescriptions'
 import { notFound } from 'next/navigation'
 import { getActiveSubjects, getSubject } from '@/data/subjects'
-import { SUBJECT_TOPICS } from '@/data/questions/summary.generated'
+import { getSubjectStudyNotes } from '@/lib/notes/studyNotes'
 import { getStudyNote } from '@/lib/notes/studyNotes'
-import { practiceTopicPath } from '@/lib/notes/practiceLink'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import NotesSubjectClient from '../NotesSubjectClient'
-import Link from 'next/link'
 
 // Structured data mirrors the bilingual visible note, independent of client locale.
 const tr = (zh: string, en: string) => `${zh} · ${en}`
 
-export function generateStaticParams() {
-  return getActiveSubjects().flatMap((s) =>
-    (SUBJECT_TOPICS[s.id] ?? []).map((t) => ({ subject: s.id, topic: t.id })),
-  )
+export async function generateStaticParams() {
+  return (await Promise.all(getActiveSubjects().map(async (s) =>
+    Object.keys(await getSubjectStudyNotes(s.id)).map((topic) => ({ subject: s.id, topic })),
+  ))).flat()
 }
 
 export async function generateMetadata({
@@ -46,7 +44,6 @@ export default async function NotesTopicPage({
   if (!meta || !note) notFound()
 
   const path = `/notes/${subject}/${topic}`
-  const practice = practiceTopicPath(subject, topic)
   const h1 = `${note.titleZh}自學筆記 · ${note.titleEn} revision notes` // i18n-exempt: bilingual H1
 
   const jsonLd = {
@@ -100,9 +97,6 @@ export default async function NotesTopicPage({
           <h1>{h1}</h1>
           <p className="mt-2 text-sm leading-relaxed">{note.conceptZh}</p>
           <p className="mt-2 text-sm leading-relaxed" lang="en">{note.conceptEn}</p>
-          <p className="mt-4 text-sm">
-            <Link href={practice}>開始「{note.titleZh}」練習 · Start practice</Link>
-          </p>
         </header>
 
         <NotesSubjectClient subjectId={subject} initialTopic={topic} />

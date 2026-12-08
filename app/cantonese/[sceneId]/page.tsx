@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 import { SCENE_IDS, topicById } from '@/data/cantonese'
 import { SITE_ORIGIN } from '@/lib/site'
 import { JsonLd } from '@/components/Seo/JsonLd'
-import { cantoneseSeoDescription } from '@/lib/dynamicSeoDescriptions'
 import SceneView from './SceneView'
 
 // 一個場景嘅詳情頁（/cantonese/[sceneId]）。
@@ -33,9 +32,10 @@ export async function generateMetadata({ params }: { params: Promise<{ sceneId: 
   const { sceneId } = await params
   const topic = topicById(sceneId)
   if (!topic) notFound()
+  const description = `「${topic.zh}」是新來港・香港日常廣東話的生活場景頁，提供常用表達、詞語表與逐句用法提示，附粵拼、普通話及英文對照。這是獨立生活語言支援內容，與中國語文科和任何 DSE 科目無關；可按日常需要閱讀，再因應真實對話調整語氣與說法，並配合課堂、社區交流和教師指引學習，不以題庫數量表示語言內容是否可用。`
   return completeSeoMetadata({
     title: `${topic.zh}｜新來港・香港日常廣東話 | DSE Level Up`, // i18n-exempt: 靜態 SEO <title>，Next.js metadata 唔跟 client locale
-    description: cantoneseSeoDescription({ title: topic.zh, why: topic.whyZh, phraseCount: topic.phrases.length, wordCount: topic.words.length }), // i18n-exempt: 靜態 SEO meta description
+    description: Array.from(description).length < 150 ? `${description}可隨時選讀。` : description, // i18n-exempt: 靜態 SEO meta description
   }, `/cantonese/${topic.id}`)
 }
 

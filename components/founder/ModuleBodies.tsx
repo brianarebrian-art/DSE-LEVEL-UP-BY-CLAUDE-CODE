@@ -2,12 +2,13 @@ import Link from 'next/link'
 import { loadPlatformOverview } from '@/lib/founder/metrics'
 import { getServiceSupabase } from '@/utils/supabase/server'
 import { getActiveSubjects } from '@/data/subjects'
-import { getSubjectQuestions } from '@/data/questions'
+import { readLiveBankCounts } from '@/lib/counts/server'
 import { requireFounder, founderBindingInstructions } from '@/lib/auth/founderAllowlist'
 import { FOUNDER_EMAILS } from '@/lib/auth/founderIdentity'
 import { founderAiConfigured, getFounderDeployEnv, founderEnvLabel } from '@/lib/founder/env'
 import { safeLog } from '@/lib/safeLog'
 import { AiJobActionsClient } from '@/components/founder/AiJobActionsClient'
+import LiveBankCount from '@/components/LiveBankCount'
 
 function Unconnected({ children }: { children: string }) {
   return <p className="text-sm text-[var(--fos-muted)]">{children}</p>
@@ -105,9 +106,6 @@ async function BriefingBody() {
     o.metrics.practiceSessions30d.state === 'ok'
       ? `近 30 日練習節：${o.metrics.practiceSessions30d.value}`
       : '近 30 日練習節：無法計算',
-    o.metrics.questionBankTotal.state === 'ok'
-      ? `題庫題數：${o.metrics.questionBankTotal.value}`
-      : '題庫題數：—',
     o.metrics.openReports.state === 'ok'
       ? `未處理錯題回報：${o.metrics.openReports.value}`
       : '錯題回報：未接駁',
@@ -122,6 +120,7 @@ async function BriefingBody() {
       {lines.map((l) => (
         <p key={l}>{l}</p>
       ))}
+      <p>即時題庫題數：<LiveBankCount /></p>
       <p className="text-xs text-[var(--fos-faint)]">此簡報由真實指標組成；未接駁 AI 潤飾。來源見各指標 meta。</p>
     </div>
   )
@@ -181,16 +180,9 @@ async function StudentsBody({ variant }: { variant: string }) {
 
 async function SubjectsBody({ variant }: { variant: string }) {
   const active = getActiveSubjects()
-  const rows = active.map((s) => {
-    let count = 0
-    try {
-      count = getSubjectQuestions(s.id).length
-    } catch {
-      count = 0
-    }
-    return { ...s, count }
-  })
-  const sorted = [...rows].sort((a, b) => a.count - b.count)
+  const counts = await readLiveBankCounts().catch(() => null)
+  const rows = active.map((s) => ({ ...s, count: counts ? counts.subjects[s.id]?.total ?? 0 : null }))
+  const sorted = [...rows].sort((a, b) => (a.count ?? Infinity) - (b.count ?? Infinity))
   const list = variant.includes('coverage') ? sorted : rows
   return (
     <div className="fos-panel overflow-x-auto">
@@ -210,14 +202,14 @@ async function SubjectsBody({ variant }: { variant: string }) {
                   {s.name}
                 </Link>
               </td>
-              <td className="px-3 py-2 tabular-nums">{s.count}</td>
+              <td className="px-3 py-2 tabular-nums"><LiveBankCount subject={s.id} /></td>
               <td className="px-3 py-2 text-[var(--fos-muted)]">{s.priority}</td>
             </tr>
           ))}
         </tbody>
       </table>
       {variant.includes('coverage') && (
-        <p className="p-3 text-xs text-[var(--fos-faint)]">已按題數由少到多排序（唔等同課綱完成度）。</p>
+        <p className="p-3 text-xs text-[var(--fos-faint)]">按開頁時題數由少到多排序；題數會即時更新（唔等同課綱完成度）。</p>
       )}
     </div>
   )

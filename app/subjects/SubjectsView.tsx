@@ -9,10 +9,11 @@ import {
   subjects,
   type SubjectMeta,
 } from '@/data/subjects'
-import { SUBJECT_SUMMARY } from '@/data/questions/summary.generated'
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import { subjectInventory, livePracticePath, inventoryStatus } from './liveInventory'
 import { useLocale } from '@/lib/i18n'
 import { searchSubjects } from '@/lib/subjectSearch'
-import { quickStartHref, recentSubjectIds } from '@/lib/quickStart'
+import { recentSubjectIds } from '@/lib/quickStart'
 import { loadAttempts } from '@/lib/progress'
 import { SESSION_SIZE } from '@/lib/entitlements'
 
@@ -32,9 +33,9 @@ const accentRing: Record<string, string> = {
 export default function SubjectsView() {
   const { t, locale } = useLocale()
   const tl = t.subjectsList
-  const activeCount = subjects.filter((s) => s.isActive).length
-  // 每科書寫題數的範圍，由題庫摘要計（LOOP 24）：有些科目只有十條左右，不能只說「有書寫題」。
-  const written = subjects.filter((s) => s.isActive).map((s) => SUBJECT_SUMMARY[s.id]?.written ?? 0)
+  const counts = useLiveBankCounts()
+  const activeCount = counts === null ? null : subjects.filter((s) => (subjectInventory(counts, s.id)?.mc ?? 0) > 0).length
+  const written = counts === null ? [] : subjects.filter((s) => (subjectInventory(counts, s.id)?.total ?? 0) > 0).map((s) => subjectInventory(counts, s.id)!.written)
   const writtenMin = written.length ? Math.min(...written) : 0
   const writtenMax = written.length ? Math.max(...written) : 0
   const name = (s: SubjectMeta) => (locale === 'en' ? s.nameEn : s.name)
@@ -44,9 +45,9 @@ export default function SubjectsView() {
   // 最近練過的科目（UX 循環 LOOP 16）：只讀本機現有的練習紀錄，掛載後才讀，避免 SSR 不一致。
   const [recent, setRecent] = useState<SubjectMeta[]>([])
   useEffect(() => {
-    const live = (id: string) => subjects.some((s) => s.id === id && s.isActive)
+    const live = (id: string) => counts !== null && (subjectInventory(counts, id)?.total ?? 0) > 0
     setRecent(recentSubjectIds(loadAttempts(), live).map((id) => subjects.find((s) => s.id === id)!))
-  }, [])
+  }, [counts])
 
   // Search / category / sort — over the single free, open subject grid.
   const [query, setQuery] = useState('')
@@ -66,28 +67,18 @@ export default function SubjectsView() {
   const matched = searchSubjects(subjects, q).filter(inCategory)
   const sortGroup = (group: SubjectMeta[]) => {
     if (sort === 'az') return [...group].sort((a, b) => name(a).localeCompare(name(b)))
-    if (sort === 'live') return [...group].sort((a, b) => Number(b.isActive) - Number(a.isActive))
+    if (sort === 'live' && counts !== null) return [...group].sort((a, b) => Number((subjectInventory(counts, b.id)?.total ?? 0) > 0) - Number((subjectInventory(counts, a.id)?.total ?? 0) > 0))
     return group
   }
   const totalMatched = matched.length
 
-  const ActiveCard = ({ s }: { s: SubjectMeta }) => {
-    // 2026-08-21：呢度本來係一個「✓ 已上線」徽章。信譽審核 §5 指出「已上線」
-    // 會被理解成全題型覆蓋。改為顯示【真實題數】：一個具體數字唔會被過度詮釋，
-    // 而且加減題會自動跟。
-    //
-    // 2026-09-05 修正兩處：
-    //   ① 個徽章本來寫 `getSubjectQuestions(s.id).length` 然後標「條 MC」，但
-    //      呢個函數返嘅係【全部題型】。數學實測 1539 條入面得 1509 條係 MC，
-    //      即係個數字每次都連書寫題一齊報做 MC。而家先 filter 再數。
-    //   ② 書寫題覆蓋率本來寫死一句「未涵蓋」，但數學／中文／歷史已經有書寫題
-    //      入咗庫。寫死嘅句子唔會跟住數據行 —— 一句喺三科身上已經係假嘅話，
-    //      同一句喺其餘廿二科身上就算啱都唔應該再信。改為逐科由實數推。
-  //   ③ 2026-09-05 再改：數字由 summary.generated 攞，唔再 import barrel。
-  //      呢一頁本來為咗顯示 25 個題數，將全 25 科題庫 build 咗入瀏覽器
-  //      （實測 28 個題庫 chunk）。數字完全一樣 —— summary 由題庫產生，
-  //      而 summary-parity 測試每次 npm test 拎真題庫重算比對。
-    const { mc, written } = SUBJECT_SUMMARY[s.id] ?? { mc: 0, written: 0 }
+  const SubjectCard = ({ s }: { s: SubjectMeta }) => {
+    // All availability, count labels and session sizes follow the shared live snapshot.
+    const inventory = subjectInventory(counts, s.id)
+    const mc = inventory?.mc ?? null
+    const written = inventory?.written ?? null
+    const size = inventory === null ? null : Math.min(SESSION_SIZE, inventory.mc > 0 ? inventory.mc : inventory.written)
+    const startLabel = size === null ? (en ? 'View subject' : '查看科目') : size === 0 ? (en ? 'No published questions yet' : '暫未有已公開題目') : (en ? `Start ${size} questions` : `開始 ${size} 題`)
     // 2026-09-30（UX 循環 LOOP 5）：卡的底部原本寫「開始練習」，但整張卡只連去科目頁，
     // 學生要在科目頁再撳一次「立即開始」。現在分成兩個連結：
     //   ① 科目名稱 —— 延伸覆蓋整張卡（after:inset-0），去科目頁，行為與以前相同；
@@ -97,8 +88,7 @@ export default function SubjectsView() {
       <div className={`group relative flex flex-col bg-surface-raised border border-line rounded-2xl p-5 transition-[border-color,background-color] ${accentRing[s.accent] ?? ''}`}>
  <div className="absolute top-4 right-4">
  <span className="inline-flex items-center gap-1 text-[10px] text-accent bg-surface-sunken border border-accent/20 px-2 py-0.5 rounded-full">
- <CheckCircle2 size={10} /> {mc}
-            {en ? ' MC' : ' 條 MC'}
+ {mc !== null && <CheckCircle2 size={10} />} {mc === null ? (en ? 'Inventory unknown' : '題數未確認') : `${mc}${en ? ' MC' : ' 條 MC'}`}
           </span>
  </div>
  <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-ink-muted">
@@ -113,9 +103,9 @@ export default function SubjectsView() {
           </Link>
  </h2>
  <div className="text-xs text-ink-muted mb-2 leading-relaxed">{desc(s)}</div>
-        {/* 2026-09-30（改進循環 2）：唔逐項口試／實作；數字跟 summary。 */}
+        {/* 2026-09-30（改進循環 2）：唔逐項口試／實作；數字跟即時公開題庫。 */}
         <div className="text-[11px] text-ink-muted mb-3 tabular-nums">
-          {written > 0
+          {inventory === null ? inventoryStatus(en) : written! > 0
             ? en
               ? `${mc} MC · ${written} written (self-marked) · some assessment components are not offered here`
               : `${mc} 條 MC · 書寫（自評）${written} 條 · 部分考核形式未於本站提供`
@@ -125,11 +115,11 @@ export default function SubjectsView() {
         </div>
  <div className="mt-auto flex items-center justify-between gap-3">
  <Link
-            href={quickStartHref(s.id)}
-            aria-label={en ? `${s.nameEn}: start ${SESSION_SIZE} questions` : `${s.name}：開始 ${SESSION_SIZE} 題`}
+            href={counts === null || (subjectInventory(counts, s.id)?.total ?? 0) === 0 ? `/subjects/${s.id}` : livePracticePath(s.id, null, counts)}
+            aria-label={en ? `${s.nameEn}: ${startLabel}` : `${s.name}：${startLabel}`}
             className="relative z-10 inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-accent-strong px-4 text-sm font-medium text-on-accent transition-[colors,transform] duration-100 hover:bg-accent-hover active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            {en ? `Start ${SESSION_SIZE} questions` : `開始 ${SESSION_SIZE} 題`} <ArrowRight size={14} aria-hidden />
+            {startLabel} <ArrowRight size={14} aria-hidden />
  </Link>
  <span aria-hidden className="text-xs text-ink-muted group-hover:text-accent transition-colors">
             {en ? 'Topics & papers ›' : '課題及卷別 ›'}
@@ -143,22 +133,21 @@ export default function SubjectsView() {
   const ComingSoonCard = ({ s }: { s: SubjectMeta }) => (
  <div
       className="relative bg-surface border border-dashed border-line rounded-xl p-5 opacity-90"
-      aria-disabled="true"
     >
  <div className="absolute top-4 right-4">
  <span className="inline-flex items-center gap-1 text-[10px] text-ink-muted bg-surface-sunken px-2 py-0.5 rounded-md">
- <Lock size={10} aria-hidden /> {s.launchDate ?? t.common.comingSoon}
+ <Lock size={10} aria-hidden /> {en ? 'No published questions yet' : '暫未有已公開題目'}
         </span>
  </div>
  <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-ink-muted">
         {en ? s.shortEn : s.short}
       </p>
- <div className="font-medium mb-1 text-ink-muted">{name(s)}</div>
+ <Link href={`/subjects/${s.id}`} className="inline-flex min-h-11 font-medium mb-1 text-ink-muted hover:text-accent">{name(s)}</Link>
  <div className="text-xs text-ink-muted leading-relaxed">{desc(s)}</div>
  <p className="mt-3 text-xs text-ink-muted">
         {en
-          ? 'Not open for practice yet — pick a live subject above.'
-          : '呢科仲未開放練習 —— 請喺上面揀已上線科目。'}
+          ? 'The live published inventory is empty for this subject. You can still read its subject page.'
+          : '即時公開題庫中呢科暫未有題目，仍可閱讀科目頁。'}
       </p>
  </div>
  )
@@ -178,7 +167,7 @@ export default function SubjectsView() {
               第一張卡的「開始 10 題」會落到左下無障礙掣之下（375×812 實測 y=700–748）。 */}
           <p className="text-ink-muted text-sm sm:text-lg max-w-2xl">
             {tl.introA}
-            <span className="text-accent">{activeCount}{tl.introLiveA}</span>
+            <span className="text-accent">{activeCount === null ? inventoryStatus(en) : <>{activeCount}{tl.introLiveA}</>}</span>
             {writtenMax > 0 && <>{tl.introWrittenA}{writtenMin}{tl.introWrittenB}{writtenMax}{tl.introWrittenC}</>}
             {tl.introB}
           </p>
@@ -197,15 +186,15 @@ export default function SubjectsView() {
             {/* 標題只給讀屏；可見的「最近練過」與科目放同一行。375×812 實測，標題獨佔一行時，
                 第一張卡的「開始 10 題」會被推到左下無障礙掣之下。 */}
             <h2 id="recent-subjects" className="sr-only">
-              {en ? `Practised recently: start ${SESSION_SIZE} questions` : `最近練過：直接開始 ${SESSION_SIZE} 題`}
+              {en ? 'Practised recently' : '最近練過'}
             </h2>
  <ul className="flex flex-wrap items-center gap-2">
  <li aria-hidden className="text-sm text-ink-muted">{en ? 'Recent' : '最近練過'}</li>
               {recent.map((s) => (
  <li key={s.id}>
  <Link
-                    href={quickStartHref(s.id)}
-                    aria-label={en ? `${s.nameEn}: start ${SESSION_SIZE} questions` : `${s.name}：開始 ${SESSION_SIZE} 題`}
+                    href={counts === null || (subjectInventory(counts, s.id)?.total ?? 0) === 0 ? `/subjects/${s.id}` : livePracticePath(s.id, null, counts)}
+                    aria-label={en ? `${s.nameEn}: open practice` : `${s.name}：開啟練習`}
                     className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-accent/40 bg-surface-raised px-3 text-sm font-medium text-ink transition-colors hover:border-accent"
                   >
                     <SubjectMark subject={s} size="sm" />
@@ -285,8 +274,8 @@ export default function SubjectsView() {
         {/* One flat grid — every subject is free and open to everyone. */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {sortGroup(matched).map((s) =>
- s.isActive ? (
- <ActiveCard key={s.id} s={s} />
+ counts === null || (subjectInventory(counts, s.id)?.total ?? 0) > 0 ? (
+ <SubjectCard key={s.id} s={s} />
  ) : (
  <ComingSoonCard key={s.id} s={s} />
  )

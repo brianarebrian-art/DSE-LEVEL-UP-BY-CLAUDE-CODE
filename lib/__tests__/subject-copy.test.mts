@@ -56,8 +56,8 @@ test('subject pages use the fuller search description', async () => {
     const length = Array.from(description).length
     assert.ok(length >= 150 && length <= 160, `${subject.id}: 150–160 code points`)
     assert.ok(description.includes(subject.name), `${subject.id}: correct subject name`)
-    assert.ok(description.includes(subject.description), `${subject.id}: keeps the real topic list`)
-    assert.ok(description.includes(String(Q.getSubjectQuestions(subject.id).length)), `${subject.id}: real question count`)
+    assert.doesNotMatch(description.replace(subject.name, ''), /\d/, `${subject.id}: cached metadata must not promise a stale question count`)
+    assert.ok(description.includes('即時') || description.includes('公開題庫會持續更新'), `${subject.id}: explains live inventory`)
     assert.doesNotMatch(description, INTERNAL_NOTES, `${subject.id}: no internal planning claims`)
     assert.equal(String(metadata.alternates?.canonical), `https://www.dselevelup.com/subjects/${subject.id}`)
     assert.ok(!descriptions.has(description), `${subject.id}: description is unique`)
@@ -77,7 +77,8 @@ test('every live question has an explanation, as the search description says', (
 test('the homepage stat wall has no unsupported numbers', () => {
   const page = read('app/HomePageClient.tsx')
   const dict = read('lib/dictionary.ts')
-  assert.match(page, /const statNums = \[TOTAL_QUESTIONS, SESSION_SIZE, 0\]/)
+  assert.match(page, /const counts = useLiveBankCounts\(\)/)
+  assert.doesNotMatch(page, /TOTAL_QUESTIONS|const statNums/)
   assert.doesNotMatch(dict, /label: '年份分析|label: '核心思維框架'|Years analysed|Core thinking frameworks/)
   assert.doesNotMatch(dict, /trust2: '✓ 涵蓋全部 DSE 科目'|trust2: '✓ Every DSE subject'/)
 })

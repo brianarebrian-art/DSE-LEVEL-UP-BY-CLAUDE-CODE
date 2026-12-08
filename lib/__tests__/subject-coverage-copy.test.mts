@@ -24,8 +24,9 @@ test('the intro names what exists and what does not, in both languages', () => {
   assert.match(dict, /introB: 'There is no listening, speaking, practical or school-based assessment practice here\./)
 })
 
-test('the written-question range comes from the bank summary, not a typed number', () => {
-  assert.match(view, /SUBJECT_SUMMARY\[s\.id\]\?\.written \?\? 0/)
+test('the written-question range comes from the live snapshot, not static summary', () => {
+  assert.match(view, /subjectInventory\(counts, s\.id\)!\.written/)
+  assert.doesNotMatch(view.replace(/^\s*\/\/.*$/gm, ''), /SUBJECT_SUMMARY/)
   assert.match(view, /\{tl\.introWrittenA\}\{writtenMin\}\{tl\.introWrittenB\}\{writtenMax\}\{tl\.introWrittenC\}/)
   for (const k of ['introWrittenA', 'introWrittenB', 'introWrittenC']) {
     assert.equal((dict.match(new RegExp(`${k}: '[^']*\\d`, 'g')) ?? []).length, 0, `${k} has no digits`)

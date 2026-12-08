@@ -6,8 +6,10 @@ import { Gem, ArrowRight } from 'lucide-react'
 import SubjectMark from '@/components/marks/SubjectMark'
 import { useLocale } from '@/lib/i18n'
 import { subjects, getSubject } from '@/data/subjects'
-// 只要題數同課題數，唔要題目內容 —— 讀 summary.generated，唔好 import barrel。
-import { SUBJECT_SUMMARY } from '@/data/questions/summary.generated'
+// Public inventory uses the shared live snapshot; readable notes have independent coverage.
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import { subjectInventory, inventoryStatus } from '@/app/subjects/liveInventory'
+import { getSubjectStudyNotes, STUDY_NOTE_SUBJECT_IDS } from '@/lib/notes/studyNotes'
 import { getTopicStats, type TopicStatEntry } from '@/lib/topicStats'
 
 // 知識凝結總覽 —— 每個有題目嘅科目一張卡。全部數字由真題庫／你嘅 localStorage 計，
@@ -17,8 +19,9 @@ interface Row {
   id: string
   name: string
   nameEn: string
-  topics: number
-  questions: number
+  topics: number | null
+  questions: number | null
+  notes: number | null
   attempted: number
   wrong: number
 }
@@ -28,6 +31,15 @@ export default function NotesOverview() {
   const en = locale === 'en'
   const tr = (zh: string, e: string) => (en ? e : zh)
   const [stats, setStats] = useState<TopicStatEntry[]>([])
+  const counts = useLiveBankCounts()
+  const [noteCoverage, setNoteCoverage] = useState<Record<string, number>>({})
+  useEffect(() => {
+    let alive = true
+    Promise.all(STUDY_NOTE_SUBJECT_IDS.map(async (id) => [id, Object.keys(await getSubjectStudyNotes(id)).length] as const))
+      .then((entries) => { if (alive) setNoteCoverage(Object.fromEntries(entries)) })
+      .catch(() => { /* Unknown note coverage never becomes a false zero. */ })
+    return () => { alive = false }
+  }, [])
 
   // localStorage 只可以喺 mount 之後讀（避免 hydration 唔一致）
   useEffect(() => {
@@ -37,23 +49,24 @@ export default function NotesOverview() {
   const rows = useMemo<Row[]>(() => {
     const out: Row[] = []
     for (const s of subjects) {
-      if (!s.isActive) continue
-      const sum = SUBJECT_SUMMARY[s.id]
-      if (!sum || sum.total === 0) continue
+      const sum = subjectInventory(counts, s.id)
+      const hasNoteCatalog = STUDY_NOTE_SUBJECT_IDS.some((id) => id === s.id)
+      if (!hasNoteCatalog && (sum === null || sum.total === 0)) continue
       const mine = stats.filter((e) => e.subjectId === s.id)
       out.push({
         id: s.id,
         name: s.name,
         nameEn: s.nameEn,
-        topics: sum.topics,
-        questions: sum.total,
+        topics: sum === null ? null : Object.values(sum.topics).filter((t) => t.total > 0).length,
+        questions: sum?.total ?? null,
+        notes: noteCoverage[s.id] ?? null,
         attempted: mine.reduce((n, e) => n + e.total, 0),
         wrong: mine.reduce((n, e) => n + e.wrong, 0),
       })
     }
     // 做得最多嘅排前（你最落力嗰科最想溫）
-    return out.sort((a, b) => b.attempted - a.attempted || b.questions - a.questions)
-  }, [stats])
+    return out.sort((a, b) => b.attempted - a.attempted || (b.questions ?? -1) - (a.questions ?? -1))
+  }, [stats, counts, noteCoverage])
 
   const totalAttempted = rows.reduce((n, r) => n + r.attempted, 0)
 
@@ -66,8 +79,8 @@ export default function NotesOverview() {
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
           {tr(
-            '每科每個課題都有自學筆記，可列印／儲存 PDF；紙上有 QR 掃碼即開該課題練習。',
-            'Every subject topic has self-study notes you can print or save as PDF, with a QR code back to that topic’s practice.',
+            '按課題閱讀現有自學筆記，可列印／儲存 PDF；筆記內容與即時公開題庫分開顯示。',
+            'Read available topic notes and print or save them as PDF. Note availability is separate from the live published question inventory.',
           )}
         </p>
       </header>
@@ -87,8 +100,8 @@ export default function NotesOverview() {
       {totalAttempted === 0 && (
         <p className="mb-5 rounded-xl border border-gold/25 bg-surface-sunken p-3 text-sm text-gold-strong">
           {tr(
-            '你仲未做過練習，所以暫時淨係見到每個課題有幾多題。做多幾份，呢度就會開始顯示你自己嘅盲點。',
-            'You have not practised yet, so for now these only show how many questions each topic holds. Do a few sets and your own blind spots will start appearing here.',
+            '你仲未做過練習。你可以先閱讀筆記；做過練習後，呢度會顯示你自己嘅紀錄。',
+            'You have not practised yet. You can read notes first; your own record will appear after you practise.',
           )}
         </p>
       )}
@@ -110,7 +123,10 @@ export default function NotesOverview() {
               <ArrowRight size={16} className="mt-0.5 shrink-0 text-ink-muted transition-colors group-hover:text-violet" />
             </div>
             <p className="mt-1.5 text-xs text-ink-muted">
-              {tr(`${r.topics} 個課題 · ${r.questions} 題`, `${r.topics} topics · ${r.questions} questions`)}
+              {r.questions === null ? inventoryStatus(en) : tr(`即時題庫：${r.topics} 個有題課題 · ${r.questions} 題`, `Live bank: ${r.topics} topics with questions · ${r.questions} questions`)}
+            </p>
+            <p className="mt-1 text-xs text-ink-muted">
+              {r.notes === null ? tr('筆記內容可獨立閱讀', 'Notes can be read independently') : tr(`${r.notes} 份可閱讀筆記`, `${r.notes} readable notes`)}
             </p>
             <p className="mt-1 text-xs">
               {r.attempted > 0 ? (
