@@ -1,0 +1,184 @@
+{
+  "version": "v2-topic-even-2027-report",
+  "total_subjects": 25,
+  "total_topics": 296,
+  "total_questions": 26620,
+  "stop_condition": "ALL 26,620 questions individually verified Grade A (>=86/100, difficulty >=31/40, all 5 hard gates pass, non-author independent review)",
+  "subjects": {
+    "bafs": {
+      "topics": 13,
+      "total": 1168,
+      "mc": 120,
+      "text": 396,
+      "long": 652
+    },
+    "biology": {
+      "topics": 11,
+      "total": 990,
+      "mc": 297,
+      "text": 319,
+      "long": 374
+    },
+    "chemistry": {
+      "topics": 14,
+      "total": 1259,
+      "mc": 378,
+      "text": 405,
+      "long": 476
+    },
+    "chinese": {
+      "topics": 19,
+      "total": 1708,
+      "mc": 350,
+      "text": 574,
+      "long": 784
+    },
+    "chinese-history": {
+      "topics": 10,
+      "total": 900,
+      "mc": 0,
+      "text": 310,
+      "long": 590
+    },
+    "chinese-literature": {
+      "topics": 10,
+      "total": 900,
+      "mc": 0,
+      "text": 310,
+      "long": 590
+    },
+    "csd": {
+      "topics": 11,
+      "total": 985,
+      "mc": 220,
+      "text": 325,
+      "long": 440
+    },
+    "design-tech": {
+      "topics": 10,
+      "total": 899,
+      "mc": 0,
+      "text": 310,
+      "long": 589
+    },
+    "economics": {
+      "topics": 13,
+      "total": 1169,
+      "mc": 324,
+      "text": 331,
+      "long": 514
+    },
+    "english": {
+      "topics": 12,
+      "total": 1079,
+      "mc": 329,
+      "text": 360,
+      "long": 390
+    },
+    "english-literature": {
+      "topics": 10,
+      "total": 900,
+      "mc": 0,
+      "text": 310,
+      "long": 590
+    },
+    "ethics-religious": {
+      "topics": 8,
+      "total": 720,
+      "mc": 0,
+      "text": 248,
+      "long": 472
+    },
+    "geography": {
+      "topics": 10,
+      "total": 900,
+      "mc": 216,
+      "text": 265,
+      "long": 419
+    },
+    "health-management": {
+      "topics": 11,
+      "total": 988,
+      "mc": 0,
+      "text": 341,
+      "long": 647
+    },
+    "history": {
+      "topics": 14,
+      "total": 1260,
+      "mc": 0,
+      "text": 434,
+      "long": 826
+    },
+    "ict": {
+      "topics": 10,
+      "total": 900,
+      "mc": 250,
+      "text": 300,
+      "long": 350
+    },
+    "m1": {
+      "topics": 12,
+      "total": 1080,
+      "mc": 0,
+      "text": 540,
+      "long": 540
+    },
+    "m2": {
+      "topics": 10,
+      "total": 900,
+      "mc": 0,
+      "text": 450,
+      "long": 450
+    },
+    "math": {
+      "topics": 25,
+      "total": 2248,
+      "mc": 775,
+      "text": 723,
+      "long": 750
+    },
+    "music": {
+      "topics": 10,
+      "total": 900,
+      "mc": 270,
+      "text": 280,
+      "long": 350
+    },
+    "pe": {
+      "topics": 10,
+      "total": 899,
+      "mc": 299,
+      "text": 299,
+      "long": 301
+    },
+    "physics": {
+      "topics": 13,
+      "total": 1170,
+      "mc": 403,
+      "text": 364,
+      "long": 403
+    },
+    "technology-living": {
+      "topics": 10,
+      "total": 900,
+      "mc": 160,
+      "text": 302,
+      "long": 438
+    },
+    "ths": {
+      "topics": 10,
+      "total": 899,
+      "mc": 220,
+      "text": 250,
+      "long": 429
+    },
+    "visual-arts": {
+      "topics": 10,
+      "total": 899,
+      "mc": 0,
+      "text": 310,
+      "long": 589
+    }
+  }
+}

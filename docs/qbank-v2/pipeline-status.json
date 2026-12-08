@@ -1,0 +1,244 @@
+{
+  "schema_version": "qbank-v2-progress-summary",
+  "updated_at_utc": "2026-12-08T08:50:52Z",
+  "stop_condition": "ALL 26,620 questions individually verified Grade A by independent non-author review (no 24h cap)",
+  "totals": {
+    "target_questions": 26620,
+    "target_topics": 296,
+    "generated_questions": 60,
+    "reviewed_questions": 0,
+    "grade_a_questions": 0,
+    "grade_b_questions": 0,
+    "grade_c_questions": 0,
+    "topics_100pct_a": 0,
+    "topics_in_progress": 3,
+    "topics_pending": 293
+  },
+  "by_subject": {
+    "bafs": {
+      "topics_total": 13,
+      "topics_100pct_a": 0,
+      "quota": 1168,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "biology": {
+      "topics_total": 11,
+      "topics_100pct_a": 0,
+      "quota": 990,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "chemistry": {
+      "topics_total": 14,
+      "topics_100pct_a": 0,
+      "quota": 1259,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "chinese": {
+      "topics_total": 19,
+      "topics_100pct_a": 0,
+      "quota": 1708,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "chinese-history": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 900,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "chinese-literature": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 900,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "csd": {
+      "topics_total": 11,
+      "topics_100pct_a": 0,
+      "quota": 985,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "design-tech": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 899,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "economics": {
+      "topics_total": 13,
+      "topics_100pct_a": 0,
+      "quota": 1169,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "english": {
+      "topics_total": 12,
+      "topics_100pct_a": 0,
+      "quota": 1079,
+      "generated": 15,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "english-literature": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 900,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "ethics-religious": {
+      "topics_total": 8,
+      "topics_100pct_a": 0,
+      "quota": 720,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "geography": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 900,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "health-management": {
+      "topics_total": 11,
+      "topics_100pct_a": 0,
+      "quota": 988,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "history": {
+      "topics_total": 14,
+      "topics_100pct_a": 0,
+      "quota": 1260,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "ict": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 900,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "m1": {
+      "topics_total": 12,
+      "topics_100pct_a": 0,
+      "quota": 1080,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "m2": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 900,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "math": {
+      "topics_total": 25,
+      "topics_100pct_a": 0,
+      "quota": 2248,
+      "generated": 15,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "music": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 900,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "pe": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 899,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "physics": {
+      "topics_total": 13,
+      "topics_100pct_a": 0,
+      "quota": 1170,
+      "generated": 30,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "technology-living": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 900,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "ths": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 899,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    },
+    "visual-arts": {
+      "topics_total": 10,
+      "topics_100pct_a": 0,
+      "quota": 899,
+      "generated": 0,
+      "grade_a": 0,
+      "grade_b": 0,
+      "grade_c": 0
+    }
+  }
+}
