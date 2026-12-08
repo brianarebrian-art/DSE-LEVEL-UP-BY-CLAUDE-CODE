@@ -93,13 +93,23 @@ test('B1: the dashboard shows a full rest page on a rest day, before any task or
 })
 
 // ── C1 (a): a bank that fails to load says so instead of spinning forever ────
-test('C1: both bank loads have a catch that leads to an error screen', () => {
+test('C1: both bank loads have a catch that leads to an error screen', async () => {
+  const { loadPracticeCatalog } = await import('../practice/catalogClient.ts')
+  for (const kind of ['mc', 'written']) {
+    const params = new URLSearchParams({ subject: 'math', kind })
+    for (const [status, reason] of [[503, 'network'], [404, 'empty'], [429, 'rate_limited']] as const) {
+      const result = await loadPracticeCatalog(params, (async () => new Response('', { status })) as typeof fetch)
+      assert.deepEqual(result, { ok: false, reason })
+    }
+    const offline = await loadPracticeCatalog(params, (async () => { throw new Error('synthetic-offline') }) as typeof fetch)
+    assert.deepEqual(offline, { ok: false, reason: 'network' })
+    const malformed = await loadPracticeCatalog(params, (async () => Response.json({})) as typeof fetch)
+    assert.deepEqual(malformed, { ok: false, reason: 'network' })
+  }
   const gate = read('app/practice/PracticeGate.tsx')
-  assert.match(gate, /kind = long \? 'written' : 'mc'/)
-  assert.match(gate, /\/api\/practice\/catalog\?subject=/)
-  assert.match(gate, /\.catch\(fail\)/)
-  assert.match(gate, /if \(loadFailed\) return <BankLoadError subjectId=\{subjectId\} \/>/)
-  assert.match(gate, /呢科未存喺部機/)
+  assert.match(gate, /loadPracticeCatalog\(params\)/)
+  assert.match(gate, /if \(!result\.ok\) \{ setLoadError\(result\.reason\); return \}/)
+  assert.match(gate, /if \(loadError\) return <BankLoadError/)
 })
 
 test('C1: the version check gives up after a few seconds only when a local copy exists', () => {

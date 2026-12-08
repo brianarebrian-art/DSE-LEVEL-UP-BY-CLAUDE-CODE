@@ -1,35 +1,15 @@
 import 'server-only'
-import { loadSubjectQuestions } from '@/data/questions/load'
-import {
-  isSupabaseQuestionSourceEnabled,
-  loadSubjectQuestionsFromSupabase,
-} from '@/lib/practice/supabaseBank'
+import { loadSubjectQuestionsFromSupabase } from '@/lib/practice/supabaseBank'
 import type { AnyQuestion, MCQuestion, WrittenQuestion } from '@/data/questions/types'
 import { isWrittenQuestion } from '@/data/questions/types'
 
-const staticCache = new Map<string, Promise<AnyQuestion[]>>()
-
 /**
- * Server-side student question bank loader (v2.1).
- *
- * When Supabase server credentials (`SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`)
- * are configured — which is true in all live production deployments — student practice
- * questions are loaded strictly from locked Supabase `public.questions`
- * (`published = true AND grade = 'A'`) with zero static-bank fallback.
- *
- * Only when Supabase server credentials are absent (offline local unit tests)
- * does it fall back to `loadSubjectQuestions(subjectId)`.
+ * Interactive student practice always reads live published Grade-A Supabase rows.
+ * Missing server credentials and unavailable databases fail closed. Environment
+ * source overrides must never enable a static bank or previously fetched bank.
  */
 export function loadBank(subjectId: string): Promise<AnyQuestion[]> {
-  if (isSupabaseQuestionSourceEnabled()) {
-    return loadSubjectQuestionsFromSupabase(subjectId)
-  }
-  let pending = staticCache.get(subjectId)
-  if (!pending) {
-    pending = loadSubjectQuestions(subjectId)
-    staticCache.set(subjectId, pending)
-  }
-  return pending
+  return loadSubjectQuestionsFromSupabase(subjectId)
 }
 
 export async function loadMcBank(subjectId: string): Promise<MCQuestion[]> {

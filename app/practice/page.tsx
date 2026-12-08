@@ -20,12 +20,12 @@ export default function PracticePage() {
       <PracticeCatalogHeader>
         <h1>DSE 練習題庫 · HKDSE Practice{/* i18n-exempt: bilingual server heading */}</h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-          即時題庫共 <LiveBankCount /> 條獨立改寫題目（多項選擇 <LiveBankCount field="mc" /> 條、書寫題 <LiveBankCount field="written" /> 條）。科目目錄設有 {subjects.length} 個 DSE 科目入口；各科即時供應以清單題數為準。
+          題庫現有 <LiveBankCount /> 條已發布題目（多項選擇 <LiveBankCount field="mc" /> 條、書寫題 <LiveBankCount field="written" /> 條）。下列 {subjects.length} 科顯示各科已發布題數。設有中、英文試卷的科目，只會派發兩個版本都齊全的題目，所以實際可練習的題數可能較少。
           答錯即時睇到解析。書寫題永不機器批改，交卷後對照參考答案自評。所有題目為原創改寫，並非香港考試及評核局（HKEAA）官方試題。{/* i18n-exempt: paired English paragraph below */}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-          Live inventory: <LiveBankCount /> independently rewritten questions
-          (<LiveBankCount field="mc" /> multiple-choice, <LiveBankCount field="written" /> written-response). The directory lists {subjects.length} HKDSE subject entries; current availability is shown by the count for each subject.
+          The bank currently has <LiveBankCount /> published questions
+          (<LiveBankCount field="mc" /> multiple-choice, <LiveBankCount field="written" /> written-response). The counts below show published questions across {subjects.length} subjects. For subjects with Chinese and English papers, only questions with both versions are offered, so fewer may be available to practise.
           The explanation opens as soon as you answer. Written-response questions are never machine-marked — you self-assess
           against the reference answer. Not affiliated with the HKEAA.
         </p>
@@ -45,7 +45,7 @@ export default function PracticePage() {
             {subjects.map((s) => (
               <li key={s.id}>
                 <Link href={`/subjects/${s.id}`} className="hover:text-accent underline-offset-2 hover:underline">
-                  {s.name} — <LiveBankCount subject={s.id} /> 總題數 / total questions（<LiveBankCount subject={s.id} field="mc" /> MC / multiple-choice、<LiveBankCount subject={s.id} field="written" /> 書寫題 / written-response）{/* i18n-exempt: bilingual count labels */}
+                  {s.name} — <LiveBankCount subject={s.id} /> 已發布題目 / published questions（<LiveBankCount subject={s.id} field="mc" /> MC / multiple-choice、<LiveBankCount subject={s.id} field="written" /> 書寫題 / written-response）{/* i18n-exempt: bilingual count labels */}
                 </Link>
               </li>
             ))}

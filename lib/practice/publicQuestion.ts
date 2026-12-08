@@ -5,10 +5,7 @@
  */
 import type {
   Difficulty,
-  LongQuestion,
   MCQuestion,
-  OptionNote,
-  TextQuestion,
   WrittenQuestion,
 } from '@/data/questions/types'
 import { evaluateTimingFlag, seededOptionOrder, type TimingFlag } from './antiCheat'
@@ -32,8 +29,8 @@ export type PublicMc = {
   /** Already shuffled. Index 0 is not the stored correct option. */
   options: string[]
   optionsEn?: string[]
-  /** Canonical stored option indices matching the shuffled `options` order (DOCX Layer 1 & 5). */
-  optionIds?: number[]
+  /** Opaque server-authorized handles aligned to display order; never canonical indices. */
+  optionKeys?: string[]
 }
 
 export type PublicWritten = {
@@ -127,7 +124,6 @@ export function toPublicMc(q: MCQuestion, random: () => number = Math.random): P
     contentEn: q.contentEn,
     options: order.map((i) => q.options[i]),
     optionsEn,
-    optionIds: order,
   }
 }
 
@@ -158,35 +154,7 @@ export function toPublicMcSeeded(q: MCQuestion, studentSeed: string): PublicMc {
     contentEn: q.contentEn,
     options: order.map((i) => q.options[i]),
     optionsEn,
-    optionIds: order,
   }
-}
-
-/** Client-side stand-in: answer fields are empty until /api/practice/check. */
-export function withheldWritten(q: PublicWritten): WrittenQuestion {
-  const shared = {
-    id: q.id,
-    subject: q.subject,
-    topic: q.topic,
-    topicZh: q.topicZh,
-    topicEn: q.topicEn,
-    framework: q.framework,
-    frameworkZh: q.frameworkZh,
-    frameworkEn: q.frameworkEn,
-    frameworkEmoji: q.frameworkEmoji,
-    difficulty: q.difficulty,
-    year: q.year,
-    marks: q.marks,
-    content: q.content,
-    contentEn: q.contentEn,
-    referenceAnswer: '',
-  }
-  if (q.type === 'long') {
-    const longQ: LongQuestion = { ...shared, type: 'long', suggestedMinutes: q.suggestedMinutes }
-    return longQ
-  }
-  const textQ: TextQuestion = { ...shared, type: 'text', explanation: '' }
-  return textQ
 }
 
 /** Bookmark lookup: stem only. No options, index, explanation, or model answer. */
@@ -294,22 +262,6 @@ export function writtenKey(q: WrittenQuestion): WrittenKeyResult {
   }
 }
 
-/** Map stored option notes onto the options the student actually saw. */
-export function notesInSeenOrder(
-  notes: readonly OptionNotePublic[] | undefined,
-  seen: readonly { zh: string; optionId: number }[],
-): OptionNote[] {
-  if (!notes?.length) return []
-  const byText = new Map(notes.map((n) => [n.optionText, n]))
-  const out: OptionNote[] = []
-  for (const opt of seen) {
-    const note = byText.get(opt.zh)
-    if (!note) continue
-    out.push({ optionId: opt.optionId, zh: note.zh, en: note.en })
-  }
-  return out
-}
-
 export function projectPaperMc(
   item: { question: MCQuestion; options: string[]; optionsEn: string[]; answerIndex: number },
   withExplain: boolean,
@@ -335,3 +287,5 @@ export function projectPaperWritten(q: WrittenQuestion, withExplain: boolean): P
   if (!withExplain) return base
   return { ...base, ...writtenKey(q) }
 }
+
+export { withheldWritten, notesInSeenOrder } from './browserQuestion'

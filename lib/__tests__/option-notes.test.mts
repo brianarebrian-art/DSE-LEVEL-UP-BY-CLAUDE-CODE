@@ -109,8 +109,14 @@ test('every question with optionNotes: one note per option, no positional wordin
   assert.ok(checked >= 10, `expected the repaired batch to carry notes, found ${checked}`)
 })
 
-test('the practice screen keeps option identity and renders the notes', () => {
+test('the practice screen keeps option identity and renders the notes', async () => {
+  const { seenOptions, notesInSeenOrder } = await import('../practice/browserQuestion.ts')
+  const shown = seenOptions({ options: ['synthetic-beta', 'synthetic-alpha'], optionsEn: ['beta-en', 'alpha-en'] })
+  assert.deepEqual(shown.map((o) => [o.zh, o.en]), [['synthetic-beta', 'beta-en'], ['synthetic-alpha', 'alpha-en']])
+  const notes = notesInSeenOrder([{ optionText: 'synthetic-alpha', zh: 'alpha-note' }, { optionText: 'synthetic-beta', zh: 'beta-note' }], shown)
+  assert.deepEqual(notes, [{ optionId: 0, zh: 'beta-note', en: undefined }, { optionId: 1, zh: 'alpha-note', en: undefined }])
   const src = read('app/practice/PracticeSession.tsx')
-  assert.match(src, /shuffledOptions: displayOptions\(stored\)/)
+  assert.match(src, /shuffledOptions: DisplayOption\[\] = seenOptions\(q\)/)
+  assert.doesNotMatch(src, /q\.optionIds/)
   assert.equal((src.match(/<OptionNotes/g) ?? []).length, 2, 'both the right- and wrong-answer branches')
 })

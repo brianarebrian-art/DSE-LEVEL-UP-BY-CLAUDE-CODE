@@ -2,12 +2,13 @@
  * Server-side practice session helpers (charter 2B C1 — DRAFT / flag-gated).
  *
  * Security rules:
- * - Client token is HMAC-signed metadata ONLY (ids + seed). No correct indices.
+ * - Client token is authenticated-encrypted metadata. No readable seeds or indices.
  * - Answers are re-derived on grade from bank + seed (deterministic RNG replay).
  * - PRACTICE_SESSION_HMAC_SECRET is required when PRACTICE_SERVER_GRADE=1.
  */
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
 import type { MCQuestion } from '@/data/questions/types'
+import { opaqueOptionKey, validPracticeId, validPracticeSubject } from './access'
 
 export const PRACTICE_SERVER_GRADE_FLAG = 'PRACTICE_SERVER_GRADE'
 
@@ -41,13 +42,14 @@ export type PublicSessionItem = {
   contentEn?: string
   options: string[]
   optionsEn?: string[]
+  optionKeys: string[]
   marks: number
   topic: string
   topicZh: string
   difficulty: string
 }
 
-/** v2 token payload — never includes answer keys or shuffled option text. */
+/** Internal payload — encrypted on the public wire; never includes answer keys. */
 export type SessionPayload = {
   v: 2
   sessionId: string
@@ -55,6 +57,7 @@ export type SessionPayload = {
   seed: string
   exp: number
   itemIds: string[]
+  owner?: string
 }
 
 function secret(): string {
@@ -63,38 +66,34 @@ function secret(): string {
   throw new Error('PRACTICE_SESSION_HMAC_SECRET_required')
 }
 
-function sign(body: string): string {
-  return createHmac('sha256', secret()).update(body).digest('base64url')
+/** Authenticated encryption keeps RNG seed and bank-order metadata off the public wire. */
+function encryptionKey(): Buffer {
+  return createHash('sha256').update(`practice-session:v3:${secret()}`).digest()
 }
 
 export function encodeSession(payload: SessionPayload): string {
-  const body = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url')
-  return `${body}.${sign(body)}`
+  const iv = randomBytes(12)
+  const cipher = createCipheriv('aes-256-gcm', encryptionKey(), iv)
+  cipher.setAAD(Buffer.from('practice-session:v3'))
+  const ciphertext = Buffer.concat([cipher.update(JSON.stringify(payload), 'utf8'), cipher.final()])
+  return `${iv.toString('base64url')}.${ciphertext.toString('base64url')}.${cipher.getAuthTag().toString('base64url')}`
 }
 
 export function decodeSession(token: string): SessionPayload | null {
-  const [body, sig] = token.split('.')
-  if (!body || !sig) return null
-  let expect: string
+  if (typeof token !== 'string' || token.length > 12000 || !/^[\w-]{16}\.[\w-]+\.[\w-]{22}$/.test(token)) return null
   try {
-    expect = sign(body)
-  } catch {
-    return null
-  }
-  try {
-    const a = Buffer.from(sig)
-    const b = Buffer.from(expect)
-    if (a.length !== b.length || !timingSafeEqual(a, b)) return null
-  } catch {
-    return null
-  }
-  try {
-    const parsed = JSON.parse(
-      Buffer.from(body, 'base64url').toString('utf8'),
-    ) as SessionPayload
-    if (parsed.v !== 2 || !parsed.sessionId || !Array.isArray(parsed.itemIds)) return null
+    const [iv, body, tag] = token.split('.')
+    const decipher = createDecipheriv('aes-256-gcm', encryptionKey(), Buffer.from(iv, 'base64url'))
+    decipher.setAAD(Buffer.from('practice-session:v3'))
+    decipher.setAuthTag(Buffer.from(tag, 'base64url'))
+    const json = Buffer.concat([decipher.update(Buffer.from(body, 'base64url')), decipher.final()]).toString('utf8')
+    const parsed = JSON.parse(json) as SessionPayload
+    if (!parsed || parsed.v !== 2 || typeof parsed.sessionId !== 'string' || !/^[a-f0-9]{24}$/.test(parsed.sessionId) || !Array.isArray(parsed.itemIds)) return null
+    if (!validPracticeSubject(parsed.subjectId) || typeof parsed.seed !== 'string' || !/^[a-f0-9]{32}$/.test(parsed.seed)) return null
     if (parsed.itemIds.length === 0 || parsed.itemIds.length > 40) return null
-    if (Date.now() > parsed.exp) return null
+    if (!parsed.itemIds.every(validPracticeId) || new Set(parsed.itemIds).size !== parsed.itemIds.length) return null
+    if (parsed.owner !== undefined && (typeof parsed.owner !== 'string' || !parsed.owner.startsWith('u:') || parsed.owner.length > 160)) return null
+    if (!Number.isFinite(parsed.exp) || Date.now() >= parsed.exp || parsed.exp > Date.now() + 2 * 60 * 60_000) return null
     return parsed
   } catch {
     return null
@@ -162,6 +161,7 @@ export function replaySessionItems(
         contentEn: q.contentEn,
         options: sh.options,
         optionsEn: sh.optionsEn,
+        optionKeys: sh.options.map((_, index) => opaqueOptionKey(seed, q.id, index)),
         marks: q.marks,
         topic: q.topic,
         topicZh: q.topicZh,
@@ -175,7 +175,9 @@ export function buildSession(
   subjectId: string,
   questions: MCQuestion[],
   size: number,
+  owner?: string,
 ): { token: string; publicItems: PublicSessionItem[]; sessionId: string } {
+  if (!validPracticeSubject(subjectId) || !Number.isInteger(size) || size < 1 || size > 40 || questions.length === 0) throw new Error('invalid_session')
   const seed = randomBytes(16).toString('hex')
   const n = Math.min(size, questions.length)
   // Provisional ids after same shuffle algorithm — use empty ids then fill via replay
@@ -197,6 +199,7 @@ export function buildSession(
     seed,
     exp: Date.now() + 2 * 60 * 60 * 1000,
     itemIds,
+    ...(owner ? { owner } : {}),
   }
   return {
     token: encodeSession(payload),
@@ -238,7 +241,8 @@ export function gradeSession(
   // One answer per id (first wins); ignore unknowns / duplicates after first
   const chosen = new Map<string, number>()
   for (const a of answers) {
-    if (!chosen.has(a.id)) chosen.set(a.id, a.chosenIndex)
+    const item = replayed.find((row) => row.q.id === a.id)
+    if (item && Number.isInteger(a.chosenIndex) && a.chosenIndex >= 0 && a.chosenIndex < item.public.options.length && !chosen.has(a.id)) chosen.set(a.id, a.chosenIndex)
   }
 
   let score = 0
@@ -275,7 +279,7 @@ export function assertNoAnswerLeak(payload: unknown): string[] {
       if (body) {
         try {
           const json = Buffer.from(body, 'base64url').toString('utf8')
-          if (/correctShuffledIndex|correctIndex|explanation|referenceAnswer/i.test(json)) {
+          if (/correctShuffledIndex|correctIndex|correctText|answerIndex|explanation|referenceAnswer|markingScheme|rubric|answer_key/i.test(json)) {
             bad.push(`${path}[decoded]`)
           }
         } catch {
@@ -286,7 +290,7 @@ export function assertNoAnswerLeak(payload: unknown): string[] {
     if (v && typeof v === 'object') {
       for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
         if (
-          /correctIndex|correctShuffledIndex|correctZh|explanation|referenceAnswer|answer_key/i.test(
+          /correctIndex|correctShuffledIndex|correctZh|correctText|answerIndex|explanation|referenceAnswer|markingScheme|rubric|answer_key/i.test(
             k,
           )
         ) {
