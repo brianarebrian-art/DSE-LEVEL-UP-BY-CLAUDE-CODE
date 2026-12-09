@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "self-review-pilot-input.v1",
+  "source": "loadSubjectQuestions(skipUpgradeOverlay=true)",
+  "count": 2,
+  "items": [
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "topic": "grammar",
+      "topicZh": "Grammar",
+      "difficulty": "medium",
+      "year": 2024,
+      "question": "Identify the sentence with correct subject–verb agreement:",
+      "options": [
+        "The team of researchers has published its findings.",
+        "The team of researchers have published its findings.",
+        "The team of researchers has published their findings.",
+        "The team of researchers having published its findings."
+      ],
+      "correctIndex": 0,
+      "explanation": "Treated as a single unit, \"the team\" takes a singular verb \"has\" and singular pronoun \"its\". Mixing \"has\" with \"their\" or \"have\" with \"its\" creates inconsistency."
+    },
+    {
+      "sourceId": "csd_oc_1",
+      "subject": "csd",
+      "topic": "hk_constitution",
+      "topicZh": "「一國兩制」與憲制秩序",
+      "difficulty": "medium",
+      "year": 2023,
+      "question": "關於香港特別行政區的憲制基礎，下列哪項最準確？",
+      "options": [
+        "《憲法》與《基本法》共同構成特區的憲制基礎",
+        "《基本法》是唯一憲制基礎",
+        "《基本法》凌駕於《憲法》之上",
+        "《憲法》與特區無關"
+      ],
+      "correctIndex": 0,
+      "explanation": "國家《憲法》與《基本法》共同構成特區憲制基礎，《基本法》據《憲法》制定。"
+    }
+  ]
+}

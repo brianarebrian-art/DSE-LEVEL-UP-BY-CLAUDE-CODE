@@ -33,6 +33,10 @@
 - English：模型輸出為空，沒有可審內容。
 - CSD：輸出 JSON 未完整結束，無法解析。
 
+## 錯誤重試結果
+
+已按規則只重試 English 和 CSD，各一次。English 再次輸出不完整 JSON，維持 `ERROR`。CSD 產生完整題目，但總分只有 94，雖然模型標記 PASS，流水線按 95 分硬閘將它標記為 `REJECTED`。重試沒有增加任何可發布題目。
+
 第一輪曾出現 14 條 JSON 截斷錯誤。將 evidence 壓縮並把 output cap 提至 2200 後，錯誤降至 2 條。這證明主要工程問題是輸出可靠性，仍未達全量批次可接受的零錯誤標準。
 
 ## 發布前仍未完成的閘
@@ -60,5 +64,7 @@
 - 第二輪結果：[pilot-results-v2-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-results-v2-2026-12-09.json)
 - 第一輪結果：[pilot-results-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-results-2026-12-09.json)
 - 3 題 smoke：[pilot-smoke-results-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-smoke-results-2026-12-09.json)
+- 錯誤重試輸入：[pilot-retry-input-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-retry-input-2026-12-09.json)
+- 錯誤重試結果：[pilot-retry-results-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-retry-results-2026-12-09.json)
 - Pilot 產生器：[create-self-review-pilot.mts](/home/ubuntu/work-dse-level-up-pipeline/scripts/qbank/pipeline/create-self-review-pilot.mts)
 - Pilot 執行器：[run-self-review-pilot.mjs](/home/ubuntu/work-dse-level-up-pipeline/scripts/qbank/pipeline/run-self-review-pilot.mjs)
