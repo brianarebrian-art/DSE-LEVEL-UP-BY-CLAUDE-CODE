@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T03:47:18.228Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-input-2026-12-09.json",
+  "count": 3,
+  "eligibleCount": 2,
+  "rejectedCount": 0,
+  "errorCount": 1,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "error": "Expected ',' or '}' after property value in JSON at position 777 (line 1 column 778)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m1",
+          "topic": "排列與組合",
+          "difficulty": "medium",
+          "question": "某校有六張互不相同的活動卡，編號為 A 至 F。要選出兩張作展示，但 A 卡和 B 卡不可同時入選。共有多少種選法？",
+          "options": [
+            "14 種",
+            "15 種",
+            "10 種",
+            "12 種"
+          ],
+          "correctIndex": 0,
+          "explanation": "不考慮限制時，從六張卡選兩張有 C(6,2) = 15 種。當中只有一種選法同時選了 A 卡和 B 卡，因此符合條件的選法有 15 − 1 = 14 種。",
+          "difficultyDelta": "比直接計算一次二選組合多一步：先計算所有選法，再辨認並扣除唯一不符合限制的選法。",
+          "originalityNote": "改用活動卡情境及「兩張指定卡不可同時入選」的條件；沒有沿用原題的措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 100
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目列明六張卡互不相同，並指定 A、B 不可同時選取。",
+          "六張卡任選兩張共有 15 種；不符合條件的組合只有同時選 A、B 這一種，故答案為 14 種。",
+          "四個選項互不相同，且只有一個選項是 14 種。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1092,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 635,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 908,
+        "prompt_tokens_details": {},
+        "total_tokens": 2000,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m2",
+          "topic": "微分法：冪法則及指定點斜率",
+          "difficulty": "medium",
+          "question": "設 \\(f(x)=2x^3+5x^2\\)。曲線 \\(y=f(x)\\) 在 \\(x=1\\) 處的切線斜率是多少？",
+          "options": [
+            "11",
+            "16",
+            "21",
+            "26"
+          ],
+          "correctIndex": 1,
+          "explanation": "由冪法則，\\(f'(x)=6x^2+10x\\)。代入 \\(x=1\\)，得 \\(f'(1)=6+10=16\\)，所以切線斜率是 16。",
+          "difficultyDelta": "原題只需對單項式求導；新題需先對含兩項的多項式逐項求導，再代入指定的 x 值並合併計算，增加一個可檢驗的推理步驟。",
+          "originalityNote": "改用新的多項式及指定點切線斜率情境，並將作答要求由直接求導改為求導後代入；沒有明顯複製輸入題目的措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目以多項式冪函數及指定點切線斜率為考核內容，解法只使用逐項冪法則及代入。",
+          "計算得 f'(x)=6x²+10x，故 f'(1)=16；其餘三個選項均不等於 16。",
+          "四個選項互不相同，且均為同類型的數值答案。",
+          "新題採用不同函數、指定點及作答要求；本次只判斷是否明顯複製輸入措辭，並非法律意見。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1263,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 723,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 922,
+        "prompt_tokens_details": {},
+        "total_tokens": 2185,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import 'server-only'
+
 import type { AnyQuestion } from '../../data/questions/types'
 import { withoutWithheld } from '../../data/questions/hidden-topics'
 

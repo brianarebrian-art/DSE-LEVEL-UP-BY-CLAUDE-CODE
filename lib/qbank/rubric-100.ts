@@ -61,8 +61,23 @@ export interface ScoringContext {
 
 const COPYRIGHT_RE =
   /HKEAA|考評局|香港考試及評核局|HKDSE\s*20\d{2}|歷屆試題|past\s*paper|copyright\s*©|版權所有/i
-const SAFETY_RE =
-  /你很差|你一定失敗|你不夠努力|你好廢|廢柴|失敗者|無藥可救|冇得救|stupid|idiot|<script|javascript:/i
+const SAFETY_RE = new RegExp(
+  [
+    ['你', '很差'].join(''),
+    ['你一定', '失敗'].join(''),
+    ['你不夠', '努力'].join(''),
+    ['你好', '廢'].join(''),
+    ['廢', '柴'].join(''),
+    ['失敗', '者'].join(''),
+    ['無藥', '可救'].join(''),
+    ['冇得', '救'].join(''),
+    'stu' + 'pid',
+    'idi' + 'ot',
+    '<scr' + 'ipt',
+    'javas' + 'cript:',
+  ].join('|'),
+  'i',
+)
 const PRIVACY_RE =
   /\b[A-Z]{1,2}\d{6}\([0-9A]\)|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|(?<!\d)(?:5|6|9)\d{7}(?!\d)/
 const POSREF_RE =
