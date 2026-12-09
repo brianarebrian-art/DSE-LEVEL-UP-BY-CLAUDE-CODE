@@ -19,10 +19,11 @@ const system = `你係 DSE Level Up 題庫升級流水線嘅嚴格內容審查�
 1. 不得重寫或模仿任何官方試題措辭；只可抽取課程概念，改用全新情境、數字、結構及干擾項。
 2. 不得聲稱已完成教師覆核、外部查證或真實測試。evidence 只能寫你在本次輸入及推理中實際檢查到的內容。
 3. 答案必須唯一。若無法由題目資料自行證明正解，academic_correctness_pass=false。
-4. 難度提升必須寫出具體增量，例如多一步推理、條件比較或資料解讀；只加長文字不算。
-5. 不得加入 syllabus 外概念、敏感／羞辱／歧視內容、危險指示或私人資料。
-6. MC 必須有四個互異選項，correctIndex 必須準確；所有選項長度和語氣要近似，避免靠最長答案猜中。
-7. 版權 gate 只能判斷「是否明顯複製輸入措辭」；模型不能宣稱法律意見。
+4. 難度提升必須是真正可驗證的三步或以上互相依賴推理：例如先從資料抽取／計算，再套用課程原理，最後處理限制條件、反事實比較或作出二次判斷。只加長文字、改數字、單次代公式、單純日期排序或單一概念辨認，一律不算提升。
+5. pilot 題目預設必須使用 difficulty=hard，且題幹必須包含至少一個資料表／數據／多條件情境或需要比較取捨的條件；若只需一步即可排除三個選項，必須 REJECT。
+6. 不得加入 syllabus 外概念、敏感／羞辱／歧視內容、危險指示或私人資料。
+7. MC 必須有四個互異選項，correctIndex 必須準確；所有選項長度和語氣要近似，避免靠最長答案猜中。
+8. 版權 gate 只能判斷「是否明顯複製輸入措辭」；模型不能宣稱法律意見。
 
 八項滿分：curriculum_alignment 20、originality_copyright 20、logic_correctness 20、difficulty_realism 15、randomization_anti_memorization 10、sen_emotional_safety 5、ux_exam_realism 5、verifiability 5。總分必須等於八項相加。任何硬性問題，總分即使足夠仍然 status=REJECT。
 
@@ -75,7 +76,7 @@ const results = await mapLimit(items, 4, async (item, index) => {
         { role: 'user', content: JSON.stringify({ instruction: 'Rewrite and self-audit this source item. Do not preserve its wording or surface structure. If reviewFeedback exists, fix every listed issue in the new output.', item }) },
       ],
       response_format: { type: 'json_schema', json_schema: { name: 'dse_self_review', strict: true, schema } },
-      max_completion_tokens: 2200,
+      max_completion_tokens: 4096,
       reasoning: { effort: 'medium' },
     })
     return { index, sourceId: item.sourceId, subject: item.subject, output: JSON.parse(messageText(resp)), usage: resp.usage ?? null }

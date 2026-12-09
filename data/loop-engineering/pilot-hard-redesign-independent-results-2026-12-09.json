@@ -1,0 +1,574 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:25:14.947Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-independent-input-2026-12-09.json",
+  "count": 10,
+  "passCount": 0,
+  "rejectCount": 10,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "有效選法共270種；兩隊長同選且每隊至少一人有24種，答案為246種。",
+          "四個選項均為有效數量，且只有一個正確答案。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 93
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "分配為(2,1,1)、(1,2,1)、(1,1,2)，分別有120、90、60種，共270種。",
+          "兩隊長入選後，餘下兩人須至少有一名來自C隊：C(10,2)−C(7,2)=24種；270−24=246種。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 604,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 339,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 724,
+        "prompt_tokens_details": {},
+        "total_tokens": 1328,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "P 的總行程為 56 m，停在 58 m 標線前；Q 的總行程為 60 m，停在標線後。",
+          "選項 A 為唯一正確描述；題目所需計算符合力學課程範圍。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 17,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 91
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "P：加速度 2 m/s²，推力階段行程 16 m、末速 8 m/s；其後制動距離 40 m，總行程 56 m。",
+          "Q：加速度 1.6 m/s²，推力階段行程 20 m、末速 8 m/s；其後制動距離 40 m，總行程 60 m。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 628,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 338,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 856,
+        "prompt_tokens_details": {},
+        "total_tokens": 1484,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "計算得所需鹽酸為 200 cm³，選項 D 唯一正確。",
+          "題目屬化學計量範圍，反應物足量條件一致。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 17,
+          "logic_correctness": 20,
+          "difficulty_realism": 11,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 90
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "CaCO₃ 質量為 15.0×0.800=12.0 g，即 0.120 mol。",
+          "需生成 CO₂ 為 1.92÷(24.0×0.800)=0.100 mol；所需 HCl 為 0.200 mol。",
+          "以 1.00 mol dm⁻³ 鹽酸計，體積為 0.200 dm³，即 200 cm³；CaCO₃ 足量。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 561,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 275,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 853,
+        "prompt_tokens_details": {},
+        "total_tokens": 1414,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 3,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "verdict": "REJECT",
+        "reasons": [
+          "D is the only option with correct verb agreement, but it adds a report that the record never mentions.",
+          "Because the question also requires the sentence to match the record, D is not fully verifiable from the given information."
+        ],
+        "scores": {
+          "curriculum_alignment": 14,
+          "originality_copyright": 19,
+          "logic_correctness": 8,
+          "difficulty_realism": 9,
+          "randomization_anti_memorization": 5,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 3,
+          "verifiability": 2,
+          "total": 65
+        },
+        "gates": {
+          "answer_unique": false,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": false,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": false
+        },
+        "evidence": [
+          "A has a subject–verb agreement error: “each of which display.”",
+          "B has a subject–verb agreement error: “the two guides who has.”",
+          "C has a subject–verb agreement error: “The crate … are.”",
+          "D uses agreement correctly, but introduces an unsubstantiated report."
+        ]
+      },
+      "usage": {
+        "completion_tokens": 848,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 606,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 747,
+        "prompt_tokens_details": {},
+        "total_tokens": 1595,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": false,
+        "verdictPass": false
+      }
+    },
+    {
+      "index": 4,
+      "sourceId": "geo_hz_1",
+      "subject": "geography",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "兩板塊相向移動，靠攏速率為 3+1=4 cm/年。",
+          "震源向東逐漸加深，支持洋板塊向東俯衝；180 km 處的火山帶亦相符。",
+          "只有選項 D 同時符合速率、俯衝方向、震源深度變化及火山帶位置。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 93
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "相對靠攏速率為 3−(−1)=4 cm/年。",
+          "海溝以東震源由淺至深，與向東俯衝的洋板塊相符。",
+          "火山帶位於海溝以東約 180 km，與俯衝帶火山弧的位置相容。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 713,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 409,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 990,
+        "prompt_tokens_details": {},
+        "total_tokens": 1703,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 5,
+      "sourceId": "hist_w1_1",
+      "subject": "history",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "答案為 A：德國向俄國宣戰符合表列法俄協定條件；德軍進入比利時則符合英國承諾的觸發條件。",
+          "其餘選項均錯置協定作用或違反表列日期次序。",
+          "題目推理直接，難度屬基礎；四個選項清晰且只有一項符合資料。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 86
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "題目指定只根據所提供的日期與條款推論，答案可由資料直接核實。",
+          "選項 A 正確連結德國向俄國宣戰與法俄協定，以及侵犯比利時與英國行動。",
+          "內容屬第一次世界大戰範圍，沒有敏感或危險內容。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 684,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 380,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 996,
+        "prompt_tokens_details": {},
+        "total_tokens": 1680,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 6,
+      "sourceId": "chist_pq_1",
+      "subject": "chinese-history",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "兩項平均應變日數分別為2.5日及4.5日；按上繳與世襲條件，兩種安排均未全部達標。",
+          "選項C採取試行並再評估，沒有聲稱未經數據支持的措施必定成功。",
+          "題目以先秦政制概念作比較，並清楚說明數據屬演練而非歷史實測。"
+        ],
+        "scores": {
+          "curriculum_alignment": 14,
+          "originality_copyright": 18,
+          "logic_correctness": 18,
+          "difficulty_realism": 7,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 5,
+          "total": 78
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "封國式分封平均應變日數為(2+3+2+3)÷4＝2.5日，但只有2/4地區按期上繳，且4/4首長世襲。",
+          "中央任官平均應變日數為(4+5+4+5)÷4＝4.5日，超過3日要求，但按期上繳及非世襲兩項達標。",
+          "只有選項C正確指出兩者均未達全部要求，並提出試行後再評估；其餘選項違反數據或要求。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1056,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 686,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 955,
+        "prompt_tokens_details": {},
+        "total_tokens": 2011,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 7,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "A、B、C 差值分別為 31、35、30；只有 A、C 可存入 5 位元無號欄位，故選 A。",
+          "題目範圍清晰，四個選項有效，答案唯一。"
+        ],
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 10,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 91
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "100101₂−000110₂ = 37−6 = 31。",
+          "101010₂−000111₂ = 42−7 = 35，超出 0 至 31。",
+          "110000₂−010010₂ = 48−18 = 30；可儲存的差值中 31 最大。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 666,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 402,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 813,
+        "prompt_tokens_details": {},
+        "total_tokens": 1479,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 8,
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "計算結果支持選項C，答案唯一。",
+          "題目符合倫理理論中效用計算的範圍，四個選項有效且無明顯歧義。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 92
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "A、B、C、D的全體期望效用總和分別為36、90、96、45。",
+          "A的丙組人均期望效用為−1，不合資格；B、C、D均合資格，且C總和最高。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 690,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 450,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 1023,
+        "prompt_tokens_details": {},
+        "total_tokens": 1713,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 9,
+      "sourceId": "tl_nu_1",
+      "subject": "technology-living",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "A＋B＋C提供19克蛋白質、295千卡，符合上限且高於其他可行選項。",
+          "其餘三份組合中，B＋C＋C超出能量上限；其餘組合蛋白質不高於19克。",
+          "題目計算清楚，四個選項均可核對，沒有明顯歧義或安全問題。"
+        ],
+        "scores": {
+          "curriculum_alignment": 17,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 7,
+          "randomization_anti_memorization": 5,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 83
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "A＋B＋C：蛋白質5＋8＋6＝19克；能量80＋125＋90＝295千卡。",
+          "其餘可行選項分別提供18克、18克；B＋C＋C雖提供20克，但需305千卡。",
+          "明示恰選三份且可重複，營養數值與限制均足以確認答案。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 685,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 368,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 804,
+        "prompt_tokens_details": {},
+        "total_tokens": 1489,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

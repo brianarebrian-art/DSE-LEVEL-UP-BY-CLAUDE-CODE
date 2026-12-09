@@ -1,0 +1,438 @@
+{
+  "schemaVersion": "self-review-independent-retry.v1",
+  "source": "pilot-independent-validation-v2-2026-12-09",
+  "count": 19,
+  "items": [
+    {
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "topic": "quadratic_equations",
+      "topicZh": "二次方程",
+      "difficulty": "medium",
+      "year": 2023,
+      "question": "解方程 $x^2 - 4x + 3 = 0$，求 $x$ 的值。",
+      "options": [
+        "$x = 1$ 或 $x = 3$",
+        "$x = -1$ 或 $x = -3$",
+        "$x = 1$ 或 $x = -3$",
+        "$x = -1$ 或 $x = 3$"
+      ],
+      "correctIndex": 0,
+      "explanation": "因式分解為 $(x - 1)(x - 3) = 0$。陷阱：由 $(x - 1) = 0$ 移項，$x = 1$（要變號），並非 $-1$。故 $x = 1$ 或 $x = 3$ —— 四個選項全部是符號陷阱，要逐個根驗清楚。",
+      "reviewFeedback": [
+        "方程為 t² = 3t + 10，解得 t = 5 或 t = −2，對應選項 2。",
+        "四個選項清晰，且只有一個答案符合；題目屬二次方程範圍。",
+        "題目安全、可驗證；難度偏基礎，額外推理要求有限。",
+        "第二道 validator 分數為 86，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "topic": "permutation_combination",
+      "topicZh": "排列與組合",
+      "difficulty": "medium",
+      "year": 2019,
+      "question": "計算 $C^{5}_{2}$（從 $5$ 個中選 $2$ 個，不計次序）。",
+      "options": [
+        "$10$",
+        "$20$",
+        "$12$",
+        "$8$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$C^{5}_{2} = \\frac{5!}{2!(5-2)!} = 10$。",
+      "reviewFeedback": [
+        "答案為 C(7,3)−5=30，且只有一個選項符合。",
+        "題目屬中學數學排列組合範圍，條件清楚。",
+        "四個選項有效，未見敏感內容或明顯抄襲措辭。",
+        "第二道 validator 分數為 88，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "topic": "mole",
+      "topicZh": "摩爾概念",
+      "difficulty": "easy",
+      "year": 2019,
+      "question": "$36\\,\\text{g}$ 的 H₂O（摩爾質量 $18\\,\\text{g/mol}$）含多少摩爾？",
+      "options": [
+        "$2\\,\\text{mol}$",
+        "$648\\,\\text{mol}$",
+        "$0.5\\,\\text{mol}$",
+        "$18\\,\\text{mol}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$n = \\frac{m}{M} = \\frac{36}{18} = 2\\,\\text{mol}$。",
+      "reviewFeedback": [
+        "NH₃ 為 1 mol，CO₂ 為 0.5 mol，相差 0.5 mol。",
+        "四個選項清晰，只有一個符合計算結果。",
+        "屬於基本摩爾計算，難度偏低但符合課程範圍。",
+        "第二道 validator 分數為 81，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "bio_cells_1",
+      "subject": "biology",
+      "topic": "cells",
+      "topicZh": "細胞",
+      "difficulty": "easy",
+      "year": 2023,
+      "question": "控制物質進出細胞的結構是？",
+      "options": [
+        "細胞膜",
+        "細胞壁",
+        "細胞核",
+        "液泡"
+      ],
+      "correctIndex": 0,
+      "explanation": "細胞膜具選擇透性，調控物質進出。",
+      "reviewFeedback": [
+        "細胞膜選擇性通透屬細胞課題範圍。",
+        "結果最支持細胞膜對不同物質通過具有選擇性。",
+        "四個選項有效，且只有一個最合理答案。",
+        "第二道 validator 分數為 84，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "bafs_env_1",
+      "subject": "bafs",
+      "topic": "business_env",
+      "topicZh": "商業環境",
+      "difficulty": "easy",
+      "year": 2023,
+      "question": "「有限公司」相對「獨資經營」的關鍵優勢是？",
+      "options": [
+        "股東僅以出資額為限承擔有限責任",
+        "完全不需繳稅",
+        "決策一定更快",
+        "毋須任何註冊"
+      ],
+      "correctIndex": 0,
+      "explanation": "有限公司具獨立法人地位，股東責任以出資為限，個人資產受保障。",
+      "reviewFeedback": [
+        "獨資經營者一般須以個人資產承擔業務債務。",
+        "股份已全數繳付且無個人擔保時，有限公司股東一般不須以個人資產清償公司債務。",
+        "選項 A 是唯一最恰當答案，題目及選項清晰。",
+        "第二道 validator 分數為 88，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "geo_hz_1",
+      "subject": "geography",
+      "topic": "plate_hazards",
+      "topicZh": "板塊與自然災害",
+      "difficulty": "medium",
+      "year": 2023,
+      "question": "地震多發生於板塊邊界，主要因為？",
+      "options": [
+        "板塊相對移動使應力積聚並突然釋放",
+        "該處地殼特別厚",
+        "該處降雨特別多",
+        "該處人口密集"
+      ],
+      "correctIndex": 0,
+      "explanation": "板塊邊界岩石受擠壓或拉張，應力突然釋放即地震。",
+      "reviewFeedback": [
+        "答案唯一：斷層鎖定期間累積應力，破裂時釋放，最能解釋地震。",
+        "題目及概念符合地理科板塊構造與地震災害範圍。",
+        "四個選項完整，錯誤選項與正確解釋清楚區分。",
+        "第二道 validator 分數為 85，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "hist_w1_1",
+      "subject": "history",
+      "topic": "ww1",
+      "topicZh": "第一次世界大戰",
+      "difficulty": "medium",
+      "year": 2023,
+      "question": "第一次世界大戰的「導火線」是？",
+      "options": [
+        "奧匈皇儲斐迪南在塞拉耶佛遇刺",
+        "德國入侵波蘭",
+        "珍珠港事件",
+        "俄國十月革命"
+      ],
+      "correctIndex": 0,
+      "explanation": "1914 年斐迪南遇刺引發七月危機，使結盟體系連鎖開戰。",
+      "reviewFeedback": [
+        "刺殺事件發生於1914年6月，先於其後的最後通牒、宣戰及德軍進入比利時。",
+        "題目及選項清楚，只有一項符合「引發七月危機的最初事件」。",
+        "第二道 validator 分數為 80，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "chist_pq_1",
+      "subject": "chinese-history",
+      "topic": "preqin_polity",
+      "topicZh": "先秦政治",
+      "difficulty": "medium",
+      "year": 2024,
+      "question": "西周「封建制度」的主要目的是？",
+      "options": [
+        "藉分封宗室功臣以屏藩周室、鞏固統治",
+        "廢除世襲、選賢與能",
+        "集一切權力於中央郡縣",
+        "推行科舉取士"
+      ],
+      "correctIndex": 0,
+      "explanation": "西周封建乃「封邦建國」，把宗室、功臣、舊貴族分封各地，使其拱衛王室；其本質是以血緣與分權維繫統治，與後世中央集權的郡縣、科舉截然不同。",
+      "reviewFeedback": [
+        "封建分封及諸侯義務符合先秦政治課題範圍。",
+        "根據題幹，選項一最能概括以受封者協助管治和防衛的目的。",
+        "選項「地方宗族」略欠精確，但不影響答案唯一性。",
+        "第二道 validator 分數為 86，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "topic": "data_representation",
+      "topicZh": "資料表示與處理",
+      "difficulty": "easy",
+      "year": 2019,
+      "question": "二進位 $00001010_2$ 轉成十進位是？",
+      "options": [
+        "$10$",
+        "$11$",
+        "$2$",
+        "$138$"
+      ],
+      "correctIndex": 0,
+      "explanation": "按位權相加：$00001010_2 = 10_{10}$。",
+      "reviewFeedback": [
+        "二進位讀數分別為 22 和 33，增加 11；選項 B 正確。",
+        "題目屬資訊及通訊科技的數據表示範圍，題意清楚且答案唯一。",
+        "第二道 validator 分數為 86，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "ths_in_1",
+      "subject": "ths",
+      "topic": "intro",
+      "topicZh": "旅遊與款待業概論",
+      "difficulty": "easy",
+      "year": 2023,
+      "question": "旅遊業的「五大組成部分」一般不包括？",
+      "options": [
+        "製造業",
+        "交通運輸",
+        "住宿",
+        "景點與活動"
+      ],
+      "correctIndex": 0,
+      "explanation": "旅遊五大組成：交通、住宿、餐飲、景點、旅行社／中介；製造業不屬其中。",
+      "reviewFeedback": [
+        "C 是導賞遊覽活動；其餘選項分別屬交通、住宿及旅行中介。",
+        "題目答案明確，四個選項有效，符合旅遊與款待服務分類的入門範圍。",
+        "第二道 validator 分數為 87，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "tl_nu_1",
+      "subject": "technology-living",
+      "topic": "nutrition",
+      "topicZh": "膳食營養素",
+      "difficulty": "easy",
+      "year": 2024,
+      "question": "蛋白質在人體中的主要功能是甚麼？",
+      "options": [
+        "修補與建造組織細胞",
+        "提供身體的主要即時能量",
+        "構成細胞膜的主要成分",
+        "協助脂溶性維生素吸收"
+      ],
+      "correctIndex": 0,
+      "explanation": "蛋白質由氨基酸組成，主要用於生長、修補與建造肌肉、酵素等組織；提供即時能量主要靠碳水化合物，脂質才協助脂溶性維生素吸收。",
+      "reviewFeedback": [
+        "乙的線索明確指向蛋白質，答案唯一。",
+        "題目屬營養課題，概念及解釋正確。",
+        "屬基礎辨認題，額外推理有限。",
+        "第二道 validator 分數為 85，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "hm_hc_2",
+      "subject": "health-management",
+      "topic": "health_concept",
+      "topicZh": "健康概念",
+      "difficulty": "medium",
+      "year": 2022,
+      "question": "「整全健康」(holistic health) 的概念包括？",
+      "options": [
+        "身體、情緒、社交、心智與靈性多個維度",
+        "只有身體一個維度",
+        "只有經濟維度",
+        "與心理無關"
+      ],
+      "correctIndex": 0,
+      "explanation": "整全健康視人為多維整體，各維度互相影響。",
+      "reviewFeedback": [
+        "B 是最恰當答案：題幹列出的睡眠、專注力和社交參與可從多方面理解健康。",
+        "其餘選項把健康因素說成互不相關或完全無關，過於絕對。",
+        "題目簡單直接，額外推理有限。",
+        "第二道 validator 分數為 85，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "econ_oc_1",
+      "subject": "economics",
+      "topic": "basic_concepts",
+      "topicZh": "基礎概念",
+      "difficulty": "medium",
+      "year": 2019,
+      "question": "陳同學星期六下午只能選擇一項：到書店整理書籍（可得 \\$180）、參加免費的社區步行導覽，或替補習社批改短文（可得 \\$260）。若選擇社區步行導覽，機會成本是多少？",
+      "options": [
+        "\\$260",
+        "\\$180",
+        "\\$440",
+        "\\$0"
+      ],
+      "correctIndex": 0,
+      "explanation": "機會成本是被放棄的替代方案之中價值最高的一項。批改短文可得 \\$260，高於整理書籍的 \\$180，所以機會成本是 \\$260。把兩項收入相加，或因為導覽不收費而當作零，都不符合定義。",
+      "reviewFeedback": [
+        "最佳放棄選項是網店設計，淨收益為240−35＝205元。",
+        "四個選項有效，答案唯一；題目屬基本機會成本概念。",
+        "第二道 validator 分數為 89，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "csd_oc_1",
+      "subject": "csd",
+      "topic": "hk_constitution",
+      "topicZh": "「一國兩制」與憲制秩序",
+      "difficulty": "medium",
+      "year": 2023,
+      "question": "關於香港特別行政區的憲制基礎，下列哪項最準確？",
+      "options": [
+        "《憲法》與《基本法》共同構成特區的憲制基礎",
+        "《基本法》是唯一憲制基礎",
+        "《基本法》凌駕於《憲法》之上",
+        "《憲法》與特區無關"
+      ],
+      "correctIndex": 0,
+      "explanation": "國家《憲法》與《基本法》共同構成特區憲制基礎，《基本法》據《憲法》制定。",
+      "reviewFeedback": [
+        "I、II 正確；III 錯誤，唯一答案為「I 和 II」。",
+        "題目屬香港憲制範圍，四個選項有效，措辭沒有明顯歧義。",
+        "第二道 validator 分數為 85，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "dt_dp_1",
+      "subject": "design-tech",
+      "topic": "design_process",
+      "topicZh": "設計過程",
+      "difficulty": "easy",
+      "year": 2023,
+      "question": "設計過程中，「設計簡介」(design brief) 的作用是？",
+      "options": [
+        "界定設計問題、目標與限制",
+        "生產最終產品",
+        "銷售產品",
+        "與設計無關"
+      ],
+      "correctIndex": 0,
+      "explanation": "設計簡介清晰界定問題、目標、使用者與限制，是設計的起點。",
+      "reviewFeedback": [
+        "選項1符合設計任務描述，涵蓋使用者、需要、容量及抽屜限制。",
+        "其餘選項分別過早指定方案、忽略限制，或只描述資料搜集工作。",
+        "題意清楚，四個選項有效，沒有敏感或危險內容。",
+        "第二道 validator 分數為 90，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "topic": "mechanics",
+      "topicZh": "力學",
+      "difficulty": "medium",
+      "year": 2019,
+      "question": "質量 $2\\,\\text{kg}$ 的物體受合力後加速度為 $3\\,\\text{m/s}^2$，求合力。",
+      "options": [
+        "$6\\,\\text{N}$",
+        "$5\\,\\text{N}$",
+        "$1.5\\,\\text{N}$",
+        "$12\\,\\text{N}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$F = ma = 2 \\times 3 = 6\\,\\text{N}$。",
+      "reviewFeedback": [
+        "題幹未說明拉力方向；若拉力不水平，11 N 只代表其水平分量，拉力大小無法確定。",
+        "因此答案不唯一，且無法僅憑題幹確認所列正解。",
+        "第二道 validator 分數為 66，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。",
+        "所有 hard gates 必須 true；若答案無法唯一確定，改寫題幹加入必要條件。"
+      ]
+    },
+    {
+      "sourceId": "zh_fc_1",
+      "subject": "chinese",
+      "topic": "fanwen_content",
+      "topicZh": "指定範文・內容",
+      "difficulty": "medium",
+      "year": 2024,
+      "question": "《論仁、論孝、論君子》中，孔子提出「克己復禮為仁」，當中「仁」的實踐關鍵在於？",
+      "options": [
+        "約束自己、使言行合乎禮",
+        "放縱本性、隨心所欲",
+        "追求財富與地位",
+        "遠離人群獨善其身"
+      ],
+      "correctIndex": 0,
+      "explanation": "「克己復禮為仁」謂約束自己的私欲，使言行回復合乎禮的規範，便是仁；孔子強調仁須由自身做起、見諸日常的克制與實踐，而非空談或縱欲。",
+      "reviewFeedback": [
+        "A最能體現克制及尊重他人的待人之道。",
+        "四個選項清晰，A是最佳答案。",
+        "題目屬《論仁、論孝、論君子》的思想應用。",
+        "第二道 validator 分數為 81，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "topic": "ethical_theories",
+      "topicZh": "規範倫理學",
+      "difficulty": "medium",
+      "year": 2024,
+      "question": "效益主義（Utilitarianism）判斷行為對錯的根本標準是甚麼？",
+      "options": [
+        "行為所帶來的整體後果與最大幸福",
+        "行為是否符合不可違背的義務",
+        "行為者是否具備良好品格",
+        "行為是否合乎神的誡命"
+      ],
+      "correctIndex": 0,
+      "explanation": "效益主義屬後果論，以行為帶來的整體效益（最大多數人的最大幸福）為衡量標準，而非義務、品格或誡命。",
+      "reviewFeedback": [
+        "甲淨增16點，乙淨增14點，按題設應選甲。",
+        "題幹明確限定共同尺度及已列出所有影響，答案唯一。",
+        "題目屬效益主義的基本應用，但計算及推理較直接。",
+        "第二道 validator 分數為 85，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    },
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "topic": "grammar",
+      "topicZh": "Grammar",
+      "difficulty": "medium",
+      "year": 2024,
+      "question": "Identify the sentence with correct subject–verb agreement:",
+      "options": [
+        "The team of researchers has published its findings.",
+        "The team of researchers have published its findings.",
+        "The team of researchers has published their findings.",
+        "The team of researchers having published its findings."
+      ],
+      "correctIndex": 0,
+      "explanation": "Treated as a single unit, \"the team\" takes a singular verb \"has\" and singular pronoun \"its\". Mixing \"has\" with \"their\" or \"have\" with \"its\" creates inconsistency.",
+      "reviewFeedback": [
+        "選項 A 唯一同時符合兩處主謂一致。",
+        "題目清楚測試關係子句及主句中的動詞一致。",
+        "第二道 validator 分數為 89，必須重做至至少 95；難度提升要有明確第二重推理，唔可以只加長文字或換數字。"
+      ]
+    }
+  ]
+}

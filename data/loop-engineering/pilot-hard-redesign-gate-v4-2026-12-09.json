@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-results-v4-ready-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:24:23.248Z",
+  "inputCount": 16,
+  "acceptedCount": 10,
+  "rejectedCount": 6,
+  "accepted": [
+    {
+      "id": "selfrev-v2-m1_ncr_1",
+      "type": "mc",
+      "topicId": "permutation_combination",
+      "topic": "排列與組合",
+      "difficulty": "hard",
+      "question": "某活動要從三隊義工中選出4人，並確保每隊至少有一人。各隊人數如下：\n\n隊伍｜A隊｜B隊｜C隊\n人數｜5｜4｜3\n\nA隊隊長M與B隊隊長N不能同時入選。共有多少個不同選法？",
+      "options": [
+        "189 種",
+        "246 種",
+        "249 種",
+        "270 種"
+      ],
+      "correctIndex": 1,
+      "explanation": "人數分配(2,1,1)、(1,2,1)、(1,1,2)共270種。兩隊長同選時，另外兩人須含C隊：3×7+C(3,2)=24，故為246。270忽略限制；249漏計兩名C隊；189漏掉(1,1,2)。",
+      "sourceId": "m1_ncr_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "四人且每隊至少一人，隊伍人數分配只有(2,1,1)、(1,2,1)、(1,1,2)。",
+        "隊長同選時，另外兩人須含C隊，共有3×7+C(3,2)=24種違規選法。",
+        "總數為270，扣除24得246；其餘選項分別對應忽略限制或漏算情況。",
+        "新題未明顯複製輸入措辭，且未聲稱外部查證或測試。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-phy_fma_1",
+      "type": "mc",
+      "topicId": "mechanics",
+      "topic": "力學",
+      "difficulty": "hard",
+      "question": "兩部質量均為 10 kg 的小車由同一位置靜止出發，沿水平直線軌道行駛。每部車先受表中所列的推力，持續指定時間；其後推力消失，小車只受 8 N 的阻力，直至停下。推力階段的阻力為 6 N，所有阻力均與運動方向相反且保持不變。距起點 58 m 有一條標線。哪項正確描述兩車的停止位置？\n\n| 小車 | 推力 | 推力持續時間 |\n|---|---:|---:|\n| P | 26 N | 4 s |\n| Q | 22 N | 5 s |",
+      "options": [
+        "P 停在標線前；Q 越過標線後才停下。",
+        "P 和 Q 均停在標線前。",
+        "P 越過標線後才停下；Q 停在標線前。",
+        "P 和 Q 均越過標線後才停下。"
+      ],
+      "correctIndex": 0,
+      "explanation": "P：a=2 m/s²，v=8 m/s，推力階段行16 m；停車距離40 m，總距離56 m。Q：a=1.6 m/s²，v=8 m/s，總距離20+40=60 m。故只有P在58 m前停下。",
+      "sourceId": "phy_fma_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "P 的推力階段合力為 20 N，加速度為 2 m/s²，4 s 後速度為 8 m/s。",
+        "P 推力階段路程為 16 m，之後減速度為 0.8 m/s²，停止距離為 40 m。",
+        "Q 的推力階段加速度為 1.6 m/s²，5 s 後速度同為 8 m/s；總路程為 60 m。",
+        "兩車停止位置分別為 56 m 和 60 m，與 58 m 標線比較後只有選項一成立。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-chem_nmM_1",
+      "type": "mc",
+      "topicId": "stoichiometry",
+      "topic": "化學計量",
+      "difficulty": "hard",
+      "question": "某石灰石樣本只有碳酸鈣會與鹽酸反應，雜質不反應。反應為 CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O。資料如下：\n\n| 項目 | 數值 |\n|---|---:|\n| 樣本質量 | 15.0 g |\n| 樣本中 CaCO₃ 的質量百分率 | 80.0% |\n| 鹽酸濃度 | 1.00 mol dm⁻³ |\n| 生成的 CO₂ 中被收集的比例 | 80.0% |\n| 室溫下氣體摩爾體積 | 24.0 dm³ mol⁻¹ |\n\n假設反應進行至其中一種反應物耗盡，且收集比例固定。至少要加入多少鹽酸，才能收集到 1.92 dm³ CO₂？",
+      "options": [
+        "160 cm³",
+        "240 cm³",
+        "100 cm³",
+        "200 cm³"
+      ],
+      "correctIndex": 3,
+      "explanation": "純 CaCO₃ 為 12.0 g，即 0.120 mol。收集 1.92 dm³ 需生成 1.92÷(24.0×0.80)=0.100 mol CO₂，需 HCl 0.200 mol，即 200 cm³；CaCO₃ 足量。",
+      "sourceId": "chem_nmM_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "由題給質量百分率得 CaCO₃ 為 12.0 g，即 0.120 mol。",
+        "按收集比例及氣體摩爾體積，達標需生成 0.100 mol CO₂。",
+        "反應比例要求 0.200 mol HCl，題給濃度對應 200 cm³；CaCO₃ 足量。",
+        "四個選項互異，其他數值分別可由忽略收集率、忽略係數或要求耗盡 CaCO₃ 得出。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "A storage record states: one crate contains six maps; each map displays a different trail; two guides have checked every map; the crate is marked ready for storage. Choose the sentence that matches the record and uses correct verb agreement throughout.",
+      "options": [
+        "The crate containing six maps, each of which display a different trail, along with a report from the two guides who have checked every map, is ready for storage.",
+        "The crate containing six maps, each of which displays a different trail, along with a report from the two guides who has checked every map, is ready for storage.",
+        "The crate containing six maps, each of which displays a different trail, along with a report from the two guides who have checked every map, are ready for storage.",
+        "The crate containing six maps, each of which displays a different trail, along with a report from the two guides who have checked every map, is ready for storage."
+      ],
+      "correctIndex": 3,
+      "explanation": "Each map → displays; two guides → have; the head noun crate remains singular despite the added phrases → is. Only D is correct.",
+      "sourceId": "en_gr_3",
+      "modelScore": 96,
+      "modelEvidence": [
+        "題目明列四項記錄，答案須同時符合資料與三處動詞一致。",
+        "crate 是主句中心詞；each of which 指 maps；who 指 guides。",
+        "四個選項互異，並分別測試地圖、導覽員及主句主語的動詞形式。",
+        "解釋可由題內名詞數及句子結構自行核對。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-geo_hz_1",
+      "type": "mc",
+      "topicId": "plate_hazards",
+      "topic": "板塊與自然災害",
+      "difficulty": "hard",
+      "question": "某海溝以東是大陸。研究員以每年平均位移量測兩側板塊，並記錄海溝以東的地震震源及火山位置。假設向東為正，資料如下：\n\n| 觀測項目 | 結果 |\n|---|---|\n| 海溝以西的洋板塊 GPS 站 | 每年向東移 3 cm |\n| 海溝以東的大陸板塊 GPS 站 | 每年向西移 1 cm |\n| 海溝以東 20、80、140 km 處的地震震源深度 | 15、55、105 km |\n| 火山帶位置 | 海溝以東約 180 km |\n\n哪項結論最能同時解釋這些資料？",
+      "options": [
+        "兩板塊每年靠攏 2 cm；洋板塊向東俯衝至大陸板塊下方，內陸火山帶與此相符。",
+        "兩板塊每年靠攏 4 cm；大陸板塊向西俯衝至洋板塊下方，內陸火山帶與此相符。",
+        "兩板塊每年靠攏 4 cm；洋板塊向東俯衝至大陸板塊下方，但火山帶應在海溝旁，故位置不符。",
+        "兩板塊每年靠攏 4 cm；洋板塊向東俯衝至大陸板塊下方，震源加深方向及內陸火山帶均與此相符。"
+      ],
+      "correctIndex": 3,
+      "explanation": "兩站相向移動，靠攏速率為 3+1=4 cm/年。震源向陸側加深，支持洋板塊向東俯衝；內陸火山帶亦符合俯衝帶特徵。",
+      "sourceId": "geo_hz_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "GPS 兩站位移方向相反且相向，速率合計為每年 4 cm。",
+        "震源隨距海溝向東距離增加而加深，支持向東傾斜的俯衝板塊。",
+        "火山帶在海溝以東，與俯衝帶的火山分布相符。",
+        "新題有四個互異選項，干擾項分別涉及速率、俯衝方向及火山位置判讀。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-hist_w1_1",
+      "type": "mc",
+      "topicId": "ww1",
+      "topic": "第一次世界大戰",
+      "difficulty": "hard",
+      "question": "以下是本題提供的簡化資料；請只根據表內日期與條款推論。\n\n| 日期 | 事件 |\n|---|---|\n| 1914年7月28日 | 奧匈帝國向塞爾維亞宣戰 |\n| 7月30日 | 俄國宣布總動員 |\n| 8月1日 | 德國向俄國宣戰 |\n| 8月3日 | 德國向法國宣戰 |\n| 8月4日 | 德軍進入比利時；英國向德國宣戰 |\n\n| 協定 | 表列條款 |\n|---|---|\n| 法俄協定 | 若德國向其中一國宣戰，另一國須提供軍事支援 |\n| 比利時中立安排 | 英國承諾在比利時中立遭侵犯時採取行動 |\n\n哪一項最準確地串連了區域衝突擴大的次序與兩項協定的作用？",
+      "options": [
+        "奧塞戰事後俄國總動員；德國向俄國宣戰牽動法俄協定；德軍侵犯比利時則觸發英國行動。",
+        "奧塞戰事後俄國總動員；德國向俄國宣戰牽動比利時安排；德軍侵犯比利時則觸發法國支援。",
+        "奧塞戰事後俄國總動員；俄國動員牽動英國的比利時承諾；德國向法國宣戰則觸發英國行動。",
+        "奧塞戰事後俄國總動員；德國先侵犯比利時再向俄國宣戰；英國行動則由法俄協定觸發。"
+      ],
+      "correctIndex": 0,
+      "explanation": "先依日期確定俄國動員及德國宣戰的先後，再套用法俄條款；比利時遭侵犯後，英國依另一項承諾行動。",
+      "sourceId": "hist_w1_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "題幹列出五個日期事件及兩項協定條款，可據此重建次序並判斷觸發條件。",
+        "正確選項分別配對德國向俄國宣戰與法俄條款、侵犯比利時與英國承諾。",
+        "其餘選項錯配條款作用或顛倒資料所列次序。",
+        "新題改為資料綜合與條件推論，並非單純日期排序。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-chist_pq_1",
+      "type": "mc",
+      "topicId": "preqin_polity",
+      "topic": "先秦政治",
+      "difficulty": "hard",
+      "question": "某先秦政權以四個地區作制度演練，記錄兩種治理安排的表現。下表為演練數據，並非歷史實測；「上繳」指按期把地方收入送交中央。\n\n| 安排 | 各地平均應變日數 | 按期上繳地區 | 地方首長由世襲承接 |\n|---|---:|---:|---:|\n| 封國式分封 | 2、3、2、3日 | 2/4 | 4/4 |\n| 中央任官治理 | 4、5、4、5日 | 4/4 | 0/4 |\n\n政權訂下三項要求：平均應變日數不多於3日、至少3/4地區按期上繳、地方首長不得世襲。哪項結論最有根據？",
+      "options": [
+        "封國式分封平均應變2.5日，已符合全部要求；其餘兩項可由王室聯繫補足。",
+        "中央任官平均應變4.5日，且另兩項達標；可把4.5日視作符合應變要求。",
+        "兩種安排都未達全部要求；可先以中央任官為基礎，試行非世襲的快速支援安排再評估。",
+        "兩種安排都未達全部要求；應混合世襲封國與中央任官，並視作已符合不得世襲的要求。"
+      ],
+      "correctIndex": 2,
+      "explanation": "封國式平均2.5日，但僅2/4上繳且全數世襲；中央任官平均4.5日，另兩項達標。兩者均未全達標，應改進應變安排並再評估。",
+      "sourceId": "chist_pq_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "封國式四個應變日數平均為2.5日；上繳比例為2/4，且4/4首長世襲。",
+        "中央任官式平均應變日數為4.5日；上繳比例為4/4，世襲比例為0/4。",
+        "依題定三項門檻，兩種安排各有未達項目；正解沒有聲稱改進後必定達標。",
+        "新題以自設表格和政策門檻組成；未見明顯複製輸入措辭。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-ict_b2d_1",
+      "type": "mc",
+      "topicId": "data_representation",
+      "topic": "資料表示與處理",
+      "difficulty": "hard",
+      "question": "某控制器把表中的兩個 6 位元無號二進位讀數相減，所得差值要存入 5 位元無號欄位。控制器只會在差值可儲存的記錄中，選取差值最大的一筆。5 位元無號欄位的範圍是 0 至 31。哪項正確指出被選取的記錄及其差值？\n\n| 記錄 | 較大讀數 | 較小讀數 |\n|---|---|---|\n| A | 100101₂ | 000110₂ |\n| B | 101010₂ | 000111₂ |\n| C | 110000₂ | 010010₂ |",
+      "options": [
+        "選取記錄 A；差值為 31。",
+        "選取記錄 B；差值為 35。",
+        "選取記錄 C；差值為 30。",
+        "選取記錄 A；差值為 30。"
+      ],
+      "correctIndex": 0,
+      "explanation": "A：37−6=31；B：42−7=35，超出範圍；C：48−18=30。A、C可儲存，而31較大，因此選A。",
+      "sourceId": "ict_b2d_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "逐項解碼可得 A 為 37−6=31、B 為 42−7=35、C 為 48−18=30。",
+        "五位元無號範圍為 0 至 31，因此只有 A、C 可儲存，且 A 的差值較大。",
+        "新題加入資料表、差值計算、範圍判斷及取捨，回應 feedback 所列推理要求。",
+        "四個選項互異，並分別呈現越界、選錯可儲存記錄或差值計算錯誤。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-er_th_1",
+      "type": "mc",
+      "topicId": "ethical_theories",
+      "topic": "規範倫理學",
+      "difficulty": "hard",
+      "question": "某委員會以效用總和比較四項社區計劃，並加設保障：只有每個居民組別的「人均期望效用變化」均不少於零，計劃才合資格；合資格者中選全體居民期望效用總和最高的一項。表內數值為每人的效用變化及其發生機率。三組居民人數分別為甲組40人、乙組30人、丙組20人。\n\n計劃A：甲組 80%為+2、20%為−1；乙組 50%為+2、50%為−2；丙組 50%為+1、50%為−3。\n計劃B：甲組 50%為+2、50%為0；乙組 75%為+2、25%為−2；丙組 50%為+2、50%為0。\n計劃C：甲組 90%為+3、10%為−3；乙組 50%為+1、50%為−1；丙組必定為0。\n計劃D：每組均有 50%為+1、50%為0。\n\n按上述規則，哪項判斷正確？",
+      "options": [
+        "選計劃A：其全體期望效用總和為36，故即使丙組期望效用為負仍可入選。",
+        "選計劃B：其全體期望效用總和為90，是合資格計劃中最高。",
+        "選計劃C：其全體期望效用總和為96，且三組人均期望效用均不少於零。",
+        "選計劃D：其全體期望效用總和為45，因每組期望效用相同而最符合規則。"
+      ],
+      "correctIndex": 2,
+      "explanation": "先計人均期望值，再乘組別人數並加總。A的丙組為−1而不合資格；B、C、D總和分別為90、96、45，故選C。",
+      "sourceId": "er_th_1",
+      "modelScore": 98,
+      "modelEvidence": [
+        "甲、乙、丙、丁組人數及各項機率結果均在題目中提供。",
+        "計劃A的人均期望變化為1.4、0、−1，因此不合資格。",
+        "計劃B、C、D的加權總效用分別為90、96、45，且均合資格。",
+        "四個選項互異，只有計劃C同時符合資格並達到最高總效用。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-tl_nu_1",
+      "type": "mc",
+      "topicId": "nutrition",
+      "topic": "膳食營養素",
+      "difficulty": "hard",
+      "question": "一名學生的每日蛋白質目標為45克，現已攝取27克。他可從下表選取恰好三份食品（同款可重複），並希望在新增能量不超過300千卡的前提下，盡量增加蛋白質攝取。哪個方案符合條件，且蛋白質攝取量最高？\n\n| 食品 | 每份蛋白質 | 每份能量 |\n|---|---:|---:|\n| A | 5克 | 80千卡 |\n| B | 8克 | 125千卡 |\n| C | 6克 | 90千卡 |",
+      "options": [
+        "A＋B＋C：19克蛋白質、295千卡",
+        "A＋A＋B：18克蛋白質、285千卡",
+        "C＋C＋C：18克蛋白質、270千卡",
+        "B＋C＋C：20克蛋白質、305千卡"
+      ],
+      "correctIndex": 0,
+      "explanation": "尚需18克蛋白質。A＋B＋C提供19克、295千卡，符合兩項限制；其餘選項蛋白質較少，或超出能量上限。",
+      "sourceId": "tl_nu_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "原題給出每日目標、已攝取量及單一食品每份蛋白質含量。",
+        "新題明列三款食品每份蛋白質與能量，以及三份、蛋白質和能量限制。",
+        "A＋B＋C為19克及295千卡；在符合兩項限制的選項中蛋白質最多。",
+        "四個選項組合互異，且均列出可由表格加總的數值。"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "bafs_env_1",
+      "subject": "bafs",
+      "reasons": [
+        "unbalanced `$` in question (LaTeX)",
+        "unbalanced `$` in option 3",
+        "unescaped currency `$` in question — use `\\$` (bafs has no LaTeX math)",
+        "unescaped currency `$` in option 0 — use `\\$` (bafs has no LaTeX math)",
+        "unescaped currency `$` in option 1 — use `\\$` (bafs has no LaTeX math)",
+        "unescaped currency `$` in option 2 — use `\\$` (bafs has no LaTeX math)",
+        "unescaped currency `$` in option 3 — use `\\$` (bafs has no LaTeX math)",
+        "unescaped currency `$` in explanation — use `\\$` (bafs has no LaTeX math)"
+      ]
+    },
+    {
+      "sourceId": "ths_in_1",
+      "subject": "ths",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "csd_oc_1",
+      "subject": "csd",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "hm_hc_2",
+      "subject": "health-management",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    }
+  ]
+}

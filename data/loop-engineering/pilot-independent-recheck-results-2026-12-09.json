@@ -1,0 +1,850 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:12:25.685Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-independent-recheck-input-2026-12-09.json",
+  "count": 15,
+  "passCount": 0,
+  "rejectCount": 15,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "代入闊 5 cm、長 8 cm，符合相差 3 cm 及面積 40 cm²。",
+          "方程因式分解正確，負根不符合長度條件。",
+          "四個選項有效，且只有一項符合題意。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 11,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 91
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "設闊為 w，方程為 w(w+3)=40，解得 w=5 或 w=-8。",
+          "長度不能為負，因此尺寸唯一為闊 5 cm、長 8 cm。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 467,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 222,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 675,
+        "prompt_tokens_details": {},
+        "total_tokens": 1142,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "可行組合數為 C(7,3)−5=30，答案唯一。",
+          "題目屬排列組合範圍，選項均有效且無歧義。",
+          "內容安全；未見明顯複製措辭。",
+          "計算直接，難度偏基礎。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 86
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "C(7,3)=35；扣除5個互不相同的禁用組合，得30。",
+          "選項30、25、32、35互不相同，只有一項符合計算結果。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 426,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 171,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 656,
+        "prompt_tokens_details": {},
+        "total_tokens": 1082,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "N₂ 為 1 mol，O₂ 為 2 mol，相差 1.0 mol。",
+          "題目屬於化學摩爾計算範圍，且只有一個正確選項。",
+          "選項清晰有效，題目沒有歧義或安全問題。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 10,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 89
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "28 ÷ 28 = 1 mol N₂；64 ÷ 32 = 2 mol O₂。",
+          "2 − 1 = 1 mol，對應選項 A。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 457,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 214,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 671,
+        "prompt_tokens_details": {},
+        "total_tokens": 1128,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 3,
+      "sourceId": "bio_cells_1",
+      "subject": "biology",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "Q 的內外數量變化支持 Q 由外進入內液。",
+          "P 的內外數量沒有變化；選項只稱未見通過，沒有斷言 P 絕不可能通過。",
+          "題目屬細胞膜物質通透性的基本數據判讀，答案清晰。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 18,
+          "logic_correctness": 19,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 5,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 83
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "Q 由外液 8 單位減至 3 單位，內液由 0 增至 5 單位，變化相符。",
+          "P 在內液和外液的測量數量均不變，故未觀察到 P 的淨轉移。",
+          "四個選項中，只有選項一符合觀察結果。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1098,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 807,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 784,
+        "prompt_tokens_details": {},
+        "total_tokens": 1882,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 4,
+      "sourceId": "bafs_env_1",
+      "subject": "bafs",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "答案唯一：甲股東一般享有限責，乙東主須承擔無限個人責任。",
+          "概念符合商業企業組織形式的課程範圍，題幹已交代繳足股款及沒有個人擔保。",
+          "四個選項清晰有效；題目及解釋沒有明顯歧義或不安全內容。"
+        ],
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 11,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 93
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "有限公司股東一般以未繳股款為限承擔責任；題幹指出股份已繳清且沒有個人擔保。",
+          "獨資東主對業務債務承擔個人責任，因此選項0正確。",
+          "其餘選項至少一項顛倒或錯誤陳述兩種組織的責任。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 495,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 180,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 762,
+        "prompt_tokens_details": {},
+        "total_tokens": 1257,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 5,
+      "sourceId": "chist_pq_1",
+      "subject": "chinese-history",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "答案唯一：世襲受封者治理地方，並以朝見、出兵維繫王室關係。",
+          "題目所述安排符合周初分封制度的基本概念。",
+          "四個選項清楚，沒有明顯歧義或安全問題。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 86
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "世襲首領、定期朝見及戰時出兵，指向受封者承擔地方治理並對王室負有責任。",
+          "其餘選項所述的中央輪調、完全自主或考試選官，均不符合題幹所示安排。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 591,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 326,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 761,
+        "prompt_tokens_details": {},
+        "total_tokens": 1352,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 6,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "$10110_2=22$，$100001_2=33$，差值為 11。",
+          "四個選項有效，且只有一個正確答案。"
+        ],
+        "scores": {
+          "curriculum_alignment": 17,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 85
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "題目考核二進位數轉換及數值相減，屬資料表示範圍。",
+          "計算結果與所列答案一致：33−22=11。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 418,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 202,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 631,
+        "prompt_tokens_details": {},
+        "total_tokens": 1049,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 7,
+      "sourceId": "ths_in_1",
+      "subject": "ths",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "公司只安排及代訂，最符合旅遊中介。",
+          "題目屬旅遊業組成部分的入門分類，難度偏基礎。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 7,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 86
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "題幹明確指出公司不提供住宿、交通或博物館服務，只負責配對及代訂。",
+          "四個選項分別對應旅遊服務類別；「旅行社／旅遊中介」是唯一符合公司角色的答案。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 638,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 407,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 673,
+        "prompt_tokens_details": {},
+        "total_tokens": 1311,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 8,
+      "sourceId": "tl_nu_1",
+      "subject": "technology-living",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "按食用份量計算，甲提供18克蛋白質，為四項之中最多。",
+          "題目資料足以作答，答案唯一，四個選項均有效。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 10,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 90
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "甲：12 × 150 ÷ 100 = 18克。",
+          "乙：5 × 200 ÷ 100 = 10克；丙：3 × 250 ÷ 100 = 7.5克；丁：2 × 100 ÷ 100 = 2克。",
+          "比較食物營養標示與食用份量，屬營養課題的基本應用。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 569,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 232,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 724,
+        "prompt_tokens_details": {},
+        "total_tokens": 1293,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 9,
+      "sourceId": "csd_oc_1",
+      "subject": "csd",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "I、II 符合《憲法》及《基本法》的憲制關係；III 錯誤。",
+          "只有「只有 I 和 II」成立，答案唯一。",
+          "題目切合香港特別行政區憲制安排課題，四個選項完整有效。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 17,
+          "logic_correctness": 20,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 85
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "《憲法》第31條為設立特別行政區提供憲制依據。",
+          "全國人大依據《憲法》制定《基本法》；《基本法》並不高於《憲法》。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 631,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 377,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 719,
+        "prompt_tokens_details": {},
+        "total_tokens": 1350,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 10,
+      "sourceId": "dt_dp_1",
+      "subject": "design-tech",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "選項 B 概括使用需要、物品數量及題幹所述尺寸限制。",
+          "選項 A 預先指定材料和結構；選項 D 是資料搜集工作，均不如 B 符合設計簡介。",
+          "答案可由題幹及設計流程基本概念確認，且四個選項有效。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 87
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "選項 B 是最適切的設計簡介，保留設計空間並涵蓋核心需求與限制。",
+          "題目屬設計流程概念辨識，難度偏基礎，無需額外推理。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 534,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 263,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 782,
+        "prompt_tokens_details": {},
+        "total_tokens": 1316,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 11,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "合力為 12 N 向右，故加速度為 3.0 m/s² 向右。",
+          "題目清晰，四個選項有效且只有一個正確答案。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 86
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "水平合力 = 18 − 6 = 12 N，方向向右。",
+          "由 F = ma，a = 12 ÷ 4 = 3.0 m/s²，對應選項 2。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 404,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 176,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 667,
+        "prompt_tokens_details": {},
+        "total_tokens": 1071,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 12,
+      "sourceId": "zh_fc_1",
+      "subject": "chinese",
+      "output": {
+        "verdict": "REJECT",
+        "reasons": [
+          "題目主要測試儒家倫理應用，與指定的「fanwen_content」範疇連結不足。"
+        ],
+        "scores": {
+          "curriculum_alignment": 9,
+          "originality_copyright": 18,
+          "logic_correctness": 19,
+          "difficulty_realism": 5,
+          "randomization_anti_memorization": 3,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 3,
+          "verifiability": 4,
+          "total": 66
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": false,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "選項 A 明確符合題幹所列的克制衝動及合宜禮節；其餘選項各缺少其中一項或違反要求。",
+          "題目內容安全，四個選項完整且只有一個最佳答案。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 829,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 606,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 730,
+        "prompt_tokens_details": {},
+        "total_tokens": 1559,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": false,
+        "verdictPass": false
+      }
+    },
+    {
+      "index": 13,
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "甲淨值為13點，乙為7點，甲的答案唯一且計算正確。",
+          "題目清楚指定按整體淨幸福比較，沒有明顯歧義。",
+          "題目屬效益主義的基本應用，算術難度偏低。"
+        ],
+        "scores": {
+          "curriculum_alignment": 17,
+          "originality_copyright": 17,
+          "logic_correctness": 20,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 83
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "甲：4×4−3×1＝13點。",
+          "乙：3×5−4×2＝7點。",
+          "四個選項均為完整選項，只有甲的淨值與結論同時正確。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 696,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 442,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 776,
+        "prompt_tokens_details": {},
+        "total_tokens": 1472,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 14,
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "g′(t)=12t³−4t；代入 t=−1 得 −8，對應選項 2。",
+          "題目屬於微分範圍，四個選項有效且答案唯一。"
+        ],
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 94
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "導數為 12t³−4t；在 t=−1 的值是 −12+4=−8。",
+          "選項中只有 −8，位於 correctIndex 1。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 453,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 224,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 621,
+        "prompt_tokens_details": {},
+        "total_tokens": 1074,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

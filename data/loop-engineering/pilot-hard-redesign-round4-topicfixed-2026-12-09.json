@@ -1,0 +1,498 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:28:11.740Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round4-input-2026-12-09.json",
+  "count": 10,
+  "eligibleCount": 5,
+  "rejectedCount": 1,
+  "errorCount": 4,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "error": "Unterminated string in JSON at position 1058 (line 1 column 1059)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 1,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "physics",
+          "topic": "mechanics",
+          "difficulty": "hard",
+          "question": "一部質量為 20 kg 的測試車在水平直軌上由靜止出發。全程都有大小為 10 N、方向與運動相反的滾動阻力。馬達先以 50 N 推車 4 s，隨後改以 30 N 推車 3 s；之後馬達關掉，另施加 30 N 的煞車力，直至車停下。各力保持不變，車沿直線運動。起點前方 76 m 設有一條地面標線。以下哪份計算記錄及停止位置判斷正確？",
+          "options": [
+            "兩段推進距離為 16.0 m、28.5 m；煞車距離為 30.3 m，總距離 74.8 m，停在線前。",
+            "兩段推進距離為 16.0 m、28.5 m；煞車距離為 40.3 m，總距離 84.8 m，停在線後。",
+            "兩段推進距離為 16.0 m、30.8 m；煞車距離為 39.1 m，總距離 85.9 m，停在線後。",
+            "兩段推進距離為 16.0 m、4.5 m；煞車距離為 30.3 m，總距離 50.8 m，停在線前。"
+          ],
+          "correctIndex": 0,
+          "explanation": "兩段加速度為 2、1 m/s²，末速為 11 m/s；推進共行 44.5 m。煞車合力 40 N，減速度 2 m/s²，煞車距離 30.25 m；總距離 74.75 m，小於 76 m。",
+          "difficultyDelta": "相較原題，須連續處理兩段不同推力的速度與位移，再合併煞車力計算停止距離並比較標線；增加互相依賴的步驟與限制判斷。",
+          "originalityNote": "改用單車分段推進與煞車情境、全新數據及錯誤路徑選項，未照搬輸入措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "推進第一段淨力為 40 N，加速度 2 m/s²，末速 8 m/s，路程 16 m。",
+          "第二段淨力為 20 N，加速度 1 m/s²，末速 11 m/s，路程 28.5 m。",
+          "煞車時總阻力為 40 N，減速度 2 m/s²，停止距離 30.25 m。",
+          "總停止距離 74.75 m，小於標線距離 76 m；其餘選項各有明示的計算偏差。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2875,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2070,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1729
+        },
+        "total_tokens": 4607,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "化學",
+          "topic": "stoichiometry",
+          "difficulty": "hard",
+          "question": "將 10.0 g 固體樣本完全溶於水，配成 250.0 cm³ 溶液；樣本中只有 Na₂SO₄ 提供 SO₄²⁻，其質量百分率為 80.0%。取其中 150.0 cm³，加入含有 20.0 cm³、0.400 mol dm⁻³ BaCl₂ 的反應容器，再加入同濃度的 BaCl₂ 溶液。反應為 BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl。假設反應完全、無副反應；生成的 BaSO₄ 中有 90.0% 可被收集。若要收集 5.00 g 乾燥 BaSO₄，還須加入多少 BaCl₂ 溶液？已知 Mᵣ(Na₂SO₄)=142、Mᵣ(BaSO₄)=233。",
+          "options": [
+            "39.6 cm³",
+            "33.6 cm³",
+            "59.6 cm³",
+            "28.2 cm³"
+          ],
+          "correctIndex": 0,
+          "explanation": "取樣含 SO₄²⁻ 0.0338 mol，足以生成 5.00÷0.90=5.56 g BaSO₄。需 BaCl₂ 共 0.0238 mol；扣除已有 0.00800 mol，另需 39.6 cm³。",
+          "difficultyDelta": "較原題約高 10%：需依序處理樣本純度、取樣比例、收集率、反應比例及已有試劑，並驗證硫酸根足量。",
+          "originalityNote": "改用沉澱反應與取樣、回收率條件；未見明顯沿用輸入題目的措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由 8.00 g Na₂SO₄ 得原溶液含 0.0563 mol，150.0/250.0 取樣後含 0.0338 mol。",
+          "目標需形成 5.00/0.900=5.56 g BaSO₄，即 0.0238 mol，少於取樣的硫酸根。",
+          "按 1:1 比例需 BaCl₂ 共 0.0238 mol；已有 0.00800 mol，新增體積為 39.6 cm³。",
+          "其餘選項分別對應忽略回收率、忽略已有試劑，或把收集率乘錯方向。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3030,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2306,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1697
+        },
+        "total_tokens": 4730,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 3,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "English",
+          "topic": "grammar",
+          "difficulty": "hard",
+          "question": "An inventory note records: one sealed box holds four cards; each card names a different bird; the box is dry; and two volunteers checked all four cards and both signed the log. Which sentence reports these facts and uses correct subject–verb agreement throughout?",
+          "options": [
+            "The sealed box, which contains four cards that each name a different bird, remain dry, and the two volunteers who checked every card have signed the log.",
+            "The sealed box, which contains four cards that each names a different bird, remains dry, and the two volunteers who checked every card have signed the log.",
+            "The sealed box, which contains four cards that each name a different bird, remains dry, and the two volunteers who checked every card have signed the log.",
+            "The sealed box, which contains four cards that each name a different bird, remains dry, and the two volunteers who checked every card has signed the log."
+          ],
+          "correctIndex": 2,
+          "explanation": "“Box” takes “contains” and “remains”; plural “cards” takes “name”; plural “volunteers” takes “have.” Only option C has all four forms correct.",
+          "difficultyDelta": "Requires tracking agreement across an embedded relative clause, a second relative clause, and coordinated clauses, while checking four subject–verb forms against the record.",
+          "originalityNote": "Uses a newly constructed inventory scenario and sentence structure; it does not reproduce the source item's wording or setting."
+        },
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題幹列明盒子、卡片、乾燥狀態及兩名志願者的紀錄。",
+          "四個選項各有四個相同位置的動詞形式，三個干擾項各含一處主謂一致錯誤。",
+          "正解中的 box 為單數、cards 與 volunteers 為複數，動詞形式可由題幹及句法核對。",
+          "新情境和措辭不同於輸入題目；本審查只判斷是否明顯複製措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2802,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2233,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1550
+        },
+        "total_tokens": 4355,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 4,
+      "sourceId": "geo_hz_1",
+      "subject": "geography",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "地理",
+          "topic": "plate_hazards",
+          "difficulty": "hard",
+          "question": "某海溝呈南北走向，西側是洋板塊，東側是大陸板塊。GPS量得兩板塊速度分量如下；向東及向北均定為正方向。\n\n| 觀測位置 | 東向速度分量 | 北向速度分量 |\n|---|---:|---:|\n| 海溝西側洋板塊 | +4 cm/年 | +2 cm/年 |\n| 海溝東側大陸板塊 | −2 cm/年 | −1 cm/年 |\n\n由海溝向東量度的地震震源深度為：距海溝30、90、150 km處分別是18、62、108 km。火山帶位於海溝以東190 km處。\n\n本題的判讀規則：法線方向的相向速度分量相加，得出靠攏率；沿海溝的相對速度以洋板塊北向分量減去大陸板塊北向分量計算。若陸側震源隨離海溝距離增加而加深，表示洋板塊向陸側傾沒。本題設定相容的火山弧位置為海溝陸側100至250 km。哪項判斷與全部資料相符？",
+          "options": [
+            "靠攏率為2 cm/年，沿海溝相對移動向北3 cm/年；洋板塊向東俯衝，火山帶位置相容。",
+            "靠攏率為6 cm/年，沿海溝相對移動向南3 cm/年；洋板塊向東俯衝，火山帶位置相容。",
+            "靠攏率為6 cm/年，沿海溝相對移動向北3 cm/年；洋板塊向西俯衝，火山帶位置相容。",
+            "靠攏率為6 cm/年，沿海溝相對移動向北3 cm/年；洋板塊向東俯衝，火山帶位置相容。"
+          ],
+          "correctIndex": 3,
+          "explanation": "法線靠攏率為4−(−2)=6 cm/年；沿海溝相對分量為2−(−1)=3 cm/年向北。震源向陸側加深支持洋板塊向東俯衝；190 km亦在指定火山弧範圍內。",
+          "difficultyDelta": "較原題增加沿海溝相對速度的方向判斷，並須結合法線靠攏率、震源深度趨勢及火山弧位置作多步核對。",
+          "originalityNote": "改用海溝走向與斜向GPS速度分量的情境，重新設計數據、推理結構及干擾項。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "法線靠攏率按題內規則計算為4−(−2)=6 cm/年。",
+          "沿海溝相對速度按指定次序計算為2−(−1)=3 cm/年向北。",
+          "震源向東加深，且火山帶距離190 km落在題定範圍內。",
+          "四個選項互異，分別測試速率、沿溝方向、俯衝方向及完整判讀。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3469,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2535,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1876
+        },
+        "total_tokens": 5348,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 5,
+      "sourceId": "hist_w1_1",
+      "subject": "history",
+      "error": "Unterminated string in JSON at position 625 (line 1 column 626)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 6,
+      "sourceId": "chist_pq_1",
+      "subject": "chinese-history",
+      "output": null,
+      "usage": {
+        "completion_tokens": 4096,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 4096,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1862
+        },
+        "total_tokens": 5961,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 7,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "ICT",
+          "topic": "data_representation",
+          "difficulty": "hard",
+          "question": "四筆感測記錄各含兩個 7 位元無號二進位數。系統先把每筆的兩個數相加，只有總和可存入 7 位元無號欄位（範圍 0 至 127）且是 4 的倍數時，才保留該記錄；最後選出總和最大的合格記錄。應選哪筆？\n\n| 記錄 | 數值一 | 數值二 |\n|---|---|---|\n| P | 0101101₂ | 0011011₂ |\n| Q | 0110010₂ | 0101111₂ |\n| R | 0111001₂ | 0110111₂ |\n| S | 1100001₂ | 0100011₂ |",
+          "options": [
+            "選取記錄 P；總和為 72。",
+            "選取記錄 Q；總和為 97。",
+            "選取記錄 S；總和為 132。",
+            "選取記錄 R；總和為 112。"
+          ],
+          "correctIndex": 3,
+          "explanation": "P=45+27=72、Q=50+47=97、R=57+55=112、S=97+35=132。只有 P、R 符合可存範圍及 4 的倍數條件；R 的總和較大。",
+          "difficultyDelta": "比原題多一項「總和須為 4 的倍數」篩選；須解碼、相加、檢查兩項限制，再比較合格總和。",
+          "originalityNote": "採用感測記錄總和及雙重篩選，重新設計情境、數據與選項；沒有沿用原題措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "P、Q、R、S 的十進制總和依次為 72、97、112、132。",
+          "P、R 符合 0 至 127 範圍及 4 的倍數條件，R 的總和較大。",
+          "四個選項分別對應選錯合格記錄、忽略倍數條件、忽略欄位範圍及正確判斷。",
+          "題幹明示位元數、無號範圍、運算方式、篩選條件及最終選取準則。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2445,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1762,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1686
+        },
+        "total_tokens": 4134,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 8,
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "error": "Unterminated string in JSON at position 902 (line 1 column 903)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 9,
+      "sourceId": "tl_nu_1",
+      "subject": "technology-living",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "technology-living",
+          "topic": "膳食營養素",
+          "difficulty": "hard",
+          "question": "某學生今日的蛋白質攝取目標為52克，現已攝取37克。他要在下列四個餐點方案中選一個；每個方案各含兩款不同食品，每款一份。新增食品須提供至少所欠的蛋白質，且合計能量不多於330千卡、鈉不多於430毫克。在符合這三項條件的方案中，應選哪個方案以取得最多膳食纖維？表內數值均為每份含量。\n\n| 食品 | 蛋白質 | 能量 | 鈉 | 膳食纖維 |\n|---|---:|---:|---:|---:|\n| P | 7克 | 150千卡 | 180毫克 | 3克 |\n| Q | 9克 | 190千卡 | 260毫克 | 4克 |\n| R | 6克 | 130千卡 | 140毫克 | 2克 |\n| S | 8克 | 170千卡 | 230毫克 | 4克 |",
+          "options": [
+            "P＋S：蛋白質15克、能量320千卡、鈉410毫克、纖維7克",
+            "Q＋R：蛋白質15克、能量320千卡、鈉400毫克、纖維6克",
+            "R＋S：蛋白質14克、能量300千卡、鈉370毫克、纖維6克",
+            "P＋Q：蛋白質16克、能量340千卡、鈉440毫克、纖維7克"
+          ],
+          "correctIndex": 0,
+          "explanation": "尚欠蛋白質52−37＝15克。P＋S達到15克，且能量320、鈉410均不超限，纖維7克；Q＋R亦合限但纖維較少。R＋S蛋白質不足，P＋Q超出能量及鈉限額。",
+          "difficultyDelta": "較原題增加蛋白質差額計算、多項限制核對及合格方案間的纖維比較，形成互相依賴的判斷步驟。",
+          "originalityNote": "改用全新食品數據、兩款食品方案及多營養素取捨；未見明顯沿用輸入題目的措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 94
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由題內數值計得尚欠蛋白質15克，三項限制及單位均已明列。",
+          "四個方案的營養素總量均可由表中兩款食品逐項相加核對。",
+          "P＋S與Q＋R合乎限制；前者纖維7克，高於後者的6克。",
+          "R＋S未達蛋白質要求，P＋Q超出能量及鈉上限。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2735,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1836,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1679
+        },
+        "total_tokens": 4417,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "REJECTED",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}
