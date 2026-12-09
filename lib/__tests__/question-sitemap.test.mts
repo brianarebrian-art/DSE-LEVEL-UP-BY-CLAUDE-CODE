@@ -4,7 +4,8 @@ import { getActiveSubjects } from '../../data/subjects.ts'
 import { getSubjectQuestions, getSubjectQuestionsRaw } from '../../data/questions/index.ts'
 import { contentStatus } from '../../data/questions/hidden-topics.ts'
 import { SITE_ORIGIN } from '../../lib/site.ts'
-import { GET, buildQuestionSitemapXml, getPublicQuestionSitemapEntries } from '../../app/sitemap-questions.xml/route.ts'
+import { GET } from '../../app/sitemap-questions.xml/route.ts'
+import { buildQuestionSitemapXml, getPublicQuestionSitemapEntries } from '../../lib/questionSitemap.ts'
 
 test('question sitemap matches the published question detail pool', () => {
   const entries = getPublicQuestionSitemapEntries()

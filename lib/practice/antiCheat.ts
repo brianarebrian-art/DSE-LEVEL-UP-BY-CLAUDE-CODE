@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import type { Difficulty } from '../../data/questions/types'
 
 /**
@@ -6,7 +5,8 @@ import type { Difficulty } from '../../data/questions/types'
  *
  * Implements the 5-layer design from 《DSELevelUp選擇題防背題與防作弊機制設計方案》:
  * - Layer 1 (P0) + Layer 5 (P0): Deterministic per-student seeded option shuffling
- *   keyed by `hash(studentSeed + ":" + questionId)` and canonical `optionId` (never A/B/C/D).
+ *   keyed by a deterministic 32-bit mix of `studentSeed + ":" + questionId` and canonical
+ *   `optionId` (never A/B/C/D).
  *   Same student sees stable option positions across page refreshes; different students
  *   always see independent answer positions.
  * - Layer 4 (P1) + P3 + Anti-Scraping: Stratified topic × difficulty pool sampling with
@@ -21,10 +21,24 @@ export const MAX_CATALOG_SLICE = 25
 export const FAST_HARD_ANSWER_MS = 10_000
 export const STUDENT_SEED_COOKIE = 'dse_pseed'
 
-/** Deterministic 32-bit hash from SHA-256 so seeds are well-distributed across students. */
+/**
+ * Deterministic non-cryptographic 32-bit hash for shuffling only.
+ *
+ * This must stay synchronous because the same ordering helper is used by the browser
+ * practice bundle. It is not a password hash, token generator, or security boundary.
+ */
 export function hashToUint32(input: string): number {
-  const digest = createHash('sha256').update(input).digest()
-  return digest.readUInt32BE(0)
+  let hash = 0x811c9dc5
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i)
+    hash = Math.imul(hash, 0x01000193)
+  }
+  hash ^= hash >>> 16
+  hash = Math.imul(hash, 0x85ebca6b)
+  hash ^= hash >>> 13
+  hash = Math.imul(hash, 0xc2b2ae35)
+  hash ^= hash >>> 16
+  return hash >>> 0
 }
 
 /** Mulberry32 deterministic PRNG in [0, 1). */
