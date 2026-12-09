@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "independent-input.v1",
+  "items": [
+    {
+      "id": "pilot-v29-math_quad_1",
+      "type": "mc",
+      "subject": "math",
+      "topicId": "quadratic_equations",
+      "topic": "quadratic_equations",
+      "difficulty": "hard",
+      "question": "某模型以 q(t)=t²+at+b 表示輸出，其中 a、b 為常數。測試記錄如下：\n\nt：1，q(t)：4\n\nt：4，q(t)：−2\n\n工作站要找出方程 q(n)=0 的解；只接受整數設定值，且必須符合 3<n<6。以下哪份紀錄同時正確寫出 q(n) 的方程式，並列出符合限制的解？",
+      "options": [
+        "q(n)=n²−7n+10；符合限制的解是 n=5",
+        "q(n)=n²−7n+10；符合限制的解是 n=2",
+        "q(n)=n²−2n+5；符合限制的解是 n=4",
+        "q(n)=n²−7n+12；符合限制的解是 n=4"
+      ],
+      "correctIndex": 0,
+      "explanation": "代入兩筆記錄得 a+b=3、4a+b=−18，故 a=−7、b=10。方程根為 2、5；只有整數 5 符合 3<n<6。",
+      "sourceId": "math_quad_1",
+      "reportBasis": "研究報告第20-23頁：數學必修卷二多項選擇題。"
+    }
+  ]
+}

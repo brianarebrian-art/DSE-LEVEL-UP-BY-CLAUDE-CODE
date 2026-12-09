@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T05:18:30Z",
+  "items": [
+    {
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "topic": "quadratic_equations",
+      "topicZh": "二次方程",
+      "difficulty": "hard",
+      "year": 2023,
+      "question": "解方程 $x^2 - 4x + 3 = 0$，求 $x$ 的值。",
+      "options": [
+        "$x = 1$ 或 $x = 3$",
+        "$x = -1$ 或 $x = -3$",
+        "$x = 1$ 或 $x = -3$",
+        "$x = -1$ 或 $x = 3$"
+      ],
+      "correctIndex": 0,
+      "explanation": "因式分解為 $(x - 1)(x - 3) = 0$。陷阱：由 $(x - 1) = 0$ 移項，$x = 1$（要變號），並非 $-1$。故 $x = 1$ 或 $x = 3$ —— 四個選項全部是符號陷阱，要逐個根驗清楚。",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "round28 independent validator total 88/100，未達95，必須重做。",
+          "round28 題目答案正確但 difficulty_realism 10/15、randomization_anti_memorization 7/10、curriculum_alignment 18/20、originality 18/20；不可再用三個長方形方案逐項解根後比較。",
+          "必須符合研究報告《香港中學文憑考試全科卷別出題形式與備考研究報告》數學必修卷二多項選擇題：45題MC、條件判斷／反例／估算／數據足夠性取向；保持二次方程課題。",
+          "round29 要有至少三個互相依賴步驟，但只比真實DSE高約10%；四個選項要由不同中間錯誤導出，避免靠表面長度或二選一猜答案；題目必須原創及答案唯一。",
+          "研究報告來源為2027版，第20-23頁；只抽取卷別與能力要求，不複製研究報告示範題措辭。"
+        ]
+      }
+    }
+  ]
+}
