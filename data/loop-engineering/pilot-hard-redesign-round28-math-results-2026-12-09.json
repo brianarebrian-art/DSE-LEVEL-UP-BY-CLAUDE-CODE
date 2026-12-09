@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:16:37.070Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round28-math-input-2026-12-09.json",
+  "count": 3,
+  "eligibleCount": 3,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "math",
+          "topic": "二次方程：解根與周長、面積限制",
+          "difficulty": "hard",
+          "question": "三個長方形方案的短邊長為 x 米，長邊分別按表中所示計算。每個方案均須符合 3≤x≤5，且 x 確為短邊。施工時要預留 2 米出入口；可用圍欄不多於 22 米，覆蓋材料不多於 30 平方米。只在符合兩項資源限制的方案中，選擇面積最大的方案。應選哪個？\n\n| 方案 | 關於 x 的方程 | 長邊（米） |\n|---|---|---|\n| 甲 | x²−11x+28=0 | 11−x |\n| 乙 | x²−11x+24=0 | 11−x |\n| 丙 | x²−13x+36=0 | 13−x |",
+          "options": [
+            "甲方案，面積 28 平方米",
+            "乙方案，面積 24 平方米",
+            "丙方案，面積 36 平方米",
+            "沒有方案符合兩項限制"
+          ],
+          "correctIndex": 0,
+          "explanation": "按短邊及範圍取根，甲、乙、丙尺寸分別為 4×7、3×8、4×9。所需圍欄為 20、20、24 米，面積為 28、24、36 平方米。丙超限；甲乙可行，甲面積較大。",
+          "difficultyDelta": "由單一方程求根提升至解根、篩選尺寸、核算兩項資源限制，再比較可行方案；多步驟互相依賴，仍可逐項驗算。",
+          "originalityNote": "更換情境、數值、結構及干擾項，只保留二次方程應用概念；未見明顯沿用輸入題措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 99
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "甲方程根為 4、7，短邊及範圍條件選得 x=4。",
+          "乙方程根為 3、8，選得 x=3；丙方程根為 4、9，選得 x=4。",
+          "三方案所需圍欄依次為 20、20、24 米；面積依次為 28、24、36 平方米。",
+          "甲、乙符合兩項上限，且甲面積較大；四個選項互異。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2740,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2023,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1436
+        },
+        "total_tokens": 4179,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m1",
+          "topic": "permutation_combination",
+          "difficulty": "hard",
+          "question": "某委員會要從下列三組人員中選出恰好 5 人，並且每組至少選 1 人。\n\n| 組別 | 人員 |\n|---|---|\n| 甲組 | A、B、C、D |\n| 乙組 | E、F、G |\n| 丙組 | H、I、J |\n\n另有兩項限制：A 與 E 不可同時入選；若 D 入選，丙組必須至少有 2 人入選。符合所有條件的委員會共有多少個？",
+          "options": [
+            "143 個",
+            "158 個",
+            "185 個",
+            "139 個"
+          ],
+          "correctIndex": 0,
+          "explanation": "總數=36+12+12+54+54+36=204；同選 A、E 有 C(8,3)−C(5,3)=46。違反 D 條件且已排除 A、E 者有 [C(6,3)−C(3,3)]−4=15；故 204−46−15=143。",
+          "difficultyDelta": "比原題多層互相依賴計數：按三組人數分配計基數、扣除互斥組合，再處理 D 條件與互斥限制的重疊。",
+          "originalityNote": "改用全新委員會情境、組別資料及條件，考查同一組合計數概念，未沿用原題表述。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 100
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "三組人數分配的基數合計為 204。",
+          "同選 A、E 的組合數為 46；符合互斥條件後再扣除 15 個違反 D 條件的選法。",
+          "答案 143 與其餘三個互異選項不同；干擾項對應忽略條件或重複扣除。",
+          "題目限於排列與組合計數，未見敏感或私人資料。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3033,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2434,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1309
+        },
+        "total_tokens": 4345,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m2",
+          "topic": "微分法：多項式係數、駐點及極值",
+          "difficulty": "hard",
+          "question": "設函數 \\(f(x)=x^3+ax^2+bx+4\\)，其中 \\(a,b\\) 為常數。已知 \\(f'(0)=-6\\) 及 \\(f'(1)=-6\\)。在區間 \\([-1,2]\\) 上，以下哪項對係數、駐點、單調性及值域的描述全部正確？",
+          "options": [
+            "\\(a=-\\frac32,b=-6\\)；駐點為 \\(-1,2\\)，在區間上遞減，值域為 \\([-6,\\frac{15}{2}]\\)。",
+            "\\(a=-\\frac32,b=-6\\)；駐點為 \\(-1,2\\)，在區間上遞增，值域為 \\([-6,\\frac{15}{2}]\\)。",
+            "\\(a=-3,b=-6\\)；駐點為 \\(1\\pm\\sqrt3\\)，在區間上先遞增後遞減，值域為 \\([-12,f(1-\\sqrt3)]\\)。",
+            "\\(a=-\\frac32,b=-6\\)；駐點為 \\(-1,2\\)，在區間上遞減，值域為 \\([-6,6]\\)。"
+          ],
+          "correctIndex": 0,
+          "explanation": "由導數條件得 \\(b=-6,a=-\\frac32\\)，故 \\(f'=3(x+1)(x-2)\\)。區間內遞減；端點值為 \\(f(-1)=\\frac{15}{2}, f(2)=-6\\)，故值域如選項A。",
+          "difficultyDelta": "新題要求解參數、因式分解導數、判斷單調性並求閉區間值域，較原題明顯更難；受四步推理要求，不能合理量化為僅高約10%。",
+          "originalityNote": "改用含待定係數的多項式與區間值域判斷；沒有沿用原題的表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由兩個導數條件可唯一解得 \\(a=-\\frac32,b=-6\\)。",
+          "導數可分解為 \\(3(x+1)(x-2)\\)，並可據此判斷區間單調性。",
+          "端點函數值分別為 \\(\\frac{15}{2}\\) 及 \\(-6\\)，足以確定區間值域。",
+          "題目與選項均為四項互異內容；未見複製輸入題幹措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3345,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2588,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1272
+        },
+        "total_tokens": 4620,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

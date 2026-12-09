@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:18:14.990Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round28-math-independent-input-2026-12-09.json",
+  "count": 1,
+  "passCount": 0,
+  "rejectCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "三條方程在指定範圍內分別得 x=4、3、4，尺寸及面積計算正確。",
+          "按周長減去 2 米出入口，甲乙所需圍欄均為 20 米；丙為 24 米且面積亦超限。",
+          "甲乙符合兩項限制，甲面積較大，答案唯一為 A。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 10,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 88
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "因式分解可得甲 (x−4)(x−7)=0、乙 (x−3)(x−8)=0、丙 (x−4)(x−9)=0；範圍及短邊條件各選出一個根。",
+          "甲、乙面積分別為 28、24 平方米，丙面積為 36 平方米；丙不符合資源限制。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 994,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 673,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 867,
+        "prompt_tokens_details": {},
+        "total_tokens": 1861,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}
