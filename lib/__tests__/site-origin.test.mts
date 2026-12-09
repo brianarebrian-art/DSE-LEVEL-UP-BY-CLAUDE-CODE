@@ -57,9 +57,12 @@ test('layout.tsx 同 sitemap.ts 已改用匯入，冇再各自寫死網域', () 
   }
 })
 
-test('robots has one source and derives the sitemap from SITE_ORIGIN', async () => {
+test('robots has one source and derives both sitemaps from SITE_ORIGIN', async () => {
   const { default: robots } = await import('../../app/robots.ts')
-  assert.equal(robots().sitemap, `${SITE_ORIGIN}/sitemap.xml`)
+  assert.deepEqual(robots().sitemap, [
+    `${SITE_ORIGIN}/sitemap.xml`,
+    `${SITE_ORIGIN}/sitemap-questions.xml`,
+  ])
   assert.equal(existsSync('public/robots.txt'), false, 'Static and metadata routes must not conflict')
 })
 
