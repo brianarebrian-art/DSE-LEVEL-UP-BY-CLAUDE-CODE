@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round30-math-retry-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:22:31.171Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-math_quad_1",
+      "type": "mc",
+      "topicId": "quadratic_equations",
+      "topic": "二次方程",
+      "difficulty": "hard",
+      "question": "設二次式為 \\(P(x)=x^2+ax+b\\)，其中 \\(a,b\\) 為常數。下表列出兩個輸入值及相應的 \\(P(x)\\) 值：\n\n| \\(x\\) | \\(-1\\) | \\(2\\) |\n|---|---:|---:|\n| \\(P(x)\\) | \\(10\\) | \\(-2\\) |\n\n若 \\(P(x)=0\\)，並且只接受符合 \\(x>2.5\\) 的解，應選哪個值？",
+      "options": [
+        "\\(x=1\\)",
+        "\\(x=2\\)",
+        "\\(x=4\\)",
+        "\\(x=-4\\)"
+      ],
+      "correctIndex": 2,
+      "explanation": "代入表中數值，得 \\(-a+b=9\\)、\\(2a+b=-6\\)，故 \\(a=-5,b=4\\)。因此 \\(P(x)=(x-1)(x-4)\\)，根為 1、4；只有 4 大於 2.5。",
+      "sourceId": "math_quad_1",
+      "modelScore": 99,
+      "modelEvidence": [
+        "由表中兩組輸入輸出可列出兩條關於係數的方程，解得唯一的二次式。",
+        "因式分解後的兩個根是 1 和 4；限制條件只保留 4。",
+        "四個選項互異，且新題沒有沿用輸入題的方程或選項措辭。"
+      ]
+    }
+  ],
+  "rejected": []
+}
