@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:15:32.572Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round27-math-independent-input-2026-12-09.json",
+  "count": 2,
+  "passCount": 0,
+  "rejectCount": 2,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "A 的兩邊為 12 米及 8 米，扣除 2 米出入口後需 38 米邊框，餘 1 米。",
+          "B 需 37 米但只有 36.5 米，故只有 A 可行。",
+          "題目符合二次方程及周長應用範圍，四個選項中答案唯一。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 9,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 89
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "x(20−x)=96 的解為 8 或 12；因 x 是較短邊，x=8。",
+          "A 所需邊框為 2(12+8)−2=38 米；39−38=1 米。",
+          "B 的 36.5 米少於所需 37 米。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 552,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 261,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 878,
+        "prompt_tokens_details": {},
+        "total_tokens": 1430,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "基準組合數為 C(4,2)×3×3=54。",
+          "新條件下組合數為 5×3×2=30，減少 24 個。",
+          "四個選項有效且答案唯一；題目範圍及表述清楚。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 9,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 87
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "恰有兩名甲組成員後，剩下兩人必須各來自乙組及丙組。",
+          "排除阿朗與阿晴同時入選後，甲組配對有 5 種；排除阿欣後，丙組有 2 種選擇。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 607,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 337,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 776,
+        "prompt_tokens_details": {},
+        "total_tokens": 1383,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}
