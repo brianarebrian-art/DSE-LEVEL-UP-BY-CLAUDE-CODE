@@ -26,7 +26,7 @@ const system = `你係 DSE Level Up 題庫升級流水線嘅嚴格內容審查�
 
 八項滿分：curriculum_alignment 20、originality_copyright 20、logic_correctness 20、difficulty_realism 15、randomization_anti_memorization 10、sen_emotional_safety 5、ux_exam_realism 5、verifiability 5。總分必須等於八項相加。任何硬性問題，總分即使足夠仍然 status=REJECT。
 
-只輸出符合 JSON schema 的 JSON，不要 markdown。每個 evidence 用一句短句，最多四項；explanation 保持在 120 字內，避免輸出被截斷。`
+只輸出符合 JSON schema 的 JSON，不要 markdown。每個 evidence 用一句短句，最多四項；explanation 保持在 120 字內，避免輸出被截斷。若輸入含 reviewFeedback，必須逐項修正該 feedback；修正唔到就 status=REJECT，不可假裝 PASS。`
 
 const schema = {
   type: 'object',
@@ -72,7 +72,7 @@ const results = await mapLimit(items, 4, async (item, index) => {
       model: MODEL,
       messages: [
         { role: 'system', content: system },
-        { role: 'user', content: JSON.stringify({ instruction: 'Rewrite and self-audit this source item. Do not preserve its wording or surface structure.', item }) },
+        { role: 'user', content: JSON.stringify({ instruction: 'Rewrite and self-audit this source item. Do not preserve its wording or surface structure. If reviewFeedback exists, fix every listed issue in the new output.', item }) },
       ],
       response_format: { type: 'json_schema', json_schema: { name: 'dse_self_review', strict: true, schema } },
       max_completion_tokens: 2200,

@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:01:33.331Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-final-retry-input-2026-12-09.json",
+  "count": 4,
+  "eligibleCount": 4,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "physics",
+          "topic": "mechanics",
+          "difficulty": "medium",
+          "question": "一架質量為 4 kg 的小車在水平路面向東加速，摩擦力為 3 N、方向向西。若小車的加速度為 2 m/s² 向東，拉力是多少？",
+          "options": [
+            "5 N",
+            "8 N",
+            "11 N",
+            "14 N"
+          ],
+          "correctIndex": 2,
+          "explanation": "合力向東為 ma = 4 × 2 = 8 N。拉力須抵消 3 N 摩擦力，故拉力為 8 + 3 = 11 N。",
+          "difficultyDelta": "比原題多一步力的方向與合力比較：先由質量和加速度求合力，再計入反向摩擦力。",
+          "originalityNote": "改用小車、反向摩擦力及不同數值，考核同一力學概念，未沿用原題措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目指定加速度向東，故合力為 8 N 向東。",
+          "拉力向東且摩擦力向西，拉力需為 8 + 3 = 11 N。",
+          "四個選項互異，只有一個符合計算結果。",
+          "topic 使用已註冊 ID mechanics。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1032,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 510,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1121
+        },
+        "total_tokens": 2156,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "English",
+          "topic": "Grammar: subject–verb agreement",
+          "difficulty": "medium",
+          "question": "Choose the pair of verbs that correctly completes the sentence.\n\nA box of replacement bulbs, together with two instruction sheets, ___ in the storeroom, and the sheets ___ taped to the lid.",
+          "options": [
+            "are / is",
+            "is / are",
+            "are / are",
+            "is / is"
+          ],
+          "correctIndex": 1,
+          "explanation": "The head of the first subject is the singular “box”; “together with two instruction sheets” does not change its number. The second subject, “sheets,” is plural.",
+          "difficultyDelta": "Adds an intervening plural phrase and a second clause, so learners must identify two different subject numbers and match each verb.",
+          "originalityNote": "Uses a new storeroom context, sentence structure, and answer choices; it tests the same agreement concept without reusing the source wording."
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "The source item tests subject–verb agreement.",
+          "The first clause has singular head noun “box”; the intervening phrase does not change its number.",
+          "The second clause has plural subject “sheets”; the unique matching pair is “is / are.”",
+          "The four options are distinct and parallel verb pairs."
+        ]
+      },
+      "usage": {
+        "completion_tokens": 893,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 512,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1031
+        },
+        "total_tokens": 1927,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "zh_fc_1",
+      "subject": "chinese",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "chinese",
+          "topic": "fanwen_content",
+          "difficulty": "medium",
+          "question": "閱讀《論仁、論孝、論君子》相關思想後，某學生在小組討論中聽到組員誤解自己的提案，正想立即打斷對方。以下哪種做法最能體現仁的修養？",
+          "options": [
+            "先按捺反駁的衝動，待組員說完，再依討論次序平和說明理由。",
+            "先忍住不滿，待組員說完，再用嘲諷語氣指出對方的錯處。",
+            "不理會討論次序，立即反駁，只求其他組員接受自己的提案。",
+            "放棄表達不同看法，以免發生爭論，讓組員自行決定方案。"
+          ],
+          "correctIndex": 0,
+          "explanation": "此做法既克制即時反駁的衝動，也依合宜的討論方式表達意見，兼顧自我修養與待人之道。",
+          "difficultyDelta": "比單純辨認概念多一步應用：先判斷是否克制衝動，再比較表達方式是否合宜。",
+          "originalityNote": "以校園小組討論作全新情境，題幹、選項及干擾設計均重新構造。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 99
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目考查仁的修養及其在日常待人處事中的實踐。",
+          "正確選項同時呈現克制衝動與依合宜方式表達。",
+          "四個選項互不相同，干擾項分別偏離尊重、合宜表達或主動溝通。",
+          "新題未明顯複製輸入題幹或選項措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1445,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 903,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1094
+        },
+        "total_tokens": 2542,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 3,
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "ethics-religious",
+          "topic": "ethical_theories",
+          "difficulty": "medium",
+          "question": "社區中心要在兩個活動方案中選一個。假設所有影響都已列出、各人的幸福變化可用同一尺度比較，且兩方案的起點相同：甲方案令6人各增加3點幸福，另令2人各減少1點；乙方案令4人各增加5點，另令3人各減少2點。若按效益主義選擇，應採用哪個判斷？",
+          "options": [
+            "選甲方案，因扣除損失後淨增16點，較乙方案的14點高。",
+            "選乙方案，因未扣損失的增益總和20點，較甲方案的18點高。",
+            "選甲方案，因受益人數6人，較乙方案的4人多。",
+            "選乙方案，因單人最大增益5點，較甲方案的3點高。"
+          ],
+          "correctIndex": 0,
+          "explanation": "甲的淨變化為6×3−2×1＝16；乙為4×5−3×2＝14。效益主義按整體幸福後果比較，故選甲。",
+          "difficultyDelta": "原題主要辨認理論定義；新題需分別合計增益、扣除損失，再比較兩方案的整體結果。",
+          "originalityNote": "改用社區活動情境及全新數據，考核同一理論概念，沒有沿用原題表述。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目明確假設兩方案起點相同，且所有影響均已列出。",
+          "甲淨增16點，乙淨增14點，故最高整體幸福變化唯一為甲。",
+          "四個選項互異，錯項分別採用未扣損失、受益人數及最大個人增益作判準。",
+          "新題使用社區活動與新數據，未明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1732,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1034,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1090
+        },
+        "total_tokens": 2825,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

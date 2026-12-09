@@ -43,6 +43,12 @@
 
 13 條通過 structural gate 仍然只是 `eligible-for-independent-validation`。它們尚未寫入任何正式 bank，亦未進入 auto-promote。Structural gate 只證明格式、topic、術語及答案形狀符合 repository 客觀規則，不取代獨立學術驗證、版權 provenance 或全量 build／QA。
 
+定向修正 7 條退回題後，再有 6 條通過 structural gate。最後一條 English 題透過封閉 topic 清單改為已註冊 `grammar`，因此 pilot 最終達到 20/20 structural pass。
+
+Live-bank similarity dry-run 首輪為 19/20。M2 題目與現有題幹命中 92% 相似度，已退回重寫。重寫後改變函數結構及作答要求，重新通過 structural gate，並在第二次 dry-run 收 1、踢 0。Pilot 最終是 20/20 通過 live-bank dry-run；整個過程沒有寫入 bank。
+
+第一次 dry-run 暴露 `auto-promote.mts` 的 ESM/CJS named-import 問題。已用 repository 現有的 `createRequire` pattern 修正，修正後才取得有效 similarity 結果。
+
 第一輪曾出現 14 條 JSON 截斷錯誤。將 evidence 壓縮並把 output cap 提至 2200 後，錯誤降至 2 條。這證明主要工程問題是輸出可靠性，仍未達全量批次可接受的零錯誤標準。
 
 ## 發布前仍未完成的閘
@@ -64,6 +70,8 @@
 
 只有當 pilot 的輸出錯誤率降至 0%，所有題目完成 structural gate，並通過 build、QA、測試、provenance 和 release target mapping，才可以討論擴大批次。即使如此，先跑 50 題，不直接跑 26,620 題。
 
+目前 20 題仍未達發布資格。下一道閘是獨立答案／課程核驗、版權 provenance evidence、全站 build 及 release target mapping。`auto-promote --dry` 通過只表示客觀機器閘及 live-bank 相似度沒有阻塞，不表示學術正確已完成。
+
 ## 檔案證據
 
 - Pilot 輸入：[pilot-input-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-input-2026-12-09.json)
@@ -75,3 +83,9 @@
 - Pilot 產生器：[create-self-review-pilot.mts](/home/ubuntu/work-dse-level-up-pipeline/scripts/qbank/pipeline/create-self-review-pilot.mts)
 - Pilot 執行器：[run-self-review-pilot.mjs](/home/ubuntu/work-dse-level-up-pipeline/scripts/qbank/pipeline/run-self-review-pilot.mjs)
 - Structural gate 結果：[pilot-structural-gate-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-structural-gate-2026-12-09.json)
+- 20 題整合結果：[pilot-consolidated-20-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-consolidated-20-2026-12-09.json)
+- Live similarity dry-run log：[pilot-live-dedup-2026-12-09.log](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-live-dedup-2026-12-09.log)
+- Structural retry gate：[pilot-structural-retry-gate-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-structural-retry-gate-2026-12-09.json)
+- Final retry gate：[pilot-final-retry-gate-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-final-retry-gate-2026-12-09.json)
+- Last English retry gate：[pilot-last-retry-gate-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-last-retry-gate-2026-12-09.json)
+- M2 dedup retry gate：[pilot-m2-dedup-retry-gate-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-m2-dedup-retry-gate-2026-12-09.json)

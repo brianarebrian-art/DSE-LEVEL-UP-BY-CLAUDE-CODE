@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-structural-retry-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:00:46.742Z",
+  "inputCount": 7,
+  "acceptedCount": 3,
+  "rejectedCount": 4,
+  "accepted": [
+    {
+      "id": "selfrev-v2-econ_oc_1",
+      "type": "mc",
+      "topicId": "basic_concepts",
+      "topic": "基礎概念",
+      "difficulty": "intermediate",
+      "question": "某插畫師星期日下午只可安排一項活動。她選擇參加免費陶藝體驗；另外兩項可行選擇是替網店設計圖案（收入240元，材料支出35元），或到花圃協助整理（收入190元，交通支出10元）。若以收入扣除直接支出計算工作的淨收益，這項選擇的機會成本是多少？",
+      "options": [
+        "180元",
+        "205元",
+        "240元",
+        "385元"
+      ],
+      "correctIndex": 1,
+      "explanation": "網店設計的淨收益為240−35＝205元；花圃工作的淨收益為190−10＝180元。放棄的最佳選項是網店設計，因此機會成本為205元。",
+      "sourceId": "econ_oc_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "題目提供兩項工作的收入及直接支出，可各自算出淨收益。",
+        "兩項淨收益分別為205元及180元，最高的放棄選項是205元。",
+        "四個選項互不相同，且使用「元」而非貨幣符號。",
+        "新題更換了情境、人物、數據與問法。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-csd_oc_1",
+      "type": "mc",
+      "topicId": "hk_constitution",
+      "topic": "「一國兩制」與憲制秩序",
+      "difficulty": "intermediate",
+      "question": "某組同學整理香港特區憲制資料，提出三項說法：\nI. 《基本法》由全國人大依據《憲法》制定。\nII. 特區在《基本法》授權範圍內享有高度自治。\nIII. 特區可因《基本法》適用於本地而不受《憲法》約束。\n哪個組合全部正確？",
+      "options": [
+        "只有 I",
+        "只有 II",
+        "I 和 II",
+        "II 和 III"
+      ],
+      "correctIndex": 2,
+      "explanation": "I 符合《基本法》的制定依據；II 符合特區自治安排。III 錯在把《基本法》適用於本地理解成可排除《憲法》。",
+      "sourceId": "csd_oc_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "題目考查《憲法》、《基本法》與特區自治安排的關係。",
+        "三項說法中 I、II 正確，III 錯誤，因此唯一答案為 I 和 II。",
+        "四個選項互異，且均為簡短組合式答案。",
+        "已將單句辨認改為多項說法判斷，以回應 pilot draft 的結構要求。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-dt_dp_1",
+      "type": "mc",
+      "topicId": "design_process",
+      "topic": "設計過程",
+      "difficulty": "intermediate",
+      "question": "美術室有24把共用剪刀，常被散放；收納用品必須放進30×20 cm的抽屜。下列哪項最適合作為開始構思前的設計任務描述？",
+      "options": [
+        "為美術室設計木製壁掛架，逐把掛起24把剪刀，並固定在牆上，不比較其他方案。",
+        "為美術室使用者改善剪刀的收納和取用，容納24把並放進指定抽屜。",
+        "為美術室製作外觀鮮明的收納用品，容納24把剪刀，但不考慮抽屜尺寸或使用者需要。",
+        "為老師清點24把剪刀並記錄每日位置和使用次數，再整理成一份清單存檔。"
+      ],
+      "correctIndex": 1,
+      "explanation": "此描述連結使用者、收納問題、容量和抽屜尺寸；其他選項過早指定方案、忽略限制，或只提出資料搜集工作。",
+      "sourceId": "dt_dp_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "題目明示使用者情境、24把剪刀及抽屜尺寸。",
+        "正解涵蓋收納問題、使用者、容量和尺寸限制。",
+        "四個選項各自不同，篇幅和句式大致相近。",
+        "已按 feedback 避免正解明顯長於干擾項。"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "reasons": [
+        "topic 無法對應已註冊課題：力學：牛頓第二定律與合力"
+      ]
+    },
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "zh_fc_1",
+      "subject": "chinese",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    }
+  ]
+}

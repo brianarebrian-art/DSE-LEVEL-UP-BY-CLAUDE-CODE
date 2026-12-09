@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:05:37.027Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-m2-dedup-retry-input-2026-12-09.json",
+  "count": 1,
+  "eligibleCount": 1,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m2",
+          "topic": "differentiation",
+          "difficulty": "medium",
+          "question": "設 $g(t)=(2t+1)^3$。求 $g'(2)$。",
+          "options": [
+            "$75$",
+            "$150$",
+            "$300$",
+            "$125$"
+          ],
+          "correctIndex": 1,
+          "explanation": "鏈式法則得 $g'(t)=6(2t+1)^2$，故 $g'(2)=6(5)^2=150$。",
+          "difficultyDelta": "比直接對單項式求導多一步鏈式法則，並須代入指定數值；提升來自新增的求導及代值步驟。",
+          "originalityNote": "改用複合函數及代點求導，沒有明顯複製輸入題目措辭；此判斷只限於文字相似度。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 100
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "按鏈式法則，$g'(t)=6(2t+1)^2$。",
+          "代入 $t=2$ 得 $g'(2)=150$，其餘選項均不相等。",
+          "四個選項互異，且均為數值答案。",
+          "新題考核複合函數求導，與輸入題的直接單項式求導要求不同。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1250,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 833,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1099
+        },
+        "total_tokens": 2352,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}
