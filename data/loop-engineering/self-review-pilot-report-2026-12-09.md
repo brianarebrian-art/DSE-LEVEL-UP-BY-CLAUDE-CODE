@@ -37,6 +37,12 @@
 
 已按規則只重試 English 和 CSD，各一次。English 再次輸出不完整 JSON，維持 `ERROR`。CSD 產生完整題目，但總分只有 94，雖然模型標記 PASS，流水線按 95 分硬閘將它標記為 `REJECTED`。重試沒有增加任何可發布題目。
 
+## Structural gate 結果
+
+將 18 條第二輪 eligible draft 轉成 repository gate 格式後，只有 13 條通過，7 條退回。退回原因包括三條 topic 無法對應已註冊課題、經濟科題目使用未轉義貨幣 `$`、科技科正解比干擾項長 8 個視覺字，以及 English 和 CSD 沒有有效模型輸出。
+
+13 條通過 structural gate 仍然只是 `eligible-for-independent-validation`。它們尚未寫入任何正式 bank，亦未進入 auto-promote。Structural gate 只證明格式、topic、術語及答案形狀符合 repository 客觀規則，不取代獨立學術驗證、版權 provenance 或全量 build／QA。
+
 第一輪曾出現 14 條 JSON 截斷錯誤。將 evidence 壓縮並把 output cap 提至 2200 後，錯誤降至 2 條。這證明主要工程問題是輸出可靠性，仍未達全量批次可接受的零錯誤標準。
 
 ## 發布前仍未完成的閘
@@ -68,3 +74,4 @@
 - 錯誤重試結果：[pilot-retry-results-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-retry-results-2026-12-09.json)
 - Pilot 產生器：[create-self-review-pilot.mts](/home/ubuntu/work-dse-level-up-pipeline/scripts/qbank/pipeline/create-self-review-pilot.mts)
 - Pilot 執行器：[run-self-review-pilot.mjs](/home/ubuntu/work-dse-level-up-pipeline/scripts/qbank/pipeline/run-self-review-pilot.mjs)
+- Structural gate 結果：[pilot-structural-gate-2026-12-09.json](/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-structural-gate-2026-12-09.json)
