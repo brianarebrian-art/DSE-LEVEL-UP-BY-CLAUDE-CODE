@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "independent-input.v1",
+  "items": [
+    {
+      "id": "pilot-v31-math_quad_1",
+      "type": "mc",
+      "subject": "math",
+      "topicId": "quadratic_equations",
+      "topic": "quadratic_equations",
+      "difficulty": "hard",
+      "question": "設 f(x)=ax²+bx+c，其中 a、b、c 均為整數且 a≠0。已知下表：\n\n| x | -1 | 0 | 2 |\n|---|---:|---:|---:|\n| f(x) | 2 | -1 | -1 |\n\n關於方程 f(x)=0 的根，下列哪項必然正確？",
+      "options": [
+        "兩個根皆為無理數，且一正一負。",
+        "兩個根皆為有理數，且一正一負。",
+        "兩個根皆為無理數，且皆為正數。",
+        "恰有一個整數根，另一根為無理數。"
+      ],
+      "correctIndex": 0,
+      "explanation": "由 f(0) 得 c=-1；另兩筆數據給出 a-b=3、2a+b=0，故 a=1、b=-2。判別式為 8，根皆無理；根積為 -1，故一正一負。",
+      "sourceId": "math_quad_1",
+      "reportBasis": "研究報告第20-23頁：數學必修卷二多項選擇題。"
+    }
+  ]
+}
