@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:28:26.350Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round33-math-independent-input-2026-12-09.json",
+  "count": 1,
+  "passCount": 0,
+  "rejectCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "解得 a=-1、b=-3，三筆記錄均吻合。",
+          "判別式為13，根約為−1.30及2.30，符合選項A所述區間。",
+          "題目答案唯一，四個選項有效，內容清晰且符合二次方程範圍。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 94
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "由 4−2a+b=3 及 1+a+b=−3 得 a=−1、b=−3；代入 x=4 得 y=9。",
+          "x²−x−3 的根為 (1±√13)/2，分別落於 (−2,−1) 及 (2,3)。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 653,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 370,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 817,
+        "prompt_tokens_details": {},
+        "total_tokens": 1470,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}
