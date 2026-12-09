@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "independent-input.v1",
+  "items": [
+    {
+      "id": "pilot-v25-math_quad_1",
+      "type": "mc",
+      "subject": "math",
+      "topicId": "quadratic_equations",
+      "topic": "二次方程",
+      "difficulty": "hard",
+      "question": "兩款長方形展板的闊度均為 x cm。設計資料如下：\n\n| 方案 | 長度與闊度的關係 | 面積 | 配用包邊帶長度 |\n|---|---|---:|---:|\n| P | 長度比闊度多一倍再減 5 cm，即長度為 (2x−5) cm | 42 cm² | 30 cm |\n| Q | 長度比闊度多 3 cm，即長度為 (x+3) cm | 40 cm² | 27 cm |\n\n每款展板均須預留 2 cm 包邊帶作接合。假設展板闊度及長度皆為正數，哪個判斷正確？",
+      "options": [
+        "只有方案 P 可行",
+        "只有方案 Q 可行",
+        "方案 P 和 Q 均可行",
+        "方案 P 和 Q 均不可行"
+      ],
+      "correctIndex": 0,
+      "explanation": "P：x(2x−5)=42，正根 x=6，尺寸為 6×7，周界 26 cm；可用包邊帶為 30−2=28 cm，故可行。Q：x(x+3)=40，正根 x=5，尺寸為 5×8，周界 26 cm；可用帶長 27−2=25 cm，不足。",
+      "sourceId": "math_quad_1"
+    },
+    {
+      "id": "pilot-v25-m2_dpow_1",
+      "type": "mc",
+      "subject": "m2",
+      "topicId": "differentiation",
+      "topic": "微分法",
+      "difficulty": "hard",
+      "question": "設 f(x)=x³+ax²+bx+2，其中 a、b 為常數。已知 f′(1)=0 及 f′(3)=4。以下哪項完整結論正確？",
+      "options": [
+        "a=−5、b=7；x=1 為局部極大點且 f(1)=5，x=7/3 為局部極小點且 f(7/3)=103/27；f′(2)=−1。",
+        "a=−5、b=7；x=1 為局部極小點且 f(1)=5，x=7/3 為局部極大點且 f(7/3)=103/27；f′(2)=−1。",
+        "a=−5、b=7；x=1 為局部極大點且 f(1)=5，x=7/3 為局部極小點且 f(7/3)=103/27；f′(2)=1。",
+        "a=−4、b=5；x=1 為局部極大點且 f(1)=4，x=5/3 為局部極小點；f′(2)=1。"
+      ],
+      "correctIndex": 0,
+      "explanation": "由 f′(x)=3x²+2ax+b 及兩條件得 a=−5、b=7。此時 f′=(x−1)(3x−7)，f″(1)<0、f″(7/3)>0；代入得極值 5、103/27，且 f′(2)=−1。",
+      "sourceId": "m2_dpow_1"
+    }
+  ]
+}

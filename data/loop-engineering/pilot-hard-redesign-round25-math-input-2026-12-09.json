@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T05:09:00Z",
+  "items": [
+    {
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "topic": "quadratic_equations",
+      "topicZh": "二次方程",
+      "difficulty": "hard",
+      "year": 2023,
+      "question": "解方程 $x^2 - 4x + 3 = 0$，求 $x$ 的值。",
+      "options": [
+        "$x = 1$ 或 $x = 3$",
+        "$x = -1$ 或 $x = -3$",
+        "$x = 1$ 或 $x = -3$",
+        "$x = -1$ 或 $x = 3$"
+      ],
+      "correctIndex": 0,
+      "explanation": "因式分解為 $(x - 1)(x - 3) = 0$。陷阱：由 $(x - 1) = 0$ 移項，$x = 1$（要變號），並非 $-1$。故 $x = 1$ 或 $x = 3$ —— 四個選項全部是符號陷阱，要逐個根驗清楚。",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "round24 independent validator total 89/100，未達95，必須全面重做，不能沿用 round24 題面。",
+          "甲的正闊度為7米，周界38米，符合兩項限制。",
+          "乙的正闊度為8米，周界46米，超出上限1米；只有選項A正確。",
+          "題目屬二次方程的實際應用，題幹及選項清晰。",
+          "必須保留指定 syllabus topic，加入至少三至四個互相依賴推理步驟、資料或多條件比較；難度提升及干擾項必須真實可驗證。"
+        ]
+      }
+    },
+    {
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "topic": "permutation_combination",
+      "topicZh": "排列與組合",
+      "difficulty": "hard",
+      "year": 2019,
+      "question": "計算 $C^{5}_{2}$（從 $5$ 個中選 $2$ 個，不計次序）。",
+      "options": [
+        "$10$",
+        "$20$",
+        "$12$",
+        "$8$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$C^{5}_{2} = \\frac{5!}{2!(5-2)!} = 10$。",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "round24 independent validator total 91/100，未達95，必須全面重做，不能沿用 round24 題面。",
+          "原規則有 82 個合資格委員會，新規則有 28 個，差額為 54。",
+          "四個選項有效，且只有一個選項符合答案。",
+          "必須保留指定 syllabus topic，加入至少三至四個互相依賴推理步驟、資料或多條件比較；難度提升及干擾項必須真實可驗證。"
+        ]
+      }
+    },
+    {
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "topic": "differentiation",
+      "topicZh": "微分法",
+      "difficulty": "hard",
+      "year": 2019,
+      "question": "求 $\\frac{d}{dx}(2x^{3})$。",
+      "options": [
+        "$6x^{2}$",
+        "$6x^{3}$",
+        "$2x^{2}$",
+        "$2x^{4}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "冪法則：$\\frac{d}{dx}(2x^{3}) = 2\\cdot3\\,x^{2} = 6x^{2}$。",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "round24 independent validator total 90/100，未達95，必須全面重做，不能沿用 round24 題面。",
+          "由條件解得 a=-4、b=5，故 f'(x)=3x²-8x+5。",
+          "f'(1)=0 且 f''(1)=-2，故 x=1 是局部極大點；f'(2)=1。",
+          "只有選項 A 同時符合兩項結論，題目清晰且屬微積分範圍。",
+          "必須保留指定 syllabus topic，加入至少三至四個互相依賴推理步驟、資料或多條件比較；難度提升及干擾項必須真實可驗證。"
+        ]
+      }
+    }
+  ]
+}
