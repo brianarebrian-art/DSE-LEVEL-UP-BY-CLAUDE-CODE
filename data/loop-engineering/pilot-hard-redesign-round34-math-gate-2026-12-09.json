@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round34-math-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:29:46.534Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-math_quad_1",
+      "type": "mc",
+      "topicId": "quadratic_equations",
+      "topic": "二次方程",
+      "difficulty": "hard",
+      "question": "設二次函數 $f(x)=ax^2+bx+c$，其中 $a>0$。已知下表列出函數值，且 $f(x)=0$ 有兩個相異實根；兩根相距 $1$，根的和小於 $4$。哪一個方程是 $f(x)=0$？\n\n| $x$ | 0 | 2 |\n|---|---:|---:|\n| $f(x)$ | 6 | 0 |",
+      "options": [
+        "$3x^2-9x+6=0$",
+        "$3x^2-12x+9=0$",
+        "$x^2-3x+2=0$",
+        "$3x^2-9x-6=0$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$f(2)=0$ 表示一根為 2。另一根是 1 或 3；根和小於 4，故另一根為 1。令 $f(x)=a(x-1)(x-2)$，由 $f(0)=6$ 得 $2a=6$，所以 $a=3$。",
+      "sourceId": "math_quad_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "由 $f(2)=0$ 可知 2 是一根；根距為 1，另一根只可能是 1 或 3。",
+        "根和小於 4 排除根 3，故兩根唯一為 1、2。",
+        "代入 $f(0)=6$ 得 $2a=6$，唯一確定 $a=3$。",
+        "四個選項互異；錯誤選項分別對應根條件誤判、漏定首項係數及常數項符號錯誤。"
+      ]
+    }
+  ],
+  "rejected": []
+}
