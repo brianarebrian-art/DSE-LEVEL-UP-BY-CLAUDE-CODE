@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "hard-redesign-round8-input.v1",
+  "source": "latest independent failures plus original metadata",
+  "count": 4,
+  "items": [
+    {
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "topic": "mechanics",
+      "topicZh": "力學",
+      "difficulty": "medium",
+      "year": 2019,
+      "question": "質量 $2\\,\\text{kg}$ 的物體受合力後加速度為 $3\\,\\text{m/s}^2$，求合力。",
+      "options": [
+        "$6\\,\\text{N}$",
+        "$5\\,\\text{N}$",
+        "$1.5\\,\\text{N}$",
+        "$12\\,\\text{N}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$F = ma = 2 \\times 3 = 6\\,\\text{N}$。",
+      "reviewFeedback": [
+        "上一輪 90。改為有兩段或三段運動，要求先判斷是否到達指定位置，再用能量或運動方程驗證；不可只做分段代公式。",
+        "必須 difficulty=hard，至少四個互相依賴步驟，四個選項分別對應中間步驟錯誤；所有規則和資料自足；答案不唯一就 REJECT。"
+      ]
+    },
+    {
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "topic": "mole",
+      "topicZh": "摩爾概念",
+      "difficulty": "easy",
+      "year": 2019,
+      "question": "$36\\,\\text{g}$ 的 H₂O（摩爾質量 $18\\,\\text{g/mol}$）含多少摩爾？",
+      "options": [
+        "$2\\,\\text{mol}$",
+        "$648\\,\\text{mol}$",
+        "$0.5\\,\\text{mol}$",
+        "$18\\,\\text{mol}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$n = \\frac{m}{M} = \\frac{36}{18} = 2\\,\\text{mol}$。",
+      "reviewFeedback": [
+        "上一輪 91。加入兩種反應物、限量試劑、產率和純度／過量檢查，最後要比較實驗與理論產量；所有條件明示。",
+        "必須 difficulty=hard，至少四個互相依賴步驟，四個選項分別對應中間步驟錯誤；所有規則和資料自足；答案不唯一就 REJECT。"
+      ]
+    },
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "topic": "grammar",
+      "topicZh": "Grammar",
+      "difficulty": "medium",
+      "year": 2024,
+      "question": "Identify the sentence with correct subject–verb agreement:",
+      "options": [
+        "The team of researchers has published its findings.",
+        "The team of researchers have published its findings.",
+        "The team of researchers has published their findings.",
+        "The team of researchers having published its findings."
+      ],
+      "correctIndex": 0,
+      "explanation": "Treated as a single unit, \"the team\" takes a singular verb \"has\" and singular pronoun \"its\". Mixing \"has\" with \"their\" or \"have\" with \"its\" creates inconsistency.",
+      "reviewFeedback": [
+        "之前服務 error。重新用完全自足句子測試 collective noun、relative clause、tense 三項 grammar，題幹只問語法，不加入未提供的語意事實。",
+        "必須 difficulty=hard，至少四個互相依賴步驟，四個選項分別對應中間步驟錯誤；所有規則和資料自足；答案不唯一就 REJECT。"
+      ]
+    },
+    {
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "topic": "data_representation",
+      "topicZh": "資料表示與處理",
+      "difficulty": "easy",
+      "year": 2019,
+      "question": "二進位 $00001010_2$ 轉成十進位是？",
+      "options": [
+        "$10$",
+        "$11$",
+        "$2$",
+        "$138$"
+      ],
+      "correctIndex": 0,
+      "explanation": "按位權相加：$00001010_2 = 10_{10}$。",
+      "reviewFeedback": [
+        "之前 89。用四筆 5-bit unsigned 資料，先換算、做 AND/XOR、檢查 overflow、再按明示條件選最大；不要引入課程外運算。",
+        "必須 difficulty=hard，至少四個互相依賴步驟，四個選項分別對應中間步驟錯誤；所有規則和資料自足；答案不唯一就 REJECT。"
+      ]
+    }
+  ]
+}

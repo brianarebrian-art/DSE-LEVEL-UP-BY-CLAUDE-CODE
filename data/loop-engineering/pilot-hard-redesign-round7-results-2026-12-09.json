@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:35:41.519Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round7-input-2026-12-09.json",
+  "count": 4,
+  "eligibleCount": 2,
+  "rejectedCount": 1,
+  "errorCount": 1,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "physics",
+          "topic": "直線運動：分段等加速度運動",
+          "difficulty": "hard",
+          "question": "一輛小車沿一直線運動，以起點 O 為原點、向右為正方向。於 t=0 時，小車速度為 +3.0 m/s。各時段的運動如下：\n\n時間：0–4 s；加速度：+1.5 m/s²\n時間：4–7 s；加速度：−2.0 m/s²\n時間：7–9 s；加速度：固定但未知\n\n小車於 t=9 s 的位置為 x=+30 m。求它在 t=9 s 的速度。",
+          "options": [
+            "+15 m/s",
+            "−9 m/s",
+            "+3 m/s",
+            "−15 m/s"
+          ],
+          "correctIndex": 3,
+          "explanation": "首段末速為 9 m/s、位移 24 m；次段末速為 3 m/s、位移 18 m，故 x(7)=42 m。末段位移 −12 m：−12=3×2+½a×4，得 a=−9 m/s²，故 v(9)=3−9×2=−15 m/s。",
+          "difficultyDelta": "原題內容缺失，無法量化相對升幅；新題需依序計算前兩段運動、求末段加速度，再判定末速度的大小與方向。",
+          "originalityNote": "輸入未提供原題措辭；此題依分段運動概念另設情境、數據及選項，未見複製輸入中的試題措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入只提供服務錯誤及分段運動要求，沒有可比較的原題題幹。",
+          "題幹列明初速、三段時間、已知加速度及終點位置。",
+          "按等加速度關係逐段計算，末段加速度為 −9 m/s²，末速度唯一為 −15 m/s。",
+          "四個選項互異，分別涵蓋速度方向、加速度與速度混淆，以及忽略末段等錯誤。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3689,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 3072,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1105
+        },
+        "total_tokens": 4797,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "化學",
+          "topic": "化學計量：限量試劑、產率及過量試劑",
+          "difficulty": "hard",
+          "question": "一份 5.30 g 固體混合物含有質量百分率為 90.0% 的 Na₂CO₃，其餘為不與酸反應的惰性物質。將混合物與 80.0 cm³、濃度為 1.00 mol dm⁻³ 的 HCl 溶液反應。反應方程式為 Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂。假設限量試劑完全反應，過量試劑不反應；CO₂ 的收集率為 80.0%，而收集率只影響收集到的 CO₂ 量，不影響試劑消耗。已知 Mᵣ(Na₂CO₃)=106、Mᵣ(CO₂)=44.0。求收集到的 CO₂ 質量（g）及反應後剩餘 Na₂CO₃ 的物質的量（mol）。",
+          "options": [
+            "1.41 g；5.00 × 10⁻³ mol",
+            "1.76 g；5.00 × 10⁻³ mol",
+            "1.41 g；0 mol",
+            "1.76 g；0 mol"
+          ],
+          "correctIndex": 0,
+          "explanation": "純 Na₂CO₃ 為 0.0450 mol；HCl 為 0.0800 mol，故 HCl 限量，反應 0.0400 mol Na₂CO₃。剩餘 0.00500 mol；收集 CO₂ 為 0.0400×0.800×44.0=1.41 g。",
+          "difficultyDelta": "須先由純度求 Na₂CO₃ 物質的量，再由濃度及體積求 HCl 量並判定限量試劑，最後分別計算產率修正後的 CO₂ 質量及過量 Na₂CO₃ 剩餘量。",
+          "originalityNote": "改用碳酸鹽與酸的反應及全新數據，題目要求和干擾項亦重新設計。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "5.30 g 樣本含 Na₂CO₃ 4.77 g，即 0.0450 mol。",
+          "HCl 為 0.0800 mol；依反應比例可反應 0.0400 mol Na₂CO₃，故 Na₂CO₃ 過量。",
+          "過量 Na₂CO₃ 剩 0.00500 mol；按 80.0% 收集率，CO₂ 質量為 1.41 g。",
+          "四個選項互異，僅第一項同時符合產率及過量試劑計算。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2126,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1242,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 2116
+        },
+        "total_tokens": 4245,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "status": "REJECT",
+        "rejectionReasons": [
+          "輸入只有服務錯誤，沒有原題、答案或可識別的課程目標，無法進行有根據的改寫。",
+          "因此無法證明新題答案唯一，亦無法確認其包含至少四個互相依賴的推理步驟或符合課程範圍。"
+        ],
+        "rewritten": {
+          "subject": "english",
+          "topic": "未能判定：輸入沒有原題或課程目標",
+          "difficulty": "hard",
+          "question": "未能生成：輸入未提供可供改寫的題目內容。",
+          "options": [
+            "未提供",
+            "未提供",
+            "未提供",
+            "未提供"
+          ],
+          "correctIndex": 0,
+          "explanation": "原輸入只有服務錯誤，沒有足夠資料建立或驗證題目。",
+          "difficultyDelta": "無法評估；缺少原題及其難度依據。",
+          "originalityNote": "沒有原題措辭可供比對；未生成新題。"
+        },
+        "scores": {
+          "curriculum_alignment": 0,
+          "originality_copyright": 20,
+          "logic_correctness": 0,
+          "difficulty_realism": 0,
+          "randomization_anti_memorization": 0,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 0,
+          "verifiability": 0,
+          "total": 25
+        },
+        "gates": {
+          "answer_unique": false,
+          "curriculum_scope": false,
+          "copyright_safe": true,
+          "ambiguity_free": false,
+          "safety_privacy_ok": true,
+          "options_valid": false,
+          "academic_correctness_pass": false
+        },
+        "evidence": [
+          "輸入標示 pipelineStatus 為 ERROR。",
+          "輸入沒有題幹、選項、正解或解釋。",
+          "reviewFeedback 要求至少四個互相依賴步驟，但缺少原課程目標，無法驗證對齊。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1041,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 634,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1097
+        },
+        "total_tokens": 2141,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "REJECTED",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": false,
+        "fourDistinctOptions": false,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 3,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "error": "Unterminated string in JSON at position 902 (line 1 column 903)",
+      "pipelineStatus": "ERROR"
+    }
+  ]
+}

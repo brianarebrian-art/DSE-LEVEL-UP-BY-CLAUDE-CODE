@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "hard-redesign-round9-independent-input.v1",
+  "source": "round9 structural topicfixed",
+  "count": 2,
+  "items": [
+    {
+      "id": "selfrev-v2-chem_nmM_1",
+      "type": "mc",
+      "topicId": "stoichiometry",
+      "topic": "化學計量",
+      "difficulty": "hard",
+      "question": "一份含惰性雜質的石灰石樣本與稀鹽酸反應，反應式為 CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O。雜質不參與反應。使用以下資料：\n\n| 資料 | 數值 |\n|---|---:|\n| 石灰石樣本質量 | 10.0 g |\n| CaCO₃ 質量百分純度 | 80.0% |\n| 鹽酸濃度 | 0.500 mol dm⁻³ |\n| 鹽酸體積 | 240 cm³ |\n| 收集到的 CO₂ 體積 | 1.08 dm³ |\n\n氣體體積均在室溫及壓力下量度，該條件下氣體摩爾體積為 24.0 dm³ mol⁻¹；CaCO₃ 的摩爾質量為 100.0 g mol⁻¹。哪項依次正確列出限量試劑、CO₂ 理論體積、百分產率，以及按限量試劑完全反應的化學計量計算所得過量 CaCO₃ 質量？",
+      "options": [
+        "鹽酸；1.44 dm³；75.0%；2.00 g",
+        "鹽酸；1.44 dm³；75.0%；4.00 g",
+        "CaCO₃；1.92 dm³；56.3%；0.00 g",
+        "鹽酸；1.44 dm³；133%；2.00 g"
+      ],
+      "correctIndex": 0,
+      "explanation": "純 CaCO₃ 為 8.00 g，即 0.0800 mol；HCl 為 0.120 mol，故其限量，反應 0.0600 mol CaCO₃。CO₂ 理論體積為 1.44 dm³，產率 75.0%；化學計量過量 CaCO₃ 為 2.00 g。",
+      "sourceId": "chem_nmM_1",
+      "modelScore": 98,
+      "modelEvidence": [
+        "純 CaCO₃ 質量為 8.00 g，即 0.0800 mol；HCl 為 0.120 mol。",
+        "按反應係數，0.120 mol HCl 反應 0.0600 mol CaCO₃，故鹽酸限量。",
+        "理論 CO₂ 為 0.0600 mol，即 1.44 dm³；實測產率為 75.0%。",
+        "按限量試劑完全反應計，過量 CaCO₃ 為 0.0200 mol，即 2.00 g。"
+      ],
+      "subject": "chemistry"
+    },
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "A weekly review team follows the conditions below. Which sentence follows every condition?\n\n| Condition | Required interpretation or form |\n|---|---|\n| “committee” | It acts as one unit; use a singular verb and singular pronoun. The committee checks the totals. |\n| “who”-clause | “Who” refers to the plural “editors”; the weekly action takes the present simple. |\n| Main action | The committee releases its summary each Friday; use the present simple. |\n| Correction check | The clerk finishes entering every correction before release; use the present perfect in the “only after” clause. |\n| Opening phrase | “Having checked the totals” must describe the committee. |\n\nChoose the sentence that meets all five conditions.",
+      "options": [
+        "Having checked the totals, the committee of editors who review the weekly returns meets each Friday and releases its summary only after the clerk has entered every correction.",
+        "Having checked the totals, the committee of editors who review the weekly returns meet each Friday and release their summary only after the clerk has entered every correction.",
+        "Having checked the totals, the committee of editors who reviews the weekly returns meets each Friday and releases its summary only after the clerk has entered every correction.",
+        "The committee of editors who review the weekly returns meets each Friday and releases its summary only after the clerk, having checked the totals, has entered every correction."
+      ],
+      "correctIndex": 0,
+      "explanation": "committee 作單一單位，用 meets、releases、its；who 指 editors，用 review。has entered 表示發布前已完成；開首分詞片語修飾 committee。",
+      "sourceId": "en_gr_3",
+      "modelScore": 97,
+      "modelEvidence": [
+        "題幹明示集體名詞、關係子句、時態及分詞片語的條件。",
+        "正解逐項符合表列要求；其餘選項分別違反一致、先行詞或修飾語附着條件。",
+        "四個選項互異，句子均提供可理解的審核情境。",
+        "已按 reviewFeedback 加入四類明示語法限制，並設計對應干擾項。"
+      ],
+      "subject": "english"
+    }
+  ]
+}

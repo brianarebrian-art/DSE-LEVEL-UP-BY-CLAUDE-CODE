@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "hard-redesign-round9-input.v1",
+  "source": "round8 outputs and English independent feedback",
+  "count": 3,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "物理",
+          "topic": "力學：合力、牛頓第二定律及直線運動",
+          "difficulty": "hard",
+          "question": "一個質量為 $4\\,\\text{kg}$ 的物體在水平直線軌道上沿正方向以 $2\\,\\text{m/s}$ 運動。物體從 $x=0$ 開始，沿正方向受一個大小為 $12\\,\\text{N}$ 的恆力，直至到達 $x=8\\,\\text{m}$ 才撤去該力。整段運動中，另有大小為 $4\\,\\text{N}$ 的恆定阻力，方向總與運動方向相反。假設沒有其他水平力，物體會否到達 $x=17\\,\\text{m}$？若會，求它到達該位置時的速率。",
+          "options": [
+            "會；速率為 $3\\sqrt2\\,\\text{m/s}$。",
+            "會；速率為 $\\sqrt{34}\\,\\text{m/s}$。",
+            "會；速率為 $\\sqrt2\\,\\text{m/s}$。",
+            "不會；物體在到達該位置前已停下。"
+          ],
+          "correctIndex": 0,
+          "explanation": "首段合力為 $8\\,\\text{N}$，故 $a=2$；至 $8\\,\\text{m}$ 時 $v^2=2^2+2(2)(8)=36$。其後減速度為 $1$，停距 $18\\,\\text{m}$，足以越過餘下 $9\\,\\text{m}$；該處 $v^2=36-2(1)(9)=18$，故速率為 $3\\sqrt2\\,\\text{m/s}$。",
+          "difficultyDelta": "原題只需一次代入合力公式；新題須分段求合力與加速度、求轉段速度、判斷能否到達指定位置，再求該處速率，符合較高難度要求。",
+          "originalityNote": "改用全新水平軌道及分段受力情境，沒有沿用原題措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 100
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目給出質量、初速、分段位置、外力及持續阻力，可自行計算兩段運動。",
+          "轉段時 $v^2=36$；撤力後減速度為 $1\\,\\text{m/s}^2$，停距為 $18\\,\\text{m}$。",
+          "目標位置距轉段點 $9\\,\\text{m}$，因此可到達；該處速率唯一為 $3\\sqrt2\\,\\text{m/s}$。",
+          "新題使用不同情境與多步結構，未見明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3078,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2283,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1235
+        },
+        "total_tokens": 4316,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "reviewFeedback": [
+        "round8 output structurally blocked only by topic label; use mechanics. Independent target remains >=95, add a final consistency check between segment time, displacement and final velocity.",
+        "difficulty=hard; four dependent steps; all facts/rules/units explicit; four distractors map to distinct intermediate errors; if any ambiguity, output REJECT."
+      ]
+    },
+    {
+      "index": 1,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "chemistry",
+          "topic": "摩爾概念：純度、限量試劑及產率",
+          "difficulty": "hard",
+          "question": "鎂與鹽酸反應：Mg + 2HCl → MgCl₂ + H₂。取一份質量為 4.80 g 的鎂樣本，其中鎂的質量百分純度為 75.0%，其餘物質不參與反應。將樣本加入 320 cm³、濃度為 1.00 mol dm⁻³ 的鹽酸中。反應後收集到 2.88 dm³ 氫氣；氣體體積均以室溫及壓力下計，該條件下氣體摩爾體積為 24.0 dm³ mol⁻¹。已知鎂的摩爾質量為 24.0 g mol⁻¹。哪項正確列出限量試劑、氫氣理論體積及百分產率？",
+          "options": [
+            "鎂；3.60 dm³；80.0%",
+            "鹽酸；3.84 dm³；75.0%",
+            "鎂；3.60 dm³；125%",
+            "鎂；1.20 dm³；240%"
+          ],
+          "correctIndex": 0,
+          "explanation": "純鎂質量為3.60g，即0.150mol；0.320mol HCl足以反應，故鎂限量。理論H₂體積為3.60dm³，產率為2.88÷3.60×100%=80.0%。",
+          "difficultyDelta": "由單一步驟的質量換算，提升至純度換算、兩反應物的物質的量比較、判定限量試劑、求理論氣體體積及計算百分產率；前一步會影響後續判斷。",
+          "originalityNote": "改用鎂與鹽酸的純度、限量試劑和產率情境，沒有沿用原題句式或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "純鎂為3.60g，即0.150mol；鹽酸為0.320mol，反應0.150mol鎂需0.300mol鹽酸。",
+          "鎂為限量試劑，理論氫氣為0.150mol，即3.60dm³。",
+          "實際產率為2.88÷3.60×100%=80.0%，與唯一選項一致。",
+          "四個選項均以限量試劑、理論體積及產率組合呈現，數值和推理錯誤各異。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2925,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2197,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1244
+        },
+        "total_tokens": 4172,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "reviewFeedback": [
+        "round8 output structurally blocked only by topic label; use stoichiometry. Independent target remains >=95, include limiting reagent, purity, yield and excess check with no shortcut.",
+        "difficulty=hard; four dependent steps; all facts/rules/units explicit; four distractors map to distinct intermediate errors; if any ambiguity, output REJECT."
+      ]
+    },
+    {
+      "index": 2,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "english",
+          "topic": "grammar",
+          "difficulty": "hard",
+          "question": "A publishing team uses the rules below. Which sentence follows every rule?\n\n| Clause | Reference and timing | Required form |\n|---|---|---|\n| who-clause | “editors” (plural); a recurring weekly action | present simple, plural verb |\n| main clause | “panel” (treated as one unit); a recurring action | singular verb and singular pronoun |\n| after-clause | “panel”; checking is complete before each shortlist is issued | present perfect |\n\nThe panel of editors who ___ each entry weekly ___ its shortlist only after it ___ every score.",
+          "options": [
+            "The panel of editors who review each entry weekly publishes its shortlist only after it has verified every score.",
+            "The panel of editors who reviews each entry weekly publishes its shortlist only after it has verified every score.",
+            "The panel of editors who review each entry weekly publish its shortlist only after it has verified every score.",
+            "The panel of editors who review each entry weekly publishes its shortlist only after it verifies every score."
+          ],
+          "correctIndex": 0,
+          "explanation": "who 指向複數 editors，故用 review；panel 作單一單位，故用 publishes 和 its；完成於發布前的核分按規則用 has verified。",
+          "difficultyDelta": "原題只辨認集體名詞一致；新題需讀取規則表、判斷關係子句先行詞、主句集體名詞一致，再配合動作時序選時態。",
+          "originalityNote": "改用全新出版流程、規則表及句子結構；未沿用原題選項或表述。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 19,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目提供每類子句的指涉對象、時間特性及指定形式。",
+          "正解依規則表分別使用複數 review、單數 publishes/its 及 has verified。",
+          "三個干擾選項各自違反一項表列規則。",
+          "四個選項互異，且未見明顯複製來源題措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3997,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 3418,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1216
+        },
+        "total_tokens": 5216,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "reviewFeedback": [
+        "round8 independent score 88: make grammar challenge genuinely harder with four independent but fully stated constraints (collective noun, relative clause agreement, tense sequence, and modifier attachment); every sentence must be semantically self-contained and only one option satisfy all grammar rules.",
+        "difficulty=hard; four dependent steps; all facts/rules/units explicit; four distractors map to distinct intermediate errors; if any ambiguity, output REJECT."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "hard-redesign-round7-input.v1",
+  "source": "round6 low-score and service-error items",
+  "count": 4,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "error": "LLM proxy: LLM service failed",
+      "pipelineStatus": "ERROR",
+      "reviewFeedback": [
+        "服務 error，重試。題目必須明確分段時間、初速、加速度、位移和終點條件，四個選項各對應不同中間錯誤。",
+        "difficulty 必須 hard；所有規則與資料寫在題幹；若不能保證答案唯一及至少四個互相依賴步驟，輸出 REJECT。"
+      ]
+    },
+    {
+      "index": 1,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "化學",
+          "topic": "化學計量",
+          "difficulty": "hard",
+          "question": "某粉末樣本只含 Na₂SO₄ 和不溶性雜質。依下表資料配製溶液，並以 BaCl₂ 溶液沉澱 SO₄²⁻。\n\n| 資料 | 數值 |\n|---|---:|\n| 粉末質量 | 12.0 g |\n| 粉末中 Na₂SO₄ 的質量百分率 | 75.0% |\n| 配成溶液的總體積 | 300.0 cm³ |\n| 取用的樣本溶液體積 | 120.0 cm³ |\n| 容器內原有 BaCl₂ 溶液 | 15.0 cm³，0.500 mol dm⁻³ |\n| 可加入的 BaCl₂ 溶液濃度 | 0.500 mol dm⁻³ |\n| BaSO₄ 的收集率 | 80.0% |\n\n反應為 BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl。假設反應完全，且收集率只影響可收集的 BaSO₄ 質量。已知 Mᵣ(Na₂SO₄)=142、Mᵣ(BaSO₄)=233。若要收集 4.20 g 乾燥 BaSO₄，應額外加入多少 BaCl₂ 溶液？反應後剩餘多少 mol 的 SO₄²⁻？\n\n選出正確的「額外加入體積；剩餘 SO₄²⁻ 物質的量」組合。",
+          "options": [
+            "30.1 cm³；2.82 × 10⁻³ mol",
+            "45.1 cm³；2.82 × 10⁻³ mol",
+            "21.1 cm³；7.32 × 10⁻³ mol",
+            "13.8 cm³；1.09 × 10⁻² mol"
+          ],
+          "correctIndex": 0,
+          "explanation": "取樣SO₄²⁻=12.0×0.750÷142×120.0÷300.0=0.02535 mol。需生成BaSO₄=4.20÷0.800÷233=0.02253 mol；扣除已有0.00750 mol BaCl₂，另加30.1 cm³。餘SO₄²⁻=0.00282 mol，故供料足量。",
+          "difficultyDelta": "約提升10%：須先由純度及取樣比例求硫酸根，再反推沉澱量、扣除已有試劑，並檢查剩餘硫酸根。",
+          "originalityNote": "改用表格提供的新數據及雙結果作答，題幹結構、情境和數值均重新設計。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由題內純度、配液體積及取樣體積計得硫酸根為0.02535 mol。",
+          "收集率換算後需生成0.02253 mol BaSO₄，少於可用硫酸根量。",
+          "扣除容器原有BaCl₂後，額外加入量為30.1 cm³，剩餘硫酸根為2.82×10⁻³ mol。",
+          "四個選項互異，僅第一項同時符合試劑量及剩餘量。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2989,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2070,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1748
+        },
+        "total_tokens": 4740,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "reviewFeedback": [
+        "上一輪獨立 93。再加入限量試劑、產率、過量物質三者的先後判斷，答案需四步以上且每個單位明示。",
+        "difficulty 必須 hard；所有規則與資料寫在題幹；若不能保證答案唯一及至少四個互相依賴步驟，輸出 REJECT。"
+      ]
+    },
+    {
+      "index": 2,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "error": "LLM proxy: LLM service failed",
+      "pipelineStatus": "ERROR",
+      "reviewFeedback": [
+        "服務 error，重試。使用完全自足英文句子，兩個獨立 grammar constraints，禁止引入題幹未提供的語意／事實。",
+        "difficulty 必須 hard；所有規則與資料寫在題幹；若不能保證答案唯一及至少四個互相依賴步驟，輸出 REJECT。"
+      ]
+    },
+    {
+      "index": 3,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "資訊及通訊科技（ICT）",
+          "topic": "資料表示與處理",
+          "difficulty": "hard",
+          "question": "某控制器要為每筆狀態資料計算分數。A、B、C 均為五位元無號二進位數。先逐位計算 A AND B 及 B XOR C，並把兩個結果各自視為五位元無號數，再將兩者相加。總和以五位元無號欄位儲存；若未回捲的數學總和大於 31，該筆資料視為溢位並捨棄。其餘資料只保留分數為 4 的倍數者，最後選分數最高的一筆。哪筆資料會被選中？\n\n| 記錄 | A | B | C |\n|---|---|---|---|\n| P | 10110₂ | 01101₂ | 11001₂ |\n| Q | 11100₂ | 10101₂ | 00111₂ |\n| R | 01011₂ | 11010₂ | 00101₂ |\n| S | 10011₂ | 01110₂ | 10100₂ |",
+          "options": [
+            "記錄 P；兩項運算結果為 4、20，總和 24。",
+            "記錄 Q；兩項運算結果為 20、18，總和 38。",
+            "記錄 R；兩項運算結果為 10、31，總和 41。",
+            "記錄 S；兩項運算結果為 2、26，總和 28。"
+          ],
+          "correctIndex": 3,
+          "explanation": "P：4+20=24；Q：20+18=38、溢位；R：10+31=41、溢位；S：2+26=28。P、S 均為 4 的倍數，S 分數較高。",
+          "difficultyDelta": "新增逐位 AND/XOR、無號值解讀及溢位處理；須先計算、再捨棄不合格資料、篩選倍數並比較，估計較原題難約一成。",
+          "originalityNote": "採用新的控制器狀態資料情境、欄位與數值，並改用逐位運算及溢位篩選；未照搬輸入題目措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "逐位運算所得總和依次為 P=24、Q=38、R=41、S=28。",
+          "Q、R 的總和超過五位元無號上限 31，故須捨棄。",
+          "P、S 是 4 的倍數，而 S 的分數較高。",
+          "四個選項對應不同記錄，且只有 S 符合全部條件並取得最高分。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3198,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2329,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1678
+        },
+        "total_tokens": 4879,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "reviewFeedback": [
+        "上一輪獨立 89。保留多筆二進制換算，加入明確 unsigned overflow、bitwise AND/XOR、倍數篩選和最大值比較；四個選項對應不同中間錯誤。",
+        "difficulty 必須 hard；所有規則與資料寫在題幹；若不能保證答案唯一及至少四個互相依賴步驟，輸出 REJECT。"
+      ]
+    }
+  ]
+}
