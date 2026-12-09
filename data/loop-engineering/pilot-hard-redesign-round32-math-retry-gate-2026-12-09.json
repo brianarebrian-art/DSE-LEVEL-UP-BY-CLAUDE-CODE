@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round32-math-retry-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:26:33.268Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-math_quad_1",
+      "type": "mc",
+      "topicId": "quadratic_equations",
+      "topic": "二次方程",
+      "difficulty": "hard",
+      "question": "設整數參數 n 滿足 0≤n≤20。方程 x²−(2n+1)x+n²−4=0 的兩根須為相異正整數，而且兩根之差不大於 8。符合所有條件的 n 是哪一個？",
+      "options": [
+        "n=2",
+        "n=8",
+        "n=16",
+        "n=2 或 n=8"
+      ],
+      "correctIndex": 1,
+      "explanation": "判別式為 4n+17；在範圍內成平方時，n=2、8、16。三組根分別為(0,5)、(5,12)、(12,21)；正根條件排除2，根差限制再排除16，故 n=8。",
+      "sourceId": "math_quad_1",
+      "modelScore": 98,
+      "modelEvidence": [
+        "由 0≤n≤20 得 17≤4n+17≤97，範圍內的奇數平方只有25、49、81。",
+        "相應 n 為2、8、16，代回方程所得根均可直接驗算。",
+        "n=2 有零根；n=16 的根差為9；只有 n=8 符合全部限制。",
+        "本次未使用或核實外部報告；只依題目條件及推算審查。"
+      ]
+    }
+  ],
+  "rejected": []
+}
