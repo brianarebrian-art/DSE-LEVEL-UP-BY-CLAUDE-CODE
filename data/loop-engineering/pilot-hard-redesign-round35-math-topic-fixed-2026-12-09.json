@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "topic-fixed-evidence.v1",
+  "questionCountAuthority": 26620,
+  "workPackageSize": 200,
+  "items": [
+    {
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "originalTopic": "quadratic_equations",
+      "generatedTopic": "二次方程",
+      "mappedTopicId": "quadratic_equations",
+      "status": "TOPIC_FIXED",
+      "reportSubject": "數學（必修部分）",
+      "reportPaper": "卷二 多項選擇題",
+      "reportBasis": "研究報告第20-23頁：卷二45題MC；條件判斷、反例／估算、數據足夠性。",
+      "workPackageSize": 200
+    }
+  ]
+}

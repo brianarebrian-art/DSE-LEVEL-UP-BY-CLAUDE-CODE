@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:31:19.593Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round35-math-independent-input-2026-12-09.json",
+  "count": 1,
+  "passCount": 0,
+  "rejectCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "甲、乙合用可確定兩根相異且皆為正；甲或乙單獨均不足。",
+          "四個選項互不重複，正確答案唯一。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 10,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 5,
+          "total": 89
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "甲、乙合用：判別式 p²−4q>0，且根積 q>0、根和 p>0，因此兩根相異且同為正。",
+          "甲單獨未保證判別式為正；乙單獨可有兩個負根，例如 p=−3、q=1。",
+          "運用二次方程判別式、根和與根積，屬課程範圍；題目無敏感或危險內容。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 609,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 321,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 762,
+        "prompt_tokens_details": {},
+        "total_tokens": 1371,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

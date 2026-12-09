@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "independent-input.v1",
+  "items": [
+    {
+      "id": "pilot-v35-math_quad_1",
+      "type": "mc",
+      "subject": "math",
+      "topicId": "quadratic_equations",
+      "topic": "quadratic_equations",
+      "difficulty": "hard",
+      "question": "設 p、q 為實數。考慮方程 x²−px+q=0，目標是判斷它是否有兩個相異正實根。現有以下兩項資料：\n甲：p>0 且 q>0。\n乙：p²>4q。\n以下哪項正確？",
+      "options": [
+        "甲單獨足夠；乙單獨不足。",
+        "乙單獨足夠；甲單獨不足。",
+        "甲、乙合用足夠；兩者單獨均不足。",
+        "即使甲、乙合用仍不足；乙不能確定有兩個相異實根。"
+      ],
+      "correctIndex": 2,
+      "explanation": "乙給出判別式 p²−4q>0，故有兩個相異實根。甲給出根和為正、根積為正，故兩根同號且皆為正。甲單獨未保證判別式為正；乙單獨未保證兩根皆正。",
+      "sourceId": "math_quad_1",
+      "reportBasis": "研究報告第20-23頁：數學必修卷二多項選擇題。"
+    }
+  ]
+}
