@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:46:38.798Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round12-physics-independent-input-2026-12-09.json",
+  "count": 1,
+  "passCount": 0,
+  "rejectCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "校準試驗得摩擦力為 2 N，故動摩擦係數為 0.050。",
+          "新試驗加速 3 秒後速度為 6 m/s，總滑行距離為 45 m，故越過標記線 3 m 才停止。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 92
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "初始試驗合力為 4.0×2.5=10 N，因此摩擦力為 12−10=2 N，μ=2/(4.0×10)=0.050。",
+          "新試驗摩擦力為 5 N，加速時 a=(25−5)/10=2 m/s²；3 秒後速度 6 m/s、位移 9 m。",
+          "撤去推力後減速度為 5/10=0.5 m/s²，停止距離為 6²/(2×0.5)=36 m；總距離 45 m，比標記線位置多 3 m。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 612,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 270,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 928,
+        "prompt_tokens_details": {},
+        "total_tokens": 1540,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

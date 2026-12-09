@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:46:20.455Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round12-physics-input-2026-12-09.json",
+  "count": 1,
+  "eligibleCount": 1,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "physics",
+          "topic": "mechanics",
+          "difficulty": "hard",
+          "question": "一輛載有貨物的手推車在水平粗糙地面上滑動。取重力加速度為 10 m/s²，並假設地面的動摩擦係數在各次試驗中相同。\n\n先在同一地面測試：車與貨物總質量為 4.0 kg，施加 12 N 的水平推力時，車的加速度為 2.5 m/s²。\n\n其後，車與貨物總質量改為 10.0 kg。車由靜止開始，受到 25 N 的水平推力 3.0 s；推力隨即移除，車繼續滑行直至停止。忽略空氣阻力。從起點量起，地面上一條標記線位於 42 m 處。以下哪項最符合車停止時的位置？",
+          "options": [
+            "動摩擦係數為 0.050；車越過標記線約 3.0 m 才停止。",
+            "動摩擦係數為 0.050；車在標記線前約 6.0 m 停止。",
+            "動摩擦係數為 0.050；車越過標記線約 25.5 m 才停止。",
+            "動摩擦係數為 0.100；車在標記線前約 25.1 m 停止。"
+          ],
+          "correctIndex": 0,
+          "explanation": "校準得摩擦力2 N、μ=0.05。新質量下摩擦力5 N，推動加速度2 m/s²，3 s後速度6 m/s、已行9 m；撤力後減速度0.5 m/s²，再行36 m，總距離45 m，越線3 m。",
+          "difficultyDelta": "相較原題，需先由校準數據求摩擦係數，再求新負載的摩擦力與加速度，接續計算受力階段的速度和位移、撤力後的滑行距離，最後與標記位置比較。",
+          "originalityNote": "改用手推車分階段滑行及位置判斷，採用全新情境、數據與推理結構；未沿用原題措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 99
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由校準試驗得合力為10 N，摩擦力為2 N，故動摩擦係數為0.050。",
+          "新質量下摩擦力為5 N；推力階段加速度為2 m/s²，3.0 s後速度為6 m/s、位移為9 m。",
+          "移除推力後減速度為0.5 m/s²，滑行距離為36 m，總距離為45 m。",
+          "標記線位於42 m處，因此車停止位置在標記線後3 m；四個選項互異且只有一項符合計算。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3296,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2499,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 2075
+        },
+        "total_tokens": 5374,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T04:51:20Z",
+  "items": [
+    {
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "topic": "mechanics",
+      "topicZh": "力學",
+      "difficulty": "hard",
+      "year": 2019,
+      "question": "質量 $2\\,\\text{kg}$ 的物體受合力後加速度為 $3\\,\\text{m/s}^2$，求合力。",
+      "options": [
+        "$6\\,\\text{N}$",
+        "$5\\,\\text{N}$",
+        "$1.5\\,\\text{N}$",
+        "$12\\,\\text{N}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$F = ma = 2 \\times 3 = 6\\,\\text{N}$。",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "第十四輪獨立 validator=93/100；curriculum_alignment=19、originality=18、difficulty_realism=13、randomization=8。雖然有脫離配重和兩方案，但合力與制動合減速力直接給出，推理仍可快速套 v²=2as。",
+          "第十五輪必須保留 mechanics 核心但重新設計：先用一個校準／觀測階段反推出摩擦或阻力參數，再處理質量改變或配重脫離，最後由安全距離反推出「最低所需制動合力／哪個方案可行」。所有數據必須互相依賴，至少五個步驟及一個分支判斷。",
+          "必須清楚交代脫離時速度連續、摩擦方向及每階段質量／外力；不得把關鍵合力和答案直接提供。",
+          "四選項要是完整分析組合，分別包含不同的物理概念錯誤，不可只係四個停距數字；答案唯一、計算可驗證、課程對應準確、原創公平，不得引用真實 DSE 題目。"
+        ]
+      }
+    }
+  ]
+}
