@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:13:37.667Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round26-math-input-2026-12-09.json",
+  "count": 3,
+  "eligibleCount": 3,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "math",
+          "topic": "quadratic_equations",
+          "difficulty": "hard",
+          "question": "一間工作室要為長方形展示板安裝邊框。每個方案的闊度為 x 米，長度及其他資料如下。邊框只需沿周界安裝，門口位置不裝邊框；安裝後至少要剩下 0.75 米邊框。\n\n| 方案 | 長度 | 面積 | 門口闊度 | 可用邊框長度 |\n|---|---|---:|---:|---:|\n| A | 比闊度多 4 米 | 96 平方米 | 2 米 | 39 米 |\n| B | 比闊度多 6 米 | 91 平方米 | 3 米 | 36.5 米 |\n\n哪項判斷正確？",
+          "options": [
+            "只有方案 A 符合；其闊度為 8 米，安裝後剩下 1 米邊框。",
+            "只有方案 A 符合；其闊度為 8 米，安裝後剩下 0.75 米邊框。",
+            "只有方案 B 符合；其闊度為 7 米，安裝後剩下 0.5 米邊框。",
+            "方案 A 和 B 都符合；闊度分別為 8 米和 7 米，且均有足夠餘料。"
+          ],
+          "correctIndex": 0,
+          "explanation": "A：x(x+4)=96，正根為8；周界40，扣門口後需38米，剩1米，符合要求。B：x(x+6)=91，正根為7；需40−3=37米，但只有36.5米，不足。",
+          "difficultyDelta": "由單一方程求根，提升為兩方案各自列式求正根，再計算周界、扣除門口、核對可用長度及最低餘料要求，推理環節互相依賴。",
+          "originalityNote": "採用展示板邊框情境、全新數據與表格比較，沒有沿用原題措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "原題只要求解一條二次方程，沒有多方案比較或額外限制。",
+          "A 的方程為 x²+4x−96=0，正根 8；所需邊框為 38 米。",
+          "B 的方程為 x²+6x−91=0，正根 7；所需邊框為 37 米。",
+          "A 剩 1 米，達到 0.75 米要求；B 的可用長度少於所需長度。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3889,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 3044,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1382
+        },
+        "total_tokens": 5274,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m1",
+          "topic": "permutation_combination",
+          "difficulty": "hard",
+          "question": "某評審團須由以下人員中選出 4 人，組成時不分職位：\n\n| 組別 | 人數 |\n|---|---:|\n| 甲組 | 3 |\n| 乙組 | 4 |\n| 丙組 | 2 |\n\n評審團須至少有 1 名甲組及 1 名丙組成員。此外，指定的甲組成員阿晴與指定的乙組成員阿朗不可同時入選。共有多少種選法？",
+          "options": [
+            "56 種",
+            "66 種",
+            "77 種",
+            "88 種"
+          ],
+          "correctIndex": 1,
+          "explanation": "先計至少有甲、丙組的組合：126−15−35+1=77。若阿晴、阿朗同時入選，其餘2人須含丙組：21−10=11種。故 77−11=66 種。",
+          "difficultyDelta": "原題只需計算一次組合數；新題須先用容斥計算類別限制，再計指定兩人同選的違規情況並扣除，步驟互相依賴。",
+          "originalityNote": "改用全新評審團情境、組別數據及附加限制，考核排列與組合概念，沒有沿用原題措辭或結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目明確列出三組人數、選出人數及兩項限制。",
+          "至少有甲、丙組的選法為126−15−35+1=77。",
+          "阿晴與阿朗同選時，餘下兩人含丙組的選法為21−10=11，故答案為66。",
+          "四個選項互異，且本次未見明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1482,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 912,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1203
+        },
+        "total_tokens": 2688,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m2",
+          "topic": "微分法：多項式係數、駐點及極值",
+          "difficulty": "hard",
+          "question": "某曲線由三次多項式 \\(P(t)=t^3+at^2+bt+c\\) 表示。已知 \\(P(1)=5\\)、\\(P'(1)=0\\) 及 \\(P'(3)=4\\)。以下哪項對係數、駐點性質及相關函數值的報告正確？",
+          "options": [
+            "\\((a,b,c)=(-5,7,2)\\)；\\(t=1\\) 為局部極大點、\\(t=7/3\\) 為局部極小點，函數值分別為 \\(5,103/27\\)；\\(P'(2)=-1\\)。",
+            "\\((a,b,c)=(-5,7,2)\\)；\\(t=1\\) 為局部極小點、\\(t=7/3\\) 為局部極大點，函數值分別為 \\(5,103/27\\)；\\(P'(2)=-1\\)。",
+            "\\((a,b,c)=(-5,7,2)\\)；\\(t=1\\) 為局部極大點、\\(t=7/3\\) 為局部極小點，函數值分別為 \\(5,101/27\\)；\\(P'(2)=-1\\)。",
+            "\\((a,b,c)=(-5,7,2)\\)；\\(t=1\\) 為局部極大點、\\(t=7/3\\) 為局部極小點，函數值分別為 \\(5,103/27\\)；\\(P'(2)=1\\)。"
+          ],
+          "correctIndex": 0,
+          "explanation": "由 \\(P'(1)=0、P'(3)=4\\) 解得 \\(a=-5,b=7\\)；再由 \\(P(1)=5\\) 得 \\(c=2\\)。\\(P'=(t-1)(3t-7)\\)，符號變化判定極值；代入得 \\(P(7/3)=103/27、P'(2)=-1\\)。",
+          "difficultyDelta": "原題只需一次套用冪法則；新題須解兩個導數條件、求常數項、因式分解並判定極值，再核算函數值與指定斜率，包含多步互相依賴推理。",
+          "originalityNote": "由單一冪函數求導改為三次多項式資料分析，使用不同情境、條件組合及選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由兩個導數條件聯立可得 \\(a=-5,b=7\\)，再由函數值條件得 \\(c=2\\)。",
+          "導數可因式分解為 \\((t-1)(3t-7)\\)，符號變化支持選項所列極值分類。",
+          "直接代入可得 \\(P(7/3)=103/27\\) 及 \\(P'(2)=-1\\)。",
+          "新題與輸入題的情境、條件、推理結構及選項均不同。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2848,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1960,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1302
+        },
+        "total_tokens": 4153,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}
