@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "hard-redesign-round11-input.v1",
+  "source": "independent repeated rejects; full conceptual redesign",
+  "count": 3,
+  "items": [
+    {
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "topic": "mechanics",
+      "topicZh": "力學",
+      "difficulty": "medium",
+      "year": 2019,
+      "question": "質量 $2\\,\\text{kg}$ 的物體受合力後加速度為 $3\\,\\text{m/s}^2$，求合力。",
+      "options": [
+        "$6\\,\\text{N}$",
+        "$5\\,\\text{N}$",
+        "$1.5\\,\\text{N}$",
+        "$12\\,\\text{N}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$F = ma = 2 \\times 3 = 6\\,\\text{N}$。",
+      "reviewFeedback": [
+        "完全換題：用兩部物體／繩張力或斜面摩擦的合法力學情境，要求畫出力方向、列兩個方程、再用速度／位移條件驗證；不得只做分段直線運動。",
+        "difficulty=hard；題幹自足；四個選項各有一個可定位的 grammar／計算／概念錯誤；答案唯一，否則 REJECT。"
+      ]
+    },
+    {
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "topic": "mole",
+      "topicZh": "摩爾概念",
+      "difficulty": "easy",
+      "year": 2019,
+      "question": "$36\\,\\text{g}$ 的 H₂O（摩爾質量 $18\\,\\text{g/mol}$）含多少摩爾？",
+      "options": [
+        "$2\\,\\text{mol}$",
+        "$648\\,\\text{mol}$",
+        "$0.5\\,\\text{mol}$",
+        "$18\\,\\text{mol}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$n = \\frac{m}{M} = \\frac{36}{18} = 2\\,\\text{mol}$。",
+      "reviewFeedback": [
+        "第十輪獨立 92。完全換題：用濃度、稀釋、限量試劑、產率及剩餘物的實驗設計，要求先判定哪一批數據可信，再計算最後量；四個選項對應不同推理錯誤。",
+        "difficulty=hard；題幹自足；四個選項各有一個可定位的 grammar／計算／概念錯誤；答案唯一，否則 REJECT。"
+      ]
+    },
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "topic": "grammar",
+      "topicZh": "Grammar",
+      "difficulty": "medium",
+      "year": 2024,
+      "question": "Identify the sentence with correct subject–verb agreement:",
+      "options": [
+        "The team of researchers has published its findings.",
+        "The team of researchers have published its findings.",
+        "The team of researchers has published their findings.",
+        "The team of researchers having published its findings."
+      ],
+      "correctIndex": 0,
+      "explanation": "Treated as a single unit, \"the team\" takes a singular verb \"has\" and singular pronoun \"its\". Mixing \"has\" with \"their\" or \"have\" with \"its\" creates inconsistency.",
+      "reviewFeedback": [
+        "完全換題：用四句短句中選出唯一完全正確者，至少同時涉及 collective noun、relative clause、tense sequence、modifier attachment；不要提供規則表，也不要加入語意／事實判斷。",
+        "difficulty=hard；題幹自足；四個選項各有一個可定位的 grammar／計算／概念錯誤；答案唯一，否則 REJECT。"
+      ]
+    }
+  ]
+}

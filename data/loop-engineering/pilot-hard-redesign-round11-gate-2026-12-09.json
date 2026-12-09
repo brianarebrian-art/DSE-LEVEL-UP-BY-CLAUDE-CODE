@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round11-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:44:06.529Z",
+  "inputCount": 3,
+  "acceptedCount": 1,
+  "rejectedCount": 2,
+  "accepted": [
+    {
+      "id": "selfrev-v2-phy_fma_1",
+      "type": "mc",
+      "topicId": "mechanics",
+      "topic": "力學",
+      "difficulty": "hard",
+      "question": "質量 4.0 kg 的木塊 A 在傾角 30° 的粗糙斜面上，經理想輕繩和理想滑輪連接質量 3.0 kg 的懸掛木塊 B。兩木塊持續滑動，動摩擦係數為 0.20，取 g = 10 m/s²。某一瞬間 B 正向下以 0.20 m/s 運動；此後 B 再向下移動 0.80 m，速度計顯示其速率為 0.86 m/s（讀數準確至 0.01 m/s）。忽略空氣阻力。以下哪一項同時正確描述受力方向、兩木塊的運動方程，並符合速度計讀數？",
+      "options": [
+        "A 沿斜面向上，摩擦力沿斜面向下：T−4g sin30°−0.20(4g cos30°)=4a；3g−T=3a。得 a=0.44 m/s²、T=28.7 N，末速約 0.86 m/s。",
+        "A 沿斜面向上，摩擦力也沿斜面向上：T−4g sin30°+0.20(4g cos30°)=4a；3g−T=3a。得 a=2.42 m/s²、T=22.7 N，末速約 1.98 m/s。",
+        "A 沿斜面向上，摩擦力沿斜面向下，但忽略摩擦力：T−4g sin30°=4a；3g−T=3a。得 a=1.43 m/s²、T=25.7 N，末速約 1.52 m/s。",
+        "A 沿斜面向上，摩擦力沿斜面向下：T−4g sin30°−0.20(4g cos30°)=4a；3g−T=3a。得 a=0.44 m/s²、T=28.7 N，末速約 0.84 m/s。"
+      ],
+      "correctIndex": 0,
+      "explanation": "摩擦力為 6.93 N，兩式得 a=0.439 m/s²、T=28.68 N。用 v²=u²+2as 得 v=0.862 m/s，符合 0.86 m/s。",
+      "sourceId": "phy_fma_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "受力分解得法向力為 4g cos30°，動摩擦力約為 6.93 N。",
+        "取 B 向下、A 沿斜面向上為正，兩物體方程得 a 約 0.439 m/s²、T 約 28.68 N。",
+        "以初速 0.20 m/s 和位移 0.80 m 計算，末速約 0.862 m/s。",
+        "四個選項各有不同的方向、摩擦處理或運動學計算問題；正確結果只有一項符合讀數。"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "reasons": [
+        "topic 無法對應已註冊課題：摩爾概念：溶液濃度、限量試劑與產率"
+      ]
+    },
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    }
+  ]
+}

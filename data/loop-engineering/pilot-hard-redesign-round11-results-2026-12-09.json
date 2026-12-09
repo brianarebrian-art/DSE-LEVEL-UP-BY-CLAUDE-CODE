@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:43:56.381Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round11-input-2026-12-09.json",
+  "count": 3,
+  "eligibleCount": 2,
+  "rejectedCount": 0,
+  "errorCount": 1,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "physics",
+          "topic": "mechanics",
+          "difficulty": "hard",
+          "question": "質量 4.0 kg 的木塊 A 在傾角 30° 的粗糙斜面上，經理想輕繩和理想滑輪連接質量 3.0 kg 的懸掛木塊 B。兩木塊持續滑動，動摩擦係數為 0.20，取 g = 10 m/s²。某一瞬間 B 正向下以 0.20 m/s 運動；此後 B 再向下移動 0.80 m，速度計顯示其速率為 0.86 m/s（讀數準確至 0.01 m/s）。忽略空氣阻力。以下哪一項同時正確描述受力方向、兩木塊的運動方程，並符合速度計讀數？",
+          "options": [
+            "A 沿斜面向上，摩擦力沿斜面向下：T−4g sin30°−0.20(4g cos30°)=4a；3g−T=3a。得 a=0.44 m/s²、T=28.7 N，末速約 0.86 m/s。",
+            "A 沿斜面向上，摩擦力也沿斜面向上：T−4g sin30°+0.20(4g cos30°)=4a；3g−T=3a。得 a=2.42 m/s²、T=22.7 N，末速約 1.98 m/s。",
+            "A 沿斜面向上，摩擦力沿斜面向下，但忽略摩擦力：T−4g sin30°=4a；3g−T=3a。得 a=1.43 m/s²、T=25.7 N，末速約 1.52 m/s。",
+            "A 沿斜面向上，摩擦力沿斜面向下：T−4g sin30°−0.20(4g cos30°)=4a；3g−T=3a。得 a=0.44 m/s²、T=28.7 N，末速約 0.84 m/s。"
+          ],
+          "correctIndex": 0,
+          "explanation": "摩擦力為 6.93 N，兩式得 a=0.439 m/s²、T=28.68 N。用 v²=u²+2as 得 v=0.862 m/s，符合 0.86 m/s。",
+          "difficultyDelta": "由單一合力計算提升至摩擦力分解、聯立兩物體方程及以位移和初速驗證末速，包含互相依賴的多步推理。",
+          "originalityNote": "採用斜面連接懸掛物的全新數據與速度讀數情境，未沿用原題措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "受力分解得法向力為 4g cos30°，動摩擦力約為 6.93 N。",
+          "取 B 向下、A 沿斜面向上為正，兩物體方程得 a 約 0.439 m/s²、T 約 28.68 N。",
+          "以初速 0.20 m/s 和位移 0.80 m 計算，末速約 0.862 m/s。",
+          "四個選項各有不同的方向、摩擦處理或運動學計算問題；正確結果只有一項符合讀數。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 4025,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 3091,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1239
+        },
+        "total_tokens": 5267,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "化學",
+          "topic": "摩爾概念：溶液濃度、限量試劑與產率",
+          "difficulty": "hard",
+          "question": "某實驗室以標示濃度為 1.50 mol dm⁻³ 的鹽酸配製兩批溶液，並記錄如下：\n\n| 批次 | 取用原鹽酸體積 | 稀釋後總體積 | 記錄的鹽酸濃度 |\n|---|---:|---:|---:|\n| A | 20.0 cm³ | 300.0 cm³ | 0.100 mol dm⁻³ |\n| B | 25.0 cm³ | 300.0 cm³ | 0.100 mol dm⁻³ |\n\n只有一批的記錄與稀釋計算相符。取該批溶液 100.0 cm³，加入 0.00600 mol 鎂。反應完全進行，反應式為 Mg + 2HCl → MgCl₂ + H₂；氫氣收集產率為 80.0%（收集量相對於理論產量）。最後收集到多少摩爾氫氣，以及剩餘多少摩爾鎂？",
+          "options": [
+            "0.00400 mol H₂；0.00100 mol Mg",
+            "0.00500 mol H₂；0.00100 mol Mg",
+            "0.00400 mol H₂；0.00200 mol Mg",
+            "0.00480 mol H₂；0 mol Mg"
+          ],
+          "correctIndex": 0,
+          "explanation": "A 批濃度為 1.50×20.0/300.0=0.100 M；B 應為 0.125 M。A 批 100.0 cm³ 含 0.0100 mol HCl，故 HCl 限量，理論 H₂ 為 0.00500 mol，鎂剩 0.00600−0.00500=0.00100 mol；收集 H₂ 為 0.00500×80.0%=0.00400 mol。",
+          "difficultyDelta": "由單步質量除以摩爾質量，提升至核對稀釋數據、判定限量試劑，再分別處理氣體收集產率及剩餘鎂；推理步驟互相依賴。",
+          "originalityNote": "採用全新配液與反應情境、數據及選項；未沿用原題措辭或結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 100
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由稀釋關係計得 A 批為 0.100 M，B 批為 0.125 M，與其記錄不符。",
+          "A 批 100.0 cm³ 含 0.0100 mol HCl，按反應比例可反應 0.00500 mol Mg。",
+          "完全反應時理論 H₂ 為 0.00500 mol，鎂剩 0.00100 mol；80.0% 收集率給出 0.00400 mol H₂。",
+          "四個選項互異，分別反映忽略收集率、混淆收集率與反應進度、或採用錯誤批次等錯誤。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3824,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2945,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1258
+        },
+        "total_tokens": 5085,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": null,
+      "usage": {
+        "completion_tokens": 4096,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 4096,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1216
+        },
+        "total_tokens": 5315,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    }
+  ]
+}

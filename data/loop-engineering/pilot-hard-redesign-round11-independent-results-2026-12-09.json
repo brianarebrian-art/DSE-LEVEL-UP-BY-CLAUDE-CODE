@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:44:28.890Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round11-independent-input-2026-12-09.json",
+  "count": 2,
+  "passCount": 1,
+  "rejectCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "答案唯一：A 的受力方程及末速讀數均正確。",
+          "加速度約為 0.439 m/s²，張力約為 28.68 N，末速約為 0.862 m/s。",
+          "題目屬力學範圍，四個選項有效，沒有明顯歧義或安全問題。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 92
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "A 向上運動時，摩擦力沿斜面向下，大小為 0.20(4)(10)cos30° ≈ 6.93 N。",
+          "聯立兩物塊的運動方程得 a ≈ 0.439 m/s²、T ≈ 28.68 N。",
+          "由 v² = u² + 2as 得 v ≈ 0.862 m/s，按題目精度為 0.86 m/s；故 D 的 0.84 m/s 不符。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 740,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 403,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1081
+        },
+        "total_tokens": 1824,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "A 批濃度為 0.100 mol dm⁻³，B 批為 0.125 mol dm⁻³，因此只有 A 批記錄相符。",
+          "A 批的 100.0 cm³ 含 0.0100 mol HCl；鎂為過量，理論 H₂ 為 0.00500 mol，收集量為 0.00400 mol，剩餘 Mg 為 0.00100 mol。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "稀釋計算：1.50 × 20.0 ÷ 300.0 = 0.100 mol dm⁻³；B 批相應為 0.125 mol dm⁻³。",
+          "化學計量比為 Mg:HCl:H₂ = 1:2:1；HCl 限量，反應消耗 0.00500 mol Mg，故剩餘 0.00100 mol。",
+          "80.0% 收集產率給出 0.00500 × 0.800 = 0.00400 mol H₂，對應選項 A。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 582,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 207,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 978,
+        "prompt_tokens_details": {},
+        "total_tokens": 1560,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_PASS",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}
