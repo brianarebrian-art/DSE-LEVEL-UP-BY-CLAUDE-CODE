@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:05:36.605Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round22-english-independent-input-2026-12-09.json",
+  "count": 1,
+  "passCount": 0,
+  "rejectCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 19,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 91
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "Option A uses singular “was” with “the number,” the base verb “include” after “recommended that,” and parallel noun phrases.",
+          "Options B and C have agreement or parallelism errors; option D uses “includes” rather than the required base form and has a dangling opening modifier."
+        ]
+      },
+      "usage": {
+        "completion_tokens": 509,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 316,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 785,
+        "prompt_tokens_details": {},
+        "total_tokens": 1294,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:54:29.662Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round16-english-independent-input-2026-12-09.json",
+  "count": 1,
+  "passCount": 0,
+  "rejectCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "Option 0 alone uses the required past perfect, singular agreement with “each,” a clear plural pronoun, and simple past for the later event.",
+          "The timeline and wording support a single answer; all four options are present and distinct.",
+          "The item tests standard English grammar and contains no sensitive content or apparent copied wording."
+        ],
+        "scores": {
+          "curriculum_alignment": 17,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 10,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 88
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "“Each” takes singular “its”; “had placed” marks the event before the check.",
+          "“Them” refers clearly to the plural “forms”; “sent” reports the later event.",
+          "Options 1 and 2 fail the required tense/agreement, and option 3 uses “it” instead of referring to the forms."
+        ]
+      },
+      "usage": {
+        "completion_tokens": 834,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 570,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 833,
+        "prompt_tokens_details": {},
+        "total_tokens": 1667,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

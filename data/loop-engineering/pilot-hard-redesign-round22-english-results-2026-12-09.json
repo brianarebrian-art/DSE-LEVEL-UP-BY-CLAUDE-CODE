@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:03:46.603Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round22-english-input-2026-12-09.json",
+  "count": 1,
+  "eligibleCount": 1,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "English",
+          "topic": "Grammar: subject–verb agreement, mandative subjunctive, and parallel structure",
+          "difficulty": "hard",
+          "question": "An editor is checking a sentence for a formal report. The checklist requires (1) correct agreement with a quantity phrase, (2) the base verb after “recommended that”, and (3) parallel grammatical forms after “both … and”. Which version meets all three requirements?",
+          "options": [
+            "The number of applications that the panel reviewed was lower than expected; after comparing the totals, the chair recommended that the report include both the rejection rate and the reasons for delay.",
+            "The number of applications that the panel reviewed were lower than expected; after comparing the totals, the chair recommended that the report includes both the rejection rate and explaining the reasons for delay.",
+            "A number of applications that the panel reviewed was lower than expected; after comparing the totals, the chair recommended that the report include both the rejection rate and to explain the reasons for delay.",
+            "The number of applications that the panel reviewed was lower than expected; having compared the totals, the recommendation was that the report includes both the rejection rate and the reasons for delay."
+          ],
+          "correctIndex": 0,
+          "explanation": "“The number” is singular, so it takes “was”; “recommended that” takes the base verb “include”; and “the rejection rate” parallels “the reasons.” The other versions each violate at least two checklist rules.",
+          "difficultyDelta": "Raises the challenge through three linked proofreading checks: identify the quantity phrase’s head, apply the verb form after “recommended that”, then test parallel structure.",
+          "originalityNote": "Uses a new report-editing context, sentence, and option set; it assesses general grammar concepts rather than reproducing the source item."
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 19,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "The checklist explicitly requires agreement, the base verb after “recommended that”, and parallel forms.",
+          "Option 0 uses singular “was”, base-form “include”, and parallel noun phrases.",
+          "Each distractor contains at least two violations of the stated checklist.",
+          "All four choices are complete sentences in a neutral report-writing context."
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1310,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 654,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1324
+        },
+        "total_tokens": 2637,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

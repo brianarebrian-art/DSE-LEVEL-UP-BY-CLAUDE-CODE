@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "independent-input.v1",
+  "items": [
+    {
+      "id": "pilot-v18-en_gr_3",
+      "type": "mc",
+      "subject": "english",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "Yesterday, the curator, together with two assistants, ___ the report after the conservator ___ the restoration; the three test panels, ___ were photographed before ___ to the archive, were then returned. Choose the sequence that completes all four blanks correctly.",
+      "options": [
+        "submitted / had completed / which / being sent",
+        "submitted / completed / who / being sent",
+        "submit / had completed / which / to be sent",
+        "had submitted / has completed / that / sending"
+      ],
+      "correctIndex": 0,
+      "explanation": "The singular subject curator takes submitted despite the added phrase. The restoration was already complete, so had completed fits. Which refers to panels in a non-defining clause; before takes the passive gerund being sent.",
+      "sourceId": "en_gr_3"
+    }
+  ]
+}

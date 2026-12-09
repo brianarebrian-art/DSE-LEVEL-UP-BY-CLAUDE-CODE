@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:02:07.079Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round20-english-independent-input-2026-12-09.json",
+  "count": 1,
+  "passCount": 0,
+  "rejectCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "A 是唯一正確選項：其過去完成式、被動語態及動名詞用法均正確。",
+          "時間線支持 assistants 的檢查早於 editor 到達；其餘選項各有明確語法錯誤。",
+          "題目測試常見英語文法，內容原創且無敏感或危險內容。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 11,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 92
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "B 的複數主語 two assistants 不應搭配 has。",
+          "C 缺少被動結構中的 be 動詞；依句意應為 it was sent。",
+          "D 中 object to 後接動名詞，故應為 removing。",
+          "A 的 had checked 表示檢查先於 editor 到達，符合題幹時間線。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 813,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 516,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 795,
+        "prompt_tokens_details": {},
+        "total_tokens": 1608,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

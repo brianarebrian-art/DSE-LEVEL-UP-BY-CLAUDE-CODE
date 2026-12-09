@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:06:57.399Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round23-english-independent-input-2026-12-09.json",
+  "count": 1,
+  "passCount": 0,
+  "rejectCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 5,
+          "total": 90
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "Option 0 is grammatically consistent: “each” takes “has,” the participial phrase refers clearly to the proofreader, and the listed infinitives are parallel.",
+          "Option 1 has a tense shift (“she sends”) and uses “is shortened” where the recommended-action construction calls for “be shortened.”",
+          "Options 2 and 3 have a dangling participial phrase; option 2 also breaks parallel structure, and option 3 additionally has “each ... have.”",
+          "The stated sequence is coherent: the report was completed Monday, the comparison occurred Tuesday, and the file was sent afterward."
+        ]
+      },
+      "usage": {
+        "completion_tokens": 563,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 308,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 979,
+        "prompt_tokens_details": {},
+        "total_tokens": 1542,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url'
 
 const { LlmClient, mapLimit, messageText } = await import(pathToFileURL('/home/ubuntu/skills/builtin-llm-models/lib/llm.mjs').href)
 const MODEL = 'gpt-6-luna'
+const reasoningEffort = process.env.DSE_VALIDATOR_REASONING_EFFORT ?? 'medium'
 const inputPath = resolve(process.argv[2] ?? 'data/loop-engineering/pilot-consolidated-20-2026-12-09.json')
 const outputPath = resolve(process.argv[3] ?? 'data/loop-engineering/pilot-independent-validation-2026-12-09.json')
 const input = JSON.parse(await readFile(inputPath, 'utf8'))
@@ -43,8 +44,8 @@ const results = await mapLimit(input.items, 3, async (item, index) => {
         { role:'user', content: JSON.stringify({ instruction:'Independently verify this question. Recalculate the answer yourself. Reject when uncertain.', item: { sourceId:item.sourceId, subject:item.subject, topic:item.topicId, question:item.question, options:item.options, correctIndex:item.correctIndex, explanation:item.explanation } }) }
       ],
       response_format:{ type:'json_schema', json_schema:{ name:'independent_dse_validator', strict:true, schema } },
-      max_completion_tokens: 1200,
-      reasoning:{ effort:'medium' },
+      max_completion_tokens: 1600,
+      reasoning:{ effort: reasoningEffort },
     })
     const output = JSON.parse(messageText(resp))
     const s=output.scores, g=output.gates

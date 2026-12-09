@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "independent-input.v1",
+  "items": [
+    {
+      "id": "pilot-v21-en_gr_3",
+      "type": "mc",
+      "subject": "english",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "A proofreader is checking a report about a review panel. The auditors arrived before the report was prepared; the panel is treated as one unit, and the panel itself will submit the report on Friday. Which version is grammatically correct in standard English?",
+      "options": [
+        "When the auditors arrived, the review panel had already checked the figures, and the final report was being prepared by its secretary. The panel, together with two external advisers, is interested in comparing the revised totals before it agrees to submit the report on Friday.",
+        "When the auditors arrived, the review panel has already checked the figures, and the final report was being prepared by its secretary. The panel, together with two external advisers, are interested in comparing the revised totals before it agrees to submit the report on Friday.",
+        "When the auditors arrived, the review panel had already checked the figures, and the final report was preparing by its secretary. The panel, together with two external advisers, is interested in compare the revised totals before it agrees to submit the report on Friday.",
+        "When the auditors arrived, the review panel had already checked the figures, and the final report was being prepared by its secretary. The panel, together with two external advisers, is interested in comparing the revised totals before it agree submitting the report on Friday."
+      ],
+      "correctIndex": 0,
+      "explanation": "The past check precedes the auditors’ arrival, so past perfect fits. The report takes passive voice; “interested in” takes a gerund; “agrees” matches singular “panel,” and “agrees” is followed by an infinitive.",
+      "sourceId": "en_gr_3"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T05:00:00Z",
+  "items": [
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "topic": "grammar",
+      "topicZh": "Grammar",
+      "difficulty": "hard",
+      "year": 2024,
+      "question": "Identify the sentence with correct subject–verb agreement:",
+      "options": [
+        "The team of researchers has published its findings.",
+        "The team of researchers have published its findings.",
+        "The team of researchers has published their findings.",
+        "The team of researchers having published its findings."
+      ],
+      "correctIndex": 0,
+      "explanation": "Treated as a single unit, \"the team\" takes a singular verb \"has\" and singular pronoun \"its\". Mixing \"has\" with \"their\" or \"have\" with \"its\" creates inconsistency.",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "第十七輪自評 93，且 answer_unique=false、ambiguity_free=false：neither...nor 的主謂一致存在語法變體，不能用作唯一答案。",
+          "改用無爭議、自然的主語結構（例如主語加 together with 或 as well as），保留四個互相依賴空格：主謂一致、時態先後、關係代詞指涉、介詞後動詞形式。",
+          "明確提供時間先後與先行詞，令每個空位只有一個合理答案；四個選項必須各有多重組合錯誤，不能靠一個表面錯誤揀出。",
+          "standard grammar、原創、公平；若仍有歧義必須 REJECT。"
+        ]
+      }
+    }
+  ]
+}

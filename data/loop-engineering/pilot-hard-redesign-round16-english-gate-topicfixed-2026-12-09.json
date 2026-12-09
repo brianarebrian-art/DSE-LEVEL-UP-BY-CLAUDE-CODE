@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round16-english-topicfixed-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:54:09.661Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "The table records events from one afternoon. Choose the sentence that accurately reports them, using the past perfect for the task completed before the check, correct agreement with “each,” a pronoun that refers clearly to “forms,” and the simple past for the later event.\n\n| Time | Event |\n|---|---|\n| 3:10 pm | All three teams finish placing their forms in a collection tray. |\n| 3:25 pm | Ms Lee checks the forms. |\n| 4:00 pm | Ms Lee sends one report. |",
+      "options": [
+        "Each of the three teams had placed its forms in the tray before Ms Lee checked them at 3:25, and she sent the report at 4:00.",
+        "Each of the three teams have placed its forms in the tray before Ms Lee checked them at 3:25, and she sent the report at 4:00.",
+        "Each of the three teams has placed its forms in the tray before Ms Lee checked them at 3:25, and she sent the report at 4:00.",
+        "Each of the three teams had placed its forms in the tray before Ms Lee checked it at 3:25, and she sent the report at 4:00."
+      ],
+      "correctIndex": 0,
+      "explanation": "“Each” takes singular “its”; “had placed” marks the earlier task, “them” refers to plural “forms,” and “sent” fits the finished 4:00 event.",
+      "sourceId": "en_gr_3",
+      "modelScore": 98,
+      "modelEvidence": [
+        "題幹表格明確列出三項事件及先後時間。",
+        "正解同時符合 each 的單數一致、過去完成式及代詞指涉。",
+        "四個選項互異，干擾項各有可辨識的語法或時態問題。",
+        "本次只根據輸入內容及語法推理審查，未聲稱外部查證。"
+      ]
+    }
+  ],
+  "rejected": []
+}

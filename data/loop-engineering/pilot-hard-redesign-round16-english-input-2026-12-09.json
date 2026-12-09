@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T04:53:20Z",
+  "items": [
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "topic": "grammar",
+      "topicZh": "Grammar",
+      "difficulty": "hard",
+      "year": 2024,
+      "question": "Identify the sentence with correct subject–verb agreement:",
+      "options": [
+        "The team of researchers has published its findings.",
+        "The team of researchers have published its findings.",
+        "The team of researchers has published their findings.",
+        "The team of researchers having published its findings."
+      ],
+      "correctIndex": 0,
+      "explanation": "Treated as a single unit, \"the team\" takes a singular verb \"has\" and singular pronoun \"its\". Mixing \"has\" with \"their\" or \"have\" with \"its\" creates inconsistency.",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "上一輪為 service error，沒有任何可用候選；不得沿用 error row。",
+          "必須重寫為原創 English grammar MC，保持 syllabus 內語法範圍，至少三至四個互相依賴的語境／語法判斷步驟。",
+          "題幹要自足，提供足夠上下文令答案唯一；四個選項自然、長度近似，不能靠表面錯誤猜答案。",
+          "不得複製官方 DSE 題目措辭；所有 grammar reasoning、答案及 explanation 必須可驗證。"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "independent-input.v1",
+  "items": [
+    {
+      "id": "pilot-v19-en_gr_3",
+      "type": "mc",
+      "subject": "english",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "A museum is preparing a display. Choose the version in which every grammatical choice fits the timeline and the sentence structure.",
+      "options": [
+        "Before the archive reopened in May, the collection of letters that were donated the previous winter had been catalogued, and each label was checked against the register before it was displayed.",
+        "Before the archive reopened in May, the collection of letters that were donated the previous winter were catalogued, and each label was checked against the register before it was displayed.",
+        "Before the archive reopened in May, the collection of letters that was donated the previous winter had been catalogued, and each label was checked against the register before it was displayed.",
+        "Before the archive reopened in May, the collection of letters that were donated the previous winter had been catalogued, and each label were checked against the register before they was displayed."
+      ],
+      "correctIndex": 0,
+      "explanation": "“Collection” is singular; “that” refers to plural “letters”; past perfect passive marks cataloguing before reopening. “Each label” is singular, so “was checked” and “it was displayed” agree.",
+      "sourceId": "en_gr_3"
+    }
+  ]
+}

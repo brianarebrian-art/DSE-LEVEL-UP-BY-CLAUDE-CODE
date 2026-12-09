@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:59:17.028Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round17-english-input-2026-12-09.json",
+  "count": 1,
+  "eligibleCount": 0,
+  "rejectedCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "english",
+          "topic": "grammar",
+          "difficulty": "hard",
+          "question": "Choose the answer set that correctly completes all four blanks.\n\nAt 9 a.m., neither the catalogue nor the two maps (1) ___ ready for inspection. Before the review began at noon, the assistant (2) ___ the catalogue, (3) ___ had been damaged during storage. She checked each map against its index before (4) ___ the corrected list to the curator.",
+          "options": [
+            "(1) were; (2) had repaired; (3) which; (4) sending",
+            "(1) was; (2) repaired; (3) that; (4) to send",
+            "(1) were; (2) repaired; (3) who; (4) sending",
+            "(1) was; (2) had repaired; (3) which; (4) to send"
+          ],
+          "correctIndex": 0,
+          "explanation": "“Were” agrees with the nearer plural subject; past perfect marks earlier repair; “which” refers to the catalogue; “before” takes the -ing form here.",
+          "difficultyDelta": "Adds four linked editing decisions—proximity agreement, event order, relative-pronoun reference, and a preposition followed by a gerund—rather than testing one agreement rule.",
+          "originalityNote": "Uses a new archive-inspection context and newly composed sentence and options; it does not reproduce the source wording."
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 18,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 4,
+          "total": 93
+        },
+        "gates": {
+          "answer_unique": false,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": false,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": false
+        },
+        "evidence": [
+          "The source tests subject–verb agreement; the rewrite stays within English grammar and editing.",
+          "The four blanks target agreement, tense sequencing, relative reference, and verb form after a preposition.",
+          "The second sentence supports past perfect, but simple past can also be acceptable in this context.",
+          "The new context and wording differ from the supplied item."
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1062,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 571,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1277
+        },
+        "total_tokens": 2342,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "REJECTED",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": false,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

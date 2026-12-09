@@ -7,6 +7,7 @@ const { LlmClient, mapLimit, messageText } = await import(
 )
 
 const MODEL = 'gpt-6-luna'
+const reasoningEffort = process.env.DSE_REASONING_EFFORT ?? 'medium'
 const inputPath = resolve(process.argv[2] ?? 'data/loop-engineering/pilot-input-2026-12-09.json')
 const outputPath = resolve(process.argv[3] ?? 'data/loop-engineering/pilot-results-2026-12-09.json')
 const limit = Number(process.argv[4] ?? 0)
@@ -77,7 +78,7 @@ const results = await mapLimit(items, 4, async (item, index) => {
       ],
       response_format: { type: 'json_schema', json_schema: { name: 'dse_self_review', strict: true, schema } },
       max_completion_tokens: 4096,
-      reasoning: { effort: 'medium' },
+      reasoning: { effort: reasoningEffort },
     })
     return { index, sourceId: item.sourceId, subject: item.subject, output: JSON.parse(messageText(resp)), usage: resp.usage ?? null }
   } catch (error) {
