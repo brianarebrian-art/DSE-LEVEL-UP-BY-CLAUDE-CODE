@@ -24,6 +24,8 @@ import { BATCH3_ICT } from './batch3-ict'
 import { BATCH3_TECHNOLOGY_LIVING } from './batch3-technology-living'
 import { BATCH4_ECONOMICS } from './batch4-economics'
 import { BATCH4_BAFS } from './batch4-bafs'
+import { BATCH4_GEOGRAPHY } from './batch4-geography'
+import { BATCH4_CHINESE_HISTORY } from './batch4-chinese-history'
 
 /**
  * 知識凝結升級筆記（模板 v2 標準，內容原創）。
@@ -61,4 +63,6 @@ export const SHOWCASE_NOTES: Record<string, Record<string, StudyNote>> = mergeNo
   BATCH3_TECHNOLOGY_LIVING,
   BATCH4_ECONOMICS,
   BATCH4_BAFS,
+  BATCH4_GEOGRAPHY,
+  BATCH4_CHINESE_HISTORY,
 )
