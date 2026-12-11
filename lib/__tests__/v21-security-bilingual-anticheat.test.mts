@@ -20,21 +20,41 @@ import {
 } from '../practice/antiCheat.ts'
 import { checkMc, toPublicMcSeeded } from '../practice/publicQuestion.ts'
 // supabaseBank 頂層 import 'server-only'（用 service role key，唔准入 client bundle）。
-// 測試環境唔係 react-server 條件，直接 static import 會成檔載入失敗；
-// 跟其他測試 mock CSS 嘅做法，mock 掉 server-only 再 dynamic import。
+// 測試環境唔係 react-server 條件，直接 static import 會成檔載入失敗。
 // 唔好刪 supabaseBank 嘅 server-only guard 嚟就測試。
-import { registerHooks } from 'node:module'
+//
+// 點解要兩條路一齊 mock（CI #918 實證：淨 registerHooks 仍然 crash）：
+// 測試用 `tsx --test` 跑，package.json 冇 "type": "module"，所以
+// supabaseBank.ts 俾 tsx 當 CommonJS 轉譯，入面嘅 import 'server-only'
+// 變成 require('server-only')，經 CJS Module._load 載入，繞過 ESM 嘅
+// registerHooks load hook（hook 只管 ESM loader 條路）。
+// 所以 ESM 路用 registerHooks、CJS 路用 Module._load 攔截，兩邊都俾空模組，
+// 同 subject-notes-live-counts 測試 mock useLiveBankCounts 嘅雙路做法一致。
+import Module, { registerHooks } from 'node:module'
 registerHooks({
   load(url, context, nextLoad) {
-    if (url.includes('server-only')) return { format: 'commonjs', source: '', shortCircuit: true }
+    if (url.includes('/server-only/')) return { format: 'commonjs', source: '', shortCircuit: true }
     return nextLoad(url, context)
   },
 })
+type ModuleLoad = (this: unknown, request: string, ...args: unknown[]) => unknown
+const moduleInternals = Module as unknown as { _load: ModuleLoad }
+const originalModuleLoad = moduleInternals._load
+moduleInternals._load = function (request, ...args) {
+  if (request === 'server-only' || request.includes('/server-only/')) return {}
+  return originalModuleLoad.call(this, request, ...args)
+}
+let supabaseBank: typeof import('../practice/supabaseBank.ts')
+try {
+  supabaseBank = await import('../practice/supabaseBank.ts')
+} finally {
+  moduleInternals._load = originalModuleLoad
+}
 const {
   clearSupabaseBankCache,
   isSupabaseQuestionSourceEnabled,
   loadSubjectQuestionsFromSupabase,
-} = await import('../practice/supabaseBank.ts')
+} = supabaseBank
 import type { MCQuestion } from '../../data/questions/types.ts'
 
 const SAMPLE_MC: MCQuestion = {
