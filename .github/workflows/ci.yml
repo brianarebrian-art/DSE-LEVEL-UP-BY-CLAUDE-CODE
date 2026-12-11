@@ -5,9 +5,19 @@ on:
     branches: [main]
   pull_request:
 
+# 最小權限：CI 只讀 code，唔寫 repo／唔留言。
+permissions:
+  contents: read
+
+# 同一 branch／PR 新 push 取消舊 run（main 例外：每個 main commit 都要留完整結果）。
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       NODE_OPTIONS: --max-old-space-size=4096
       NEXT_DISABLE_SOURCEMAP: "1"
@@ -16,6 +26,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '26.x'
+          cache: npm
       - run: npm ci
 
       # 2026-09-15：build 設定守衛（快，擺喺長嘅 build 之前）。
@@ -38,7 +49,21 @@ jobs:
       - name: Dependency audit (production, high+)
         run: npm audit --omit=dev --audit-level=high
 
-      - run: npm test
+      # typecheck 以前只有 vercel-config-check 跑，嗰邊而家只驗設定，
+      # 所以搬嚟 CI 做唯一把關（同 build 互補：build 唔查測試檔型別）。
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test (JUnit report for the run summary)
+        run: npm run test:ci
+
+      - name: Save test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: artifacts/tests.xml
+          if-no-files-found: ignore
 
       # 憲章 §15 五閘：term-guard（術語＋書面語）／validate-banks（題庫結構）／
       # i18n-guard（漏譯）／contrast-guard（淺字疊淺底）／claims-guard（對外宣稱）。
@@ -87,6 +112,16 @@ jobs:
             /tmp/dse-seo-smoke/
             /tmp/dse-production-smoke.log
           if-no-files-found: ignore
+
+      - name: Run summary
+        if: always()
+        run: |
+          {
+            echo "## CI gates"
+            echo "- build config guard / secret scan / dependency audit (high+)"
+            echo "- typecheck / tests (JUnit artifact: test-report) / QA gates"
+            echo "- lint (zero warnings) / build / SEO production smoke (artifact: seo-production-html-smoke)"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Stop production-mode SEO smoke server
         if: always()
