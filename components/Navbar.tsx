@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { Menu, X, BookOpen } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import Icon from '@/src/components/ui/Icon'
 import AuthButton from '@/components/AuthButton'
 import SignInNote from '@/components/SignInNote'
@@ -117,7 +117,7 @@ export default function Navbar() {
  <Greeting />
  </div>
  <Link href="/" aria-label="DSE Level Up" className="flex min-h-11 min-w-0 items-center gap-2 text-sm font-semibold leading-tight text-ink sm:text-lg md:hidden">
- <BookOpen size={22} className="shrink-0 text-accent" aria-hidden />
+ <img src="/icons/logo-owl.svg" alt="" aria-hidden width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
  <span className="min-w-0">
             DSE <span className="text-accent">Level{'\u00A0'}Up</span>
  </span>

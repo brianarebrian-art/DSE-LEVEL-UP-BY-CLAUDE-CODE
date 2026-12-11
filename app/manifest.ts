@@ -34,8 +34,8 @@ export default function manifest(): MetadataRoute.Manifest {
       //（安全區係中央 80%）。冇呢張嘅話，系統會自己加白邊或者切走隻鳥對角。
       { src: '/icons/owl-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       // SVG 'any'：Chrome／Edge 接受作為可安裝圖示，一個檔頂晒 192 同 512。
-      { src: '/icons/owl.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
-      { src: '/favicon.ico', sizes: 'any', type: 'image/x-icon' },
+      { src: '/icons/logo-owl.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+      { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
     ],
     // iOS 唔讀 manifest 嘅 icons，佢讀 <link rel="apple-touch-icon">。
     // 嗰張圖由 app/apple-icon.png 提供（Next 檔案慣例，會自動出 <link>）——

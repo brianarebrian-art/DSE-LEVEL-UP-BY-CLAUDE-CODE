@@ -69,9 +69,10 @@ export default function Sidebar() {
       <Link
         href="/"
         aria-label="DSE Level Up"
-        className="flex min-h-16 items-center justify-center border-b border-line px-1.5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent xl:justify-start xl:px-5 xl:text-left"
+        className="flex min-h-16 items-center justify-center border-b border-line px-1.5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent xl:justify-start xl:gap-2.5 xl:px-5 xl:text-left"
       >
-        <span className="max-w-full text-[11px] font-semibold leading-tight text-ink xl:text-sm">
+        <img src="/icons/logo-owl.svg" alt="" aria-hidden width={36} height={36} className="h-9 w-9 shrink-0 rounded-[10px]" />
+        <span className="hidden max-w-full text-sm font-semibold leading-tight text-ink xl:block">
           <span className="text-accent">DSE</span>
           {' '}
           <span>Level{'\u00A0'}Up</span>
