@@ -188,6 +188,8 @@ export default function ReadingClient() {
             aria-labelledby="reading-result-heading"
             className="no-print mt-8 rounded-2xl border border-accent/30 bg-surface-raised p-6 text-center"
           >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/illustrations/reading-complete.svg" alt="" aria-hidden width={640} height={427} loading="lazy" className="mx-auto mb-3 h-[120px] w-[180px] rounded-lg object-cover" />
             <h2 id="reading-result-heading" className="text-xl font-medium text-ink">
               {tr('閱讀完成', 'Reading complete')}
             </h2>

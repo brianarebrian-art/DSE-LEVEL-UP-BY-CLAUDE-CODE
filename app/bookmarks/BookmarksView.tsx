@@ -147,9 +147,8 @@ export default function BookmarksView() {
 
         {rows?.length === 0 && (
           <div className="rounded-2xl border border-line bg-surface-raised p-8 text-center flex flex-col items-center">
-            <div className="mb-4">
-              <Illustration name="empty-state" width={144} height={112} className="text-accent" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/illustrations/empty-bookmarks.svg" alt="" aria-hidden width={640} height={427} loading="lazy" className="mb-4 h-[90px] w-[135px] rounded-lg object-cover" />
             <p className="text-sm text-ink-muted max-w-sm mb-4">
               {en
                 ? 'Nothing saved yet. While practising, tap “Save” under the explanation.'

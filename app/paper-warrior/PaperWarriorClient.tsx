@@ -460,7 +460,9 @@ export default function PaperWarriorClient() {
 
       {paper === null && (
         <div className="no-print mt-8 rounded-2xl border border-line bg-surface-raised p-8 text-center text-sm text-ink-muted">
-          {tr('仲未有卷。撳上面「生成試卷」開始。', 'No paper yet — press “Generate paper” above to start.')}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/empty-print.svg" alt="" aria-hidden width={640} height={427} loading="lazy" className="mx-auto mb-3 h-[90px] w-[135px] rounded-lg object-cover" />
+          <p>{tr('仲未有卷。撳上面「生成試卷」開始。', 'No paper yet — press “Generate paper” above to start.')}</p>
         </div>
  )}
 

@@ -129,8 +129,10 @@ export default function HomePage() {
           </div>
 
           <div className="hero-mascot relative mx-auto flex w-full max-w-sm justify-center md:max-w-none">
-            <div className="relative w-full max-w-[200px] sm:max-w-[260px] md:max-w-[320px]">
-              <Mascot pose="reading" height={280} className="relative w-full" />
+            <div className="relative w-full max-w-[320px] sm:max-w-[380px] md:max-w-[440px]">
+              {/* 階段 7：生成主視覺插圖（貓頭鷹書桌），裝飾用 */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/illustrations/hero-owl.svg" alt="" aria-hidden width={1024} height={683} className="relative w-full rounded-2xl object-cover" />
             </div>
           </div>
         </div>

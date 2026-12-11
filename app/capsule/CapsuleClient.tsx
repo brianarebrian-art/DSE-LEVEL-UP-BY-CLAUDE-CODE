@@ -258,11 +258,15 @@ export default function CapsuleClient() {
       )}
 
       {list.length === 0 && (
-        <p className="rounded-2xl border border-dashed border-line-strong bg-surface-raised p-8 text-center text-sm leading-relaxed text-ink-muted">
+        <div className="rounded-2xl border border-dashed border-line-strong bg-surface-raised p-8 text-center text-sm leading-relaxed text-ink-muted">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/empty-capsule.svg" alt="" aria-hidden width={640} height={427} loading="lazy" className="mx-auto mb-3 h-[90px] w-[135px] rounded-lg object-cover" />
+          <p>
           {en
             ? 'Nothing sealed yet. The one above is waiting whenever you feel like writing — there is no schedule and nothing counts.'
             : '仲未封存過任何嘢。上面嗰個等緊你，幾時想寫先寫 —— 冇時間表，亦唔會計數。'}
-        </p>
+          </p>
+        </div>
  )}
  </div>
   )

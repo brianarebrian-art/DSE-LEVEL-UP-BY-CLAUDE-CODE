@@ -215,8 +215,9 @@ export default function SoloPlayer() {
                 aria-pressed={on}
                 className="w-full min-h-11 flex items-center gap-3 text-left p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-xl"
               >
-                {/* 全部曲目一律用本地霓虹色塊 —— 見 YT 常數上面關於遠端縮圖嘅註解 */}
-                <span className={`w-10 h-10 rounded-lg ${t.tint} shrink-0`} aria-hidden />
+                {/* 階段 7：生成插圖代替空白色塊；唔用遠端縮圖（私隱，見 YT 註解） */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/illustrations/sound-${t.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" className="h-12 w-16 shrink-0 rounded-lg object-cover" />
  <span className="flex-1">
  <span className="block text-sm font-medium text-ink">{trackName}</span>
  <span className="block text-xs text-ink-muted mt-0.5">{en ? t.descEn : t.descZh}</span>
