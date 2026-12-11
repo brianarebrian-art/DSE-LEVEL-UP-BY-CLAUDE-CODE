@@ -129,7 +129,7 @@ export default function HomePage() {
           </div>
 
           <div className="hero-mascot relative mx-auto flex w-full max-w-sm justify-center md:max-w-none">
-            <div className="relative w-full max-w-[320px] sm:max-w-[380px] md:max-w-[440px]">
+            <div className="relative w-full max-w-[240px] sm:max-w-[340px] md:max-w-[440px]">
               {/* 吉祥物主視覺（Ho 提供原圖，去黑底透明底） */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
