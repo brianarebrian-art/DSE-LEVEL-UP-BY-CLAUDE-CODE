@@ -4,7 +4,7 @@ import { Suspense, useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { ArrowLeft, Lightbulb, Target, BookOpen, Printer, Download } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bookmark, Lightbulb, Target, BookOpen, Printer, Download } from 'lucide-react'
 import SubjectMark from '@/components/marks/SubjectMark'
 import CauseMark from '@/components/marks/CauseMark'
 import QRCode from '@/components/QRCode'
@@ -46,6 +46,9 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
   const [stats, setStats] = useState<TopicStatEntry[]>([])
   const [studyByTopic, setStudyByTopic] = useState<Record<string, StudyNote>>({})
   const [studyState, setStudyState] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [fontScale, setFontScale] = useState<0 | 1 | 2>(1)
+  const [bookmarked, setBookmarked] = useState(false)
+  const [readProgress, setReadProgress] = useState(0)
   const topics = useMemo(() => {
     const labels = TOPIC_LABELS[subjectId] ?? []
     const known = new Set(labels.map((t) => t.id))
@@ -56,7 +59,39 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
   useEffect(() => {
     setLog(getReverseLog())
     setStats(getTopicStats())
+    const savedScale = Number(localStorage.getItem('dse-notes-font-scale'))
+    if (savedScale === 0 || savedScale === 1 || savedScale === 2) setFontScale(savedScale)
   }, [])
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('dse-bookmarked-notes') ?? '[]') as { subjectId: string; topicId: string }[]
+      setBookmarked(saved.some((s) => s.subjectId === subjectId && s.topicId === selected))
+    } catch { setBookmarked(false) }
+  }, [subjectId, selected])
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = document.documentElement
+      const max = el.scrollHeight - el.clientHeight
+      setReadProgress(max > 0 ? Math.min(1, el.scrollTop / max) : 0)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [selected])
+
+  const toggleBookmark = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('dse-bookmarked-notes') ?? '[]') as { subjectId: string; topicId: string; title: string }[]
+      const exists = saved.some((s) => s.subjectId === subjectId && s.topicId === selected)
+      const next = exists
+        ? saved.filter((s) => !(s.subjectId === subjectId && s.topicId === selected))
+        : [...saved, { subjectId, topicId: selected, title: study?.titleZh ?? selected }]
+      localStorage.setItem('dse-bookmarked-notes', JSON.stringify(next))
+      setBookmarked(!exists)
+    } catch { /* 本機儲存唔可用時唔扮收藏成功 */ }
+  }
 
   useEffect(() => {
     let alive = true
@@ -115,6 +150,11 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
   }, [topics, selected, stats, subjectId, log])
 
   const study = selected ? (studyByTopic[selected] ?? null) : null
+  const bodyText = ['text-sm leading-7', 'text-base leading-8', 'text-lg leading-9'][fontScale]
+  const topicIndex = topics.findIndex((x) => x.id === selected)
+  const prevTopic = topicIndex > 0 ? topics[topicIndex - 1] : null
+  const nextTopic = topicIndex >= 0 && topicIndex < topics.length - 1 ? topics[topicIndex + 1] : null
+  const goTopic = (id: string) => { setSelected(id); router.replace(`/notes/${subjectId}/${id}`, { scroll: true }) }
 
   const acc = note ? accuracy(note) : null
   const selectedInventory = selected ? topicInventory(counts, subjectId, selected) : null
@@ -131,6 +171,9 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 pb-28 sm:pb-8">
+      <div className="no-print fixed inset-x-0 top-0 z-50 h-1 bg-transparent" aria-hidden="true">
+        <div className="h-full bg-brand transition-[width] duration-200 motion-reduce:transition-none" style={{ width: `${Math.round(readProgress * 100)}%` }} />
+      </div>
       <Link
         href="/notes"
         className="no-print mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm text-accent-strong hover:underline"
@@ -161,9 +204,9 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
               setSelected(t.id)
               router.replace(`/notes/${subjectId}/${t.id}`, { scroll: false })
             }}
-            className={`min-h-11 shrink-0 touch-manipulation rounded-full px-3 py-2 text-xs transition-colors ${
+            className={`min-h-11 shrink-0 touch-manipulation rounded-lg px-3 py-2 text-sm transition-colors ${
               selected === t.id
-                ? 'bg-surface-sunken text-violet-strong ring-1 ring-violet/40'
+                ? 'bg-brand-soft font-medium text-brand ring-1 ring-brand/40'
                 : 'bg-line text-ink-muted'
             }`}
           >
@@ -188,6 +231,28 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
               <Printer size={15} aria-hidden="true" />
               {tr('列印／儲存 PDF', 'Print / Save PDF')}
             </button>
+            <div className="inline-flex overflow-hidden rounded-lg border border-line" role="group" aria-label={tr('字體大小', 'Text size')}>
+              {([0, 1, 2] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  aria-pressed={fontScale === s}
+                  onClick={() => { setFontScale(s); try { localStorage.setItem('dse-notes-font-scale', String(s)) } catch { /* ignore */ } }}
+                  className={`min-h-11 px-3 ${['text-xs', 'text-sm', 'text-base'][s]} ${fontScale === s ? 'bg-brand-soft font-semibold text-brand' : 'bg-surface-raised text-ink-muted'}`}
+                >
+                  {tr('字', 'A')}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={toggleBookmark}
+              aria-pressed={bookmarked}
+              className={`inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded-lg border px-4 py-2 text-sm font-medium ${bookmarked ? 'border-brand/50 bg-brand-soft text-brand' : 'border-line bg-surface-raised text-ink'}`}
+            >
+              <Bookmark size={15} aria-hidden="true" fill={bookmarked ? 'currentColor' : 'none'} />
+              {bookmarked ? tr('已收藏', 'Bookmarked') : tr('收藏筆記', 'Bookmark note')}
+            </button>
             {canPractice && <Link
               href={practicePath}
               className="inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded-lg border border-line bg-surface-raised px-4 py-2 text-sm font-medium text-ink hover:bg-line"
@@ -210,9 +275,19 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
               <p className="text-xs font-medium uppercase tracking-wide text-ink-muted">
                 {tr('自學筆記', 'Self-study notes')}
               </p>
-              <h2 className="mt-1 text-xl font-medium text-ink sm:text-2xl">
+              <h2 className="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl">
                 {en ? study.titleEn : study.titleZh}
               </h2>
+              <nav className="no-print mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label={tr('本頁目錄', 'On this page')}>
+                {[
+                  ['note-concept', tr('核心概念', 'Core concept')],
+                  ['note-must-know', tr('必記要點', 'Must-know')],
+                  ['note-exam-tip', tr('考試技巧', 'Exam tip')],
+                  ['note-trap', tr('常見陷阱', 'Common trap')],
+                ].map(([id, label]) => (
+                  <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center text-brand hover:underline">{label}</a>
+                ))}
+              </nav>
 
               {explainer ? (
                 <div className="mt-4 flex justify-center overflow-hidden rounded-xl bg-surface-sunken p-3">
@@ -227,13 +302,13 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
                 </div>
               ) : null}
 
-              <h3 className="mt-4 text-sm font-medium text-ink">{tr('核心概念', 'Core concept')}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+              <h3 id="note-concept" className="mt-6 scroll-mt-20 font-serif text-lg font-semibold text-ink">{tr('核心概念', 'Core concept')}</h3>
+              <p className={`mt-2 text-ink-soft ${bodyText}`}>
                 <MathText>{en ? study.conceptEn : study.conceptZh}</MathText>
               </p>
 
-              <h3 className="mt-4 text-sm font-medium text-ink">{tr('必記要點', 'Must-know')}</h3>
-              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-soft">
+              <h3 id="note-must-know" className="mt-6 scroll-mt-20 font-serif text-lg font-semibold text-ink">{tr('必記要點', 'Must-know')}</h3>
+              <ul className={`mt-2 list-disc space-y-2 pl-5 text-ink-soft ${bodyText}`}>
                 {(en ? study.mustKnowEn : study.mustKnowZh).map((line) => (
                   <li key={line}>
                     <MathText>{line}</MathText>
@@ -241,13 +316,13 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
                 ))}
               </ul>
 
-              <h3 className="mt-4 text-sm font-medium text-ink">{tr('考試技巧', 'Exam tip')}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+              <h3 id="note-exam-tip" className="mt-6 scroll-mt-20 font-serif text-lg font-semibold text-ink">{tr('考試技巧', 'Exam tip')}</h3>
+              <p className={`mt-2 text-ink-soft ${bodyText}`}>
                 <MathText>{en ? study.examTipEn : study.examTipZh}</MathText>
               </p>
 
-              <h3 className="mt-4 text-sm font-medium text-ink">{tr('常見陷阱', 'Common trap')}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+              <h3 id="note-trap" className="mt-6 scroll-mt-20 font-serif text-lg font-semibold text-ink">{tr('常見陷阱', 'Common trap')}</h3>
+              <p className={`mt-2 text-ink-soft ${bodyText}`}>
                 <MathText>{en ? study.commonTrapEn : study.commonTrapZh}</MathText>
               </p>
             </section>
@@ -307,18 +382,33 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
           {noteState === 'ready' && note && note.traps.length > 0 && (
             <section className="rounded-2xl border border-line bg-surface-raised p-4">
               <h3 className="flex items-center gap-1.5 text-sm font-medium text-ink">
-                <BookOpen size={15} className="text-violet" aria-hidden="true" />
+                <BookOpen size={15} className="text-brand" aria-hidden="true" />
                 {tr('題庫標註陷阱', 'Bank-flagged pitfalls')}
               </h3>
               <ul className="mt-2.5 space-y-1.5">
                 {note.traps.map((t) => (
-                  <li key={t.questionId} className="border-l-2 border-violet/30 pl-3 text-sm leading-relaxed text-ink-soft">
+                  <li key={t.questionId} className="border-l-2 border-brand/40 pl-3 text-sm leading-relaxed text-ink-soft">
                     <MathText>{t.text}</MathText>
                   </li>
                 ))}
               </ul>
             </section>
           )}
+
+          <nav className="no-print flex items-stretch justify-between gap-3" aria-label={tr('上下課題', 'Previous and next topic')}>
+            {prevTopic ? (
+              <button type="button" onClick={() => goTopic(prevTopic.id)} className="inline-flex min-h-11 flex-1 items-center gap-1.5 rounded-lg border border-line bg-surface-raised px-3 py-2 text-left text-sm text-ink hover:border-brand/50">
+                <ArrowLeft size={15} className="shrink-0" aria-hidden="true" />
+                <span>{tr('上一課題', 'Previous')}<span className="block font-medium">{en ? (prevTopic.en ?? prevTopic.zh) : prevTopic.zh}</span></span>
+              </button>
+            ) : <span className="flex-1" />}
+            {nextTopic ? (
+              <button type="button" onClick={() => goTopic(nextTopic.id)} className="inline-flex min-h-11 flex-1 items-center justify-end gap-1.5 rounded-lg border border-line bg-surface-raised px-3 py-2 text-right text-sm text-ink hover:border-brand/50">
+                <span>{tr('下一課題', 'Next')}<span className="block font-medium">{en ? (nextTopic.en ?? nextTopic.zh) : nextTopic.zh}</span></span>
+                <ArrowRight size={15} className="shrink-0" aria-hidden="true" />
+              </button>
+            ) : <span className="flex-1" />}
+          </nav>
 
           {/* 列印末頁：QR → 練習 */}
           {canPractice && <footer className="notes-qr-card print-keep print-qr-break mt-6 rounded-2xl border border-line bg-white p-5 text-black">
@@ -337,8 +427,8 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
                 {/* This print/QR card stays white in both themes; keep its ink dark too. */}
                 <p className="mt-3 text-xs text-neutral-700">
                   {tr(
-                    '用瀏覽器「列印」→「儲存為 PDF」即可下載。DSE Level Up 免費 · 非考評局。',
-                    'Use the browser Print → Save as PDF to download. DSE Level Up is free · not HKEAA.',
+                    '用瀏覽器「列印」→「儲存為 PDF」即可下載。基本功能免費，冇廣告 · 非考評局試卷。',
+                    'Use the browser Print → Save as PDF to download. Core features free, no ads · not an HKEAA paper.',
                   )}
                 </p>
               </div>
@@ -348,13 +438,17 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
       )}
 
       {!study && !note && (
-        <p className="rounded-2xl border border-line bg-surface-raised p-8 text-center text-sm text-ink-muted">
+        <div className="rounded-2xl border border-line bg-surface-raised p-8 text-center text-sm text-ink-muted">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/mascot-waiting.svg" alt="" aria-hidden="true" width={640} height={533} className="mascot mx-auto mb-4 w-32" />
+          <p>
           {noteState === 'loading' || studyState === 'loading'
             ? tr('載入筆記中…', 'Loading notes…')
             : noteState === 'error' || studyState === 'error'
               ? tr('暫時未能載入筆記。這不代表筆記或題庫沒有內容。', 'Notes could not be loaded. This does not mean notes or the bank are empty.')
               : tr('呢個課題暫未有可閱讀筆記。', 'No readable notes for this topic yet.')}
-        </p>
+          </p>
+        </div>
       )}
 
       {/* 手機固定操作列 */}
@@ -368,6 +462,28 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
             >
               <Printer size={15} aria-hidden="true" />
               {tr('列印', 'Print')}
+            </button>
+            <div className="inline-flex overflow-hidden rounded-lg border border-line" role="group" aria-label={tr('字體大小', 'Text size')}>
+              {([0, 1, 2] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  aria-pressed={fontScale === s}
+                  onClick={() => { setFontScale(s); try { localStorage.setItem('dse-notes-font-scale', String(s)) } catch { /* ignore */ } }}
+                  className={`min-h-11 px-3 ${['text-xs', 'text-sm', 'text-base'][s]} ${fontScale === s ? 'bg-brand-soft font-semibold text-brand' : 'bg-surface-raised text-ink-muted'}`}
+                >
+                  {tr('字', 'A')}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={toggleBookmark}
+              aria-pressed={bookmarked}
+              className={`inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded-lg border px-4 py-2 text-sm font-medium ${bookmarked ? 'border-brand/50 bg-brand-soft text-brand' : 'border-line bg-surface-raised text-ink'}`}
+            >
+              <Bookmark size={15} aria-hidden="true" fill={bookmarked ? 'currentColor' : 'none'} />
+              {bookmarked ? tr('已收藏', 'Bookmarked') : tr('收藏筆記', 'Bookmark note')}
             </button>
             {canPractice && <Link
               href={practicePath}

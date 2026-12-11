@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { Gem, ArrowRight } from 'lucide-react'
+import { ArrowRight, Bookmark, Search } from 'lucide-react'
 import SubjectMark from '@/components/marks/SubjectMark'
 import { useLocale } from '@/lib/i18n'
 import { subjects, getSubject } from '@/data/subjects'
@@ -31,6 +31,8 @@ export default function NotesOverview() {
   const en = locale === 'en'
   const tr = (zh: string, e: string) => (en ? e : zh)
   const [stats, setStats] = useState<TopicStatEntry[]>([])
+  const [query, setQuery] = useState('')
+  const [saved, setSaved] = useState<{ subjectId: string; topicId: string; title: string }[]>([])
   const counts = useLiveBankCounts()
   const [noteCoverage, setNoteCoverage] = useState<Record<string, number>>({})
   useEffect(() => {
@@ -44,6 +46,7 @@ export default function NotesOverview() {
   // localStorage 只可以喺 mount 之後讀（避免 hydration 唔一致）
   useEffect(() => {
     setStats(getTopicStats())
+    try { setSaved(JSON.parse(localStorage.getItem('dse-bookmarked-notes') ?? '[]')) } catch { setSaved([]) }
   }, [])
 
   const rows = useMemo<Row[]>(() => {
@@ -69,21 +72,57 @@ export default function NotesOverview() {
   }, [stats, counts, noteCoverage])
 
   const totalAttempted = rows.reduce((n, r) => n + r.attempted, 0)
+  const visibleRows = query.trim()
+    ? rows.filter((r) => `${r.name} ${r.nameEn}`.toLowerCase().includes(query.trim().toLowerCase()))
+    : rows
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
-      <header className="mb-6">
-        <h2 className="flex items-center gap-2 text-2xl font-medium text-ink">
-          <Gem size={22} className="text-violet" />
+      <header className="mb-6 flex items-start gap-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden="true" width={714} height={581} className="mascot hidden w-24 shrink-0 sm:block" />
+        <div>
+        <h2 className="font-serif text-3xl font-semibold text-ink">
           {tr('知識凝結', 'Condensed Notes')}
         </h2>
+        <div className="mt-2 h-1 w-14 rounded bg-brand" aria-hidden="true" />
         <p className="mt-1 text-sm text-ink-muted">
           {tr(
             '按課題閱讀現有自學筆記，可列印／儲存 PDF；筆記內容與即時公開題庫分開顯示。',
             'Read available topic notes and print or save them as PDF. Note availability is separate from the live published question inventory.',
           )}
         </p>
+        </div>
       </header>
+
+      <label className="no-print mb-5 flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface-raised px-3">
+        <Search size={16} className="shrink-0 text-ink-muted" aria-hidden="true" />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={tr('搜尋科目…', 'Search subjects…')}
+          aria-label={tr('搜尋科目', 'Search subjects')}
+          className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-muted"
+        />
+      </label>
+
+      {saved.length > 0 && (
+        <section className="mb-6" aria-label={tr('收藏咗嘅筆記', 'Bookmarked notes')}>
+          <h3 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-brand">
+            <Bookmark size={15} aria-hidden="true" /> {tr('收藏咗嘅筆記', 'Bookmarked notes')}
+          </h3>
+          <ul className="divide-y divide-line border-y border-line">
+            {saved.map((s) => (
+              <li key={`${s.subjectId}/${s.topicId}`}>
+                <Link href={`/notes/${s.subjectId}/${s.topicId}`} className="flex min-h-11 items-center justify-between gap-2 py-2 text-sm text-ink hover:text-brand">
+                  <span>{s.title}</span>
+                  <span className="text-xs text-ink-muted">{getSubject(s.subjectId)?.name ?? s.subjectId}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* AI 參與範圍 —— 2026-08-21 重寫。
           原文寫「冇任何機器改寫」／「Nothing is machine-rewritten」，而首頁同透明度頁
@@ -107,20 +146,20 @@ export default function NotesOverview() {
       )}
 
       <div className="grid gap-3 sm:grid-cols-2">
-        {rows.map((r) => {
+        {visibleRows.map((r) => {
           const sub = getSubject(r.id)
           return (
           <Link
             key={r.id}
             href={`/notes/${r.id}`}
-            className="group rounded-2xl border border-line bg-surface-raised p-4 transition-colors hover:border-violet/40"
+            className="group rounded-2xl border border-line bg-surface-raised p-4 transition-colors hover:border-brand/50"
           >
             <div className="flex items-start justify-between gap-2">
               <span className="flex items-center gap-2 text-sm font-medium text-ink">
                 {sub ? <SubjectMark subject={sub} size="sm" /> : null}
                 {en ? r.nameEn : r.name}
               </span>
-              <ArrowRight size={16} className="mt-0.5 shrink-0 text-ink-muted transition-colors group-hover:text-violet" />
+              <ArrowRight size={16} className="mt-0.5 shrink-0 text-ink-muted transition-colors group-hover:text-brand" />
             </div>
             <p className="mt-1.5 text-xs text-ink-muted">
               {r.questions === null ? inventoryStatus(en) : tr(`即時題庫：${r.topics} 個有題課題 · ${r.questions} 題`, `Live bank: ${r.topics} topics with questions · ${r.questions} questions`)}
@@ -144,6 +183,9 @@ export default function NotesOverview() {
           )
         })}
       </div>
+      {visibleRows.length === 0 && (
+        <p className="py-8 text-center text-sm text-ink-muted">{tr('搵唔到呢科，試吓其他字。', 'No subject matches that search.')}</p>
+      )}
     </div>
   )
 }
