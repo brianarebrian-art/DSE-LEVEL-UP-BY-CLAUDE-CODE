@@ -37,8 +37,8 @@ export default function SyncReadyBanner() {
       className="mb-4 rounded-2xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-ink"
     >
       {en
-        ? 'You’re signed in. Progress can sync across devices — still 100% free.'
-        : '你已登入。進度可以跨裝置同步 —— 平台仍然 100% 免費。'}
+        ? 'You’re signed in. Progress can sync across devices — core features free, no ads.'
+        : '你已登入。進度可以跨裝置同步 —— 基本功能免費，冇廣告。'}
       <button
         type="button"
         className="ml-3 text-accent underline underline-offset-2"

@@ -20,7 +20,7 @@ test('no "all live" claim remains', () => {
 
 test('the intro names what exists and what does not, in both languages', () => {
   assert.match(dict, /introLiveA: ' 科都有選擇題練習',/)
-  assert.match(dict, /introB: '本站未有聆聽、說話、實作同校本評核練習。全部免費，無限次做。',/)
+  assert.match(dict, /introB: '本站未有聆聽、說話、實作同校本評核練習。基本功能免費，冇廣告；唔登入可以先做 1 節 10 題練習，登入後繼續做。',/)
   assert.match(dict, /introB: 'There is no listening, speaking, practical or school-based assessment practice here\./)
 })
 

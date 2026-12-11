@@ -193,8 +193,8 @@ export default function FeedbackClient() {
         <h1 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">{tr('意見回饋', 'Feedback')}</h1>
         <p className="mt-3 text-base leading-7 text-ink-soft">
           {tr(
-            '呢頁可以唔填。想保存嚟幫我哋改進產品，請先用 Google 登入。未登入送出唔會寫入。仍然完全免費。登入唔係付費牆，亦唔會解鎖任何收費內容。保存嗰行唔會記低你嘅帳戶、電郵或者 IP。冇分數，亦唔會催你交。',
-            'This page is optional. To keep it so we can improve the product, sign in with Google first. If you are not signed in, sending writes nothing. This is still completely free. Signing in is not a paywall and unlocks no paid content. A saved row does not keep your account, email or IP. There is no score, and nothing hurries you to send it.',
+            '呢頁可以唔填。想保存嚟幫我哋改進產品，請先用 Google 登入。未登入送出唔會寫入。基本功能免費，冇廣告。登入唔係付費牆，亦唔會解鎖任何收費內容。保存嗰行唔會記低你嘅帳戶、電郵或者 IP。冇分數，亦唔會催你交。',
+            'This page is optional. To keep it so we can improve the product, sign in with Google first. If you are not signed in, sending writes nothing. Core features are free, with no ads. Signing in is not a paywall and unlocks no paid content. A saved row does not keep your account, email or IP. There is no score, and nothing hurries you to send it.',
           )}
         </p>
         <p className="mt-2 text-sm leading-6 text-ink-muted">

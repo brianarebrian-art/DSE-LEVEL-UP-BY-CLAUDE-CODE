@@ -203,7 +203,7 @@ const zh = {
     minutesUnit: '分鐘',
   },
   home: {
-    liveBadge: '完全免費 · 選擇題練判斷，唔係成張卷',
+    liveBadge: '基本功能免費 · 選擇題練判斷，唔係成張卷',
     headline1: '身為考過 DSE 嘅中學生，',
     headline2: '我想幫你用最輕鬆嘅方法溫書',
     subhead: '選擇題只練判斷同陷阱，唔等於掌握成張卷。同一類題換咗數字再練。',
@@ -616,7 +616,7 @@ const en: typeof zh = {
     minutesUnit: 'min',
   },
   home: {
-    liveBadge: '100% free · multiple-choice judgement, not the whole paper',
+    liveBadge: 'Core features free · multiple-choice judgement, not the whole paper',
     headline1: 'As a secondary student who’s sat the DSE,',
     headline2: 'I want to help you revise the easy way',
     subhead: 'Multiple-choice only trains judgement and traps. It is not mastery of a whole paper.',

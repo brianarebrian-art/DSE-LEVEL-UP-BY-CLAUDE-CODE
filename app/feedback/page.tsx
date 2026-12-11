@@ -4,7 +4,7 @@ import FeedbackClient from './FeedbackClient'
 
 export const metadata = completeSeoMetadata({
   title: '意見回饋 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  description: '意見頁可以唔填。要保存請先用 Google 登入，未登入唔會寫入。登入完全免費，唔會解鎖收費內容。保存內容唔記帳戶、電郵或 IP，送出後冇分數。', // i18n-exempt: zh-Hant fixed search metadata
+  description: '意見頁可以唔填。要保存請先用 Google 登入，未登入唔會寫入。登入免費，唔會解鎖收費內容。保存內容唔記帳戶、電郵或 IP，送出後冇分數。', // i18n-exempt: zh-Hant fixed search metadata
 }, '/feedback')
 
 export default function FeedbackPage() {

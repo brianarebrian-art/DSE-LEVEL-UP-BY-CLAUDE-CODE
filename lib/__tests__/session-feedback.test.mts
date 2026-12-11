@@ -58,7 +58,7 @@ test('the card uses the approved wording, says thanks only on { ok: true }, and 
   assert.match(card, /GuestProductWriteNote/)
   assert.match(read('components/GuestProductWriteNote.tsx'), /href="\/sign-in"/)
   assert.match(read('components/GuestProductWriteNote.tsx'), /未有保存/)
-  assert.match(read('components/GuestProductWriteNote.tsx'), /仍然完全免費/)
+  assert.match(read('components/GuestProductWriteNote.tsx'), /基本功能免費，冇廣告/)
   assert.match(read('components/GuestProductWriteNote.tsx'), /唔係付費牆/)
   assert.match(card, /res\.ok && data\?\.ok === true \? 'sent' : 'failed'/)
   assert.match(card, /body: JSON\.stringify\(\{ subject: subjectId, question, answer, locale: en \? 'en' : 'zh' \}\)/)

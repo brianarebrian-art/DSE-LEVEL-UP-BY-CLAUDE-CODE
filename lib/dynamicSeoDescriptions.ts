@@ -115,7 +115,7 @@ export function cantoneseSeoDescription({ title, why, phraseCount, wordCount }: 
 }
 
 const QUESTION_DESCRIPTION_SENTENCES = [
-  '登入之後仍然完全免費，沒有廣告，也沒有要付費先解鎖的內容。',
+  '登入之後基本功能仍然免費，沒有廣告，也沒有要付費先解鎖的內容。',
   '未登入時可以先完成一節練習，進度留在這部裝置。',
   '題目用來核對概念和解題步驟，應配合課本和教師指引。',
   '本站與香港考試及評核局沒有從屬關係。',

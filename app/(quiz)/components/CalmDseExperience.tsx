@@ -62,7 +62,7 @@ export default function CalmDseExperience() {
               {tr('唔使死背，', 'No rote learning. ')}<span className="text-[#4A656C]">{tr('一樣 Level Up。', 'Still level up.')}</span>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-pretty text-base text-[#6C6A65] sm:mt-6 sm:text-lg">
-              {tr('15 分鐘重判斷・睇清出題邏輯', '15 minutes of thoughtful practice')} · {publishedSubjects} {tr('科有練習', 'subjects with practice')} · {counts === null ? '—' : counts.total.toLocaleString('en-US')} {tr('條已上線題目・永久免費零廣告', 'published questions · Free, no ads')}
+              {tr('15 分鐘重判斷・睇清出題邏輯', '15 minutes of thoughtful practice')} · {publishedSubjects} {tr('科有練習', 'subjects with practice')} · {counts === null ? '—' : counts.total.toLocaleString('en-US')} {tr('條已上線題目・基本功能免費，冇廣告', 'published questions · Core features free, no ads')}
             </p>
           </div>
           <section aria-labelledby="display-settings-heading" className="mx-auto w-full max-w-3xl rounded-3xl border border-[#E8E2D8] bg-[#FFFEFB] p-5 text-left shadow-[0_8px_32px_rgba(0,0,0,0.04)] sm:p-6">

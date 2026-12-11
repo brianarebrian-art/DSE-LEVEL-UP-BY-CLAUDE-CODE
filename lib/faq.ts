@@ -20,9 +20,9 @@ export interface FaqItem { q: string; a: string }
 // The full list of 20 questions is in content/community/faq.md; these 8 are on the site.
 export const ABOUT_FAQS: FaqEntry[] = [
   {
-    qZh: '呢個平台真係完全免費？', qEn: 'Is this platform really free?',
-    aZh: '係。核心刷題功能永久免費，無會員制、無隱藏收費。我哋行喺免費雲端方案上，營運成本極低。',
-    aEn: 'Yes. The core practice features are free forever — no membership, no hidden fees. We run on free-tier cloud infrastructure.',
+    qZh: '呢個平台真係免費？', qEn: 'Is this platform really free?',
+    aZh: '係，基本功能免費，冇廣告、無隱藏收費。未登入可以先做 1 節 10 題練習，登入後繼續做；登入唔會解鎖收費內容。',
+    aEn: 'Yes. The core features are free, with no ads and no hidden fees. Without signing in you can do one set of 10 questions; sign in to keep practising — signing in unlocks no paid content.',
   },
   {
     qZh: '題目係咪抄歷屆試題？', qEn: 'Are the questions copied from past papers?',
@@ -100,8 +100,8 @@ export function subjectFaq(
     {
       q: en ? 'Is it free? Do I need an account?' : '使唔使錢？要唔要登入？',
       a: en
-        ? 'Everything is free, with no paid tier, and you can practise without signing in. Signing in with Google only syncs your progress to your other devices; it unlocks nothing extra.'
-        : '全部免費，冇付費層，唔使登入都做得。用 Google 登入只係將進度同步去你其他裝置，唔會解鎖額外功能。',
+        ? 'Core features are free, with no ads. You can practise one set of 10 questions without signing in; sign in with Google to keep practising and sync your progress to your other devices. Signing in unlocks no paid content.'
+        : '基本功能免費，冇廣告。唔登入可以先做 1 節 10 題練習；用 Google 登入可以繼續做題，進度亦會同步去你其他裝置。登入唔會解鎖收費內容。',
     },
   ]
 }

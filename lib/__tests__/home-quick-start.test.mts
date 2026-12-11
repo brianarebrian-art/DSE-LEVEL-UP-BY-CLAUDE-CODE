@@ -59,8 +59,8 @@ test('the first practice set stays open; a later set asks for Google, not paymen
 
   const guest = read('components/GuestSessionGate.tsx')
   assert.match(guest, /signInWithGoogle/)
-  assert.match(guest, /仍然完全免費/)
-  assert.match(guest, /Still 100% free/)
+  assert.match(guest, /基本功能免費，冇廣告/)
+  assert.match(guest, /Basic features are free with no ads/)
   assert.doesNotMatch(guest, /paywall|checkout|stripe|付款|收費|subscription/i)
 
   // Quick start and the bedtime reminder must not grow a second sign-in stack.

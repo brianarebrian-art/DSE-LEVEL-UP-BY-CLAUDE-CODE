@@ -1,4 +1,4 @@
-// The platform stays 100% free — no paid tiers, ads, or unlock walls.
+// Core features are free, with no ads or unlock walls.
 // Google sign-in syncs progress and (from 2026-11-20) is required after one
 // free unsigned practice set, solely to keep Vercel Fluid Active CPU inside
 // the §5 hosting budget. Signed-in practice has no question cap.

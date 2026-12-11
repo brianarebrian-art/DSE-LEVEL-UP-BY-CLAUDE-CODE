@@ -478,7 +478,7 @@ export default function DashboardPageClient() {
               </div>
  </div>
  <span className="inline-flex items-center gap-1.5 text-xs text-accent bg-surface-sunken border border-accent/20 px-3 py-1.5 rounded-full">
- <Coins size={13} /> {en ? '100% free · no tutoring fees' : '完全免費 · 慳返補習費'}
+ <Coins size={13} /> {en ? 'Core features free · no tutoring fees' : '基本功能免費 · 慳返補習費'}
             </span>
  </div>
 

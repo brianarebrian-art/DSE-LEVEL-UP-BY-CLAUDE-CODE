@@ -505,8 +505,8 @@ export default function ResultPageClient() {
               <nav aria-label={en ? 'Next steps' : '下一步'} className="no-print space-y-3">
                 <p className="text-sm leading-relaxed text-ink-muted">
                   {en
-                    ? 'Sign in with Google to open another practice set. It stays free.'
-                    : '登入 Google 後即可再開一節練習，仍然完全免費。'}
+                    ? 'Sign in with Google to open another practice set. Core features stay free, with no ads.'
+                    : '登入 Google 後即可再開一節練習，基本功能免費，冇廣告。'}
                 </p>
                 <button
                   type="button"
