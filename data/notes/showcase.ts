@@ -15,6 +15,8 @@ import { BATCH3_CHINESE_LITERATURE } from './batch3-chinese-literature'
 import { BATCH3_ENGLISH_LITERATURE } from './batch3-english-literature'
 import { BATCH3_ETHICS } from './batch3-ethics'
 import { BATCH3_THS } from './batch3-ths'
+import { BATCH3_HEALTH } from './batch3-health'
+import { BATCH3_PE } from './batch3-pe'
 
 /**
  * 知識凝結升級筆記（模板 v2 標準，內容原創）。
@@ -43,4 +45,6 @@ export const SHOWCASE_NOTES: Record<string, Record<string, StudyNote>> = mergeNo
   BATCH3_ENGLISH_LITERATURE,
   BATCH3_ETHICS,
   BATCH3_THS,
+  BATCH3_HEALTH,
+  BATCH3_PE,
 )
