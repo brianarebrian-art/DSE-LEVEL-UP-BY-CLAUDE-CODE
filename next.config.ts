@@ -40,8 +40,8 @@ const nextConfig: NextConfig = {
     // SENSEI 知識卡草稿一併 include —— 唔加嘅話 Vercel 上 /admin 只會見到
     // 題目批次，卡片隊列會靜靜地空白（本地開發正常，所以最易走漏）。
     '/admin': ['./scripts/qbank/drafts/*.json', './data/sensei/*/drafts/*.json'],
-    // Preview page statically imports the draft JSON. Trace it so the preview build keeps the file.
-    '/dev/loop-week58': ['./data/loop-engineering/week58-drafts.json'],
+    // Stage 2 (2026-12-11): /dev/* preview pages removed; their tracing
+    // include went with them.
   },
   // RFC 9116 §3: the canonical file lives under /.well-known/; the legacy top-level path may
   // redirect to it. Without this, scanners that only try /security.txt get a 404 (audit #7).
@@ -71,6 +71,23 @@ const nextConfig: NextConfig = {
       { source: '/sign_in', destination: '/sign-in', permanent: false },
       { source: '/signup', destination: '/sign-up', permanent: false },
       { source: '/sign_up', destination: '/sign-up', permanent: false },
+      // Stage 2 removal group (feature-debate ruling 2026-12-11): dev/demo
+      // leftovers and unimplemented /ai guide pages leave production.
+      // Permanent, same as /off-syllabus above, so old links stop serving them.
+      { source: '/dev', destination: '/', permanent: true },
+      { source: '/dev/:path*', destination: '/', permanent: true },
+      { source: '/calm-demo', destination: '/relax', permanent: true },
+      { source: '/sentry-example-page', destination: '/', permanent: true },
+      // /ai/* were guides to unimplemented features. Send each to the real
+      // retained equivalent; no personalised study plan is offered, so
+      // study-plan goes to the subject catalogue, not a plan.
+      { source: '/ai/study-plan', destination: '/subjects', permanent: true },
+      { source: '/ai/practice-generator', destination: '/practice', permanent: true },
+      { source: '/ai/past-paper-explainer', destination: '/practice', permanent: true },
+      { source: '/ai', destination: '/practice', permanent: true },
+      { source: '/ai/:path*', destination: '/practice', permanent: true },
+      // /predictor stays until its performance sections merge into
+      // /dashboard (stage 3); redirecting now would hide live data.
     ]
   },
   async headers() {
