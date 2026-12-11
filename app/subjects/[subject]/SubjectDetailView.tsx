@@ -247,13 +247,13 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             （components/__tests__/route-states.test.mts 鎖住），唔應該為咗新 feature 推翻。 */}
         {['chinese', 'english', 'math', 'economics'].includes(meta.id) && (
           <Link
-            href="/sensei"
+            href="/notes#concept-search"
             className="group bg-accent/[0.06] hover:bg-accent/[0.10] border border-accent/25 hover:border-accent/40 rounded-2xl p-5 mb-10 flex items-center justify-between gap-4 transition-colors"
           >
  <div className="flex items-center gap-3">
  <Sparkles size={20} className="text-accent shrink-0" />
  <div>
- <div className="font-medium text-ink">{en ? 'Knowledge cards · SENSEI' : '知識卡・SENSEI'}</div>
+ <div className="font-medium text-ink">{en ? 'Look up a concept in the notes' : '喺筆記查概念'}</div>
  <p className="text-xs text-ink-muted mt-0.5">
                   {en
                     ? 'Ask about a concept and read a knowledge card a named person has checked. Nothing is generated — if there is no card, it says so.'

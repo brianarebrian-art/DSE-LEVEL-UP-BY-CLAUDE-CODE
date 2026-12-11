@@ -90,7 +90,7 @@ export default function CapsuleClient() {
  const opened = list.filter((c) => !isSealed(c, now))
 
  return (
- <div className="mx-auto max-w-2xl px-4 py-10">
+ <div className="mx-auto max-w-2xl px-4 pb-10 pt-2">
  <header className="mb-6">
  <h1 className="text-2xl font-medium text-ink">{en ? 'Time capsule' : '時間囊'}</h1>
  <p className="mt-2 text-sm leading-relaxed text-ink-muted">

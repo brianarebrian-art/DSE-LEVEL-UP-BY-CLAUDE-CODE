@@ -1,6 +1,7 @@
 import { PageBreadcrumb } from '@/components/Seo/SeoNavigation'
 import { completeSeoMetadata } from '@/lib/seo'
 import NotesOverview from './NotesOverview'
+import KnowledgeCardSearch from '@/components/KnowledgeCardSearch'
 
 // 知識凝結（CONDENSE）總覽。內容 100% 由真題庫 + 你自己嘅 localStorage 聚合，
 // 冇 AI 摘要、冇生成內容（見 lib/notes/notes.ts 檔頭）。
@@ -18,6 +19,12 @@ export default function NotesPage() {
         <h1>學科筆記 · Subject revision notes{/* i18n-exempt: server component 無 locale hook */}</h1>
         <p>按學科與課題瀏覽題庫既有解析和常見陷阱；個人練習紀錄只會在你的裝置上顯示。{/* i18n-exempt: server component 無 locale hook */}</p>
       </header>
+      {/* 查概念（前 SENSEI 知識卡，階段 3 併入）：頁頭下方直接嵌搜尋組件，
+          唔係一張連去舊頁嘅卡。科目頁四科入口連去 /notes#concept-search；
+          scroll-mt 俾頂欄留位，錨點唔好俾頂欄遮住標題。 */}
+      <section id="concept-search" className="mx-auto max-w-4xl scroll-mt-24 px-4 pt-8">
+        <KnowledgeCardSearch />
+      </section>
       <NotesOverview />
     </div>
   )
