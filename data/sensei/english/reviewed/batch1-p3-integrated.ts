@@ -19,6 +19,9 @@ export const englishBatch1P3IntegratedCards: KnowledgeCard[] = [
     "example": "來源寫 \"The scheme was suspended owing to insufficient funding\"，任務是寫給同學的通告，抄原句便與收件人不符；改寫為 \"The scheme has stopped for now because there isn't enough money\" 才切合。",
     "examTechnique": "讀完來源後蓋住原文，用自己的話寫一次要點，再回頭核對事實有沒有走樣。蓋住這一步是關鍵。",
     "commonTrap": "只把原句的個別字換成同義詞，句子結構原封不動。結構不變等於思路未經處理，讀起來仍是搬字過紙。",
+    "conceptEn": "Integrated tasks require you to transform source material into content that serves a new task. Copying sentences from the source unchanged demonstrates transcription, not understanding and transformation.",
+    "exampleEn": "If the source says \"The scheme was suspended owing to insufficient funding\" and the task is a notice for fellow students, copying the original sentence does not suit the audience; rewriting it as \"The scheme has stopped for now because there isn't enough money\" does.",
+    "examTechniqueEn": "After reading the source, cover it up and write the key points in your own words, then go back and check that the facts have not been distorted. Covering the source is the crucial step.",
     "keywords": [
       "copying",
       "paraphrase",
@@ -212,6 +215,9 @@ export const englishBatch1P3IntegratedCards: KnowledgeCard[] = [
     "example": "\"Attendance fell sharply between March and May, then levelled off.\" 一句之內同時交代方向、幅度與時段。",
     "examTechnique": "先挑出最值得說的兩三個特徵（最高點、最低點、轉折點），逐個用完整句子寫出，不要逐個數據複述。",
     "commonTrap": "把圖表上的每一個數字都讀出來。這樣既用盡篇幅，又沒有指出趨勢，而趨勢才是描述數據的目的。",
+    "conceptEn": "Describing data requires distinguishing direction (rise / fall), degree (sharply / slightly) and time (between 2019 and 2021). A description is accurate only when all three are present.",
+    "exampleEn": "\"Attendance fell sharply between March and May, then levelled off.\" This single sentence gives the direction, the degree and the period all at once.",
+    "examTechniqueEn": "First pick out the two or three features most worth mentioning (the highest point, the lowest point and the turning point), and write each one in a complete sentence; do not recount every figure.",
     "keywords": [
       "data description",
       "trends",
