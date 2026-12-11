@@ -23,6 +23,7 @@ import { BATCH3_MUSIC } from './batch3-music'
 import { BATCH3_ICT } from './batch3-ict'
 import { BATCH3_TECHNOLOGY_LIVING } from './batch3-technology-living'
 import { BATCH4_ECONOMICS } from './batch4-economics'
+import { BATCH4_BAFS } from './batch4-bafs'
 
 /**
  * 知識凝結升級筆記（模板 v2 標準，內容原創）。
@@ -59,4 +60,5 @@ export const SHOWCASE_NOTES: Record<string, Record<string, StudyNote>> = mergeNo
   BATCH3_ICT,
   BATCH3_TECHNOLOGY_LIVING,
   BATCH4_ECONOMICS,
+  BATCH4_BAFS,
 )
