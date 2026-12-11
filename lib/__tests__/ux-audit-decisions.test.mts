@@ -97,9 +97,17 @@ test('B1: the dashboard shows a full rest page on a rest day, before any task or
 test('C1: both bank loads have a catch that leads to an error screen', () => {
   const gate = read('app/practice/PracticeGate.tsx')
   assert.match(gate, /kind = long \? 'written' : 'mc'/)
-  assert.match(gate, /\/api\/practice\/catalog\?subject=/)
-  assert.match(gate, /\.catch\(fail\)/)
-  assert.match(gate, /if \(loadFailed\) return <BankLoadError subjectId=\{subjectId\} \/>/)
+  // Catalog query is built with URLSearchParams (subject/kind/size/exclude),
+  // not a hand-written query string.
+  assert.match(gate, /params\.set\('subject', subjectId\)/)
+  assert.match(gate, /params\.set\('kind', kind\)/)
+  assert.match(gate, /fetch\(`\/api\/practice\/catalog\?\$\{params\.toString\(\)\}`\)/)
+  // Every failure path lands on the error screen, never an endless skeleton:
+  // 404 (bank not ready), 429 (rate limited) and network/other errors.
+  assert.match(gate, /res\.status === 404[\s\S]*?setLoadError\('empty'\)/)
+  assert.match(gate, /res\.status === 429[\s\S]*?setLoadError\('rate_limited'\)/)
+  assert.match(gate, /\.catch\(\(\) => \{\s*if \(alive\) setLoadError\('network'\)/)
+  assert.match(gate, /if \(loadError\) return <BankLoadError subjectId=\{subjectId\} reason=\{loadError\} \/>/)
   assert.match(gate, /呢科未存喺部機/)
 })
 
