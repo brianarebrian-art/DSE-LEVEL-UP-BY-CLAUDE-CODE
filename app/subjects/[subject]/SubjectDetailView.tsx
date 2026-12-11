@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, ChevronDown, PenLine, BookOpenCheck, FileText, Search, Sparkles } from 'lucide-react'
+import { ChevronDown, PenLine, BookOpenCheck, FileText, Search, Sparkles } from 'lucide-react'
 import { getActiveSubjects, type SubjectMeta } from '@/data/subjects'
 import { useMemo } from 'react'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
@@ -102,7 +102,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
           href={`/practice?subject=${meta.id}`}
           className={`shrink-0 inline-flex min-h-12 items-center gap-2 font-medium px-6 py-3 rounded-xl transition-[colors,transform] duration-100 active:scale-[0.97] ${examHasMC ? 'bg-accent-strong hover:bg-accent-hover text-on-accent' : 'bg-surface-raised hover:bg-surface-sunken border border-line-strong text-ink-soft'}`}
         >
-          {examHasMC ? sd.startNow : (en ? 'Start concept warm-up' : '開始概念溫習')} <ArrowRight size={16} />
+          {examHasMC ? sd.startNow : (en ? 'Start concept warm-up' : '開始概念溫習')}
  </Link>
  )}
  </div>
@@ -154,12 +154,6 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  </p>
  </div>
  </div>
- <ArrowRight
-        size={16}
-        className={`shrink-0 group-hover:translate-x-0.5 transition-transform ${
- (writtenCount !== null && writtenCount > 0) ? 'text-accent' : 'text-ink-muted'
- }`}
- />
  </Link>
  </>
  )
@@ -182,7 +176,6 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
 
         {/* Header */}
         <div className="mb-10">
- <p className="mb-2 text-sm font-medium uppercase tracking-wide text-ink-muted">{short}</p>
  <h1 className="text-3xl sm:text-4xl font-medium mb-3 text-ink">
             {name}
           </h1>
@@ -216,7 +209,6 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
                 </p>
  </div>
  </div>
- <ArrowRight size={16} className="text-violet shrink-0 group-hover:translate-x-0.5 transition-transform" />
  </Link>
         )}
 
@@ -237,7 +229,6 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
                 </p>
  </div>
  </div>
- <ArrowRight size={16} className="text-violet shrink-0 group-hover:translate-x-0.5 transition-transform" />
  </Link>
         )}
 
@@ -261,7 +252,6 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
                 </p>
  </div>
  </div>
- <ArrowRight size={16} className="text-accent shrink-0 group-hover:translate-x-0.5 transition-transform" />
  </Link>
         )}
 
@@ -282,7 +272,6 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
                 </p>
  </div>
  </div>
- <ArrowRight size={16} className="text-gold shrink-0 group-hover:translate-x-0.5 transition-transform" />
  </Link>
         )}
 
@@ -298,24 +287,13 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  <ChevronDown size={18} aria-hidden className="shrink-0 text-ink-muted transition-transform group-open:rotate-180" />
  </summary>
  <div className="px-5 pb-5">
- <div className="flex flex-wrap gap-2">
-              {typeCounts === null && <p className="sr-only" role="status">{en ? 'Loading question counts…' : '正在載入題數…'}</p>}
-              {typeCounts !== null && ([
-                ['mc', en ? 'Multiple-choice' : '選擇題', typeCounts.mc],
-                ['text', en ? 'Short answer' : '短答題', typeCounts.text],
-                ['long', en ? 'Long questions' : '長題', typeCounts.long],
-              ] as const).map(([k, label, n]) => (
- <span
-                  key={k}
-                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-sm ${n > 0 ? 'border-line-strong text-ink' : 'border-line text-ink-muted opacity-60'}`}
-                >
-                  {label} <span className="tabular-nums">{n}</span>
-                  {k === 'mc' && !examHasMC && n > 0 && (
- <span className="text-xs text-ink-muted">{en ? '· revision only' : '· 僅供溫習'}</span>
- )}
- </span>
- ))}
- </div>
+ {typeCounts === null
+              ? <p className="sr-only" role="status">{en ? 'Loading question counts…' : '正在載入題數…'}</p>
+              : <p className="text-sm text-ink-soft">
+                  {en
+                    ? `Multiple-choice ${typeCounts.mc} · Short answer ${typeCounts.text} · Long questions ${typeCounts.long}${!examHasMC && typeCounts.mc > 0 ? ' (multiple-choice for revision only)' : ''}`
+                    : `選擇題 ${typeCounts.mc} · 短答題 ${typeCounts.text} · 長題 ${typeCounts.long}${!examHasMC && typeCounts.mc > 0 ? '（選擇題僅供溫習）' : ''}`}
+                </p>}
  {inventory !== null && <p className="mt-3 text-sm text-ink-muted">{en ? `Foundation ${inventory.easy} · standard ${inventory.medium} · stretch ${inventory.hard}` : `補底 ${inventory.easy} · 普通 ${inventory.medium} · 拔尖 ${inventory.hard}`}</p>}
  <ul className="mt-4 divide-y divide-line text-sm">
               {structure.sections.map((sec, i) => {
@@ -330,11 +308,8 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
                     </span>
  <span className="min-w-0 flex-1 text-ink">
                       {sec.kinds.map((k) => QUESTION_KIND_LABELS[k][en ? 'en' : 'zh']).join(en ? ', ' : '、')}
-                      {sec.elective && (
-                        <span className="ml-2 rounded-full bg-surface-sunken px-2 py-0.5 text-xs text-ink-muted">{en ? 'elective' : '選修'}</span>
-                      )}
                       {strandName && (
-                        <span className="ml-2 rounded-full bg-surface-sunken px-2 py-0.5 text-xs text-ink-muted">
+                        <span className="ml-2 text-xs text-ink-muted">
                           {en ? strandName.en : strandName.zh ?? strandName.en}
                         </span>
  )}
@@ -382,7 +357,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             2026-08-27 之前呢度一律 `mcCount > 0`，於是一個【淨係有書寫題】嘅課題
             會完全冇入口 —— 中文科四個寫作課題入庫 46 條之後即時發生：
             四個課題各 10 條，練習頁 URL 亦服務得到，但科目頁一個都撳唔到。 */}
-        <div className="grid sm:grid-cols-2 gap-3 mb-12">
+        <div className="mb-12 divide-y divide-line border-y border-line">
           {inventory === null && <p className="sr-only" role="status">{en ? 'Loading topics…' : '正在載入課題…'}</p>}
           {topics.filter((t) => (t.mcCount ?? t.count) > 0 || (t.writtenCount ?? 0) > 0).map((topic) => {
             const mc = topic.mcCount ?? topic.count
@@ -392,17 +367,14 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  <Link
               key={topic.id}
               href={`/practice?subject=${meta.id}&topic=${topic.id}${writtenOnly ? '&mode=long' : ''}`}
-              className="group bg-surface-raised hover:bg-surface-sunken border border-line hover:border-accent/40 rounded-xl p-5 transition-colors flex items-center justify-between active:scale-[0.99]"
+              className="group flex min-h-12 items-center justify-between gap-4 px-1 py-3 transition-colors hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
  <div className="flex items-center gap-4">
- <div className="w-9 h-9 shrink-0 rounded-lg bg-surface-sunken border border-line flex items-center justify-center text-xs font-medium text-ink-muted" aria-hidden>
-                  {(en ? (topic.en ?? topic.zh) : topic.zh).slice(0, 1)}
-                </div>
  <div>
  <div className="font-medium mb-0.5 text-ink flex items-center gap-2">
  <span>{en ? (topic.en ?? topic.zh) : topic.zh}</span>
                     {writtenOnly && (
-                      <span className="text-[10px] font-normal px-1.5 py-0.5 rounded border border-gold/40 text-gold shrink-0">
+                      <span className="text-xs font-normal text-ink-muted shrink-0">
                         {sd.topicWrittenBadge}
                       </span>
  )}
@@ -419,14 +391,6 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  )}
  </div>
  </div>
- <svg
-                className="w-4 h-4 text-ink-muted group-hover:text-accent transition-colors"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
- <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
- </svg>
  </Link>
  )
  })}
@@ -459,7 +423,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             href="/subjects"
             className="shrink-0 min-h-11 text-sm text-accent hover:text-accent-strong flex items-center gap-1"
           >
-            {sd.crossAll} <ArrowRight size={14} />
+            {sd.crossAll}
  </Link>
  </div>
  </div>

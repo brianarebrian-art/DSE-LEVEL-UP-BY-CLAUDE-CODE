@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { BookOpenCheck, CheckCircle, Lightbulb, Brain } from 'lucide-react'
+import { CheckCircle, Lightbulb, Brain } from 'lucide-react'
 import { readingPassages } from '@/data/reading'
 import { useLocale } from '@/lib/i18n'
 
@@ -91,9 +91,7 @@ export default function ReadingClient() {
  <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="mb-8">
- <div className="inline-flex items-center gap-2 text-xs text-violet bg-surface-sunken border border-violet/25 px-3 py-1 rounded-full mb-3">
- <BookOpenCheck size={13} /> {tr('英文卷一・閱讀理解', 'English Paper 1 · Reading')}
-          </div>
+ <p className="text-sm text-ink-muted mb-2">{tr('英文卷一・閱讀理解', 'English Paper 1 · Reading')}</p>
  <h1 className="text-2xl sm:text-3xl font-medium text-ink mb-2">
             {tr('原創平行對齊閱讀篇章', 'Original Parallel Reading Passages')}
           </h1>
@@ -113,14 +111,9 @@ export default function ReadingClient() {
           {readingPassages.map((p) => (
  <article key={p.id} className="bg-surface-raised border border-line rounded-2xl p-6 sm:p-8">
               {/* Passage meta */}
-              <div className="flex items-center gap-2 flex-wrap mb-3">
- <span className="text-[11px] font-medium text-gold bg-surface-sunken border border-gold/25 px-2.5 py-0.5 rounded-full">
-                  {tr(p.partZh, p.part)}
-                </span>
-                <span className="text-[11px] font-medium text-violet bg-surface-sunken border border-violet/25 px-2.5 py-0.5 rounded-full">
-                  {tr(p.skillZh, p.skill)}
-                </span>
- </div>
+              <p className="text-sm text-ink-muted mb-3">
+                {tr(p.partZh, p.part)} · {tr(p.skillZh, p.skill)}
+              </p>
  <h2 className="text-xl font-medium text-ink mb-4">{p.title}</h2>
 
               {/* Passage body */}

@@ -1,6 +1,6 @@
 'use client'
 
-import { Camera, ShieldAlert, Users } from 'lucide-react'
+import { Camera, ShieldAlert } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
 import SpotIcon, { type SpotIconName } from '@/src/components/ui/SpotIcon'
@@ -46,10 +46,7 @@ export default function GroupCommunity() {
     <div>
  <BackButton />
  <div className="mt-4 mb-4 text-center">
-          <h1 className="text-2xl font-bold text-ink inline-flex items-center justify-center gap-2">
-            <Users size={22} className="text-subj-rose" aria-hidden />
-            {en ? 'Squad HQ' : '戰友集結區'}
-          </h1>
+          <h1 className="text-2xl font-medium text-ink">{en ? 'Squad HQ' : '戰友集結區'}</h1>
  <p className="text-sm text-ink-muted mt-1">{en ? "You're not alone. Come team up — don't grind solo." : '你唔係一個人。入嚟組隊，唔單打獨鬥。'}</p>
  </div>
 
@@ -62,15 +59,7 @@ export default function GroupCommunity() {
       {/* 公會招募令：玻璃擬態 + 霓虹邊框發光，hover 上浮 + 發光增強 */}
       <div className="rounded-xl bg-surface-sunken border border-line p-5 mb-4 transition-colors hover:border-line-strong">
  <div className="flex items-center gap-3 mb-4">
- <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center bg-neutral-800 text-white text-xl shrink-0"
-            /* ⚠️ Instagram 官方品牌漸變，刻意寫死 —— 品牌色唔跟我哋嘅主題走，
-               改成莫蘭迪就唔再認得出係 Instagram。呢個唔係漏網之魚。 */
-            style={{ background: 'linear-gradient(135deg, #833AB4, #FD1D1D, #F77737)' }}
-            aria-hidden
-          >
-            <Camera size={22} strokeWidth={1.75} />
-          </div>
+            <Camera size={22} strokeWidth={1.75} className="shrink-0 text-ink-muted" aria-hidden />
  <div>
  <h2 className="text-base font-bold text-ink">{en ? 'DSE LEVEL UP · Shadow Study Room' : IG_GROUP_NAME}</h2>
  <p className="text-xs text-ink-muted">{en ? 'The DSE final stretch · anonymous group study' : 'DSE 最後戰線 · 匿名組隊溫書'}</p>
@@ -84,13 +73,7 @@ export default function GroupCommunity() {
             : '一個冇壓力嘅空間。你可以問 Econ 點解，可以呻中文範文太難，可以純粹講「今日好攰」。同路人罩住你，唔單打獨鬥。'}
         </p>
 
- <div className="flex flex-wrap gap-2 mb-4">
-          {TAGS.map((tag) => (
- <span key={tag.zh} className="px-3 py-1.5 rounded-full text-xs border border-subj-rose/40 bg-surface-sunken text-subj-rose">
-              {en ? tag.en : tag.zh}
-            </span>
- ))}
- </div>
+ <p className="mb-4 text-sm text-ink-muted">{TAGS.map((tag) => (en ? tag.en : tag.zh)).join(' · ')}</p>
 
         {/* 關於管理員 — 學生自發，唔係官方（法律免責內容，NON-NEGOTIABLE，中文原文不變）。
             2026-08-20：由頁底搬到【CTA 上面】，令學生喺撳走之前一定睇得到。 */}
@@ -129,27 +112,21 @@ export default function GroupCommunity() {
           }
           className="block w-full text-center min-h-11 py-3 rounded-[10px] bg-accent-strong text-on-accent font-bold text-sm transition-all active:scale-[0.98] hover:bg-accent-hover"
         >
-          {en ? 'Team up now →' : '立即組隊 →'}
+          {en ? 'Team up now' : '立即組隊'}
         </ExternalLinkGate>
  </div>
 
-      {/* 功能一覽：Bento Box 網格，每張獨立霓虹色 icon + hover 動畫 */}
-      <div className="grid grid-cols-2 gap-3 mb-4">
+      {/* 功能一覽：列表行，icon 直接放，唔用圓角方塊容器同發光。 */}
+      <div className="mb-4 divide-y divide-line border-y border-line">
         {IG_FEATURES.map((f) => (
- <div
-            key={f.titleZh}
-            className="rounded-xl bg-surface-raised border border-line p-4 transition-colors"
-            style={{ ['--glow' as string]: f.color }}
-          >
-            <div
-              className="w-9 h-9 rounded-lg flex items-center justify-center mb-2"
-              style={{ background: `${f.color}1f`, boxShadow: `0 0 12px ${f.color}33`, color: f.color }}
-              aria-hidden
-            >
+ <div key={f.titleZh} className="flex items-start gap-3 py-3">
+            <span className="mt-0.5 shrink-0" style={{ color: f.color }} aria-hidden>
               <SpotIcon name={f.icon} size={20} />
+            </span>
+            <div>
+              <div className="text-sm font-medium text-ink">{en ? f.titleEn : f.titleZh}</div>
+              <div className="text-xs text-ink-muted mt-0.5">{en ? f.descEn : f.descZh}</div>
             </div>
- <div className="text-sm font-medium text-ink">{en ? f.titleEn : f.titleZh}</div>
- <div className="text-xs text-ink-muted mt-0.5">{en ? f.descEn : f.descZh}</div>
  </div>
  ))}
  </div>

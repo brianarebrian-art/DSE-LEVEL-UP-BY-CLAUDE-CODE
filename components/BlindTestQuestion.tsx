@@ -85,13 +85,11 @@ export default function BlindTestQuestion() {
  const reveal = () => setRevealed(true)
 
  return (
- <div className="bg-paper border border-paper-warn/40 rounded-2xl p-5 sm:p-6 shadow-lg">
+ <div className="bg-paper border border-paper-warn/40 rounded-2xl p-5 sm:p-6">
       {/* Header */}
-      <div className="flex items-center justify-between mb-4">
- <span className="text-paper-warn font-extrabold tracking-wide text-sm uppercase">{tr('盲測黑題', 'Blind Test')}</span>
-        {/* 2026-10-04（審計 #9，創辦人回覆 11a）：講明係示範，唔係練習題。 */}
-        <span className="rounded-full border border-paper-ink/20 px-2 py-0.5 text-xs text-paper-muted">{tr('示範題，唔計分', 'Demo — not scored')}</span>
- </div>
+      {/* 標題由首頁 h2「試一題盲測」承載，呢度唔再重複出名。
+          2026-10-04（審計 #9，創辦人回覆 11a）：講明係示範，唔係練習題。 */}
+      <p className="mb-4 text-xs text-paper-muted">{tr('示範題，唔計分', 'Demo — not scored')}</p>
 
       {/* Figure — two tangents from an external point P to a circle.
           Coordinates come from demoTangentGeometry so A and B stay on the circle. */}
@@ -127,13 +125,11 @@ export default function BlindTestQuestion() {
       </p>
 
       {/* Options with the key figures redacted */}
-      <div className="grid grid-cols-2 gap-2 mb-5">
+      <div className="mb-5 divide-y divide-paper-ink/15 border-y border-paper-ink/15">
         {['65', '50', '130', '25'].map((v, i) => (
- <div key={i} className="flex items-center gap-2 border border-paper-ink/20 bg-paper-ink/5 rounded-lg px-3 py-2 text-sm">
- <span className="w-5 h-5 rounded bg-paper-ink/10 text-paper-ink text-xs font-bold flex items-center justify-center">
-              {['A', 'B', 'C', 'D'][i]}
-            </span>
- <Black revealed={revealed} onReveal={reveal} label={tr('顯示被遮蓋嘅數值', 'Reveal the hidden value')}>{v}</Black><span className="text-paper-muted">°</span>
+ <div key={i} className="flex items-center gap-3 py-2.5 text-sm">
+ <span className="w-5 shrink-0 text-paper-muted">{['A', 'B', 'C', 'D'][i]}</span>
+ <span><Black revealed={revealed} onReveal={reveal} label={tr('顯示被遮蓋嘅數值', 'Reveal the hidden value')}>{v}</Black><span className="text-paper-muted">°</span></span>
  </div>
  ))}
  </div>

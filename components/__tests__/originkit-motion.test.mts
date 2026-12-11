@@ -9,10 +9,10 @@
 //   2. 三重降級必須齊全：prefers-reduced-motion／SEN(font-easy)／Light 主題。
 //      SEN 之下裝飾層要【整層隱藏】而唔係調慢 —— 調慢對讀寫障礙同注意力障礙
 //      用戶一樣係干擾源。
-//   3. back／elastic 過衝曲線只准出現喺成就彈窗一處。globals.css 上方
+//   3. back／elastic 過衝曲線全站為零（2026-12-11 階段 6 取消成就彈窗破例）。globals.css 上方
 //      P1-7-R2（Leo 2026-07-16）訂明全站禁止 bounce，pop-in 嘅過衝當時已刻意
-//      剷走；2026-08-22 CEO 拍板保留遊戲化，只為成就彈窗破例，唔可以蔓延。
-//   4. 規格書明寫嘅數值（×5 連擊 5s、焦慮 40s）唔可以靜靜雞飄走。
+//      剷走；成就彈窗曾經破例，2026-12-11 已改回無過衝，唔可以再蔓延。
+//   4. 霓虹粒子場（.particle-bg／particle-drift）已刪除，唔可以靜靜雞加返。
 // ============================================================================
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -62,7 +62,7 @@ test('答錯回饋唔可以比答啱大聲 —— 共用 answer-feedback 時長'
 })
 
 test('三重降級齊全：reduced-motion／SEN／Light 主題', () => {
-  const decorative = ['.particle-bg', '.combo-flame', '.scatter-title', '.achievement-pop']
+  const decorative = ['.combo-flame', '.scatter-title', '.achievement-pop']
 
   // (a) prefers-reduced-motion
   const rmBlock = mediaBodies('@media (prefers-reduced-motion: reduce)').join('\n')
@@ -71,25 +71,24 @@ test('三重降級齊全：reduced-motion／SEN／Light 主題', () => {
     assert.ok(rmBlock.includes(c), `${c} 未納入 prefers-reduced-motion 降級`)
   }
 
-  // (b) SEN（一鍵舒適模式 = html.font-easy）—— 粒子同火焰要 display:none，唔係調慢
+  // (b) SEN（一鍵舒適模式 = html.font-easy）—— 火焰要 display:none，唔係調慢
   assert.match(
     CSS,
-    /html\.font-easy \.particle-bg,\s*\nhtml\.font-easy \.combo-flame \{\s*\n\s*display:\s*none/,
-    'SEN 之下粒子場與連擊火焰必須整層隱藏（display:none），唔可以只係調慢',
+    /html\.font-easy \.combo-flame \{\s*\n\s*display:\s*none/,
+    'SEN 之下連擊火焰必須整層隱藏（display:none），唔可以只係調慢',
   )
 
   // (c) Light 主題唔套用霓虹裝飾層
-  assert.match(CSS, /:root\[data-theme='light'\] \.particle-bg/, 'Light 主題未關掉粒子場')
   assert.match(CSS, /:root\[data-theme='light'\] \.combo-flame/, 'Light 主題未關掉連擊火焰')
 })
 
-test('過衝（back）曲線只准出現喺成就彈窗一處 —— P1-7-R2 全站禁令未被解禁', () => {
+test('過衝（back）曲線全站為零 —— P1-7-R2 全站禁令未被解禁', () => {
   // cubic-bezier 第二個控制點 y > 1 即屬過衝
   const overshoot = [...LIVE.matchAll(/cubic-bezier\(\s*[\d.-]+\s*,\s*([\d.-]+)\s*,/g)]
     .filter((m) => Number(m[1]) > 1)
-  assert.equal(overshoot.length, 1, `過衝曲線只准一條（成就彈窗），實際 ${overshoot.length} 條`)
-  // 而且必須就係 .achievement-pop 用嗰條
-  assert.match(ruleBody('.achievement-pop {'), /cubic-bezier\(0\.34,\s*1\.56,\s*0\.64,\s*1\)/)
+  assert.equal(overshoot.length, 0, `過衝曲線全站應為零條，實際 ${overshoot.length} 條`)
+  // 成就彈窗改為 ≤300ms 無過衝落定（2026-12-11 階段 6）
+  assert.match(ruleBody('.achievement-pop {'), /animation:\s*achievement-pop\s+280ms\s+var\(--ease-spring-settle\)/)
 
   // `linear()` 寫嘅彈簧曲線一樣可以過衝（任何一點 > 1 就係），而上面條
   // regex 只認 cubic-bezier —— 即係話用 linear() 就可以靜靜雞繞過成條禁令。
@@ -103,14 +102,13 @@ test('過衝（back）曲線只准出現喺成就彈窗一處 —— P1-7-R2 全
     springOver.map((x) => `${x.src}… 峰值 ${x.peak}`),
     [],
     'linear() 彈簧曲線過衝 = bounce，同 cubic-bezier 過衝一樣受 P1-7-R2 管轄。' +
-      '要開例請跟 §1.4 成就彈窗嘅做法：創辦人裁決 + 連呢個測試一齊改。',
+      '要開例請先取得創辦人裁決 + 連呢個測試一齊改。',
   )
 })
 
-test('規格書明訂嘅數值唔可以飄走：×5 連擊 5s、焦慮 40s', () => {
-  assert.match(ruleBody('.particle-combo-3 {'), /--particle-speed:\s*5s/, '×5 連擊應為 5s（規格書 §2.1）')
-  assert.match(ruleBody('.particle-calm {'), /--particle-speed:\s*40s/, '焦慮狀態應放慢至 40s（規格書 §2.1）')
-  assert.match(ruleBody('.particle-calm {'), /--particle-alpha:\s*0\.05/, '焦慮狀態透明度應降至 0.05')
+test('霓虹粒子場已刪除 —— 無頁面使用，唔好加返（2026-12-11 階段 6）', () => {
+  assert.ok(!/\.particle-(bg|combo|calm)/.test(LIVE), 'CSS 唔應該再有粒子場 class')
+  assert.ok(!/@keyframes\s+particle-drift/.test(LIVE), 'CSS 唔應該再有 particle-drift 關鍵幀')
 })
 
 test('練習頁真係接上安靜答題回饋 —— 唔可以淨係有 CSS 冇接線（憲章 §4）', () => {

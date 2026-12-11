@@ -959,7 +959,7 @@ html.no-motion .mascot {
    ── 三重降級（次序由外到內）────────────────────────────────────────────
    1. `prefers-reduced-motion: reduce` —— 一切動畫靜止，只保留最終狀態。
    2. `html.font-easy`（＝一鍵舒適模式／SEN）—— 裝飾層【整層隱藏】，
-      唔係調慢。粒子、火焰、散點入場對讀寫障礙同注意力障礙用戶係干擾源。
+      唔係調慢。火焰、散點入場對讀寫障礙同注意力障礙用戶係干擾源。
    3. `[data-theme='light']` —— 霓虹裝飾層不套用。Originkit 係【暗色主題
       嘅表達】，Light 主題（kate-uiux 晨曦圖書館）維持原狀，兩者並存。
 
@@ -972,28 +972,6 @@ html.no-motion .mascot {
    只動 background-position／opacity／transform／box-shadow —— 全部
    GPU 可加速，唔會觸發 layout。嚴禁改 width／height／margin／padding。
    ══════════════════════════════════════════════════════════════════════ */
-
-/* ── §2.1 粒子場（點陣流動）────────────────────────────────────────────
-   用 background-image 畫點陣、動 background-position 造流動感，
-   一個元素、零 DOM 節點。速度用變數控，連擊時由呼叫端覆寫。 */
-.particle-bg {
-  --particle-speed: 20s;
-  --particle-alpha: 0.15;
-  background-image: radial-gradient(circle, rgba(0, 245, 212, var(--particle-alpha)) 1px, transparent 1px);
-  background-size: 24px 24px;
-  animation: particle-drift var(--particle-speed) linear infinite;
-}
-@keyframes particle-drift {
-  from { background-position: 0 0; }
-  to { background-position: 24px 24px; }
-}
-/* 連擊加速（由 ComboFlame 或練習頁掛 class）。規格書 §2.1：×5 連擊 → 5s。 */
-.particle-combo-1 { --particle-speed: 12s; }
-.particle-combo-2 { --particle-speed: 8s; }
-.particle-combo-3 { --particle-speed: 5s; }
-/* 規格書 §6.3「焦慮 40s」：放慢兼調淡。原本由練習頁心情小卡（學生自己標記焦慮）觸發；
-   該卡已於 2026-10-02 刪除，現時冇觸發點。規格書明訂無自動情緒偵測，故不可改由機器觸發。 */
-.particle-calm { --particle-speed: 40s; --particle-alpha: 0.05; }
 
 /* ── §1.2 散點文字劇場 ──────────────────────────────────────────────────
    只可用於標題（hero／升級橫幅／連擊公告／Boss 擊破）。
@@ -1106,9 +1084,9 @@ html.no-motion .mascot {
 
    ⚠️ 原本仲有 bounce（ζ=0.45，過衝 1.202）同 soft（ζ=0.62，過衝 1.083），
       已經剷走。點解：`components/__tests__/originkit-motion.test.mts:77`
-      逐字鎖死【全站只准一條過衝曲線，而且必須就係成就彈窗嗰條】。
+      逐字鎖死【全站過衝曲線為零條】（2026-12-11 階段 6 起，成就彈窗破例取消）。
       憲章 §8.1 雖然 2026-08-22 解禁咗遊戲化，但 P1-7-R2 呢條全站禁令
-      至今只開過一次例（§1.4 成就彈窗，CEO 拍板）。要再開，應該同上次一樣
+      曾開過一次例（§1.4 成就彈窗），2026-12-11 已取消。要再開，應該同上次一樣
       由創辦人裁決，然後連埋測試一齊改 —— 唔係喺實作度靜靜雞繞過去。
 
       （順帶一提：`linear()` 寫嘅彈簧就算過衝，舊版測試都掃唔到，
@@ -1123,15 +1101,13 @@ html.no-motion .mascot {
   --ease-spring-settle: linear(0.0000, 0.0788, 0.2360, 0.4028, 0.5508, 0.6709, 0.7636, 0.8328, 0.8831, 0.9191, 0.9444, 0.9621, 0.9743, 0.9826, 0.9883, 0.9922, 0.9948, 0.9965, 0.9977, 0.9985, 0.9990, 0.9993, 0.9996, 0.9997, 0.9998, 0.9999, 1.0000);
 }
 
-/* ── §1.4 成就彈窗（唯一獲准使用 back 曲線嘅位置）──────────────────────
-   ⚠️ globals.css 上方 P1-7-R2（Leo 2026-07-16）訂明【全站禁止 bounce／
-      elastic】，pop-in 嘅 1.1 過衝當時已刻意剷走。規格書 §1.4 要求成就彈窗
-      用 cubic-bezier(0.34,1.56,0.64,1)，正正就係被禁嗰種過衝曲線。
-      CEO 2026-08-22 拍板保留遊戲化，故此處【只為成就／升級彈窗一處】破例，
-      唔解禁全站；其餘一切過渡仍受 P1-7-R2 管轄。
-      reduced-motion 與 SEN 之下照樣殺掉（見下方降級區）。 */
+/* ── §1.4 成就彈窗 ─────────────────────────────────────────────────────
+   2026-12-11 去 AI 味（階段 6）：取消舊有 600ms back 過衝曲線
+   （cubic-bezier(0.34,1.56,0.64,1)），改為 280ms 臨界阻尼落定，
+   同全站 P1-7-R2「禁止 bounce／elastic」一致，唔再有任何破例。
+   reduced-motion 與 SEN 之下照樣殺掉（見下方降級區）。 */
 .achievement-pop {
-  animation: achievement-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: achievement-pop 280ms var(--ease-spring-settle) both;
 }
 @keyframes achievement-pop {
   from { transform: scale(0.85); opacity: 0; }
@@ -1154,8 +1130,8 @@ html.no-motion .mascot {
    （規格 §7.5 明文禁 Framer Motion；憲章 §5 禁新增套件）。
 
    統一物理感：一律 ease-out 系（cubic-bezier(0.25, 0.1, 0.25, 1)），
-   ⚠️【唔准】加第二條過衝曲線 —— P1-7-R2 全站禁令，
-   originkit-motion.test.mts 只准 .achievement-pop 一條，cubic-bezier
+   ⚠️【唔准】加任何過衝曲線 —— P1-7-R2 全站禁令，
+   originkit-motion.test.mts 鎖死過衝曲線為零條，cubic-bezier
    同 linear() 兩種寫法都守住。下面所有曲線第二個控制點都 ≤ 1。 */
 
 /* 題目轉場：舊題向左滑出、新題由右滑入（規格 §7.3A，400ms）。
@@ -1259,8 +1235,7 @@ html.font-easy .ml-lift:hover {
 
 /* ── 降級 1：Light 主題不套用霓虹裝飾層 ────────────────────────────────
    Originkit 係暗色主題嘅表達；Light（晨曦圖書館）維持原有觀感。
-   互動性組件（轉盤、環）保留，純裝飾層（粒子、火焰）關掉。 */
-:root[data-theme='light'] .particle-bg,
+   互動性組件（轉盤、環）保留，純裝飾層（火焰）關掉。 */
 :root[data-theme='light'] .combo-flame {
   background-image: none;
   box-shadow: none;
@@ -1268,7 +1243,6 @@ html.font-easy .ml-lift:hover {
 }
 
 /* ── 降級 2：SEN／一鍵舒適模式 —— 裝飾層整層隱藏，唔係調慢 ──────────── */
-html.font-easy .particle-bg,
 html.font-easy .combo-flame {
   display: none !important;
 }
@@ -1313,7 +1287,6 @@ html.font-easy .skeleton {
 
 /* ── 降級 3：prefers-reduced-motion —— 一切靜止，保留最終狀態 ────────── */
 @media (prefers-reduced-motion: reduce) {
-  .particle-bg,
   .combo-flame,
   .scatter-title,
   .achievement-pop,
