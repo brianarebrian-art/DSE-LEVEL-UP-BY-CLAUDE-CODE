@@ -130,9 +130,15 @@ export default function HomePage() {
 
           <div className="hero-mascot relative mx-auto flex w-full max-w-sm justify-center md:max-w-none">
             <div className="relative w-full max-w-[320px] sm:max-w-[380px] md:max-w-[440px]">
-              {/* 階段 7：生成主視覺插圖（貓頭鷹書桌），裝飾用 */}
+              {/* 吉祥物主視覺（Ho 提供原圖，去黑底透明底） */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/illustrations/hero-owl.svg" alt="" aria-hidden width={1024} height={683} className="relative w-full rounded-2xl object-cover" />
+              <img
+                src="/illustrations/mascot-owl.svg"
+                alt={en ? 'The DSE Level Up owl mascot in a green hoodie, reading a book' : 'DSE Level Up 吉祥物貓頭鷹著綠色 hoodie 睇書'}
+                width={714}
+                height={581}
+                className="relative w-full"
+              />
             </div>
           </div>
         </div>
