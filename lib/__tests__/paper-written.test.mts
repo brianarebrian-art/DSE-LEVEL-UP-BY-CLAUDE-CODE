@@ -100,7 +100,7 @@ test('balanced 難度唔加段，舊卷號逐字不變', () => {
 })
 
 test('非預設難度加 d 段並可往返，連乙部一齊都得', () => {
-  const spec = { ...BASE, written: 2, diff: 'challenge' }
+  const spec = { ...BASE, written: 2, diff: 'challenge' as const }
   const code = encodePaperCode(spec)
   assert.equal(code, 'math~all~20~k22k~w2~dchallenge')
   assert.deepEqual(decodePaperCode(code), spec)
