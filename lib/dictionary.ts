@@ -16,6 +16,7 @@ const zh = {
     tabPractice: '練習',
     tabProgress: '進度',
     tabSaved: '收藏',
+    tabRelax: '呼吸',
     tabAccount: '帳戶',
     // 漢堡／側欄次要區標題（四格以外：筆記、關於…）
     more: '更多',
@@ -274,7 +275,7 @@ const zh = {
     introWrittenA: '；書寫題（對照參考答案自評）每科 ',
     introWrittenB: ' 至 ',
     introWrittenC: ' 條不等。',
-    introB: '本站未有聆聽、說話、實作同校本評核練習。全部免費，無限次做。',
+    introB: '本站未有聆聽、說話、實作同校本評核練習。基本功能免費，冇廣告；唔登入可以先做 1 節 10 題練習，登入後繼續做。',
     startPractice: '開始練習',
     priorities: {
       P0: { label: '核心必爭', desc: '最多考生、最易改寫、即時批改' },
@@ -466,6 +467,7 @@ const en: typeof zh = {
     tabPractice: 'Practise',
     tabProgress: 'Progress',
     tabSaved: 'Saved',
+    tabRelax: 'Breathe',
     tabAccount: 'Account',
     more: 'More',
   },
@@ -678,7 +680,7 @@ const en: typeof zh = {
     introWrittenA: '; written questions, self-marked against a reference answer, range from ',
     introWrittenB: ' to ',
     introWrittenC: ' per subject. ',
-    introB: 'There is no listening, speaking, practical or school-based assessment practice here. Everything is free and unlimited.',
+    introB: 'There is no listening, speaking, practical or school-based assessment practice here. Basic features are free with no ads; without signing in you can do one set of 10 questions first, then sign in to continue.',
     startPractice: 'Start practice',
     priorities: {
       P0: { label: 'Core must-win', desc: 'Largest entry, easiest to rewrite, instant marking' },

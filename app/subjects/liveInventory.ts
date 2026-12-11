@@ -16,10 +16,50 @@ export function topicInventory(counts: LiveBankCounts | null, subject: string, t
 }
 
 /** Include newly published topic IDs even before a friendly label is added. */
+// 未有目錄標籤嘅即時課題：唔可以將原始 slug（例如 m1_second_derivative）
+// 直接當標籤顯示。先查下面中文對照；冇對照就將 slug 拆成可讀英文詞，
+// 等新課題入目錄（topicCatalog）補正式中文名為止。只改呈現，唔改題庫數據。
+const TOPIC_ZH_FALLBACK: Record<string, string> = {
+  second_derivative: '二階導數',
+  binomial_theorem: '二項式定理',
+  binomial_expansion: '二項式展開',
+  conditional_probability: '條件概率',
+  trapezoidal_rule: '梯形法則',
+  mathematical_induction: '數學歸納法',
+  odd_even_functions: '奇函數與偶函數',
+  exponential_logarithmic_functions: '指數函數與對數函數',
+  derivative_of_a_function: '函數的導數',
+  differentiation_of_a_function: '函數微分',
+  definite_integration: '定積分',
+  vectors_3d: '三維向量',
+}
+
+function fallbackTopicLabel(id: string): TopicLabel {
+  const bare = id.replace(/^m[12]_/, '')
+  const en = bare
+    .split('_')
+    .filter(Boolean)
+    .map((w) => (w === '3d' ? '3-D' : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(' ')
+  return { id, zh: TOPIC_ZH_FALLBACK[bare] ?? en, en, framework: '' }
+}
+
+/** M1／M2 課題唔混入必修數學（反之亦然）：按課題 id 前綴篩走，唔改數據。 */
+function topicBelongsToSubject(subject: string, topicId: string): boolean {
+  if (subject === 'math') return !/^m[12]_/.test(topicId)
+  if (subject === 'm1') return !/^m2_/.test(topicId)
+  if (subject === 'm2') return !/^m1_/.test(topicId)
+  return true
+}
+
 export function liveTopicLabels(labels: readonly TopicLabel[], counts: LiveBankCounts | null, subject: string): TopicLabel[] {
   const known = new Set(labels.map((topic) => topic.id))
   const inventory = subjectInventory(counts, subject)
-  return [...labels, ...Object.keys(inventory?.topics ?? {}).filter((id) => !known.has(id)).map((id) => ({ id, zh: id, en: id, framework: '' }))]
+  const catalogue = labels.filter((topic) => topicBelongsToSubject(subject, topic.id))
+  const live = Object.keys(inventory?.topics ?? {})
+    .filter((id) => !known.has(id) && topicBelongsToSubject(subject, id))
+    .map(fallbackTopicLabel)
+  return [...catalogue, ...live]
 }
 
 export function inventoryTopics(labels: readonly TopicLabel[], counts: LiveBankCounts | null, subject: string): Topic[] | null {

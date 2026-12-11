@@ -21,10 +21,11 @@ export default function RelaxLayout({ children }: { children: ReactNode }) {
         {/* 一鍵離開（SEN 要求：任何頁面一 click 返 Dashboard） */}
         <ExitBar />
 
-        {children}
-
-        {/* Sarah 嘅得獎方案：緊急熱線橫幅 — /relax/** 每一頁都必須出現 */}
+        {/* 緊急熱線橫幅 — /relax/** 每一頁都必須出現，而且要喺內容之前、
+            第一屏見到，唔俾任何卡片／圖案遮住（2026-12-11 審計）。 */}
         <EmergencyBanner />
+
+        {children}
  </div>
  </div>
   )

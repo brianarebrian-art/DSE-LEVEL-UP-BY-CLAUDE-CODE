@@ -80,6 +80,12 @@ export default function ReadingClient() {
   // Which option text the student picked, per question key.
   const [picked, setPicked] = useState<Record<string, string>>({})
 
+  // 完成狀態：全部題答晒先計分，唔預測等級，只講答啱幾多題同下一步。
+  const allQuestions = readingPassages.flatMap((p) => p.questions.map((q, i) => ({ key: `${p.id}-${i}`, answer: q.options[0] })))
+  const answeredCount = allQuestions.filter(({ key }) => picked[key] !== undefined).length
+  const correctCount = allQuestions.filter(({ key, answer }) => picked[key] === answer).length
+  const finished = answeredCount === allQuestions.length && allQuestions.length > 0
+
   return (
     <div className="min-h-screen px-4 py-12 bg-surface text-ink-soft">
  <div className="max-w-3xl mx-auto">
@@ -98,6 +104,10 @@ export default function ReadingClient() {
             )}
           </p>
  </div>
+
+        <p className="mb-6 text-sm text-ink-muted" role="status">
+          {tr(`已答 ${answeredCount} / ${allQuestions.length} 題`, `Answered ${answeredCount} / ${allQuestions.length}`)}
+        </p>
 
  <div className="space-y-8">
           {readingPassages.map((p) => (
@@ -180,8 +190,49 @@ export default function ReadingClient() {
  ))}
  </div>
 
+        {finished && (
+          <section
+            aria-labelledby="reading-result-heading"
+            className="no-print mt-8 rounded-2xl border border-accent/30 bg-surface-raised p-6 text-center"
+          >
+            <h2 id="reading-result-heading" className="text-xl font-medium text-ink">
+              {tr('閱讀完成', 'Reading complete')}
+            </h2>
+            <p className="mt-2 text-ink-soft">
+              {tr(
+                `你答啱 ${correctCount} / ${allQuestions.length} 題。呢個只係今次練習嘅結果，唔係等級預測。`,
+                `You answered ${correctCount} / ${allQuestions.length} correctly. This is just this practice result, not a grade prediction.`,
+              )}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setPicked({})
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+                className="inline-flex min-h-12 items-center rounded-xl bg-accent-strong px-5 text-sm font-medium text-on-accent hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {tr('再做一次', 'Do it again')}
+              </button>
+              <Link
+                href="/subjects/english"
+                className="inline-flex min-h-12 items-center rounded-xl border border-line-strong px-5 text-sm text-ink-soft hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {tr('返英文科', 'Back to English')}
+              </Link>
+              <Link
+                href="/writing"
+                className="inline-flex min-h-12 items-center rounded-xl border border-line-strong px-5 text-sm text-ink-soft hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {tr('去寫作自評', 'Writing self-assessment')}
+              </Link>
+            </div>
+          </section>
+        )}
+
  <div className="no-print mt-8">
- <Link href="/subjects/english" className="text-violet hover:text-violet-strong text-sm inline-flex items-center gap-1">
+ <Link href="/subjects/english" className="text-violet hover:text-violet-strong text-sm inline-flex min-h-11 items-center gap-1">
             {tr('← 返回英文科', '← Back to English')}
           </Link>
  </div>

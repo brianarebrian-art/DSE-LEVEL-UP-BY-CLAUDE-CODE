@@ -1,60 +1,34 @@
 import Link from 'next/link'
 import { completeSeoMetadata } from '@/lib/seo'
-import { getActiveSubjects } from '@/data/subjects'
-import LiveBankCount from '@/components/LiveBankCount'
-import { StudentBankDisclosure } from '@/components/practice/StudentBankDisclosure'
 import PracticeShell from './PracticeShell'
 import PracticeCatalogHeader from './PracticeCatalogHeader'
 
-// The catalogue headings remain server-rendered; inventory labels share the live
-// client subscription so an open tab never retains a build or request snapshot.
+// 練習頁首屏只留學生要睇嘅嘢：標題、一句講明點運作、免費體驗／登入提示、
+// 科目入口。舊版中英雙語 SEO 填充段落＋逐科題數清單令登入牆跌出第一屏
+// （2026-12-11 審計），已刪；公開索引靠 /subjects，呢頁本身 noindex。
+// 有 ?subject= 時 PracticeCatalogHeader 將標題收為 sr-only，學生首屏直接
+// 見題目或登入牆；練習、登入、進度同步行為全部不變（PracticeShell／Gate）。
 export const metadata = completeSeoMetadata({
   title: 'DSE 練習 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  description: '選擇科目與課題開始個人化 DSE 練習，作答紀錄只儲存在你的裝置。公開科目入口見科目總覽。', // i18n-exempt: zh-Hant fixed search metadata
+  description: '揀科目同課題開始 DSE 練習，選擇題即時批改，書寫題對照參考答案自評。基本功能免費，冇廣告。', // i18n-exempt: zh-Hant fixed search metadata
 }, '/practice')
 
 export default function PracticePage() {
-  const subjects = getActiveSubjects()
-
   return (
     <>
       <PracticeCatalogHeader>
-        <h1>DSE 練習題庫 · HKDSE Practice{/* i18n-exempt: bilingual server heading */}</h1>
+        <h1>DSE 練習{/* i18n-exempt: server heading, locale toggle in top bar */}</h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-          即時題庫共 <LiveBankCount /> 條獨立改寫題目（多項選擇 <LiveBankCount field="mc" /> 條、書寫題 <LiveBankCount field="written" /> 條）。科目目錄設有 {subjects.length} 個 DSE 科目入口；各科即時供應以清單題數為準。{/* i18n-exempt: paired English paragraph below */}
-          答錯即時睇到解析。書寫題永不機器批改，交卷後對照參考答案自評。所有題目為原創改寫，並非香港考試及評核局（HKEAA）官方試題。{/* i18n-exempt: paired English paragraph below */}
+          掌握邏輯，唔係背答案。選擇題答錯即時睇解析；書寫題自己寫、對照參考答案自評，唔係 AI 批改。{/* i18n-exempt: paired with free-trial note below */}
         </p>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-          Live inventory: <LiveBankCount /> independently rewritten questions
-          (<LiveBankCount field="mc" /> multiple-choice, <LiveBankCount field="written" /> written-response). The directory lists {subjects.length} HKDSE subject entries; current availability is shown by the count for each subject.
-          The explanation opens as soon as you answer. Written-response questions are never machine-marked — you self-assess
-          against the reference answer. Not affiliated with the HKEAA.
-        </p>
-        <p className="mt-2 text-xs text-ink-muted">
-          — 表示即時題數暫未取得 · — means the live count is currently unavailable.{/* i18n-exempt: bilingual unavailable legend */}
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+          基本功能免費，冇廣告。唔登入可以先做 1 節 10 題練習；做完之後用 Google 登入，就可以繼續做，進度亦會同步。{/* i18n-exempt: wording follows /privacy */}
         </p>
         <p className="mt-3 text-sm">
-          <Link href="/subjects" className="text-accent underline underline-offset-4 hover:text-accent-strong">
-            科目總覽 · Browse all subjects{/* i18n-exempt: bilingual link */}
+          <Link href="/subjects" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-accent-strong">
+            去科目總覽揀科開始{/* i18n-exempt: server link label */}
           </Link>
         </p>
-        <div className="mt-5">
-          <StudentBankDisclosure />
-        </div>
-        <section aria-labelledby="practice-subjects-heading" className="mt-6">
-          <h2 id="practice-subjects-heading" className="text-base font-medium text-ink">
-            科目 · Subjects{/* i18n-exempt: bilingual heading */}
-          </h2>
-          <ul className="mt-3 space-y-2 text-sm text-ink-soft">
-            {subjects.map((s) => (
-              <li key={s.id}>
-                <Link href={`/subjects/${s.id}`} className="hover:text-accent underline-offset-2 hover:underline">
-                  {s.name} — <LiveBankCount subject={s.id} /> 總題數 / total questions（<LiveBankCount subject={s.id} field="mc" /> MC / multiple-choice、<LiveBankCount subject={s.id} field="written" /> 書寫題 / written-response）{/* i18n-exempt: bilingual count labels */}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
       </PracticeCatalogHeader>
 
       <PracticeShell />

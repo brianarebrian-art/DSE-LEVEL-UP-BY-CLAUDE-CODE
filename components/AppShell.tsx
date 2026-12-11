@@ -25,8 +25,9 @@ export default function AppShell({
 }) {
   const pathname = usePathname()
   const immersive = isImmersiveRoute(pathname)
-  // 學生語言按鈕固定在視窗右上角（z 高於全螢幕對話框）。
-  // 練習頁自己在頂欄留白，避免把 100dvh 直欄再往下推。
+  // 語言切換：一般頁面入 Navbar 頂欄（唔再 fixed 浮掣遮無障礙掣／漢堡選單）；
+  // 沉浸式頁冇 Navbar，先至保留右上角固定掣。練習頁 sticky 頂欄已有 pt-14
+  // 留白、其他沉浸頁用 immersiveOffset 避開，唔會遮題目（行為不變）。
   const studentLanguage = showsStudentLanguageControl(pathname)
   const immersiveOffset = immersiveLanguageOffset(pathname) ? 'pt-14' : ''
 
@@ -65,8 +66,8 @@ export default function AppShell({
         <PageNav />
  </main>
       {!immersive && footer}
-      {studentLanguage && (
-        <LanguageToggle className="no-print fixed right-3 top-2.5 z-[110]" />
+      {immersive && studentLanguage && (
+        <LanguageToggle compact className="no-print fixed right-3 top-2.5 z-[110]" />
       )}
     </>
   )

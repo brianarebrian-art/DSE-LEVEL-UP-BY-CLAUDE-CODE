@@ -10,6 +10,7 @@ import SignInNote from '@/components/SignInNote'
 import Greeting from '@/components/Greeting'
 import ThemeToggle from '@/components/ThemeToggle'
 import { showsStudentLanguageControl } from '@/lib/localePreference'
+import LanguageToggle from '@/components/LanguageToggle'
 import { A11yButton } from '@/components/A11yPanel'
 import { useT, useLocale } from '@/lib/i18n'
 
@@ -87,8 +88,9 @@ export default function Navbar() {
   const t = useT()
   const { locale } = useLocale()
   const en = locale === 'en'
-  // 語言按鈕由 AppShell 固定在右上角。這裡只留出同寬的空位，避免蓋住漢堡或登入。
-  const languageGutter = showsStudentLanguageControl(pathname)
+  // 語言切換入頂欄本身（compact 版），唔再用 fixed 浮掣＋預留空位——
+  // 浮掣曾遮住手機無障礙掣同漢堡選單，實際撳唔到（2026-12-11 審計）。
+  const showLanguage = showsStudentLanguageControl(pathname)
 
   // 轉頁自動收埋（比逐個 Link onClick 可靠：瀏覽器上一頁／程式導航都收到）
   useEffect(() => {
@@ -153,7 +155,8 @@ export default function Navbar() {
           </Link>
  </div>
 
-        <div className={`ml-auto flex shrink-0 items-center gap-1 ${languageGutter ? 'pr-28' : 'pr-4 sm:pr-8'}`}>
+        <div className="ml-auto flex shrink-0 items-center gap-1 pr-2 sm:pr-4">
+          {showLanguage && <LanguageToggle compact />}
           <div className="hidden items-center gap-2 border-l border-line pl-2 md:flex">
             <ThemeToggle compact />
             <AuthButton />
@@ -255,7 +258,7 @@ export default function Navbar() {
               {t.nav.startPractice}
             </Link>
 
-            {/* 語言按鈕在右上角常駐，不放進選單。登入仍與橫向列一致。 */}
+            {/* 語言切換喺頂欄常駐（選單開合都撳到），不放進選單。登入仍與橫向列一致。 */}
             <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-line pt-2">
  <AuthButton onAction={() => setOpen(false)} />
  </div>

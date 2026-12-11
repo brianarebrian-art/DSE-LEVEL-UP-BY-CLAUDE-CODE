@@ -34,6 +34,8 @@ export default function BreathingExercise() {
   // 「無圈數統計」：畫面出住「第 3 / 5 次」會令放鬆練習變成一件要完成嘅任務。
   const cyclesRef = useRef(0)
   const [done, setDone] = useState(false)
+  // 入頁唔自動開始：學生撳「開始呼吸」先行循環同語音（2026-12-11 審計）。
+  const [started, setStarted] = useState(false)
   const [muted, setMuted] = useState(false)
   const [speechOk, setSpeechOk] = useState(false)
   const [reduced, setReduced] = useState(false)
@@ -86,7 +88,7 @@ export default function BreathingExercise() {
   // 相位循環 + 每次轉相位讀一次。用 setTimeout 排程相位（唔係做動畫 ——
   // 縮放本身係 CSS transition），行完一個完整循環先數一次。
   useEffect(() => {
-    if (done) return
+    if (!started || done) return
     speak(en ? PHASE_LABELS[phase].en : PHASE_LABELS[phase].zh)
     const t = setTimeout(() => {
       const next = stepIdx + 1
@@ -99,7 +101,7 @@ export default function BreathingExercise() {
       }
     }, step.ms)
     return () => clearTimeout(t)
-  }, [stepIdx, pattern, step.ms, phase, speak, en, done])
+  }, [stepIdx, pattern, step.ms, phase, speak, en, done, started])
 
   const choosePattern = (p: BreathingPattern) => {
     window.speechSynthesis?.cancel()
@@ -107,6 +109,16 @@ export default function BreathingExercise() {
     setStepIdx(0)
     cyclesRef.current = 0
     setDone(false)
+    // 揀節奏唔等於開始；「再嚟一次」先至即刻重開（見 done 畫面）。
+    setStarted(false)
+  }
+
+  const restart = () => {
+    window.speechSynthesis?.cancel()
+    setStepIdx(0)
+    cyclesRef.current = 0
+    setDone(false)
+    setStarted(true)
   }
 
   const leave = () => {
@@ -119,7 +131,7 @@ export default function BreathingExercise() {
   const expanded = phase === 'in' || phase === 'hold'
 
   return (
-    <div className="on-dark-overlay fixed inset-0 z-50 flex flex-col items-center justify-center bg-[rgba(10,10,15,0.96)] px-6 pb-6 pt-16">
+    <div className="on-dark-overlay fixed inset-0 z-50 flex flex-col items-center overflow-y-auto bg-[rgba(10,10,15,0.96)] px-6 pb-6 pt-16">
       {done ? (
         <div className="text-center max-w-xs">
           <div className="mb-4 flex justify-center text-accent" aria-hidden>
@@ -135,7 +147,7 @@ export default function BreathingExercise() {
           </p>
  <div className="flex flex-col gap-2.5">
  <button
-              onClick={() => choosePattern(pattern)}
+              onClick={restart}
               className="min-h-11 px-5 py-2.5 rounded-[10px] border border-accent/50 text-accent text-[13px] hover:bg-accent/10 transition-colors"
             >
               {en ? 'Go again' : '再嚟一次'}
@@ -174,7 +186,7 @@ export default function BreathingExercise() {
               className="w-20 h-20 rounded-full border-[3px] flex items-center justify-center"
               style={{
                 borderColor: PHASE_COLOR[phase],
-                ...(reduced
+                ...(!started || reduced
                   ? {}
                   : {
                       transform: `scale(${expanded ? 1.8 : 1})`,
@@ -182,8 +194,10 @@ export default function BreathingExercise() {
                     }),
               }}
             >
- <span className="text-sm text-ink">
-                {en ? PHASE_LABELS[phase].en : PHASE_LABELS[phase].zh}
+              <span className="px-2 text-center text-sm text-ink">
+                {!started
+                  ? en ? 'Ready when you are' : '準備好先開始'
+                  : en ? PHASE_LABELS[phase].en : PHASE_LABELS[phase].zh}
               </span>
  </div>
  </div>
@@ -202,7 +216,15 @@ export default function BreathingExercise() {
               : '如有呼吸系統疾病（如哮喘），請改為自然呼吸，唔好強迫深呼吸或屏息。'}
           </p>
 
- <div className="flex items-center gap-3">
+ <div className="flex flex-wrap items-center justify-center gap-3">
+            {!started && (
+              <button
+                onClick={() => setStarted(true)}
+                className="min-h-11 px-5 py-2.5 rounded-[10px] border border-accent/60 bg-accent/10 text-accent text-sm font-medium hover:bg-accent/20 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {en ? 'Start breathing' : '開始呼吸'}
+              </button>
+            )}
  <button
               onClick={leave}
               className="min-h-11 px-5 py-2.5 rounded-[10px] border border-line-strong text-ink-soft text-[13px] hover:bg-surface-sunken transition-colors"
@@ -244,11 +266,14 @@ export default function BreathingExercise() {
           ⚠️ 2026-09-12：兩條電話本來帶 /80 透明度變體，喺淺色主題實測 4.38 —— 跌穿 AA 4.5。
           「見到」唔可以只係喺 DOM 入面存在。alpha 已剷走。
           呢兩條連結唔准再加透明度變體。 */}
-      <p className="absolute bottom-4 left-4 right-4 text-center text-[11px] text-ink-muted leading-relaxed">
+      {/* 熱線喺版面流入面、唔用 absolute，任何螢幕高度都唔俾掣／圖案遮住。 */}
+      <p className="mt-auto w-full max-w-xl pt-8 text-center text-sm leading-relaxed text-ink-soft">
         {en ? 'Feeling overwhelmed? The Samaritans 24hr: ' : '覺得頂唔順？撒瑪利亞會 24hr：'}
-        <a href="tel:28960000" className="text-accent underline underline-offset-2">2896 0000</a>
+        <a href="tel:28960000" className="inline-flex min-h-11 items-center px-1 font-medium text-accent underline underline-offset-2">2896 0000</a>
         {' · '}{en ? 'Suicide Prevention: ' : '生命熱線：'}
-        <a href="tel:23820000" className="text-accent underline underline-offset-2">2382 0000</a>
+        <a href="tel:23820000" className="inline-flex min-h-11 items-center px-1 font-medium text-accent underline underline-offset-2">2382 0000</a>
+        {' · '}{en ? 'Emotional support: ' : '情緒支援熱線：'}
+        <a href="tel:18288" className="inline-flex min-h-11 items-center px-1 font-medium text-accent underline underline-offset-2">18288</a>
         {' · '}{en ? 'In an emergency call 999' : '緊急請致電 999'}
       </p>
  </div>

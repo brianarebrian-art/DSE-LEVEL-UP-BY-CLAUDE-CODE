@@ -10,7 +10,7 @@ import {
   type SubjectMeta,
 } from '@/data/subjects'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
-import { subjectInventory, livePracticePath, inventoryStatus } from './liveInventory'
+import { subjectInventory, livePracticePath } from './liveInventory'
 import { useLocale } from '@/lib/i18n'
 import { searchSubjects } from '@/lib/subjectSearch'
 import { recentSubjectIds } from '@/lib/quickStart'
@@ -77,8 +77,16 @@ export default function SubjectsView() {
     const inventory = subjectInventory(counts, s.id)
     const mc = inventory?.mc ?? null
     const written = inventory?.written ?? null
-    const size = inventory === null ? null : Math.min(SESSION_SIZE, inventory.mc > 0 ? inventory.mc : inventory.written)
-    const startLabel = size === null ? (en ? 'View subject' : '查看科目') : size === 0 ? (en ? 'No published questions yet' : '暫未有已公開題目') : (en ? `Start ${size} questions` : `開始 ${size} 題`)
+    const size = inventory === null ? null : Math.min(SESSION_SIZE, inventory.mc)
+    // 0 條 MC 唔出「開始 N 題」：淨係書寫題嘅科目講明係書寫自評；
+    // 完全 0 題嘅科目行 ComingSoonCard，根本冇開始掣。
+    const startLabel = inventory === null
+      ? (en ? 'View subject' : '查看科目')
+      : inventory.mc > 0
+        ? (en ? `Start ${size} questions` : `開始 ${size} 題`)
+        : inventory.written > 0
+          ? (en ? 'Start written self-assessment' : '開始書寫自評')
+          : (en ? 'No published questions yet' : '暫未有已公開題目')
     // 2026-09-30（UX 循環 LOOP 5）：卡的底部原本寫「開始練習」，但整張卡只連去科目頁，
     // 學生要在科目頁再撳一次「立即開始」。現在分成兩個連結：
     //   ① 科目名稱 —— 延伸覆蓋整張卡（after:inset-0），去科目頁，行為與以前相同；
@@ -86,11 +94,14 @@ export default function SubjectsView() {
     // 不可把 ② 放在 ① 之內：連結不能巢狀，讀屏亦會讀成一條。
     return (
       <div className={`group relative flex flex-col bg-surface-raised border border-line rounded-2xl p-5 transition-[border-color,background-color] ${accentRing[s.accent] ?? ''}`}>
+        {/* 題數載入唔到就唔顯示，唔用「題數未確認」佔位扮數據。 */}
+        {mc !== null && (
  <div className="absolute top-4 right-4">
  <span className="inline-flex items-center gap-1 text-[10px] text-accent bg-surface-sunken border border-accent/20 px-2 py-0.5 rounded-full">
- {mc !== null && <CheckCircle2 size={10} />} {mc === null ? (en ? 'Inventory unknown' : '題數未確認') : `${mc}${en ? ' MC' : ' 條 MC'}`}
+ <CheckCircle2 size={10} /> {`${mc}${en ? ' MC' : ' 條 MC'}`}
           </span>
  </div>
+        )}
  <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-ink-muted">
           {en ? s.shortEn : s.short}
         </p>
@@ -104,8 +115,9 @@ export default function SubjectsView() {
  </h2>
  <div className="text-xs text-ink-muted mb-2 leading-relaxed">{desc(s)}</div>
         {/* 2026-09-30（改進循環 2）：唔逐項口試／實作；數字跟即時公開題庫。 */}
+        {inventory !== null && (
         <div className="text-[11px] text-ink-muted mb-3 tabular-nums">
-          {inventory === null ? inventoryStatus(en) : written! > 0
+          {written! > 0
             ? en
               ? `${mc} MC · ${written} written (self-marked) · some assessment components are not offered here`
               : `${mc} 條 MC · 書寫（自評）${written} 條 · 部分考核形式未於本站提供`
@@ -113,6 +125,7 @@ export default function SubjectsView() {
               ? `${mc} MC · some assessment components are not offered here`
               : `${mc} 條 MC · 部分考核形式未於本站提供`}
         </div>
+        )}
  <div className="mt-auto flex items-center justify-between gap-3">
  <Link
             href={counts === null || (subjectInventory(counts, s.id)?.total ?? 0) === 0 ? `/subjects/${s.id}` : livePracticePath(s.id, null, counts)}
@@ -167,7 +180,7 @@ export default function SubjectsView() {
               第一張卡的「開始 10 題」會落到左下無障礙掣之下（375×812 實測 y=700–748）。 */}
           <p className="text-ink-muted text-sm sm:text-lg max-w-2xl">
             {tl.introA}
-            <span className="text-accent">{activeCount === null ? inventoryStatus(en) : <>{activeCount}{tl.introLiveA}</>}</span>
+            {activeCount !== null && <span className="text-accent">{activeCount}{tl.introLiveA}</span>}
             {writtenMax > 0 && <>{tl.introWrittenA}{writtenMin}{tl.introWrittenB}{writtenMax}{tl.introWrittenC}</>}
             {tl.introB}
           </p>
@@ -271,7 +284,7 @@ export default function SubjectsView() {
  </div>
         )}
 
-        {/* One flat grid — every subject is free and open to everyone. */}
+        {/* One flat grid — basic features free, no ads; guest set then sign-in (see intro). */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {sortGroup(matched).map((s) =>
  counts === null || (subjectInventory(counts, s.id)?.total ?? 0) > 0 ? (

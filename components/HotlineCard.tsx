@@ -25,6 +25,11 @@ export default function HotlineCard({ emphasis = false }: { emphasis?: boolean }
         <a href="tel:23820000" className="min-h-11 inline-flex items-center px-1 font-medium text-accent-strong underline underline-offset-2">
           2382 0000
         </a>
+        {' · '}
+        {en ? 'Emotional support: ' : '情緒支援熱線：'}
+        <a href="tel:18288" className="min-h-11 inline-flex items-center px-1 font-medium text-accent-strong underline underline-offset-2">
+          18288
+        </a>
       </p>
       <p className="mt-1 text-xs leading-relaxed text-ink-muted">
         {en

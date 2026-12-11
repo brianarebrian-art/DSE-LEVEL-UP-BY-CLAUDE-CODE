@@ -5,7 +5,7 @@ import { ArrowRight, ChevronDown, PenLine, BookOpenCheck, FileText, Search, Spar
 import { getActiveSubjects, type SubjectMeta } from '@/data/subjects'
 import { useMemo } from 'react'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
-import { inventoryTopics, subjectInventory, inventoryStatus, type TopicLabel } from '../liveInventory'
+import { inventoryTopics, subjectInventory, type TopicLabel } from '../liveInventory'
 import { useLocale } from '@/lib/i18n'
 import { SESSION_SIZE, sessionMinutes } from '@/lib/entitlements'
 import ElectiveSelector from '@/components/ElectiveSelector'
@@ -82,7 +82,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
           </p>
  )}
  <p className="text-ink-muted text-sm">
-          {typeCounts === null ? inventoryStatus(en) : <>{typeCounts.mc.toLocaleString()}{sd.quickDescA}{coveredTopics}</>}
+          {typeCounts !== null && <>{typeCounts.mc.toLocaleString()}{sd.quickDescA}{coveredTopics}</>}
           {typeCounts !== null && (examHasMC ? sd.quickDescB : (en ? ' topics · instant check · concept warm-up only' : ' 大課題 · 即時批改 · 只係概念熱身'))}
         </p>
  {sessionQuestions !== null && sessionQuestions > 0 && <div className="flex gap-3 mt-2 text-xs text-ink-muted flex-wrap">
@@ -145,7 +145,9 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  ? 'Write your own answer, then self-assess against the reference answer and marking scheme. Never machine-marked.'
  : '自己寫答案，交卷後對照參考答案同評分準則自評。機器永不批改。'
  : writtenCount === null
- ? inventoryStatus(en)
+ ? en
+ ? 'Write your own answer, then self-assess against the reference answer and marking scheme. Never machine-marked.'
+ : '自己寫答案，交卷後對照參考答案同評分準則自評。機器永不批改。'
  : en
  ? 'Coming soon — no written questions for this subject yet.'
  : '準備中 —— 呢科暫時未有長題目。'}
@@ -185,7 +187,9 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             {name}
           </h1>
  <p className="text-ink-muted text-lg">{description}</p>
-          <p className="mt-2 text-sm text-ink-muted" role="status">{inventory === null ? inventoryStatus(en) : (en ? `Live published bank: ${inventory.total} questions · ${inventory.mc} MC · ${inventory.written} written` : `即時公開題庫：${inventory.total} 題 · MC ${inventory.mc} · 書寫 ${inventory.written}`)}</p>
+          {inventory === null
+            ? <p className="sr-only" role="status">{en ? 'Loading question counts…' : '正在載入題數…'}</p>
+            : <p className="mt-2 text-sm text-ink-muted">{en ? `Live published bank: ${inventory.total} questions · ${inventory.mc} MC · ${inventory.written} written` : `即時公開題庫：${inventory.total} 題 · MC ${inventory.mc} · 書寫 ${inventory.written}`}</p>}
           {notPractised && (
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">{notPractised}</p>
  )}
@@ -295,7 +299,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  </summary>
  <div className="px-5 pb-5">
  <div className="flex flex-wrap gap-2">
-              {typeCounts === null && <p role="status">{inventoryStatus(en)}</p>}
+              {typeCounts === null && <p className="sr-only" role="status">{en ? 'Loading question counts…' : '正在載入題數…'}</p>}
               {typeCounts !== null && ([
                 ['mc', en ? 'Multiple-choice' : '選擇題', typeCounts.mc],
                 ['text', en ? 'Short answer' : '短答題', typeCounts.text],
@@ -379,7 +383,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             會完全冇入口 —— 中文科四個寫作課題入庫 46 條之後即時發生：
             四個課題各 10 條，練習頁 URL 亦服務得到，但科目頁一個都撳唔到。 */}
         <div className="grid sm:grid-cols-2 gap-3 mb-12">
-          {inventory === null && <p role="status">{inventoryStatus(en)}</p>}
+          {inventory === null && <p className="sr-only" role="status">{en ? 'Loading topics…' : '正在載入課題…'}</p>}
           {topics.filter((t) => (t.mcCount ?? t.count) > 0 || (t.writtenCount ?? 0) > 0).map((topic) => {
             const mc = topic.mcCount ?? topic.count
             const written = topic.writtenCount ?? 0
@@ -404,7 +408,9 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  )}
  </div>
  <div className="text-xs text-ink-muted">
-                    {sd.topicFwPrefix}{en ? (topic.frameworkEn ?? topic.framework) : topic.framework}{sd.topicCountA}
+                    {(en ? (topic.frameworkEn ?? topic.framework) : topic.framework)
+                      ? <>{sd.topicFwPrefix}{en ? (topic.frameworkEn ?? topic.framework) : topic.framework}{sd.topicCountA}</>
+                      : null}
                     {writtenOnly ? `${written}${sd.topicWrittenCountB}` : `${mc}${sd.topicCountB}`}
                   </div>
                   {/* 本機答對率及題數（LOOP 32）。題數未夠只講題數，永不寫「已掌握」。 */}

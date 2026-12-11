@@ -14,7 +14,7 @@ export default function GuestSessionGate({ returnPath }: { returnPath: string })
   const en = locale === 'en'
 
   return (
-    <div className="mx-auto flex min-h-[70svh] max-w-lg flex-col items-center justify-center px-4 py-16 text-center">
+    <div className="mx-auto flex max-w-lg flex-col items-center px-4 pb-16 pt-10 text-center">
       <h1 className="text-2xl font-medium text-ink">
         {en ? 'You have finished the free trial set' : '你已完成免費試用額度'}
       </h1>
@@ -25,8 +25,8 @@ export default function GuestSessionGate({ returnPath }: { returnPath: string })
       </p>
       <p className="mt-3 text-sm leading-relaxed text-ink-muted">
         {en
-          ? 'Still 100% free — sign-in never unlocks paid content.'
-          : '仍然完全免費 —— 登入唔會解鎖任何付費內容。'}
+          ? 'Basic features are free with no ads — sign-in never unlocks paid content.'
+          : '基本功能免費，冇廣告 —— 登入唔會解鎖任何付費內容。'}
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <button
