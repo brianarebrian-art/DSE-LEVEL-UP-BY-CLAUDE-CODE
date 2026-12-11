@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { FirstPassGradePreview } from '../../components/loop/FirstPassGradePreview.tsx'
@@ -89,10 +89,9 @@ test('正式環境隱藏預覽，preview 不隱藏', () => {
   assert.equal(isFirstPassGradeRouteHidden({ NODE_ENV: 'development' }), false)
   assert.equal(shouldNoIndex('/dev/first-pass-grades'), true)
 
-  const page = read('app/dev/first-pass-grades/page.tsx')
-  assert.match(page, /isFirstPassGradeRouteHidden\(\)/)
-  assert.match(page, /notFound\(\)/)
-  assert.match(page, /force-dynamic/)
+  // 2026-12-11 Stage 2：app/dev 預覽頁已刪，舊 URL 永久轉址去首頁。
+  assert.equal(existsSync('app/dev/first-pass-grades/page.tsx'), false)
+  assert.match(read('next.config.ts'), /source: '\/dev\/:path\*', destination: '\/', permanent: true/)
   assert.match(read('lib/pageOrder.ts'), /'\/dev\/first-pass-grades':/)
   assert.match(read('scripts/integration-guard.mjs'), /'\/dev\/first-pass-grades':/)
   assert.match(read('package.json'), /"loop:first-pass-abc":/)

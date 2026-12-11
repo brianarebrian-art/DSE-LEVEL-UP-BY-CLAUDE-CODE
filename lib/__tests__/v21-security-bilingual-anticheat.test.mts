@@ -19,11 +19,22 @@ import {
   selectAntiCheatSlice,
 } from '../practice/antiCheat.ts'
 import { checkMc, toPublicMcSeeded } from '../practice/publicQuestion.ts'
-import {
+// supabaseBank 頂層 import 'server-only'（用 service role key，唔准入 client bundle）。
+// 測試環境唔係 react-server 條件，直接 static import 會成檔載入失敗；
+// 跟其他測試 mock CSS 嘅做法，mock 掉 server-only 再 dynamic import。
+// 唔好刪 supabaseBank 嘅 server-only guard 嚟就測試。
+import { registerHooks } from 'node:module'
+registerHooks({
+  load(url, context, nextLoad) {
+    if (url.includes('server-only')) return { format: 'commonjs', source: '', shortCircuit: true }
+    return nextLoad(url, context)
+  },
+})
+const {
   clearSupabaseBankCache,
   isSupabaseQuestionSourceEnabled,
   loadSubjectQuestionsFromSupabase,
-} from '../practice/supabaseBank.ts'
+} = await import('../practice/supabaseBank.ts')
 import type { MCQuestion } from '../../data/questions/types.ts'
 
 const SAMPLE_MC: MCQuestion = {

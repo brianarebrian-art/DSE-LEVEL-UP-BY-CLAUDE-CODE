@@ -83,9 +83,11 @@ test('opening from far away moves focus into the panel and back on close', () =>
   assert.match(panel, /ref=\{closeRef\}\s+onClick=\{\(\) => setOpen\(false\)\}/)
 })
 
-test('the emotional support button is untouched and stays bottom-right', () => {
+test('emotional support has no floating button; entry lives in shell navigation', () => {
   const g = read('components/GlobalA11y.tsx')
-  assert.match(g, /className="no-print fixed floating-bottom right-4 z-40/)
+  assert.doesNotMatch(g, /floating-bottom|right-4/)
+  assert.match(read('components/BottomNav.tsx'), /'\/relax'/)
+  assert.match(read('components/Footer.tsx'), /href="\/relax"/)
   assert.doesNotMatch(g, /a11y-fab|data-a11y-trigger/)
   assert.doesNotMatch(css, /body:has\(\[data-a11y-trigger\]\)[^{]*(sos|support)/i)
 })

@@ -86,10 +86,11 @@ test('subject cards and detail render changing live counts, capped starts, and h
     const render = (View, props = {}) => renderToStaticMarkup(React.createElement(LanguageProvider, null, React.createElement(View, props)));
     globalThis.__bank = null;
     const unknown = render(Subjects);
-    assert.match(unknown, /題數未確認/);
+    assert.match(unknown, /查看科目/);
+    assert.doesNotMatch(unknown, /開始 \d+ 題/);
     assert.doesNotMatch(unknown, /開始 10 題|開始 0 題/);
     const unknownDetail = render(Detail, {meta:getSubject('math'),topicLabels:[]});
-    assert.match(unknownDetail, /題數未知/);
+    assert.match(unknownDetail, /正在載入題數…/);
     assert.doesNotMatch(unknownDetail, /暫時未有長題目/);
     globalThis.__bank = aggregateCountGroups([['math','fresh','mc','easy',3],['math','essay','long','hard',2]]);
     const known = render(Subjects);

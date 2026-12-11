@@ -11,7 +11,9 @@ test('footer links are 44px and sit in two columns on phones', () => {
   const f = read('components/Footer.tsx')
   assert.doesNotMatch(f, /className="hover:text-accent transition-colors"/)
   assert.doesNotMatch(f, /className="font-medium hover:text-accent transition-colors"/)
-  assert.equal((f.match(/<ul className="grid grid-cols-2 gap-x-4 text-sm text-ink-muted sm:grid-cols-1">/g) ?? []).length, 2)
+  assert.equal((f.match(/<ul className="text-sm text-ink-muted">/g) ?? []).length, 3)
+  assert.match(f, /const linkClass =\s*'inline-flex min-h-11 items-center/)
+  assert.match(f, /grid sm:grid-cols-3/)
 })
 
 test('breadcrumbs, filters, search, sort and page buttons carry min-h-11', () => {

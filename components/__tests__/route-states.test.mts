@@ -19,7 +19,7 @@ import { join } from 'node:path'
 const APP = new URL('../../app', import.meta.url).pathname
 
 /** build 標記 `ƒ` 嘅使用者頁面路由 —— 只有呢啲准有 loading.tsx。 */
-const DYNAMIC_ROUTES = new Set(['admin', 'dev/answer-cards', 'dev/long-session'])
+const DYNAMIC_ROUTES = new Set(['admin'])
 
 function walk(dir: string, rel = ''): string[] {
   const out: string[] = []
@@ -69,7 +69,7 @@ test('底欄高度只喺一個地方定義，浮動掣一律靠變數讓位', ()
   )
   // 浮動掣唔准再硬編 bottom：硬編就唔會跟住底欄郁。
   // PracticeSupport 自 2026-09-30 起冇浮動掣（lib/__tests__/hotfix-0823.test.mts 第三節鎖住）。
-  for (const f of ['A11yPanel', 'GlobalA11y', 'ReadingRuler']) {
+  for (const f of ['A11yPanel', 'ReadingRuler']) {
     const src = readFileSync(new URL(`../${f}.tsx`, import.meta.url).pathname, 'utf8')
     assert.ok(
       !/bottom-\[max\(/.test(src),
@@ -77,6 +77,14 @@ test('底欄高度只喺一個地方定義，浮動掣一律靠變數讓位', ()
     )
     assert.ok(/floating-bottom/.test(src), `${f}.tsx 冇用 .floating-bottom*`)
   }
+  // 2026-12-11 審計：情緒支援全站浮掣已移除，入口改由底欄「呼吸」格同頁腳承載。
+  // 浮掣唔准返嚟，替代入口唔准消失。
+  const sos = readFileSync(new URL('../GlobalA11y.tsx', import.meta.url).pathname, 'utf8')
+  assert.ok(!/floating-bottom|fixed/.test(sos), 'GlobalA11y 浮掣返咗嚟')
+  const bottomNav = readFileSync(new URL('../BottomNav.tsx', import.meta.url).pathname, 'utf8')
+  assert.ok(bottomNav.includes("'/relax'"), '底欄冇 /relax 呼吸入口')
+  const footer = readFileSync(new URL('../Footer.tsx', import.meta.url).pathname, 'utf8')
+  assert.ok(footer.includes('href="/relax"'), '頁腳冇 /relax 入口')
 })
 
 test('底欄四個入口指向真實路由，並且喺沉浸式模式收起', () => {
