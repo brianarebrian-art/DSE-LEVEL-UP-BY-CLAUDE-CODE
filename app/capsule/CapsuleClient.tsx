@@ -260,7 +260,8 @@ export default function CapsuleClient() {
       {list.length === 0 && (
         <div className="rounded-2xl border border-dashed border-line-strong bg-surface-raised p-8 text-center text-sm leading-relaxed text-ink-muted">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/illustrations/empty-capsule.svg" alt="" aria-hidden width={640} height={427} loading="lazy" className="mx-auto mb-3 h-[90px] w-[135px] rounded-lg object-cover" />
+          <img src="/illustrations/empty-capsule.svg" alt="" aria-hidden width={640} height={427} loading="lazy" className="mx-auto mb-4 w-60 rounded-2xl object-cover" />
+          <h2 className="mb-1 text-lg font-semibold text-ink">{en ? 'Nothing sealed yet' : '仲未封存過'}</h2>
           <p>
           {en
             ? 'Nothing sealed yet. The one above is waiting whenever you feel like writing — there is no schedule and nothing counts.'

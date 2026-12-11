@@ -13,7 +13,6 @@ import { quickStartSubjects, quickStartHref } from '@/lib/quickStart'
 import { useLocale } from '@/lib/i18n'
 import { getCurrentSeason } from '@/utils/season'
 import { getSeasonalHero } from '@/data/heroContent'
-import Mascot from '@/components/Mascot'
 import BlindTestQuestion from '@/components/BlindTestQuestion'
 import FAQSection from '@/components/FAQSection'
 
@@ -62,16 +61,19 @@ export default function HomePage() {
   const secondaryEntries = [
     {
       href: '/notes',
+      img: '/illustrations/subjects/chinese.svg',
       title: en ? 'Subject notes and concept lookup' : '學科筆記同查概念',
       body: en ? 'Read topic notes, or look up a concept on a checked knowledge card.' : '按課題睇筆記，或者查一張經真人審核嘅知識卡。',
     },
     {
       href: '/paper-warrior',
+      img: '/illustrations/empty-print.svg',
       title: en ? 'Printable practice papers' : '列印練習卷',
       body: en ? 'Print a set and work through it on paper.' : '印一份出嚟，用紙筆慢慢做。',
     },
     {
       href: '/relax',
+      img: '/illustrations/sound-lofi.svg',
       title: en ? 'Breathing space' : '呼吸空間',
       body: en ? 'Breathing, sounds, grounding and the time capsule, whenever you need a pause.' : '呼吸、聲音、落地練習同時間囊，需要唞嗰陣入嚟。',
     },
@@ -80,7 +82,6 @@ export default function HomePage() {
   return (
     <div className="min-h-[100svh] bg-surface text-ink-soft">
       <CountdownBanner />
-      <InstallHint />
 
       {/* ── Hero ＋ 科目快選 ── */}
       <section id="homepage-hero" aria-labelledby="homepage-heading" className="relative px-4 pb-12 pt-5 sm:pb-16 sm:pt-8">
@@ -128,7 +129,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-mascot relative mx-auto flex w-full max-w-sm justify-center md:max-w-none">
+          <div className="hero-mascot hero-rise hero-rise-2 relative mx-auto flex w-full max-w-sm justify-center md:max-w-none">
             <div className="relative w-full max-w-[240px] sm:max-w-[340px] md:max-w-[440px]">
               {/* 吉祥物主視覺（Ho 提供原圖，去黑底透明底） */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -137,17 +138,20 @@ export default function HomePage() {
                 alt={en ? 'The DSE Level Up owl mascot in a green hoodie, reading a book' : 'DSE Level Up 吉祥物貓頭鷹著綠色 hoodie 睇書'}
                 width={714}
                 height={581}
-                className="relative w-full"
+                className="mascot relative w-full"
               />
             </div>
           </div>
         </div>
       </section>
 
+      {/* 安裝提示唔再推低 hero：第一次入嚟先見標題、快選同吉祥物。 */}
+      <InstallHint />
+
       {/* ── 點解咁設計 ── */}
       <section aria-labelledby="homepage-why" className="border-t border-line px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl">
-          <h2 id="homepage-why" className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          <h2 id="homepage-why" className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {en ? 'Learning can be gentler' : '學習可以溫柔啲'}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
@@ -170,7 +174,7 @@ export default function HomePage() {
       {/* ── 盲測示範 ── */}
       <section aria-labelledby="homepage-blind-test" className="border-t border-line px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-xl">
-          <h2 id="homepage-blind-test" className="text-2xl font-semibold tracking-tight text-ink">
+          <h2 id="homepage-blind-test" className="font-serif text-2xl font-bold tracking-tight text-ink">
             {en ? 'Try one blind question' : '試一題盲測'}
           </h2>
           <p className="mb-6 mt-2 text-sm leading-relaxed text-ink-muted">
@@ -183,7 +187,7 @@ export default function HomePage() {
       {/* ── 次要入口：筆記／列印／呼吸 ── */}
       <section aria-labelledby="homepage-more" className="border-t border-line px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl">
-          <h2 id="homepage-more" className="text-2xl font-semibold tracking-tight text-ink">
+          <h2 id="homepage-more" className="font-serif text-2xl font-bold tracking-tight text-ink">
             {en ? 'More ways to revise' : '其他溫書方法'}
           </h2>
           <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -192,10 +196,14 @@ export default function HomePage() {
                 <Link
                   href={entry.href}
                   prefetch={false}
-                  className="block py-4 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="group flex items-center gap-4 py-4 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <span className="block text-base font-medium text-ink">{entry.title}</span>
-                  <span className="mt-0.5 block text-sm leading-relaxed text-ink-muted">{entry.body}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={entry.img} alt="" aria-hidden width={640} height={427} loading="lazy" className="h-14 w-20 shrink-0 rounded-lg object-cover transition-transform duration-200 group-hover:-translate-y-0.5" />
+                  <span className="min-w-0">
+                    <span className="block text-base font-medium text-ink">{entry.title}</span>
+                    <span className="mt-0.5 block text-sm leading-relaxed text-ink-muted">{entry.body}</span>
+                  </span>
                 </Link>
               </li>
             ))}
@@ -220,7 +228,7 @@ export default function HomePage() {
           統計載入唔到就唔顯示數字（唔出「— 條」佔位）。 */}
       <section aria-labelledby="homepage-trust" className="border-t border-line bg-surface-sunken px-4 py-12">
         <div className="mx-auto max-w-2xl">
-          <h2 id="homepage-trust" className="text-xl font-semibold tracking-tight text-ink">
+          <h2 id="homepage-trust" className="font-serif text-xl font-bold tracking-tight text-ink">
             {en ? 'What we can and cannot promise' : '我哋做到同做唔到嘅嘢'}
           </h2>
           {counts !== null && (

@@ -515,10 +515,10 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: rgba(74, 101, 108, 0.45);
   border-radius: 3px;
 }
 

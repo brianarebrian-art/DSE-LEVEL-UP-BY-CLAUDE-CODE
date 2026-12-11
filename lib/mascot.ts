@@ -65,7 +65,14 @@ export const PLACEMENTS = {
   '/': 'reading',
   '/dashboard': 'mug',
   '/relax': 'armchair',
+  '/result': 'reading',
 } as const satisfies Record<string, Pose>
+
+// 2026-12-11 吸引力升級：官方吉祥物（綠 hoodie）新姿勢資產
+// public/illustrations/mascot-celebrate.svg（結果頁／閱讀完成）同
+// mascot-waiting.svg（進度空狀態／收藏空狀態），經 <img className="mascot">
+// 接入，舒適模式同舊貼紙一樣整隻收埋。PLACEMENTS 仍登記路由層面
+// 「邊頁有吉祥物」，姿勢名指舊貼紙系統；新資產唔入 POSES（唔係 public/owl/）。
 
 /** pathname 係咪落喺「唔准擺」嘅範圍（子路由一齊計）。 */
 export function isNoMascotRoute(pathname: string): boolean {

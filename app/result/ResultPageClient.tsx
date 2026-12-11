@@ -13,7 +13,6 @@ import { getSubject } from '@/data/subjects'
 import { useLocale } from '@/lib/i18n'
 import { useAuthSession } from '@/lib/auth/session'
 import { signInWithGoogle } from '@/lib/auth/google-auth'
-import Mascot from '@/components/Mascot'
 import { SITE_ORIGIN, OFFICIAL_SOCIAL } from '@/lib/site'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
 import SignInNote from '@/components/SignInNote'
@@ -368,15 +367,15 @@ export default function ResultPageClient() {
           aria-label={locale === 'en' ? 'Progress' : '進度'}
         >
           {Array.from({ length: result.total }, (_, i) => (
-            <span key={i} className="h-2 rounded-full bg-accent" />
+            <span key={i} className="fill-bar h-2 origin-left rounded-full bg-accent" style={{ animationDelay: `${i * 40}ms` }} />
           ))}
         </div>
         <p className="-mt-4 text-right text-xs text-ink-muted">{result.total} / {result.total}</p>
 
-        <section className="rounded-[var(--radius-card)] border border-line bg-surface-raised px-5 pb-6 pt-6 text-center">
-          <div className="mx-auto mb-3 flex h-[88px] w-[88px] items-center justify-center rounded-full bg-surface-sunken">
-            <Mascot pose="reading" height={64} />
-          </div>
+        <section className="achievement-pop rounded-[var(--radius-card)] border border-line bg-surface-raised px-5 pb-6 pt-6 text-center">
+          {/* 官方吉祥物慶祝姿勢（綠 hoodie，跟首頁同一隻） */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/mascot-celebrate.svg" alt="" aria-hidden width={640} height={515} className="mascot mx-auto mb-2 w-44 rounded-2xl object-cover sm:w-52" />
           <h1 className="font-serif text-[1.875rem] font-bold leading-snug text-ink">
             {locale === 'en'
               ? `These ${result.total} questions are done.`
@@ -461,11 +460,9 @@ export default function ResultPageClient() {
         <div className="bg-surface-raised border border-line rounded-2xl p-8 text-center">
           {/* 2026-09-30（LOOP 42）：此頁原本冇 h1，讀屏用戶以標題導航時由 h2 開始。 */}
           <p className="mb-2 text-sm font-medium text-ink-muted">{locale === 'en' ? 'This session' : '本節分數'}</p>
- <div className="text-5xl sm:text-6xl font-medium mb-1 text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>
- <span className="sr-only">{locale === 'en' ? 'Correct: ' : '正確：'}</span>
-            {displayScore} / {result.total}
-          </div>
- <div className="text-ink-muted mb-4" style={{ fontVariantNumeric: 'tabular-nums' }}>{displayPct}%</div>
+ <p className="text-ink-muted mb-4 text-sm" style={{ fontVariantNumeric: 'tabular-nums' }}>
+            {locale === 'en' ? `${displayScore} of ${result.total} chosen (${displayPct}%)` : `揀中 ${displayScore} / ${result.total}（${displayPct}%）`}
+          </p>
 
  <p className="mb-2 text-base text-ink">
             {r.bandLead}

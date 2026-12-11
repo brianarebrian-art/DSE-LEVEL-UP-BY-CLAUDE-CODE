@@ -51,7 +51,6 @@ import TodayNote from '@/components/TodayNote'
 // SPEC-GAMIFY-P1 §MVP P0：儀表板頂部「最近足跡」橫向列 + 邏輯家園入口。
 // 兩者都由既有 localStorage 導出，練習頁零改動（見 lib/logicLog.ts 檔首）。
 import TrailStrip from '@/components/TrailStrip'
-import Mascot from '@/components/Mascot'
 import { SESSION_SIZE } from '@/lib/entitlements'
 import { IG_GROUP_ENTRY_NOTE } from '@/lib/site'
 
@@ -238,7 +237,8 @@ export default function DashboardPageClient() {
                 只擺喺空狀態：有數據嗰個分支係做緊嘢嘅版面，
                 而且兩個分支互斥，所以成版永遠最多一隻（規則①）。 */}
             <div className="mb-6 flex justify-center">
- <Mascot pose="mug" height={148} />
+ {/* eslint-disable-next-line @next/next/no-img-element */}
+ <img src="/illustrations/mascot-waiting.svg" alt="" aria-hidden width={640} height={533} loading="lazy" className="mascot w-52 rounded-2xl object-cover" />
  </div>
  <h1 className="text-3xl font-serif mb-3 text-ink">{d.title}</h1>
  <p className="text-ink-muted mb-8">

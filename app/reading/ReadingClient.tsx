@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { CheckCircle, Lightbulb, Brain } from 'lucide-react'
 import { readingPassages } from '@/data/reading'
@@ -85,6 +85,12 @@ export default function ReadingClient() {
   const answeredCount = allQuestions.filter(({ key }) => picked[key] !== undefined).length
   const correctCount = allQuestions.filter(({ key, answer }) => picked[key] === answer).length
   const finished = answeredCount === allQuestions.length && allQuestions.length > 0
+  const resultRef = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    if (!finished) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    resultRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+  }, [finished])
 
   return (
     <div className="min-h-screen px-4 py-12 bg-surface text-ink-soft">
@@ -185,19 +191,20 @@ export default function ReadingClient() {
 
         {finished && (
           <section
+            ref={resultRef}
             aria-labelledby="reading-result-heading"
-            className="no-print mt-8 rounded-2xl border border-accent/30 bg-surface-raised p-6 text-center"
+            className="animate-slide-up no-print mt-8 rounded-2xl border border-accent/30 bg-surface-raised p-6 text-center"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/illustrations/reading-complete.svg" alt="" aria-hidden width={640} height={427} loading="lazy" className="mx-auto mb-3 h-[120px] w-[180px] rounded-lg object-cover" />
-            <h2 id="reading-result-heading" className="text-xl font-medium text-ink">
+            <img src="/illustrations/mascot-celebrate.svg" alt="" aria-hidden width={640} height={515} loading="lazy" className="mascot mx-auto mb-3 w-52 rounded-2xl object-cover" />
+            <h2 id="reading-result-heading" className="font-serif text-2xl font-bold text-ink">
               {tr('閱讀完成', 'Reading complete')}
             </h2>
-            <p className="mt-2 text-ink-soft">
-              {tr(
-                `你答啱 ${correctCount} / ${allQuestions.length} 題。呢個只係今次練習嘅結果，唔係等級預測。`,
-                `You answered ${correctCount} / ${allQuestions.length} correctly. This is just this practice result, not a grade prediction.`,
-              )}
+            <p className="mt-3 text-4xl font-semibold text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>
+              {correctCount} / {allQuestions.length}
+            </p>
+            <p className="mt-1 text-sm text-ink-muted">
+              {tr('呢個只係今次練習嘅結果，唔係等級預測。', 'This is just this practice result, not a grade prediction.')}
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <button
@@ -212,13 +219,13 @@ export default function ReadingClient() {
               </button>
               <Link
                 href="/subjects/english"
-                className="inline-flex min-h-12 items-center rounded-xl border border-line-strong px-5 text-sm text-ink-soft hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-12 items-center px-3 text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {tr('返英文科', 'Back to English')}
               </Link>
               <Link
                 href="/writing"
-                className="inline-flex min-h-12 items-center rounded-xl border border-line-strong px-5 text-sm text-ink-soft hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-12 items-center px-3 text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {tr('去寫作自評', 'Writing self-assessment')}
               </Link>

@@ -1125,9 +1125,16 @@ export default function PracticeSession({
               : `揀中 ${progressChosen}，未揀中 ${progressMissed}，第 ${current + 1} / ${totalQ} 題`}
             aria-label={locale === 'en' ? 'Progress' : '進度'}
           >
-            <div className="h-full rounded-full bg-accent" style={{ width: `${progressPct}%` }} />
+            <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progressPct}%` }} />
           </div>
- </div>
+          {(current + 1 === totalQ && totalQ > 1) || (totalQ >= 6 && current + 1 === Math.ceil(totalQ / 2)) ? (
+            <p className="mt-1.5 text-xs text-ink-muted" aria-hidden>
+              {current + 1 === totalQ
+                ? tr('最後一題，慢慢睇。', 'Last one — take your time.')
+                : tr('過咗一半，慢慢嚟。', 'Halfway there — steady pace.')}
+            </p>
+          ) : null}
+        </div>
  </div>
 
         {/* 2026-09-30（UX 循環 LOOP 8）：≥1024px 題目與回饋並排。1024×768 實測，題目卡只佔中間 672px、

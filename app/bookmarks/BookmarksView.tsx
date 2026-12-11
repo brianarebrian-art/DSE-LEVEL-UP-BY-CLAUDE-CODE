@@ -148,7 +148,8 @@ export default function BookmarksView() {
         {rows?.length === 0 && (
           <div className="rounded-2xl border border-line bg-surface-raised p-8 text-center flex flex-col items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/illustrations/empty-bookmarks.svg" alt="" aria-hidden width={640} height={427} loading="lazy" className="mb-4 h-[90px] w-[135px] rounded-lg object-cover" />
+            <img src="/illustrations/mascot-waiting.svg" alt="" aria-hidden width={640} height={533} loading="lazy" className="mascot mb-4 w-56 rounded-2xl object-cover" />
+            <h2 className="mb-1 text-lg font-semibold text-ink">{en ? 'Nothing saved yet' : '仲未收藏過'}</h2>
             <p className="text-sm text-ink-muted max-w-sm mb-4">
               {en
                 ? 'Nothing saved yet. While practising, tap “Save” under the explanation.'
