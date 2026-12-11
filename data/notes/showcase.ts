@@ -19,6 +19,8 @@ import { BATCH3_HEALTH } from './batch3-health'
 import { BATCH3_PE } from './batch3-pe'
 import { BATCH3_DESIGN_TECH } from './batch3-design-tech'
 import { BATCH3_VISUAL_ARTS } from './batch3-visual-arts'
+import { BATCH3_MUSIC } from './batch3-music'
+import { BATCH3_ICT } from './batch3-ict'
 
 /**
  * 知識凝結升級筆記（模板 v2 標準，內容原創）。
@@ -51,4 +53,6 @@ export const SHOWCASE_NOTES: Record<string, Record<string, StudyNote>> = mergeNo
   BATCH3_PE,
   BATCH3_DESIGN_TECH,
   BATCH3_VISUAL_ARTS,
+  BATCH3_MUSIC,
+  BATCH3_ICT,
 )
