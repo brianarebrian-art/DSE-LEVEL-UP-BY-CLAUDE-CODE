@@ -6,10 +6,11 @@ import { BATCH1_MATH } from './batch1-math'
 import { BATCH1_CHINESE } from './batch1-chinese'
 import { BATCH1_ENGLISH } from './batch1-english'
 import { BATCH1_CSD } from './batch1-csd'
+import { BATCH2_PHYSICS } from './batch2-physics'
 
 /**
  * 知識凝結升級筆記（模板 v2 標準，內容原創）。
- * 示範 25 份＋分批升級（第一批必修四科 63 份）。
+ * 示範 25 份＋分批升級（第一批必修四科 63 份、第二批理科 55 份）。
  * 優先級：overrides > showcase > generated。逐科深合併，唔覆蓋同科其他課題。
  */
 function mergeNotes(
@@ -29,4 +30,5 @@ export const SHOWCASE_NOTES: Record<string, Record<string, StudyNote>> = mergeNo
   SHOWCASE_B,
   SHOWCASE_C,
   BATCH1_MATH, BATCH1_CHINESE, BATCH1_ENGLISH, BATCH1_CSD,
+  BATCH2_PHYSICS,
 )
