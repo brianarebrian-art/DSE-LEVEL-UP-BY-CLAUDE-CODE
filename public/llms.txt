@@ -88,7 +88,7 @@ schemes, or a guaranteed grade.
 - [English learning route](https://www.dselevelup.com/dse-english): audience, writing formats and self-assessment
 - [Mathematics bank](https://www.dselevelup.com/subjects/math): current subject/topic practice options
 - [Topic notes](https://www.dselevelup.com/notes): subject-based revision notes
-- [Per-topic self-study notes](https://www.dselevelup.com/notes/math/quadratic_equations): every active subject topic has a printable note with concept, must-know points, exam tip, common trap, and a QR code that opens that topic’s practice session (browser Print → Save as PDF; no paid PDF API)
+- [Per-topic self-study notes](https://www.dselevelup.com/notes/math/quadratic_equations): printable topic notes across the active subjects, each with core concept, must-know points, exam tip and common trap, plus a QR code that opens that topic’s practice session (browser Print → Save as PDF). Notes are original revision material, not HKEAA papers, and note coverage is shown separately from live question-bank counts
 - [Writing self-assessment](https://www.dselevelup.com/writing): not AI grading
 - [Content methodology](https://www.dselevelup.com/methodology): original-question approach and limitations
 - [Transparency](https://www.dselevelup.com/transparency): claims and withdrawal information

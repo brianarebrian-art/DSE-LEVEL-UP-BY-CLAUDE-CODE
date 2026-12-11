@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { Search, BookOpen, Target, AlertTriangle, Lightbulb, Check, SlidersHorizontal } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import { isIdentityQuestion, IDENTITY_ANSWER, AI_BADGE } from '@/lib/sensei/identity'
@@ -103,11 +104,20 @@ export default function KnowledgeCardSearch() {
           />
           <button
             type="submit"
-            disabled={busy}
+            disabled={busy || !input.trim()}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-surface-sunken border border-accent/40 px-4 py-2 text-sm text-accent disabled:opacity-50"
           >
-            <Search size={14} /> {en ? 'Ask' : '問'}
+            <Search size={14} aria-hidden="true" /> {en ? 'Ask' : '問'}
           </button>
+          {(input || result) && (
+            <button
+              type="button"
+              onClick={() => { setInput(''); setResult(null); setRevealed({}) }}
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-ink/15 px-4 py-2 text-sm text-ink-muted hover:text-ink"
+            >
+              {en ? 'Clear' : '清除'}
+            </button>
+          )}
         </div>
       </form>
 
@@ -165,6 +175,8 @@ export default function KnowledgeCardSearch() {
         </div>
       )}
 
+      <div aria-live="polite">
+      {busy && <p className="text-sm text-ink-muted">{en ? 'Searching knowledge cards…' : '搜尋知識卡中…'}</p>}
       {result?.kind === 'identity' && (
         <div className="rounded-xl border border-accent/30 bg-accent/[0.06] p-4 text-sm leading-relaxed text-ink-soft">
           {en ? IDENTITY_ANSWER.en : IDENTITY_ANSWER.zh}
@@ -225,6 +237,11 @@ export default function KnowledgeCardSearch() {
                     {en ? `Next section (${shown}/${order.length})` : `下一段（${shown}/${order.length}）`}
                   </button>
                 )}
+                <p className="mt-4">
+                  <Link href={`/notes/${card.subject}`} className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface-raised px-3 py-2 text-sm font-medium text-ink hover:border-brand/50 hover:text-brand">
+                    {en ? 'Read this subject’s notes' : '睇呢科筆記'}
+                  </Link>
+                </p>
                 {/* 核對清單由四段式結構直接得出，唔係生成出嚟嘅新內容。 */}
                 {prefs.showChecklist && shown >= order.length && (
                   <ul className="mt-4 border-t border-ink/10 pt-3 space-y-1">
@@ -241,6 +258,7 @@ export default function KnowledgeCardSearch() {
           })}
         </div>
       )}
+      </div>
     </div>
   )
 }

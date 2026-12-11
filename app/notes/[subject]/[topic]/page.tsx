@@ -2,8 +2,7 @@ import { completeSeoMetadata, breadcrumbJsonLd, articleJsonLd } from '@/lib/seo'
 import { topicNotesSeoDescription } from '@/lib/dynamicSeoDescriptions'
 import { notFound } from 'next/navigation'
 import { getActiveSubjects, getSubject } from '@/data/subjects'
-import { getSubjectStudyNotes } from '@/lib/notes/studyNotes'
-import { getStudyNote } from '@/lib/notes/studyNotes'
+import { getSubjectStudyNotes, getStudyNote } from '@/lib/notes/studyNotes'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import NotesSubjectClient from '../NotesSubjectClient'
 
@@ -43,6 +42,7 @@ export default async function NotesTopicPage({
   const note = await getStudyNote(subject, topic)
   if (!meta || !note) notFound()
 
+  const siblings = Object.values(await getSubjectStudyNotes(subject)).filter((n) => n.topicId !== topic)
   const path = `/notes/${subject}/${topic}`
   const h1 = `${note.titleZh}自學筆記 · ${note.titleEn} revision notes` // i18n-exempt: bilingual H1
 
@@ -54,7 +54,6 @@ export default async function NotesTopicPage({
           path,
           title: h1,
           description: note.conceptZh.slice(0, 160),
-          dateModified: '2026-11-19',
         }),
         '@type': 'TechArticle',
       },
@@ -100,6 +99,21 @@ export default async function NotesTopicPage({
         </header>
 
         <NotesSubjectClient subjectId={subject} initialTopic={topic} />
+
+        {siblings.length > 0 && (
+          <nav className="no-print mx-auto max-w-4xl px-4 pb-10" aria-labelledby="related-notes-heading">
+            <h2 id="related-notes-heading" className="font-serif text-xl font-semibold text-ink">同科其他課題筆記 · More {meta.name} notes{/* i18n-exempt: 雙語已並列（server component 冇 locale） */}</h2>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {siblings.map((n) => (
+                <li key={n.topicId}>
+                  <a href={`/notes/${subject}/${n.topicId}`} className="flex min-h-11 items-center rounded-lg border border-line bg-surface-raised px-3 py-2 text-sm text-ink transition-colors hover:border-brand/50 hover:text-brand">
+                    {n.titleZh}<span className="text-ink-muted">{` · ${n.titleEn}`}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </>
   )
