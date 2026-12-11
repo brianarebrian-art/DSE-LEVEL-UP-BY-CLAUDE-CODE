@@ -102,8 +102,6 @@ const zh = {
     notes: '知識凝結',
     // 2026-09-30（UX 循環 LOOP 25）：「DNA」暗示系統建立了學習者模型，實際只是學生自選錯因的統計。
     errorDna: '錯誤模式',
-    // 2026-09-30（UX 循環 LOOP 21）：「等級預測」改名。它是本站練習數據的估算，不是考評局成績預測。
-    predictor: '練習表現',
     relax: '呼吸空間',
     // 側欄組名：主要四格 ＋ 更多（次要工具）。
     groupMain: '主要',
@@ -112,8 +110,10 @@ const zh = {
     // 見 components/Sidebar.tsx 註釋解釋點解換咗。
     quote: '選擇題練判斷，唔係背答案，亦唔等於成張卷。',
   },
-  // /predictor（Night Study「Grade Predictor」）。等級估算本身由 MasteryEstimate
-  // 講，呢度淨係頁面框架同兩個聚合嘅文案。
+  // 練習表現估算段（原 /predictor，2026-12-11 合併入 /dashboard，
+  // components/PracticePerformance.tsx）。等級估算本身由 MasteryEstimate
+  // 講，呢度淨係段落框架同兩個聚合嘅文案。app/predictor 未刪之前
+  // PredictorClient 亦用緊呢組鍵，唔可以喺刪頁之前拎走。
   predictor: {
     title: '練習表現估算',
     lead: '一個範圍，唔係一個承諾 —— 會跟住你練習而郁。',
@@ -525,7 +525,6 @@ const en: typeof zh = {
     account: 'Account',
     notes: 'Notes',
     errorDna: 'Error patterns',
-    predictor: 'Practice performance',
     relax: 'Breathing Space',
     groupMain: 'Main',
     groupMore: 'More',

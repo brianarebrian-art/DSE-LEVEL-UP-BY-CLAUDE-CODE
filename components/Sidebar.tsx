@@ -10,7 +10,6 @@ import {
   UserRound,
   NotebookPen,
   Dna,
-  ChartColumnIncreasing,
   Leaf,
 } from 'lucide-react'
 import { useT, useLocale } from '@/lib/i18n'
@@ -27,7 +26,6 @@ const PRIMARY = [
 const MORE = [
   { href: '/notes', key: 'notes' as const, Icon: NotebookPen, exact: false },
   { href: '/dashboard#error-dna', key: 'errorDna' as const, Icon: Dna, exact: true },
-  { href: '/predictor', key: 'predictor' as const, Icon: ChartColumnIncreasing, exact: false },
   { href: '/relax', key: 'relax' as const, Icon: Leaf, exact: false },
 ]
 

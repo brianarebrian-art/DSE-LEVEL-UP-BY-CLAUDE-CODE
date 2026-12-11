@@ -22,6 +22,8 @@ import MasteryRing from '@/components/MasteryRing'
 import SyncStatus from '@/components/SyncStatus'
 import SyncReadyBannerGate from '@/components/SyncReadyBannerGate'
 import ErrorDNA from '@/components/ErrorDNA'
+// Stage 3 merge (2026-12-11): former /predictor sections, now on this page.
+import PracticePerformance from '@/components/PracticePerformance'
 import DailyPlan from '@/components/DailyPlan'
 // 第 2 週 · 引擎四：今日學習光譜（溫柔每日建議，每日最多 3 條，逐條可撳走）
 import GentleSuggestions from '@/components/GentleSuggestions'
@@ -87,7 +89,7 @@ export default function DashboardPageClient() {
 
   // 錨點（/dashboard#error-dna、#review）要等數據到咗先捲得到。
   // 首次 render 係骨架屏，Next 處理 hash 嗰一刻目標 section 仲未存在 ——
-  // 唔補呢一步，由側欄或者 /predictor 撳過嚟，會停喺頁頂而唔會有任何錯誤。
+  // 唔補呢一步，由側欄或者本頁「練習表現」卡撳過嚟，會停喺頁頂而唔會有任何錯誤。
   //
   // 捲一次都唔夠：上面十幾個組件各自喺自己嘅 effect 讀 localStorage，陸續出現，
   // 會將目標推落去（實測捲完之後仲差 2,512px）。所以每格重新對準，連續 5 格
@@ -386,8 +388,8 @@ export default function DashboardPageClient() {
             模板嘅 dashboard 畫咗五格，其餘四格呢頁本身已經有（近 30 日統計卡、
             DailyPlan、錯題 DNA、逐科表現）—— 再畫一次就係同一批數據出兩次。
             真係缺嘅得呢一格。模板第一行係 Focus Mode，Brian 2026-09-05 已剷除
-            （536397f），換成等級預測：/predictor 除咗側欄之外本來冇任何入口，
-            而側欄喺 1024px 以下唔出。 */}
+            （536397f），換成練習表現入口。2026-12-11 階段 3 合併：/predictor
+            嘅表現段搬咗入本頁（#practice-performance），呢格改做頁內錨點。 */}
         <section className="mb-10 rounded-2xl border border-line bg-surface-raised p-5">
  <h2 className="mb-4 font-serif text-lg text-ink">{en ? "Today's rhythm" : '今日節奏'}</h2>
  <div className="space-y-3">
@@ -401,7 +403,7 @@ export default function DashboardPageClient() {
                 tone: 'bg-violet/15 text-violet-strong',
               },
               {
-                href: '/predictor',
+                href: '#practice-performance',
                 Icon: ChartColumnIncreasing,
                 title: en ? 'Practice performance' : '練習表現',
                 body: en ? 'A range, not a promise — per subject.' : '每科一個範圍，唔係一個承諾。',
@@ -460,7 +462,7 @@ export default function DashboardPageClient() {
         <DailyPlan />
 
         {/* F-REV: 錯題重溫智能排程（艾賓浩斯 1/3/7/14/30 日，本地數據）
-            id 係 /predictor「下一步」嘅錨點。scroll-mt 避開 fixed Navbar（h-16）。 */}
+            id 係本頁「練習表現估算」段「下一步」嘅錨點。scroll-mt 避開 fixed Navbar（h-16）。 */}
         <div id="review" className="mb-10 scroll-mt-20">
  <ReviewScheduler />
  </div>
@@ -625,6 +627,12 @@ export default function DashboardPageClient() {
         {/* 第 3 週 · 引擎二之二：個人進度時間軸。擺喺課題掌握度同錯題指紋之間 ——
             掌握度講「而家點」，時間軸講「同上一段時間比點」，錯題指紋講「點解」。 */}
         <PersonalTimeline />
+
+        {/* 階段 3 合併（2026-12-11）：原 /predictor「練習表現估算」段搬入本頁。
+            擺喺時間軸之後、完整錯誤模式之前 —— 先摘要（逐週正確率／錯因分佈／
+            各科估算／下一步），再落完整版；唔推低上面嘅今日行動卡。
+            quiet mode 收起數字（同統計卡同一原則，UX audit B5 (b)）。 */}
+        {!quiet && <PracticePerformance refreshKey={version} />}
 
         {/* 錯題 DNA 兩件（分佈 ＋ 30 日雷達）包埋一齊，做側欄「錯題 DNA」嘅落腳點。
             冇另開 /error-dna：Brian 2026-09-05 將「溫書地圖」合併返進度頁（536397f），

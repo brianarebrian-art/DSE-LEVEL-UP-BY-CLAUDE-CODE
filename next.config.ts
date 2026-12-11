@@ -95,8 +95,11 @@ const nextConfig: NextConfig = {
       { source: '/trust', destination: '/transparency', permanent: true },
       { source: '/community-safety', destination: '/transparency#student-safety', permanent: true },
       { source: '/sensei', destination: '/notes', permanent: true },
-      // /predictor stays until its performance sections merge into
-      // /dashboard (stage 3); redirecting now would hide live data.
+      // Stage 3 merge (2026-12-11): /predictor's practice-performance
+      // sections now live on /dashboard (#practice-performance).
+      // Permanent, same as the other merges above. The app/predictor
+      // files are deleted only after this redirect is verified live.
+      { source: '/predictor', destination: '/dashboard', permanent: true },
     ]
   },
   async headers() {
