@@ -109,7 +109,14 @@ export function answerSheetUrl(spec: PaperSpec): string {
 }
 
 export function decodePaperCode(code: string): PaperSpec | null {
-  const parts = String(code ?? '').trim().toLowerCase().split(SEP)
+  // 卷號容錯：學生可能貼成條對答案連結、全形「～」、卷號前後有空格或大寫。
+  // 只做表面正規化，舊卷號逐字照舊解得返，唔改任何已印出嘅 code 格式。
+  let raw = String(code ?? '').trim()
+  const fromUrl = /[?&]p=([^&\s]+)/.exec(raw)
+  if (fromUrl) {
+    try { raw = decodeURIComponent(fromUrl[1]) } catch { raw = fromUrl[1] }
+  }
+  const parts = raw.toLowerCase().replace(/[～〜]/g, SEP).replace(/\s+/g, '').split(SEP)
   if (parts.length < 4 || parts.length > 6) return null
   const [subject, topic, sizeRaw, seed, ...extras] = parts
   const size = Number(sizeRaw)
