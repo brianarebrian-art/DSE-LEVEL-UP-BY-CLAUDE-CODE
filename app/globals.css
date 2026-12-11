@@ -63,6 +63,11 @@
   --color-accent-hover: #3E555B;
   --color-accent-soft: #7C9AA6;    /* 裝飾／圖表；唔做唯一字色 */
   --color-on-accent: #FFFFFF;
+  /* 品牌綠（2026-12-11 六項大改③）：由吉祥物 hoodie 嘅鼠尾草綠抽出、壓深至 AA。
+     淺色 #3E6B4F 落奶油三底面 5.41／6.04／5.17；深色主題覆寫 #9AB89D 落深底 8.13／7.18／6.28。
+     只准落奶油／深色底做標題裝飾線、數字同吉祥物周邊；深青／陶土實底唔用綠字（對比唔夠）。 */
+  --color-brand: #3E6B4F;
+  --color-brand-soft: #DCE8DC; /* 裝飾底襯（拱形底等），唔載字 */
   --color-line: rgba(44, 42, 41, 0.08);
   --color-line-strong: rgba(44, 42, 41, 0.16);
 
@@ -210,6 +215,8 @@
      （5.87 → 4.85），不過仍然過 AA，所以照跟色表。
      全站 44 處全部係 bg-accent-hover，零處做字色 —— 已核。 */
   --color-on-accent: var(--color-ml-on-brand);      /* #1a1917 */
+  --color-brand: #9AB89D; /* 深底 AA 8.13／7.18／6.28 */
+  --color-brand-soft: #2E3B30; /* 裝飾底襯，唔載字 */
 
   /* 規格 --border-subtle / --border-hover 原值照收。實測疊落卡面 (#252422)：
      0.06 → #312f2d，對比 1.16；0.12 → #3c3b37，對比 1.38。

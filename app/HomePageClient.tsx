@@ -87,9 +87,15 @@ export default function HomePage() {
       <section id="homepage-hero" aria-labelledby="homepage-heading" className="relative px-4 pb-12 pt-5 sm:pb-16 sm:pt-8">
         <div className="relative z-10 mx-auto grid max-w-5xl items-start gap-8 md:grid-cols-[1.1fr_0.9fr] md:gap-14">
           <div className="hero-rise text-center md:text-left">
-            <h1 id="homepage-heading" className="font-serif hero-rise-1 mb-3 text-[2.125rem] font-bold leading-[1.3] tracking-tight text-ink sm:text-5xl">
-              {en ? 'A little practice. A clearer mind.' : '每日行少少，個腦清晰啲。'}
-            </h1>
+            {/* 手機首屏：吉祥物細尺寸伴隨 h1（六項大改①），快選位置不變、唔推落摺疊下 */}
+            <div className="flex items-center justify-center gap-3 md:block">
+              <h1 id="homepage-heading" className="font-serif hero-rise-1 mb-3 text-[2.125rem] font-bold leading-[1.3] tracking-tight text-ink sm:text-5xl">
+                {en ? 'A little practice. A clearer mind.' : '每日行少少，個腦清晰啲。'}
+              </h1>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden width={714} height={581} className="mascot mb-3 w-20 shrink-0 sm:w-24 md:hidden" />
+            </div>
+            <div aria-hidden className="mx-auto mb-4 h-1 w-14 rounded-full bg-brand md:mx-0" />
             <p className="mx-auto mb-3 max-w-xl text-base leading-relaxed text-ink-muted md:mx-0">
               {en
                 ? `${SESSION_SIZE} thoughtful questions · about ${sessionMins} minutes · take it at your own pace.`
@@ -129,7 +135,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-mascot hero-rise hero-rise-2 relative mx-auto flex w-full max-w-sm justify-center md:max-w-none">
+          <div className="hero-mascot hero-rise hero-rise-2 relative mx-auto hidden w-full max-w-sm justify-center md:flex md:max-w-none">
+            {/* 桌面拱形底襯（品牌綠裝飾底，唔載字） */}
+            <div aria-hidden className="absolute bottom-0 left-1/2 aspect-[4/5] w-[82%] -translate-x-1/2 rounded-t-full bg-brand-soft" />
             <div className="relative w-full max-w-[240px] sm:max-w-[340px] md:max-w-[440px]">
               {/* 吉祥物主視覺（Ho 提供原圖，去黑底透明底） */}
               {/* eslint-disable-next-line @next/next/no-img-element */}

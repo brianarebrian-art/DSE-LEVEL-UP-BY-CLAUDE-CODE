@@ -15,6 +15,7 @@ import { useLocale } from '@/lib/i18n'
 import { searchSubjects } from '@/lib/subjectSearch'
 import { recentSubjectIds } from '@/lib/quickStart'
 import { loadAttempts } from '@/lib/progress'
+import { getTopicStats, topicLabel } from '@/lib/topicStats'
 import { SESSION_SIZE } from '@/lib/entitlements'
 
 // Tailwind needs literal class names, so map accents explicitly.
@@ -44,10 +45,30 @@ export default function SubjectsView() {
 
   // 最近練過的科目（UX 循環 LOOP 16）：只讀本機現有的練習紀錄，掛載後才讀，避免 SSR 不一致。
   const [recent, setRecent] = useState<SubjectMeta[]>([])
+  // 科目卡個人化（六項大改⑥）：只用本機真實紀錄（登入同步後同樣喺本機）。
+  // 冇紀錄嘅科目唔顯示任何數字，卡上描述本身就係代表課題。
+  const [personal, setPersonal] = useState<Record<string, { done: number; recentTopic: string }>>({})
   useEffect(() => {
     const live = (id: string) => counts !== null && (subjectInventory(counts, id)?.total ?? 0) > 0
-    setRecent(recentSubjectIds(loadAttempts(), live).map((id) => subjects.find((s) => s.id === id)!))
-  }, [counts])
+    const attempts = loadAttempts()
+    setRecent(recentSubjectIds(attempts, live).map((id) => subjects.find((s) => s.id === id)!))
+    const map: Record<string, { done: number; recentTopic: string }> = {}
+    for (const e of getTopicStats()) {
+      const cur = map[e.subjectId] ?? { done: 0, recentTopic: '' }
+      cur.done += e.total
+      map[e.subjectId] = cur
+    }
+    // 最近課題：最近一節入面做得最多嗰個課題標籤（topicStats 有顯示名）
+    const labelByKey = new Map(getTopicStats().map((e) => [`${e.subjectId}::${e.topic}`, e]))
+    for (const a of [...attempts].sort((x, y) => y.timestamp - x.timestamp)) {
+      const cur = map[a.subjectId]
+      if (!cur || cur.recentTopic) continue
+      const top = [...(a.topicResults ?? [])].sort((x, y) => y.total - x.total)[0]
+      const entry = top ? labelByKey.get(`${a.subjectId}::${top.topic}`) : undefined
+      if (entry) cur.recentTopic = topicLabel(entry, locale === 'en')
+    }
+    setPersonal(map)
+  }, [counts, locale])
 
   // Search / category / sort — over the single free, open subject grid.
   const [query, setQuery] = useState('')
@@ -107,6 +128,13 @@ export default function SubjectsView() {
           </Link>
  </h2>
  <div className="text-xs text-ink-muted mb-2 leading-relaxed">{desc(s)}</div>
+        {personal[s.id] && personal[s.id].done > 0 && (
+          <p className="mb-2 text-xs text-brand" style={{ fontVariantNumeric: 'tabular-nums' }}>
+            {en
+              ? `You have done ${personal[s.id].done} questions${personal[s.id].recentTopic ? ` · most recent topic: ${personal[s.id].recentTopic}` : ''}`
+              : `你做過 ${personal[s.id].done} 題${personal[s.id].recentTopic ? ` · 最近課題：${personal[s.id].recentTopic}` : ''}`}
+          </p>
+        )}
         {/* 2026-09-30（改進循環 2）：唔逐項口試／實作；數字跟即時公開題庫。 */}
         {inventory !== null && (
         <div className="text-[11px] text-ink-muted mb-3 tabular-nums">
