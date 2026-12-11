@@ -47,9 +47,14 @@ export default function ReviewScheduler() {
       </p>
 
       {due.length === 0 ? (
-        <p className="text-sm text-ink-muted py-4 text-center">
-          {en ? 'No reviews due today — take it easy.' : '今日冇重溫任務，休息吓啦。'}
-        </p>
+        <div className="py-4 text-center">
+          {/* 錯題清空休息姿勢（六項大改④） */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/mascot-rest.svg" alt="" aria-hidden width={640} height={428} loading="lazy" className="mascot mx-auto mb-3 w-44 rounded-xl object-cover" />
+          <p className="text-sm text-ink-muted">
+            {en ? 'No reviews due today — take it easy.' : '今日冇重溫任務，休息吓啦。'}
+          </p>
+        </div>
  ) : (
  <div className="space-y-2.5">
           {due.map((d) => {

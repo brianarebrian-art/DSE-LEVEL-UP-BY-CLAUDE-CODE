@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { useLocale } from '@/lib/i18n'
-import Illustration from '@/src/components/ui/Illustration'
 
 // Custom 404 body. The document title and robots tags live on the server
 // not-found page so missing URLs are not published with the homepage metadata.
@@ -12,8 +11,10 @@ export default function NotFoundView() {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 text-center">
       <div>
-        <div className="mb-4 flex justify-center text-warning" aria-hidden>
-          <Illustration name="error-state" width={160} height={120} className="text-warning" />
+        <div className="mb-4 flex justify-center">
+          {/* 官方吉祥物攤地圖搵路（六項大改④） */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/mascot-map.svg" alt="" aria-hidden width={640} height={640} className="mascot w-48 rounded-2xl object-cover" />
         </div>
         <h1 className="text-2xl font-extrabold mb-2">{en ? 'Page not found' : '搵唔到呢一頁'}</h1>
         {/* light-first 遷移漏網：text-slate-400 落 #FAFAF8 只有 2.52:1，未過 AA。 */}

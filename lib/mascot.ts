@@ -70,7 +70,11 @@ export const PLACEMENTS = {
 
 // 2026-12-11 吸引力升級：官方吉祥物（綠 hoodie）新姿勢資產
 // public/illustrations/mascot-celebrate.svg（結果頁／閱讀完成）同
-// mascot-waiting.svg（進度空狀態／收藏空狀態），經 <img className="mascot">
+// mascot-waiting.svg（進度空狀態／收藏空狀態）；2026-12-11 六項大改④再加
+// mascot-companion（答錯解析陪伴，只喺答完之後出現）／mascot-search（查概念搵唔到）／
+// mascot-map（404）／mascot-loading（練習載入）／mascot-rest（重溫清空）／
+// mascot-breathe（呼吸空間，取代 armchair 舊貼紙；舊貼紙檔保留，design-sync 仍引用）。
+// 全部經 <img className="mascot">
 // 接入，舒適模式同舊貼紙一樣整隻收埋。PLACEMENTS 仍登記路由層面
 // 「邊頁有吉祥物」，姿勢名指舊貼紙系統；新資產唔入 POSES（唔係 public/owl/）。
 

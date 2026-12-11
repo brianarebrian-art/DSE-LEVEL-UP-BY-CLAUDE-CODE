@@ -6,7 +6,6 @@ import { useLocale} from '@/lib/i18n'
 import { IG_GROUP_ENTRY_NOTE} from '@/lib/site'
 import SpotIcon from '@/src/components/ui/SpotIcon'
 import type { SensoryPref} from './SensoryMenu'
-import Mascot from '@/components/Mascot'
 
 // 呼吸空間入口（階段 3 合併組）：一個入口、入面分區 ——
 // 呼吸／聲音／落地／放榜等待／時間囊／同戰友傾偈。
@@ -42,7 +41,9 @@ return (
 <div>
 <header className="mb-4 text-center">
 <div className="mb-2 flex justify-center">
-<Mascot pose="armchair" height={132} />
+{/* 官方吉祥物呼吸姿勢（六項大改④，取代 armchair 舊貼紙） */}
+{/* eslint-disable-next-line @next/next/no-img-element */}
+<img src="/illustrations/mascot-breathe.svg" alt="" aria-hidden width={640} height={640} loading="lazy" className="mascot w-36 rounded-2xl object-cover" />
 </div>
 <h1 className="font-serif text-3xl italic text-ink text-balance sm:text-4xl">
 {en? "You don't have to push every minute.": '唔使每一分鐘都逼自己。'}

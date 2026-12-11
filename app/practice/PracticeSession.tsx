@@ -1027,7 +1027,10 @@ export default function PracticeSession({
         <div className="absolute right-3 top-16">
           <A11yButton className="!inline-flex h-12 w-12 min-h-12 min-w-12" />
         </div>
- <Loader2 size={28} aria-hidden className="animate-spin text-accent motion-reduce:animate-none" />
+ {/* 載入翻書姿勢（六項大改④）；舒適模式經 .mascot 收埋，文字照出 */}
+ {/* eslint-disable-next-line @next/next/no-img-element */}
+ <img src="/illustrations/mascot-loading.svg" alt="" aria-hidden width={640} height={640} className="mascot w-36 rounded-2xl object-cover" />
+ <Loader2 size={20} aria-hidden className="animate-spin text-accent motion-reduce:animate-none" />
  <span className="text-sm">{t.practice.loading}</span>
  </div>
  )
@@ -1360,9 +1363,14 @@ export default function PracticeSession({
                 ) : (
                   /* Wrong → the solution shows straight away (2026-10-02, charter §7.2). */
                   <div className="practice-explain practice-miss rounded-2xl p-5 mb-4 border border-warning/30 bg-warning/[0.06] shadow-sm">
- <div className="flex items-center gap-2 mb-3">
+ <div className="flex items-center gap-3 mb-3">
+ {/* 答錯陪伴姿勢（六項大改④）：只喺答完之後嘅解析出現，做緊題嗰陣唔擺，唔嘲笑 */}
+ {/* eslint-disable-next-line @next/next/no-img-element */}
+ <img src="/illustrations/mascot-companion.svg" alt="" aria-hidden width={640} height={679} loading="lazy" className="mascot w-14 shrink-0 rounded-lg object-cover" />
+ <div className="flex items-center gap-2">
  <Brain size={18} aria-hidden className="text-warning" />
- <span className="text-warning font-medium">{tr('未揀中', 'Not the one chosen')}</span>
+ <span className="text-warning font-medium">{tr('未揀中，慢慢睇', 'Not the one chosen — take your time')}</span>
+ </div>
  </div>
  <div className="border-t border-warning/15 pt-3">
  <StagedExplanation

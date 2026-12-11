@@ -173,6 +173,9 @@ export default function KnowledgeCardSearch() {
 
       {result?.kind === 'miss' && (
         <div className="rounded-xl border border-ink/15 bg-ink/[0.03] p-4 text-sm leading-relaxed text-ink-muted">
+          {/* 官方吉祥物拎放大鏡（六項大改④）：搵唔到都唔砌答案 */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/mascot-search.svg" alt="" aria-hidden width={640} height={427} loading="lazy" className="mascot mb-3 w-40 rounded-xl object-cover" />
           {en
             ? 'No knowledge card covers that yet. Nothing will be made up — a card only appears here after a person has written and approved it.'
             : '暫時沒有知識卡涵蓋這一題。這裡不會自行編一個出來 —— 卡片必須經真人撰寫並批准後才會在此出現。'}
