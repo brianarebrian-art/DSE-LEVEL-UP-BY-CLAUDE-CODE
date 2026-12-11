@@ -29,10 +29,11 @@ test('the input log is not reordered in place', () => {
 test('the page reads the log after mount and links each chip to a session', () => {
   const view = readFileSync('app/subjects/SubjectsView.tsx', 'utf8')
   const fx = view.slice(view.indexOf('const [recent, setRecent]'), view.indexOf('// Search / category / sort'))
-  assert.match(fx, /useEffect\(\(\) => \{[\s\S]*recentSubjectIds\(loadAttempts\(\), live\)/)
+  assert.match(fx, /const attempts = loadAttempts\(\)/)
+  assert.match(fx, /useEffect\(\(\) => \{[\s\S]*recentSubjectIds\(attempts, live\)/)
   const row = view.slice(view.indexOf('{recent.length > 0 && ('), view.indexOf('{/* Controls: search + sort */}'))
   assert.match(row, /livePracticePath\(s\.id, null, counts\)/)
   assert.match(fx, /counts !== null/)
-  assert.match(fx, /\[counts\]/)
+  assert.match(fx, /\[counts, locale\]/)
   assert.match(row, /min-h-12/)
 })

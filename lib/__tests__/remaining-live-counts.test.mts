@@ -66,9 +66,9 @@ test('admin and practice labels refresh and do not manufacture review coverage',
   assert.doesNotMatch(admin, /getSubjectQuestions|reviewedTotal/)
   assert.match(admin, /label="覆蓋率".*value="—"/)
   const practice = read('app/practice/page.tsx')
-  assert.match(practice, /<LiveBankCount subject=\{s\.id\} field="mc" \/>/)
-  assert.match(practice, /<LiveBankCount subject=\{s\.id\} field="written" \/>/)
-  assert.match(practice, /The directory lists \{subjects\.length\} HKDSE subject entries/)
+  // 2026-12-11 審計：/practice 逐科題數清單已刪，公開索引靠 /subjects。
+  assert.match(practice, /去科目總覽揀科開始/)
+  assert.doesNotMatch(practice, /LiveBankCount/)
   assert.doesNotMatch(practice, /questions across \{subjects\.length\}|涵蓋 \{subjects\.length\}/)
   assert.doesNotMatch(practice, /getSubjectQuestions/)
   const count = read('components/LiveBankCount.tsx')

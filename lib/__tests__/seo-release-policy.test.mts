@@ -94,7 +94,7 @@ test('STATIC_ROUTES must not list noindex paths (avoids maintainer traps)', asyn
 })
 
 test('robots permits reading page noindex, CSS, JS and images', () => {
-  assert.equal(robots().sitemap, SITE_ORIGIN + '/sitemap.xml')
+  assert.deepEqual(robots().sitemap, [SITE_ORIGIN + '/sitemap.xml', SITE_ORIGIN + '/sitemap-questions.xml'])
   const rules = robots().rules
   assert.ok(Array.isArray(rules))
   for (const rule of rules) assert.deepEqual(rule.disallow, ['/api/'])

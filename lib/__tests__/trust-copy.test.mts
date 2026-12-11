@@ -90,8 +90,8 @@ test('/about describes what the site really does', () => {
   const a = strip(readFileSync('app/about/AboutClient.tsx', 'utf8'))
   assert.doesNotMatch(a, /每一種思維陷阱|逆向清錯策略|學術精準度是生死線|every trap you fall for|Academic precision is the red line/)
   // Wording since founders' reply 21a ("21 ok", audit #10, 2026-10-04): same meaning, in Cantonese.
-  assert.match(a, /系統會記住你喺邊啲課題答錯，建議你下一步練邊個課題，仲會按時提你重溫答錯嘅題/)
-  assert.match(a, /答案同解析上線前都要通過自動檢查；題目未經註冊教師審定。收到錯誤報告會盡快修正，收起咗嘅題目會喺透明度頁公開。/)
+  assert.match(a, /練習按課題分好，你可以揀自己想練嘅課題，答錯嘅題亦可以再做一次/)
+  assert.match(a, /經自動檢查之後上線；發現有錯，我哋會落架或者修正/)
 })
 
 // Founders' reply 21a (audit #10): the Chinese About copy drops the overstatements.

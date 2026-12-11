@@ -95,9 +95,10 @@ test('同步數量由兩條實際同步清單計出，唔可以硬編 12', () =>
   assert.doesNotMatch(privacy, /同步嘅只有 12 項|exactly 12 items sync/)
 })
 
-test('/practice 科目清單明確標示總題數同題型拆分', () => {
-  const practice = fs.readFileSync('app/practice/page.tsx', 'utf8')
-  assert.match(practice, /總題數 \/ total questions（<LiveBankCount subject=\{s\.id\} field="mc" \/> MC \/ multiple-choice、<LiveBankCount subject=\{s\.id\} field="written" \/> 書寫題 \/ written-response）/)
+test('/subjects 科目卡明確標示題型拆分（/practice 清單已刪）', () => {
+  const view = fs.readFileSync('app/subjects/SubjectsView.tsx', 'utf8')
+  assert.match(view, /\$\{mc\} 條 MC · 書寫（自評）\$\{written\} 條/)
+  assert.match(view, /\$\{mc\} MC · \$\{written\} written \(self-marked\)/)
   const liveCount = fs.readFileSync('components/LiveBankCount.tsx', 'utf8')
   assert.match(liveCount, /useLiveBankCounts\(\)/)
   assert.match(liveCount, /value === null \? '—'/)

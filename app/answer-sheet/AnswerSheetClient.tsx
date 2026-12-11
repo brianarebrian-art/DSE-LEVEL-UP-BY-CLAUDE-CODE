@@ -671,7 +671,7 @@ export default function AnswerSheetClient() {
                                   {tr(`逐分自剔：你寫中咗邊啲得分點？（已剔 ${ticked.length} / ${points.length}）`, `Tick the marking points you covered (${ticked.length} of ${points.length})`)}
                                 </p>
                                 <p className="mt-1 text-xs text-ink-muted">
-                                  {tr('呢個係俾你自己對照，唔係 AI 評分，亦唔會俾等級預測。', 'This is for your own comparison — not AI marking, and no grade prediction.')}
+                                  {tr('呢個係俾你自己對照，唔係 AI 評分，亦唔會影響練習表現估算。', 'This is for your own comparison — not AI marking, and it does not affect the practice performance estimate.')}
                                 </p>
                                 <ul className="mt-2 space-y-1.5">
                                   {points.map((point, pi) => {

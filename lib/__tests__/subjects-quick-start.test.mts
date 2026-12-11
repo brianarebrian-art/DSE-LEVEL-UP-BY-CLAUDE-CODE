@@ -18,7 +18,7 @@ const card = code.slice(code.indexOf('const SubjectCard'), code.indexOf('const C
 test('live cards use published inventory to select MC or written practice and cap the session', () => {
   assert.match(card, /livePracticePath\(s\.id, null, counts\)/)
   assert.match(card, /inventory === null/)
-  assert.match(card, /Math\.min\(SESSION_SIZE, inventory\.mc > 0 \? inventory\.mc : inventory\.written\)/)
+  assert.match(card, /Math\.min\(SESSION_SIZE, inventory\.mc\)/)
   // The count comes from SESSION_SIZE, never a literal.
   assert.match(card, /開始 \$\{size\} 題/)
   assert.doesNotMatch(card, /開始 10 題|Start 10 questions/)

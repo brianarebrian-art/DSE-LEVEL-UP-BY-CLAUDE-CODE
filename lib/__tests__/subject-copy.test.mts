@@ -92,7 +92,8 @@ test('the homepage hero does not wait for JavaScript to become visible', () => {
   assert.match(hero, /hero-rise/)
   assert.match(read('app/globals.css'), /@keyframes hero-rise/)
   // The primary call to action comes before the alumni line and trust chips.
-  assert.ok(hero.indexOf('hero.ctaStartHref') < hero.indexOf('h.trust1'), 'CTA before trust chips')
+  assert.ok(page.indexOf('hero.ctaStartHref') < page.indexOf('h.trust1'), 'CTA before trust chips')
+  assert.doesNotMatch(hero, /h\.trust1/)
   // Size the mascot through its wrapper: an unlayered `img { height: auto }` in
   // globals.css overrides any Tailwind height class on the image itself.
   assert.doesNotMatch(hero, /<Mascot[^>]*className="[^"]*\bh-\[/)
