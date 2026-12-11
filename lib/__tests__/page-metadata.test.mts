@@ -18,8 +18,6 @@ import path from 'node:path'
 /** 唔需要獨立 metadata 嘅頁，每個要有理由。 */
 const EXEMPT: { route: string; why: string }[] = [
   { route: 'app/page.tsx', why: '首頁 —— title/description 由 app/layout.tsx 嘅預設提供，本身就係最貼切嗰個。' },
-  { route: 'app/dev/answer-cards/page.tsx', why: '開發用內部頁，唔喺 sitemap、唔會出現喺搜尋結果。' },
-  { route: 'app/dev/long-session/page.tsx', why: '開發用內部頁，唔喺 sitemap、唔會出現喺搜尋結果。' },
   { route: 'app/admin/page.tsx', why: '管理員後台，noindex，唔會出現喺搜尋結果。' },
 ]
 

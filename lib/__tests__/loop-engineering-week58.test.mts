@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 import { buildCatalog } from '../loop-engineering/catalog.ts'
 import { isLoopDisclosureRouteHidden, PREVIEW_ITEM_LABEL_ZH } from '../loop-engineering/disclosure.ts'
@@ -165,12 +165,10 @@ test('答錯、只加運算量與未簽署都不能當成已核准', () => {
 test('預覽路由在 production 404，草稿經題庫 loader 進入練習', () => {
   assert.equal(isLoopDisclosureRouteHidden({ VERCEL_ENV: 'production', NODE_ENV: 'production' }), true)
   assert.equal(isLoopDisclosureRouteHidden({ VERCEL_ENV: 'preview', NODE_ENV: 'production' }), false)
-  const page = readFileSync('app/dev/loop-week58/page.tsx', 'utf8')
-  const disclosure = readFileSync('app/dev/loop-disclosure/page.tsx', 'utf8')
-  for (const source of [page, disclosure]) {
-    assert.match(source, /isLoopDisclosureRouteHidden\(\)/)
-    assert.match(source, /notFound\(\)/)
-  }
+  // 2026-12-11 Stage 2：app/dev 預覽頁已刪，舊 URL 永久轉址去首頁。
+  assert.equal(existsSync('app/dev/loop-week58/page.tsx'), false)
+  assert.equal(existsSync('app/dev/loop-disclosure/page.tsx'), false)
+  assert.match(readFileSync('next.config.ts', 'utf8'), /source: '\/dev\/:path\*', destination: '\/'/)
   const preview = readFileSync('components/loop/LoopWeek58Preview.tsx', 'utf8')
   assert.match(preview, /PREDICTION_DISCLOSURE_ZH/)
   assert.match(preview, /BANK_DISCLOSURE_ZH/)
@@ -186,7 +184,7 @@ test('預覽路由在 production 404，草稿經題庫 loader 進入練習', () 
   assert.doesNotMatch(bank, /skipUpgradeOverlay/)
   assert.match(readFileSync('app/api/practice/catalog/route.ts', 'utf8'), /loadMcBank|loadWrittenBank/)
   assert.match(readFileSync('lib/loop-engineering/week58-batch.ts', 'utf8'), /week58-drafts\.json/)
-  assert.match(readFileSync('next.config.ts', 'utf8'), /week58-drafts\.json/)
+  assert.doesNotMatch(readFileSync('next.config.ts', 'utf8'), /week58-drafts\.json/)
   assert.match(readFileSync('lib/pageOrder.ts', 'utf8'), /\/dev\/loop-week58/)
   assert.match(readFileSync('scripts/integration-guard.mjs', 'utf8'), /\/dev\/loop-week58/)
   assert.equal(readFileSync('data/questions/overlays/math.json', 'utf8').includes('loop-w58-'), false)

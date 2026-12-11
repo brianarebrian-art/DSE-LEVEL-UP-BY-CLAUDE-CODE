@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 import {
   BASELINE_PROFILES,
@@ -284,9 +284,9 @@ test('披露預覽在 production 404，在 preview 不 404', () => {
   assert.equal(isLoopDisclosureRouteHidden({ VERCEL_ENV: 'preview', NODE_ENV: 'production' }), false)
   assert.equal(isLoopDisclosureRouteHidden({ VERCEL_ENV: 'preview', NODE_ENV: 'development' }), false)
   assert.equal(isLoopDisclosureRouteHidden({ NODE_ENV: 'development' }), false)
-  const route = readFileSync('app/dev/loop-disclosure/page.tsx', 'utf8')
-  assert.match(route, /isLoopDisclosureRouteHidden\(\)/)
-  assert.match(route, /notFound\(\)/)
+  // 2026-12-11 Stage 2：app/dev 預覽頁已刪，舊 URL 永久轉址去首頁。
+  assert.equal(existsSync('app/dev/loop-disclosure/page.tsx'), false)
+  assert.match(readFileSync('next.config.ts', 'utf8'), /source: '\/dev\/:path\*', destination: '\/'/)
 })
 
 test('提示與問卷已定稿存放，問卷不可發放', () => {

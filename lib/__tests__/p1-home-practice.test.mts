@@ -50,7 +50,10 @@ test('narrow practice pages keep the next button clear of the support control', 
   assert.match(block, /height:\s*56px;/)
   assert.match(block, /\.practice-explain\s*\{[^}]*padding-bottom:\s*calc\(72px \+ env\(safe-area-inset-bottom, 0px\)\);/)
   assert.match(block, /body:has\(\.practice-session\) \.a11y-fab\s*\{\s*display:\s*none;/)
+  // 2026-12-11 審計：情緒支援浮掣已移除，入口改由殼層導覽承載。
   const sos = read('components/GlobalA11y.tsx')
-  assert.match(sos, /className="no-print fixed floating-bottom right-4 z-40/)
-  assert.match(sos, /aria-label=\{en \? 'Emotional support' : '情緒支援'\}/)
+  assert.doesNotMatch(sos, /Emotional support|data-sos-fab/)
+  assert.match(read('components/BottomNav.tsx'), /href: '\/relax'/)
+  assert.match(read('components/Sidebar.tsx'), /href: '\/relax'/)
+  assert.match(read('components/Footer.tsx'), /href="\/relax"/)
 })

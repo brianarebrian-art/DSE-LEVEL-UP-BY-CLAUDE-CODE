@@ -66,10 +66,13 @@ test('the dialog is announced as a dialog and closes with Escape', () => {
   assert.match(support, /e\.key === 'Escape'/)
 })
 
-test('the emotional-support button is still on every page except /relax', () => {
+test('emotional-support entry lives in shell navigation, with no floating button', () => {
   const sos = code('components/GlobalA11y.tsx')
-  assert.match(sos, /aria-label=\{en \? 'Emotional support' : '情緒支援'\}/)
-  assert.match(sos, /fixed floating-bottom right-4/)
+  assert.doesNotMatch(sos, /Emotional support|fixed floating-bottom/)
+  assert.match(code('components/BottomNav.tsx'), /href: '\/relax'/)
+  assert.match(code('components/Sidebar.tsx'), /href: '\/relax'/)
+  assert.match(code('components/Footer.tsx'), /href="\/relax"/)
+  assert.match(code('components/PracticeMoreMenu.tsx'), /休息吓/)
 })
 
 test('negative self-test: a chip outside {on && …} would be caught', () => {

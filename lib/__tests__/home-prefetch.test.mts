@@ -42,9 +42,9 @@ test('homepage primary practice CTAs keep default prefetch (no prefetch={false})
   assert.doesNotMatch(startCta!, /prefetch=\{false\}/)
 
   // Phase 4 首頁收斂後唔再喺首屏鋪科目卡；主練習入口係 QuickStart + /subjects。
-  const plain = [...home.matchAll(/<Link\b[\s\S]*?>/g)].filter((m) => /href="\/subjects"/.test(m[0]))
-  assert.ok(plain.length >= 1, 'expected /subjects Links')
-  for (const m of plain) assert.doesNotMatch(m[0], /prefetch=\{false\}/)
+  // /subjects 入口經 hero.ctaStartHref（上一段已斷言該 Link 冇 prefetch={false}）。
+  const heroContent = readFileSync('data/heroContent.ts', 'utf8')
+  assert.match(heroContent, /ctaStartHref: '\/subjects'/)
 })
 
 test('ContinueCard (primary resume CTA) does not disable prefetch', () => {

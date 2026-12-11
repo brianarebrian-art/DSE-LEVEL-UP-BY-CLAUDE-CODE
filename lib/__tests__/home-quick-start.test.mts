@@ -91,7 +91,7 @@ test('the quick start sits in the hero, before the trust chips, with the other-s
   const at = hero.indexOf('<QuickStartGrid labelledBy="quick-start-label"')
   assert.ok(at > 0, 'quick-start links in the hero')
   assert.match(page, /function QuickStartGrid[\s\S]{0,400}href=\{quickStartHref\(s\.id\)\}/)
-  assert.ok(at < hero.indexOf('h.trust1'), 'quick start before trust chips')
+  assert.ok(page.indexOf('<QuickStartGrid labelledBy="quick-start-label"') < page.indexOf('h.trust1'), 'quick start before trust chips')
   assert.ok(hero.indexOf('hero.ctaStartHref') > at, 'other-subjects link after the quick start')
   assert.match(hero, /睇我的進度/)
   // Seasonal support stays on the page, below the first screen.
@@ -103,10 +103,8 @@ test('negative self-test: an elective subject would be caught', () => {
   assert.equal(EL.hasElectives('ethics-religious'), true)
 })
 
-test('the bottom call to action starts practice directly, like the hero (audit loop T09)', () => {
+test('only one quick-start entry; the bottom CTA does not duplicate it', () => {
   const page = read('app/HomePageClient.tsx')
-  const cta = page.slice(page.indexOf('── CTA ──'))
-  assert.match(cta, /<QuickStartGrid labelledBy="quick-start-label-bottom"/)
-  assert.match(cta, /id="quick-start-label-bottom"/)
-  assert.doesNotMatch(cta, /h\.ctaBtn/)
+  assert.equal((page.match(/<QuickStartGrid/g) ?? []).length, 1)
+  assert.doesNotMatch(page, /quick-start-label-bottom|h\.ctaBtn/)
 })

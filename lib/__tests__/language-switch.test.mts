@@ -116,8 +116,10 @@ test('右上角按鈕在選單之外，導覽列留出空位', () => {
   const nav = read('components/Navbar.tsx')
   assert.match(shell, /fixed right-3 top-2\.5 z-\[110\]/)
   assert.match(shell, /showsStudentLanguageControl/)
-  assert.match(nav, /languageGutter \? 'pr-28'/)
-  assert.doesNotMatch(nav, /<LanguageToggle/)
+  // 2026-12-11 審計：語言切換入頂欄本身（compact），唔再用 fixed 浮掣＋預留空位。
+  assert.match(nav, /showLanguage && <LanguageToggle compact \/>/)
+  assert.match(shell, /immersive && studentLanguage && \(/)
+  assert.doesNotMatch(nav, /languageGutter/)
   const menuAt = nav.indexOf('id="site-menu"')
   assert.ok(menuAt > 0)
   assert.equal(nav.slice(menuAt).includes('Language'), false)
