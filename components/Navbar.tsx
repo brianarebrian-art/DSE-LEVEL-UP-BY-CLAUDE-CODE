@@ -59,7 +59,6 @@ const NAV_PREFETCH_OFF = new Set([
   '/account',
   '/notes',
   '/about',
-  '/credits',
 ])
 
 // IA：四格跨裝置同名（練習·進度·收藏·帳戶）—— 漢堡主列同底欄一字不差。
@@ -237,11 +236,11 @@ export default function Navbar() {
                   {t.footer.aboutUs}
                 </Link>
  <Link
-                  href="/credits"
+                  href="/about#guardians"
                   prefetch={false}
                   onClick={() => setOpen(false)}
                   className={`min-h-11 flex items-center border-b border-line text-sm ${
- pathname === '/credits' ? 'text-accent font-medium' : 'text-ink-soft hover:text-accent'
+ pathname === '/about' ? 'text-accent font-medium' : 'text-ink-soft hover:text-accent'
  }`}
                 >
                   {en ? 'Guardians' : '守護者致謝名單'}

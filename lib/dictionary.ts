@@ -209,7 +209,7 @@ const zh = {
     subhead: '選擇題只練判斷同陷阱，唔等於掌握成張卷。同一類題換咗數字再練。',
     trust1: ' 課題初步對照 2027 年課程指引',
     // 2026-09-29：原文「✓ 涵蓋全部 DSE 科目」屬過度聲稱（未涵蓋綜合科學，亦未涵蓋書寫、口試、實作卷）。
-    trust2: ' 全部功能免費',
+    trust2: ' 基本功能免費，冇廣告',
     trust3: ' 無廣告',
     ctaStart: '立即開始練習',
     ctaMethod: '了解方法論',
@@ -622,7 +622,7 @@ const en: typeof zh = {
     headline2: 'I want to help you revise the easy way',
     subhead: 'Multiple-choice only trains judgement and traps. It is not mastery of a whole paper.',
     trust1: ' Topics checked against the 2027 curriculum guides (first pass)',
-    trust2: ' Every feature free',
+    trust2: ' Core features free, no ads',
     trust3: ' No ads',
     ctaStart: 'Start practising now',
     ctaMethod: 'See the method',

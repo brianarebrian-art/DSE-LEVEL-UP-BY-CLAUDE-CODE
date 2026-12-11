@@ -245,7 +245,7 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
         </p>
         <p>
           {en ? 'Why, and what took its place: see ' : '點解，同埋用咩接住：見'}
-          <Link href="/community-safety" className="font-medium text-accent-strong underline underline-offset-2">
+          <Link href="/transparency#student-safety" className="font-medium text-accent-strong underline underline-offset-2">
             {en ? 'student safety' : '學生安全'}
           </Link>
           {en ? '.' : '。'}

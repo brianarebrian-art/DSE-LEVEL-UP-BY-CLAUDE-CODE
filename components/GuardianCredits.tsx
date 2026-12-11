@@ -59,7 +59,7 @@ export default function GuardianCredits() {
 
       {/* h2：2026-09-30 起只用於 /about，與該頁其他段落同一層級。 */}
       <h2 id="guardians-title" className="text-lg font-medium text-ink-soft mb-4">
-        🛡️ {en ? 'Guardians — with thanks' : '守護者致謝名單'}
+        {en ? 'Guardians — with thanks' : '守護者致謝名單'}
       </h2>
 
  <p className="text-sm text-ink-muted mb-6 leading-relaxed">

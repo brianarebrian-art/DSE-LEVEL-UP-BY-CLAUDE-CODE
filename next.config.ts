@@ -86,6 +86,15 @@ const nextConfig: NextConfig = {
       { source: '/ai/past-paper-explainer', destination: '/practice', permanent: true },
       { source: '/ai', destination: '/practice', permanent: true },
       { source: '/ai/:path*', destination: '/practice', permanent: true },
+      // Stage 3 merges (2026-12-11): trust group seven pages become two
+      // (/about = about+method, /transparency = trust+transparency);
+      // SENSEI knowledge cards move into /notes.
+      { source: '/methodology', destination: '/about#method', permanent: true },
+      { source: '/prediction-method', destination: '/about#practice-figures', permanent: true },
+      { source: '/credits', destination: '/about#guardians', permanent: true },
+      { source: '/trust', destination: '/transparency', permanent: true },
+      { source: '/community-safety', destination: '/transparency#student-safety', permanent: true },
+      { source: '/sensei', destination: '/notes', permanent: true },
       // /predictor stays until its performance sections merge into
       // /dashboard (stage 3); redirecting now would hide live data.
     ]

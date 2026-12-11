@@ -13,8 +13,8 @@ import { SITE_ORIGIN } from '@/lib/site'
 // Next.js 只認 server component 嘅 `metadata`，所以呢度拆成「殼（server，帶
 // metadata）＋ 內容（client，帶 i18n）」—— 同 /privacy、/community-safety 一致。
 export const metadata = completeSeoMetadata({
-  title: '關於我們 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  description: '認識 DSE Level Up 為香港 DSE 考生提供原創改寫練習的原因、免費原則、資料處理方式與服務界線；頁面同時說明平台並非考評局、認證機構或危機支援服務，讓學生、家長和教師可按公開資料判斷是否適合使用。內容會隨實際服務更新，並連結相關政策供進一步核對，不以搜尋文案取代實際頁面揭示。可先核對。', // i18n-exempt: zh-Hant fixed search metadata
+  title: '關於＋方法 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
+  description: '認識 DSE Level Up 為香港 DSE 考生提供原創改寫練習的原因、基本功能免費、冇廣告嘅原則、資料處理方式與服務界線；頁面同時說明平台並非考評局、認證機構或危機支援服務，讓學生、家長和教師可按公開資料判斷是否適合使用。內容會隨實際服務更新，並連結相關政策供進一步核對，不以搜尋文案取代實際頁面揭示。可先核對。', // i18n-exempt: zh-Hant fixed search metadata
 }, '/about')
 
 // The FAQ near the foot of the page, as FAQPage structured data (founders' reply 61a).
@@ -31,7 +31,7 @@ export default function Page() {
       <JsonLd data={faqJsonLd} />
       <AboutClient />
       {/* Article 結構化資料 ＋ 頁底可見日期（日期由 lib/articleDates.ts 讀） */}
-      <ArticleJsonLd route="/about" meta={metadata} visibleHeadline="關於 DSE Level Up" />{/* i18n-exempt: zh-Hant visible H1 parity */}
+      <ArticleJsonLd route="/about" meta={metadata} visibleHeadline="關於 DSE Level Up，同埋我哋點做" />{/* i18n-exempt: zh-Hant visible H1 parity */}
     </>
   )
 }
