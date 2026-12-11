@@ -2,14 +2,28 @@ import type { StudyNote } from './types'
 import { SHOWCASE_A } from './showcase-a'
 import { SHOWCASE_B } from './showcase-b'
 import { SHOWCASE_C } from './showcase-c'
+import { BATCH1_MATH } from './batch1-math'
 
 /**
- * 知識凝結示範筆記（模板 v2 標準，內容原創）。
- * 每科 1 份示範，其餘 296 份按分批計劃逐批升級入呢度／overrides。
- * 優先級：overrides > showcase > generated。
+ * 知識凝結升級筆記（模板 v2 標準，內容原創）。
+ * 示範 25 份＋分批升級（第一批必修四科 63 份）。
+ * 優先級：overrides > showcase > generated。逐科深合併，唔覆蓋同科其他課題。
  */
-export const SHOWCASE_NOTES: Record<string, Record<string, StudyNote>> = {
-  ...SHOWCASE_A,
-  ...SHOWCASE_B,
-  ...SHOWCASE_C,
+function mergeNotes(
+  ...sources: Record<string, Record<string, StudyNote>>[]
+): Record<string, Record<string, StudyNote>> {
+  const out: Record<string, Record<string, StudyNote>> = {}
+  for (const src of sources) {
+    for (const [subjectId, topics] of Object.entries(src)) {
+      out[subjectId] = { ...(out[subjectId] ?? {}), ...topics }
+    }
+  }
+  return out
 }
+
+export const SHOWCASE_NOTES: Record<string, Record<string, StudyNote>> = mergeNotes(
+  SHOWCASE_A,
+  SHOWCASE_B,
+  SHOWCASE_C,
+  BATCH1_MATH,
+)
