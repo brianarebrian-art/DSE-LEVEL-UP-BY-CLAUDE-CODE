@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
-  CalendarCheck, Target, BookOpen, TrendingUp, ArrowRight, RotateCcw, Sparkles, Coins, Crosshair,
+  CalendarCheck, Target, BookOpen, TrendingUp, ArrowRight, RotateCcw, Sparkles, Coins,
   Bookmark, Moon, Leaf, Wrench, Network, CloudSun, Wind, ChartColumnIncreasing, Route } from 'lucide-react'
 import {
   loadAttempts,
@@ -51,6 +51,7 @@ import TodayNote from '@/components/TodayNote'
 // SPEC-GAMIFY-P1 §MVP P0：儀表板頂部「最近足跡」橫向列 + 邏輯家園入口。
 // 兩者都由既有 localStorage 導出，練習頁零改動（見 lib/logicLog.ts 檔首）。
 import TrailStrip from '@/components/TrailStrip'
+import ProgressMap from '@/components/ProgressMap'
 import { SESSION_SIZE } from '@/lib/entitlements'
 import { IG_GROUP_ENTRY_NOTE } from '@/lib/site'
 
@@ -282,8 +283,6 @@ export default function DashboardPageClient() {
   // 上限 8 個係為咗唔好一次過鋪成一版數字牆 —— 資訊過載本身就係壓力源。
   const masteryTopics = [...topics].sort((a, b) => b.total - a.total).slice(0, 8)
 
-  // ROI: topics the user has a solid grip on (≥70% win rate over a real sample).
-  const conquered = topics.filter((e) => e.total >= 4 && winRate(e) >= 0.7).length
   const onRepair = () => {
     // Free for everyone: target the subject of the single weakest topic
     // (fallback: most-practised).
@@ -357,6 +356,9 @@ export default function DashboardPageClient() {
 
         {/* Quiet mode toggle (lib/quietMode.ts), placed before the stat cards so a
             student can hide the numbers before seeing them (UX audit B5 (b)). */}
+        {/* 足跡摘要帶＋掌握地圖＋熱力圖（六項大改②⑤）：真實紀錄，冇數據自行收埋 */}
+        {!quiet && <ProgressMap />}
+
         <QuietModeToggle />
 
         {/* Cross-device sync status (replaces the old on-device teaser) */}
@@ -480,24 +482,6 @@ export default function DashboardPageClient() {
  <span className="inline-flex items-center gap-1.5 text-xs text-accent bg-surface-sunken border border-accent/20 px-3 py-1.5 rounded-full">
  <Coins size={13} /> {en ? 'Core features free · no tutoring fees' : '基本功能免費 · 慳返補習費'}
             </span>
- </div>
-
- <div className="grid grid-cols-3 gap-3 mb-6">
- <div className="bg-surface-sunken rounded-xl p-4 text-center">
- <Crosshair size={16} className="text-gold mx-auto mb-2" />
- <div className="text-2xl font-medium text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>{conquered}</div>
- <div className="text-[11px] text-ink-muted mt-1">{en ? 'Blind spots conquered' : '攻克思維盲點'}</div>
- </div>
- <div className="bg-surface-sunken rounded-xl p-4 text-center">
- <BookOpen size={16} className="text-accent mx-auto mb-2" />
- <div className="text-2xl font-medium text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>{stats.totalQuestions}</div>
- <div className="text-[11px] text-ink-muted mt-1">{en ? 'Questions drilled' : '已操練題數'}</div>
- </div>
- <div className="bg-surface-sunken rounded-xl p-4 text-center">
- <CalendarCheck size={16} className="text-accent mx-auto mb-2" />
- <div className="text-2xl font-medium text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>{stats.activeDays}</div>
- <div className="text-[11px] text-ink-muted mt-1">{en ? 'Days invested' : '自主溫習日數'}</div>
- </div>
  </div>
 
  <div className="grid sm:grid-cols-2 gap-6 items-center">
