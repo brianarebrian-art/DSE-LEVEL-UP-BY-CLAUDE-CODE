@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { useT, useLocale } from '@/lib/i18n'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
-import OwlMark from '@/components/OwlMark'
 import { OFFICIAL_SOCIAL } from '@/lib/site'
 
 // 階段 3/5（2026-12-11）：頁腳按新架構分學習／支援／關於三組。
@@ -33,7 +32,7 @@ export default function Footer() {
         {/* Brand */}
         <div className="mb-10">
           <div className="flex items-center gap-2 font-medium text-lg mb-3 text-ink">
-            <OwlMark size={20} className="shrink-0" />
+            <img src="/icons/logo-owl.svg" alt="" aria-hidden width={28} height={28} className="h-7 w-7 shrink-0 rounded-md" />
             <span>
               DSE <span className="text-accent">Level Up</span>
             </span>
