@@ -102,9 +102,9 @@ export default function SubjectsView() {
           </span>
  </div>
         )}
- <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-ink-muted">
-          {en ? s.shortEn : s.short}
-        </p>
+        {/* 階段 7：生成插圖（public/illustrations/subjects/），裝飾用，科目名載義 */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" className="mb-3 h-[72px] w-24 rounded-lg object-cover" />
  <h2 className="text-lg font-medium mb-1 text-ink tracking-tight">
  <Link
             href={`/subjects/${s.id}`}
@@ -152,9 +152,8 @@ export default function SubjectsView() {
  <Lock size={10} aria-hidden /> {en ? 'No published questions yet' : '暫未有已公開題目'}
         </span>
  </div>
- <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-ink-muted">
-        {en ? s.shortEn : s.short}
-      </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" className="mb-3 h-[72px] w-24 rounded-lg object-cover opacity-60" />
  <Link href={`/subjects/${s.id}`} className="inline-flex min-h-11 font-medium mb-1 text-ink-muted hover:text-accent">{name(s)}</Link>
  <div className="text-xs text-ink-muted leading-relaxed">{desc(s)}</div>
  <p className="mt-3 text-xs text-ink-muted">
