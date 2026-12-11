@@ -181,7 +181,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
         <ArrowLeft size={15} aria-hidden="true" /> {tr('所有科目', 'All subjects')}
       </Link>
 
-      <header className="mb-5">
+      <header className="no-print mb-5">
         <h2 className="flex items-center gap-2 text-2xl font-medium text-ink">
           {meta ? <SubjectMark subject={meta} size="md" /> : null}
           {en ? meta?.nameEn : meta?.name}
@@ -215,7 +215,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
         ))}
       </div>
 
-      <p className="mb-4 text-sm text-ink-muted" role="status">
+      <p className="no-print mb-4 text-sm text-ink-muted" role="status">
         {selectedInventory === null ? inventoryStatus(en) : tr(`本課題即時題庫：${selectedInventory.total} 題（MC ${selectedInventory.mc} · 短答 ${selectedInventory.text} · 長題 ${selectedInventory.long}）· 補底 ${selectedInventory.easy} / 普通 ${selectedInventory.medium} / 拔尖 ${selectedInventory.hard}`, `Live topic bank: ${selectedInventory.total} questions (MC ${selectedInventory.mc} · short answer ${selectedInventory.text} · long ${selectedInventory.long}) · foundation ${selectedInventory.easy} / standard ${selectedInventory.medium} / stretch ${selectedInventory.hard}`)}
       </p>
 
@@ -269,28 +269,61 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
             </Link>}
           </div>
 
-          {/* 自學筆記正文 */}
+          {/* 自學筆記正文 —— 知識凝結模板 v2（補習社筆記版式慣例，內容原創） */}
           {study && (
-            <section className="rounded-2xl border border-line bg-surface-raised p-4 sm:p-5">
-              <p className="text-xs font-medium uppercase tracking-wide text-ink-muted">
-                {tr('自學筆記', 'Self-study notes')}
-              </p>
-              <h2 className="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl">
-                {en ? study.titleEn : study.titleZh}
-              </h2>
+            <section className="notes-sheet rounded-2xl border border-line bg-surface-raised p-5 sm:p-8">
+              {/* 列印頁眉（螢幕唔顯示） */}
+              <div className="notes-print-header" aria-hidden="true">
+                <span>DSE Level Up · {tr('自學筆記', 'Self-study notes')}</span>
+                <span>{en ? meta?.nameEn : meta?.name} · {en ? study.titleEn : study.titleZh}</span>
+              </div>
+
+              {/* 封面式標題區 */}
+              <div className="border-b-2 border-brand pb-4">
+                <p className="text-xs font-semibold uppercase tracking-widest text-brand">
+                  {en ? meta?.nameEn : meta?.name}
+                  {(en ? study.levelEn : study.levelZh) ? ` · ${en ? study.levelEn : study.levelZh}` : ''}
+                </p>
+                <h2 className="mt-1 font-serif text-3xl font-bold leading-tight text-ink sm:text-4xl">
+                  {en ? study.titleEn : study.titleZh}
+                </h2>
+                <p className="mt-1 text-sm text-ink-muted" lang={en ? 'zh-Hant' : 'en'}>
+                  {en ? study.titleZh : study.titleEn}
+                </p>
+              </div>
+
               <nav className="no-print mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label={tr('本頁目錄', 'On this page')}>
                 {[
+                  ['note-objectives', tr('學習目標', 'Objectives')],
                   ['note-concept', tr('核心概念', 'Core concept')],
                   ['note-must-know', tr('必記要點', 'Must-know')],
-                  ['note-exam-tip', tr('考試技巧', 'Exam tip')],
+                  ['note-example', tr('例題示範', 'Worked example')],
                   ['note-trap', tr('常見陷阱', 'Common trap')],
+                  ['note-checklist', tr('課題小結', 'Checklist')],
                 ].map(([id, label]) => (
                   <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center text-brand hover:underline">{label}</a>
                 ))}
               </nav>
 
+              {/* 學習目標 */}
+              {(en ? study.objectivesEn : study.objectivesZh)?.length ? (
+                <div className="notes-keep mt-6 rounded-xl bg-brand-soft/60 p-4">
+                  <h3 id="note-objectives" className="scroll-mt-20 font-serif text-lg font-semibold text-ink">
+                    {tr('學習目標', 'Learning objectives')}
+                  </h3>
+                  <ul className={`mt-2 space-y-1.5 text-ink-soft ${bodyText}`}>
+                    {(en ? study.objectivesEn! : study.objectivesZh!).map((line) => (
+                      <li key={line} className="flex gap-2">
+                        <span aria-hidden="true" className="mt-0.5 shrink-0 font-semibold text-brand">✓</span>
+                        <span><MathText>{line}</MathText></span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
               {explainer ? (
-                <div className="mt-4 flex justify-center overflow-hidden rounded-xl bg-surface-sunken p-3">
+                <div className="mt-5 flex justify-center overflow-hidden rounded-xl bg-surface-sunken p-3">
                   <Image
                     src={explainer}
                     alt={tr(`${study.titleZh}圖解`, `${study.titleEn} diagram`)}
@@ -302,35 +335,135 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
                 </div>
               ) : null}
 
-              <h3 id="note-concept" className="mt-6 scroll-mt-20 font-serif text-lg font-semibold text-ink">{tr('核心概念', 'Core concept')}</h3>
+              {/* 核心概念：有分節用編號分節，冇就用概念段 */}
+              <h3 id="note-concept" className="mt-7 scroll-mt-20 font-serif text-xl font-semibold text-ink">
+                <span className="mr-2 text-brand">1</span>{tr('核心概念', 'Core concept')}
+              </h3>
               <p className={`mt-2 text-ink-soft ${bodyText}`}>
                 <MathText>{en ? study.conceptEn : study.conceptZh}</MathText>
               </p>
+              {(en ? study.sectionsEn : study.sectionsZh)?.map((sec, i) => (
+                <div key={sec.heading} className="mt-4">
+                  <h4 className="font-serif text-base font-semibold text-ink">
+                    <span className="mr-2 text-brand">1.{i + 1}</span>
+                    <MathText>{sec.heading}</MathText>
+                  </h4>
+                  <p className={`mt-1.5 text-ink-soft ${bodyText}`}>
+                    <MathText>{sec.body}</MathText>
+                  </p>
+                </div>
+              ))}
 
-              <h3 id="note-must-know" className="mt-6 scroll-mt-20 font-serif text-lg font-semibold text-ink">{tr('必記要點', 'Must-know')}</h3>
-              <ul className={`mt-2 list-disc space-y-2 pl-5 text-ink-soft ${bodyText}`}>
-                {(en ? study.mustKnowEn : study.mustKnowZh).map((line) => (
-                  <li key={line}>
-                    <MathText>{line}</MathText>
-                  </li>
-                ))}
-              </ul>
+              {/* 必記要點重點框 */}
+              <div className="notes-keep mt-7 rounded-xl border-2 border-brand/50 p-4">
+                <h3 id="note-must-know" className="scroll-mt-20 font-serif text-xl font-semibold text-ink">
+                  <span className="mr-2 text-brand">2</span>{tr('必記要點', 'Must-know')}
+                </h3>
+                <ul className={`mt-2 space-y-2 text-ink-soft ${bodyText}`}>
+                  {(en ? study.mustKnowEn : study.mustKnowZh).map((line) => (
+                    <li key={line} className="flex gap-2">
+                      <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-brand">★</span>
+                      <span><MathText>{line}</MathText></span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-              <h3 id="note-exam-tip" className="mt-6 scroll-mt-20 font-serif text-lg font-semibold text-ink">{tr('考試技巧', 'Exam tip')}</h3>
+              {/* 公式／定義速記表 */}
+              {(en ? study.quickRefEn : study.quickRefZh)?.length ? (
+                <div className="notes-keep mt-7">
+                  <h3 className="font-serif text-xl font-semibold text-ink">
+                    <span className="mr-2 text-brand">3</span>{tr('速記表', 'Quick reference')}
+                  </h3>
+                  <table className="mt-3 w-full border-collapse text-left">
+                    <tbody>
+                      {(en ? study.quickRefEn! : study.quickRefZh!).map((row) => (
+                        <tr key={row.term} className="border-b border-line align-top">
+                          <th scope="row" className={`w-2/5 py-2 pr-3 font-semibold text-ink ${bodyText}`}>
+                            <MathText>{row.term}</MathText>
+                          </th>
+                          <td className={`py-2 text-ink-soft ${bodyText}`}>
+                            <MathText>{row.detail}</MathText>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+
+              {/* 例題示範（原創，唔係題庫題目） */}
+              {(en ? study.workedExampleEn : study.workedExampleZh) ? (
+                <div className="notes-keep mt-7 rounded-xl bg-surface-sunken p-4">
+                  <h3 id="note-example" className="scroll-mt-20 font-serif text-xl font-semibold text-ink">
+                    <span className="mr-2 text-brand">4</span>{tr('例題示範', 'Worked example')}
+                  </h3>
+                  <p className={`mt-2 font-medium text-ink ${bodyText}`}>
+                    <MathText>{(en ? study.workedExampleEn! : study.workedExampleZh!).question}</MathText>
+                  </p>
+                  <ol className={`mt-3 space-y-2 text-ink-soft ${bodyText}`}>
+                    {(en ? study.workedExampleEn! : study.workedExampleZh!).steps.map((step, i) => (
+                      <li key={step} className="flex gap-2">
+                        <span aria-hidden="true" className="shrink-0 font-semibold text-brand">{i + 1}.</span>
+                        <span><MathText>{step}</MathText></span>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className={`mt-3 border-t border-line pt-3 font-semibold text-ink ${bodyText}`}>
+                    {tr('答案：', 'Answer: ')}
+                    <MathText>{(en ? study.workedExampleEn! : study.workedExampleZh!).answer}</MathText>
+                  </p>
+                </div>
+              ) : null}
+
+              {/* 考試技巧 */}
+              <h3 id="note-exam-tip" className="mt-7 scroll-mt-20 font-serif text-xl font-semibold text-ink">
+                <span className="mr-2 text-brand">5</span>{tr('考試技巧', 'Exam technique')}
+              </h3>
               <p className={`mt-2 text-ink-soft ${bodyText}`}>
                 <MathText>{en ? study.examTipEn : study.examTipZh}</MathText>
               </p>
 
-              <h3 id="note-trap" className="mt-6 scroll-mt-20 font-serif text-lg font-semibold text-ink">{tr('常見陷阱', 'Common trap')}</h3>
-              <p className={`mt-2 text-ink-soft ${bodyText}`}>
-                <MathText>{en ? study.commonTrapEn : study.commonTrapZh}</MathText>
+              {/* 常見陷阱警告框 */}
+              <div className="notes-keep mt-7 rounded-xl border-l-4 border-gold bg-gold/10 p-4">
+                <h3 id="note-trap" className="scroll-mt-20 font-serif text-xl font-semibold text-ink">
+                  <span className="mr-2 text-gold-strong">⚠</span>{tr('常見陷阱', 'Common trap')}
+                </h3>
+                <p className={`mt-2 text-ink-soft ${bodyText}`}>
+                  <MathText>{en ? study.commonTrapEn : study.commonTrapZh}</MathText>
+                </p>
+              </div>
+
+              {/* 課題小結 checklist */}
+              {(en ? study.checklistEn : study.checklistZh)?.length ? (
+                <div className="notes-keep mt-7">
+                  <h3 id="note-checklist" className="scroll-mt-20 font-serif text-xl font-semibold text-ink">
+                    <span className="mr-2 text-brand">6</span>{tr('課題小結 — 自己剔', 'Topic checklist — tick yourself')}
+                  </h3>
+                  <ul className={`mt-3 space-y-2.5 text-ink-soft ${bodyText}`}>
+                    {(en ? study.checklistEn! : study.checklistZh!).map((line) => (
+                      <li key={line} className="flex items-start gap-2.5">
+                        <span aria-hidden="true" className="mt-1 inline-block h-4 w-4 shrink-0 rounded-[4px] border-2 border-brand/60" />
+                        <span><MathText>{line}</MathText></span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {/* 列印頁腳聲明 */}
+              <p className="notes-print-footer">
+                {tr(
+                  'DSE Level Up 自學筆記 · 基本功能免費，冇廣告 · 並非香港考試及評核局刊物，內容只供溫習參考。',
+                  'DSE Level Up self-study notes · Core features free, no ads · Not an HKEAA publication; for revision reference only.',
+                )}
               </p>
             </section>
           )}
 
           {/* 個人化數字（有題庫數據時） */}
           {noteState === 'ready' && note && (
-            <section className="rounded-2xl border border-line bg-surface-raised p-4">
+            <section className="no-print rounded-2xl border border-line bg-surface-raised p-4">
               <h3 className="text-sm font-medium text-ink">
                 {tr('題庫與你的進度', 'Bank & your progress')}
               </h3>
@@ -355,7 +488,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
           )}
 
           {noteState === 'ready' && note && note.yourMistakes.length > 0 && (
-            <section className="rounded-2xl border border-line bg-surface-raised p-4">
+            <section className="no-print rounded-2xl border border-line bg-surface-raised p-4">
               <h3 className="flex items-center gap-1.5 text-sm font-medium text-ink">
                 <Lightbulb size={15} className="text-gold" aria-hidden="true" />
                 {tr('你喺呢度跌過嘅位', 'Where you slipped here')}
@@ -380,7 +513,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
           )}
 
           {noteState === 'ready' && note && note.traps.length > 0 && (
-            <section className="rounded-2xl border border-line bg-surface-raised p-4">
+            <section className="no-print rounded-2xl border border-line bg-surface-raised p-4">
               <h3 className="flex items-center gap-1.5 text-sm font-medium text-ink">
                 <BookOpen size={15} className="text-brand" aria-hidden="true" />
                 {tr('題庫標註陷阱', 'Bank-flagged pitfalls')}

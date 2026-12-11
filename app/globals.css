@@ -1798,3 +1798,46 @@ html[data-contrast='more'][data-theme='cyber'] {
 @media screen and (max-width: 639px) {
   .notes-qr-card { display: none; }
 }
+
+/* ── 知識凝結筆記列印（模板 v2）────────────────────────────────────────
+   螢幕唔顯示列印頁眉／頁腳；列印時筆記變印刷版：白底黑字、重點框
+   唔跨頁斷、頁眉科目課題、頁腳聲明。題庫部分由 .no-print 分開。 */
+.notes-print-header,
+.notes-print-footer {
+  display: none;
+}
+@media print {
+  .notes-sheet {
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  .notes-print-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid #94a3b8;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+    font-size: 9pt;
+    color: #475569 !important;
+  }
+  .notes-print-footer {
+    display: block;
+    border-top: 1px solid #94a3b8;
+    padding-top: 0.4rem;
+    margin-top: 1.5rem;
+    font-size: 9pt;
+    color: #475569 !important;
+  }
+  .notes-keep {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .notes-sheet h3,
+  .notes-sheet h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
