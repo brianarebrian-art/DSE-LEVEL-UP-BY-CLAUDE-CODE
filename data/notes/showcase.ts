@@ -10,6 +10,7 @@ import { BATCH2_PHYSICS } from './batch2-physics'
 import { BATCH2_CHEMISTRY } from './batch2-chemistry'
 import { BATCH2_BIOLOGY } from './batch2-biology'
 import { BATCH2_M2 } from './batch2-m2'
+import { BATCH2_M1 } from './batch2-m1'
 
 /**
  * 知識凝結升級筆記（模板 v2 標準，內容原創）。
@@ -33,5 +34,5 @@ export const SHOWCASE_NOTES: Record<string, Record<string, StudyNote>> = mergeNo
   SHOWCASE_B,
   SHOWCASE_C,
   BATCH1_MATH, BATCH1_CHINESE, BATCH1_ENGLISH, BATCH1_CSD,
-  BATCH2_PHYSICS, BATCH2_CHEMISTRY, BATCH2_BIOLOGY, BATCH2_M2,
+  BATCH2_PHYSICS, BATCH2_CHEMISTRY, BATCH2_BIOLOGY, BATCH2_M2, BATCH2_M1,
 )
