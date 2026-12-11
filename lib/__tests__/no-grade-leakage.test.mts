@@ -30,5 +30,7 @@ test('verify API does not return a grade', () => {
 
 test('help copy no longer promises a level range on the result page', () => {
   assert.doesNotMatch(code('lib/faq.ts'), /結果頁會直接寫出範圍|result page states the range/) // FAQ text (reply 61a)
-  assert.doesNotMatch(code('app/trust/TrustClient.tsx'), /我個等級係點嚟|Where does my level come from/)
+  // /trust 已併入 /transparency（2026-12-11），舊檔刪除後改掃新頁，守同一條線。
+  assert.doesNotMatch(code('app/transparency/TransparencyClient.tsx'), /我個等級係點嚟|Where does my level come from/)
+  assert.doesNotMatch(code('app/about/AboutClient.tsx'), /我個等級係點嚟|Where does my level come from/)
 })

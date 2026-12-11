@@ -2,7 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-// /community-safety（學生安全）頁面測試。
+// 學生安全段測試。原 /community-safety 頁 2026-12-11 併入
+// /transparency#student-safety，舊 URL permanent redirect，舊檔刪除；
+// 呢個檔改守新位置入面嗰段（熱線、時間囊連結、唔亂許承諾）。
 //
 // ══ 分工 ══
 // 「本站冇任何用戶對用戶互動」呢個【結構性不變量】由 lib/__tests__/no-interaction.test.mts
@@ -15,15 +17,17 @@ import fs from 'node:fs'
 //
 // ⚠️ 讀原始碼而唔係 import —— npm test 釘死 tsx@4.19.2，做唔到 .ts/.tsx 具名 ESM import。
 
-const PAGE = 'app/community-safety/CommunitySafetyClient.tsx'
-const SHELL = 'app/community-safety/page.tsx'
+const PAGE = 'app/transparency/TransparencyClient.tsx'
+const SHELL = 'app/transparency/page.tsx'
 
 test('必須由頁尾去到，喺 sitemap，並有獨立 metadata', () => {
-  assert.match(fs.readFileSync('components/Footer.tsx', 'utf8'), /href="\/community-safety"/, '頁尾冇連結')
-  assert.match(fs.readFileSync('app/sitemap.ts', 'utf8'), /'\/community-safety'/, 'sitemap 冇呢版')
+  // 頁尾「信任＋透明」連去 /transparency，學生安全段喺嗰版 #student-safety。
+  assert.match(fs.readFileSync('components/Footer.tsx', 'utf8'), /href="\/transparency"/, '頁尾冇連結')
+  assert.match(fs.readFileSync('app/sitemap.ts', 'utf8'), /'\/transparency'/, 'sitemap 冇呢版')
+  assert.match(fs.readFileSync(PAGE, 'utf8'), /id="student-safety"/, '學生安全段錨點唔見咗')
   const shell = fs.readFileSync(SHELL, 'utf8')
   assert.match(shell, /export const metadata/, '欠獨立 metadata')
-  assert.match(shell, /title:\s*'學生安全/, 'title 必須具體')
+  assert.match(shell, /title:\s*'信任與透明/, 'title 必須具體')
   assert.match(shell, /description:/, '欠 description —— 家長／學校係由搜尋結果撳入嚟')
 })
 

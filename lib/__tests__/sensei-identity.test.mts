@@ -64,7 +64,7 @@ test('§16.B：回答必須明確講自己唔係真人', () => {
 })
 
 test('§16.B 執行要求 1：AI 標示唔可以摺埋或者有條件顯示', () => {
-  const src = read('app/sensei/SenseiClient.tsx')
+  const src = read('components/KnowledgeCardSearch.tsx')
   assert.ok(src.includes('AI_BADGE'), '頁面冇用 AI_BADGE')
   // 標示唔可以包喺任何條件渲染入面（`&&` / 三元 / useState 開關）。
   const badgeLine = src.split('\n').find((l) => l.includes('AI_BADGE.zh'))
@@ -74,9 +74,10 @@ test('§16.B 執行要求 1：AI 標示唔可以摺埋或者有條件顯示', ()
 })
 
 test('§16.B：身份問題喺任何檢索之前處理（唔可以被 miss 分支食咗）', () => {
-  const src = read('app/sensei/SenseiClient.tsx')
-  const idIdx = src.indexOf('isIdentityQuestion')
-  const rankIdx = src.indexOf('rankCards(')
+  const src = read('components/KnowledgeCardSearch.tsx')
+  // 用呼叫位而唔係 import 位嚟比次序，先至真係守到「判定喺檢索之前」。
+  const idIdx = src.indexOf('isIdentityQuestion(q)')
+  const rankIdx = src.indexOf('rankCards(q')
   assert.ok(idIdx > -1 && rankIdx > -1)
   assert.ok(idIdx < rankIdx, '身份判定必須喺檢索之前，否則問身份可能行咗 miss 分支')
 })

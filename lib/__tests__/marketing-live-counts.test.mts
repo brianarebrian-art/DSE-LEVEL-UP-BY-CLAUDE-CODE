@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 const read = (file: string) => readFileSync(file, 'utf8')
-const pages = ['app/HomePageClient.tsx', 'app/(quiz)/components/CalmDseExperience.tsx', 'app/trust/TrustClient.tsx', 'app/transparency/TransparencyClient.tsx']
+// /trust 已併入 /transparency（2026-12-11），舊檔刪除；即時題數表面剩低下面三處。
+const pages = ['app/HomePageClient.tsx', 'app/(quiz)/components/CalmDseExperience.tsx', 'app/transparency/TransparencyClient.tsx']
 
 test('marketing inventory surfaces depend only on the shared live hook', () => {
   for (const file of pages) {
@@ -14,20 +15,28 @@ test('marketing inventory surfaces depend only on the shared live hook', () => {
   }
 })
 
-test('marketing totals render unknown, true zero and fresh synthetic totals distinctly', () => {
-  for (const file of pages.filter(f => !f.includes('CalmDse'))) {
-    const expr = read(file).match(/const total = ([^\n]+)/)?.[1]
-    assert.ok(expr, file)
-    const render = new Function('counts', `return ${expr}`)
-    assert.equal(render(null), '—', `${file}: offline/unknown`)
-    assert.equal(render({ total: 0, subjects: {} }), '0', `${file}: valid empty snapshot`)
-    assert.equal(render({ total: 321, subjects: {} }), '321', `${file}: live snapshot`)
-    assert.equal(render(null), '—', `${file}: invalidated after success`)
+test('marketing totals render unknown, true zero and fresh totals distinctly', () => {
+  // 首頁同 /transparency 改版後唔再用 `const total = counts === null ? '—' : …`
+  // 佔位寫法：統計未載入（counts === null）就成段數字唔顯示，載入到先出
+  // counts.total.toLocaleString()（真 0 就出「0」，唔會同未知混淆）。
+  // 守嘅仍然係同一件事：未知唔可以扮成一個數，真數唔可以俾佔位食咗。
+  for (const file of ['app/HomePageClient.tsx', 'app/transparency/TransparencyClient.tsx']) {
+    const src = read(file)
+    assert.match(src, /\{counts !== null && \(/, `${file}: unknown must show no figure`)
+    assert.match(src, /counts\.total\.toLocaleString\(\)/, `${file}: live total incl. true zero`)
+    assert.doesNotMatch(src, /counts === null \? '—' : counts\.total/, `${file}: no placeholder total`)
   }
+  // CalmDseExperience 仍然係佔位寫法，照舊逐值驗。
+  const calm = read('app/(quiz)/components/CalmDseExperience.tsx')
+  assert.match(calm, /counts === null \? '—' : counts\.total\.toLocaleString\('en-US'\)/)
 })
 
 test('subject availability derives from live inventory; missing subjects are zero only with a snapshot', () => {
-  for (const file of ['app/HomePageClient.tsx', 'app/trust/TrustClient.tsx', 'app/(quiz)/components/CalmDseExperience.tsx']) {
+  // /trust 嗰個「有練習科目數」表面合併後冇搬去 /transparency（嗰版只出總題數）；
+  // 科目數而家由首頁（counts !== null 守衛入面即場 filter）同 CalmDseExperience 出。
+  const home = read('app/HomePageClient.tsx')
+  assert.match(home, /activeSubjects\.filter\(\(s\) => \(counts\.subjects\[s\.id\]\?\.total \?\? 0\) > 0\)\.length/)
+  for (const file of ['app/(quiz)/components/CalmDseExperience.tsx']) {
     const src = read(file)
     const expr = src.match(/const (?:publishedSubjects|mcSubjects) = ([^\n]+)/)?.[1]
     assert.ok(expr, file)

@@ -11,7 +11,8 @@ const read = (p: string) => readFileSync(p, 'utf8')
 // ── A1 (b): keep the IG link on the share card, say the group is off-site ─────
 test('A1: community safety says the Instagram group is not part of this site', () => {
   const card = read('app/result/ResultPageClient.tsx') + read('components/DailyStatsCard.tsx')
-  const page = read('app/community-safety/CommunitySafetyClient.tsx')
+  // 學生安全段已併入 /transparency#student-safety（2026-12-11），舊檔刪除，改掃新頁。
+  const page = read('app/transparency/TransparencyClient.tsx')
   if (!/ig\.me\//.test(card)) return // link removed from the card: nothing to explain
   assert.ok(page.includes('IG 溫書群組唔屬於本站'), 'Chinese section missing')
   assert.ok(page.includes('The Instagram group is not part of this site'), 'English section missing')

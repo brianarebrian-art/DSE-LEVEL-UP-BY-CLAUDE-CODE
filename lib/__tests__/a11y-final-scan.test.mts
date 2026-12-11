@@ -23,8 +23,8 @@ test('/writing: the draft has a label and the 1–7 ratings expose their state',
   assert.match(s, /className=\{`min-h-11 py-2 rounded-lg/)
 })
 
-test('/sensei search field and button are 44px tall', () => {
-  const s = code('app/sensei/SenseiClient.tsx')
+test('/notes#concept-search search field and button are 44px tall', () => {
+  const s = code('components/KnowledgeCardSearch.tsx')
   assert.match(s, /className="min-h-11 flex-1 min-w-0 rounded-lg/)
   assert.match(s, /type="submit"[\s\S]{0,80}className="inline-flex min-h-11/)
 })

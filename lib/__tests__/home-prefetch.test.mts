@@ -21,7 +21,8 @@ function linkTagContaining(src: string, hrefNeedle: string): string | null {
 }
 
 test('homepage secondary info links disable prefetch', () => {
-  for (const href of ['"/transparency"', '"/trust"']) {
+  // /trust 已併入 /transparency（2026-12-11），首頁兩條信任連結都指新頁。
+  for (const href of ['"/transparency"']) {
     const tag = linkTagContaining(home, href)
     assert.ok(tag, `missing Link ${href}`)
     assert.match(tag!, /prefetch=\{false\}/, href)
@@ -53,7 +54,8 @@ test('ContinueCard (primary resume CTA) does not disable prefetch', () => {
 
 test('shell nav: secondary routes set prefetch false; practice entries do not', () => {
   assert.match(nav, /NAV_PREFETCH_OFF = new Set\(\[/)
-  for (const href of ['/dashboard', '/bookmarks', '/account', '/notes', '/about', '/credits']) {
+  // /credits 已併入 /about#guardians，NAV_PREFETCH_OFF 唔再有舊路由。
+  for (const href of ['/dashboard', '/bookmarks', '/account', '/notes', '/about']) {
     assert.match(nav, new RegExp(`'${href}'`))
   }
   assert.match(nav, /prefetch=\{NAV_PREFETCH_OFF\.has\(l\.href\) \? false : undefined\}/)
@@ -66,7 +68,7 @@ test('shell nav: secondary routes set prefetch false; practice entries do not', 
   for (const m of startTags) assert.doesNotMatch(m[0], /prefetch=\{false\}/)
 
   assert.match(nav, /href="\/about"\s+prefetch=\{false\}/)
-  assert.match(nav, /href="\/credits"\s+prefetch=\{false\}/)
+  assert.match(nav, /href="\/about#guardians"\s+prefetch=\{false\}/)
 })
 
 test('sidebar and bottom nav secondary routes disable prefetch; /subjects stays default', () => {

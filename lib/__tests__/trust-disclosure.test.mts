@@ -86,10 +86,13 @@ test('上雲清單同兩條同步通道完全對應', () => {
   )
 })
 
-test('信任中心同步數量由兩條實際同步清單計出，唔可以硬編 12', () => {
-  const trust = fs.readFileSync('app/trust/TrustClient.tsx', 'utf8')
-  assert.match(trust, /CLOUD_PROGRESS_KEYS\.length \+ CLOUD_SETTINGS_KEYS\.length/)
-  assert.doesNotMatch(trust, /同步嘅只有 12 項|exactly 12 items sync/)
+test('同步數量由兩條實際同步清單計出，唔可以硬編 12', () => {
+  // 原本掃 /trust 信任中心嗰句「同步嘅只有 N 項」；/trust 併入 /transparency
+  // 之後嗰句冇搬過去，舊檔刪除。同一條披露而家喺 /privacy 用 CLOUD_COUNT 出，
+  // 一樣必須由兩條清單長度計出，唔可以硬編。
+  const privacy = fs.readFileSync('app/privacy/PrivacyClient.tsx', 'utf8')
+  assert.match(privacy, /const CLOUD_COUNT = CLOUD_PROGRESS_KEYS\.length \+ CLOUD_SETTINGS_KEYS\.length/)
+  assert.doesNotMatch(privacy, /同步嘅只有 12 項|exactly 12 items sync/)
 })
 
 test('/practice 科目清單明確標示總題數同題型拆分', () => {

@@ -26,7 +26,12 @@ test('the trust copy states curriculum and review status, and says first pass', 
   // half-sentence is gone; the copy still says the questions are machine-checked.
   assert.match(dict, /tagline2: '課題初步對照 2027 年文憑試課程指引；題目經自動檢查上線。',/)
   // Inventory totals are live-only; withdrawal reasons remain qualitative.
-  assert.match(home, /題目經自動檢查上線，未經註冊教師審定。已上線練習題：\$\{total\} 條/)
+  // 2026-12-11 首頁信任摘要改版：總數只喺即時統計載入到先顯示（counts !== null），
+  // 載入唔到就成段數字唔出，唔用本機／生成檔補數。
+  assert.match(home, /\{counts !== null && \(/)
+  assert.match(home, /\{counts\.total\.toLocaleString\(\)\}/)
+  assert.match(home, /條已上線改寫題目/)
+  assert.match(home, /題目經自動檢查上線，未經註冊教師審定。/)
   assert.match(home, /收起原因不一定係答案錯誤/)
   assert.match(home, /已換走的純背誦題同重複題幹/)
   assert.match(home, /not necessarily answer errors: reasons include replaced pure-recall items and duplicate stems/)
@@ -48,10 +53,12 @@ test('nothing presents the questions as past papers', () => {
 })
 
 // Removing the disclosure must not turn into the opposite claim (charter §16.D, §8).
-// The trust and methodology pages are scanned too (audit #7, 2026-10-04): both said
+// The trust and methodology pages were scanned too (audit #7, 2026-10-04): both said
 // 「出唔出街由人決定」 / "a person decides what goes live" for a month after charter §12.1 made
-// the machine gate the default way questions go live.
-const pages = ['app/trust/TrustClient.tsx', 'app/methodology/MethodologyClient.tsx', 'app/transparency/TransparencyClient.tsx', 'app/about/AboutClient.tsx']
+// the machine gate the default way questions go live. 2026-12-11 階段 3 合併後，
+// /trust 內容入咗 /transparency、/methodology 入咗 /about，舊頁檔案刪除，
+// 所以掃描對象就係呢兩版新頁（正向句子「經自動檢查之後上線…」而家喺 /about）。
+const pages = ['app/transparency/TransparencyClient.tsx', 'app/about/AboutClient.tsx']
   .map((f) => strip(readFileSync(f, 'utf8')))
   .join('\n')
 

@@ -20,7 +20,9 @@ test('primary four match the bottom tab hrefs in the same order', () => {
 })
 
 test('more tools keep notes and do not include off-syllabus', () => {
-  assert.deepEqual(more, ['/notes', '/dashboard#error-dna', '/predictor', '/relax'])
+  // 練習表現段 2026-12-11 併入 /dashboard，側欄唔再有 /predictor 一格。
+  assert.deepEqual(more, ['/notes', '/dashboard#error-dna', '/relax'])
+  assert.doesNotMatch(side, /'\/predictor'/)
   assert.doesNotMatch(side, /off-syllabus|offSyllabus|不考之地/)
 })
 
