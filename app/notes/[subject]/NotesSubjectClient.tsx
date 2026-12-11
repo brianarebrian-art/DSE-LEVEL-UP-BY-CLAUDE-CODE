@@ -321,7 +321,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
           )}
 
           {/* 列印末頁：QR → 練習 */}
-          {canPractice && <footer className="print-keep print-qr-break mt-6 rounded-2xl border border-line bg-white p-5 text-black">
+          {canPractice && <footer className="notes-qr-card print-keep print-qr-break mt-6 rounded-2xl border border-line bg-white p-5 text-black">
             <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
               <QRCode value={practiceUrl} size={128} className="shrink-0" />
               <div className="text-center sm:text-left">

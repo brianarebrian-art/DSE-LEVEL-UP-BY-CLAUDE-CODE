@@ -1786,3 +1786,8 @@ html[data-contrast='more'][data-theme='cyber'] {
 .chart-series-4 { stroke: var(--color-chart-4); fill: var(--color-chart-4); stroke-dasharray: 8 3 2 3; }
 .chart-series-5 { stroke: var(--color-chart-5); fill: var(--color-chart-5); stroke-dasharray: 1 2; }
 .chart-series-6 { stroke: var(--color-chart-6); fill: var(--color-chart-6); stroke-dasharray: 4 2 1 2; }
+
+/* 筆記列印 QR 卡：手機螢幕隱藏（掃自己部機冇意思），列印同平板以上照顯示 */
+@media screen and (max-width: 639px) {
+  .notes-qr-card { display: none; }
+}
