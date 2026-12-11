@@ -61,8 +61,8 @@ export default function TermsClient() {
         <h2 className="text-lg font-medium text-ink">{en ? 'Students and accounts' : '學生同帳戶'}</h2>
         <p>
           {en
-            ? 'You can practise without an account. What is stored on the device, what is synced if you sign in, and how to delete it, is set out in the privacy policy. That page is the one to read for personal data. Most people using this site are under 18.'
-            : '唔登入都可以做題。邊啲資料留喺部機、登入之後邊啲會同步、點樣刪除，寫喺私隱政策。個人資料以嗰版為準。用本站嘅人大部分未夠 18 歲。'}
+            ? 'You can do one free set of 10 practice questions without signing in; after that, you need to sign in with Google to keep practising. Signing in is free. What is stored on the device, what is synced if you sign in, and how to delete it, is set out in the privacy policy. That page is the one to read for personal data. Most people using this site are under 18.'
+            : '唔登入可以免費做 1 節 10 題練習，之後要用 Google 登入先可以繼續做題。登入免費。邊啲資料留喺部機、登入之後邊啲會同步、點樣刪除，寫喺私隱政策。個人資料以嗰版為準。用本站嘅人大部分未夠 18 歲。'}
         </p>
         <p>
           <Link href="/privacy" className="font-medium text-accent-strong underline underline-offset-2">

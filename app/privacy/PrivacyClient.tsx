@@ -53,13 +53,13 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
       <Section title={en ? 'You do not have to sign in' : '你唔使登入'}>
         <p>
           {en
-            ? 'Every practice question, every subject, every note and every wellbeing tool works without an account. If you never sign in, your data never leaves your browser — there is no account for us to look at.'
-            : '所有練習題、所有科目、所有筆記同所有情緒工具，唔登入都用得。如果你由頭到尾都唔登入，你嘅資料完全唔會離開你部瀏覽器 —— 我哋根本冇一個帳戶可以睇。'}
+            ? 'You can do one free set of 10 practice questions without signing in, and read all the notes and wellbeing tools. After that one set, you need to sign in with Google to continue with other subjects or the next set. If you never sign in, your data never leaves your browser — there is no account for us to look at.'
+            : '唔登入可以免費做 1 節 10 題練習，同埋睇晒所有筆記同情緒工具。做完呢 1 節之後，要用 Google 登入先可以繼續做其他科目／下一節。如果你由頭到尾都唔登入，你嘅資料完全唔會離開你部瀏覽器 —— 我哋根本冇一個帳戶可以睇。'}
         </p>
         <p>
           {en
-            ? 'Signing in with Google does one thing and one thing only: it lets your progress follow you to another device. It unlocks no extra content — the whole site is free either way.'
-            : 'Google 登入只做一件事：令你嘅進度可以跟你去另一部機。佢唔會解鎖任何額外內容 —— 全站無論點都係免費。'}
+            ? 'Signing in with Google does two things: it lets your progress follow you to another device, and it unlocks practice after the free allowance. Signing in is completely free, and it unlocks no paid content — the whole site is free either way.'
+            : 'Google 登入做兩件事：令你嘅進度可以跟你去另一部機，同埋解鎖免費額度之後嘅練習。登入完全免費，唔會解鎖任何收費內容 —— 全站無論點都係免費。'}
         </p>
       </Section>
 
