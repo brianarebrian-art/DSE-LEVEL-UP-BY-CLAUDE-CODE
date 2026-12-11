@@ -13,6 +13,8 @@ import { BATCH2_M2 } from './batch2-m2'
 import { BATCH2_M1 } from './batch2-m1'
 import { BATCH3_CHINESE_LITERATURE } from './batch3-chinese-literature'
 import { BATCH3_ENGLISH_LITERATURE } from './batch3-english-literature'
+import { BATCH3_ETHICS } from './batch3-ethics'
+import { BATCH3_THS } from './batch3-ths'
 
 /**
  * 知識凝結升級筆記（模板 v2 標準，內容原創）。
@@ -39,4 +41,6 @@ export const SHOWCASE_NOTES: Record<string, Record<string, StudyNote>> = mergeNo
   BATCH2_PHYSICS, BATCH2_CHEMISTRY, BATCH2_BIOLOGY, BATCH2_M2, BATCH2_M1,
   BATCH3_CHINESE_LITERATURE,
   BATCH3_ENGLISH_LITERATURE,
+  BATCH3_ETHICS,
+  BATCH3_THS,
 )
