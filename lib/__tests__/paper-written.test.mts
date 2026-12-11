@@ -92,3 +92,33 @@ test('抽出嚟嘅全部係書寫題，冇混入 MC', () => {
   assert.equal(got.length, 3)
   for (const q of got) assert.notEqual(q.type, 'mc')
 })
+
+// ── 難度分佈 preset（卷號附加段）────────────────────────────────────────
+
+test('balanced 難度唔加段，舊卷號逐字不變', () => {
+  assert.equal(encodePaperCode({ ...BASE, diff: 'balanced' }), 'math~all~20~k22k')
+})
+
+test('非預設難度加 d 段並可往返，連乙部一齊都得', () => {
+  const spec = { ...BASE, written: 2, diff: 'challenge' }
+  const code = encodePaperCode(spec)
+  assert.equal(code, 'math~all~20~k22k~w2~dchallenge')
+  assert.deepEqual(decodePaperCode(code), spec)
+  assert.deepEqual(decodePaperCode('math~all~20~k22k~dfoundation'), { ...BASE, diff: 'foundation' })
+})
+
+test('難度段格式錯／重複一律當無效', () => {
+  for (const bad of ['math~all~20~k22k~dbalanced', 'math~all~20~k22k~dhard', 'math~all~20~k22k~dchallenge~dfoundation', 'math~all~20~k22k~w2~w1']) {
+    assert.equal(decodePaperCode(bad), null, `${bad} 應為無效`)
+  }
+})
+
+test('唔同難度 preset 抽唔同組合，同一 preset 重建一致', () => {
+  const pool = getSubjectMCQuestions('math')
+  const a = buildPaper({ ...BASE, diff: 'foundation' }, pool).map((i) => i.question.id)
+  const b = buildPaper({ ...BASE, diff: 'foundation' }, pool).map((i) => i.question.id)
+  const c = buildPaper({ ...BASE, diff: 'challenge' }, pool).map((i) => i.question.id)
+  assert.deepEqual(a, b)
+  assert.notDeepEqual(a, c)
+  assert.equal(new Set(a).size, a.length, '唔可以出重複題')
+})

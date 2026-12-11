@@ -3,7 +3,15 @@ import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { assertNoAnswerLeak } from '@/lib/practice/serverSession'
 import { loadMcBank, loadWrittenBank } from '@/lib/practice/bankCache'
 import { projectPaperMc, projectPaperWritten } from '@/lib/practice/publicQuestion'
-import { buildPaper, buildWrittenSection, encodePaperCode, type PaperSpec } from '@/lib/paper/paper'
+import {
+  buildPaper,
+  buildWrittenSection,
+  encodePaperCode,
+  PAPER_DIFFICULTY_PRESETS,
+  type PaperDifficultyPreset,
+  type PaperSpec,
+} from '@/lib/paper/paper'
+import { canPrintPaper } from '@/lib/paper/printAccess'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -24,6 +32,7 @@ export async function POST(request: Request) {
     seed?: unknown
     written?: unknown
     withExplain?: unknown
+    diff?: unknown
   }>(request, BODY_LIMIT.small)
   if (!read.ok) {
     return NextResponse.json({ error: 'invalid_body' }, { status: read.status })
@@ -35,6 +44,16 @@ export async function POST(request: Request) {
   const size = read.value?.size
   const written = read.value?.written
   const withExplain = read.value?.withExplain === true
+  const diffRaw = read.value?.diff
+  const diff: PaperDifficultyPreset =
+    typeof diffRaw === 'string' && diffRaw in PAPER_DIFFICULTY_PRESETS
+      ? (diffRaw as PaperDifficultyPreset)
+      : 'balanced'
+
+  // 存取閘預留位：現時免費全開（見 lib/paper/printAccess.ts）。
+  if (!canPrintPaper()) {
+    return NextResponse.json({ error: 'print_not_entitled' }, { status: 402 })
+  }
 
   if (typeof subject !== 'string' || !SUBJECT_ID.test(subject)) {
     return NextResponse.json({ error: 'invalid_subject' }, { status: 400 })
@@ -59,6 +78,7 @@ export async function POST(request: Request) {
     size,
     seed,
     ...(writtenN > 0 ? { written: writtenN } : {}),
+    ...(diff !== 'balanced' ? { diff } : {}),
   }
 
   const pool = topic
@@ -69,9 +89,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'empty_paper' }, { status: 404 })
   }
   const writtenPool = writtenN > 0 ? await loadWrittenBank(subject) : []
-  // Model answers stay off the printable payload. The answer sheet returns them
-  // after the student confirms they have finished.
-  const writtenItems = buildWrittenSection(spec, writtenPool).map((q) => projectPaperWritten(q, false))
+  // 答案卷模式（withExplain）先至附參考答案同評分準則，client 會將佢哋
+  // 排喺試卷完之後嘅獨立答案卷，唔會同題目混埋；純題目模式一律唔附。
+  const writtenItems = buildWrittenSection(spec, writtenPool).map((q) =>
+    projectPaperWritten(q, withExplain),
+  )
 
   const body = {
     spec,

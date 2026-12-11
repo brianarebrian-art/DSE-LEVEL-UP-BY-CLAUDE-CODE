@@ -86,6 +86,7 @@ export type WrittenKeyResult = {
 
 export type PublicPaperMc = {
   id: string
+  marks: number
   content: string
   contentEn?: string
   options: string[]
@@ -316,6 +317,7 @@ export function projectPaperMc(
 ): PublicPaperMc {
   const base: PublicPaperMc = {
     id: item.question.id,
+    marks: item.question.marks,
     content: item.question.content,
     contentEn: item.question.contentEn,
     options: item.options,

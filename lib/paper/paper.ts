@@ -26,7 +26,20 @@ export interface PaperSpec {
    * 之前印出嘅四段式卷號逐字不變，張紙照樣開得返同一份卷。
    */
   written?: number
+  /**
+   * 難度分佈 preset。省略／'balanced' = 既有 3:5:2，卷號唔加段，
+   * 舊紙逐字不變；其他 preset 加 `d<id>` 段（見 encodePaperCode）。
+   */
+  diff?: PaperDifficultyPreset
 }
+
+/** 甲部難度分佈 preset：easy:medium:hard。 */
+export const PAPER_DIFFICULTY_PRESETS = {
+  balanced: { easy: 0.3, medium: 0.5, hard: 0.2 },
+  foundation: { easy: 0.5, medium: 0.4, hard: 0.1 },
+  challenge: { easy: 0.1, medium: 0.4, hard: 0.5 },
+} as const
+export type PaperDifficultyPreset = keyof typeof PAPER_DIFFICULTY_PRESETS
 
 export interface PaperItem {
   question: MCQuestion
@@ -77,8 +90,9 @@ export function newSeed(): string {
 // ── code ⇄ spec。code 印喺紙上，學生打得返、掃得返，唔含任何個人資料。
 export function encodePaperCode(spec: PaperSpec): string {
   const parts = [spec.subject, spec.topic || 'all', String(spec.size), spec.seed]
-  // 第 5 段只喺有乙部先加，冇乙部嘅卷號同舊格式逐字相同（見 PaperSpec.written）。
+  // 附加段只喺偏離預設先加：冇乙部＋balanced 難度嘅卷號同舊格式逐字相同。
   if (spec.written && spec.written > 0) parts.push(`w${Math.min(spec.written, MAX_WRITTEN)}`)
+  if (spec.diff && spec.diff !== 'balanced') parts.push(`d${spec.diff}`)
   return parts.join(SEP)
 }
 
@@ -96,29 +110,46 @@ export function answerSheetUrl(spec: PaperSpec): string {
 
 export function decodePaperCode(code: string): PaperSpec | null {
   const parts = String(code ?? '').trim().toLowerCase().split(SEP)
-  if (parts.length !== 4 && parts.length !== 5) return null
-  const [subject, topic, sizeRaw, seed, writtenRaw] = parts
+  if (parts.length < 4 || parts.length > 6) return null
+  const [subject, topic, sizeRaw, seed, ...extras] = parts
   const size = Number(sizeRaw)
   if (!subject || !seed || !Number.isInteger(size) || size < 1 || size > MAX_SIZE) return null
 
-  const base = { subject, topic: topic === 'all' ? '' : topic, size, seed }
-  if (parts.length === 4) return base // 四段式 = 冇乙部，`written` 索性唔出現
-
-  const m = /^w(\d+)$/.exec(writtenRaw ?? '')
-  if (!m) return null
-  const written = Number(m[1])
-  if (written < 1 || written > MAX_WRITTEN) return null
-  return { ...base, written }
+  const spec: PaperSpec = { subject, topic: topic === 'all' ? '' : topic, size, seed }
+  // 附加段：w<1-3>（乙部題數）、d<preset>（難度分佈），各最多出現一次。
+  // 格式錯一律當無效，唔靜靜當預設 —— 學生張紙有乙部，開返嚟唔可以話冇。
+  for (const extra of extras) {
+    const w = /^w(\d+)$/.exec(extra)
+    if (w) {
+      if (spec.written !== undefined) return null
+      const written = Number(w[1])
+      if (written < 1 || written > MAX_WRITTEN) return null
+      spec.written = written
+      continue
+    }
+    const d = /^d([a-z]+)$/.exec(extra)
+    if (d && d[1] in PAPER_DIFFICULTY_PRESETS && d[1] !== 'balanced') {
+      if (spec.diff !== undefined) return null
+      spec.diff = d[1] as PaperDifficultyPreset
+      continue
+    }
+    return null
+  }
+  return spec
 }
 
-// ── 3:5:2 分層抽題。刻意【唔】用 localStorage 嘅「做過未」排序（practice 先要），
+// ── 分層抽題（預設 3:5:2，可揀 foundation／challenge preset）。
+// 刻意【唔】用 localStorage 嘅「做過未」排序（practice 先要），
 // 因為一份卷必須喺任何裝置都重建到同一結果 —— 排序只可以由 seed 決定。
-const DIFF_RATIO = { easy: 0.3, medium: 0.5, hard: 0.2 } as const
-
-function pickByDifficulty(ordered: MCQuestion[], size: number): MCQuestion[] {
+function pickByDifficulty(
+  ordered: MCQuestion[],
+  size: number,
+  preset: PaperDifficultyPreset = 'balanced',
+): MCQuestion[] {
   if (ordered.length <= size) return ordered
-  const easy = Math.round(size * DIFF_RATIO.easy)
-  const hard = Math.round(size * DIFF_RATIO.hard)
+  const ratio = PAPER_DIFFICULTY_PRESETS[preset]
+  const easy = Math.round(size * ratio.easy)
+  const hard = Math.round(size * ratio.hard)
   const target = { easy, hard, medium: size - easy - hard }
 
   const buckets: Record<string, MCQuestion[]> = { easy: [], medium: [], hard: [] }
@@ -173,7 +204,7 @@ export function buildWrittenSection(spec: PaperSpec, pool: AnyQuestion[]): Writt
 export function buildPaper(spec: PaperSpec, pool: Question[]): PaperItem[] {
   const mc = pool.filter((q): q is MCQuestion => q.type === 'mc')
   const rnd = rngFrom(`${spec.subject}|${spec.topic}|${spec.size}|${spec.seed}`)
-  const picked = pickByDifficulty(shuffled(mc, rnd), Math.min(spec.size, MAX_SIZE))
+  const picked = pickByDifficulty(shuffled(mc, rnd), Math.min(spec.size, MAX_SIZE), spec.diff ?? 'balanced')
 
   return picked.map((q) => {
     // 每題自己一條 seed 流，令選項次序同樣可重建。

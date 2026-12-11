@@ -1,10 +1,13 @@
 'use client'
 
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Printer, FileText, RefreshCw, ArrowRight } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
-import { paperText } from '@/lib/localePreference'
+import {
+  isChineseOnlyPaperSubject,
+  isEnglishPaperSubject,
+} from '@/lib/localePreference'
 import MathText from '@/components/MathText'
 import { subjects } from '@/data/subjects'
 // Static metadata supplies names only; inventory comes from the live API.
@@ -18,22 +21,40 @@ import {
   WRITTEN_SIZES,
   LETTERS,
   PAPER_SIZES,
+  type PaperDifficultyPreset,
   type PaperSpec,
 } from '@/lib/paper/paper'
+
+type PaperWritten = PublicWritten & {
+  referenceAnswer?: string
+  referenceAnswerEn?: string
+  markingScheme?: string
+  markingSchemeEn?: string
+  explanation?: string
+  explanationEn?: string
+}
 
 type PaperView = {
   spec: PaperSpec
   code: string
   withExplain: boolean
   items: PublicPaperMc[]
-  writtenItems: PublicWritten[]
+  writtenItems: PaperWritten[]
 }
 
-// 紙筆戰士 —— 揀範圍 → 生成 A4 卷 → window.print()。
-// 用瀏覽器原生打印（零新 dependency、零成本），配合 globals.css 既有 @media print
-// 同下面 .paper-sheet 嘅 A4 規則。冇後端 PDF 服務（$0 原則）。
+// 列印練習卷 —— 揀範圍 → 生成模擬考試卷 → window.print()。
+// 卷面格式（封面、考生須知、分部連分數、答題空間、草稿紙、頁碼）
+// 參考公開考試卷嘅通用結構原創設計；文字全部自撰，卷面標明
+// DSE Level Up 模擬練習卷、非香港考試及評核局試卷。
+// 用瀏覽器原生打印（零新 dependency），冇後端 PDF 服務。
 
 const activeSubjects = subjects.filter((s) => s.isActive)
+
+const DIFF_OPTIONS: { id: PaperDifficultyPreset; zh: string; en: string; ratio: string }[] = [
+  { id: 'foundation', zh: '鞏固', en: 'Foundation', ratio: '5:4:1' },
+  { id: 'balanced', zh: '均衡', en: 'Balanced', ratio: '3:5:2' },
+  { id: 'challenge', zh: '挑戰', en: 'Challenge', ratio: '1:4:5' },
+]
 
 export default function PaperWarriorClient() {
   const { locale } = useLocale()
@@ -41,17 +62,33 @@ export default function PaperWarriorClient() {
   const tr = (zh: string, e: string) => (en ? e : zh)
 
   const liveCounts = useLiveBankCounts()
- const [subject, setSubject] = useState(activeSubjects[0]?.id ?? 'math')
- const [topic, setTopic] = useState('')
- const [size, setSize] = useState<number>(20)
- const [written, setWritten] = useState<number>(0)
- const [withExplain, setWithExplain] = useState(false)
- const [paper, setPaper] = useState<PaperView | null>(null)
- const [revealCode, setRevealCode] = useState(false)
- const [buildError, setBuildError] = useState(false)
+  const [subject, setSubject] = useState(activeSubjects[0]?.id ?? 'math')
+  const [topic, setTopic] = useState('')
+  const [size, setSize] = useState<number>(20)
+  const [written, setWritten] = useState<number>(0)
+  const [diff, setDiff] = useState<PaperDifficultyPreset>('balanced')
+  const [withExplain, setWithExplain] = useState(false)
+  const [paperLangChoice, setPaperLangChoice] = useState<'zh' | 'en'>('zh')
+  const [paper, setPaper] = useState<PaperView | null>(null)
+  const [revealCode, setRevealCode] = useState(false)
+  const [buildError, setBuildError] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const requestSeq = useRef(0)
 
   const subjectCounts = liveCounts?.subjects[subject]
   const subjectHasWritten = subjectCounts !== undefined && subjectCounts.written > 0
+  const subjectMeta = activeSubjects.find((s) => s.id === subject)
+
+  // 卷面語言：單語科目鎖定，雙語科目任揀一種，唔會中英雙版重複出。
+  const paperLang: 'zh' | 'en' = isChineseOnlyPaperSubject(subject)
+    ? 'zh'
+    : isEnglishPaperSubject(subject)
+      ? 'en'
+      : paperLangChoice
+  const pen = paperLang === 'en'
+  const ptr = (zh: string, e: string) => (pen ? e : zh)
+  const pText = (zh: string | undefined, e: string | undefined) =>
+    pen && e && e.trim() !== '' ? e : (zh ?? '')
 
   const topics = useMemo(() => {
     const labels = TOPIC_LABELS[subject] ?? []
@@ -61,14 +98,8 @@ export default function PaperWarriorClient() {
       return { id, zh: label?.zh ?? id, en: label?.en ?? id, liveCount: counts.total }
     })
   }, [subject, subjectCounts, liveCounts])
+  const topicMeta = topics.find((t) => t.id === topic)
 
-  const [busy, setBusy] = useState(false)
-  const requestSeq = useRef(0)
-
-  const subjectMeta = activeSubjects.find((s) => s.id === subject)
-
-  // 2026-09-05 改為 async：題目改成按需載入，所以出卷要等一個 await。
-  // seed 喺 await 之前先攞 —— 攞完先 await 嘅話，連撳兩次可能撞同一個 seed。
   const generate = useCallback(async () => {
     if (busy) return
     const seq = ++requestSeq.current
@@ -80,7 +111,7 @@ export default function PaperWarriorClient() {
       const res = await fetch('/api/paper/build', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ subject, topic, size, seed, written: wanted, withExplain }),
+        body: JSON.stringify({ subject, topic, size, seed, written: wanted, withExplain, diff }),
       })
       if (seq !== requestSeq.current) return
       if (!res.ok) {
@@ -101,31 +132,74 @@ export default function PaperWarriorClient() {
     } finally {
       setBusy(false)
     }
-  }, [subject, topic, size, written, subjectHasWritten, busy, withExplain])
+  }, [subject, topic, size, written, subjectHasWritten, busy, withExplain, diff])
+
+  // 列印範圍：只印試卷（連草稿紙）定試卷＋答案卷。用 body 屬性切換，
+  // print CSS 據此隱藏答案卷；印完即刻還原，螢幕預覽不受影響。
+  const printPaper = useCallback((scope: 'paper' | 'all') => {
+    document.body.dataset.printScope = scope
+    const clear = () => {
+      delete document.body.dataset.printScope
+      window.removeEventListener('afterprint', clear)
+    }
+    window.addEventListener('afterprint', clear)
+    requestAnimationFrame(() => window.print())
+  }, [])
+
+  useEffect(() => () => {
+    delete document.body.dataset.printScope
+  }, [])
+
+  const mcMarks = paper ? paper.items.reduce((sum, q) => sum + (q.marks || 1), 0) : 0
+  const writtenMarks = paper ? paper.writtenItems.reduce((sum, q) => sum + q.marks, 0) : 0
+  const totalMarks = mcMarks + writtenMarks
+  const suggestedMinutes = paper
+    ? Math.max(
+        10,
+        Math.round(
+          (paper.items.length * 1.5 +
+            paper.writtenItems.reduce((sum, q) => sum + (q.suggestedMinutes ?? q.marks * 2), 0)) /
+            5,
+        ) * 5,
+      )
+    : 0
+  const subjectName = pen ? (subjectMeta?.nameEn ?? '') : (subjectMeta?.name ?? '')
+  const topicName = topic
+    ? pen
+      ? (topicMeta?.en ?? topicMeta?.zh ?? topic)
+      : (topicMeta?.zh ?? topic)
+    : ptr('全部課題', 'All topics')
+
+  const optionButton = (active: boolean) =>
+    `min-h-11 rounded-lg px-4 text-sm transition-colors ${
+      active
+        ? 'bg-surface-sunken text-accent-strong ring-1 ring-accent/40'
+        : 'bg-line text-ink-muted hover:bg-line'
+    }`
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       {/* ── 設定區（打印時隱藏）───────────────────────────────────────── */}
       <div className="no-print">
- <header className="mb-6">
- <h1 className="flex items-center gap-2 text-2xl font-medium text-ink">
- <FileText size={22} className="text-accent" />
+        <header className="mb-6">
+          <h1 className="flex items-center gap-2 text-2xl font-medium text-ink">
+            <FileText size={22} className="text-accent" />
             {tr('列印練習卷', 'Printable practice set')}
           </h1>
- <p className="mt-0.5 text-xs text-ink-muted">{tr('紙筆戰士', 'Paper Warrior')}</p>
- <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-0.5 text-xs text-ink-muted">{tr('紙筆戰士', 'Paper Warrior')}</p>
+          <p className="mt-1 text-sm text-ink-muted">
             {tr(
-              '印一份出嚟，用紙同筆好好咁做一次。做完返嚟對答案，錯嘅照樣入錯題紀錄。',
-              'Print a set, work through it on paper, then come back to check — your mistakes still feed your error log.',
+              '印一份好似模擬考試卷咁嘅練習卷出嚟，計時用紙同筆做一次。做完返嚟對答案，錯嘅照樣入錯題紀錄。',
+              'Print a practice paper laid out like a mock exam, sit it timed on paper, then come back to check — your mistakes still feed your error log.',
             )}
           </p>
- </header>
+        </header>
 
- <div className="rounded-2xl border border-line bg-surface-raised p-5">
- <div className="grid gap-4 sm:grid-cols-2">
- <label className="block">
- <span className="mb-1.5 block text-sm font-medium text-ink-soft">{tr('科目', 'Subject')}</span>
- <select
+        <div className="rounded-2xl border border-line bg-surface-raised p-5">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-medium text-ink-soft">{tr('科目', 'Subject')}</span>
+              <select
                 value={subject}
                 onChange={(e) => {
                   setSubject(e.target.value)
@@ -135,16 +209,16 @@ export default function PaperWarriorClient() {
                 className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink-soft focus:border-accent focus:outline-none"
               >
                 {activeSubjects.map((s) => (
- <option key={s.id} value={s.id}>
+                  <option key={s.id} value={s.id}>
                     {en ? s.nameEn : s.name}
                   </option>
- ))}
- </select>
- </label>
+                ))}
+              </select>
+            </label>
 
- <label className="block">
- <span className="mb-1.5 block text-sm font-medium text-ink-soft">{tr('課題', 'Topic')}</span>
- <select
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-medium text-ink-soft">{tr('課題', 'Topic')}</span>
+              <select
                 value={topic}
                 onChange={(e) => {
                   setTopic(e.target.value)
@@ -152,77 +226,116 @@ export default function PaperWarriorClient() {
                 }}
                 className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink-soft focus:border-accent focus:outline-none"
               >
- <option value="">{tr('全部課題', 'All topics')}</option>
+                <option value="">{tr('全部課題', 'All topics')}</option>
                 {topics.map((t) => (
- <option key={t.id} value={t.id}>
+                  <option key={t.id} value={t.id}>
                     {en ? (t.en ?? t.zh) : t.zh}（{t.liveCount ?? '—'}）
                   </option>
- ))}
- </select>
- </label>
- </div>
+                ))}
+              </select>
+            </label>
+          </div>
 
           {!liveCounts && (
             <p className="mt-3 text-xs text-ink-muted" role="status">
               {tr('即時題數暫未取得；書寫題選項會在確認供應後顯示。', 'Live counts are not available yet; written options appear once availability is confirmed.')}
             </p>
           )}
- <div className="mt-4">
- <span className="mb-1.5 block text-sm font-medium text-ink-soft">{tr('題數', 'Questions')}</span>
- <div className="flex flex-wrap gap-2">
-              {PAPER_SIZES.map((n) => (
- <button
-                  key={n}
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <span className="mb-1.5 block text-sm font-medium text-ink-soft">
+                {tr('甲部 · 選擇題題數', 'Section A · MC questions')}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {PAPER_SIZES.map((n) => (
+                  <button
+                    key={n}
+                    onClick={() => {
+                      setSize(n)
+                      setPaper(null)
+                    }}
+                    className={optionButton(size === n)}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <span className="mb-1.5 block text-sm font-medium text-ink-soft">
+                {tr('卷面語言', 'Paper language')}
+              </span>
+              {isChineseOnlyPaperSubject(subject) || isEnglishPaperSubject(subject) ? (
+                <p className="flex min-h-11 items-center text-sm text-ink-muted">
+                  {isChineseOnlyPaperSubject(subject)
+                    ? tr('本科只設中文卷', 'Chinese paper only for this subject')
+                    : tr('本科只設英文卷', 'English paper only for this subject')}
+                </p>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  <button onClick={() => setPaperLangChoice('zh')} className={optionButton(paperLangChoice === 'zh')}>
+                    中文卷
+                  </button>
+                  <button onClick={() => setPaperLangChoice('en')} className={optionButton(paperLangChoice === 'en')}>
+                    English paper
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-4">
+            <span className="mb-1.5 block text-sm font-medium text-ink-soft">
+              {tr('難度分佈（易：中：難）', 'Difficulty mix (easy : medium : hard)')}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {DIFF_OPTIONS.map((d) => (
+                <button
+                  key={d.id}
                   onClick={() => {
-                    setSize(n)
+                    setDiff(d.id)
                     setPaper(null)
                   }}
-                  className={`min-h-11 rounded-lg px-4 text-sm transition-colors ${
- size === n
- ? 'bg-surface-sunken text-accent-strong ring-1 ring-accent/40'
- : 'bg-line text-ink-muted hover:bg-line'
- }`}
+                  className={optionButton(diff === d.id)}
                 >
-                  {n}
+                  {tr(d.zh, d.en)} {d.ratio}
                 </button>
- ))}
- </div>
- </div>
+              ))}
+            </div>
+          </div>
 
           {subjectHasWritten && (
             <div className="mt-4">
- <span className="mb-1.5 block text-sm font-medium text-ink-soft">
+              <span className="mb-1.5 block text-sm font-medium text-ink-soft">
                 {tr('乙部 · 書寫題', 'Section B · written')}
               </span>
- <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2">
                 {WRITTEN_SIZES.map((n) => (
- <button
+                  <button
                     key={n}
                     onClick={() => {
                       setWritten(n)
                       setPaper(null)
                     }}
-                    className={`min-h-11 rounded-lg px-4 text-sm transition-colors ${
- written === n
- ? 'bg-surface-sunken text-accent-strong ring-1 ring-accent/40'
- : 'bg-line text-ink-muted hover:bg-line'
- }`}
+                    className={optionButton(written === n)}
                   >
                     {n === 0 ? tr('唔要', 'None') : n}
                   </button>
- ))}
- </div>
- <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                ))}
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
                 {tr(
-                  '書寫題冇客觀對錯，對答案時出參考答案同評分準則畀你自評，唔會計入上面嗰個分數。',
-                  'Written questions have no objective right answer: the answer sheet shows a model answer and marking scheme for you to self-assess. They never count toward the score above.',
+                  '書寫題冇客觀對錯，對答案時出參考答案同評分準則畀你自評，唔會計入甲部分數。',
+                  'Written questions have no objective right answer: the answer booklet shows a model answer and marking scheme for you to self-assess. They never count toward the Section A score.',
                 )}
               </p>
- </div>
- )}
+            </div>
+          )}
 
- <label className="mt-4 flex min-h-11 items-center gap-2.5">
- <input
+          <label className="mt-4 flex min-h-11 items-center gap-2.5">
+            <input
               type="checkbox"
               checked={withExplain}
               onChange={(e) => {
@@ -232,85 +345,103 @@ export default function PaperWarriorClient() {
                 setRevealCode(false)
                 setBuildError(false)
               }}
- className="h-4 w-4 accent-accent-strong"
- />
- <span className="text-sm text-ink-soft">
-              {tr('連答案同解析一齊印（練習用）', 'Include answers and explanations (practice mode)')}
+              className="h-4 w-4 accent-accent-strong"
+            />
+            <span className="text-sm text-ink-soft">
+              {tr('連答案卷一齊印（分開列印）', 'Include the answer booklet (printed separately)')}
               <span className="ml-1 text-xs text-ink-muted">
-                {tr('唔剔＝純題目，當模擬考', 'Unchecked = questions only, like a real exam')}
+                {tr('唔剔＝純題目卷，當模擬考', 'Unchecked = questions only, like a real exam')}
               </span>
- </span>
- </label>
+            </span>
+          </label>
 
- <div className="mt-5 flex flex-wrap gap-2">
- <button
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button
               onClick={generate}
               disabled={busy}
               aria-busy={busy}
               className="min-h-11 inline-flex items-center gap-2 rounded-lg bg-accent-strong px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
             >
- <RefreshCw size={15} className={busy ? 'animate-spin' : undefined} />
+              <RefreshCw size={15} className={busy ? 'animate-spin' : undefined} />
               {busy ? tr('出緊卷…', 'Building…') : paper ? tr('換一份', 'Regenerate') : tr('生成試卷', 'Generate paper')}
             </button>
             {paper && (
-              <button
-                onClick={() => window.print()}
- className="min-h-11 inline-flex items-center gap-2 rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent-strong transition-colors hover:bg-surface-sunken"
- >
- <Printer size={15} /> {tr('打印 / 儲存做 PDF', 'Print / Save as PDF')}
-              </button>
- )}
- </div>
+              <>
+                <button
+                  onClick={() => printPaper('paper')}
+                  className="min-h-11 inline-flex items-center gap-2 rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent-strong transition-colors hover:bg-surface-sunken"
+                >
+                  <Printer size={15} /> {tr('只印試卷', 'Print paper only')}
+                </button>
+                {paper.withExplain && (
+                  <button
+                    onClick={() => printPaper('all')}
+                    className="min-h-11 inline-flex items-center gap-2 rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent-strong transition-colors hover:bg-surface-sunken"
+                  >
+                    <Printer size={15} /> {tr('試卷＋答案卷', 'Paper + answer booklet')}
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+          {paper && (
+            <p className="mt-2 text-xs text-ink-muted">
+              {tr(
+                '喺列印視窗揀「另存為 PDF」就有電子檔；建議用 A4、黑白、實際大小（100%）。',
+                'Choose “Save as PDF” in the print dialog for a file. A4, black and white, actual size (100%) works best.',
+              )}
+            </p>
+          )}
 
           {paper && (
             <div className="mt-4 rounded-xl border border-accent/25 bg-surface-sunken p-3 text-sm text-accent-strong">
- <p>
+              <p>
                 {tr(
-                  `已生成 ${paper.items.length} 題。「打印」個窗入面揀「另存為 PDF」就有電子檔。`,
-                  `${paper.items.length} questions ready. In the print dialog choose “Save as PDF” for a file.`,
+                  `已生成甲部 ${paper.items.length} 題${paper.writtenItems.length ? `、乙部 ${paper.writtenItems.length} 題` : ''}，全卷 ${totalMarks} 分，建議時限 ${suggestedMinutes} 分鐘。`,
+                  `${paper.items.length} Section A questions${paper.writtenItems.length ? ` and ${paper.writtenItems.length} Section B questions` : ''} ready — ${totalMarks} marks, suggested time ${suggestedMinutes} minutes.`,
                 )}
               </p>
- {paper.withExplain ? (
-              <p className="mt-1">
-                {tr('做完紙筆之後，去 ', 'When you have finished on paper, go to ')}
-                <Link href={`/answer-sheet?p=${encodeURIComponent(paper.code)}`} className="font-medium underline underline-offset-2">
-                  {tr('對答案頁', 'the answer sheet')}
-                </Link>
-                {tr('（卷號已印喺張紙下面，任何裝置都開得返同一份）。', ' (the paper code is printed at the bottom — it reopens the same paper on any device).')}
-              </p>
-            ) : !revealCode ? (
-              <div className="mt-2">
-                <button
-                  type="button"
-                  onClick={() => setRevealCode(true)}
-                  className="min-h-11 rounded-lg border border-accent/40 px-3 text-sm font-medium text-accent-strong hover:bg-surface-raised"
-                >
-                  {tr('我做完了，顯示對答案連結', 'I have finished — show the answer link')}
-                </button>
-                <p className="mt-1 text-xs text-ink-muted">
-                  {tr(
-                    '未做完就不用按。這張純題目卷不印 QR，也不印卷號。',
-                    'Do not press this until you have finished. This questions-only paper prints neither a QR code nor a paper code.',
-                  )}
-                </p>
-              </div>
-            ) : (
-              <div className="mt-2">
-                <p>
-                  {tr(
-                    '對答案頁會再問一次你是否做完，然後才顯示答案。',
-                    'The answer sheet asks once more before it shows any answers.',
-                  )}
-                </p>
+              {paper.withExplain ? (
                 <p className="mt-1">
+                  {tr('做完紙筆之後，去 ', 'When you have finished on paper, go to ')}
                   <Link href={`/answer-sheet?p=${encodeURIComponent(paper.code)}`} className="font-medium underline underline-offset-2">
-                    {tr('對答案頁', 'Answer sheet')}
+                    {tr('對答案頁', 'the answer sheet')}
                   </Link>
-                  <span className="ml-2 tracking-wider">{paper.code}</span>
+                  {tr('（卷號已印喺答案卷封面，任何裝置都開得返同一份）。', ' (the paper code is printed on the answer booklet cover — it reopens the same paper on any device).')}
                 </p>
-              </div>
-            )}
- </div>
+              ) : !revealCode ? (
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    onClick={() => setRevealCode(true)}
+                    className="min-h-11 rounded-lg border border-accent/40 px-3 text-sm font-medium text-accent-strong hover:bg-surface-raised"
+                  >
+                    {tr('我做完了，顯示對答案連結', 'I have finished — show the answer link')}
+                  </button>
+                  <p className="mt-1 text-xs text-ink-muted">
+                    {tr(
+                      '未做完就不用按。純題目卷不印 QR，也不印卷號。',
+                      'Do not press this until you have finished. The questions-only paper prints neither a QR code nor a paper code.',
+                    )}
+                  </p>
+                </div>
+              ) : (
+                <div className="mt-2">
+                  <p>
+                    {tr(
+                      '對答案頁會再問一次你是否做完，然後才顯示答案。',
+                      'The answer sheet asks once more before it shows any answers.',
+                    )}
+                  </p>
+                  <p className="mt-1">
+                    <Link href={`/answer-sheet?p=${encodeURIComponent(paper.code)}`} className="font-medium underline underline-offset-2">
+                      {tr('對答案頁', 'Answer sheet')}
+                    </Link>
+                    <span className="ml-2 tracking-wider">{paper.code}</span>
+                  </p>
+                </div>
+              )}
+            </div>
           )}
 
           {paper === null && (
@@ -319,143 +450,312 @@ export default function PaperWarriorClient() {
                 ? tr('這次未能生成試卷。可以再按一次。', 'The paper could not be built this time. You can try again.')
                 : tr('撳「生成試卷」就會即刻喺下面出現預覽。', 'Press “Generate paper” and a preview appears below.')}
             </p>
- )}
- </div>
- </div>
+          )}
+        </div>
+      </div>
 
-      {/* ── A4 卷面（螢幕預覽 + 打印本體）───────────────────────────── */}
+      {/* ── 模擬考試卷（螢幕預覽 + 列印本體）──────────────────────────── */}
       {paper && (
-        <article className="paper-sheet mt-8 rounded-2xl border border-line bg-surface-raised p-8 text-ink">
- <header className="mb-5 border-b border-line-strong pb-3">
- <h2 className="text-lg font-semibold">
-              DSE Level Up — {tr('列印練習卷', 'Printable practice set')}
-            </h2>
- <p className="mt-0.5 text-xs text-ink-soft">
-              {tr('科目', 'Subject')}：{en ? subjectMeta?.nameEn : subjectMeta?.name}
-              {' ｜ '}
-              {tr('題數', 'Questions')}：{paper.items.length}
-              {' ｜ '}
-              {tr('模式', 'Mode')}：
-              {paper.withExplain ? tr('連解析', 'With explanations') : tr('純題目', 'Questions only')}
-            </p>
- <p className="mt-0.5 text-xs text-ink-soft">
-              {tr('姓名', 'Name')}：____________________　{tr('日期', 'Date')}：____________________
-            </p>
- </header>
+        <article className="exam-paper paper-sheet mt-8 rounded-2xl border border-line bg-white p-8 text-neutral-900">
+          <style>{`
+            .exam-paper { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; }
+            .exam-paper .exam-sans { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+            .exam-ruled {
+              background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #c9c9c9 27px, #c9c9c9 28px);
+              -webkit-print-color-adjust: exact; print-color-adjust: exact;
+            }
+            @media print {
+              @page {
+                size: A4;
+                margin: 16mm 15mm 18mm;
+                @top-left { content: "DSE Level Up ${ptr('模擬練習卷', 'Mock Practice Paper')} — ${subjectName.replace(/"/g, '')}"; font-size: 9pt; color: #555; }
+                @bottom-center { content: "${ptr('第', 'Page')} " counter(page) " ${ptr('頁（共', 'of')} " counter(pages) "${ptr('頁）', '')}"; font-size: 9pt; color: #555; }
+                @bottom-right { content: "${ptr('非香港考試及評核局試卷', 'Not an HKEAA paper')}"; font-size: 8pt; color: #777; }
+              }
+              .exam-paper { border: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; font-size: 11.5pt; line-height: 1.55; }
+              .exam-page-break { break-before: page; page-break-before: always; }
+              .exam-cover { break-after: page; page-break-after: always; }
+              .exam-q { break-inside: avoid; }
+              .exam-q-long { break-inside: auto; }
+              body[data-print-scope="paper"] .answer-booklet { display: none !important; }
+            }
+          `}</style>
 
- <ol className="space-y-5">
-            {paper.items.map((item, i) => (
- <li key={item.id} className="paper-q break-inside-avoid">
- <div className="text-sm font-medium leading-relaxed">
-                  {i + 1}. <MathText>{paperText(subject, item.content, item.contentEn)}</MathText>
- </div>
- <ul className="mt-1.5 space-y-1 pl-5">
-                  {item.options.map((opt, oi) => (
- <li key={oi} className="text-sm leading-relaxed">
-                      {LETTERS[oi]}.{' '}
-                      <MathText>{paperText(subject, opt, item.optionsEn[oi])}</MathText>
- </li>
- ))}
- </ul>
- <p className="mt-1.5 pl-5 text-sm tracking-wide text-ink-soft">
-                  {tr('作答', 'Answer')}：
-                  {item.options.map((_, oi) => (
- <span key={oi} className="mr-3">
-                      ☐ {LETTERS[oi]}
-                    </span>
- ))}
- </p>
+          {/* 封面 */}
+          <section className="exam-cover">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/icons/logo-owl.svg" alt="" aria-hidden width={52} height={52} className="h-[52px] w-[52px] rounded-lg" />
+                <div>
+                  <p className="exam-sans text-lg font-bold tracking-wide">DSE Level Up</p>
+                  <p className="exam-sans text-sm">{ptr('模擬練習卷', 'Mock Practice Paper')}</p>
+                </div>
+              </div>
+              <div className="exam-sans border border-neutral-800 px-3 py-2 text-sm leading-7">
+                <p>{ptr('姓名', 'Name')}：＿＿＿＿＿＿＿＿＿＿</p>
+                <p>{ptr('班別', 'Class')}：＿＿＿＿＿　{ptr('學號', 'No.')}：＿＿＿＿</p>
+                <p>{ptr('日期', 'Date')}：＿＿＿＿＿＿＿＿＿＿</p>
+              </div>
+            </div>
 
-                {paper.withExplain && item.answerIndex !== undefined && (
-                  <div className="mt-2 ml-5 border-l-2 border-accent/40 pl-3 text-xs leading-relaxed text-ink-soft">
- <p>
- <span className="font-medium text-accent-strong">{tr('答案', 'Answer')}：</span>
-                      <MathText>{paperText(subject, item.options[item.answerIndex], item.optionsEn[item.answerIndex])}</MathText>
- </p>
- <p className="mt-1">
- <span className="font-medium text-accent-strong">{tr('解析', 'Why')}：</span>
- <MathText>
-                        {paperText(subject, item.explanation, item.explanationEn)}
-                      </MathText>
- </p>
- </div>
- )}
- </li>
- ))}
- </ol>
-
-          {paper.writtenItems.length > 0 && (
- <section className="mt-8">
- <h2 className="border-t border-line-strong pt-4 text-sm font-medium text-ink">
-                {tr('乙部 · 書寫題', 'Section B · Written')}
-              </h2>
- <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                {tr(
-                  '書寫題冇客觀對錯。做完之後喺對答案頁對住參考答案同評分準則自評，唔會計入甲部分數。',
-                  'Written questions have no objective right answer. Compare with the model answer and marking scheme on the answer sheet; they do not count toward the Section A score.',
+            <div className="mt-10 text-center">
+              <h2 className="text-3xl font-bold tracking-wide">{subjectName}</h2>
+              <p className="mt-2 text-lg">{topicName}</p>
+              <p className="exam-sans mt-4 text-base">
+                {ptr(`建議時限：${suggestedMinutes} 分鐘`, `Suggested time: ${suggestedMinutes} minutes`)}
+                {'　｜　'}
+                {ptr(`全卷滿分：${totalMarks} 分`, `Total: ${totalMarks} marks`)}
+              </p>
+              <p className="exam-sans mt-1 text-sm text-neutral-600">
+                {ptr(
+                  `甲部選擇題 ${paper.items.length} 題（${mcMarks} 分）${paper.writtenItems.length ? `；乙部書寫題 ${paper.writtenItems.length} 題（${writtenMarks} 分）` : ''}；本卷以${pen ? '英文' : '中文'}作答。`,
+                  `Section A: ${paper.items.length} multiple-choice questions (${mcMarks} marks)${paper.writtenItems.length ? `; Section B: ${paper.writtenItems.length} written questions (${writtenMarks} marks)` : ''}. Answer in English.`,
                 )}
               </p>
- <ol className="mt-4 space-y-6">
-                {paper.writtenItems.map((q, i) => (
- <li key={q.id} className="paper-q break-inside-avoid">
- <div className="text-sm font-medium leading-relaxed">
-                      {paper.items.length + i + 1}.{' '}
-                      <MathText>{paperText(subject, q.content, q.contentEn)}</MathText>
- <span className="ml-1 text-xs font-normal text-ink-soft">
-                        （{q.marks} {tr('分', q.marks === 1 ? 'mark' : 'marks')}
-                        {q.type === 'long' && q.suggestedMinutes
-                          ? tr(`．建議 ${q.suggestedMinutes} 分鐘`, `, ~${q.suggestedMinutes} min`)
-                          : ''}
-                        ）
+            </div>
+
+            <div className="mt-10">
+              <h3 className="exam-sans text-base font-bold">{ptr('考生須知', 'Instructions')}</h3>
+              <ol className="mt-2 list-decimal space-y-1.5 pl-6 text-[15px] leading-relaxed">
+                <li>{ptr('開始前先在封面填寫姓名、班別及日期；未獲指示前不要翻開試卷。', 'Fill in your name, class and date on this cover. Do not open the paper until you are told to start.')}</li>
+                <li>{ptr('本卷所有題目均須作答。按每題分數分配時間，建議時限只供參考。', 'Attempt all questions. Use the marks for each question to pace yourself; the suggested time is a guide.')}</li>
+                <li>{ptr('甲部在每題後的答題格內剔選一個答案，或在卷末答題紙上填寫。', 'For Section A, tick one box after each question, or mark your choices on the answer grid at the end of the paper.')}</li>
+                {paper.writtenItems.length > 0 && (
+                  <li>{ptr('乙部在題目下預留的橫線上作答，字體須清晰可讀；空間不足時可在草稿紙續寫並註明題號。', 'For Section B, write on the ruled lines provided, legibly. If you run out of space, continue on the rough-work page and label the question number.')}</li>
+                )}
+                <li>{ptr('草稿紙上的內容不會評分。不要在頁邊作答，頁邊答案不予評閱。', 'Rough work is not marked. Do not write answers in the margins; they will not be marked.')}</li>
+                <li>{ptr('除題目另有指示外，計算步驟須清楚列明；答案按題目要求的小數位或有效數字寫出。', 'Unless a question says otherwise, show your working clearly and give answers to the decimal places or significant figures asked for.')}</li>
+                <li>{ptr('完成後先自行檢查一次，再對照答案卷或對答案頁核對。', 'When you finish, check your work once before marking it against the answer booklet or answer sheet.')}</li>
+              </ol>
+            </div>
+
+            <div className="exam-sans mt-10 border border-neutral-800 px-4 py-3 text-center text-sm font-medium">
+              {ptr(
+                '本卷由 DSE Level Up 獨立編製，只作練習用途，並非香港考試及評核局試卷，題目亦非官方試題。',
+                'This paper was prepared independently by DSE Level Up for practice only. It is not a Hong Kong Examinations and Assessment Authority paper, and the questions are not official examination questions.',
+              )}
+            </div>
+          </section>
+
+          {/* 甲部 */}
+          <section>
+            <h3 className="exam-sans border-b-2 border-neutral-800 pb-1 text-lg font-bold">
+              {ptr(`甲部　選擇題（${mcMarks} 分）`, `Section A — Multiple Choice (${mcMarks} marks)`)}
+            </h3>
+            <ol className="mt-5 space-y-6">
+              {paper.items.map((item, i) => (
+                <li key={item.id} className="exam-q paper-q">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="leading-relaxed">
+                      <span className="font-bold">{i + 1}.</span>{' '}
+                      <MathText>{pText(item.content, item.contentEn)}</MathText>
+                    </div>
+                    <span className="exam-sans shrink-0 text-sm text-neutral-600">
+                      {ptr(`（${item.marks || 1} 分）`, `(${item.marks || 1} ${item.marks === 1 ? 'mark' : 'marks'})`)}
+                    </span>
+                  </div>
+                  <ul className="mt-2 space-y-1.5 pl-6">
+                    {item.options.map((opt, oi) => (
+                      <li key={oi} className="leading-relaxed">
+                        {LETTERS[oi]}.{' '}
+                        <MathText>{pText(opt, item.optionsEn[oi])}</MathText>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="exam-sans mt-2 pl-6 text-sm tracking-wide">
+                    {ptr('作答', 'Answer')}：
+                    {item.options.map((_, oi) => (
+                      <span key={oi} className="mr-4">
+                        ☐ {LETTERS[oi]}
                       </span>
- </div>
-                    {/* 作答空間：高度按分數走（每分約 26px），設上下限令一題唔會
-                        自己霸咗成版、亦唔會細到寫唔落。虛線框喺列印時保留。 */}
-                    <div
-                      className="paper-write-space mt-2 rounded-lg border border-dashed border-line-strong"
-                      style={{ minHeight: `${Math.min(360, Math.max(110, q.marks * 26))}px` }}
-                      aria-hidden
-                    />
- </li>
- ))}
- </ol>
- </section>
+                    ))}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* 乙部 */}
+          {paper.writtenItems.length > 0 && (
+            <section className="exam-page-break">
+              <h3 className="exam-sans border-b-2 border-neutral-800 pb-1 text-lg font-bold">
+                {ptr(`乙部　書寫題（${writtenMarks} 分）`, `Section B — Written Questions (${writtenMarks} marks)`)}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+                {ptr(
+                  '在每題下預留的橫線上作答。書寫題沒有唯一客觀答案，完成後對照答案卷的參考答案及評分準則自評。',
+                  'Write on the ruled lines under each question. Written questions have no single objective answer; mark them against the model answers and marking schemes in the answer booklet.',
+                )}
+              </p>
+              <ol className="mt-5 space-y-8">
+                {paper.writtenItems.map((q, i) => {
+                  const lines = Math.min(28, Math.max(6, q.marks * 2))
+                  return (
+                    <li key={q.id} className={q.type === 'long' ? 'exam-q-long' : 'exam-q paper-q'}>
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="leading-relaxed">
+                          <span className="font-bold">{paper.items.length + i + 1}.</span>{' '}
+                          <MathText>{pText(q.content, q.contentEn)}</MathText>
+                        </div>
+                        <span className="exam-sans shrink-0 text-sm text-neutral-600">
+                          {ptr(
+                            `（${q.marks} 分${q.suggestedMinutes ? `，建議 ${q.suggestedMinutes} 分鐘` : ''}）`,
+                            `(${q.marks} marks${q.suggestedMinutes ? `, ~${q.suggestedMinutes} min` : ''})`,
+                          )}
+                        </span>
+                      </div>
+                      <div
+                        className="exam-ruled paper-write-space mt-3"
+                        style={{ height: `${lines * 28}px` }}
+                        aria-hidden
+                      />
+                    </li>
+                  )
+                })}
+              </ol>
+            </section>
           )}
 
-          {/* print-keep：呢個係卷面自己嘅頁腳，唔係網站頁腳。冇呢個 class 就會被
-              print CSS 嘅 `footer` 規則一併隱藏，連卷號同免責聲明都印唔到。 */}
-          <footer className="print-keep mt-6 border-t border-line-strong pt-3 text-xs text-ink-soft">
-            {paper.withExplain ? (
-              <div className="flex items-start gap-4">
-                <QRCode value={answerSheetUrl(paper.spec)} size={84} className="shrink-0 rounded" />
-                <div className="min-w-0">
-                  <p className="font-medium">
-                    {tr('卷號', 'Paper code')}：<span className="tracking-wider">{paper.code}</span>
+          <p className="exam-sans mt-10 text-center text-base font-bold tracking-[0.5em]">
+            {ptr('全卷完', 'END OF PAPER')}
+          </p>
+
+          {/* 甲部答題紙 */}
+          <section className="exam-page-break">
+            <h3 className="exam-sans border-b-2 border-neutral-800 pb-1 text-lg font-bold">
+              {ptr('甲部答題紙', 'Section A Answer Grid')}
+            </h3>
+            <p className="exam-sans mt-2 text-sm text-neutral-700">
+              {ptr('姓名', 'Name')}：＿＿＿＿＿＿＿＿　{ptr('班別', 'Class')}：＿＿＿＿＿
+              <span className="ml-3">{ptr('在每題所選答案的格內填滿或剔選。', 'Fill or tick one box for each question.')}</span>
+            </p>
+            <div className="exam-sans mt-4 grid grid-cols-2 gap-x-8 gap-y-2 text-sm sm:grid-cols-4">
+              {paper.items.map((item, i) => (
+                <div key={item.id} className="flex items-center gap-2 border-b border-neutral-300 py-1.5">
+                  <span className="w-7 font-bold">{i + 1}.</span>
+                  {item.options.map((_, oi) => (
+                    <span key={oi} className="tracking-wide">☐{LETTERS[oi]}</span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* 草稿紙 */}
+          <section className="exam-page-break">
+            <h3 className="exam-sans border-b-2 border-neutral-800 pb-1 text-lg font-bold">
+              {ptr('草稿紙（不計分）', 'Rough Work (not marked)')}
+            </h3>
+            <div className="exam-ruled mt-4" style={{ height: '640px' }} aria-hidden />
+          </section>
+
+          {/* 答案卷（分開列印） */}
+          {paper.withExplain && (
+            <section className="answer-booklet exam-page-break">
+              <div className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/icons/logo-owl.svg" alt="" aria-hidden width={40} height={40} className="h-10 w-10 rounded-md" />
+                <div>
+                  <h3 className="exam-sans text-xl font-bold">
+                    {ptr('答案卷', 'Answer Booklet')} — {subjectName}
+                  </h3>
+                  <p className="exam-sans text-sm text-neutral-600">
+                    {ptr('DSE Level Up 模擬練習卷，非香港考試及評核局試卷。', 'DSE Level Up mock practice paper — not an HKEAA paper.')}
                   </p>
-                  <p className="mt-0.5">
-                    {tr(
-                      '這份卷已印上答案。掃左邊的 QR 可在另一部裝置開啟對答案頁；該頁會先請你確認已經做完。',
-                      'This paper already includes answers. Scan the QR code to open the answer sheet on another device. That page asks you to confirm you have finished.',
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-start gap-4 border border-neutral-400 px-4 py-3">
+                <QRCode value={answerSheetUrl(paper.spec)} size={84} className="shrink-0 rounded" />
+                <div className="exam-sans min-w-0 text-sm leading-relaxed">
+                  <p className="font-medium">
+                    {ptr('卷號', 'Paper code')}：<span className="tracking-wider">{paper.code}</span>
+                  </p>
+                  <p className="mt-0.5 text-neutral-700">
+                    {ptr(
+                      '掃描左邊 QR 或輸入卷號，可在任何裝置開啟對答案頁，錯題會入錯題紀錄。',
+                      'Scan the QR code or enter the paper code on any device to open the answer sheet; mistakes feed your error log.',
                     )}
                   </p>
                 </div>
               </div>
-            ) : (
-              <p className="font-medium">
-                {tr(
-                  '純題目卷。本頁不印 QR，也不印卷號，避免做卷途中掃到完整答案。',
-                  'Questions only. This page prints no QR code and no paper code, so the full key cannot be opened mid-paper.',
-                )}
-              </p>
-            )}
-            <p className="mt-1.5 text-ink-muted">
-              {tr(
-                '本平台試題為獨立改寫版本，並非香港考試及評核局（HKEAA）官方試題。',
-                'Questions are independently rewritten and are not HKEAA official exam papers.',
+
+              <h4 className="exam-sans mt-6 text-base font-bold">
+                {ptr('甲部答案', 'Section A answers')}
+              </h4>
+              <div className="exam-sans mt-2 grid grid-cols-4 gap-x-6 gap-y-1.5 text-sm sm:grid-cols-8">
+                {paper.items.map((item, i) => (
+                  <p key={item.id} className="border-b border-neutral-300 py-1">
+                    <span className="font-bold">{i + 1}.</span>{' '}
+                    {item.answerIndex !== undefined ? LETTERS[item.answerIndex] : '—'}
+                  </p>
+                ))}
+              </div>
+
+              <h4 className="exam-sans mt-6 text-base font-bold">
+                {ptr('甲部解析', 'Section A explanations')}
+              </h4>
+              <ol className="mt-3 space-y-4">
+                {paper.items.map((item, i) => (
+                  <li key={item.id} className="exam-q leading-relaxed">
+                    <span className="font-bold">{i + 1}.</span>{' '}
+                    {item.answerIndex !== undefined && (
+                      <span className="exam-sans font-medium">
+                        {ptr('答案', 'Answer')} {LETTERS[item.answerIndex]}：
+                        <MathText>{pText(item.options[item.answerIndex], item.optionsEn[item.answerIndex])}</MathText>
+                        {'　'}
+                      </span>
+                    )}
+                    <MathText>{pText(item.explanation, item.explanationEn)}</MathText>
+                  </li>
+                ))}
+              </ol>
+
+              {paper.writtenItems.length > 0 && (
+                <>
+                  <h4 className="exam-sans mt-8 text-base font-bold">
+                    {ptr('乙部參考答案及評分準則', 'Section B model answers and marking schemes')}
+                  </h4>
+                  <ol className="mt-3 space-y-6">
+                    {paper.writtenItems.map((q, i) => (
+                      <li key={q.id} className="exam-q-long leading-relaxed">
+                        <p>
+                          <span className="font-bold">{paper.items.length + i + 1}.</span>{' '}
+                          <span className="exam-sans text-sm text-neutral-600">
+                            {ptr(`（${q.marks} 分）`, `(${q.marks} marks)`)}
+                          </span>
+                        </p>
+                        {q.referenceAnswer && (
+                          <div className="mt-1.5">
+                            <span className="exam-sans font-medium">{ptr('參考答案', 'Model answer')}：</span>
+                            <MathText>{pText(q.referenceAnswer, q.referenceAnswerEn)}</MathText>
+                          </div>
+                        )}
+                        {q.markingScheme && (
+                          <div className="mt-1.5">
+                            <span className="exam-sans font-medium">{ptr('評分準則', 'Marking scheme')}：</span>
+                            <MathText>{pText(q.markingScheme, q.markingSchemeEn)}</MathText>
+                          </div>
+                        )}
+                        {q.explanation && (
+                          <div className="mt-1.5">
+                            <span className="exam-sans font-medium">{ptr('解析', 'Notes')}：</span>
+                            <MathText>{pText(q.explanation, q.explanationEn)}</MathText>
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </>
               )}
-            </p>
-          </footer>
- </article>
+
+              <p className="exam-sans mt-10 text-center text-base font-bold tracking-[0.5em]">
+                {ptr('答案卷完', 'END OF ANSWER BOOKLET')}
+              </p>
+            </section>
+          )}
+        </article>
       )}
 
       {paper === null && (
@@ -465,13 +765,13 @@ export default function PaperWarriorClient() {
           <h2 className="mb-1 text-lg font-semibold text-ink">{tr('仲未有卷', 'No paper yet')}</h2>
           <p>{tr('仲未有卷。撳上面「生成試卷」開始。', 'No paper yet — press “Generate paper” above to start.')}</p>
         </div>
- )}
+      )}
 
- <p className="no-print mt-6 text-center text-sm">
- <Link href="/answer-sheet" className="inline-flex min-h-11 items-center gap-1.5 text-accent-strong hover:underline">
+      <p className="no-print mt-6 text-center text-sm">
+        <Link href="/answer-sheet" className="inline-flex min-h-11 items-center gap-1.5 text-accent-strong hover:underline">
           {tr('已經做完紙筆？去對答案', 'Already finished on paper? Check your answers')} <ArrowRight size={15} />
- </Link>
- </p>
- </div>
+        </Link>
+      </p>
+    </div>
   )
 }
