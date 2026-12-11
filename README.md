@@ -1,5 +1,7 @@
 # DSE Level Up
 
+[![CI](https://github.com/brianarebrian-art/DSE-LEVEL-UP-BY-CLAUDE-CODE/actions/workflows/ci.yml/badge.svg)](https://github.com/brianarebrian-art/DSE-LEVEL-UP-BY-CLAUDE-CODE/actions/workflows/ci.yml)
+
 > 香港 DSE 學生的免費溫習平台。／面向香港 DSE 考生的免费学习平台。／A free study platform for Hong Kong DSE students.
 >
 > 網站 / 网站 / Website: [dselevelup.com](https://www.dselevelup.com/)
