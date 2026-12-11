@@ -4,6 +4,8 @@ import { SHOWCASE_B } from './showcase-b'
 import { SHOWCASE_C } from './showcase-c'
 import { BATCH1_MATH } from './batch1-math'
 import { BATCH1_CHINESE } from './batch1-chinese'
+import { BATCH1_ENGLISH } from './batch1-english'
+import { BATCH1_CSD } from './batch1-csd'
 
 /**
  * 知識凝結升級筆記（模板 v2 標準，內容原創）。
@@ -26,5 +28,5 @@ export const SHOWCASE_NOTES: Record<string, Record<string, StudyNote>> = mergeNo
   SHOWCASE_A,
   SHOWCASE_B,
   SHOWCASE_C,
-  BATCH1_MATH, BATCH1_CHINESE,
+  BATCH1_MATH, BATCH1_CHINESE, BATCH1_ENGLISH, BATCH1_CSD,
 )
