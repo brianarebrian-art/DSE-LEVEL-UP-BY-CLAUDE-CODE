@@ -67,6 +67,9 @@ export const economicsBatch1TermsCards: KnowledgeCard[] = [
     "example": "同一批廠房與工人，由不同的人決定生產甚麼、產量多少、如何配置，結果可以是盈利或虧損。這個差異來自企業家職能。",
     "examTechnique": "分辨四種要素時，先問報酬形式：地租、工資、利息、利潤。報酬是利潤的，便是企業家職能。",
     "commonTrap": "把企業家職能簡稱為「企業」。企業是組織，企業家職能是功能，兩者並非同一概念，混用會令答案的層次錯位。",
+    "conceptEn": "Entrepreneurship is the function of bearing uncertainty and making decisions on how resources are combined. It is a factor of production alongside land, labour and capital, and its reward is profit, not wages.",
+    "exampleEn": "With the same factory and workers, different people deciding what to produce, how much to produce and how to allocate resources can lead to a profit or a loss. That difference comes from entrepreneurship.",
+    "examTechniqueEn": "To distinguish the four factors, first ask what form the reward takes: rent, wages, interest or profit. If the reward is profit, it is entrepreneurship.",
     "keywords": [
       "企業家職能",
       "生產要素",
@@ -139,6 +142,9 @@ export const economicsBatch1TermsCards: KnowledgeCard[] = [
     "example": "把農地逐步改為工業用地，最初調用的是產出最低的農地，其後被迫調用肥沃農地，每多一單位工業品放棄的糧食愈來愈多。",
     "examTechnique": "見到曲線形狀題，先答形狀反映甚麼，再答為何如此。只描述「向外凸」而不解釋資源適用性，答案缺了因由。",
     "commonTrap": "把曲線上的點與曲線內的點混淆。曲線上代表資源用盡且有效率，曲線內代表未用盡或無效率，兩者的政策含義不同。",
+    "conceptEn": "The production possibility curve is bowed outwards, reflecting increasing opportunity cost: resources are not equally suited to the two uses, and the more unsuitable resources are transferred across, the greater the cost.",
+    "exampleEn": "As farmland is gradually converted to industrial use, the farmland with the lowest output is transferred first; later, fertile farmland has to be transferred, so each additional unit of industrial goods means giving up more and more food.",
+    "examTechniqueEn": "When you see a question on the shape of the curve, first state what the shape reflects, then explain why it is so. Merely describing it as 'bowed outwards' without explaining the suitability of resources leaves the answer without a reason.",
     "keywords": [
       "生產可能性曲線",
       "PPC",
@@ -210,6 +216,9 @@ export const economicsBatch1TermsCards: KnowledgeCard[] = [
     "example": "工廠排污屬外部成本；街燈屬共用品；獨市經營屬壟斷力量；二手車買賣中賣方比買方更清楚車況，屬資訊不對稱。",
     "examTechnique": "先指明題目屬於哪一種成因，再解釋該成因如何導致偏離有效率的產量；先分類再說明，論述才有結構。",
     "commonTrap": "把「價格昂貴」或「有人買不起」當成市場失靈。價格高低屬分配問題，市場失靈指的是效率問題，兩者不應混為一談。",
+    "conceptEn": "Market failure means that the market, operating on its own, cannot achieve an efficient allocation of resources. Its main causes include externalities, public goods, monopoly power and asymmetric information. The mechanism is different in each of the four cases.",
+    "exampleEn": "Factory pollution is an external cost; street lights are a public good; operating as the sole seller is monopoly power; and in the sale of a second-hand car, where the seller knows the car's condition better than the buyer, there is asymmetric information.",
+    "examTechniqueEn": "First state which cause the question involves, then explain how that cause leads to a departure from the efficient output; classifying first and explaining afterwards gives your argument structure.",
     "keywords": [
       "市場失靈",
       "外部性",

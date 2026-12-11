@@ -19,6 +19,9 @@ export const economicsBatch1GraphsCards: KnowledgeCard[] = [
     "example": "咖啡減價令銷量上升，屬沿曲線移動；市民收入普遍上升，令同一價格下買得更多，屬整條曲線右移。",
     "examTechnique": "落筆前先問價格是否為變動的起點。是則沿曲線，否則平移。這一步判斷錯誤，後續分析會全盤相反。",
     "commonTrap": "把價格以外的因素寫成沿曲線移動，是本課題最常見的失分位，而且往往令整題連鎖出錯。",
+    "conceptEn": "A change in price causes a movement along the same demand curve, known as a change in quantity demanded; a change in a factor other than price shifts the whole curve, known as a change in demand. There is only one criterion for telling them apart: whether the price has changed.",
+    "exampleEn": "A cut in the price of coffee raising sales is a movement along the curve; a general rise in people's incomes, leading them to buy more at the same price, is a rightward shift of the whole curve.",
+    "examTechniqueEn": "Before writing, first ask whether price is the starting point of the change. If it is, there is a movement along the curve; if not, the curve shifts. Getting this judgement wrong will reverse the whole of the analysis that follows.",
     "keywords": [
       "需求改變",
       "需求量改變",
@@ -139,6 +142,9 @@ export const economicsBatch1GraphsCards: KnowledgeCard[] = [
     "example": "香煙需求彈性低，稅項大部分由消費者承擔；某項有大量替代品的商品，需求彈性高，稅項則主要由生產者承擔。",
     "examTechnique": "答題先比較雙方彈性，再推出承擔比例，最後才在圖上標示。先比較後推論，論述才有依據。",
     "commonTrap": "認為向生產者徵稅就由生產者承擔。徵收對象與最終負擔是兩回事，這正是稅項歸宿要處理的核心問題。",
+    "conceptEn": "A per-unit tax is shared between buyers and sellers, in proportions that depend on the relative elasticities of the two sides: the side with the lower elasticity bears more, because it has less room to adjust. Who the law levies the tax on does not determine who actually bears the burden.",
+    "exampleEn": "The elasticity of demand for cigarettes is low, so most of the tax is borne by consumers; for a good with many substitutes, the elasticity of demand is high, so most of the tax is borne by producers.",
+    "examTechniqueEn": "In your answer, first compare the elasticities of the two sides, then work out the proportions in which they bear the tax, and only then mark them on the diagram. Comparing first and drawing conclusions afterwards gives your argument a basis.",
     "keywords": [
       "稅項歸宿",
       "從量稅",
