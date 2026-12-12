@@ -483,8 +483,10 @@ body {
    純 CSS + Intersection Observer（app/page.tsx 加 .visible）；無 GSAP/Framer。
    尊重 prefers-reduced-motion：關咗動畫嘅用戶直接顯示，唔郁。 */
 .animate-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
+  /* 2026-12-12 第三輪真機修復：基礎樣式必須可見。舊版 opacity:0 等
+     IntersectionObserver 加 .visible，JS 一慢／停，成段內容就空白。 */
+  opacity: 1;
+  transform: none;
   transition: opacity 0.7s cubic-bezier(0, 0, 0.2, 1), transform 0.7s cubic-bezier(0, 0, 0.2, 1);
   will-change: opacity, transform;
 }
@@ -507,8 +509,8 @@ body {
    A keyframe runs on first paint without JavaScript. The base style is visible,
    so `animation: none` leaves the content showing, not hidden. */
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
+  from { transform: translateY(10px); }
+  to   { transform: none; }
 }
 .hero-rise { animation: hero-rise 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .hero-rise-1 { animation-delay: 0.04s; }
@@ -541,12 +543,12 @@ body {
    人手畫嘅 cubic-bezier 換成物理算出嚟嘅減速曲線。
    會過衝嘅彈簧曲線【冇】加入 —— 詳見下方彈簧曲線一節嘅說明。 */
 @keyframes pop-in {
-  0% { transform: scale(0.9); opacity: 0; }
+  0% { transform: scale(0.9); }
   100% { transform: scale(1); opacity: 1; }
 }
 
 @keyframes slide-up {
-  from { transform: translateY(20px); opacity: 0; }
+  from { transform: translateY(20px); }
   to { transform: translateY(0); opacity: 1; }
 }
 
@@ -691,6 +693,7 @@ html.no-motion *,
 html.no-motion *::before,
 html.no-motion *::after {
   animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
@@ -987,7 +990,7 @@ html.no-motion .mascot {
   animation: scatter-in 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 @keyframes scatter-in {
-  from { letter-spacing: 2em; opacity: 0; filter: blur(4px); }
+  from { letter-spacing: 2em; filter: blur(4px); }
   to { letter-spacing: normal; opacity: 1; filter: blur(0); }
 }
 
@@ -1019,7 +1022,7 @@ html.no-motion .mascot {
   animation: blindspot-in 400ms ease-out both;
 }
 @keyframes blindspot-in {
-  from { opacity: 0; transform: translateY(4px); }
+  from { transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -1041,7 +1044,7 @@ html.no-motion .mascot {
   animation: radar-grow 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes radar-grow {
-  from { transform: scale(0.2); opacity: 0; }
+  from { transform: scale(0.2); }
   to { transform: scale(1); opacity: 1; }
 }
 
@@ -1117,7 +1120,7 @@ html.no-motion .mascot {
   animation: achievement-pop 280ms var(--ease-spring-settle) both;
 }
 @keyframes achievement-pop {
-  from { transform: scale(0.85); opacity: 0; }
+  from { transform: scale(0.85); }
   to { transform: scale(1); opacity: 1; }
 }
 
@@ -1167,14 +1170,14 @@ html.no-motion .mascot {
 
 /* 提示揭示：Accordion fade + translateY(10px)（規格 §7.3C，300ms）。 */
 @keyframes ml-reveal {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(10px); }
+  to   { transform: translateY(0); }
 }
 .ml-reveal { animation: ml-reveal 300ms cubic-bezier(0.25, 0.1, 0.25, 1) both; }
 
 /* Modal 入場：scale 0.9→1 + fade（規格 §7.3D，300ms）。 */
 @keyframes ml-modal-in {
-  from { opacity: 0; transform: scale(0.9); }
+  from { transform: scale(0.9); }
   to   { opacity: 1; transform: scale(1); }
 }
 .ml-modal-in { animation: ml-modal-in 300ms cubic-bezier(0.25, 0.1, 0.25, 1) both; }
@@ -1238,7 +1241,7 @@ html.font-easy .ml-lift:hover {
 }
 
 @keyframes relax-in {
-  from { opacity: 0; transform: translateY(10px); }
+  from { transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -1418,7 +1421,7 @@ html {
   }
 }
 @keyframes practice-sheet-up {
-  from { transform: translateY(24px); opacity: 0; }
+  from { transform: translateY(24px); }
   to { transform: translateY(0); opacity: 1; }
 }
 @media (max-width: 1023px) {
@@ -1712,6 +1715,22 @@ body:has(.practice-session) [data-sos-fab] {
 /* Press feedback — instant on :active */
 .pressable {
   transition: transform var(--duration-press) var(--ease-out), background-color var(--duration-ui) var(--ease-out);
+}
+/* 2026-12-12 第三輪真機修復：按鈕點擊／觸控唔可以俾雙擊縮放手勢判定食咗。
+   touch-action: manipulation 令瀏覽器即刻派 click，唔等雙擊判定；
+   連結本身正常、按鈕無反應正係呢類手勢攔截嘅症狀。 */
+button,
+a,
+[role='button'],
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled) {
+  cursor: pointer;
 }
 .pressable:active {
   transform: scale(0.97);

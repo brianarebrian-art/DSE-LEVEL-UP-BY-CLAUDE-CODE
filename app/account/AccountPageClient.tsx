@@ -79,9 +79,17 @@ export default function AccountPageClient() {
  <h1 className="text-2xl font-medium mb-6 text-ink">{en ? 'Account' : '帳戶'}</h1>
 
  <p className="text-sm text-ink-muted mb-6 leading-relaxed">
-          {en
-            ? 'Unsigned practice stays in this browser tab only. Sign in with Google to keep progress in the cloud across devices.'
-            : '未登入練習只留喺呢個分頁。用 Google 登入之後，進度會存雲端、跨裝置同步。'}
+          {status === 'authenticated'
+            ? en
+              ? 'You are signed in. Your progress syncs to the cloud across devices.'
+              : '你已登入。進度會存雲端、跨裝置同步。'
+            : status === 'unauthenticated'
+              ? en
+                ? 'Unsigned practice stays in this browser tab only. Sign in with Google to keep progress in the cloud across devices.'
+                : '未登入練習只留喺呢個分頁。用 Google 登入之後，進度會存雲端、跨裝置同步。'
+              : en
+                ? 'Checking your sign-in status…'
+                : '確認緊登入狀態…'}
         </p>
 
         {/* 休息日護盾。擺喺數據檢視之前 ——

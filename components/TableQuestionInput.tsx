@@ -140,8 +140,8 @@ export default function TableQuestionInput({
                       ? '55%'
                       : '45%'
                     : index === 0
-                      ? '34%'
-                      : `${66 / (table.columns.length - 1)}%`,
+                      ? '30%'
+                      : `${70 / (table.columns.length - 1)}%`,
               }}
             />
           ))}
@@ -236,7 +236,9 @@ export default function TableQuestionInput({
 
                   return (
                     <td key={column.key} className="px-1 py-1.5 align-top sm:px-2">
-                      <div className={`flex items-center gap-1.5 ${numeric ? 'justify-end' : ''}`}>
+                      {/* 分數標籤放輸入格下面，唔再同金額爭橫闊
+                          （2026-12-12 真機：156,000 俾標籤擠到裁走）。 */}
+                      <div className={`flex flex-col gap-0.5 ${numeric ? 'items-end' : 'items-start'}`}>
                         <input
                           type="text"
                           inputMode={inputKind === 'number' ? 'decimal' : undefined}
@@ -256,7 +258,7 @@ export default function TableQuestionInput({
                             const formatted = formatOnBlur(event.target.value)
                             if (formatted !== event.target.value) onChange(key, formatted)
                           }}
-                          className={`min-h-11 w-full min-w-0 rounded-lg border bg-surface-sunken px-1.5 py-2 text-[13px] text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-2.5 sm:text-sm ${statusBorder} ${
+                          className={`min-h-11 w-full min-w-0 rounded-lg border bg-surface-sunken px-1 py-2 text-[13px] text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-2.5 sm:text-sm ${statusBorder} ${
                             inputKind === 'number'
                               ? 'text-right tabular-nums'
                               : 'text-left'

@@ -10,6 +10,7 @@ import LongQuestionCard from '@/components/LongQuestionCard'
 import { EnoughTodayButton } from '@/components/PracticeSupport'
 import { A11yButton } from '@/components/A11yPanel'
 import { useLocale } from '@/lib/i18n'
+import { getSubject } from '@/data/subjects'
 import { useAuthSession } from '@/lib/auth/session'
 import { markGuestFreeSessionUsed } from '@/lib/guestPracticeQuota'
 import { getSeen, orderUnseenFirst, recordSeen } from '@/lib/seen'
@@ -97,14 +98,7 @@ export default function LongPracticeSession({
     // 喺 MC 捉到嗰個「假題庫」bug 係同一類（見 lib/seen.ts 檔頭嘅實測數字）。
     //
     // 隨機性冇減：未見過嗰批照樣洗牌，所以背唔到出題次序。
-    const picked = orderUnseenFirst(pool, getSeen(seenKey), shuffle).slice(0, sessionSize)
-    // 表格填空題唔可以俾隨機洗走：池入面有 table 題而本節一題都冇，
-    // 就換入一題（財務會計真機實測三節都抽唔到表格題）。
-    if (picked.length > 0 && !picked.some((q) => q.format === 'table')) {
-      const tableQ = pool.find((q) => q.format === 'table' && !picked.includes(q))
-      if (tableQ) picked[picked.length - 1] = tableQ
-    }
-    return picked
+    return orderUnseenFirst(pool, getSeen(seenKey), shuffle).slice(0, sessionSize)
   }, [bank, topicFilter, sessionSize, seenKey])
 
   // 記低今次出過邊幾條，下一卷先避得開。
@@ -113,10 +107,6 @@ export default function LongPracticeSession({
   }, [seenKey, questions])
 
   const [idx, setIdx] = useState(0)
-  // 換題捲回頂，唔好停喺上一題解析底留成版空白。
-  useEffect(() => {
-    if (idx > 0) window.scrollTo({ top: 0 })
-  }, [idx])
   const [done, setDone] = useState(false)
   // 已自評但仲未決定要唔要記錯因嘅題目（決策 ③ 嘅溫和邀請）
   const [inviteFor, setInviteFor] = useState<WrittenQuestion | null>(null)
@@ -241,8 +231,14 @@ export default function LongPracticeSession({
     <div className="practice-session min-h-screen bg-surface px-4 py-6 text-ink sm:px-8 sm:py-10">
       <div className="mx-auto max-w-2xl">
         <div className="chrome-material sticky top-0 z-30 -mx-1 mb-4 flex items-center justify-between gap-2 border-b border-line px-1 pb-3 pt-14">
-          <span className="shrink-0 whitespace-nowrap text-xs text-ink-muted">
-            {tr(`第 ${idx + 1} / ${questions.length} 條`, `${idx + 1} of ${questions.length}`)}
+          <span className="flex min-w-0 items-center gap-2">
+            {/* 科目名同 MC 頂欄一致（2026-12-12 真機：書寫頁頂欄冇科目名）。 */}
+            <span className="min-w-0 text-[13px] font-medium leading-tight text-ink">
+              {(() => { const m = getSubject(subjectId); return m ? tr(m.name, m.nameEn) : tr('練習', 'Practice') })()}
+            </span>
+            <span className="shrink-0 whitespace-nowrap text-xs text-ink-muted">
+              {tr(`第 ${idx + 1} / ${questions.length} 條`, `${idx + 1} of ${questions.length}`)}
+            </span>
           </span>
           <span className="flex items-center gap-2 sm:gap-3">
             <span className="text-[11px] text-ink-muted">
