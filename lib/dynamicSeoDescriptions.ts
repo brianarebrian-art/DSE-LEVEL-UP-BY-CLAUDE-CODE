@@ -151,3 +151,45 @@ export function sourceLabSeoDescription({ title, date, place, factCount, perspec
     ],
   )
 }
+
+/**
+ * English counterparts (2026-12-12 bilingual finish). Same 150–160 code-point
+ * window and same complete-sentence rule as the Chinese versions above, so an
+ * English metadata description is held to exactly the length constraint the
+ * Chinese one is. Served only when the server locale resolves to English
+ * (lib/serverLocale.ts); the Chinese strings above are untouched.
+ */
+export function homeSeoDescriptionEn(): string {
+  return completeDescription(
+    'Core features are free, with no ads. One set is about 10 multiple-choice questions in roughly 15 minutes, signed in or not. Original rewrites, not HKEAA papers.',
+    [
+      ' No grade guarantee.',
+      ' Sign in for unlimited practice.',
+      ' Not affiliated with the HKEAA.',
+      ' Practise by subject and topic.',
+      ' Start without an account.',
+    ],
+  )
+}
+
+/** One Cantonese scene page, English. Title is the scene's English name. */
+export function cantoneseSceneSeoDescriptionEn(titleEn: string): string {
+  return completeDescription(
+    `${titleEn} — everyday Cantonese in Hong Kong: lines with Jyutping, Putonghua and English, a word list, usage notes and tips.`,
+    [
+      ' Read at your own pace.',
+      ' For students new to Hong Kong.',
+      ' Say each line out loud.',
+      ' Words you can reuse elsewhere.',
+      ' Not part of any DSE subject.',
+      ' For daily life here.',
+      ' In your own time.',
+      ' Free to read.',
+      ' Start here.',
+      ' Read aloud.',
+      ' No sign-up needed.',
+      ' Say it.',
+      ' Use it.',
+    ],
+  )
+}

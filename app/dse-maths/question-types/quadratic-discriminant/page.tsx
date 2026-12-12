@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb, InternalLinkCard } from '@/components/Seo/SeoNavigation'
-import EditorialEnglishSummary from '@/components/EditorialEnglishSummary'
+import EditorialBilingual from '@/components/EditorialBilingual'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import { articleJsonLd, createSeoMetadata } from '@/lib/seo'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
@@ -23,13 +23,15 @@ export default function QuadraticDiscriminantQuestionTypePage() {
         items={[
           { name: '首頁', path: '/' }, // i18n-exempt: zh-Hant editorial content
           { name: 'DSE Maths', path: '/dse-maths' },
-          { name: h1, path: '/dse-maths/question-types/quadratic-discriminant' },
+          { name: h1, nameEn: 'Quadratic discriminant question types', path: '/dse-maths/question-types/quadratic-discriminant' },
         ]}
       />
-      <EditorialEnglishSummary title="Discriminant parameter questions, explained" summary="What discriminant parameter questions are really testing: using the nature of the roots to set up an equation or inequality for the parameter, then substituting back to check. Includes original worked examples and common mistakes. Not an official HKEAA question or marking scheme." notesHref="/notes/math" practiceHref="/subjects/math" />
+      <JsonLd data={articleJsonLd({ title: h1, description, path: '/dse-maths/question-types/quadratic-discriminant' })} />
+      <EditorialBilingual
+        zh={
       <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
         <article className="max-w-3xl">
-          <JsonLd data={articleJsonLd({ title: h1, description, path: '/dse-maths/question-types/quadratic-discriminant' })} />
+
           <header>
             <p className="text-sm font-medium text-accent">DSE Maths · Number and Algebra · 原創題型解析</p> {/* i18n-exempt: zh-Hant editorial content */}
             <h1 className="mt-3 text-4xl font-medium leading-tight text-ink sm:text-5xl">{h1}</h1>
@@ -190,6 +192,172 @@ export default function QuadraticDiscriminantQuestionTypePage() {
           </div>
         </section>
       </section>
+        }
+        en={
+      <section lang="en" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
+        <article className="max-w-3xl">
+          <header>
+            <p className="text-sm font-medium text-accent">DSE Maths · Number and Algebra · Original question-type explanation</p>
+            <h1 className="mt-3 text-4xl font-medium leading-tight text-ink sm:text-5xl">DSE Maths quadratic discriminant question types explained (not an official solution)</h1>
+            <p className="mt-5 text-lg leading-8 text-ink-muted">For parameter questions, you do not need to find both roots in full first. Rearrange the equation into standard form, use the discriminant to describe the roots, turn the condition into a range for the parameter, and finally check with one value that fits the condition and one that does not.</p>
+          </header>
+
+          <section className="mt-12 rounded-2xl border border-line bg-surface-raised p-6" aria-labelledby="original-scope">
+            <h2 id="original-scope" className="text-2xl font-medium text-ink">First, to be clear: this is an original explanation, not an official solution</h2>
+            <p className="mt-4 leading-8 text-ink-soft">This site has no licence to reproduce official HKEAA questions, years, paper content or question-number answers, so it will not build routes in the form <code>/year/paper/q</code> pointing at official questions. The questions, numbers and solution steps below were written by this site, purely to practise the concept of judging the nature of the roots from the discriminant; they cannot be treated as any kind of official marking reference.</p>
+            <p className="mt-4 leading-8 text-ink-soft">For the syllabus and official resources, use the HKEAA <ExternalLinkGate className="text-accent underline underline-offset-4" href="https://www.hkeaa.edu.hk/en/hkdse/assessment/subject_information/category_b_subjects/hkdse_subj.html?A1&1&4" platform="HKEAA">Mathematics subject information page</ExternalLinkGate>; that page lists the Assessment Framework, the Curriculum and Assessment Guide and other resources. When reading official material, check for yourself which exam year and version apply.</p>
+          </section>
+
+          <section className="mt-12" aria-labelledby="what-is-tested">
+            <h2 id="what-is-tested" className="text-2xl font-medium text-ink">What do these parameter questions test?</h2>
+            <p className="mt-4 leading-8 text-ink-soft">The question uses a letter to control the coefficients of a quadratic equation and asks when it has two distinct real roots, one repeated root, or no real roots. The point is not memorising three conclusions, but matching &ldquo;the number of roots&rdquo; precisely to an equation or inequality for the discriminant.</p>
+            <div className="mt-5 overflow-x-auto rounded-xl border border-line">
+              <table className="w-full text-left text-sm leading-7 text-ink-soft">
+                <caption className="caption-top px-4 py-3 text-left text-ink-muted">Concepts, related chapters and answering requirements for discriminant parameter questions</caption>
+                <thead className="bg-surface-sunken text-ink">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-medium">Wording in the question</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Condition you must set up</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Related chapters</th>
+                    <th scope="col" className="px-4 py-3 font-medium">What to write in your answer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-line">
+                    <th scope="row" className="px-4 py-3 font-medium text-ink">Two distinct real roots</th>
+                    <td className="px-4 py-3">Δ &gt; 0</td>
+                    <td className="px-4 py-3">Quadratic equations, real roots</td>
+                    <td className="px-4 py-3">Substitute into Δ = b² − 4ac and solve the strict inequality</td>
+                  </tr>
+                  <tr className="border-t border-line">
+                    <th scope="row" className="px-4 py-3 font-medium text-ink">One repeated root</th>
+                    <td className="px-4 py-3">Δ = 0</td>
+                    <td className="px-4 py-3">Quadratic equations, factorisation</td>
+                    <td className="px-4 py-3">Set up the equation, find the parameter, and substitute back to confirm the squared factor</td>
+                  </tr>
+                  <tr className="border-t border-line">
+                    <th scope="row" className="px-4 py-3 font-medium text-ink">No real roots</th>
+                    <td className="px-4 py-3">Δ &lt; 0</td>
+                    <td className="px-4 py-3">Quadratic equations, the real-number range</td>
+                    <td className="px-4 py-3">State the conclusion as &ldquo;no real roots&rdquo;, not &ldquo;no solution&rdquo;</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="mt-12" aria-labelledby="worked-example">
+            <h2 id="worked-example" className="text-2xl font-medium text-ink">A representative original parameter question: judge the roots first, then deal with p</h2>
+            <div className="mt-5 rounded-2xl bg-surface-sunken p-6 text-ink-soft">
+              <p><strong className="text-ink">Question:</strong> Let p be a real number. Find the range of p for which the equation <strong className="text-ink">x² − 2(p + 1)x + (p − 1)² = 0</strong> has two distinct real roots.</p>
+            </div>
+            <ol className="mt-6 list-decimal space-y-4 pl-6 leading-8 text-ink-soft">
+              <li><strong className="text-ink">Identify the coefficients:</strong> a = 1, b = −2(p + 1), c = (p − 1)². Keep the brackets together with the negative sign at this step, so that you do not write b wrongly as 2(p + 1).</li>
+              <li><strong className="text-ink">Turn the wording into a discriminant condition:</strong> &ldquo;two distinct real roots&rdquo; means Δ &gt; 0.</li>
+              <li><strong className="text-ink">Substitute and simplify line by line:</strong><br />Δ = [−2(p + 1)]² − 4(1)(p − 1)²<br />= 4(p + 1)² − 4(p − 1)²<br />= 4[(p² + 2p + 1) − (p² − 2p + 1)]<br />= 16p.</li>
+              <li><strong className="text-ink">Solve the parameter inequality:</strong> 16p &gt; 0, so <strong className="text-ink">p &gt; 0</strong>. Because 16 is positive, dividing by 16 does not change the direction of the inequality.</li>
+            </ol>
+          </section>
+
+          <section className="mt-12" aria-labelledby="verification">
+            <h2 id="verification" className="text-2xl font-medium text-ink">Check the conclusion by substitution, not just by the last line</h2>
+            <p className="mt-4 leading-8 text-ink-soft">We have obtained p &gt; 0; now take one positive number, zero and one negative number. This kind of check shows whether you have mistaken &ldquo;distinct real roots&rdquo; for &ldquo;at least one real root&rdquo;.</p>
+            <div className="mt-5 overflow-x-auto rounded-xl border border-line">
+              <table className="w-full text-left text-sm leading-7 text-ink-soft">
+                <caption className="caption-top px-4 py-3 text-left text-ink-muted">Checking the conclusion Δ = 16p with three values of p</caption>
+                <thead className="bg-surface-sunken text-ink">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-medium">Value of p substituted</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Equation and discriminant</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Nature of the roots</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Fits p &gt; 0?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-line">
+                    <th scope="row" className="px-4 py-3 font-medium text-ink">p = 2</th>
+                    <td className="px-4 py-3">x² − 6x + 1 = 0, Δ = 32</td>
+                    <td className="px-4 py-3">Two distinct real roots</td>
+                    <td className="px-4 py-3">Yes</td>
+                  </tr>
+                  <tr className="border-t border-line">
+                    <th scope="row" className="px-4 py-3 font-medium text-ink">p = 0</th>
+                    <td className="px-4 py-3">x² − 2x + 1 = 0, Δ = 0</td>
+                    <td className="px-4 py-3">One repeated root</td>
+                    <td className="px-4 py-3">No</td>
+                  </tr>
+                  <tr className="border-t border-line">
+                    <th scope="row" className="px-4 py-3 font-medium text-ink">p = −1</th>
+                    <td className="px-4 py-3">x² + 4 = 0, Δ = −16</td>
+                    <td className="px-4 py-3">No real roots</td>
+                    <td className="px-4 py-3">No</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="mt-12" aria-labelledby="mistakes">
+            <h2 id="mistakes" className="text-2xl font-medium text-ink">Common ways to lose marks: each one changes the parameter range</h2>
+            <ul className="mt-5 list-disc space-y-3 pl-6 leading-8 text-ink-soft">
+              <li><strong className="text-ink">Dropping &ldquo;distinct&rdquo;:</strong> when the question asks for two distinct real roots, the condition is Δ &gt; 0; writing Δ ≥ 0 wrongly includes the repeated-root case in the answer.</li>
+              <li><strong className="text-ink">Squaring only the 2, not the whole of b:</strong> b is −2(p + 1), so b² = [−2(p + 1)]², not −4(p + 1). Adding square brackets first reduces sign errors.</li>
+              <li><strong className="text-ink">Losing the negative sign when expanding a difference of squares:</strong> when subtracting (p − 1)², every term inside the brackets is affected by the minus sign; write the brackets out in full first, then combine like terms.</li>
+              <li><strong className="text-ink">Forgetting to confirm it is still a quadratic equation:</strong> if the parameter sits in a, you must also write a ≠ 0. For example, tx² − 4x + 1 = 0 becomes a linear equation when t = 0, so the conclusions about the number of roots of a quadratic cannot be used.</li>
+            </ul>
+          </section>
+
+          <section className="mt-12" aria-labelledby="similar-questions">
+            <h2 id="similar-questions" className="text-2xl font-medium text-ink">Two similar original questions, with solutions</h2>
+            <div className="mt-5 space-y-6">
+              <section className="rounded-2xl border border-line p-6" aria-labelledby="similar-one">
+                <h3 id="similar-one" className="text-xl font-medium text-ink">Similar question 1: can the repeated-root condition give two parameter values?</h3>
+                <p className="mt-3 leading-8 text-ink-soft"><strong className="text-ink">Question:</strong> Find the values of m for which x² + (m − 3)x + m = 0 has one repeated root.</p>
+                <p className="mt-3 leading-8 text-ink-soft"><strong className="text-ink">Solution:</strong> One repeated root means Δ = 0. So (m − 3)² − 4m = 0, which simplifies to m² − 10m + 9 = 0, that is, (m − 1)(m − 9) = 0. Hence <strong className="text-ink">m = 1 or m = 9</strong>. Substituting back gives (x − 1)² = 0 and (x + 3)² = 0 respectively, so both values fit.</p>
+              </section>
+              <section className="rounded-2xl border border-line p-6" aria-labelledby="similar-two">
+                <h3 id="similar-two" className="text-xl font-medium text-ink">Similar question 2: when the coefficient of x² also contains the parameter</h3>
+                <p className="mt-3 leading-8 text-ink-soft"><strong className="text-ink">Question:</strong> Find the range of t for which tx² − 4x + 1 = 0 has two distinct real roots.</p>
+                <p className="mt-3 leading-8 text-ink-soft"><strong className="text-ink">Solution:</strong> First keep its identity as a quadratic equation: t ≠ 0. Then use Δ &gt; 0: 16 − 4t &gt; 0, giving t &lt; 4. Both conditions must hold together, so the answer is <strong className="text-ink">t &lt; 4 and t ≠ 0</strong>. Although t = 0 makes 16 − 4t positive, the original expression is then no longer a quadratic equation, so it must be excluded.</p>
+              </section>
+            </div>
+          </section>
+
+          <section className="mt-12" aria-labelledby="related-concepts">
+            <h2 id="related-concepts" className="text-2xl font-medium text-ink">Related concepts: when to use the discriminant, and when to switch tools</h2>
+            <p className="mt-4 leading-8 text-ink-soft">If the question only asks about the number of roots, whether they are real, or the repeated-root condition, the discriminant is usually fastest. If it asks for the actual values of the roots, you still need factorisation, completing the square or the quadratic formula on top of Δ. Graphically, Δ &gt; 0, Δ = 0 and Δ &lt; 0 correspond to the parabola meeting the x-axis at two points, touching it, or not meeting it at all; that is another language for checking the conclusion, not another formula.</p>
+          </section>
+
+          <section className="mt-12 rounded-2xl bg-surface-sunken p-6" aria-labelledby="calculator-check">
+            <h2 id="calculator-check" className="text-2xl font-medium text-ink">Use the calculator only to check, not to replace deriving the condition</h2>
+            <p className="mt-4 leading-8 text-ink-soft">In the Program function of a Casio fx-50FH II or 3650P, you can store a substituted parameter value as A and calculate 16A to check the discriminant in this example; for instance, A = 2 should display 32 and A = 0 should display 0. The program output only verifies individual substituted values; it cannot replace the inequality step that derives p &gt; 0 from 16p &gt; 0. For editing and running operations on different models, follow that model&apos;s manual.</p>
+          </section>
+
+          <section className="mt-12 rounded-2xl border border-accent/30 p-6" aria-labelledby="sensei-cta">
+            <h2 id="sensei-cta" className="text-2xl font-medium text-ink">Use SENSEI to check the concept first, then do the calculation yourself</h2>
+            <p className="mt-3 leading-8 text-ink-soft">SENSEI is this site&apos;s AI study assistant. It only retrieves knowledge cards that have been reviewed by people; it does not generate answers by itself, and it does not mark long answers or essays. If you want to revisit the terminology first, look up the existing Maths knowledge cards; the derivation and checking for this question should still be done by you.</p>
+            <Link href="/sensei" className="mt-5 inline-flex rounded-xl bg-accent-strong px-5 py-3 font-medium text-white">Open SENSEI and retrieve reviewed Maths knowledge cards</Link>
+          </section>
+
+          <section className="mt-12 rounded-2xl border border-line p-6" aria-labelledby="copyright-note">
+            <h2 id="copyright-note" className="text-2xl font-medium text-ink">Copyright and question-source note</h2>
+            <p className="mt-4 leading-8 text-ink-soft">© DSE Level Up 2026. Not affiliated with HKEAA. All questions are independently rewritten for educational purposes.</p>
+            <p className="mt-4 leading-8 text-ink-soft">The questions on this platform are independently rewritten versions, intended to help candidates practise exam technique; they are not official questions of the Hong Kong Examinations and Assessment Authority (HKEAA). For official past papers, download them from the HKEAA website. Practice performance estimates are for reference only; final results are as announced by the HKEAA.</p>
+          </section>
+        </article>
+
+        <section className="mt-12" aria-labelledby="next-learning">
+          <h2 id="next-learning" className="text-2xl font-medium text-ink">Next step: choose content by where you are stuck</h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <InternalLinkCard href="/dse-maths/quadratic-equations" title="Revisit the three methods for quadratic equations" description="First clarify which problems factorisation, the formula and the discriminant each suit, then come back to parameter conditions." />
+            <InternalLinkCard href="/notes/math" title="Browse the Maths topic notes" description="Revisit Maths concepts and common traps by topic, to build a base for the next set of original practice." />
+            <InternalLinkCard href="/subjects/math" title="Go to original Maths practice questions" description="After finishing question-bank practice, check the explanations and note whether signs, conditions or calculation steps need redoing." />
+            <InternalLinkCard href="/dse-physics/motion-equations" title="Further reading: the Physics equations of motion guide" description="Compare how organising conditions in algebra is used for the relationships between physical quantities, units and equations." />
+          </div>
+        </section>
+      </section>
+        }
+      />
     </>
   )
 }

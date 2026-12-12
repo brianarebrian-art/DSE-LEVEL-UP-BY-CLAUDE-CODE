@@ -38,13 +38,26 @@ export default function GoogleSignInButton({
       type="button"
       onClick={() => void onClick()}
       disabled={busy}
+      aria-busy={busy}
       className={
         className ??
         'w-full inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-accent-hover disabled:opacity-60 text-on-accent font-bold px-4 py-2.5 rounded-xl transition-colors'
       }
     >
-      {busy ? <Loader2 size={16} className="animate-spin" /> : <LogIn size={16} />}
-      {en ? 'Continue with Google' : '用 Google 繼續'}
+      {busy ? (
+        <Loader2 size={16} className="animate-spin" aria-hidden />
+      ) : (
+        <LogIn size={16} aria-hidden />
+      )}
+      {/* busy 時文字都要跟語言，唔好淨係轉個 spinner —— 讀屏同慢網絡嘅學生
+          要知而家發生緊咩事。 */}
+      {busy
+        ? en
+          ? 'Connecting to Google…'
+          : '正在連去 Google…'
+        : en
+          ? 'Continue with Google'
+          : '用 Google 繼續'}
     </button>
   )
 }

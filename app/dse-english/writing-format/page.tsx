@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb, RelatedTopics } from '@/components/Seo/SeoNavigation'
-import EditorialEnglishSummary from '@/components/EditorialEnglishSummary'
+import EditorialBilingual from '@/components/EditorialBilingual'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import { articleJsonLd, createSeoMetadata } from '@/lib/seo'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
@@ -14,11 +14,13 @@ export const metadata: Metadata = createSeoMetadata({ title, description, path: 
 
 export default function WritingFormatPage() {
   return <>
-    <Breadcrumb items={[{ name: '首頁', path: '/' }, { name: 'DSE English', path: '/dse-english' }, { name: 'Writing format', path: '/dse-english/writing-format' }]} /> {/* i18n-exempt: zh-Hant editorial content */}
-    <EditorialEnglishSummary title="English writing formats, step by step" summary="How common DSE English writing formats are structured — purpose, reader, opening, development and closing — with a self-assessment checklist. This page supports your own revision; it does not mark your writing or award a level." notesHref="/notes/english" practiceHref="/subjects/english" />
+    <Breadcrumb items={[{ name: '首頁', path: '/' }, { name: 'DSE English', path: '/dse-english' }, { name: 'Writing format', nameEn: 'Writing format', path: '/dse-english/writing-format' }]} /> {/* i18n-exempt: zh-Hant editorial content */}
+      <JsonLd data={articleJsonLd({ title: h1, description, path: '/dse-english/writing-format' })} />
+      <EditorialBilingual
+        zh={
       <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
       <article className="max-w-3xl">
-        <JsonLd data={articleJsonLd({ title: h1, description, path: '/dse-english/writing-format' })} />
+
         <header>
           <p className="text-sm font-medium text-accent">DSE English Language · Writing</p>
           <h1 className="mt-3 text-4xl font-medium leading-tight text-ink sm:text-5xl">{h1}</h1>
@@ -145,10 +147,142 @@ export default function WritingFormatPage() {
         </section>
       </article>
     </section>
+        }
+        en={
+      <section lang="en" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
+      <article className="max-w-3xl">
+        <header>
+          <p className="text-sm font-medium text-accent">DSE English Language · Writing</p>
+          <h1 className="mt-3 text-4xl font-medium leading-tight text-ink sm:text-5xl">DSE English Writing Format: Letter, Article, Report and Speech</h1>
+          <p className="mt-5 text-lg leading-8 text-ink-muted">Format is not about making every piece of writing look the same. It lets the reader see at once who you are speaking to, why you are writing, and how each paragraph completes the task the question sets.</p>
+        </header>
+
+        <section className="mt-10" aria-labelledby="format-first">
+          <h2 id="format-first" className="text-2xl font-medium text-ink">Read the question first, then choose the format</h2>
+          <p className="mt-4 leading-8 text-ink-soft">In a writing question, circle four pieces of information first: your identity, the reader, the purpose of writing, and the points you must respond to. These decide the greeting, tone, examples and closing action you should use. The name of the text type only gives a direction; if the question specifies a publication, recipient, speaking occasion, title, data or layout, those specified requirements must come first.</p>
+          <p className="mt-4 leading-8 text-ink-soft">Take the HKEAA <ExternalLinkGate className="font-medium text-accent underline underline-offset-4" href="https://www.hkeaa.edu.hk/DocLibrary/HKDSE/Subject_Information/eng_lang/2028hkdse-e-elang-9d8.pdf" platform="HKEAA">2028 English Language Assessment Framework</ExternalLinkGate> as an example: writing assessment includes writing for different situations, readers and purposes, organising ideas with an appropriate tone, style and genre features. The document lists Paper 2 as two hours, with a short guided writing task of about 200 words and a more open, longer writing task of about 400 words. These figures help you understand the scale of the task; they are not a format checklist that can replace the instructions in the question for your exam year.</p>
+        </section>
+
+        <section className="mt-10" aria-labelledby="format-comparison">
+          <h2 id="format-comparison" className="text-2xl font-medium text-ink">How do Letter, Article, Report and Speech differ?</h2>
+          <div className="mt-5 overflow-x-auto">
+            <table className="w-full border-collapse text-left text-sm leading-7">
+              <caption className="mb-3 text-left text-ink-muted">A comparison of readers, structure and tone across four common text types; the actual format follows the situation in the question.</caption>
+              <thead>
+                <tr className="border-y border-line bg-surface-sunken">
+                  <th scope="col" className="p-3 font-medium text-ink">Text type</th>
+                  <th scope="col" className="p-3 font-medium text-ink">Reader and purpose</th>
+                  <th scope="col" className="p-3 font-medium text-ink">Visible structure</th>
+                  <th scope="col" className="p-3 font-medium text-ink">Tone and sentence patterns</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-line align-top">
+                  <th scope="row" className="p-3 font-medium text-ink">Letter / Email</th>
+                  <td className="p-3">Making a suggestion, complaint, enquiry or thank-you, or explaining something, to a specific recipient.</td>
+                  <td className="p-3">Choose the greeting, opening, body paragraphs and closing according to the relationship. Handle address, date, signature or email fields only when the situation in the question requires them.</td>
+                  <td className="p-3">Clear and polite to a principal or an organisation; warmer to someone you know well, but the purpose must still be completed.</td>
+                </tr>
+                <tr className="border-b border-line align-top">
+                  <th scope="row" className="p-3 font-medium text-ink">Article</th>
+                  <td className="p-3">Sharing views, experience or advice with readers of a newspaper, school magazine, website or student publication.</td>
+                  <td className="p-3">An engaging and accurate title when the question calls for one; an opening that establishes the topic, a middle that develops point by point, and an ending that leaves a memorable message.</td>
+                  <td className="p-3">You may speak directly to the reader or ask questions, but not at the cost of clarity and relevance for the sake of liveliness.</td>
+                </tr>
+                <tr className="border-b border-line align-top">
+                  <th scope="row" className="p-3 font-medium text-ink">Report</th>
+                  <td className="p-3">Organising an investigation, observations, problems and recommendations for a committee, the school or the person in charge.</td>
+                  <td className="p-3">Clear titles and subheadings separate background, findings, analysis and recommendations; each part handles only one job.</td>
+                  <td className="p-3">More objective and precise; support conclusions with observations or data, and do not treat emotional slogans as evidence.</td>
+                </tr>
+                <tr className="align-top">
+                  <th scope="row" className="p-3 font-medium text-ink">Speech</th>
+                  <td className="p-3">Mobilising, persuading, reminding or thanking an audience present in the room, or sharing a stance with them.</td>
+                  <td className="p-3">Open with a greeting suited to the occasion and let the audience know the topic; use signposting to lead through the points, and restate the action or message at the end.</td>
+                  <td className="p-3">As natural as speaking to people; you may use appeals, rhetorical questions or repetition of key points, but the level of formality must still suit the occasion.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="mt-10" aria-labelledby="paragraph-structure">
+          <h2 id="paragraph-structure" className="text-2xl font-medium text-ink">Paragraph structure: each paragraph completes one task the reader can see</h2>
+          <p className="mt-4 leading-8 text-ink-soft">Whatever the text type, the reader needs to recognise your points and your reasons. Turn each bullet point into one paragraph task instead of piling all your ideas into a single paragraph. There is no fixed answer for the number of paragraphs; when the question asks for more, or points need comparing, you naturally need to leave more room.</p>
+          <ol className="mt-5 list-decimal space-y-3 pl-6 leading-8 text-ink-soft">
+            <li><strong className="text-ink">Opening:</strong> set out the situation and the purpose. A Letter can state the reason for writing directly; an Article can enter through a situation familiar to the reader; a Speech can greet the audience first and then name the topic.</li>
+            <li><strong className="text-ink">Development paragraphs:</strong> put forward one clear point first, then explain the reason, example or consequence. If you only repeat your stance, the reader cannot see how you reasoned your way there.</li>
+            <li><strong className="text-ink">Responding to the points in the question:</strong> check each required item one by one. Even when two points are similar, show clearly that each has been dealt with.</li>
+            <li><strong className="text-ink">Ending:</strong> return to the purpose and offer a reasonable next step, suggestion, invitation or summary. Do not suddenly add pleasantries unrelated to the question just because you memorised the sentences.</li>
+          </ol>
+        </section>
+
+        <section className="mt-10" aria-labelledby="connectors-and-sentences">
+          <h2 id="connectors-and-sentences" className="text-2xl font-medium text-ink">Connectives and sentence patterns: state the relationship clearly before chasing variety</h2>
+          <p className="mt-4 leading-8 text-ink-soft">Connectives are not decoration. Before choosing a word, ask: is the next sentence adding, giving a cause and result, contrasting, or giving an example? When the same word keeps appearing, it usually means the relationship between paragraphs has not been thought through yet.</p>
+          <dl className="mt-5 space-y-4 text-ink-soft">
+            <div className="rounded-xl bg-surface-sunken p-5"><dt className="font-medium text-ink">Adding: <span lang="en">Furthermore, ... / In addition, ...</span></dt><dd className="mt-2 leading-7">For adding a reason in the same direction: <span lang="en">Furthermore, the scheme would give students a quiet place to exchange books.</span></dd></div>
+            <div className="rounded-xl bg-surface-sunken p-5"><dt className="font-medium text-ink">Cause and result: <span lang="en">As a result, ... / Therefore, ...</span></dt><dd className="mt-2 leading-7">The previous sentence must really be the cause: <span lang="en">The signs are unclear. As a result, visitors often enter the wrong room.</span></dd></div>
+            <div className="rounded-xl bg-surface-sunken p-5"><dt className="font-medium text-ink">Contrast: <span lang="en">However, ... / Although ..., ...</span></dt><dd className="mt-2 leading-7">Acknowledge a limitation, then advance the argument: <span lang="en">Although the plan needs volunteers, each class could take turns once a month.</span></dd></div>
+            <div className="rounded-xl bg-surface-sunken p-5"><dt className="font-medium text-ink">Giving an example: <span lang="en">For example, ... / This can be seen when ...</span></dt><dd className="mt-2 leading-7">Use a concrete situation to support the previous sentence, rather than starting a new, unrelated topic.</dd></div>
+          </dl>
+          <p className="mt-5 leading-8 text-ink-soft">Sentence patterns should serve the meaning too. <span lang="en">This would not only reduce waste, but also make the campus easier to use.</span> covers two effects at once; <span lang="en">If the school provides a booking form, students can reserve a time slot in advance.</span> presents the condition and the result clearly. After finishing a first draft, go to the <Link className="font-medium text-accent underline underline-offset-4" href="/notes/english">English topic notes</Link> to revise tenses, subject–verb agreement, collocation and common contexts in a focused way.</p>
+        </section>
+
+        <section className="mt-10" aria-labelledby="original-model">
+          <h2 id="original-model" className="text-2xl font-medium text-ink">Original demonstration: complete the outline first, then write a short paragraph</h2>
+          <p className="mt-4 leading-8 text-ink-soft">The question, outline and paragraph below are all original teaching examples from this site, not an HKEAA question, an official model answer or an answer you can apply directly.</p>
+          <div className="mt-5 rounded-2xl border border-line bg-surface-raised p-6">
+            <h3 className="text-xl font-medium text-ink">Demonstration question: giving a Speech at the school assembly</h3>
+            <p lang="en" className="mt-3 leading-8 text-ink-soft">You are the chairperson of the Green Club. Give a speech at the school assembly to encourage students to reduce single-use plastic at school.</p>
+            <h4 className="mt-6 text-lg font-medium text-ink">Complete outline</h4>
+            <ol className="mt-3 list-decimal space-y-2 pl-6 leading-8 text-ink-soft">
+              <li>Greet the principal, teachers and fellow students, and point out the single-use plastic bottles and cutlery commonly seen at lunchtime on campus.</li>
+              <li>Explain the problem: the bins fill up quickly, and the students on cleaning duty need extra time to sort the waste.</li>
+              <li>Offer the first workable action: bring your own water bottle and refill it at the designated places.</li>
+              <li>Offer the second workable action: at the tuck shop, choose options without single-use cutlery, and explain how this helps reduce waste.</li>
+              <li>End by restating the action &ldquo;from the next lunch break&rdquo;, thank the audience and make a concise appeal.</li>
+            </ol>
+            <h4 className="mt-6 text-lg font-medium text-ink">Short paragraph demonstration</h4>
+            <p lang="en" className="mt-3 rounded-xl bg-surface-sunken p-5 leading-8 text-ink-soft">Good morning, Principal, teachers and fellow students. By the end of lunch break, the bins near the canteen are often filled with plastic bottles and cutlery. This waste does not disappear when we leave the canteen; it has to be sorted and collected. From today, we can make one simple change: bring a reusable bottle and refill it at school.</p>
+            <p className="mt-4 leading-8 text-ink-soft">This paragraph first establishes a situation everyone has seen, then explains the impact, and finally offers the first action. It does not rush to squeeze in every argument, so the audience can follow the arrangement of what comes next.</p>
+          </div>
+        </section>
+
+        <section className="mt-10" aria-labelledby="common-format-mistakes">
+          <h2 id="common-format-mistakes" className="text-2xl font-medium text-ink">Common format errors: correct format cannot replace content</h2>
+          <ul className="mt-5 list-disc space-y-3 pl-6 leading-8 text-ink-soft">
+            <li><strong className="text-ink">Treating address, date or a fixed greeting as compulsory in every question:</strong> check first whether the question asks for them; information that does not fit the situation makes the piece look memorised rather than responsive to the task.</li>
+            <li><strong className="text-ink">A polished opening with no clear purpose:</strong> the first paragraph should let the reader know whether you are suggesting, reporting, persuading or sharing, not merely display sentence patterns.</li>
+            <li><strong className="text-ink">Tone that suddenly shifts:</strong> when making a suggestion to a formal reader, avoid switching to chatty slang in the next sentence; a friendly Speech is not the same as a casual one.</li>
+            <li><strong className="text-ink">Piling up subheadings to look like a Report:</strong> use them only when the text type and task need information categorised; there must still be complete content under each subheading.</li>
+            <li><strong className="text-ink">Using a connective in place of reasoning:</strong> if there is no cause before <span lang="en">Therefore</span>, the reader will not accept the conclusion because of one word.</li>
+          </ul>
+        </section>
+
+        <section className="mt-10 rounded-2xl bg-surface-sunken p-6" aria-labelledby="self-review">
+          <h2 id="self-review" className="text-2xl font-medium text-ink">The order for assessing your own work after writing</h2>
+          <ol className="mt-4 list-decimal space-y-3 pl-6 leading-8 text-ink-soft">
+            <li>Go back to the question and mark beside each requirement which paragraph of your piece it appears in.</li>
+            <li>Ask of each paragraph: &ldquo;What does this paragraph do for the reader?&rdquo; If you cannot answer, add a point, a reason or an example.</li>
+            <li>Only at the end check grammar, spelling, punctuation, pronoun reference and whether connectives really express what you mean.</li>
+          </ol>
+          <p className="mt-4 leading-8 text-ink-soft">The HKEAA <ExternalLinkGate className="font-medium text-accent underline underline-offset-4" href="https://www.hkeaa.edu.hk/en/hkdse/assessment/subject_information/category_a_subjects/eng_lang/faq_q/q4.html" platform="HKEAA">Paper 2 FAQ</ExternalLinkGate> explains that the word-count guidance helps candidates manage the task, time, planning and proofreading; writing noticeably less or more than the suggested length may affect your ability to complete the task. Leaving proofreading to the end is precisely so that content and organisation respond to the question first.</p>
+        </section>
+
+        <section className="mt-10 rounded-2xl border border-accent/30 p-6" aria-labelledby="ai-essay-feedback">
+          <h2 id="ai-essay-feedback" className="text-xl font-medium text-ink">Looking for AI essay feedback?</h2>
+          <p className="mt-2 leading-7 text-ink-muted">This site does not currently provide AI essay marking, machine essay marking, score prediction or official marking. After finishing a draft, use the writing self-assessment checklist instead, check the question requirements, organisation and language item by item, and then revise with your teacher&apos;s feedback.</p>
+          <Link href="/writing" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-white">Go to the English writing self-assessment checklist</Link>
+        </section>
+      </article>
+    </section>
+        }
+      />
     <RelatedTopics topics={[
-      { href: '/dse-english', title: 'DSE English 學習路線', description: '從讀者、目的和語氣開始，安排閱讀、寫作與自評練習。' }, // i18n-exempt: zh-Hant editorial content
-      { href: '/notes/english', title: 'English 課題筆記', description: '整理英文科課題，溫習詞彙、文法與語境的基本功。' }, // i18n-exempt: zh-Hant editorial content
-      { href: '/reading', title: '閱讀材料與詞彙學習', description: '在閱讀中觀察作者如何按讀者、目的和語氣組織意思。' }, // i18n-exempt: zh-Hant editorial content
+      { href: '/dse-english', title: 'DSE English 學習路線', description: '從讀者、目的和語氣開始，安排閱讀、寫作與自評練習。', titleEn: 'DSE English study routes', descriptionEn: 'Start from reader, purpose and tone, and arrange reading, writing and self-assessment practice.' }, // i18n-exempt: zh-Hant editorial content
+      { href: '/notes/english', title: 'English 課題筆記', description: '整理英文科課題，溫習詞彙、文法與語境的基本功。', titleEn: 'English topic notes', descriptionEn: 'English topics organised for revising the basics of vocabulary, grammar and context.' }, // i18n-exempt: zh-Hant editorial content
+      { href: '/reading', title: '閱讀材料與詞彙學習', description: '在閱讀中觀察作者如何按讀者、目的和語氣組織意思。', titleEn: 'Reading material and vocabulary learning', descriptionEn: 'Observe while reading how writers organise meaning around reader, purpose and tone.' }, // i18n-exempt: zh-Hant editorial content
     ]} />
   </>
 }

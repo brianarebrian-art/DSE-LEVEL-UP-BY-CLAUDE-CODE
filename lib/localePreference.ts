@@ -132,3 +132,63 @@ export function immersiveLanguageOffset(pathname: string | null | undefined): bo
   if (isUnder(pathname, '/practice')) return false
   return isUnder(pathname, '/relax') || isUnder(pathname, '/paper-warrior') || isUnder(pathname, '/answer-sheet')
 }
+
+/**
+ * 伺服器端 metadata 用嘅語言解析（2026-12-12 雙語收尾）。
+ *
+ * 背景：介面語言只存 localStorage（`dse_locale`），伺服器讀唔到，所以 SSR
+ * metadata 一直係中文。方案係將同一個值鏡像一份去同名 cookie —— 只喺學生
+ * 明確切換語言嗰陣寫（同 localStorage 一齊，見 lib/i18n.tsx writeStored），
+ * 唔追蹤、唔含身份，私隱頁有披露，wipeDevice 會一齊清。
+ *
+ * 優先序：cookie（學生明確揀過）> Accept-Language（首次到訪嘅瀏覽器偏好）
+ * > zh（預設，同而家一樣）。冇 cookie 又冇英文 Accept-Language 嘅請求
+ * （包括大部分爬蟲同社交預覽抓取）攞到嘅 metadata 同改版前逐字一樣。
+ *
+ * 限制（要講明）：同一 URL 出兩種 metadata，搜尋引擎只會索引其中一種，
+ * 呢個方案幫到「已經揀咗英文嘅學生」同英文瀏覽器嘅首次到訪，唔等於英文
+ * SEO 索引。真・英文索引要 /en 路由 + hreflang（alternates.languages 指向
+ * 真實存在嘅英文 URL），未有 /en 之前唔可以亂出 hreflang 指向 404。
+ */
+export const LOCALE_COOKIE_NAME = 'dse_locale'
+
+/** 一年。語言偏好唔係 session 資料，過期只會令學生再揀一次。 */
+export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
+
+/** 寫 cookie 嘅字串（純函數，方便測試）。SameSite=Lax，唔加 Secure 以免本機 http 開發寫唔入。 */
+export function localeCookieString(locale: Locale): string {
+  return `${LOCALE_COOKIE_NAME}=${locale}; Path=/; Max-Age=${LOCALE_COOKIE_MAX_AGE}; SameSite=Lax`
+}
+
+/** 清走語言 cookie 嘅字串（wipeDevice 用）。 */
+export function expiredLocaleCookieString(): string {
+  return `${LOCALE_COOKIE_NAME}=; Path=/; Max-Age=0; SameSite=Lax`
+}
+
+/**
+ * 由 Accept-Language 推斷首次到訪語言。只認「第一個有實質權重嘅語言」：
+ * en 開頭 → en；zh 開頭 → zh；其他（例如 ja、fr）唔猜，返 null 交畀預設 zh，
+ * 因為本站只有中英兩版，畀一個法文瀏覽器英文版唔係佢揀嘅。
+ */
+export function localeFromAcceptLanguage(header: string | null | undefined): Locale | null {
+  if (!header) return null
+  for (const part of header.split(',')) {
+    const [tag, ...params] = part.trim().split(';')
+    const q = params.map((p) => p.trim()).find((p) => p.startsWith('q='))
+    if (q && Number.parseFloat(q.slice(2)) === 0) continue
+    const lang = (tag ?? '').trim().toLowerCase()
+    if (lang.startsWith('en')) return 'en'
+    if (lang.startsWith('zh')) return 'zh'
+    if (lang === '*') continue
+    return null
+  }
+  return null
+}
+
+/** 伺服器端解析：cookie 明確選擇優先，其次 Accept-Language，最後預設 zh。 */
+export function resolveServerLocale(
+  cookieValue: string | null | undefined,
+  acceptLanguage: string | null | undefined,
+): Locale {
+  return parseStoredLocale(cookieValue) ?? localeFromAcceptLanguage(acceptLanguage) ?? defaultLocale()
+}

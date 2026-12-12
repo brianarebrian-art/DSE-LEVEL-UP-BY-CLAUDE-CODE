@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb, InternalLinkCard } from '@/components/Seo/SeoNavigation'
-import EditorialEnglishSummary from '@/components/EditorialEnglishSummary'
+import EditorialBilingual from '@/components/EditorialBilingual'
 import { createSeoMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createSeoMetadata({
@@ -17,9 +17,16 @@ export default function DseEnglishPage() {
     { href: '/notes/english', title: 'English 課題筆記', description: '整理現有字詞、文法及閱讀課題，配合練習核對理解。' }, // i18n-exempt: zh-Hant editorial content
     { href: '/reading', title: '閱讀材料與詞彙學習', description: '閱讀時核對句子語境，而不是只背單字中文解釋。' }, // i18n-exempt: zh-Hant editorial content
   ]
+  const topicsEn = [
+    { href: '/dse-english/writing-format', title: 'Letter, Article, Report and Speech format guide', description: 'Compare readers, tone and paragraph purposes, with an original writing outline.' },
+    { href: '/writing', title: 'English writing self-assessment tool', description: 'Check content, organisation and language yourself; this is not AI essay marking.' },
+    { href: '/notes/english', title: 'English topic notes', description: 'Existing vocabulary, grammar and reading topics, with practice to check understanding.' },
+    { href: '/reading', title: 'Reading material and vocabulary learning', description: 'Check sentence context while reading, rather than only memorising Chinese meanings of words.' },
+  ]
   return <>
     <Breadcrumb items={[{ name: '首頁', path: '/' }, { name: 'DSE English', path: '/dse-english' }]} /> {/* i18n-exempt: zh-Hant editorial content */}
-    <EditorialEnglishSummary title="DSE English reading and writing routes" summary="Routes into English reading and writing practice: identifying reader and text type, finding evidence in a passage, and structuring a written response. Practice material here is original, not official HKEAA papers." notesHref="/notes/english" practiceHref="/subjects/english" />
+      <EditorialBilingual
+        zh={
       <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
       <article className="max-w-3xl">
         <header><p className="text-sm font-medium text-accent">HKDSE English Language</p><h1 className="mt-3 text-4xl font-medium leading-tight text-ink sm:text-5xl">DSE English 英文學習路線：寫作、閱讀與自評</h1><p className="mt-5 text-lg leading-8 text-ink-muted">先辨認題目要求你向誰說話、達到什麼目的，再處理文體和語言。華麗詞彙不能取代清楚的意思。</p></header> {/* i18n-exempt: zh-Hant editorial content */}
@@ -30,5 +37,19 @@ export default function DseEnglishPage() {
       </article>
       <section className="mt-12" aria-labelledby="english-links"><h2 id="english-links" className="mb-4 text-2xl font-medium">英文寫作與閱讀入口</h2><div className="grid gap-4 sm:grid-cols-2">{topics.map(topic => <InternalLinkCard key={topic.href} {...topic} />)}</div></section> {/* i18n-exempt: zh-Hant editorial content */}
     </section>
+        }
+        en={
+      <section lang="en" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
+      <article className="max-w-3xl">
+        <header><p className="text-sm font-medium text-accent">HKDSE English Language</p><h1 className="mt-3 text-4xl font-medium leading-tight text-ink sm:text-5xl">DSE English study routes: writing, reading and self-assessment</h1><p className="mt-5 text-lg leading-8 text-ink-muted">First work out who the question asks you to speak to and what you need to achieve; only then deal with text type and language. Fancy vocabulary cannot replace a clear meaning.</p></header>
+        <section className="mt-10" aria-labelledby="english-start"><h2 id="english-start" className="text-2xl font-medium">First decide what you need to practise</h2><div className="mt-5 overflow-x-auto"><table className="w-full text-left leading-7"><caption className="mb-3 text-left text-ink-muted">Choose a study entrance from common difficulties</caption><thead><tr><th scope="col" className="p-3">Current difficulty</th><th scope="col" className="p-3">A next step you can act on</th></tr></thead><tbody><tr><td className="p-3">Do not know writing formats</td><td className="p-3">Circle the role, reader, text type and purpose, then read the text-type comparison table.</td></tr><tr><td className="p-3">Paragraphs have a stance but no explanation</td><td className="p-3">Write one point per paragraph, then add a reason, a concrete example and how it supports the purpose.</td></tr><tr><td className="p-3">Reading answers only copy the original text</td><td className="p-3">Decide whether the question asks for the main idea, a detail or an inference, then choose the relevant evidence.</td></tr><tr><td className="p-3">The same grammar errors keep coming back</td><td className="p-3">Check one thing at a time: tense, subject–verb agreement or pronoun reference.</td></tr></tbody></table></div></section>
+        <section className="mt-10" aria-labelledby="audience-example"><h2 id="audience-example" className="text-2xl font-medium">Original example: same topic, two readers</h2><p className="mt-4 leading-8">The topic is adding a reading corner at school. If you are suggesting it to the principal, explain the purpose and a workable arrangement first; if you are writing an article for a student publication, open with a situation students recognise. Do not reuse the same opening just because the topic is the same.</p><p lang="en" className="mt-4 rounded-xl bg-surface-sunken p-5 leading-8">Letter: I am writing to suggest setting up a reading corner in the library, where students can exchange books during lunch breaks.</p><p lang="en" className="mt-4 rounded-xl bg-surface-sunken p-5 leading-8">Article: Looking for a quiet place to read at lunch? A student-run reading corner could make books easier to share.</p><p className="mt-4 leading-8">The first sentence puts the suggestion directly and sounds more formal; the second opens with a question to the reader and sounds friendlier. These are original teaching examples, not official model answers or sentence patterns guaranteed to score highly.</p></section>
+        <section className="mt-10" aria-labelledby="revision"><h2 id="revision" className="text-2xl font-medium">Revise a piece of writing in three steps</h2><ol className="mt-4 list-decimal space-y-3 pl-6 leading-8"><li>Check the content: has every point the question asks for actually been answered?</li><li>Check the organisation: does each paragraph have a single main purpose, and do the examples support the point?</li><li>Check the language: does the tone suit the reader, are tenses consistent, and do connectives express the right relationship?</li></ol><p className="mt-4 leading-8">Deal with missing points or going off-topic first, then fix small grammar errors. The writing tool on this site helps you assess your own work; it does not provide teacher marking, official scores or AI essay marking.</p><Link href="/writing" className="mt-5 inline-flex rounded-xl bg-accent-strong px-5 py-3 font-medium text-white">Use the English writing self-assessment checklist</Link></section>
+        <section className="mt-10" aria-labelledby="instructions"><h2 id="instructions" className="text-2xl font-medium">Format conventions must follow the question</h2><p className="mt-4 leading-8">If the question specifies a publication, a recipient, a speaking occasion or source material, handle those requirements first. Addresses, dates and headings do not have to appear in every situation, so do not just memorise one format table. Check against the assessment requirements for your exam year and your teacher&apos;s feedback.</p></section>
+      </article>
+      <section className="mt-12" aria-labelledby="english-links"><h2 id="english-links" className="mb-4 text-2xl font-medium">English writing and reading entrances</h2><div className="grid gap-4 sm:grid-cols-2">{topicsEn.map(topic => <InternalLinkCard key={topic.href} {...topic} />)}</div></section>
+    </section>
+        }
+      />
   </>
 }

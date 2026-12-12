@@ -75,13 +75,25 @@ export default function SceneView({ topic }: { topic: CantoneseTopic }) {
             {topic.words.map((w) => (
  <li key={w.zh} className="rounded-xl border border-line bg-surface-raised p-3">
  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
- <span className="text-base font-medium text-ink">{w.zh}</span>
+ <span lang="yue-Hant-HK" className="text-base font-medium text-ink">{w.zh}</span>
  <span className="font-mono text-xs tracking-tight text-accent">{w.jyut}</span>
  </div>
+                {/* 英文介面：英文解先出，普通話對照加標籤；中文介面次序不變。 */}
  <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                  {w.putong}
-                  <span aria-hidden> · </span>
-                  {w.en}
+                  {en ? (
+                    <>
+                      <span lang="en">{w.en}</span>
+                      <span aria-hidden> · </span>
+                      <span lang="en" className="font-medium">{c.colPutong}: </span>
+                      <span lang="zh-Hans">{w.putong}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span lang="zh-Hans">{w.putong}</span>
+                      <span aria-hidden> · </span>
+                      <span lang="en">{w.en}</span>
+                    </>
+                  )}
                 </p>
  </li>
  ))}

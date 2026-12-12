@@ -38,12 +38,27 @@ export default function CantonesePhrase({
       {/* 粵拼【另起一行】，唔同廣東話並排。短詞（「打包」）並排睇落冇事，
           而家啲句長到十幾個音節，並排就會喺窄機斷行斷到粵拼插入咗廣東話
           中間，逐個音節對唔返邊個字。 */}
-      <p className="text-base font-medium leading-relaxed text-ink">{p.canto}</p>
+      {/* 廣東話句本身係教材內容，中英介面都保留原文（加 lang 令讀屏用粵語聲線讀）；
+          普通話行喺英文介面加標籤，唔好畀唔識中文嘅學生估嗰行係咩語言。
+          英文介面先出英文、後出普通話對照；中文介面次序不變。 */}
+      <p lang="yue-Hant-HK" className="text-base font-medium leading-relaxed text-ink">{p.canto}</p>
  <p className="mt-0.5 font-mono text-xs leading-relaxed tracking-tight text-accent">
         {p.jyut}
       </p>
- <p className="mt-1 text-sm leading-relaxed text-ink-muted">{p.putong}</p>
- <p className="text-sm leading-relaxed text-ink-muted">{p.en}</p>
+      {en ? (
+        <>
+          <p lang="en" className="mt-1 text-sm leading-relaxed text-ink-muted">{p.en}</p>
+          <p lang="zh-Hans" className="text-sm leading-relaxed text-ink-muted">
+            <span lang="en" className="font-medium">{t.cantonese.colPutong}: </span>
+            {p.putong}
+          </p>
+        </>
+      ) : (
+        <>
+          <p lang="zh-Hans" className="mt-1 text-sm leading-relaxed text-ink-muted">{p.putong}</p>
+          <p lang="en" className="text-sm leading-relaxed text-ink-muted">{p.en}</p>
+        </>
+      )}
       {/* 註解用 text-ink-muted 而唔係最淡嗰階 —— 最淡嗰階喺兩個主題嘅對比係
           2.36–2.91，遠低過 AA 4.5。呢啲係學生真係要讀嘅文化提示，唔係裝飾字。
           token-contrast 測試 ⑤ 捉返過一次。 */}

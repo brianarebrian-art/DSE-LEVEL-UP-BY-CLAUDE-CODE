@@ -4,7 +4,9 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { dictionary, type Dictionary, type Locale } from './dictionary'
 import {
   interfaceLanguageAnnouncement,
+  LOCALE_COOKIE_NAME,
   LOCALE_STORAGE_KEY,
+  localeCookieString,
   resolveLocale,
 } from './localePreference'
 
@@ -40,7 +42,19 @@ export function htmlLang(locale: Locale): string {
 
 function readStoredRaw(): string | null {
   try {
-    return localStorage.getItem(LOCALE_STORAGE_KEY)
+    const stored = localStorage.getItem(LOCALE_STORAGE_KEY)
+    if (stored) return stored
+  } catch {
+    // 私密模式讀唔到 localStorage，跌落去讀 cookie。
+  }
+  // localStorage 空（清過、換瀏覽器設定）但 cookie 仲喺：用返學生揀過嘅語言，
+  // 唔好因為儲存層唔同就彈返中文。只讀唔寫 —— 掛載唔可以自己製造偏好。
+  try {
+    const match = document.cookie
+      .split(';')
+      .map((part) => part.trim())
+      .find((part) => part.startsWith(`${LOCALE_COOKIE_NAME}=`))
+    return match ? match.slice(LOCALE_COOKIE_NAME.length + 1) : null
   } catch {
     return null
   }
@@ -51,6 +65,15 @@ function writeStored(next: Locale) {
     localStorage.setItem(LOCALE_STORAGE_KEY, next)
   } catch {
     // 私密模式寫不入。這次瀏覽仍然切換，不假裝已經記住。
+  }
+  // 鏡像一份去 cookie，畀伺服器 generateMetadata 讀（分頁標題／社交預覽
+  // 跟返學生揀嘅語言）。同 localStorage 同一個值、同一刻寫，唔係追蹤：
+  // 私隱頁有披露，wipeDevice 會一齊清。寫唔入（私密模式）就照舊，
+  // metadata 跌返中文預設，唔影響介面切換本身。
+  try {
+    document.cookie = localeCookieString(next)
+  } catch {
+    // 同上，唔假裝記得住。
   }
 }
 
@@ -100,11 +123,20 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       '/writing': 'English writing self-assessment | DSE Level Up',
       '/source-lab': 'Source Lab | DSE Level Up',
       '/cantonese': 'Everyday Cantonese for newcomers | DSE Level Up',
+      '/cantonese/learn': 'How to learn Cantonese | DSE Level Up',
+      '/sign-in': 'Sign in | DSE Level Up',
+      '/sign-up': 'Create account | DSE Level Up',
       '/exam-day': 'Exam-day planner | DSE Level Up',
       '/capsule': 'Time capsule | DSE Level Up',
       '/waiting': 'Before results day | DSE Level Up',
       '/logic-log': 'Revision footprint | DSE Level Up',
       '/concept-net': 'Concept map | DSE Level Up',
+      '/dse-maths': 'DSE Maths revision | DSE Level Up',
+      '/dse-maths/quadratic-equations': 'Quadratic equations | DSE Level Up',
+      '/dse-maths/question-types/quadratic-discriminant': 'The discriminant | DSE Level Up',
+      '/dse-physics/motion-equations': 'Equations of motion | DSE Level Up',
+      '/dse-english': 'DSE English revision | DSE Level Up',
+      '/dse-english/writing-format': 'Writing formats | DSE Level Up',
     }
     const apply = () => {
       if (locale === 'en') {

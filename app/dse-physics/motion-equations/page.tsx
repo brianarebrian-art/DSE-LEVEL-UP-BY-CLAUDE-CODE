@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb, RelatedTopics } from '@/components/Seo/SeoNavigation'
-import EditorialEnglishSummary from '@/components/EditorialEnglishSummary'
+import EditorialBilingual from '@/components/EditorialBilingual'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import { createSeoMetadata } from '@/lib/seo'
 import { SITE_ORIGIN } from '@/lib/site'
@@ -37,15 +37,17 @@ export default function MotionEquationsPage() {
       <Breadcrumb
         items={[
           { name: '首頁', path: '/' }, // i18n-exempt: zh-Hant editorial content
-          { name: 'DSE 科目', path: '/subjects' }, // i18n-exempt: zh-Hant editorial content
+          { name: 'DSE 科目', nameEn: 'DSE subjects', path: '/subjects' }, // i18n-exempt: zh-Hant editorial content
           { name: 'DSE Physics', path: '/subjects/physics' },
-          { name: pageHeading, path },
+          { name: pageHeading, nameEn: 'Equations of uniformly accelerated motion', path },
         ]}
       />
-      <EditorialEnglishSummary title="Equations of motion, without the guesswork" summary="How to choose between the equations of uniformly accelerated motion, keep signs and directions consistent, and read velocity–time graphs. Includes worked examples and the limits of each equation." notesHref="/notes/physics" practiceHref="/subjects/physics" />
+      <JsonLd data={articleSchema} />
+      <EditorialBilingual
+        zh={
       <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
         <article className="prose prose-slate max-w-3xl">
-          <JsonLd data={articleSchema} />
+
           <p className="text-sm font-medium text-accent">DSE Physics · Mechanics</p>
           <h1 className="mt-3 text-4xl font-medium leading-tight text-ink sm:text-5xl">{pageHeading}</h1>
           <p className="mt-5 text-lg leading-8 text-ink-muted">
@@ -184,12 +186,156 @@ export default function MotionEquationsPage() {
           </section>
         </article>
       </section>
+        }
+        en={
+      <section lang="en" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
+        <article className="prose prose-slate max-w-3xl">
+          <p className="text-sm font-medium text-accent">DSE Physics · Mechanics</p>
+          <h1 className="mt-3 text-4xl font-medium leading-tight text-ink sm:text-5xl">DSE Physics equations of uniformly accelerated motion: formulae and step-by-step examples</h1>
+          <p className="mt-5 text-lg leading-8 text-ink-muted">
+            The key to uniformly accelerated straight-line motion questions is not memorising the most formulae, but choosing a positive direction first and then writing every quantity clearly with its unit and sign. The examples below are original scenarios, so you can practise choosing a formula from the known quantities, setting out the working and checking the answer.
+          </p>
+
+          <section className="mt-12" aria-labelledby="model-and-direction">
+            <h2 id="model-and-direction" className="text-2xl font-medium text-ink">Build the model first: direction and signs</h2>
+            <p className="mt-4 leading-8 text-ink-soft">
+              These four equations of motion deal with <strong>one-dimensional motion with constant acceleration</strong>. Before solving, choose a positive direction yourself, for example east as positive or upwards as positive; displacement, velocity and acceleration must then all be judged against that same direction. A negative velocity only means the object is moving in the negative direction; it does not mean it is &ldquo;slowing down&rdquo;. Whether the speed is decreasing depends on comparing the directions of velocity and acceleration.
+            </p>
+            <div className="mt-5 overflow-x-auto rounded-xl border border-line">
+              <table className="w-full border-collapse text-left text-sm text-ink-soft">
+                <caption className="caption-top px-4 py-3 text-left font-medium text-ink">Five common motion variables, their SI units and relations you can rearrange</caption>
+                <thead className="bg-surface-sunken text-ink">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-medium">Symbol</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Name and direction</th>
+                    <th scope="col" className="px-4 py-3 font-medium">SI unit</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Common relation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-line"><th scope="row" className="px-4 py-3 font-medium">s</th><td className="px-4 py-3">Displacement; positive or negative along the chosen positive direction</td><td className="px-4 py-3">m</td><td className="px-4 py-3">s = ut + ½at²</td></tr>
+                  <tr className="border-t border-line"><th scope="row" className="px-4 py-3 font-medium">u</th><td className="px-4 py-3">Initial velocity</td><td className="px-4 py-3">m s⁻¹</td><td className="px-4 py-3">u = v − at</td></tr>
+                  <tr className="border-t border-line"><th scope="row" className="px-4 py-3 font-medium">v</th><td className="px-4 py-3">Final velocity</td><td className="px-4 py-3">m s⁻¹</td><td className="px-4 py-3">v = u + at</td></tr>
+                  <tr className="border-t border-line"><th scope="row" className="px-4 py-3 font-medium">a</th><td className="px-4 py-3">Acceleration; the rate of change of velocity</td><td className="px-4 py-3">m s⁻²</td><td className="px-4 py-3">a = (v − u) / t</td></tr>
+                  <tr className="border-y border-line"><th scope="row" className="px-4 py-3 font-medium">t</th><td className="px-4 py-3">Time</td><td className="px-4 py-3">s</td><td className="px-4 py-3">t = (v − u) / a, when a ≠ 0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="mt-10" aria-labelledby="equations-and-limit">
+            <h2 id="equations-and-limit" className="text-2xl font-medium text-ink">The four equations and their limits</h2>
+            <p className="mt-4 leading-8 text-ink-soft">Choose the one equation that does not contain an unknown you do not need; you do not have to use all four in every question:</p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
+              <li><strong>v = u + at</strong>: time is known; find the final velocity or the acceleration.</li>
+              <li><strong>s = ut + ½at²</strong>: time is known; find the displacement.</li>
+              <li><strong>v² = u² + 2as</strong>: when the question has no time, this often links velocity, acceleration and displacement directly.</li>
+              <li><strong>s = ½(u + v)t</strong>: when acceleration is constant, the average velocity is ½(u + v).</li>
+            </ul>
+            <p className="mt-4 leading-8 text-ink-soft">
+              If the acceleration is changing — for example, air resistance changes rapidly after a parachute opens — the whole motion cannot be treated as one uniformly accelerated stretch. Handle it in stages over which the acceleration can be taken as constant, or use the graphs and data given in the question. For vertical motion near the ground, the acceleration due to gravity can be taken as constant only when the question allows air resistance to be neglected; if upwards is positive, <strong>a = −9.8 m s⁻²</strong>.
+            </p>
+          </section>
+
+          <section className="mt-10" aria-labelledby="velocity-time-graph">
+            <h2 id="velocity-time-graph" className="text-2xl font-medium text-ink">How do you read a velocity–time graph?</h2>
+            <p className="mt-4 leading-8 text-ink-soft">On a v–t graph, the horizontal axis is time and the vertical axis is signed velocity. The slope of a straight line represents acceleration; the signed area between the line and the time axis represents displacement.</p>
+            <div className="mt-5 overflow-x-auto rounded-xl border border-line">
+              <table className="w-full border-collapse text-left text-sm text-ink-soft">
+                <caption className="caption-top px-4 py-3 text-left font-medium text-ink">Physical meaning of common features on a v–t graph</caption>
+                <thead className="bg-surface-sunken text-ink">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-medium">Graph feature</th>
+                    <th scope="col" className="px-4 py-3 font-medium">What it means</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Solving tip</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-line"><th scope="row" className="px-4 py-3 font-medium">Horizontal straight line</th><td className="px-4 py-3">Velocity is unchanged, a = 0</td><td className="px-4 py-3">The signed area of the rectangle is vt.</td></tr>
+                  <tr className="border-t border-line"><th scope="row" className="px-4 py-3 font-medium">Upward straight line</th><td className="px-4 py-3">Slope is positive, acceleration is positive</td><td className="px-4 py-3">Slope = Δv / Δt, in m s⁻².</td></tr>
+                  <tr className="border-t border-line"><th scope="row" className="px-4 py-3 font-medium">Downward straight line</th><td className="px-4 py-3">Slope is negative, acceleration is negative</td><td className="px-4 py-3">If the velocity itself is positive, the speed falls; if the velocity is negative, the speed rises instead.</td></tr>
+                  <tr className="border-y border-line"><th scope="row" className="px-4 py-3 font-medium">Line below the time axis</th><td className="px-4 py-3">Velocity and the displacement for that stretch are negative</td><td className="px-4 py-3">For total distance travelled, add the sizes of the areas stretch by stretch; do not simply add the signed areas.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="mt-10" aria-labelledby="worked-examples">
+            <h2 id="worked-examples" className="text-2xl font-medium text-ink">Three step-by-step examples</h2>
+
+            <section className="mt-6 rounded-2xl bg-surface-sunken p-6" aria-labelledby="example-acceleration">
+              <h3 id="example-acceleration" className="text-xl font-medium text-ink">Example 1: accelerating in a straight line</h3>
+              <p className="mt-3 leading-8 text-ink-soft">A car travels east; take east as positive. It travels at u = +4.0 m s⁻¹, then accelerates with constant acceleration a = +2.5 m s⁻² for 6.0 s. Find the final velocity and the displacement.</p>
+              <ol className="mt-4 list-decimal space-y-3 pl-6 leading-8 text-ink-soft">
+                <li>Record the values in the same direction first: u = +4.0 m s⁻¹, a = +2.5 m s⁻², t = 6.0 s.</li>
+                <li>Final velocity: v = u + at = 4.0 + (2.5)(6.0) = <strong>+19 m s⁻¹</strong>, that is, 19 m s⁻¹ east.</li>
+                <li>Displacement: s = ut + ½at² = (4.0)(6.0) + ½(2.5)(6.0)² = 24 + 45 = <strong>+69 m</strong>, that is, 69 m east.</li>
+                <li>Check: the average velocity is ½(4.0 + 19) = 11.5 m s⁻¹; 11.5 × 6.0 = 69 m, which agrees with the above.</li>
+              </ol>
+            </section>
+
+            <section className="mt-6 rounded-2xl bg-surface-sunken p-6" aria-labelledby="example-braking">
+              <h3 id="example-braking" className="text-xl font-medium text-ink">Example 2: braking to rest</h3>
+              <p className="mt-3 leading-8 text-ink-soft">A tram travels east; take east as positive. Before braking u = +20 m s⁻¹, and while braking a = −5.0 m s⁻² until it stops. Find the braking time and the displacement.</p>
+              <ol className="mt-4 list-decimal space-y-3 pl-6 leading-8 text-ink-soft">
+                <li>At rest means v = 0 m s⁻¹; it does not mean a = 0.</li>
+                <li>From v = u + at, 0 = 20 + (−5.0)t, so t = (0 − 20) / (−5.0) = <strong>4.0 s</strong>.</li>
+                <li>The question does not ask for the velocity part-way through, so use v² = u² + 2as: 0 = 20² + 2(−5.0)s, giving s = <strong>+40 m</strong>.</li>
+                <li>The displacement is positive because the tram travels east throughout; the negative sign is only on the acceleration, showing that the velocity decreases by 5.0 m s⁻¹ each second.</li>
+              </ol>
+            </section>
+
+            <section className="mt-6 rounded-2xl bg-surface-sunken p-6" aria-labelledby="example-vertical">
+              <h3 id="example-vertical" className="text-xl font-medium text-ink">Example 3: thrown vertically upwards and falling back</h3>
+              <p className="mt-3 leading-8 text-ink-soft">A ball is thrown upwards from the ground; take upwards as positive, with u = +14.7 m s⁻¹. Neglect air resistance and take g = 9.8 m s⁻², so a = −9.8 m s⁻². Find the velocity and displacement after 1.0 s, the maximum height, and the time and velocity when it returns to the throwing point.</p>
+              <ol className="mt-4 list-decimal space-y-3 pl-6 leading-8 text-ink-soft">
+                <li>After 1.0 s: v = 14.7 + (−9.8)(1.0) = <strong>+4.9 m s⁻¹</strong>; s = (14.7)(1.0) + ½(−9.8)(1.0)² = <strong>+9.8 m</strong>. The positive signs mean it is still moving upwards and is above the throwing point.</li>
+                <li>At the highest point v = 0 for an instant, while the acceleration is still −9.8 m s⁻². From 0 = 14.7² + 2(−9.8)s, the highest point is s = <strong>+11.0 m</strong> (3 significant figures).</li>
+                <li>Back at the throwing point s = 0: 0 = 14.7t − 4.9t² = t(14.7 − 4.9t). t = 0 is the starting instant, so it returns at t = <strong>3.0 s</strong>.</li>
+                <li>At the instant of return: v = 14.7 + (−9.8)(3.0) = <strong>−14.7 m s⁻¹</strong>, the negative sign meaning downwards. These results depend on the assumptions in the question that the acceleration due to gravity is constant and air resistance can be neglected.</li>
+              </ol>
+            </section>
+          </section>
+
+          <section className="mt-10" aria-labelledby="mistakes">
+            <h2 id="mistakes" className="text-2xl font-medium text-ink">Common errors and how to fix them</h2>
+            <ol className="mt-4 list-decimal space-y-4 pl-6 leading-8 text-ink-soft">
+              <li><strong>Not choosing a positive direction first:</strong> writing velocity or acceleration as negative as soon as you see &ldquo;slowing down&rdquo;. <strong>Fix:</strong> write &ldquo;east is positive&rdquo; or &ldquo;upwards is positive&rdquo; first, then assign signs by the actual direction.</li>
+              <li><strong>Treating a negative velocity as slowing down:</strong> v &lt; 0 only means the object moves in the negative direction. <strong>Fix:</strong> compare the signs of v and a: same sign, speed increases; opposite signs, speed decreases.</li>
+              <li><strong>Writing the unit of acceleration as m s⁻¹:</strong> that is the unit of velocity. <strong>Fix:</strong> acceleration is the change of velocity per second, so its unit must be m s⁻².</li>
+              <li><strong>Mixing minutes and seconds:</strong> when velocity is in m s⁻¹, substituting minutes directly makes the answer 60 times too large. <strong>Fix:</strong> convert all times to s before setting out the working.</li>
+              <li><strong>Treating all motion as uniformly accelerated:</strong> a stretch of motion with changing acceleration cannot be done with one substitution into the four equations. <strong>Fix:</strong> split it into stages as the question requires, or use the data given by the graph.</li>
+              <li><strong>Taking the area under a v–t graph as total distance every time:</strong> signed area below the time axis is negative displacement. <strong>Fix:</strong> add displacement with its signs; for total distance, take the size of each stretch&apos;s area and then add.</li>
+              <li><strong>Thinking v = 0 at the highest point means a = 0:</strong> an object thrown upwards is still under gravity at the highest point. <strong>Fix:</strong> neglecting air resistance, with upwards positive, keep a = −g throughout.</li>
+            </ol>
+          </section>
+
+          <section className="mt-10" aria-labelledby="dse-question-types">
+            <h2 id="dse-question-types" className="text-2xl font-medium text-ink">Common DSE question types: for revision grouping, not a promise they will come up</h2>
+            <p className="mt-4 leading-8 text-ink-soft">You can practise uniformly accelerated motion questions in these ways: picking out u, v, a, s and t from written data; finding acceleration from the slope and displacement from the area of a v–t graph; and handling the negative sign of gravity with a chosen direction in vertical motion. The actual content and question formats should follow the HKEAA&apos;s published information for your exam year.</p>
+            <p className="mt-4 leading-8 text-ink-soft">When the return time comes from a quadratic giving two roots, the physical context tells you which is the starting instant and which is the later instant you are asked for. To revisit that algebraic judgement first, read this site&apos;s <Link href="/dse-maths/question-types/quadratic-discriminant" className="font-medium text-accent underline underline-offset-4">guide to quadratic discriminant question types</Link>.</p>
+          </section>
+
+          <section className="mt-10 rounded-2xl border border-line p-6" aria-labelledby="official-resources">
+            <h2 id="official-resources" className="text-xl font-medium text-ink">Official questions and sample resources</h2>
+            <p className="mt-3 leading-8 text-ink-muted">The examples on this site are original teaching scenarios, not HKEAA questions. To check public Physics examination questions, sample papers or assessment information, use the <ExternalLinkGate href="https://www.hkeaa.edu.hk/en/hkdse/hkdse_subj.html?A2&2&20" platform="HKEAA" className="font-medium text-accent underline underline-offset-4">HKEAA HKDSE Physics official subject resources page</ExternalLinkGate>, and follow the information currently provided there.</p>
+          </section>
+
+          <section className="mt-10 rounded-2xl border border-accent/30 bg-surface-raised p-6" aria-labelledby="practice-cta">
+            <h2 id="practice-cta" className="text-xl font-medium text-ink">After organising the steps, practise with Physics questions</h2>
+            <p className="mt-3 leading-8 text-ink-muted">This site does not currently offer a feature that sends this page&apos;s examples, or questions you upload, to AI to generate solutions automatically, nor does it provide machine essay marking. You can go to the Physics practice page first and consolidate the concepts with your own setting-out and unit checks.</p>
+            <Link href="/subjects/physics" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-white no-underline">Go to DSE Physics practice</Link>
+          </section>
+        </article>
+      </section>
+        }
+      />
       <RelatedTopics
         topics={[
-          { href: '/subjects/physics', title: 'DSE Physics 科目練習', description: '按物理科題目練習運動、力和其他課題。' }, // i18n-exempt: zh-Hant editorial content
-          { href: '/notes/physics', title: 'Physics 知識凝結筆記', description: '按課題整理物理科重點與常見陷阱。' }, // i18n-exempt: zh-Hant editorial content
-          { href: '/dse-maths/question-types/quadratic-discriminant', title: '一元二次方程判別式', description: '理解鉛直運動時間方程可能出現的兩個根。' }, // i18n-exempt: zh-Hant editorial content
-          { href: '/practice', title: '開始全科練習', description: '以短練習檢查自己需要回看的概念。' }, // i18n-exempt: zh-Hant editorial content
+          { href: '/subjects/physics', title: 'DSE Physics 科目練習', description: '按物理科題目練習運動、力和其他課題。', titleEn: 'DSE Physics subject practice', descriptionEn: 'Practise motion, forces and other topics with Physics questions.' }, // i18n-exempt: zh-Hant editorial content
+          { href: '/notes/physics', title: 'Physics 知識凝結筆記', description: '按課題整理物理科重點與常見陷阱。', titleEn: 'Physics revision notes', descriptionEn: 'Physics key points and common traps, organised by topic.' }, // i18n-exempt: zh-Hant editorial content
+          { href: '/dse-maths/question-types/quadratic-discriminant', title: '一元二次方程判別式', description: '理解鉛直運動時間方程可能出現的兩個根。', titleEn: 'Quadratic discriminant', descriptionEn: 'Understand the two roots that can appear in a vertical-motion time equation.' }, // i18n-exempt: zh-Hant editorial content
+          { href: '/practice', title: '開始全科練習', description: '以短練習檢查自己需要回看的概念。', titleEn: 'Start practice across subjects', descriptionEn: 'Use short practice to check which concepts you need to revisit.' }, // i18n-exempt: zh-Hant editorial content
         ]}
       />
     </>

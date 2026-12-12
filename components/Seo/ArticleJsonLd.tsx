@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { SITE_ORIGIN } from '@/lib/site'
 import { ARTICLE_DATES } from '@/lib/articleDates'
 import { JsonLd } from '@/components/Seo/JsonLd'
+import type { Locale } from '@/lib/dictionary'
 
 // 文章型頁面嘅 Article 結構化資料 ＋ 頁底可見日期（server component）。
 //
@@ -24,6 +25,7 @@ export default function ArticleJsonLd({
   route,
   meta,
   visibleHeadline,
+  locale = 'zh',
 }: {
   /** 例如 '/about' —— 用嚟查日期同組 URL */
   route: string
@@ -31,6 +33,8 @@ export default function ArticleJsonLd({
   meta: Metadata
   /** Use the visible H1 where it differs from the search title. */
   visibleHeadline?: string
+  /** metadata 嘅語言，決定 JSON-LD inLanguage。預設 zh，同改版前一樣。 */
+  locale?: Locale
 }) {
   const dates = ARTICLE_DATES[route]
   if (!dates) return null
@@ -53,7 +57,7 @@ export default function ArticleJsonLd({
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
     image: `${SITE_ORIGIN}/opengraph-image`,
-    inLanguage: 'zh-HK',
+    inLanguage: locale === 'en' ? 'en-HK' : 'zh-HK',
   }
 
   return (

@@ -15,6 +15,7 @@ import PrivacyConsentGate from '@/components/PrivacyConsentGate'
 import A11yPanel from '@/components/A11yPanel'
 import ReadingRuler from '@/components/ReadingRuler'
 import { serializeJsonLd } from '@/lib/structuredData'
+import { getServerLocale } from '@/lib/serverLocale'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
 // Morandi System：全站 Noto Sans TC（中英一體）。next/font 自行託管。
@@ -35,19 +36,33 @@ import { SITE_ORIGIN as SITE_URL, OFFICIAL_SOCIAL } from '@/lib/site'
 
 // 首頁及搜尋結果顯示的標題。創辦人 2026-10-09 指示改為三段，加入「DSE 溫習平台」。
 // Homepage route metadata is defined in app/page.tsx; this is the layout fallback.
-const SITE_TITLE = 'DSE Level Up | DSE 溫習平台 | 選擇題練判斷' // i18n-exempt: 靜態 SEO <title>，Next.js metadata 唔跟 client locale
+const SITE_TITLE = 'DSE Level Up | DSE 溫習平台 | 選擇題練判斷' // i18n-exempt: 中文 SEO <title>（創辦人定版，測試鎖定）
+const SITE_TITLE_EN = 'DSE Level Up | DSE revision platform | Master the logic, not memorised answers'
 
-export const metadata: Metadata = {
+// 2026-12-12 雙語收尾：metadata 改 generateMetadata，按伺服器語言出中／英版
+// （cookie 明確選擇 > Accept-Language > zh，見 lib/serverLocale.ts）。
+// 中文版同改版前逐字一樣（標題、description 長度、keywords 全部不變），
+// 英文版 description 同樣守 150–160 字元。限制：同一 URL 兩種 metadata，
+// 搜尋引擎只索引一種；社交預覽抓取冇 cookie、Accept-Language 唔定，
+// 多數仍然攞中文版 —— 英文索引要等 /en 路由 + hreflang，唔好喺度扮做到。
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getServerLocale()
+  const en = locale === 'en'
+  const title = en ? SITE_TITLE_EN : SITE_TITLE
+  return {
   // metadataBase 是 OG／canonical 相對路徑解析的基準；缺少它時 Next.js 會在建置期
   // 發出警告，且 og:image 會輸出成相對路徑，大部分社交平台抓不到。
   metadataBase: new URL(SITE_URL),
-  title: SITE_TITLE, // i18n-exempt: 靜態 SEO <title>，Next.js metadata 唔跟 client locale
-  description:
-    '原創 DSE 練習題，選擇題即時批改。選擇題只練判斷同陷阱，唔等於掌握成張卷。HKDSE 甲類科目，免費，並非考評局官方網站。', // i18n-exempt: 靜態 SEO meta description
+  title,
+  description: en
+    ? 'Free HKDSE practice with original rewritten questions. Multiple-choice trains judgement and traps, not whole-paper mastery. Not affiliated with the HKEAA.'
+    : '原創 DSE 練習題，選擇題即時批改。選擇題只練判斷同陷阱，唔等於掌握成張卷。HKDSE 甲類科目，免費，並非考評局官方網站。', // i18n-exempt: 中文 SEO meta description（英文版喺上面三元）
   // 刻意不設 `title.template` —— 各子頁（/subjects、/notes/[subject] 等）已自行
   // 於標題末尾附上「| DSE Level Up」，加 template 會變成重複兩次。
   applicationName: 'DSE Level Up',
-  keywords: ['DSE', 'HKDSE', '文憑試', 'DSE 練習題', '原創練習題', '溫習', '免費補習', 'DSE 練習'], // i18n-exempt: SEO keywords，唔跟 client locale
+  keywords: en
+    ? ['DSE', 'HKDSE', 'Hong Kong Diploma of Secondary Education', 'DSE practice questions', 'original practice questions', 'revision', 'free DSE revision']
+    : ['DSE', 'HKDSE', '文憑試', 'DSE 練習題', '原創練習題', '溫習', '免費補習', 'DSE 練習'], // i18n-exempt: 中文 SEO keywords（英文版喺上面三元）
   authors: [{ name: 'DSE Level Up' }],
   creator: 'DSE Level Up',
   publisher: 'DSE Level Up',
@@ -66,19 +81,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'DSE Level Up',
-    locale: 'zh_HK',
+    locale: en ? 'en_HK' : 'zh_HK',
+    alternateLocale: [en ? 'zh_HK' : 'en_HK'],
     url: SITE_URL,
-    title: SITE_TITLE, // i18n-exempt: 靜態 SEO OG title
-    description: '免費 DSE 練習平台，提供獨立改寫試題。選擇題只練判斷，唔等於成卷掌握。', // i18n-exempt: 靜態 SEO OG description
+    title,
+    description: en
+      ? 'Free DSE practice platform with independently rewritten questions. Multiple-choice trains judgement, not whole-paper mastery.'
+      : '免費 DSE 練習平台，提供獨立改寫試題。選擇題只練判斷，唔等於成卷掌握。', // i18n-exempt: 中文 SEO OG description（英文版喺上面三元）
     // 刻意不在此宣告 images —— `app/opengraph-image.tsx` 屬 Next.js 檔案約定，
     // 建置時會自動注入 og:image / twitter:image（連 width／height／type）。
     // 兩邊都寫會產生重複標籤。
   },
   twitter: {
     card: 'summary_large_image',
-    title: SITE_TITLE, // i18n-exempt: 靜態 SEO Twitter title
-    description: '免費 DSE 練習平台，提供獨立改寫試題。', // i18n-exempt: 靜態 SEO Twitter description
+    title,
+    description: en
+      ? 'Free DSE practice platform with independently rewritten questions.'
+      : '免費 DSE 練習平台，提供獨立改寫試題。', // i18n-exempt: 中文 SEO Twitter description（英文版喺上面三元）
   },
+  }
 }
 
 // 知識圖譜（JSON-LD）。全部以英文撰寫 —— 此段並非使用者可見文案，而是給搜尋引擎
@@ -148,10 +169,14 @@ export default async function RootLayout({
   // headers also makes every route render per request, which a nonce requires: a prebuilt
   // page would carry no nonce, and the browser would block all of its scripts.
   const nonce = (await headers()).get('x-nonce') ?? undefined
+  // <html lang> 跟伺服器語言（cookie/Accept-Language）：揀咗英文嘅學生
+  // 首次繪製就係 en，讀屏唔使等 client effect 先轉聲線；client 之後
+  // 仍然會按 localStorage 校正（lib/i18n.tsx），兩邊不一致時以 client 為準。
+  const serverLocale = await getServerLocale()
   return (
     // suppressHydrationWarning：下方防閃爍腳本會喺 React 水合之前改 data-theme，
     // 伺服器輸出與首次客戶端 render 因此必然不同，此屬預期行為。
-    <html lang="zh-HK" className={`h-full ${noto.variable}`} suppressHydrationWarning>
+    <html lang={serverLocale === 'en' ? 'en' : 'zh-HK'} className={`h-full ${noto.variable}`} suppressHydrationWarning>
  <body className={`${noto.className} min-h-screen bg-surface text-ink`}>
         {/* Vercel Web Analytics（創辦人 2026-10-02 決定）。用 Vercel 提供的同源 script，
             唔加套件（憲章 §1 第 5 點）；冇 cookie，只計整體瀏覽量。只喺 Vercel 正式部署載入，

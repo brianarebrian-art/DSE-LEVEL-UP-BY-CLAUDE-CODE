@@ -96,15 +96,21 @@ test('豁免名單每項都真實存在，並且有實質理由', () => {
   }
 })
 
-// 2026-10-09: the founders set the homepage title shown in search results. The homepage has
-// no metadata of its own, so the layout's title, OG title and Twitter title are all this one.
+// 2026-10-09: the founders set the homepage title shown in search results.
+// 2026-12-12: metadata became generateMetadata with a server-locale English
+// variant. The Chinese title is still the founders' one, byte for byte, in
+// both the layout fallback and the homepage; the English title is locked too
+// so the two cannot drift apart. Page/OG/Twitter all read the same `title`
+// variable, which is SITE_TITLE unless the server locale is English.
 test('the homepage title is the one the founders chose, everywhere it is published', () => {
   const src = fs.readFileSync(path.join(process.cwd(), 'app/layout.tsx'), 'utf8')
   assert.match(src, /const SITE_TITLE = 'DSE Level Up \| DSE 溫習平台 \| 選擇題練判斷'/)
+  assert.match(src, /const SITE_TITLE_EN = 'DSE Level Up \| DSE revision platform \| Master the logic, not memorised answers'/)
+  assert.match(src, /const title = en \? SITE_TITLE_EN : SITE_TITLE/)
   const home = fs.readFileSync(path.join(process.cwd(), 'app/page.tsx'), 'utf8')
-  assert.match(home, /title: 'DSE Level Up \| DSE 溫習平台 \| 選擇題練判斷'/)
-  for (const key of ['  title', '    title']) {
-    assert.ok(src.split('\n').some((l) => l.startsWith(`${key}: SITE_TITLE,`)), `${key.trim()} uses SITE_TITLE`)
-  }
-  assert.equal(src.match(/title: SITE_TITLE,/g)?.length, 3, 'page, OG and Twitter titles')
+  assert.match(home, /'DSE Level Up \| DSE 溫習平台 \| 選擇題練判斷'/)
+  assert.match(home, /'DSE Level Up \| DSE revision platform \| Master the logic, not memorised answers'/)
+  // Page title, OG title and Twitter title: three bare `title,` entries fed by
+  // the one variable above — no second literal to drift.
+  assert.equal(src.match(/^\s+title,$/gm)?.length, 3, 'page, OG and Twitter titles')
 })

@@ -23,11 +23,12 @@ import { getSubject } from '@/data/subjects'
 // 去重：自動檢查／未經註冊教師審定詳述只留 /transparency；呢度只留一句原創改寫。
 // 紅線文案：基本功能免費，冇廣告（唔寫全免費／永久免費）；唔承諾個人化計劃／提醒。
 
-const CORES: { zhTitle: string; enTitle: string; quote: string; zh: string; en: string }[] = [
+const CORES: { zhTitle: string; enTitle: string; quote: string; quoteEn: string; zh: string; en: string }[] = [
   {
     zhTitle: '因材施教',
     enTitle: 'Teach to the learner',
     quote: '夫子教人，各因其材',
+    quoteEn: '“The Master taught each person according to their material.” — Zhu Xi, on Confucius',
     // 2026-10-04（審計 #8，創辦人回覆 3a、草稿「3ok」）：原句「每一種思維陷阱……逆向清錯策略」超出現況
     // （練習頁錯因自診已於 2026-10-02 刪除），改為照實描述。
     // 2026-10-04（審計 #10，創辦人回覆 21a、草稿「21 ok」）：中文改為廣東話，與其餘頁面語氣一致；
@@ -39,6 +40,7 @@ const CORES: { zhTitle: string; enTitle: string; quote: string; zh: string; en: 
     zhTitle: '有教無類',
     enTitle: 'Education for everyone',
     quote: '有教無類',
+    quoteEn: '“In teaching, there are no distinctions of kind.” — Analects 15.39',
     zh: '好嘅練習唔應該只係名校學生先有。唔理你屋企有冇錢、讀邊間學校，只要你想學就可以開始。基本功能免費，冇廣告。',
     en: 'Good practice should not belong only to students at elite schools. Whatever your background or school, you can start if you want to learn. Core features are free, with no ads.',
   },
@@ -46,6 +48,7 @@ const CORES: { zhTitle: string; enTitle: string; quote: string; zh: string; en: 
     zhTitle: '啟發式教學',
     enTitle: 'Learning through struggle',
     quote: '不憤不啟，不悱不發',
+    quoteEn: '“Do not open the way for a student who is not already straining to understand; do not supply the words to one who is not already struggling to speak.” — Analects 7.8',
     // 2026-10-02：練習頁的錯因自診已刪除（憲章 §7.2，創辦人決定），答錯後詳解即時打開，
     // 先顯示第一步（StagedExplanation），學生再撳開全部。此段按此改寫。
     zh: '我哋唔會一嘢將答案攤晒出嚟。答錯之後，解析會先畀你第一步；你諗多一步，再撳開全部。咁樣由「靠記」變成「靠諗」，學識舉一反三。',
@@ -55,6 +58,7 @@ const CORES: { zhTitle: string; enTitle: string; quote: string; zh: string; en: 
     zhTitle: '仁',
     enTitle: 'Benevolence at the core',
     quote: '己所不欲，勿施於人',
+    quoteEn: '“Do not impose on others what you would not want for yourself.” — Analects 15.24',
     zh: '己所不欲，勿施於人。我哋自己都好憎俾廣告同催你課金嘅彈窗煩住，所以全站冇廣告，淨係留一個夜晚都可以靜靜哋專心溫書嘅地方。',
     en: '“Do not impose on others what you would not want for yourself.” We hate being hounded by ads, pop-ups and spending psychology too — so the platform carries no ads, leaving you a quiet space to focus, even late at night.',
   },
@@ -113,7 +117,7 @@ export default function AboutClient() {
           </p>
           <p className="text-ink-muted text-sm mt-4 leading-relaxed">
             {en
-              ? 'We turn four ideas from Confucius into the platform’s design: 因材施教 (teach to the learner), 有教無類 (education for all), 啟發式教學 (learning through struggle), and 仁 (benevolence). Below that: how the questions are written, what the method does and does not cover, and how the practice figures are worked out.'
+              ? 'We turn four ideas from Confucius into the platform’s design: teach to the learner, education for all, learning through struggle, and benevolence at the core. Below that: how the questions are written, what the method does and does not cover, and how the practice figures are worked out.'
               : '我哋將孔子四個教育理念放咗入平台設計入面：因材施教、有教無類、啟發式教學，同埋仁。下面仲會講出題方法、呢套方法涵蓋到咩同涵蓋唔到咩，同埋練習表現係點計出嚟。'}
           </p>
         </div>
@@ -124,7 +128,9 @@ export default function AboutClient() {
             <div key={c.zhTitle} className="border-t border-line py-6">
               <h2 className="font-medium text-lg leading-tight text-ink">
                 {en ? c.enTitle : c.zhTitle}
-                <span className="text-gold text-sm font-normal ml-3">「{c.quote}」</span>
+                <span className="text-gold text-sm font-normal ml-3">
+                  {en ? c.quoteEn : `「${c.quote}」`}
+                </span>
               </h2>
               <p className="text-ink-soft text-sm leading-relaxed mt-3">
                 {en ? c.en : c.zh}

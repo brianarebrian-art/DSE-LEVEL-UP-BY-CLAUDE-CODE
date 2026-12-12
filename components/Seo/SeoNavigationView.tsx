@@ -44,15 +44,15 @@ export function BreadcrumbView({ items }: { items: Crumb[] }) {
   )
 }
 
-export function RelatedTopics({ topics }: { topics: Array<{ href: string; title: string; description: string }> }) {
+export function RelatedTopics({ topics }: { topics: Array<{ href: string; title: string; description: string; titleEn?: string; descriptionEn?: string }> }) {
   const { locale } = useLocale()
   const en = locale === 'en'
   return <section aria-labelledby="related-topics" className="mx-auto max-w-5xl px-4 py-10">
     <h2 id="related-topics" className="mb-4 text-2xl font-medium text-ink">{en ? 'Related learning' : '相關學習內容'}</h2>
     <div className="grid gap-4 sm:grid-cols-3">{topics.map((topic) => (
       <Link key={topic.href} href={topic.href} className="group block rounded-2xl border border-line bg-surface-raised p-5 transition hover:border-accent hover:shadow-sm">
-        <h3 className="font-medium text-ink group-hover:text-accent">{topic.title}</h3>
-        <p className="mt-2 text-sm leading-6 text-ink-muted">{topic.description}</p>
+        <h3 className="font-medium text-ink group-hover:text-accent">{en ? topic.titleEn ?? topic.title : topic.title}</h3>
+        <p className="mt-2 text-sm leading-6 text-ink-muted">{en ? topic.descriptionEn ?? topic.description : topic.description}</p>
       </Link>
     ))}</div>
   </section>

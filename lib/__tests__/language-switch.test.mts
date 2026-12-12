@@ -8,7 +8,11 @@ import * as localeNs from '../localePreference.ts'
 
 const localeMod = (localeNs as unknown as { default?: typeof localeNs }).default ?? localeNs
 const {
+  expiredLocaleCookieString,
   immersiveLanguageOffset,
+  localeCookieString,
+  localeFromAcceptLanguage,
+  resolveServerLocale,
   defaultLocale,
   interfaceLanguageAnnouncement,
   parseStoredLocale,
@@ -143,4 +147,34 @@ test('練習頂欄在語言按鈕下方開始，避免蓋住題幹', () => {
   const long = read('app/practice/LongPracticeSession.tsx')
   assert.match(long, /pt-14/)
   assert.match(read('components/founder/FounderShell.tsx'), /^(?![\s\S]*LanguageToggle)/)
+})
+
+
+test('伺服器 metadata 語言：cookie 明確選擇 > Accept-Language > 中文預設', () => {
+  // 冇 cookie、冇英文 Accept-Language（爬蟲／社交預覽嘅常態）→ 中文，同改版前一樣。
+  assert.equal(resolveServerLocale(null, null), 'zh')
+  assert.equal(resolveServerLocale(null, 'zh-HK,zh;q=0.9,en;q=0.8'), 'zh')
+  // 英文瀏覽器首次到訪 → 英文 metadata。
+  assert.equal(resolveServerLocale(null, 'en-GB,en;q=0.9'), 'en')
+  assert.equal(resolveServerLocale(null, 'en-US'), 'en')
+  // 學生明確揀過就跟 cookie，唔理瀏覽器語言。
+  assert.equal(resolveServerLocale('en', 'zh-HK'), 'en')
+  assert.equal(resolveServerLocale('zh', 'en-GB'), 'zh')
+  // 壞 cookie 值當冇揀過；唔識嘅語言唔猜，跌返中文預設。
+  assert.equal(resolveServerLocale('fr', 'fr-FR'), 'zh')
+  assert.equal(localeFromAcceptLanguage('ja-JP'), null)
+  assert.equal(localeFromAcceptLanguage('en;q=0,zh-HK'), 'zh')
+  assert.equal(localeFromAcceptLanguage('*'), null)
+  assert.equal(localeFromAcceptLanguage(''), null)
+})
+
+test('語言 cookie 字串：只載 zh/en，wipe 用嘅過期字串清得走', () => {
+  assert.match(localeCookieString('en'), /^dse_locale=en; Path=\/; Max-Age=\d+; SameSite=Lax$/)
+  assert.match(localeCookieString('zh'), /^dse_locale=zh;/)
+  assert.match(expiredLocaleCookieString(), /^dse_locale=; Path=\/; Max-Age=0;/)
+  // i18n 切換時鏡像寫 cookie；掛載只讀唔寫（上一條測試守住 setItem 嗰半）。
+  const src = read('lib/i18n.tsx')
+  assert.match(src, /document\.cookie = localeCookieString\(next\)/)
+  const wipe = read('lib/privacy/wipeDevice.ts')
+  assert.match(wipe, /expiredLocaleCookieString\(\)/)
 })

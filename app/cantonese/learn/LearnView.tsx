@@ -46,7 +46,7 @@ export default function LearnView() {
                   {d.words.map((w) => (
                     <li key={w.jyut} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm">
                       <span className="w-5 shrink-0 font-mono text-xs text-ink-muted">{w.tone}</span>
-                      <span className="text-base font-medium text-ink">{w.zh}</span>
+                      <span lang="yue-Hant-HK" className="text-base font-medium text-ink">{w.zh}</span>
                       <span className="font-mono text-xs tracking-tight text-accent">{w.jyut}</span>
                       <span className="text-ink-muted">{en ? w.meaningEn : w.meaningZh}</span>
                     </li>
@@ -82,8 +82,13 @@ export default function LearnView() {
                 <ul className="mt-3 space-y-1">
                   {r.examples.map((ex) => (
                     <li key={ex.jyut} className="flex flex-wrap items-baseline gap-x-3 text-sm">
-                      <span className="font-medium text-ink">{ex.zh}</span>
-                      <span className="text-ink-muted">{ex.pu}</span>
+                      <span lang="yue-Hant-HK" className="font-medium text-ink">{ex.zh}</span>
+                      {/* 英文介面補英文解 + 普通話讀音標籤；例子字本身係教材，保留原文。 */}
+                      {en && <span lang="en" className="text-ink-muted">({ex.en})</span>}
+                      <span className="text-ink-muted">
+                        {en && <span lang="en" className="font-medium">{c.colPutong}: </span>}
+                        {ex.pu}
+                      </span>
                       <span aria-hidden className="text-ink-muted">→</span>
                       <span className="font-mono text-xs tracking-tight text-accent">{ex.jyut}</span>
                     </li>

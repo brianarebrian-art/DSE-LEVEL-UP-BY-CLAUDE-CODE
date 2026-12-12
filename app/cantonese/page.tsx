@@ -1,4 +1,5 @@
 import { completeSeoMetadata } from '@/lib/seo'
+import { getServerLocale } from '@/lib/serverLocale'
 import { CANTONESE_TOPICS, type CantoneseTopic } from '@/data/cantonese'
 import { SITE_ORIGIN } from '@/lib/site'
 import { JsonLd } from '@/components/Seo/JsonLd'
@@ -35,10 +36,20 @@ import CantoneseView from './CantoneseView'
 // 頁內不再連回已刪除的區。直接網址、場景頁返回與 sitemap 仍可到達。
 // ⚠️ 2026-09-19 之前入口曾經在 /subjects/chinese 頂部，已刪 —— 這不屬於任何一科。
 
-export const metadata = completeSeoMetadata({
-  title: '新來港・香港日常廣東話 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  description: '為新來港學生整理香港日常廣東話的生活情境，提供常用粵語、粵拼、普通話及英文對照、溝通目的與詞語表；這是獨立生活支援課程，不屬中國語文科或任何 DSE 考試科目，協助學生在校園與社區溝通時理解常用說法和文化提示。各場景均配有文化提示，讓學習者可按自己的日常需要選擇並反覆閱讀，再熟習實際用法。可隨時選讀。', // i18n-exempt: zh-Hant fixed search metadata
-}, '/cantonese')
+// 2026-12-12 雙語收尾：metadata 按伺服器語言出中／英版（lib/serverLocale.ts）。
+// 中文版逐字不變；英文 description 同樣 150–160 字元。
+export async function generateMetadata() {
+  const locale = await getServerLocale()
+  const en = locale === 'en'
+  return completeSeoMetadata({
+    title: en
+      ? 'Everyday Cantonese for newcomers | DSE Level Up'
+      : '新來港・香港日常廣東話 | DSE Level Up', // i18n-exempt: 中文 SEO title（英文版喺上面三元）
+    description: en
+      ? 'Everyday Cantonese for students new to Hong Kong: sixteen scenes here with Jyutping, Putonghua and English, word lists and usage notes. Not a DSE subject.'
+      : '為新來港學生整理香港日常廣東話的生活情境，提供常用粵語、粵拼、普通話及英文對照、溝通目的與詞語表；這是獨立生活支援課程，不屬中國語文科或任何 DSE 考試科目，協助學生在校園與社區溝通時理解常用說法和文化提示。各場景均配有文化提示，讓學習者可按自己的日常需要選擇並反覆閱讀，再熟習實際用法。可隨時選讀。', // i18n-exempt: 中文 SEO description（英文版喺上面三元）
+  }, '/cantonese', locale)
+}
 
 /**
  * 十六個場景。現版全部冇 `topicId`，所以下面個檢查而家空轉 —— 留住佢，
@@ -55,15 +66,16 @@ export default function CantonesePage() {
         '@type': 'LearningResource',
         '@id': `${SITE_ORIGIN}/cantonese#resource`,
         url: `${SITE_ORIGIN}/cantonese`,
-        // JSON-LD 喺 server render，唔跟 client locale；而 `inLanguage` 已經
-        // 聲明咗 zh-HK，所以呢兩句寫中文先至同結構化資料自己講嘅嘢一致。
-        name: '新來港・香港日常廣東話 — DSE Level Up', // i18n-exempt: JSON-LD，server-only，唔跟 client locale
+        // JSON-LD 喺 server render，唔跟 client locale：中英兩名一齊申報
+        // （name + alternateName），inLanguage 列晒兩種，唔使揀邊個係正名。
+        name: '新來港・香港日常廣東話 — DSE Level Up', // i18n-exempt: JSON-LD 中文名，alternateName 係英文名
+        alternateName: 'Everyday Cantonese for newcomers — DSE Level Up',
         description:
-          '為新來港學生而設的獨立非正規生活支援課程，提供日常生活場景、實用表達及詞語表。與任何科目課程無關。', // i18n-exempt: 同上
+          '為新來港學生而設的獨立非正規生活支援課程，提供日常生活場景、實用表達及詞語表。與任何科目課程無關。', // i18n-exempt: JSON-LD 中文 description
         learningResourceType: 'Supplementary reference',
         educationalLevel: 'Hong Kong Diploma of Secondary Education (HKDSE)',
         teaches: TOPICS.map((t) => t.zh),
-        inLanguage: 'zh-HK',
+        inLanguage: ['zh-HK', 'en-HK'],
         isAccessibleForFree: true,
         audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
         provider: { '@id': `${SITE_ORIGIN}/#organization` },
@@ -74,7 +86,7 @@ export default function CantonesePage() {
         '@id': `${SITE_ORIGIN}/cantonese#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'DSE Level Up', item: SITE_ORIGIN },
-          { '@type': 'ListItem', position: 2, name: '新來港・香港日常廣東話' },
+          { '@type': 'ListItem', position: 2, name: '新來港・香港日常廣東話', alternateName: 'Everyday Cantonese for newcomers' }, // i18n-exempt: JSON-LD 中文名，alternateName 係英文名
         ],
       },
     ],
