@@ -31,7 +31,8 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
   // 同實用寫作四個係空嘅 —— 下面啲 chip 本來就已經隔走佢哋（mcCount > 0），
   // 於是頁面一邊寫住「涵蓋全部 18 大課題」，一邊只顯示 14 個入口。
   // 數字由實際有題嘅課題計出，往後補題或加課題都唔使記得返嚟改。
-  const coveredTopics = topics.filter((t) => (t.mcCount ?? 0) > 0).length
+  // 涵蓋課題數計全部有題課題（連純書寫課題，例如中文命題／實用寫作），唔好只計 MC。
+  const coveredTopics = topics.filter((t) => t.count > 0).length
   const name = en ? meta.nameEn : meta.name
   const short = en ? meta.shortEn : meta.short
   const description = en ? meta.descriptionEn : meta.description
@@ -184,7 +185,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
           {comingSoon
             ? <p className="mt-2 text-sm text-ink-muted">{en ? 'Practice for this subject is not open yet. Opening will be announced here.' : '呢科練習暫未開放，開放後會喺呢度公佈。'}</p>
             : inventory === null
-            ? <p className="sr-only" role="status">{en ? 'Loading question counts…' : '正在載入題數…'}</p>
+            ? <p className="mt-2 text-sm text-ink-muted" role="status">{en ? 'Loading question counts…' : '正在載入題數…'}</p>
             : <p className="mt-2 text-sm text-ink-muted">{en ? `Live published bank: ${inventory.total} questions · ${inventory.mc} MC · ${inventory.written} written` : `即時公開題庫：${inventory.total} 題 · MC ${inventory.mc} · 書寫 ${inventory.written}`}</p>}
           {notPractised && (
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">{notPractised}</p>
@@ -295,7 +296,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  </summary>
  <div className="px-5 pb-5">
  {typeCounts === null
-              ? <p className="sr-only" role="status">{en ? 'Loading question counts…' : '正在載入題數…'}</p>
+              ? <p className="text-sm text-ink-soft" role="status">{en ? 'Loading question counts…' : '正在載入題數…'}</p>
               : <p className="text-sm text-ink-soft">
                   {en
                     ? `Multiple-choice ${typeCounts.mc} · Short answer ${typeCounts.text} · Long questions ${typeCounts.long}${!examHasMC && typeCounts.mc > 0 ? ' (multiple-choice for revision only)' : ''}`
@@ -365,8 +366,14 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             會完全冇入口 —— 中文科四個寫作課題入庫 46 條之後即時發生：
             四個課題各 10 條，練習頁 URL 亦服務得到，但科目頁一個都撳唔到。 */}
         <div className="mb-12 divide-y divide-line border-y border-line">
-          {inventory === null && <p className="sr-only" role="status">{en ? 'Loading topics…' : '正在載入課題…'}</p>}
-          {(comingSoon ? topicLabels.map((l) => ({ ...l, emoji: '', count: 0, mcCount: 0, writtenCount: 0 })) : topics.filter((t) => (t.mcCount ?? t.count) > 0 || (t.writtenCount ?? 0) > 0)).map((topic) => {
+          {inventory === null && !comingSoon && <p className="px-1 py-3 text-sm text-ink-muted" role="status">{en ? 'Loading question counts — topics below are already open for practice.' : '正在載入題數——下面課題已經可以撳入去練習。'}</p>}
+          {(comingSoon
+            ? topicLabels.map((l) => ({ ...l, emoji: '', count: 0, mcCount: 0, writtenCount: 0 }))
+            : inventory === null
+              // 題數未載入／載入失敗時，課題列唔可以成段空白（學生會以為冇課題練習／0 題）：
+              // 照列全部課題名同練習入口，題數位置講明載入中，唔扮 0 題。
+              ? topicLabels.map((l) => ({ ...l, emoji: '', count: -1, mcCount: -1, writtenCount: -1 }))
+              : topics.filter((t) => (t.mcCount ?? t.count) > 0 || (t.writtenCount ?? 0) > 0)).map((topic) => {
             const mc = topic.mcCount ?? topic.count
             const written = topic.writtenCount ?? 0
             const writtenOnly = mc === 0 && written > 0
@@ -389,7 +396,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
                     {(en ? (topic.frameworkEn ?? topic.framework) : topic.framework)
                       ? <>{sd.topicFwPrefix}{en ? (topic.frameworkEn ?? topic.framework) : topic.framework}{sd.topicCountA}</>
                       : null}
-                    {comingSoon ? (en ? 'Not open yet' : '暫未開放') : en ? `${topic.count} questions (MC ${mc} · written ${written})` : `共 ${topic.count} 題（MC ${mc} · 書寫 ${written}）`}
+                    {comingSoon ? (en ? 'Not open yet' : '暫未開放') : topic.count < 0 ? (en ? 'Question count loading…' : '題數載入中…') : en ? `${topic.count} questions (MC ${mc} · written ${written})` : `共 ${topic.count} 題（MC ${mc} · 書寫 ${written}）`}
                   </div>
                   {/* 本機答對率及題數（LOOP 32）。題數未夠只講題數，永不寫「已掌握」。 */}
                   {tally && tally[topic.id]?.total > 0 && (

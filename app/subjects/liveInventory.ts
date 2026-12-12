@@ -49,8 +49,6 @@ function fallbackTopicLabel(id: string): TopicLabel {
 /** M1／M2 課題唔混入必修數學（反之亦然）：按課題 id 前綴篩走，唔改數據。 */
 function topicBelongsToSubject(subject: string, topicId: string): boolean {
   // 同題池同一規則（subjectMap）：m1 只收 m1_、m2 只收 m2_、math 篩走延伸。
-  // 音樂（未上線）counts 查唔到，目錄標籤照顯示課題範圍。
-  if (subject === 'music') return true
   return topicBelongsToFrontendSubject(subject, topicId)
 }
 

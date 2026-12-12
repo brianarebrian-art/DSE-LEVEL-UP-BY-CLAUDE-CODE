@@ -26,7 +26,8 @@ function start() {
     lastReadAt = Date.now()
     const ticket = generation, ctrl = new AbortController()
     request = ctrl
-    const timeout = window.setTimeout(() => ctrl.abort(), 9000)
+    // 冷啟動題量聚合可達 ~12 秒；9 秒逾時會令課題列成段空白（中文科實測症狀）。
+    const timeout = window.setTimeout(() => ctrl.abort(), 30000)
     try {
       const r = await fetch('/api/bank-counts', { cache: 'no-store', signal: ctrl.signal })
       if (!r.ok) throw new Error('unavailable')
@@ -44,7 +45,9 @@ function start() {
   function invalidate() {
     if (!active) return
     ++generation
-    publish(null)
+    // 唔好 publish(null)：focus／pageshow／realtime 觸發時將已有題數清走，
+    // 課題列會即刻變空白（似「冇課題練習／0 題」），要等重攞先返嚟。
+    // 保留舊數顯示，重攞成功先更新；首次載入（current=null）照舊顯示載入中。
     if (visible()) void read()
     else request?.abort()
   }

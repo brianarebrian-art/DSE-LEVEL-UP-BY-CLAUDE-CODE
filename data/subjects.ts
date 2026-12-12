@@ -13,7 +13,7 @@ export interface SubjectMeta {
   priority: Priority
   hasMC: boolean
   isActive: boolean
-  /** 'coming-soon' = 成科未開放（音樂）：卡／科目頁／練習入口一律如實顯示未上線，唔靠題量推斷、唔寫死日期。缺省即已上線。 */
+  /** 'coming-soon' = 成科未開放：卡／科目頁／練習入口一律如實顯示未上線，唔靠題量推斷、唔寫死日期。缺省即已上線。（音樂 2026-12-12 已上線。） */
   status?: 'live' | 'coming-soon'
   launchDate?: string // 「即將推出」預計上線日期
   description: string
@@ -382,11 +382,10 @@ export const subjects: SubjectMeta[] = [
     emoji: '',
     category: 'elective',
     priority: 'P4',
-    hasMC: false,
+    hasMC: true,
     isActive: true,
-    status: 'coming-soon',
-    description: '聆聽、創作、演奏知識。暫未開放練習。',
-    descriptionEn: 'Listening, composing and performing knowledge. Practice is not open yet.',
+    description: '西洋與中國音樂、指定曲目知識題（無音頻，非聆聽練習）、創作與演奏知識。',
+    descriptionEn: 'Western and Chinese music and set-work knowledge questions (no audio; not listening practice), plus composing and performing knowledge.',
     accent: 'stone',
   },
   {

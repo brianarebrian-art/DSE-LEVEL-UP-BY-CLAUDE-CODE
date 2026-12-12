@@ -221,6 +221,18 @@ export default function PracticeGate({
     fetch(`/api/practice/catalog?${params.toString()}`)
       .then(async (res) => {
         if (res.status === 404) {
+          // 純書寫課題（例如中文命題／實用寫作）用 MC 入口入嚟會空池：
+          // 自動轉去同一課題嘅書寫卷，唔好俾學生見「冇題」。
+          if (!long && topicFilter && alive) {
+            const w = new URLSearchParams({ subject: subjectId, kind: 'written', topic: topicFilter, size: '1' })
+            try {
+              const wr = await fetch(`/api/practice/catalog?${w.toString()}`)
+              if (wr.ok && alive) {
+                window.location.replace(`/practice?subject=${encodeURIComponent(subjectId)}&topic=${encodeURIComponent(topicFilter)}&mode=long`)
+                return
+              }
+            } catch { /* fall through to empty state */ }
+          }
           if (alive) setLoadError('empty')
           return
         }

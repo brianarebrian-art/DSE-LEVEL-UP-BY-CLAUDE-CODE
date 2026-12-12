@@ -1,9 +1,9 @@
 // Count-free navigation labels. Published inventory comes exclusively from the live counts API.
 //
 // 課題 id 同中文／英文名對齊 Supabase 題庫現行課題（2026-12-12 按 DB
-// distinct topic + 每課題 topicZh/topicEn 重新生成，303 個課題）。
+// distinct topic + 每課題 topicZh/topicEn 重新生成）。
 // 舊 slug 連結兼容見 lib/practice/subjectMap.ts TOPIC_ALIASES。
-// 音樂未上線，保留課題範圍標籤，唔代表有題。
+// 音樂 2026-12-12 同步上線：15 課題標籤對齊 DB（題數以即時 API 為準，未達 100 題嘅課題如實顯示）。
 import type { TopicLabel } from './liveInventory'
 
 export const TOPIC_LABELS: Record<string, TopicLabel[]> = {
@@ -696,8 +696,8 @@ export const TOPIC_LABELS: Record<string, TopicLabel[]> = {
     },
     {
       "id": "reading_classical",
-      "zh": "卷一閱讀能力 · 甲部文言經典",
-      "en": "卷一閱讀能力 · 甲部文言經典",
+      "zh": "卷一甲部 · 文言指定篇章（12篇）",
+      "en": "卷一甲部 · 文言指定篇章（12篇）",
       "framework": "",
       "frameworkEn": ""
     },
@@ -2013,74 +2013,109 @@ export const TOPIC_LABELS: Record<string, TopicLabel[]> = {
   ],
   "music": [
     {
-      "id": "elements",
-      "zh": "音樂元素",
-      "en": "Elements of Music",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "western_concerto",
+      "zh": "西方協奏曲",
+      "en": "Western Concerto",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "theory_notation",
-      "zh": "樂理與記譜",
-      "en": "Theory & Notation",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "oratorio",
+      "zh": "神曲（巴羅克至浪漫）",
+      "en": "Oratorio (Baroque to Romantic)",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "form_structure",
-      "zh": "曲式與結構",
-      "en": "Form & Structure",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "string_quartet",
+      "zh": "古典弦樂四重奏",
+      "en": "Classical String Quartet",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "western_history",
-      "zh": "西方音樂史",
-      "en": "Western Music History",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "italian_opera",
+      "zh": "意大利歌劇",
+      "en": "Italian Opera",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "chinese_music",
-      "zh": "中國音樂",
-      "en": "Chinese Music",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "piano_character_pieces",
+      "zh": "浪漫鋼琴風格小品",
+      "en": "Romantic Piano Character Pieces",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "instruments",
-      "zh": "樂器與合奏",
-      "en": "Instruments & Ensembles",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "german_art_song",
+      "zh": "德國藝術歌曲",
+      "en": "German Art Song",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "listening",
-      "zh": "聆聽與分析",
-      "en": "Listening & Analysis",
-      "framework": "聆聽辨析",
-      "frameworkEn": "Aural Skills"
+      "id": "programme_symphony_tone_poem",
+      "zh": "標題交響曲及交響詩",
+      "en": "Programme Symphony and Tone Poem",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "creating",
-      "zh": "創作與演奏",
-      "en": "Creating & Performing",
-      "framework": "應用分析",
-      "frameworkEn": "Application"
+      "id": "twentieth_century_styles",
+      "zh": "二十世紀風格",
+      "en": "Twentieth-Century Styles",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "mus_theory_intervals",
-      "zh": "樂理・音程與調號",
-      "en": "Theory — intervals & keys",
-      "framework": "應用分析",
-      "frameworkEn": "Application"
+      "id": "chinese_traditional_solo",
+      "zh": "中國傳統器樂獨奏",
+      "en": "Chinese Traditional Solo",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "mus_harmony_form",
-      "zh": "和聲・和弦與曲式",
-      "en": "Harmony — chords & form",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "chinese_traditional_ensemble",
+      "zh": "中國傳統器樂合奏",
+      "en": "Chinese Traditional Ensemble",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "chinese_modern_solo",
+      "zh": "中國現代器樂獨奏",
+      "en": "Chinese Modern Solo",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "chinese_modern_orchestra",
+      "zh": "中國現代管弦樂",
+      "en": "Chinese Modern Orchestra",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "cantonese_opera_music",
+      "zh": "粵劇音樂",
+      "en": "Cantonese Opera Music",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "popular_music",
+      "zh": "流行音樂",
+      "en": "Popular Music",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "setwork_messiah",
+      "zh": "指定曲目：韓德爾《彌賽亞》HWV 56 第一部第三節（2027–2028）",
+      "en": "Set work: Handel's Messiah HWV 56, Scene 3 of Part I (2027–2028)",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "pe": [

@@ -3,7 +3,7 @@
  * slug（底線）。全站只有呢一張表；bankCache、題量聚合、PILOT 名單都由佢衍生，
  * 唔好再喺其他地方寫死 slug 對照。
  *
- * - `db: null` = 題庫未有呢科（音樂全科暫緩），唔好查 DB、唔好扮有題。
+ * - `db: null` = 題庫未有呢科，唔好查 DB、唔好扮有題。（音樂 2026-12-12 已同步上線，db='music'。）
  * - M1／M2 喺 DB 係 `subject='math'` 入面靠 topic 前綴分；必修 math 要篩走
  *   `m1_`／`m2_` 課題，唔好混入延伸題。
  * - 呢個檔案係純數據，server／client 共用。
@@ -39,17 +39,17 @@ export const FRONTEND_TO_DB: Readonly<Record<string, SubjectDbMapping | null>> =
   'health-management': { db: 'health_management_and_social_care' },
   'design-tech': { db: 'design_and_applied_technology' },
   'visual-arts': { db: 'visual_arts' },
-  music: null,
+  music: { db: 'music' },
   pe: { db: 'physical_education' },
   'technology-living': { db: 'technology_and_living' },
 }
 
-/** 前端 id → DB 映射；未知 id 或未上線科（音樂）回 null。 */
+/** 前端 id → DB 映射；未知 id 或未上線科回 null。 */
 export function subjectDbMapping(frontendId: string): SubjectDbMapping | null {
   return FRONTEND_TO_DB[frontendId] ?? null
 }
 
-/** 呢科喺題庫入面有冇對應 slug（音樂 = false）。 */
+/** 呢科喺題庫入面有冇對應 slug。 */
 export function subjectHasBank(frontendId: string): boolean {
   return subjectDbMapping(frontendId) !== null
 }

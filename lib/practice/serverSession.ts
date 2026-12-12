@@ -23,8 +23,8 @@ export function serverGradeReady(): boolean {
   return typeof s === 'string' && s.length >= 32
 }
 
-// Session（MC）可用科目：由 subjectMap 衍生——有 DB slug 嘅科全部入，
-// 音樂（db: null）唔入。純書寫科入咗都只會空池 404，唔會出錯題。
+// Session（MC）可用科目：由 subjectMap 衍生——有 DB slug 嘅科全部入
+// （音樂 2026-12-12 已上線）。純書寫科入咗都只會空池 404，唔會出錯題。
 const PILOT_SUBJECTS = new Set(
   Object.entries(FRONTEND_TO_DB)
     .filter(([, mapping]) => mapping !== null)

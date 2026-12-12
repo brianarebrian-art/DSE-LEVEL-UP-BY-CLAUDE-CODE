@@ -246,8 +246,10 @@ const baseId = isEn? (pairId?? id.replace(/_en$/, '')): id
 
 const catalogLabel = TOPIC_LABELS[frontendSubject]?.find((l) => l.id === row.topic)
 const rawTopicZh = str(d.topicZh) ?? str(d.topic_label)
-const topicZh = rawTopicZh && rawTopicZh !== row.topic ? rawTopicZh : (catalogLabel?.zh ?? rawTopicZh ?? str(d.topicEn) ?? row.topic)
-const topicEn = str(d.topicEn) ?? catalogLabel?.en ?? (isEn ? str(d.topicZh) : undefined)
+// 課題名以 topicCatalog 為準（同科目頁課題列一致，例如中文文言指定篇章（12篇））；
+// 目錄未有嘅新課題先用 DB topicZh/topicEn。
+const topicZh = catalogLabel?.zh ?? (rawTopicZh && rawTopicZh !== row.topic ? rawTopicZh : (rawTopicZh ?? str(d.topicEn) ?? row.topic))
+const topicEn = catalogLabel?.en ?? str(d.topicEn) ?? (isEn ? str(d.topicZh) : undefined)
 const frameworkZh = str(d.frameworkZh)?? str(d.framework)?? topicZh
 const frameworkEn = str(d.frameworkEn)?? (isEn? str(d.framework): undefined)
 const explanation = str(d.explanation)?? ''

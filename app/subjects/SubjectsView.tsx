@@ -35,7 +35,7 @@ export default function SubjectsView() {
   const { t, locale } = useLocale()
   const tl = t.subjectsList
   const counts = useLiveBankCounts()
-  const activeCount = counts === null ? null : subjects.filter((s) => (subjectInventory(counts, s.id)?.mc ?? 0) > 0).length
+  const activeCount = counts === null ? null : subjects.filter((s) => (subjectInventory(counts, s.id)?.total ?? 0) > 0).length
   const written = counts === null ? [] : subjects.filter((s) => (subjectInventory(counts, s.id)?.total ?? 0) > 0).map((s) => subjectInventory(counts, s.id)!.written)
   const writtenMin = written.length ? Math.min(...written) : 0
   const writtenMax = written.length ? Math.max(...written) : 0
