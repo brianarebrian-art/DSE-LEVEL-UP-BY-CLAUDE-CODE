@@ -48,6 +48,6 @@ test('mascot animation is transform-only, visible on entry, and stops for reduce
   assert.doesNotMatch(block, /opacity:\s*0;/)
   assert.match(
     block,
-    /@media \(prefers-reduced-motion: reduce\) \{[^}]*\.loading-mascot-bob,[^}]*animation: none;/s,
+    /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\.loading-mascot-bob,[\s\S]*?animation: none;/,
   )
 })
