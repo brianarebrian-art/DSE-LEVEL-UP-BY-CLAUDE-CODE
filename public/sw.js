@@ -183,6 +183,9 @@ function shouldHandle(req, origin) {
   if (u.pathname.startsWith('/api/')) return false // 動態資料永遠唔快取
   if (u.pathname.startsWith('/_next/webpack-hmr')) return false
   if (u.pathname === '/sw.js') return false
+  // Founder review HTML includes anonymous responses. Local dev turns the offline
+  // layer on, so a cached document would stay readable after sign-out.
+  if (u.pathname === '/dev/research/review' || u.pathname.startsWith('/dev/research/review/')) return false
   // 分段請求（影片、音訊）回 206，Cache API 收唔到
   if (req.headers && typeof req.headers.get === 'function' && req.headers.get('range')) return false
   return true
@@ -213,7 +216,8 @@ async function networkFirst(req) {
     const res = await fetch(req)
     // 只存正常嘅同源回應。404、重新導向、opaque 一律唔存 ——
     // 存咗一個 404，斷網時就會一直見到 404。
-    if (res.ok && res.type === 'basic') {
+    const cacheControl = res.headers.get('cache-control') || ''
+    if (res.ok && res.type === 'basic' && !/no-store/i.test(cacheControl)) {
       const copy = res.clone()
       caches.open(CACHE).then((c) => c.put(req, copy)).then(trim).catch(() => {})
     }
@@ -270,7 +274,7 @@ self.addEventListener('message', (event) => {
           if (!shouldHandle(req, self.location.origin)) continue
           if (await c.match(req)) continue
           const res = await fetch(req)
-          if (res.ok && res.type === 'basic') await c.put(req, res)
+          if (res.ok && res.type === 'basic' && !/no-store/i.test(res.headers.get('cache-control') || '')) await c.put(req, res)
         } catch {
           /* 一條失敗唔阻其餘 */
         }

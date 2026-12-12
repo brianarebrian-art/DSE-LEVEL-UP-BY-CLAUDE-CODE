@@ -111,6 +111,19 @@ const nextConfig: NextConfig = {
       // 同緊急換版本都靠學生部機攞到新嘅 sw.js。瀏覽器本身檢查 SW 更新時會繞過
       // HTTP cache，但 CDN 唔會 —— 明寫 no-cache，唔靠預設。
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
+      // Preview research review is founder-only. Do not let the browser keep the HTML or JSON.
+      {
+        source: '/dev/research/review',
+        headers: [{ key: 'Cache-Control', value: 'private, no-store, max-age=0, must-revalidate' }],
+      },
+      {
+        source: '/dev/research/review/:path*',
+        headers: [{ key: 'Cache-Control', value: 'private, no-store, max-age=0, must-revalidate' }],
+      },
+      {
+        source: '/api/dev/research/:path*',
+        headers: [{ key: 'Cache-Control', value: 'private, no-store, max-age=0, must-revalidate' }],
+      },
       // 靜態媒體／圖示：長 cache，檔名或 query 有變更先會換。縮短重複造訪嘅載入。
       {
         source: '/owl/:path*',
