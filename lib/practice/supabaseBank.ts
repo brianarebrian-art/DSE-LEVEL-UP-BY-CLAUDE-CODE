@@ -1,8 +1,13 @@
 import 'server-only'
 
+import { unstable_cache } from 'next/cache'
 import type { AnyQuestion } from '../../data/questions/types'
 import { withoutWithheld } from '../../data/questions/hidden-topics'
-import { subjectDbMapping, topicBelongsToFrontendSubject } from './subjectMap'
+import {
+  subjectDbMapping,
+  topicBelongsToFrontendSubject,
+  type SubjectDbMapping,
+} from './subjectMap'
 import { normalizeBankRows, type RawBankRow } from './normalizeBank'
 
 /**
@@ -18,12 +23,15 @@ import { normalizeBankRows, type RawBankRow } from './normalizeBank'
  */
 
 const PAGE_SIZE = 1000
+const PAGE_CONCURRENCY = 3
 const VERSION_TTL_MS = 30_000
 /** 版本查唔到（null）時，舊池最多頂幾耐先至強制全庫重拉。 */
 const STALE_MAX_MS = 10 * 60_000
 const VERSION_TIMEOUT_MS = 3_000
 const PAGE_TIMEOUT_MS = 10_000
 const PAGE_MAX_ATTEMPTS = 3
+const CROSS_INSTANCE_TTL_WITH_VERSION_S = 3600
+const CROSS_INSTANCE_TTL_NO_VERSION_S = 300
 
 type CachedEntry = {
   version: string | null
@@ -126,37 +134,116 @@ async function fetchLiveVersion(subjectId: string): Promise<string | null> {
   }
 }
 
+function buildQuestionsQueryUrl(baseUrl: string, mapping: SubjectDbMapping): string {
+  let url = `${baseUrl}/rest/v1/questions?subject=eq.${encodeURIComponent(mapping.db)}&published=eq.true&grade=eq.A`
+  if (mapping.topicPrefix) {
+    url += `&topic=like.${encodeURIComponent(mapping.topicPrefix)}*`
+  } else if (mapping.excludeTopicPrefixes?.length) {
+    const clauses = mapping.excludeTopicPrefixes.map((p) => `topic.not.like.${encodeURIComponent(p)}*`)
+    url += `&and=(${clauses.join(',')})`
+  }
+  return `${url}&select=id,subject,topic,type,difficulty,data&order=id.asc`
+}
+
+function parseContentRangeTotal(header: string | null): number | null {
+  if (!header) return null
+  const slash = header.lastIndexOf('/')
+  if (slash === -1) return null
+  const rawTotal = header.slice(slash + 1).trim()
+  if (!rawTotal || rawTotal === '*') return null
+  const total = Number.parseInt(rawTotal, 10)
+  return Number.isFinite(total) && total >= 0 ? total : null
+}
+
+async function fetchQuestionsPage(
+  queryUrl: string,
+  from: number,
+  withExactCount: boolean,
+): Promise<{ page: RawBankRow[]; total: number | null }> {
+  const headers: Record<string, string> = {
+    ...getHeaders(),
+    Range: `${from}-${from + PAGE_SIZE - 1}`,
+  }
+  if (withExactCount) {
+    headers.Prefer = 'count=exact'
+  }
+  const res = await fetchPageWithRetry(queryUrl, { headers, cache: 'no-store' })
+  if (!res.ok) {
+    throw new Error(`Supabase questions fetch failed (${res.status})`)
+  }
+  const total = withExactCount ? parseContentRangeTotal(res.headers.get('content-range')) : null
+  const page = (await res.json()) as RawBankRow[]
+  return { page, total }
+}
+
 async function fetchPublishedAGradeRows(
   frontendSubject: string,
-  dbSubject: string,
+  mapping: SubjectDbMapping,
 ): Promise<AnyQuestion[]> {
   const baseUrl = resolveSupabaseUrl()
   if (!baseUrl) throw new Error('SUPABASE_URL is not configured')
-  const rows: RawBankRow[] = []
-  for (let from = 0; ; from += PAGE_SIZE) {
-    const res = await fetchPageWithRetry(
-      `${baseUrl}/rest/v1/questions?subject=eq.${encodeURIComponent(dbSubject)}&published=eq.true&grade=eq.A&select=id,subject,topic,type,difficulty,data&order=id.asc`,
-      {
-        headers: {
-          ...getHeaders(),
-          Range: `${from}-${from + PAGE_SIZE - 1}`,
-        },
-        cache: 'no-store',
-      },
-    )
-    if (!res.ok) {
-      throw new Error(`Supabase questions fetch failed (${res.status}) for ${dbSubject}`)
+  const queryUrl = buildQuestionsQueryUrl(baseUrl, mapping)
+
+  const first = await fetchQuestionsPage(queryUrl, 0, true)
+  const rows: RawBankRow[] = [...first.page]
+
+  if (first.page.length >= PAGE_SIZE) {
+    if (first.total !== null && first.total > PAGE_SIZE) {
+      const offsets: number[] = []
+      for (let from = PAGE_SIZE; from < first.total; from += PAGE_SIZE) {
+        offsets.push(from)
+      }
+      for (let i = 0; i < offsets.length; i += PAGE_CONCURRENCY) {
+        const batch = offsets.slice(i, i + PAGE_CONCURRENCY)
+        const pages = await Promise.all(
+          batch.map((from) => fetchQuestionsPage(queryUrl, from, false).then((r) => r.page)),
+        )
+        for (const p of pages) rows.push(...p)
+      }
+    } else {
+      for (let from = PAGE_SIZE; ; from += PAGE_SIZE) {
+        const { page } = await fetchQuestionsPage(queryUrl, from, false)
+        rows.push(...page)
+        if (page.length < PAGE_SIZE) break
+      }
     }
-    const page = (await res.json()) as RawBankRow[]
-    rows.push(...page)
-    if (page.length < PAGE_SIZE) break
   }
+
   // 正規化＋中英合併（normalizeBank），再按前端科目篩 topic（m1／m2 前綴、
   // math 篩走延伸），最後 withoutWithheld 用前端 id（隱藏課題名單係前端 id）。
   const normalized = normalizeBankRows(rows, frontendSubject).filter((q) =>
     topicBelongsToFrontendSubject(frontendSubject, q.topic),
   )
   return withoutWithheld(frontendSubject, normalized)
+}
+
+async function loadWithCrossInstanceCache(
+  frontendSubject: string,
+  mapping: SubjectDbMapping,
+  liveVersion: string | null,
+): Promise<AnyQuestion[]> {
+  const versionKey = liveVersion ?? 'noversion'
+  const revalidate = liveVersion
+    ? CROSS_INSTANCE_TTL_WITH_VERSION_S
+    : CROSS_INSTANCE_TTL_NO_VERSION_S
+  const cachedFetch = unstable_cache(
+    async () => fetchPublishedAGradeRows(frontendSubject, mapping),
+    ['supabase-qbank-v1', frontendSubject, versionKey],
+    {
+      revalidate,
+      tags: ['qbank', `qbank:${frontendSubject}`],
+    },
+  )
+  try {
+    return await cachedFetch()
+  } catch (err) {
+    // 單元測試（tsx --test）冇 Next.js incrementalCache 上下文，直接退回直連。
+    const msg = err instanceof Error ? err.message : String(err)
+    if (msg.includes('incrementalCache')) {
+      return fetchPublishedAGradeRows(frontendSubject, mapping)
+    }
+    throw err
+  }
 }
 
 /**
@@ -171,7 +258,7 @@ export function loadSubjectQuestionsFromSupabase(
   if (!mapping) return Promise.resolve([])
   const pending = inFlight.get(subjectId)
   if (pending) return pending
-  const load = loadSubjectQuestions(subjectId, mapping.db).finally(() => {
+  const load = loadSubjectQuestions(subjectId, mapping).finally(() => {
     if (inFlight.get(subjectId) === load) inFlight.delete(subjectId)
   })
   inFlight.set(subjectId, load)
@@ -180,7 +267,7 @@ export function loadSubjectQuestionsFromSupabase(
 
 async function loadSubjectQuestions(
   subjectId: string,
-  dbSubject: string,
+  mapping: SubjectDbMapping,
 ): Promise<AnyQuestion[]> {
   const now = Date.now()
   const existing = memCache.get(subjectId)
@@ -188,7 +275,7 @@ async function loadSubjectQuestions(
     return existing.questions
   }
 
-  const liveVersion = await fetchLiveVersion(dbSubject)
+  const liveVersion = await fetchLiveVersion(mapping.db)
   if (existing && liveVersion && existing.version === liveVersion) {
     existing.fetchedAt = now
     return existing.questions
@@ -201,7 +288,7 @@ async function loadSubjectQuestions(
   }
 
   try {
-    const questions = await fetchPublishedAGradeRows(subjectId, dbSubject)
+    const questions = await loadWithCrossInstanceCache(subjectId, mapping, liveVersion)
     const loadedAt = Date.now()
     memCache.set(subjectId, {
       version: liveVersion ?? existing?.version ?? null,
