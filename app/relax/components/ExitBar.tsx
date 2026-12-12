@@ -18,7 +18,9 @@ export default function ExitBar() {
   const { locale } = useLocale()
   const en = locale === 'en'
   return (
-    <div className="flex items-center justify-between mb-2">
+    // flex-wrap：英文版「Leave the Breathing Space →」喺窄機同標誌一行擺唔落，
+    // 寧願離開連結換落第二行（仍然完整可撳），唔好擠窄／裁走。
+    <div className="flex flex-wrap items-center justify-between gap-x-3 mb-2">
       <Link
         href="/"
         aria-label={en ? 'DSE Level Up — back to home' : 'DSE Level Up — 返回主頁'}

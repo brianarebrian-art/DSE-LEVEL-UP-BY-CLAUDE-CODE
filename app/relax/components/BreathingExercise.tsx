@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useLocale } from '@/lib/i18n'
 import { Volume2, VolumeX } from 'lucide-react'
 import SpotIcon from '@/src/components/ui/SpotIcon'
+import ExitBar from './ExitBar'
 import { loadSensoryPref } from './SensoryMenu'
 import {
   PATTERNS,
@@ -135,7 +136,19 @@ export default function BreathingExercise() {
     // 熱線橫幅以黑字黑底鬼影透出）；z-[70] 高於無障礙浮掣／底部導航（z-50），
     // 熱線唔再俾浮掣遮；頂部預留 LanguageToggle 固定掣（z-[110]、top-2.5、h-11）
     // 嘅位置＋safe-area，模式掣唔再同佢／標題重疊。
-    <div className="on-dark-overlay fixed inset-0 z-[70] flex flex-col items-center overflow-y-auto bg-[#0a0a0f] px-6 pb-0 pt-[calc(4.75rem+env(safe-area-inset-top))]">
+    // 2026-12-12 真機重測（頂部裁走）：實色全屏層會【完全蓋住】relax layout
+    // 嘅 ExitBar（標誌＋「離開呼吸空間」）同 EmergencyBanner —— 佢哋喺層底下
+    // 既睇唔到、捲唔返去、又撳唔到（捲嘅係呢層自己嘅 overflow）。修法唔係
+    // 再加 padding：頂欄搬入層內做捲動內容嘅第一項（捲到頂即見、離開連結
+    // 喺層上可撳），layout 嗰份喺呢頁唔再 render（見 RelaxChrome），唔留
+    // 隱形 tab 位。頂部預留照舊，頂欄成行喺 English 掣下面，唔俾佢遮。
+    <div className="on-dark-overlay fixed inset-0 z-[70] flex flex-col items-center overflow-y-auto overscroll-contain bg-[#0a0a0f] px-6 pb-0 pt-[calc(4.75rem+env(safe-area-inset-top))]">
+      <header className="mb-6 w-full max-w-xl shrink-0">
+        <ExitBar />
+        <h1 className="mt-2 text-center text-xl font-semibold text-ink">
+          {en ? 'Breathing exercise' : '呼吸練習'}
+        </h1>
+      </header>
       {done ? (
         <div className="w-full max-w-xs shrink-0 text-center">
           <div className="mb-4 flex justify-center text-accent" aria-hidden>

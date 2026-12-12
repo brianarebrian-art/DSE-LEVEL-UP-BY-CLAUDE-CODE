@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
-import EmergencyBanner from './components/EmergencyBanner'
-import ExitBar from './components/ExitBar'
+import RelaxChrome from './components/RelaxChrome'
 
 // 🫁 呼吸空間（前身「化城避風港」→「Buff 補給艙」，CEO 指令 2026-07-15 統一命名）—
 // 情緒安全網原封不動：Sarah 緊急熱線橫幅（每頁必現，NON-NEGOTIABLE）+ Emma 感官菜單
@@ -18,12 +17,10 @@ export default function RelaxLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-surface text-ink">
  <div className="max-w-2xl mx-auto px-4 py-8">
-        {/* 一鍵離開（SEN 要求：任何頁面一 click 返 Dashboard） */}
-        <ExitBar />
-
-        {/* 緊急熱線橫幅 — /relax/** 每一頁都必須出現，而且要喺內容之前、
-            第一屏見到，唔俾任何卡片／圖案遮住（2026-12-11 審計）。 */}
-        <EmergencyBanner />
+        {/* 頂欄（標誌＋一鍵離開）＋緊急熱線橫幅。/relax/breathing 嘅實色
+            全屏層會蓋住 layout 呢份，嗰頁由層內自己 render（RelaxChrome
+            內有根因註釋，2026-12-12 真機重測）。 */}
+        <RelaxChrome />
 
         {children}
  </div>
