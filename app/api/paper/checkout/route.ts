@@ -58,6 +58,9 @@ export async function POST(request: Request) {
   try {
     const session = await stripeConfig.stripe.checkout.sessions.create({
       mode: 'payment',
+      // 帳戶預設開 Managed Payments，同 allowed_payment_method_types 衝突，
+      // Stripe 會拒絕建 session（runtime log 實證）。明確停用，維持 card-only。
+      managed_payments: { enabled: false },
       allowed_payment_method_types: ['card'],
       client_reference_id: user.id,
       customer_email: user.email ?? undefined,
@@ -71,7 +74,8 @@ export async function POST(request: Request) {
       success_url: `${SITE_ORIGIN}/paper-warrior?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${SITE_ORIGIN}/paper-warrior?checkout=cancelled`,
       locale: 'zh-HK',
-    })
+      // cast：舊版 SDK 型別可能未有 managed_payments，runtime 會照傳俾 Stripe。
+    } as Parameters<typeof stripeConfig.stripe.checkout.sessions.create>[0])
     if (!session.url) throw new Error('checkout_url_missing')
     return NextResponse.json(
       { checkoutUrl: session.url, mode: stripeConfig.mode },
