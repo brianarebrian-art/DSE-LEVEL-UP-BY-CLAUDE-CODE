@@ -27,6 +27,7 @@ export async function POST(request: Request) {
     submittedText?: unknown
     tableInputs?: unknown
     interactiveInputs?: unknown
+    writtenInputs?: unknown
     durationMs?: unknown
   }>(request, BODY_LIMIT.small)
   if (!read.ok) {
@@ -96,7 +97,8 @@ export async function POST(request: Request) {
       if (entries.length > 400) return null
       const out: Record<string, string> = {}
       for (const [k, v] of entries) {
-        if (k.length > 160 || typeof v !== 'string' || v.length > 200) return null
+        // 程式碼填空行可以長過一般輸入，上限 500；其餘格式沿用同一上限。
+        if (k.length > 160 || typeof v !== 'string' || v.length > 500) return null
         out[k] = v
       }
       return out
@@ -109,18 +111,27 @@ export async function POST(request: Request) {
     if (interactiveInputs === null) {
       return NextResponse.json({ error: 'invalid_interactive_inputs' }, { status: 400 })
     }
+    // 繪圖／材料／程式碼／五線譜作答（writtenInputs）：drawing 以
+    // '__drawing'='1' 表示已畫（畫作唔上傳），其餘逐項輸入 server 判分。
+    const writtenInputs = parseInputs(read.value?.writtenInputs)
+    if (writtenInputs === null) {
+      return NextResponse.json({ error: 'invalid_written_inputs' }, { status: 400 })
+    }
     const hasText = typeof submittedText === 'string' && submittedText.trim().length > 0
     const hasTable = tableInputs !== undefined && Object.values(tableInputs).some((v) => v.trim().length > 0)
     const hasInteractive =
       interactiveInputs !== undefined &&
       Object.values(interactiveInputs).some((v) => v.trim().length > 0)
-    if (!hasText && !hasTable && !hasInteractive) {
+    const hasWritten =
+      writtenInputs !== undefined &&
+      Object.values(writtenInputs).some((v) => v.trim().length > 0)
+    if (!hasText && !hasTable && !hasInteractive && !hasWritten) {
       return NextResponse.json({ error: 'invalid_submission' }, { status: 400 })
     }
     if (typeof submittedText === 'string' && submittedText.length > 20000) {
       return NextResponse.json({ error: 'invalid_submission' }, { status: 400 })
     }
-    return NextResponse.json(writtenKey(question, tableInputs, interactiveInputs), {
+    return NextResponse.json(writtenKey(question, tableInputs, interactiveInputs, writtenInputs), {
       headers: noStore,
     })
   }

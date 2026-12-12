@@ -5,6 +5,10 @@
  */
 import type {
   ClozeSpec,
+  CodeSpec,
+  DrawingSpec,
+  StaffNotationSpec,
+  StimulusSpec,
   Difficulty,
   LongQuestion,
   MatchingSpec,
@@ -26,6 +30,18 @@ import {
   type InteractiveGrade,
   type InteractiveInputs,
 } from './interactiveGrading'
+import {
+  gradeCode,
+  gradeDrawing,
+  gradeStaffNotation,
+  gradeStimulus,
+  toPublicCode,
+  toPublicDrawing,
+  toPublicStaffNotation,
+  toPublicStimulus,
+  type WrittenFormatGrade,
+  type WrittenFormatInputs,
+} from './writtenFormatsGrading'
 import { evaluateTimingFlag, seededOptionOrder, type TimingFlag } from './antiCheat'
 
 export type PublicMc = {
@@ -80,6 +96,16 @@ export type PublicWritten = {
   clozeEn?: ClozeSpec
   trueFalse?: TrueFalseSpec
   trueFalseEn?: TrueFalseSpec
+  /** 繪圖／材料／程式碼／五線譜結構（已剔除 checklist／correct／accept／
+   *  answer_text／expectedOutput 答案鍵）。 */
+  drawing?: DrawingSpec
+  drawingEn?: DrawingSpec
+  stimulus?: StimulusSpec
+  stimulusEn?: StimulusSpec
+  code?: CodeSpec
+  codeEn?: CodeSpec
+  staffNotation?: StaffNotationSpec
+  staffNotationEn?: StaffNotationSpec
 }
 
 export type OptionNotePublic = {
@@ -120,6 +146,18 @@ export type WrittenKeyResult = {
   clozeEn?: ClozeSpec
   trueFalse?: TrueFalseSpec
   trueFalseEn?: TrueFalseSpec
+  /** 繪圖／材料／程式碼／五線譜逐項判分結果（server 判分，提交後先回；
+   *  drawing 全部 selfMarkMarks，唔扮 AI 判圖）。 */
+  writtenFormatResult?: WrittenFormatGrade
+  /** 完整規格（含答案鍵／參考要點），提交後先回，俾學生對照。 */
+  drawing?: DrawingSpec
+  drawingEn?: DrawingSpec
+  stimulus?: StimulusSpec
+  stimulusEn?: StimulusSpec
+  code?: CodeSpec
+  codeEn?: CodeSpec
+  staffNotation?: StaffNotationSpec
+  staffNotationEn?: StaffNotationSpec
   referenceAnswerEn?: string
   markingScheme?: string
   markingSchemeEn?: string
@@ -233,6 +271,14 @@ export function withheldWritten(q: PublicWritten): WrittenQuestion {
     clozeEn: q.clozeEn,
     trueFalse: q.trueFalse,
     trueFalseEn: q.trueFalseEn,
+    drawing: q.drawing,
+    drawingEn: q.drawingEn,
+    stimulus: q.stimulus,
+    stimulusEn: q.stimulusEn,
+    code: q.code,
+    codeEn: q.codeEn,
+    staffNotation: q.staffNotation,
+    staffNotationEn: q.staffNotationEn,
   }
   if (q.type === 'long') {
     const longQ: LongQuestion = { ...shared, type: 'long', suggestedMinutes: q.suggestedMinutes }
@@ -294,6 +340,24 @@ export function toPublicWritten(q: WrittenQuestion): PublicWritten {
       q.format === 'true_false' && q.trueFalse ? toPublicTrueFalse(q.trueFalse) : undefined,
     trueFalseEn:
       q.format === 'true_false' && q.trueFalseEn ? toPublicTrueFalse(q.trueFalseEn) : undefined,
+    // 繪圖／材料／程式碼／五線譜：allowlist 重建剔除答案鍵先入學生 payload。
+    drawing: q.format === 'drawing' && q.drawing ? toPublicDrawing(q.drawing) : undefined,
+    drawingEn:
+      q.format === 'drawing' && q.drawingEn ? toPublicDrawing(q.drawingEn) : undefined,
+    stimulus:
+      q.format === 'stimulus' && q.stimulus ? toPublicStimulus(q.stimulus) : undefined,
+    stimulusEn:
+      q.format === 'stimulus' && q.stimulusEn ? toPublicStimulus(q.stimulusEn) : undefined,
+    code: q.format === 'code' && q.code ? toPublicCode(q.code) : undefined,
+    codeEn: q.format === 'code' && q.codeEn ? toPublicCode(q.codeEn) : undefined,
+    staffNotation:
+      q.format === 'staff_notation' && q.staffNotation
+        ? toPublicStaffNotation(q.staffNotation)
+        : undefined,
+    staffNotationEn:
+      q.format === 'staff_notation' && q.staffNotationEn
+        ? toPublicStaffNotation(q.staffNotationEn)
+        : undefined,
   }
 }
 
@@ -356,6 +420,7 @@ export function writtenKey(
   q: WrittenQuestion,
   tableInputs?: Record<string, string>,
   interactiveInputs?: InteractiveInputs,
+  writtenInputs?: WrittenFormatInputs,
 ): WrittenKeyResult {
   // 表格題：逐格判分喺 server 做，答案鍵唔入學生 payload；
   // 提交後先回逐格結果同完整表格俾學生對照。
@@ -391,6 +456,39 @@ export function writtenKey(
               interactiveResult: gradeTrueFalse((q.trueFalse ?? q.trueFalseEn)!, inputs),
             }
           : {}
+  // 繪圖／材料／程式碼／五線譜：判分喺 server 做（drawing 只回要點自評，
+  // code 唔執行程式碼），答案鍵唔入學生 payload；提交後先回結果同完整
+  // 規格。判分以中文版規格為準（中英結構一致）；無中文版時用英文版。
+  const written = writtenInputs ?? {}
+  const writtenFormatPart: Partial<WrittenKeyResult> =
+    q.format === 'drawing' && (q.drawing || q.drawingEn)
+      ? {
+          drawing: q.drawing,
+          drawingEn: q.drawingEn,
+          writtenFormatResult: gradeDrawing((q.drawing ?? q.drawingEn)!),
+        }
+      : q.format === 'stimulus' && (q.stimulus || q.stimulusEn)
+        ? {
+            stimulus: q.stimulus,
+            stimulusEn: q.stimulusEn,
+            writtenFormatResult: gradeStimulus((q.stimulus ?? q.stimulusEn)!, written),
+          }
+        : q.format === 'code' && (q.code || q.codeEn)
+          ? {
+              code: q.code,
+              codeEn: q.codeEn,
+              writtenFormatResult: gradeCode((q.code ?? q.codeEn)!, written),
+            }
+          : q.format === 'staff_notation' && (q.staffNotation || q.staffNotationEn)
+            ? {
+                staffNotation: q.staffNotation,
+                staffNotationEn: q.staffNotationEn,
+                writtenFormatResult: gradeStaffNotation(
+                  (q.staffNotation ?? q.staffNotationEn)!,
+                  written,
+                ),
+              }
+            : {}
   if (q.type === 'long') {
     return {
       referenceAnswer: q.referenceAnswer,
@@ -401,6 +499,7 @@ export function writtenKey(
       explanationEn: q.explanationEn,
       ...tablePart,
       ...interactivePart,
+      ...writtenFormatPart,
     }
   }
   return {
@@ -410,6 +509,7 @@ export function writtenKey(
     explanationEn: q.explanationEn,
     ...tablePart,
     ...interactivePart,
+    ...writtenFormatPart,
   }
 }
 

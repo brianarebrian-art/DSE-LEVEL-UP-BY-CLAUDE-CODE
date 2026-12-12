@@ -23,6 +23,10 @@ import type {
 AnyQuestion,
 Difficulty,
 ClozeSpec,
+CodeSpec,
+DrawingSpec,
+StaffNotationSpec,
+StimulusSpec,
 LongQuestion,
 MatchingSpec,
 MCQuestion,
@@ -226,6 +230,10 @@ tableEn?: TableSpec
 matchingEn?: MatchingSpec
 clozeEn?: ClozeSpec
 trueFalseEn?: TrueFalseSpec
+drawingEn?: DrawingSpec
+stimulusEn?: StimulusSpec
+codeEn?: CodeSpec
+staffNotationEn?: StaffNotationSpec
 topicEn?: string
 frameworkEn?: string
 stepsEn?: string[]
@@ -276,6 +284,24 @@ const trueFalse = (d.format === 'true_false' && d.trueFalse && typeof d.trueFals
 ? (d.trueFalse as TrueFalseSpec)
 : undefined)
 const trueFalseEn = (d.trueFalseEn && typeof d.trueFalseEn === 'object'? (d.trueFalseEn as TrueFalseSpec): undefined)
+// 繪圖／材料／程式碼／五線譜子格式：只喺 format 對應時先抄入池
+// （allowlist），答案鍵留喺 server 物件，學生 payload 經 toPublic* 剔除。
+const drawing = (d.format === 'drawing' && d.drawing && typeof d.drawing === 'object'
+? (d.drawing as DrawingSpec)
+: undefined)
+const drawingEn = (d.drawingEn && typeof d.drawingEn === 'object'? (d.drawingEn as DrawingSpec): undefined)
+const stimulus = (d.format === 'stimulus' && d.stimulus && typeof d.stimulus === 'object'
+? (d.stimulus as StimulusSpec)
+: undefined)
+const stimulusEn = (d.stimulusEn && typeof d.stimulusEn === 'object'? (d.stimulusEn as StimulusSpec): undefined)
+const code = (d.format === 'code' && d.code && typeof d.code === 'object'
+? (d.code as CodeSpec)
+: undefined)
+const codeEn = (d.codeEn && typeof d.codeEn === 'object'? (d.codeEn as CodeSpec): undefined)
+const staffNotation = (d.format === 'staff_notation' && d.staffNotation && typeof d.staffNotation === 'object'
+? (d.staffNotation as StaffNotationSpec)
+: undefined)
+const staffNotationEn = (d.staffNotationEn && typeof d.staffNotationEn === 'object'? (d.staffNotationEn as StaffNotationSpec): undefined)
 
 const shared = {
 id: baseId,
@@ -325,7 +351,7 @@ expected_seconds: num(d.expected_seconds),
 question = q
 } else {
 const ref = referenceAnswer?? markingScheme?? (explanation || undefined)
-if (!ref &&!table &&!matching &&!cloze &&!trueFalse) return null
+if (!ref &&!table &&!matching &&!cloze &&!trueFalse &&!drawing &&!stimulus &&!code &&!staffNotation) return null
 const writtenShared = {
 ...shared,
 referenceAnswer: ref?? '',
@@ -339,6 +365,14 @@ cloze,
 clozeEn,
 trueFalse,
 trueFalseEn,
+drawing,
+drawingEn,
+stimulus,
+stimulusEn,
+code,
+codeEn,
+staffNotation,
+staffNotationEn,
 }
 if (type === 'long') {
 const q: LongQuestion = {
@@ -376,6 +410,10 @@ tableEn: table,
 matchingEn: matching,
 clozeEn: cloze,
 trueFalseEn: trueFalse,
+drawingEn: drawing,
+stimulusEn: stimulus,
+codeEn: code,
+staffNotationEn: staffNotation,
 topicEn: topicEn?? topicZh,
 frameworkEn: frameworkEn?? frameworkZh,
 stepsEn: steps,
@@ -421,6 +459,10 @@ q.tableEn??= f.tableEn
 q.matchingEn??= f.matchingEn
 q.clozeEn??= f.clozeEn
 q.trueFalseEn??= f.trueFalseEn
+q.drawingEn??= f.drawingEn
+q.stimulusEn??= f.stimulusEn
+q.codeEn??= f.codeEn
+q.staffNotationEn??= f.staffNotationEn
 }
 out.push(q)
 } else if (zh) {
@@ -445,6 +487,10 @@ q.tableEn??= f.tableEn
 q.matchingEn??= f.matchingEn
 q.clozeEn??= f.clozeEn
 q.trueFalseEn??= f.trueFalseEn
+q.drawingEn??= f.drawingEn
+q.stimulusEn??= f.stimulusEn
+q.codeEn??= f.codeEn
+q.staffNotationEn??= f.staffNotationEn
 }
 out.push(q)
 }

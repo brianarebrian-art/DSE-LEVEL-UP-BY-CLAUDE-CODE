@@ -17,6 +17,12 @@ import InteractiveQuestionInput, {
   isRenderableMatching,
   isRenderableTrueFalse,
 } from '@/components/InteractiveQuestionInput'
+import WrittenFormatInput, {
+  isRenderableCode,
+  isRenderableDrawing,
+  isRenderableStaffNotation,
+  isRenderableStimulus,
+} from '@/components/WrittenFormatInput'
 import type { WrittenKeyResult } from '@/lib/practice/publicQuestion'
 
 // 長題目 — multi-line structured working with optional live KaTeX preview. Same HONESTY
@@ -71,6 +77,27 @@ export default function LongQuestionCard({
     (interactiveFormat === 'cloze' && isRenderableCloze(clozeSpec)) ||
     (interactiveFormat === 'true_false' && isRenderableTrueFalse(trueFalseSpec))
   const hasInteractiveInput = Object.values(interactiveValues).some((v) => v.trim().length > 0)
+  // 繪圖／材料／程式碼／五線譜：逐項輸入，server 判分（drawing 自評）；
+  // 結構唔啱 fallback 純文字自評。
+  const [writtenValues, setWrittenValues] = useState<Record<string, string>>({})
+  const writtenFormat =
+    q.format === 'drawing' ||
+    q.format === 'stimulus' ||
+    q.format === 'code' ||
+    q.format === 'staff_notation'
+      ? q.format
+      : undefined
+  const drawingSpec = writtenFormat === 'drawing' ? (en && q.drawingEn ? q.drawingEn : q.drawing) : undefined
+  const stimulusSpec = writtenFormat === 'stimulus' ? (en && q.stimulusEn ? q.stimulusEn : q.stimulus) : undefined
+  const codeSpec = writtenFormat === 'code' ? (en && q.codeEn ? q.codeEn : q.code) : undefined
+  const staffSpec =
+    writtenFormat === 'staff_notation' ? (en && q.staffNotationEn ? q.staffNotationEn : q.staffNotation) : undefined
+  const isWrittenFormat =
+    (writtenFormat === 'drawing' && isRenderableDrawing(drawingSpec)) ||
+    (writtenFormat === 'stimulus' && isRenderableStimulus(stimulusSpec)) ||
+    (writtenFormat === 'code' && isRenderableCode(codeSpec)) ||
+    (writtenFormat === 'staff_notation' && isRenderableStaffNotation(staffSpec))
+  const hasWrittenInput = Object.values(writtenValues).some((v) => v.trim().length > 0)
  const [submitted, setSubmitted] = useState(false)
  const [level, setLevel] = useState<Level | null>(null)
   const [showAnswer, setShowAnswer] = useState(true)
@@ -126,6 +153,42 @@ export default function LongQuestionCard({
  <MathText>{practiceText(q.subject, q.content, q.contentEn, locale)}</MathText>
  </div>
 
+      {isWrittenFormat && writtenFormat ? (
+        <div className="mb-3">
+          {submitted && key?.writtenFormatResult ? (
+            <div className="text-xs text-ink-muted mb-1">
+              {writtenFormat === 'drawing'
+                ? en
+                  ? 'Self-mark against the reference points below (no AI image marking).'
+                  : '對照下面參考要點逐項自評（並非 AI 判圖）。'
+                : en
+                  ? `Items: ${key.writtenFormatResult.awardedMarks} / ${key.writtenFormatResult.totalMarks} marks${key.writtenFormatResult.selfMarkMarks ? ` (${key.writtenFormatResult.selfMarkMarks} to self-check)` : ''}`
+                  : `逐項：${key.writtenFormatResult.awardedMarks} / ${key.writtenFormatResult.totalMarks} 分${key.writtenFormatResult.selfMarkMarks ? `（另有 ${key.writtenFormatResult.selfMarkMarks} 分自己對）` : ''}`}
+            </div>
+          ) : null}
+          {/* 同一實例跨提交保留，繪圖畫布唔會因提交而洗走；提交後先換入
+              含答案鍵／參考要點嘅完整規格並停用輸入。 */}
+          <WrittenFormatInput
+            format={writtenFormat}
+            drawing={submitted && key ? (en && key.drawingEn ? key.drawingEn : key.drawing ?? drawingSpec) : drawingSpec}
+            stimulus={submitted && key ? (en && key.stimulusEn ? key.stimulusEn : key.stimulus ?? stimulusSpec) : stimulusSpec}
+            code={submitted && key ? (en && key.codeEn ? key.codeEn : key.code ?? codeSpec) : codeSpec}
+            staffNotation={
+              submitted && key
+                ? en && key.staffNotationEn
+                  ? key.staffNotationEn
+                  : key.staffNotation ?? staffSpec
+                : staffSpec
+            }
+            en={en}
+            values={writtenValues}
+            onChange={(k, v) => setWrittenValues((prev) => ({ ...prev, [k]: v }))}
+            disabled={submitted}
+            result={submitted ? key?.writtenFormatResult : undefined}
+          />
+        </div>
+      ) : null}
+
       {!submitted ? (
         <>
           {/* 分步提示擺喺輸入框【之上】：學生卡住嗰陣係落筆之前，唔係寫完之後。
@@ -175,8 +238,8 @@ export default function LongQuestionCard({
  )}
  <button
             onClick={() => {
-              if ((!value.trim() && !hasTableInput && !hasInteractiveInput) || opening) return
-              if (key) {
+              if ((!value.trim() && !hasTableInput && !hasInteractiveInput && !hasWrittenInput) || opening) return
+              if (key && !isWrittenFormat) {
                 setSubmitted(true)
                 return
               }
@@ -188,6 +251,7 @@ export default function LongQuestionCard({
                   value,
                   isTable ? tableValues : undefined,
                   isInteractive ? interactiveValues : undefined,
+                  isWrittenFormat ? writtenValues : undefined,
                 )
                 .then((revealed) => {
                   setKey(revealed)
@@ -200,7 +264,7 @@ export default function LongQuestionCard({
                 })
                 .finally(() => setOpening(false))
             }}
-            disabled={(!value.trim() && !hasTableInput && !hasInteractiveInput) || opening}
+            disabled={(!value.trim() && !hasTableInput && !hasInteractiveInput && !hasWrittenInput) || opening}
             aria-busy={opening}
             className="mt-3 w-full min-h-11 bg-accent-strong hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed text-on-accent font-bold py-3 rounded-xl transition-colors"
           >

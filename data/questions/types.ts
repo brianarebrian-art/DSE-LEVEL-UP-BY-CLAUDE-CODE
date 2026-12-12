@@ -230,6 +230,138 @@ export interface TrueFalseSpec {
   statements: TrueFalseStatement[]
 }
 
+
+// ── 繪圖／材料／程式碼／五線譜（data.format 子格式，2026-12-12 全筆試格式）──
+// 沿表格／互動題模式：唔加新 type，Text/Long 以 format 標示，規格放
+// drawing／stimulus／code／staffNotation（中文版）同 *En（英文版，結構一致、
+// key／marks／數字相同、只譯文字）。判分見 lib/practice/writtenFormatsGrading.ts；
+// 示範見 lib/practice/writtenFormatsFixture.ts。
+//
+// ⚠️ 答案鍵紅線：drawing.checklist（參考要點）、stimulus/staffNotation 子題
+// correct／accept／answer_text、code blanks／expectedOutput 嘅 accept／
+// answer_text 全部只可以留喺 server／題庫，【唔可以】入學生 payload。
+// 俾學生前必須經 writtenFormatsGrading.ts 嘅 toPublic* 以 allowlist 重建剔除。
+//
+// 誠實申報：drawing 唔做 AI 判圖，提交後顯示參考要點清單俾學生逐項自評；
+// code 唔執行任何程式碼（唔喺 server、唔喺瀏覽器 eval），只逐行填空＋
+// 預期輸出判分；staff_notation 無音頻，唔係聆聽練習。
+
+/** 繪圖／標示題：畫布作答，提交後對照參考要點逐項自評（唔扮 AI 判圖）。 */
+export interface DrawingSpec {
+  title?: string
+  /** 畫圖指示（例如要標示邊啲部分）；唔可以寫埋參考要點答案。 */
+  prompt?: string
+  canvas?: {
+    /** 邏輯闊高（viewBox 比例），缺省 640×420；手機按闊度縮放唔橫捲。 */
+    width?: number
+    height?: number
+    background?: 'blank' | 'grid' | 'axes'
+  }
+  /**
+   * ⚠️ 答案鍵：參考要點清單，提交後先顯示，學生逐項剔選自評俾分。
+   * 學生版（toPublicDrawing）成個剔除，只留 totalMarks 俾學生知總分。
+   */
+  checklist?: { key: string; text: string; marks?: number }[]
+  /** 學生版衍生：要點總分（toPublicDrawing 計算，入庫唔使寫）。 */
+  totalMarks?: number
+}
+
+/** 材料題子題（MC 或短答）。correct／accept／answer_text 係答案鍵。 */
+export interface StimulusSubQuestion {
+  key: string
+  text: string
+  kind: 'mc' | 'short'
+  /** MC 選項（學生版次序由 server 洗牌，判分用文字比對）。 */
+  options?: string[]
+  /** ⚠️ 答案鍵：MC 正確選項文字。唔可以入學生 payload。 */
+  correct?: string
+  /** ⚠️ 答案鍵：短答可接受寫法（正規化後逐一比；唔中交自評唔判錯）。 */
+  accept?: string[]
+  /** ⚠️ 答案鍵：參考答案（列印答案卷顯示；accept 缺省時作判分依據）。 */
+  answer_text?: string
+  marks?: number
+}
+
+/**
+ * 材料題刺激材料。圖表／地圖以結構化數據描述、前端原創 SVG 繪製
+ * （唔接受任意 SVG 字串，防注入；唔抄考評局材料）。image 只接受站內路徑
+ * 或 https 連結（原創／生成圖），alt 必填俾無障礙同列印說明。
+ */
+export interface StimulusMaterial {
+  kind: 'chart' | 'map' | 'image'
+  title?: string
+  caption?: string
+  /** 無障礙文字說明（必填）。 */
+  alt: string
+  chart?: {
+    type: 'bar' | 'line'
+    labels: string[]
+    values: number[]
+    unit?: string
+    seriesLabel?: string
+  }
+  map?: {
+    /** x／y 係 0–100 相對座標；kind 決定標記形狀。 */
+    features: { label: string; x: number; y: number; kind?: 'point' | 'area' | 'line' }[]
+    /** 簡化邊界多邊形（0–100 相對座標點列），原創示意地圖用。 */
+    outline?: { x: number; y: number }[]
+  }
+  image?: { src: string }
+}
+
+export interface StimulusSpec {
+  title?: string
+  stimulus: StimulusMaterial
+  subQuestions: StimulusSubQuestion[]
+}
+
+/** 程式碼逐行填空一格。accept／answer_text 係答案鍵。 */
+export interface CodeBlank {
+  key: string
+  /** 呢格對應 starterCode 第幾行（1 起計，顯示提示用）。 */
+  line?: number
+  prompt?: string
+  /** ⚠️ 答案鍵：可接受寫法（正規化：NFKC、摺空格、細階、去尾分號）。 */
+  accept?: string[]
+  /** ⚠️ 答案鍵：參考寫法（列印答案卷顯示；accept 缺省時作判分依據）。 */
+  answer_text?: string
+  marks?: number
+}
+
+/**
+ * ICT pseudocode／程式碼題。安全申報：唔執行學生或題目程式碼——
+ * server 同瀏覽器都唔 eval；判分只係逐行填空＋預期輸出文字比對，
+ * 唔驗證程式真係行得通，題目設計要令填空位有封閉式答案。
+ */
+export interface CodeSpec {
+  title?: string
+  language: 'pseudocode' | 'python' | 'javascript'
+  /** 已俾嘅程式碼骨架，填空位以 ____ 或註解標示。 */
+  starterCode: string
+  blanks: CodeBlank[]
+  /** ⚠️ 答案鍵：預期輸出（學生版剔除 accept／answer_text，只留 marks）。 */
+  expectedOutput?: { accept?: string[]; answer_text?: string; marks?: number }
+}
+
+/** 五線譜一個音符。pitch 形如 'C4'／'F#5'／'Bb3'；原創樂譜，唔抄指定曲目。 */
+export interface StaffNote {
+  pitch: string
+  duration: 'whole' | 'half' | 'quarter' | 'eighth'
+}
+
+/**
+ * 五線譜題：原創樂譜以結構化音符描述、前端 SVG 繪譜。
+ * 無音頻，唔係聆聽練習（介面同列印都要標明）。
+ */
+export interface StaffNotationSpec {
+  title?: string
+  clef: 'treble' | 'bass'
+  keySignature?: string
+  timeSignature?: string
+  notes: StaffNote[]
+  subQuestions: StimulusSubQuestion[]
+}
+
 // ── Short free-text answer ────────────────────────────────────────────────────
 // A few words to one line (a formula, a value, a definition). NEVER auto-graded:
 // after submit we reveal the reference answer and the student self-marks. See the
@@ -272,6 +404,17 @@ export interface TextQuestion {
   clozeEn?: ClozeSpec
   trueFalse?: TrueFalseSpec
   trueFalseEn?: TrueFalseSpec
+  /** 繪圖／材料／程式碼／五線譜子格式規格（format 為 'drawing'／
+   *  'stimulus'／'code'／'staff_notation' 時載有；答案鍵俾學生前必須經
+   *  writtenFormatsGrading.ts 嘅 toPublic* 剔除，唔可以原樣入學生 payload）。 */
+  drawing?: DrawingSpec
+  drawingEn?: DrawingSpec
+  stimulus?: StimulusSpec
+  stimulusEn?: StimulusSpec
+  code?: CodeSpec
+  codeEn?: CodeSpec
+  staffNotation?: StaffNotationSpec
+  staffNotationEn?: StaffNotationSpec
   knowledge_tags?: string[]
   difficulty_level?: number
   question_subtype?: 'calculation' | 'concept' | 'scenario'
@@ -325,6 +468,17 @@ export interface LongQuestion {
   clozeEn?: ClozeSpec
   trueFalse?: TrueFalseSpec
   trueFalseEn?: TrueFalseSpec
+  /** 繪圖／材料／程式碼／五線譜子格式規格（format 為 'drawing'／
+   *  'stimulus'／'code'／'staff_notation' 時載有；答案鍵俾學生前必須經
+   *  writtenFormatsGrading.ts 嘅 toPublic* 剔除，唔可以原樣入學生 payload）。 */
+  drawing?: DrawingSpec
+  drawingEn?: DrawingSpec
+  stimulus?: StimulusSpec
+  stimulusEn?: StimulusSpec
+  code?: CodeSpec
+  codeEn?: CodeSpec
+  staffNotation?: StaffNotationSpec
+  staffNotationEn?: StaffNotationSpec
   knowledge_tags?: string[]
   difficulty_level?: number
   question_subtype?: 'calculation' | 'concept' | 'scenario'

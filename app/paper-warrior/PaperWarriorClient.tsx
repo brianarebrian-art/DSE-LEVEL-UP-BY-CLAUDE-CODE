@@ -22,7 +22,21 @@ import PrintInteractive, {
   isRenderableMatching,
   isRenderableTrueFalse,
 } from '@/components/PrintInteractive'
-import type { ClozeSpec, MatchingSpec, TrueFalseSpec } from '@/data/questions/types'
+import PrintWrittenFormat, {
+  isRenderableCode,
+  isRenderableDrawing,
+  isRenderableStaffNotation,
+  isRenderableStimulus,
+} from '@/components/PrintWrittenFormat'
+import type {
+  ClozeSpec,
+  CodeSpec,
+  DrawingSpec,
+  MatchingSpec,
+  StaffNotationSpec,
+  StimulusSpec,
+  TrueFalseSpec,
+} from '@/data/questions/types'
 import {
   answerSheetUrl,
   newSeed,
@@ -641,6 +655,31 @@ export default function PaperWarriorClient() {
                             en={pen}
                           />
                         </div>
+                      ) : (q.format === 'drawing' &&
+                          isRenderableDrawing(pen && q.drawingEn ? q.drawingEn : q.drawing)) ||
+                        (q.format === 'stimulus' &&
+                          isRenderableStimulus(pen && q.stimulusEn ? q.stimulusEn : q.stimulus)) ||
+                        (q.format === 'code' &&
+                          isRenderableCode(pen && q.codeEn ? q.codeEn : q.code)) ||
+                        (q.format === 'staff_notation' &&
+                          isRenderableStaffNotation(
+                            pen && q.staffNotationEn ? q.staffNotationEn : q.staffNotation,
+                          )) ? (
+                        <div className="mt-3">
+                          <PrintWrittenFormat
+                            format={q.format as 'drawing' | 'stimulus' | 'code' | 'staff_notation'}
+                            drawing={(pen && q.drawingEn ? q.drawingEn : q.drawing) as DrawingSpec | undefined}
+                            stimulus={(pen && q.stimulusEn ? q.stimulusEn : q.stimulus) as StimulusSpec | undefined}
+                            code={(pen && q.codeEn ? q.codeEn : q.code) as CodeSpec | undefined}
+                            staffNotation={
+                              (pen && q.staffNotationEn ? q.staffNotationEn : q.staffNotation) as
+                                | StaffNotationSpec
+                                | undefined
+                            }
+                            mode="blank"
+                            en={pen}
+                          />
+                        </div>
                       ) : (
                         <div
                           className="exam-ruled paper-write-space mt-3"
@@ -795,6 +834,32 @@ export default function PaperWarriorClient() {
                               trueFalse={
                                 (pen && q.trueFalseEn ? q.trueFalseEn : q.trueFalse) as
                                   | TrueFalseSpec
+                                  | undefined
+                              }
+                              mode="answer"
+                              en={pen}
+                            />
+                          </div>
+                        )}
+                        {((q.format === 'drawing' &&
+                          isRenderableDrawing(pen && q.drawingEn ? q.drawingEn : q.drawing)) ||
+                          (q.format === 'stimulus' &&
+                            isRenderableStimulus(pen && q.stimulusEn ? q.stimulusEn : q.stimulus)) ||
+                          (q.format === 'code' &&
+                            isRenderableCode(pen && q.codeEn ? q.codeEn : q.code)) ||
+                          (q.format === 'staff_notation' &&
+                            isRenderableStaffNotation(
+                              pen && q.staffNotationEn ? q.staffNotationEn : q.staffNotation,
+                            ))) && (
+                          <div className="mt-2">
+                            <PrintWrittenFormat
+                              format={q.format as 'drawing' | 'stimulus' | 'code' | 'staff_notation'}
+                              drawing={(pen && q.drawingEn ? q.drawingEn : q.drawing) as DrawingSpec | undefined}
+                              stimulus={(pen && q.stimulusEn ? q.stimulusEn : q.stimulus) as StimulusSpec | undefined}
+                              code={(pen && q.codeEn ? q.codeEn : q.code) as CodeSpec | undefined}
+                              staffNotation={
+                                (pen && q.staffNotationEn ? q.staffNotationEn : q.staffNotation) as
+                                  | StaffNotationSpec
                                   | undefined
                               }
                               mode="answer"
