@@ -118,7 +118,7 @@ export default function SubjectsView() {
         {/* 題數載入唔到就唔顯示，唔用「題數未確認」佔位扮數據。 */}
         {/* 階段 7：生成插圖（public/illustrations/subjects/），裝飾用，科目名載義 */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" className="-mx-5 mb-4 h-28 w-[calc(100%+2.5rem)] max-w-none object-cover transition-transform duration-200 group-hover:scale-[1.02]" />
+        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" className="-mx-5 mb-4 h-28 w-[calc(100%+2.5rem)] max-w-none bg-surface-sunken object-cover transition-transform duration-200 group-hover:scale-[1.02]" />
  <h2 className="text-xl font-semibold mb-1 text-ink tracking-tight">
  <Link
             href={`/subjects/${s.id}`}
@@ -136,11 +136,16 @@ export default function SubjectsView() {
           </p>
         )}
         {/* 2026-09-30（改進循環 2）：唔逐項口試／實作；數字跟即時公開題庫。 */}
-        {inventory !== null && (
+        {inventory !== null ? (
         <div className="text-[11px] text-ink-muted mb-3 tabular-nums">
           {en
             ? `${inventory!.total} questions · ${mc} MC · ${written} written (self-marked) · some assessment components are not offered here`
             : `共 ${inventory!.total} 題 · MC ${mc} 條 · 書寫（自評）${written} 條 · 部分考核形式未於本站提供`}
+        </div>
+        ) : (
+        <div aria-hidden className="mb-3 space-y-1.5">
+          <div className="h-3 w-3/4 animate-pulse rounded bg-surface-sunken" />
+          <div className="h-3 w-1/2 animate-pulse rounded bg-surface-sunken" />
         </div>
         )}
  <div className="mt-auto flex items-center justify-between gap-3">

@@ -56,11 +56,46 @@ function renderMathText(text: string): string {
     const lines = text.split('\n')
     const isRow = (l: string) => /^\s*\|.*\|\s*$/.test(l)
     const isSep = (l: string) => /^\s*\|[\s:|-]+\|\s*$/.test(l) && l.includes('-')
+    // 無邊框 pipe 表（題庫常見：「時期 | 價格 | 數量」連續多行、無分隔行）：
+    // 連續 ≥2 行、每行 ≥1 個 |、欄數一致先當表，單行絕對值唔誤判。
+    const pipeCells = (l: string) =>
+      l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
+    const isPipeRow = (l: string) => l.includes('|') && pipeCells(l).length >= 2 && pipeCells(l).every((c) => c.length > 0)
     let html = ''
     let i = 0
     let foundTable = false
     while (i < lines.length) {
-      if (isRow(lines[i]) && i + 1 < lines.length && isSep(lines[i + 1])) {
+      if (
+        isPipeRow(lines[i]) &&
+        i + 1 < lines.length &&
+        isPipeRow(lines[i + 1]) &&
+        !isSep(lines[i + 1]) &&
+        pipeCells(lines[i]).length === pipeCells(lines[i + 1]).length &&
+        !isRow(lines[i])
+      ) {
+        foundTable = true
+        const cols = pipeCells(lines[i]).length
+        const rows: string[][] = []
+        while (i < lines.length && isPipeRow(lines[i]) && pipeCells(lines[i]).length === cols) {
+          rows.push(pipeCells(lines[i]))
+          i++
+        }
+        const [head, ...body] = rows
+        html +=
+          '<span class="my-2 block overflow-x-auto"><table class="w-full border-collapse text-sm">' +
+          '<thead><tr>' +
+          head.map((c) => `<th scope="col" class="border border-line px-2 py-1 text-left font-medium">${renderMathText(c)}</th>`).join('') +
+          '</tr></thead><tbody>' +
+          body
+            .map(
+              (r) =>
+                '<tr>' +
+                r.map((c) => `<td class="border border-line px-2 py-1">${renderMathText(c)}</td>`).join('') +
+                '</tr>',
+            )
+            .join('') +
+          '</tbody></table></span>'
+      } else if (isRow(lines[i]) && i + 1 < lines.length && isSep(lines[i + 1])) {
         foundTable = true
         const cells = (l: string) =>
           l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())

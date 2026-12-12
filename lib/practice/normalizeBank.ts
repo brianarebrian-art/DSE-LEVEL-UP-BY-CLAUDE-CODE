@@ -85,13 +85,36 @@ if (options.length!== 4) return options
 const letters: string[] = []
 const stripped: string[] = []
 for (const o of options) {
-    const m = o.match(/^\s*([A-Da-d])\s*[.)、:：]\s*([\s\S]+)$/) ?? o.match(/^\s*([A-D])\s+(?=[A-Z\u4e00-\u9fff])([\s\S]+)$/)
+    const m = o.match(/^\s*([A-Da-dＡ-Ｄ])\s*[.)、:：]\s*([\s\S]+)$/) ?? o.match(/^\s*([A-DＡ-Ｄ])\s+(?=[\S])([\s\S]+)$/)
 if (!m) return options
-letters.push(m[1].toUpperCase())
+letters.push(m[1].toUpperCase().replace(/[Ａ-Ｄ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)))
 stripped.push(m[2].trim())
 }
 if (new Set(letters).size!== 4) return options
 return stripped
+}
+
+/**
+* 題幹尾嵌 A–D 選項原文（公民科常見）：按鈕會洗牌，字母對唔上會混淆學生。
+* 只喺尾四行恰係 A/B/C/D 次序、且文字同選項集合吻合先剔走，唔郁正常題幹。
+*/
+export function stripEmbeddedOptions(content: string, options: string[]): string {
+const lines = content.split('\n')
+const idx: number[] = []
+for (let i = lines.length - 1; i >= 0 && idx.length < 4; i--) {
+if (lines[i].trim()) idx.unshift(i)
+}
+if (idx.length < 4) return content
+const texts: string[] = []
+for (let k = 0; k < 4; k++) {
+const m = lines[idx[k]].match(/^\s*([A-D])\s*[.)、:：]\s*([\s\S]+)$/)
+if (!m || m[1] !== 'ABCD'[k]) return content
+texts.push(m[2].trim())
+}
+const norm = (t: string) => t.replace(/\s+/g, '')
+const optSet = new Set(options.map(norm))
+if (!texts.every((t) => optSet.has(norm(t)))) return content
+return lines.slice(0, idx[0]).join('\n').trimEnd()
 }
 
 /** 比對用正規化：去標點空白、統一大小寫。 */
@@ -257,6 +280,12 @@ const correctIndex = correctIndexOf(d, options)
 if (correctIndex === null) return null
 const q: MCQuestion = {
 ...shared,
+content: stripEmbeddedOptions(content, options),
+contentEn: (() => {
+const enOpts = strArray(d.optionsEn)
+const enContent = str(d.contentEn)
+return enContent && enOpts ? stripEmbeddedOptions(enContent, stripOptionPrefixes(enOpts)) : enContent
+})(),
 type: 'mc',
 options,
 optionsEn: (() => {
@@ -310,7 +339,7 @@ question,
 isEn,
 baseId,
 enFields: {
-contentEn: content,
+contentEn: question.type === 'mc' ? question.content : content,
 optionsEn: question.type === 'mc'? question.options: undefined,
 explanationEn: explanation || undefined,
 referenceAnswerEn: referenceAnswer,

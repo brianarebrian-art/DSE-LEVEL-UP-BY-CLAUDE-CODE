@@ -297,6 +297,10 @@ export default function PracticeSession({
   const [wishOpen, setWishOpen] = useState(false)
   const [startTime, setStartTime] = useState(() => Date.now())
  const [current, setCurrent] = useState(0)
+  // 換題捲回頂：長解析撳下一題後唔好停喺頁底成版空白。
+  useEffect(() => {
+    if (current > 0) window.scrollTo({ top: 0 })
+  }, [current])
  const [answers, setAnswers] = useState<AnswerState[]>([])
   // v3.0 F1「多裝置續做」: an unfinished run for this exact subject/topic/mode — from this
   // device, or pulled from another one via the synced snapshot. Offered as a card the
@@ -1063,13 +1067,13 @@ export default function PracticeSession({
  <Link
               href="/subjects"
               aria-label={tr('返回科目選擇', 'Back to subject list')}
-              className="-ml-2 inline-flex items-center gap-0.5 min-h-12 pl-1 pr-2 rounded-lg text-ink-muted hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+              className="-ml-2 inline-flex shrink-0 items-center gap-0.5 min-h-12 pl-1 pr-2 rounded-lg text-ink-muted hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
  <ChevronLeft size={16} aria-hidden />
- <span className="text-xs">{tr('返回', 'Back')}</span>
+ <span className="whitespace-nowrap text-xs">{tr('返回', 'Back')}</span>
  </Link>
             {subjectMeta && (
-              <span className="min-w-0 truncate text-ink-soft font-medium max-w-[42%] sm:max-w-[14rem]">
+              <span className="min-w-0 flex-1 truncate text-ink-soft font-medium">
                 {tr(subjectMeta.name, subjectMeta.nameEn)}
               </span>
             )}

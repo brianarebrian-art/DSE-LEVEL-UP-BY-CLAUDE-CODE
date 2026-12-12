@@ -176,7 +176,7 @@ export function pickContinueTarget(
     return {
       kind: 'resume',
       subjectId: session.subjectId,
-      href: practiceHref(session.subjectId, session.topicFilter ?? null, session.mode),
+      href: `${practiceHref(session.subjectId, session.topicFilter ?? null, session.mode)}&resume=1`,
       done: session.current,
       total: session.questionIds.length,
     }

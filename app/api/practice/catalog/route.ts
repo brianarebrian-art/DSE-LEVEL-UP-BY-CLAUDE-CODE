@@ -55,6 +55,7 @@ export async function GET(request: Request) {
   const topicParam = url.searchParams.get('topic')
   const sizeParam = url.searchParams.get('size')
   const excludeParam = url.searchParams.get('exclude')
+  const idsParam = url.searchParams.get('ids')
 
   if (!SUBJECT_ID.test(subjectId)) {
     return NextResponse.json({ error: 'invalid_subject' }, { status: 400 })
@@ -106,26 +107,35 @@ export async function GET(request: Request) {
   // Rotate pool salt per request batch while keeping option shuffle stable per (studentSeed, questionId)
   const poolSeed = `${studentSeed}:${subjectId}:${kind}:${topicFilter ?? '*'}:${Math.floor(Date.now() / 60_000)}`
 
-  const questions =
+  // 續做上一節：學生已見過嗰節題目，按 id 原序攞返（仍行 allowlist 投影、
+  // 限流照舊）。冇 ids 就照舊隨機抽池，唔俾用 ids 掃全庫（上限 25）。
+  const wantedIds = idsParam
+    ? idsParam.split(',').map((x) => x.trim()).filter((x) => x && x.length <= 120).slice(0, MAX_CATALOG_SLICE)
+    : []
+  const resolvedQuestions =
     kind === 'written'
-      ? selectAntiCheatSlice(await loadWrittenBank(subjectId), {
-          seed: poolSeed,
-          limit,
-          topicFilter,
-          excludeIds,
-        }).map(toPublicWritten)
-      : selectAntiCheatSlice(await loadMcBank(subjectId), {
-          seed: poolSeed,
-          limit,
-          topicFilter,
-          excludeIds,
-        }).map((q) => toPublicMcSeeded(q, studentSeed))
+      ? wantedIds.length > 0
+        ? pickByIds(await loadWrittenBank(subjectId), wantedIds).map(toPublicWritten)
+        : selectAntiCheatSlice(await loadWrittenBank(subjectId), {
+            seed: poolSeed,
+            limit,
+            topicFilter,
+            excludeIds,
+          }).map(toPublicWritten)
+      : wantedIds.length > 0
+        ? pickByIds(await loadMcBank(subjectId), wantedIds).map((q) => toPublicMcSeeded(q, studentSeed))
+        : selectAntiCheatSlice(await loadMcBank(subjectId), {
+            seed: poolSeed,
+            limit,
+            topicFilter,
+            excludeIds,
+          }).map((q) => toPublicMcSeeded(q, studentSeed))
 
-  if (questions.length === 0) {
+  if (resolvedQuestions.length === 0) {
     return NextResponse.json({ error: 'empty_bank' }, { status: 404 })
   }
 
-  const body = { subjectId, kind, questions }
+  const body = { subjectId, kind, questions: resolvedQuestions }
   const leaks = assertNoAnswerLeak(body)
   if (leaks.length) {
     return NextResponse.json({ error: 'answer_leak_guard' }, { status: 500 })
@@ -143,4 +153,9 @@ export async function GET(request: Request) {
     })
   }
   return response
+}
+
+function pickByIds<T extends { id: string }>(bank: T[], ids: string[]): T[] {
+  const byId = new Map(bank.map((q) => [q.id, q]))
+  return ids.map((id) => byId.get(id)).filter((q): q is T => Boolean(q))
 }

@@ -371,12 +371,11 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             const written = topic.writtenCount ?? 0
             const writtenOnly = mc === 0 && written > 0
  return (
+ <div key={topic.id} className="group flex min-h-12 items-center justify-between gap-3 px-1 py-3 transition-colors hover:bg-surface-sunken">
  <Link
-              key={topic.id}
               href={comingSoon ? `/subjects/${meta.id}` : `/practice?subject=${meta.id}&topic=${topic.id}${writtenOnly ? '&mode=long' : ''}`}
-              className="group flex min-h-12 items-center justify-between gap-4 px-1 py-3 transition-colors hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+              className="flex min-w-0 flex-1 items-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
- <div className="flex items-center gap-4">
  <div>
  <div className="font-medium mb-0.5 text-ink flex items-center gap-2">
  <span>{en ? (topic.en ?? topic.zh) : topic.zh}</span>
@@ -397,8 +396,17 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  <div className="mt-1 text-xs text-ink-soft">{evidenceLine(topicEvidence(tally[topic.id]), en)}</div>
  )}
  </div>
- </div>
  </Link>
+ {!comingSoon && !writtenOnly && written > 0 && (
+ <Link
+ href={`/practice?subject=${meta.id}&topic=${topic.id}&mode=long`}
+ aria-label={en ? `${topic.en ?? topic.zh}: written questions for this topic` : `${topic.zh}：本課題書寫題`}
+ className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-line-strong px-3 text-xs font-medium text-ink-soft hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+ >
+ {en ? `Written ${written}` : `書寫 ${written}`}
+ </Link>
+ )}
+ </div>
  )
  })}
  </div>

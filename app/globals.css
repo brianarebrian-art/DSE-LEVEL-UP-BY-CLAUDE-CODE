@@ -1441,7 +1441,7 @@ html {
   flex-shrink: 0;
   margin-top: 16px;
   padding-top: 8px;
-  padding-right: 56px;
+  padding-right: 0;
   background: var(--color-surface-raised);
   border-top: 1px solid var(--color-line-strong);
 }
@@ -1521,7 +1521,7 @@ body:has(.practice-session) [data-sos-fab] {
   flex-shrink: 0;
   margin-top: auto;
   padding-top: 8px;
-  padding-right: 56px;
+  padding-right: 0;
   background: var(--color-surface-raised);
   border-top: 1px solid var(--color-line);
 }
@@ -1542,11 +1542,12 @@ body:has(.practice-session) [data-sos-fab] {
   width: 100%;
 }
 @media (max-width: 639px) {
-  .practice-next-bar {
-    padding-right: 88px;
-  }
+  /* 真機實測：右墊 88px 令檢查掣得約 85% 闊。改為全闊、成條 bar 抬高
+     避開右下情緒支援掣（熱線掣唔遮、唔移位）。 */
+  .practice-next-bar,
   .practice-check-bar {
-    padding-right: 88px;
+    padding-right: 0;
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 64px);
   }
 }
 /* /practice-revealed-p0 */

@@ -53,6 +53,7 @@ export default function AppShell({
       {/* 2026-10-01（R2-11）：底欄讓位原本加喺 <main>，但頁尾喺 <main> 之後，
           捲到最底頁尾最後一行仍被底欄蓋住（360px 實測）。讓位改由 Footer 負責；
           沉浸式路由冇底欄亦冇頁尾，故 <main> 唔使讓位。 */}
+      <div className="relative">
       <main
         id="main-content"
         className={immersive ? immersiveOffset : `pt-16 ${inset}`}
@@ -64,11 +65,15 @@ export default function AppShell({
             所以全屏模式、動態詳情頁、後台都唔會出。擺喺 <main> 入面係為咗
             食返上面 `inset` 嘅側欄讓位，唔使再算多次。 */}
         <PageNav />
- </main>
+      </main>
       {!immersive && footer}
       {immersive && studentLanguage && (
-        <LanguageToggle compact className="no-print fixed right-3 top-2.5 z-[110]" />
+        <LanguageToggle
+          compact
+          className={`no-print right-3 top-2.5 z-[110] ${pathname?.startsWith('/practice') ? 'absolute' : 'fixed'}`}
+        />
       )}
+      </div>
     </>
   )
 }

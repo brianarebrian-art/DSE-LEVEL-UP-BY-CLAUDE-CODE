@@ -97,7 +97,14 @@ export default function LongPracticeSession({
     // 喺 MC 捉到嗰個「假題庫」bug 係同一類（見 lib/seen.ts 檔頭嘅實測數字）。
     //
     // 隨機性冇減：未見過嗰批照樣洗牌，所以背唔到出題次序。
-    return orderUnseenFirst(pool, getSeen(seenKey), shuffle).slice(0, sessionSize)
+    const picked = orderUnseenFirst(pool, getSeen(seenKey), shuffle).slice(0, sessionSize)
+    // 表格填空題唔可以俾隨機洗走：池入面有 table 題而本節一題都冇，
+    // 就換入一題（財務會計真機實測三節都抽唔到表格題）。
+    if (picked.length > 0 && !picked.some((q) => q.format === 'table')) {
+      const tableQ = pool.find((q) => q.format === 'table' && !picked.includes(q))
+      if (tableQ) picked[picked.length - 1] = tableQ
+    }
+    return picked
   }, [bank, topicFilter, sessionSize, seenKey])
 
   // 記低今次出過邊幾條，下一卷先避得開。
@@ -106,6 +113,10 @@ export default function LongPracticeSession({
   }, [seenKey, questions])
 
   const [idx, setIdx] = useState(0)
+  // 換題捲回頂，唔好停喺上一題解析底留成版空白。
+  useEffect(() => {
+    if (idx > 0) window.scrollTo({ top: 0 })
+  }, [idx])
   const [done, setDone] = useState(false)
   // 已自評但仲未決定要唔要記錯因嘅題目（決策 ③ 嘅溫和邀請）
   const [inviteFor, setInviteFor] = useState<WrittenQuestion | null>(null)

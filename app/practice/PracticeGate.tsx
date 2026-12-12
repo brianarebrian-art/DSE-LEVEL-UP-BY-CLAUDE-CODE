@@ -7,6 +7,7 @@ import { useLocale } from '@/lib/i18n'
 import { useAuthSession } from '@/lib/auth/session'
 import { loadAttempts } from '@/lib/progress'
 import { getSeen } from '@/lib/seen'
+import { isResumable, loadActiveSession } from '@/lib/sessionResume'
 import { getSubject } from '@/data/subjects'
 import { SESSION_SIZE } from '@/lib/entitlements'
 import { isAuthUiEnabled, mayStartGuestPractice } from '@/lib/guestPracticeQuota'
@@ -200,10 +201,22 @@ export default function PracticeGate({
     if (topicFilter) params.set('topic', topicFilter)
     const reqSize = Math.min(25, Math.max(1, sessionSize ?? SESSION_SIZE))
     params.set('size', String(reqSize))
-    // DOCX P3 cooldown: exclude recently attempted questions for this subject when possible
-    const recentIds = getSeen(subjectId).slice(0, 80)
-    if (recentIds.length > 0) {
-      params.set('exclude', recentIds.join(','))
+    // 續做上一節：有未做完嘅節就按 id 攞返嗰節題，唔好隨機抽新池令
+    // PracticeSession 因題目唔喺池而放棄接續、扮重新開始。
+    const saved = !long ? loadActiveSession() : null
+    const resumeIds =
+      saved && (mode === 'normal' || mode === 'weakness') && isResumable(saved, subjectId, topicFilter, mode)
+        ? saved.questionIds.slice(0, 25)
+        : []
+    if (resumeIds.length > 0) {
+      params.set('ids', resumeIds.join(','))
+      params.set('size', String(resumeIds.length))
+    } else {
+      // DOCX P3 cooldown: exclude recently attempted questions for this subject when possible
+      const recentIds = getSeen(subjectId).slice(0, 80)
+      if (recentIds.length > 0) {
+        params.set('exclude', recentIds.join(','))
+      }
     }
     fetch(`/api/practice/catalog?${params.toString()}`)
       .then(async (res) => {
@@ -227,7 +240,7 @@ export default function PracticeGate({
     return () => {
       alive = false
     }
-  }, [subjectId, long, guestBlocked, comingSoon, topicFilter, sessionSize])
+  }, [subjectId, long, guestBlocked, comingSoon, topicFilter, sessionSize, mode])
 
   // Mixed practice follows the saved electives. A session the student opened on
   // one topic is left alone: choosing that topic is an explicit request. If the
