@@ -36,7 +36,7 @@ export const DIMENSIONS: readonly DimensionDef[] = [
     id: 'C', icon: 'practise',
     label: '我明，只係計錯／寫漏',
     labelEn: 'I understood it — I just slipped in the working',
-    short: '運算粗心', shortEn: 'Careless slip',
+    short: '步驟出錯', shortEn: 'Working slip',
   },
 ] as const
 

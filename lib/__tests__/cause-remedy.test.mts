@@ -1,6 +1,6 @@
 // From a chosen error cause to something the student can do (UX loop 10, P1-F, 2026-09-30).
 //
-// Before: after 概念盲區／審題陷阱／運算粗心 the page only said "saved to your reverse
+// Before: after 概念盲區／審題陷阱／步驟出錯 the page only said "saved to your reverse
 // error log". The spaced review (1/3/7/14/30 days, lib/reviewSchedule.ts) and the
 // cause-ordered session (lib/causeMode.ts) both existed, but nothing on the practice
 // or result page pointed to them.

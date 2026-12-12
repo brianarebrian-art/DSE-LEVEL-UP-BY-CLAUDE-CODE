@@ -6,7 +6,7 @@ import { useLocale } from '@/lib/i18n'
 
 // F-DNA: 錯題 DNA 雷達圖 (Victor + Ethan + Kate) — light-first 版（憲章 §3）
 // 純 SVG 三軸雷達，數據 = 最近 30 日逆向錯因日誌（lib/reverseLog，本地）。
-// 三軸沿用全站現有錯因分類（A 概念盲區／B 審題陷阱／C 運算粗心）——
+// 三軸沿用全站現有錯因分類（A 概念盲區／B 審題陷阱／C 步驟出錯）——
 // spec 嘅 MEC「方法錯誤」對應現有 C 軸，唔另起爐灶以免同已記錄數據脫節。
 // 洞察文案：規則式、只描述唔批評、絕不同其他學生比較。載入時由中心展開 800ms
 //（respect prefers-reduced-motion）。
@@ -15,7 +15,7 @@ import { useLocale } from '@/lib/i18n'
 const AXES: { cause: ReverseCause; zh: string; en: string }[] = [
   { cause: 'A', zh: '概念盲區', en: 'Concept blind spot' },
   { cause: 'B', zh: '審題陷阱', en: 'Question traps' },
-  { cause: 'C', zh: '運算粗心', en: 'Careless slips' },
+  { cause: 'C', zh: '步驟出錯', en: 'Working slips' },
 ]
 
 const DAY = 24 * 60 * 60 * 1000
@@ -121,8 +121,8 @@ export default function ErrorRadar() {
         <>
           <svg viewBox="0 0 220 190" className="w-full max-w-[280px] mx-auto h-auto" role="img"
             aria-label={en
-              ? `Radar: concept ${scores.A}%, traps ${scores.B}%, careless ${scores.C}%`
-              : `雷達：概念盲區 ${scores.A}%、審題陷阱 ${scores.B}%、運算粗心 ${scores.C}%`}>
+              ? `Radar: concept ${scores.A}%, traps ${scores.B}%, working slips ${scores.C}%`
+              : `雷達：概念盲區 ${scores.A}%、審題陷阱 ${scores.B}%、步驟出錯 ${scores.C}%`}>
             {/* 背景同心三角 + 軸線 */}
             {[1, 2 / 3, 1 / 3].map((f) => (
               <polygon key={f} points={AXES.map((_, i) => point(i, R * f).join(',')).join(' ')}

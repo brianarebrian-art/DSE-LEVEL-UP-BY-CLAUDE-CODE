@@ -26,7 +26,7 @@ const CAUSE: Record<ReverseCause, { zh: string; en: string; color: string; advic
     adviceEn: 'You most often misread the prompt — circle keywords like “at least / except / not” before answering.',
   },
   C: {
-    zh: '運算粗心', en: 'Careless calculation', color: '#006B65',
+    zh: '步驟出錯', en: 'Working slip', color: '#006B65',
     adviceZh: '你最常「識做但計錯」—— 養成做完即驗算嘅習慣。',
     adviceEn: 'You know the method but slip on arithmetic — build a habit of checking every result.',
   },

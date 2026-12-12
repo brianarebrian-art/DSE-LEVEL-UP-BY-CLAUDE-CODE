@@ -28,7 +28,7 @@ const CAUSE: Record<ReverseCause, { zh: string; en: string; color: string; nextZ
     nextEn: 'Circle words like “at least”, “except” and “not” before answering.',
   },
   C: {
-    zh: '運算粗心', en: 'Careless calculation', color: '#006B65',
+    zh: '步驟出錯', en: 'Working slip', color: '#006B65',
     nextZh: '每算完一步，即時驗算一次。',
     nextEn: 'Check each result as soon as you have it.',
   },

@@ -20,7 +20,7 @@ import { useLocale } from '@/lib/i18n'
 const CAUSE_TAG: Record<ReverseCause, { zh: string; en: string; cls: string }> = {
   A: { zh: '概念盲區', en: 'Concept', cls: 'bg-surface-sunken text-rose border-rose/30' },
   B: { zh: '審題陷阱', en: 'Trap', cls: 'bg-surface-sunken text-gold border-gold/30' },
-  C: { zh: '運算粗心', en: 'Careless', cls: 'bg-surface-sunken text-accent border-accent/30' },
+  C: { zh: '步驟出錯', en: 'Working slip', cls: 'bg-surface-sunken text-accent border-accent/30' },
 }
 
 export default function ReviewScheduler() {

@@ -36,8 +36,8 @@ export const ABOUT_FAQS: FaqEntry[] = [
   },
   {
     qZh: '「錯誤模式」係乜嚟？', qEn: 'What are “error patterns”?',
-    aZh: '你每次錯因自診都會累積成一幅分佈圖，話你知自己最常跌喺「概念盲區」「審題陷阱」定「運算粗心」，仲會留意連續同類錯誤。呢啲全部按你自己揀嘅錯因計，唔係系統診斷。',
-    aEn: 'Your self-diagnosed error causes build a distribution showing whether you most often trip on concepts, misreading, or careless slips — including repeat streaks. It is all counted from the causes you picked yourself, not a diagnosis by the system.',
+    aZh: '你每次錯因自診都會累積成一幅分佈圖，話你知自己最常跌喺「概念盲區」「審題陷阱」定「步驟出錯」，仲會留意連續同類錯誤。呢啲全部按你自己揀嘅錯因計，唔係系統診斷。',
+    aEn: 'Your self-diagnosed error causes build a distribution showing whether you most often trip on concepts, misreading, or working slips — including repeat streaks. It is all counted from the causes you picked yourself, not a diagnosis by the system.',
   },
   {
     qZh: '我嘅進度存喺邊？會唔會唔見咗？', qEn: 'Where is my progress stored?',

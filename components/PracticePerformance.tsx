@@ -45,7 +45,7 @@ interface Data {
   causes: CauseShares
 }
 
-// 錯因色跟設計稿：概念 = 乾玫瑰、審題 = 霧藍、粗心 = 陶土。全部係主題 token。
+// 錯因色跟設計稿：概念 = 乾玫瑰、審題 = 霧藍、步驟出錯 = 陶土。全部係主題 token。
 const CAUSE_BAR: Record<'A' | 'B' | 'C', string> = {
   A: 'bg-rose',
   B: 'bg-violet',

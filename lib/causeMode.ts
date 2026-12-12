@@ -13,7 +13,7 @@
 //     the Chinese stem alone matched 6 of 1,016 economics MC questions, the English
 //     stem 77. Needs no history.
 //   A concept blind spot:       questions from topics the student marked A.
-//   C careless calculation:     questions from topics marked C that contain numbers
+//   C working slip:     questions from topics marked C that contain numbers
 //                               or formulae.
 //
 // The log keeps the latest 200 entries (lib/reverseLog.ts CAP), so A and C use recent

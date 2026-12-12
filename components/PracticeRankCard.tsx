@@ -70,8 +70,8 @@ export default function PracticeRankCard({ className = '' }: { className?: strin
         <p className="text-[11px] text-ink-muted mb-0.5">{en ? 'Practice rank' : '練習段位'}</p>
         <p className="text-sm text-ink-soft leading-relaxed">
           {en
-            ? 'This session is under half correct, so rank and EXP stay hidden for now.'
-            : '呢節答對未夠一半，段位同 EXP 暫時收起。'}
+            ? 'Rank is not shown for this session.'
+            : '今節段位暫時唔顯示'}
         </p>
         <button
           type="button"
