@@ -122,6 +122,17 @@ export default function PaperWarriorClient() {
   } | null>(null)
   const [checkoutMsg, setCheckoutMsg] = useState<string | null>(null)
   const [buying, setBuying] = useState<'single' | 'pack' | null>(null)
+  const [referral, setReferral] = useState<{
+    loggedIn: boolean
+    code?: string
+    redeemed?: boolean
+    referralCount?: number
+    cap?: number
+    canRedeem?: boolean
+  } | null>(null)
+  const [redeemCode, setRedeemCode] = useState('')
+  const [referralMsg, setReferralMsg] = useState<string | null>(null)
+  const [redeeming, setRedeeming] = useState(false)
   const [busy, setBusy] = useState(false)
   const requestSeq = useRef(0)
 
@@ -159,6 +170,78 @@ export default function PaperWarriorClient() {
       /* 收費狀態攞唔到就唔顯示，唔擋出卷 */
     }
   }, [])
+
+  // 推薦獎勵碼：自己專屬碼、分享連結、新帳戶 48 小時內兌換雙向各 +5。
+  const loadReferral = useCallback(async () => {
+    try {
+      const res = await fetch('/api/paper/referral')
+      if (res.ok) setReferral(await res.json())
+    } catch {
+      /* 推薦狀態攞唔到就唔顯示，唔擋出卷 */
+    }
+  }, [])
+
+  useEffect(() => {
+    void loadReferral()
+    const ref = new URLSearchParams(window.location.search).get('ref')
+    if (ref) setRedeemCode(ref.trim().toUpperCase().slice(0, 8))
+  }, [loadReferral])
+
+  const copyReferralLink = useCallback(async () => {
+    if (!referral?.code) return
+    const link = `${window.location.origin}/paper-warrior?ref=${referral.code}`
+    try {
+      await navigator.clipboard.writeText(link)
+      setReferralMsg(tr('分享連結已複製，send 俾朋友啦。', 'Share link copied — send it to a friend.'))
+    } catch {
+      setReferralMsg(link)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [referral?.code, en])
+
+  const redeem = useCallback(async () => {
+    if (redeeming || !redeemCode.trim()) return
+    setRedeeming(true)
+    setReferralMsg(null)
+    try {
+      const res = await fetch('/api/paper/referral', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ code: redeemCode.trim() }),
+      })
+      const body = (await res.json().catch(() => null)) as {
+        reward?: number
+        error?: string
+      } | null
+      if (res.ok) {
+        setReferralMsg(
+          tr(
+            `兌換成功，你同邀請你嘅朋友各加 ${body?.reward ?? 5} 份列印卷額度。`,
+            `Redeemed — you and your friend each get ${body?.reward ?? 5} printable paper credits.`,
+          ),
+        )
+        void loadPaywall()
+        void loadReferral()
+      } else {
+        const messages: Record<string, [string, string]> = {
+          login_required: ['請先登入，先至兌換到推薦碼。', 'Please sign in first to redeem a referral code.'],
+          invalid_code: ['推薦碼格式唔啱，應該係 8 位英文字母或數字。', 'That code format is not right — it should be 8 letters or digits.'],
+          code_not_found: ['搵唔到呢組推薦碼，檢查吓有冇打錯。', 'That referral code was not found — please check it.'],
+          self_referral: ['唔可以用自己嘅推薦碼。', 'You cannot redeem your own referral code.'],
+          already_redeemed: ['你已經兌換過推薦碼，每個帳戶只可以兌換一次。', 'You have already redeemed a referral code — once per account.'],
+          window_expired: ['兌換期已過：推薦碼只可以喺註冊後 48 小時內兌換。', 'The window has closed: referral codes can only be redeemed within 48 hours of signing up.'],
+          code_cap_reached: ['呢組推薦碼已經用滿，請朋友俾另一組碼你。', 'That referral code has reached its limit — ask a friend for another code.'],
+        }
+        const [zh, e] = messages[body?.error ?? ''] ?? ['暫時未能兌換，請稍後再試。', 'Redemption could not be completed just now. Please try again later.']
+        setReferralMsg(tr(zh, e))
+      }
+    } catch {
+      setReferralMsg(tr('暫時未能兌換，請稍後再試。', 'Redemption could not be completed just now. Please try again later.'))
+    } finally {
+      setRedeeming(false)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [redeeming, redeemCode, en, loadPaywall, loadReferral])
 
   const generate = useCallback(async () => {
     if (busy) return
@@ -447,6 +530,81 @@ export default function PaperWarriorClient() {
               'These are original DSE Level Up mock practice papers, not HKEAA papers; practice does not guarantee any exam result.',
             )}
           </p>
+
+          {/* ── 推薦獎勵碼：雙向各送 5 份 ─────────────────────────────── */}
+          <div className="mt-5 border-t border-line pt-4">
+            <h3 className="text-sm font-medium text-ink">
+              {tr('推薦朋友，雙向各送 5 份', 'Invite a friend — 5 free papers each')}
+            </h3>
+            <p className="mt-1 text-sm text-ink-muted">
+              {tr(
+                '將你嘅推薦碼分享俾朋友，朋友註冊後 48 小時內兌換，你哋兩個各加 5 份列印卷額度。每個帳戶只可以兌換一次，每組碼最多成功兌換 20 次。',
+                'Share your referral code: when a friend redeems it within 48 hours of signing up, you both get 5 printable paper credits. One redemption per account; each code works up to 20 times.',
+              )}
+            </p>
+            {referral && !referral.loggedIn && (
+              <p className="mt-2 text-sm text-ink-soft" role="status">
+                {tr('登入後會見到你嘅專屬推薦碼同分享連結。', 'Sign in to see your personal referral code and share link.')}
+              </p>
+            )}
+            {referral?.loggedIn && referral.code && (
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="rounded-lg bg-surface-sunken px-3 py-2 font-mono text-base tracking-widest text-ink">
+                  {referral.code}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void copyReferralLink()}
+                  className="min-h-11 rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent-strong transition-colors hover:bg-surface-sunken"
+                >
+                  {tr('複製分享連結', 'Copy share link')}
+                </button>
+                <span className="text-xs text-ink-muted">
+                  {tr(
+                    `已成功推薦 ${referral.referralCount ?? 0}／${referral.cap ?? 20} 次`,
+                    `Successful referrals: ${referral.referralCount ?? 0}/${referral.cap ?? 20}`,
+                  )}
+                </span>
+              </div>
+            )}
+            {referral?.loggedIn && !referral.redeemed && (
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <label className="sr-only" htmlFor="referral-code-input">
+                  {tr('朋友嘅推薦碼', "Friend's referral code")}
+                </label>
+                <input
+                  id="referral-code-input"
+                  value={redeemCode}
+                  onChange={(e) => setRedeemCode(e.target.value.toUpperCase().slice(0, 8))}
+                  placeholder={tr('輸入朋友嘅推薦碼', "Enter a friend's code")}
+                  autoCapitalize="characters"
+                  autoComplete="off"
+                  className="min-h-11 w-52 rounded-lg border border-line-strong bg-surface px-3 font-mono text-sm tracking-widest text-ink focus:border-accent focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => void redeem()}
+                  disabled={redeeming || redeemCode.trim().length !== 8}
+                  className="min-h-11 rounded-lg border border-transparent bg-accent-strong px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-soft"
+                >
+                  {redeeming ? tr('兌換緊…', 'Redeeming…') : tr('兌換 +5 份', 'Redeem +5 papers')}
+                </button>
+                {!referral.canRedeem && (
+                  <span className="text-xs text-ink-muted">
+                    {tr('兌換只限註冊後 48 小時內。', 'Redemption is only available within 48 hours of signing up.')}
+                  </span>
+                )}
+              </div>
+            )}
+            {referral?.loggedIn && referral.redeemed && (
+              <p className="mt-2 text-sm text-ink-soft" role="status">
+                {tr('你已經兌換過推薦碼，獎勵已經入帳。', 'You have already redeemed a referral code — the reward is in your account.')}
+              </p>
+            )}
+            {referralMsg && (
+              <p className="mt-2 text-sm text-ink-soft" role="status">{referralMsg}</p>
+            )}
+          </div>
         </section>
 
         <div className="rounded-2xl border border-line bg-surface-raised p-5">
