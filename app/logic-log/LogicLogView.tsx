@@ -128,7 +128,7 @@ export default function LogicLogView() {
                   {/* 連續日子之間的發光連接線（規格書 §模組一）。非連續就不畫，
                       空白本身就是誠實的表達，不用虛線去暗示「你斷了」。 */}
                   {linked && (
-                    <span aria-hidden className="absolute left-[7px] -top-8 h-8 w-px bg-gradient-to-b from-transparent to-accent/50" />
+                    <span aria-hidden className="absolute left-[7px] -top-8 h-8 w-px bg-accent/40" />
  )}
  <span
                     aria-hidden

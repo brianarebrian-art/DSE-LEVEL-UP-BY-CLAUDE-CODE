@@ -511,17 +511,17 @@ body {
      IntersectionObserver 加 .visible，JS 一慢／停，成段內容就空白。 */
   opacity: 1;
   transform: none;
-  transition: opacity 0.7s cubic-bezier(0, 0, 0.2, 1), transform 0.7s cubic-bezier(0, 0, 0.2, 1);
+  transition: opacity 420ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
   will-change: opacity, transform;
 }
 .animate-on-scroll.visible {
   opacity: 1;
   transform: translateY(0);
 }
-.stagger-1 { transition-delay: 0.08s; }
-.stagger-2 { transition-delay: 0.16s; }
-.stagger-3 { transition-delay: 0.24s; }
-.stagger-4 { transition-delay: 0.32s; }
+.stagger-1 { transition-delay: 0.05s; }
+.stagger-2 { transition-delay: 0.1s; }
+.stagger-3 { transition-delay: 0.15s; }
+.stagger-4 { transition-delay: 0.2s; }
 @media (prefers-reduced-motion: reduce) {
   .animate-on-scroll { opacity: 1; transform: none; transition: none; }
 }
@@ -1169,7 +1169,7 @@ html.no-motion .mascot {
 
 /* ── §2.3 金屬環徽章 ────────────────────────────────────────────────────
    SVG 由 React 組件出，此處只負責轉動。 */
-.ring-rotate { animation: ring-rotate 8s linear infinite; transform-origin: center; }
+.ring-rotate { animation: ring-rotate 900ms linear infinite; transform-origin: center; }
 @keyframes ring-rotate {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -2165,4 +2165,134 @@ body:has(.hotline-bar) .a11y-fab {
 .immersive-lang-bar {
   display: flex; justify-content: flex-end; gap: 8px;
   padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 0;
+}
+
+
+/* ══ Design pass 2026-12-13 (branch design-pass-20261213) ════════════════
+   Flat, plain, hand-made. Rules applied site-wide:
+   - No gradients in UI. No decorative shadow. Separation = 1px line.
+   - Two font families only: Noto Sans TC (UI/body) + Noto Serif TC
+     (display titles). OpenDyslexic stays opt-in accessibility only.
+   - One primary colour: deep teal. Cream ground. Terracotta is a small
+     accent only (rule line, focus ring) — never a second primary.
+   - Titles large and heavy. Text enters line by line, under 1s total.
+   - Emil Kowalski motion: strong ease-out, press scale 0.97, hover only
+     on hover-capable pointers, specific properties (never transition:all
+     from this layer), UI motion 120–450ms.
+   - Mobile: no horizontal overflow, safe-area bottom padding, 44px taps
+     (already enforced above), hotline clearance rules above unchanged.
+   Brand truths unchanged: core free, no ads, no personalised plan,
+   bilingual UI. No question-bank / pricing / payment logic touched. */
+:root {
+  --color-surface: #f6f1e7;          /* cream */
+  --color-surface-raised: #fffdf8;
+  --color-surface-sunken: #efe7d8;
+  --color-accent: #0e4f4a;           /* the one primary: deep teal */
+  --color-accent-strong: #0e4f4a;
+  --color-accent-hover: #0b403c;
+  --color-accent-soft: #5f8a84;      /* decorative only, never sole text */
+  --color-on-accent: #ffffff;
+  --color-brand: #0e4f4a;
+  --color-brand-soft: #e3ece7;
+  --color-terracotta: #b44a2b;       /* small accent only */
+  --color-ml-canvas: #f6f1e7;
+  --color-ml-surface: #fffdf8;
+  --color-ml-muted: #efe7d8;
+  --color-ml-sage: #0e4f4a;
+  --color-chart-1: #0e4f4a;
+  --color-info: #0e4f4a;
+  --color-info-strong: #0b403c;
+  --color-violet: #0e4f4a;
+  --color-violet-strong: #0b403c;
+  --shadow-float: none;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 140ms;
+  --duration-ui: 200ms;
+  --duration-panel: 320ms;
+  --font-serif: var(--font-display), 'Noto Serif TC', 'Songti TC', serif;
+  --font-sans: var(--font-noto), 'Noto Sans TC', 'PingFang HK', sans-serif;
+}
+:root[data-theme='cyber'] {
+  --color-accent: #8fc1b8;
+  --color-accent-strong: #8fc1b8;
+  --color-accent-hover: #a8d2c9;
+  --color-accent-soft: #5f8a84;
+  --color-on-accent: #10201d;
+  --color-brand: #8fc1b8;
+  --color-brand-soft: #22332f;
+  --color-terracotta: #d98a68;
+  --color-ml-sage: #8fc1b8;
+  --color-chart-1: #8fc1b8;
+  --color-info: #8fc1b8;
+  --color-info-strong: #a8d2c9;
+  --color-violet: #8fc1b8;
+  --color-violet-strong: #a8d2c9;
+  --shadow-float: none;
+}
+
+/* Flat: kill decorative elevation everywhere; borders do the separating.
+   Inset active indicators (bottom nav) are not elevation and stay. */
+.shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl,
+.apple-card, .apple-card:hover, .chrome-material, .ml-lift:hover {
+  box-shadow: none !important;
+}
+.apple-card:hover { transform: none; border-color: var(--color-line-strong); }
+.ml-lift { transition: border-color 200ms var(--ease-out); }
+.ml-lift:hover { transform: none; border-color: var(--color-line-strong); }
+
+/* Titles: big, heavy, serif display. Body stays sans. */
+h1, .font-serif { font-family: var(--font-serif); }
+h1 { font-weight: 900; letter-spacing: 0; text-wrap: balance; }
+h2 { font-weight: 700; text-wrap: balance; }
+
+/* Line-by-line entrance. Base state is visible: if animation is off
+   (reduced motion / no-motion), text simply shows. Total < 700ms. */
+@keyframes hero-line-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-line { animation: hero-line-in 450ms var(--ease-out) both; }
+.hero-line-2 { animation-delay: 70ms; }
+.hero-line-3 { animation-delay: 140ms; }
+.hero-line-4 { animation-delay: 210ms; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-line { animation: none; }
+}
+html.no-motion .hero-line { animation: none !important; }
+
+/* Buttons: instant press feedback, specific properties only. */
+.btn-primary, .btn-secondary, .btn-text, .btn-danger,
+.btn-danger-confirm, .btn-icon, .pressable {
+  transition: transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-ui) var(--ease-out),
+    border-color var(--duration-ui) var(--ease-out),
+    color var(--duration-ui) var(--ease-out);
+}
+.btn-primary:active, .btn-secondary:active, .btn-danger:active,
+.btn-danger-confirm:active, .btn-icon:active {
+  transform: scale(0.97);
+}
+@media (hover: none) {
+  .btn-primary:hover { background: var(--btn-primary); }
+  .btn-secondary:hover, .btn-danger:hover { background: var(--color-surface-raised); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:active, .btn-secondary:active, .btn-danger:active,
+  .btn-danger-confirm:active, .btn-icon:active { transform: none; }
+}
+
+/* Menu / chrome: flat solid, one hairline. No glass, no blur. */
+nav, .chrome-material {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Mobile tidy: nothing pushes sideways; content clears bottom nav. */
+html, body { overflow-x: clip; }
+@media (max-width: 767px) {
+  body { padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)); }
+  h1 { line-height: 1.15; }
+  img, video, svg { max-width: 100%; }
 }

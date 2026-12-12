@@ -89,22 +89,22 @@ export default function HomePage() {
           <div className="hero-rise text-center md:text-left">
             {/* 手機首屏：吉祥物細尺寸伴隨 h1（六項大改①），快選位置不變、唔推落摺疊下 */}
             <div className="flex items-center justify-center gap-3 md:block">
-              <h1 id="homepage-heading" className="font-serif hero-rise-1 heading-balance mb-3 min-w-0 flex-1 text-[2.125rem] font-bold leading-[1.3] tracking-normal text-ink sm:text-5xl">
+              <h1 id="homepage-heading" className="font-serif heading-balance mb-4 min-w-0 flex-1 text-[clamp(2.5rem,11vw,4.25rem)] font-black leading-[1.12] tracking-normal text-ink">
                 {/* tracking-normal（唔用 tight）：全形句號前唔好留空位（「唔係背答案 。」）。
                     唔用 whitespace-nowrap：200% 字級下整句 nowrap 會撐爆 320px；
                     cjk-keep 令短語唔喺詞中斷、真係唔夠位先斷。 */}
-                {en ? (<><span className="cjk-keep">Master the logic,</span>{' '}<span className="cjk-keep">not memorised answers.</span></>) : (<><span className="cjk-keep">掌握邏輯，</span><span className="cjk-keep">唔係背答案。</span></>)}
+                {en ? (<><span className="hero-line cjk-keep block">Master the logic,</span><span className="hero-line hero-line-2 cjk-keep block">not memorised answers.</span></>) : (<><span className="hero-line cjk-keep block">掌握邏輯，</span><span className="hero-line hero-line-2 cjk-keep block">唔係背答案。</span></>)}
               </h1>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden width={714} height={581} className="mascot mb-3 w-16 shrink-0 min-[400px]:w-20 sm:w-24 md:hidden" />
             </div>
-            <div aria-hidden className="mx-auto mb-4 h-1 w-14 rounded-full bg-brand md:mx-0" />
-            <p className="reading-pretty mx-auto mb-3 max-w-xl text-base leading-relaxed text-ink-muted md:mx-0">
+            <div aria-hidden className="hero-line hero-line-3 mx-auto mb-5 h-[3px] w-14 bg-[var(--color-terracotta)] md:mx-0" />
+            <p className="hero-line hero-line-3 reading-pretty mx-auto mb-3 max-w-xl text-base leading-relaxed text-ink-muted md:mx-0">
               {en
                 ? `DSE multiple-choice practice · one set of ${SESSION_SIZE} questions a day, about ${sessionMins} minutes, at your own pace.`
                 : `DSE 選擇題練習 · 每日 1 節 ${SESSION_SIZE} 題，約 ${sessionMins} 分鐘。唔使趕，按自己節奏就可以。`}
             </p>
-            <p className="reading-pretty mx-auto mb-5 max-w-xl text-sm leading-relaxed text-ink-muted md:mx-0">
+            <p className="hero-line hero-line-4 reading-pretty mx-auto mb-5 max-w-xl text-sm leading-relaxed text-ink-muted md:mx-0">
               {en
                 ? 'Core features are free, with no ads. Made for Hong Kong students, with SEN-friendly choices.'
                 : '基本功能免費，冇廣告。為香港同學而設，照顧 SEN 需要。'}
@@ -146,7 +146,6 @@ export default function HomePage() {
 
           <div className="hero-mascot hero-rise hero-rise-2 relative mx-auto hidden w-full max-w-sm justify-center md:flex md:max-w-none">
             {/* 桌面拱形底襯（品牌綠裝飾底，唔載字） */}
-            <div aria-hidden className="absolute bottom-0 left-1/2 aspect-[4/5] w-[82%] -translate-x-1/2 rounded-t-full bg-brand-soft" />
             <div className="relative w-full max-w-[240px] sm:max-w-[340px] md:max-w-[440px]">
               {/* 吉祥物主視覺（Ho 提供原圖，去黑底透明底） */}
               {/* eslint-disable-next-line @next/next/no-img-element */}

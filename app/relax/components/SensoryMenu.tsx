@@ -34,7 +34,7 @@ export function saveSensoryPref(p: SensoryPref): void {
 const OPTIONS: { key: keyof SensoryPref; labelZh: string; labelEn: string; hintZh: string; hintEn: string }[] = [
   { key: 'quiet', labelZh: '我想要安靜', labelEn: 'I want quiet', hintZh: '淨係文字，唔要聲音同動畫', hintEn: 'Text only — no sound or animation' },
   { key: 'sound', labelZh: '我想要聲音', labelEn: 'I want sound', hintZh: '顯示聲音清單', hintEn: 'Show the sound list' },
-  { key: 'visual', labelZh: '我想要畫面', labelEn: 'I want visuals', hintZh: '柔和漸變同動畫', hintEn: 'Soft gradients and animation' },
+  { key: 'visual', labelZh: '我想要畫面', labelEn: 'I want visuals', hintZh: '柔和畫面同動畫', hintEn: 'Soft visuals and animation' },
 ]
 
 export default function SensoryMenu({

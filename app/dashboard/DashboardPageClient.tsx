@@ -769,7 +769,7 @@ export default function DashboardPageClient() {
  <div className="flex items-center gap-4">
  <div
                 className="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0"
-                style={{ background: 'linear-gradient(135deg, #833AB4, #FD1D1D, #F77737)' }}
+                style={{ background: 'var(--btn-primary)' }}
                 aria-hidden
               >
  
