@@ -125,7 +125,7 @@ export default function SubjectsView() {
             載入前佔位係漸變底＋科目標記，唔係一撻米色空白；
             首屏幾張 eager/high，其餘 lazy/low，唔好 25 張圖爭頻寬
             令快速捲動時成排空白佔位。 */}
-        <div aria-hidden className="relative h-28 w-full shrink-0 overflow-hidden bg-[linear-gradient(135deg,var(--color-surface-sunken),var(--color-surface-raised))]">
+        <div aria-hidden className="relative h-28 w-full shrink-0 overflow-hidden bg-surface-sunken">
           <span className="absolute inset-0 flex items-center justify-center opacity-40">
             <SubjectMark subject={s} size="lg" />
           </span>

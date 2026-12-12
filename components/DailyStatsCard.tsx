@@ -53,10 +53,8 @@ const DailyStatsCard = forwardRef<HTMLDivElement, { data: DailyStatsCardData; en
       <div ref={ref} style={{
         width: 1080, height: 1920, background: C.bg, color: C.ink,
         display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 60,
-        fontFamily: 'Inter, "PingFang HK", "Microsoft JhengHei", sans-serif', position: 'relative', overflow: 'hidden',
+        fontFamily: '"Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif', position: 'relative', overflow: 'hidden',
       }}>
-        <div style={{ position: 'absolute', width: 800, height: 800, borderRadius: '50%', background: 'radial-gradient(circle, rgba(122,158,126,0.08) 0%, transparent 70%)', top: -220, left: -220 }} />
-        <div style={{ position: 'absolute', width: 700, height: 700, borderRadius: '50%', background: 'radial-gradient(circle, rgba(184,149,111,0.06) 0%, transparent 70%)', bottom: 120, right: -220 }} />
 
         <div style={{ textAlign: 'center', zIndex: 1 }}>
           <div style={{ fontSize: 52, fontWeight: 700, color: C.sage }}>DSE LEVEL UP</div>

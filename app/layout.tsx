@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import { headers } from 'next/headers'
-import { Noto_Sans_TC } from 'next/font/google'
+import { Noto_Sans_TC, Noto_Serif_TC } from 'next/font/google'
 import './globals.css'
 // KaTeX CSS 唔放根 layout —— 首頁／筆記等唔用數式嘅頁唔應多載 ~24KB。
 // 改由 components/MathText.tsx 按需引入（練習／題卡頁）。
@@ -23,6 +23,16 @@ const noto = Noto_Sans_TC({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-noto',
+  display: 'swap',
+})
+
+// Design pass 2026-12-13: exactly two families site-wide.
+// Body/UI = Noto Sans TC. Display titles = Noto Serif TC (700/900).
+// (OpenDyslexic remains an opt-in accessibility exception only.)
+const notoSerif = Noto_Serif_TC({
+  subsets: ['latin'],
+  weight: ['700', '900'],
+  variable: '--font-display',
   display: 'swap',
 })
 
@@ -176,7 +186,7 @@ export default async function RootLayout({
   return (
     // suppressHydrationWarning：下方防閃爍腳本會喺 React 水合之前改 data-theme，
     // 伺服器輸出與首次客戶端 render 因此必然不同，此屬預期行為。
-    <html lang={serverLocale === 'en' ? 'en' : 'zh-HK'} className={`h-full ${noto.variable}`} suppressHydrationWarning>
+    <html lang={serverLocale === 'en' ? 'en' : 'zh-HK'} className={`h-full ${noto.variable} ${notoSerif.variable}`} suppressHydrationWarning>
  <body className={`${noto.className} min-h-screen bg-surface text-ink`}>
         {/* Vercel Web Analytics（創辦人 2026-10-02 決定）。用 Vercel 提供的同源 script，
             唔加套件（憲章 §1 第 5 點）；冇 cookie，只計整體瀏覽量。只喺 Vercel 正式部署載入，

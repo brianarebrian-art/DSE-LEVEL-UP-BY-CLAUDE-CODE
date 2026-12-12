@@ -256,7 +256,7 @@ export default function SoloPlayer() {
                     {[0.5, 0.9, 0.4, 1, 0.6, 0.85, 0.45, 0.75, 0.55].map((h, i) => (
  <span
                         key={i}
-                        className="buff-eq-bar w-1.5 rounded-full bg-gradient-to-t from-accent to-subj-mist"
+                        className="buff-eq-bar w-1.5 rounded-full bg-accent"
                         style={{ height: `${h * 100}%`, animationDelay: `${i * 90}ms` }}
                       />
  ))}
@@ -267,7 +267,7 @@ export default function SoloPlayer() {
                     onChange={(e) => setVol(Number(e.target.value))}
                     aria-label={en ? 'Binaural beat volume' : '雙耳節拍音量'}
                     className="w-full accent-accent-strong rounded-full"
-                    style={{ background: 'linear-gradient(90deg,var(--color-subj-sage),var(--color-subj-rose),var(--color-subj-mist))' }}
+                    style={{ background: 'var(--color-surface-sunken)' }}
                   />
  </div>
               )}
