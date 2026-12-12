@@ -288,6 +288,10 @@ export function assertNoAnswerLeak(payload: unknown): string[] {
         if (
           /correctIndex|correctShuffledIndex|correctZh|explanation|referenceAnswer|answer_key/i.test(
             k,
+          ) ||
+          // 表格題答案鍵同生產 metadata：唔可以入學生 payload。
+          /^(answer|answer_text|accept|formula|skill_target|parameterization|optionNotes|distractor_analysis|common_errors|difficulty_validation|originality_check|deterministic_science_check)$/.test(
+            k,
           )
         ) {
           bad.push(`${path}.${k}`)

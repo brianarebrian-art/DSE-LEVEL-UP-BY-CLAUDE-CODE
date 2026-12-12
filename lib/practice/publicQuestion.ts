@@ -8,9 +8,11 @@ import type {
   LongQuestion,
   MCQuestion,
   OptionNote,
+  TableSpec,
   TextQuestion,
   WrittenQuestion,
 } from '@/data/questions/types'
+import { gradeTable, toPublicTable, type TableGrade as TableGradeResult } from './cellGrading'
 import { evaluateTimingFlag, seededOptionOrder, type TimingFlag } from './antiCheat'
 
 export type PublicMc = {
@@ -53,6 +55,11 @@ export type PublicWritten = {
   content: string
   contentEn?: string
   suggestedMinutes?: number
+  /** 子格式（例如 'table'）。唔識嘅值前端 fallback 純文字自評。 */
+  format?: string
+  /** 表格結構（已剔除 answer/answer_text/accept/formula 答案鍵）。 */
+  table?: TableSpec
+  tableEn?: TableSpec
 }
 
 export type OptionNotePublic = {
@@ -77,6 +84,11 @@ export type McCheckResult = {
 
 export type WrittenKeyResult = {
   referenceAnswer: string
+  /** 表格題逐格判分結果（server 判分，提交後先回）。 */
+  tableResult?: TableGradeResult
+  /** 完整表格（含答案），提交後先回，俾學生對照。 */
+  table?: TableSpec
+  tableEn?: TableSpec
   referenceAnswerEn?: string
   markingScheme?: string
   markingSchemeEn?: string
@@ -181,6 +193,9 @@ export function withheldWritten(q: PublicWritten): WrittenQuestion {
     content: q.content,
     contentEn: q.contentEn,
     referenceAnswer: '',
+    format: q.format,
+    table: q.table,
+    tableEn: q.tableEn,
   }
   if (q.type === 'long') {
     const longQ: LongQuestion = { ...shared, type: 'long', suggestedMinutes: q.suggestedMinutes }
@@ -229,6 +244,9 @@ export function toPublicWritten(q: WrittenQuestion): PublicWritten {
     content: q.content,
     contentEn: q.contentEn,
     suggestedMinutes: q.type === 'long' ? q.suggestedMinutes : undefined,
+    format: q.format,
+    table: q.table ? toPublicTable(q.table) : undefined,
+    tableEn: q.tableEn ? toPublicTable(q.tableEn) : undefined,
   }
 }
 
@@ -276,7 +294,20 @@ function notesFor(q: MCQuestion): OptionNotePublic[] | undefined {
   return out.length ? out : undefined
 }
 
-export function writtenKey(q: WrittenQuestion): WrittenKeyResult {
+export function writtenKey(
+  q: WrittenQuestion,
+  tableInputs?: Record<string, string>,
+): WrittenKeyResult {
+  // 表格題：逐格判分喺 server 做，答案鍵唔入學生 payload；
+  // 提交後先回逐格結果同完整表格俾學生對照。
+  const tablePart: Partial<WrittenKeyResult> =
+    q.format === 'table' && q.table
+      ? {
+          table: q.table,
+          tableEn: q.tableEn,
+          tableResult: gradeTable(q.table, tableInputs ?? {}),
+        }
+      : {}
   if (q.type === 'long') {
     return {
       referenceAnswer: q.referenceAnswer,
@@ -285,6 +316,7 @@ export function writtenKey(q: WrittenQuestion): WrittenKeyResult {
       markingSchemeEn: q.markingSchemeEn,
       explanation: q.explanation,
       explanationEn: q.explanationEn,
+      ...tablePart,
     }
   }
   return {
@@ -292,6 +324,7 @@ export function writtenKey(q: WrittenQuestion): WrittenKeyResult {
     referenceAnswerEn: q.referenceAnswerEn,
     explanation: q.explanation,
     explanationEn: q.explanationEn,
+    ...tablePart,
   }
 }
 

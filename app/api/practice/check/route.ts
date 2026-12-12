@@ -24,6 +24,7 @@ export async function POST(request: Request) {
     questionId?: unknown
     chosenText?: unknown
     submittedText?: unknown
+    tableInputs?: unknown
     durationMs?: unknown
   }>(request, BODY_LIMIT.small)
   if (!read.ok) {
@@ -66,10 +67,35 @@ export async function POST(request: Request) {
 
   if (isWrittenQuestion(question)) {
     const submittedText = read.value?.submittedText
-    if (typeof submittedText !== 'string' || submittedText.trim().length === 0 || submittedText.length > 20000) {
+    // 表格題：逐格輸入以 tableInputs 傳入，server 逐格判分；
+    // 純文字作答（submittedText）仍然接受，兩者至少要有一個。
+    const rawTableInputs = read.value?.tableInputs
+    let tableInputs: Record<string, string> | undefined
+    if (rawTableInputs !== undefined) {
+      if (!rawTableInputs || typeof rawTableInputs !== 'object' || Array.isArray(rawTableInputs)) {
+        return NextResponse.json({ error: 'invalid_table_inputs' }, { status: 400 })
+      }
+      const entries = Object.entries(rawTableInputs as Record<string, unknown>)
+      if (entries.length > 400) {
+        return NextResponse.json({ error: 'invalid_table_inputs' }, { status: 400 })
+      }
+      tableInputs = {}
+      for (const [k, v] of entries) {
+        if (k.length > 160 || typeof v !== 'string' || v.length > 200) {
+          return NextResponse.json({ error: 'invalid_table_inputs' }, { status: 400 })
+        }
+        tableInputs[k] = v
+      }
+    }
+    const hasText = typeof submittedText === 'string' && submittedText.trim().length > 0
+    const hasTable = tableInputs !== undefined && Object.values(tableInputs).some((v) => v.trim().length > 0)
+    if (!hasText && !hasTable) {
       return NextResponse.json({ error: 'invalid_submission' }, { status: 400 })
     }
-    return NextResponse.json(writtenKey(question), { headers: noStore })
+    if (typeof submittedText === 'string' && submittedText.length > 20000) {
+      return NextResponse.json({ error: 'invalid_submission' }, { status: 400 })
+    }
+    return NextResponse.json(writtenKey(question, tableInputs), { headers: noStore })
   }
 
   return NextResponse.json({ error: 'not_found' }, { status: 404 })

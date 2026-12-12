@@ -15,6 +15,8 @@ import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 import type { PublicPaperMc, PublicWritten } from '@/lib/practice/publicQuestion'
 import QRCode from '@/components/QRCode'
+import PrintTable from '@/components/PrintTable'
+import { isRenderableTable } from '@/components/TableQuestionInput'
 import {
   answerSheetUrl,
   newSeed,
@@ -605,11 +607,21 @@ export default function PaperWarriorClient() {
                           )}
                         </span>
                       </div>
-                      <div
-                        className="exam-ruled paper-write-space mt-3"
-                        style={{ height: `${lines * 28}px` }}
-                        aria-hidden
-                      />
+                      {q.format === 'table' && isRenderableTable(pen && q.tableEn ? q.tableEn : q.table) ? (
+                        <div className="mt-3">
+                          <PrintTable
+                            table={(pen && q.tableEn ? q.tableEn : q.table)!}
+                            mode="blank"
+                            en={pen}
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className="exam-ruled paper-write-space mt-3"
+                          style={{ height: `${lines * 28}px` }}
+                          aria-hidden
+                        />
+                      )}
                     </li>
                   )
                 })}
@@ -726,6 +738,15 @@ export default function PaperWarriorClient() {
                             {ptr(`（${q.marks} 分）`, `(${q.marks} marks)`)}
                           </span>
                         </p>
+                        {q.format === 'table' && isRenderableTable(pen && q.tableEn ? q.tableEn : q.table) && (
+                          <div className="mt-2">
+                            <PrintTable
+                              table={(pen && q.tableEn ? q.tableEn : q.table)!}
+                              mode="answer"
+                              en={pen}
+                            />
+                          </div>
+                        )}
                         {q.referenceAnswer && (
                           <div className="mt-1.5">
                             <span className="exam-sans font-medium">{ptr('參考答案', 'Model answer')}：</span>

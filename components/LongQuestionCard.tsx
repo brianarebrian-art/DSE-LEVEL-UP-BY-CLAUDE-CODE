@@ -11,6 +11,7 @@ import { useLocale } from '@/lib/i18n'
 import { practiceText } from '@/lib/localePreference'
 import type { LongQuestion, SelfAssessment } from '@/data/questions/types'
 import { fetchWrittenKey } from '@/lib/practice/checkClient'
+import TableQuestionInput, { isRenderableTable } from '@/components/TableQuestionInput'
 import type { WrittenKeyResult } from '@/lib/practice/publicQuestion'
 
 // 長題目 — multi-line structured working with optional live KaTeX preview. Same HONESTY
@@ -45,6 +46,11 @@ export default function LongQuestionCard({
   const en = locale === 'en'
 
  const [value, setValue] = useState('')
+  const [tableValues, setTableValues] = useState<Record<string, string>>({})
+  // 表格題：用逐格輸入；唔識嘅子格式 fallback 純文字自評，唔好爛題。
+  const tableSpec = q.format === 'table' ? (en && q.tableEn ? q.tableEn : q.table) : undefined
+  const isTable = isRenderableTable(tableSpec)
+  const hasTableInput = Object.values(tableValues).some((v) => v.trim().length > 0)
  const [submitted, setSubmitted] = useState(false)
  const [level, setLevel] = useState<Level | null>(null)
   const [showAnswer, setShowAnswer] = useState(true)
@@ -107,8 +113,18 @@ export default function LongQuestionCard({
           <div className="mb-3">
  <StepHints subjectId={q.subject} />
  </div>
+ {isTable && tableSpec ? (
+            <div className="mb-3">
+              <TableQuestionInput
+                table={tableSpec}
+                en={en}
+                values={tableValues}
+                onChange={(k, v) => setTableValues((prev) => ({ ...prev, [k]: v }))}
+              />
+            </div>
+          ) : null}
  <textarea
-            rows={7}
+            rows={isTable ? 3 : 7}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder={en ? 'Write your working… (LaTeX in $…$ renders below)' : '寫低你嘅步驟... （用 $…$ 打 LaTeX 會喺下面預覽）'}
@@ -126,14 +142,14 @@ export default function LongQuestionCard({
  )}
  <button
             onClick={() => {
-              if (!value.trim() || opening) return
+              if ((!value.trim() && !hasTableInput) || opening) return
               if (key) {
                 setSubmitted(true)
                 return
               }
               setOpening(true)
               setOpenError(null)
-              void fetchWrittenKey(q.subject, q.id, value)
+              void fetchWrittenKey(q.subject, q.id, value, isTable ? tableValues : undefined)
                 .then((revealed) => {
                   setKey(revealed)
                   setSubmitted(true)
@@ -145,7 +161,7 @@ export default function LongQuestionCard({
                 })
                 .finally(() => setOpening(false))
             }}
-            disabled={!value.trim() || opening}
+            disabled={(!value.trim() && !hasTableInput) || opening}
             aria-busy={opening}
             className="mt-3 w-full min-h-11 bg-accent-strong hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed text-on-accent font-bold py-3 rounded-xl transition-colors"
           >
@@ -159,6 +175,29 @@ export default function LongQuestionCard({
  <div className="text-sm text-ink-soft bg-surface-sunken rounded-lg px-3 py-2 mb-4 whitespace-pre-wrap break-words">
  <MathText>{value}</MathText>
  </div>
+
+          {isTable && tableSpec && key?.tableResult ? (
+            <div className="mb-4">
+              <div className="text-xs text-ink-muted mb-1">
+                {en
+                  ? `Table cells: ${key.tableResult.awardedMarks} / ${key.tableResult.totalMarks} marks${key.tableResult.selfMarkMarks ? ` (${key.tableResult.selfMarkMarks} to self-check)` : ''}`
+                  : `表格逐格：${key.tableResult.awardedMarks} / ${key.tableResult.totalMarks} 分${key.tableResult.selfMarkMarks ? `（另有 ${key.tableResult.selfMarkMarks} 分自己對）` : ''}`}
+              </div>
+              <TableQuestionInput
+                table={tableSpec}
+                en={en}
+                values={tableValues}
+                onChange={() => {}}
+                disabled
+                results={Object.fromEntries(
+                  key.tableResult.cells.map((c) => [
+                    `${c.rowKey}:${c.colKey}`,
+                    { status: c.status, marksAwarded: c.marksAwarded, marks: c.marks, expected: c.expected },
+                  ]),
+                )}
+              />
+            </div>
+          ) : null}
 
           {/* Model answer (collapsible) */}
           <button

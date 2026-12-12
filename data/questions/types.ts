@@ -64,6 +64,93 @@ export interface MCQuestion {
   distractor_rules?: string[]
 }
 
+// ── 表格題（data.format = 'table'，WP-024F §4）───────────────────────────────
+// BAFS 財務會計等科目嘅損益表／財務狀況表題：學生逐格填數，逐格獨立俾分。
+// 判分邏輯見 lib/practice/cellGrading.ts（純函數）；示範格式見
+// lib/practice/tableFixture.ts。
+//
+// ⚠️ 答案鍵紅線：TableCell 嘅 `answer`／`answer_text`／`accept`／`formula`
+// 全部係答案鍵，只可以留喺 server／題庫入面，【唔可以】入學生 payload。
+// 俾學生嘅版本必須先經 cellGrading.ts 嘅 `toPublicTable()` 剔除呢啲欄位，
+// 只保留 given／marks／total 同 input 提示。
+
+/** 表格欄位種類：label 為文字標籤欄，其餘為可判分嘅數字／文字欄。 */
+export type TableColumnKind = 'label' | 'money' | 'ratio' | 'percent' | 'number' | 'text'
+
+export interface TableColumn {
+  key: string
+  label: string
+  kind: TableColumnKind
+}
+
+/**
+ * 表格一格。四種形態（互斥為主）：
+ * - `{ given }`：題目已俾嘅數字／文字，學生唔使填，唔判分；
+ * - `{ answer, marks, total? }`：數字答案格，server 用容差判分；
+ * - `{ answer_text, accept, marks }`：文字答案格，正規化後同 accept 逐一比，
+ *   中咗俾分，唔中唔判錯、交返學生自評（見 cellGrading.ts gradeTextCell）；
+ * - 合計格另加 `total: true`，可配 `formula` 做 follow-through 判分。
+ */
+export interface TableCell {
+  /** 題目已俾嘅值（顯示用，唔判分）。 */
+  given?: string | number
+  /** ⚠️ 答案鍵（數字）：唔可以入學生 payload。 */
+  answer?: number
+  /** ⚠️ 答案鍵（文字參考答案）：唔可以入學生 payload。 */
+  answer_text?: string
+  /** ⚠️ 答案鍵（可接受嘅同義寫法清單）：唔可以入學生 payload。 */
+  accept?: string[]
+  /** 本格分數（判分格適用；缺省時判分引擎當 1 分）。 */
+  marks?: number
+  /** 是否合計／小計格（follow-through 判分嘅對象）。 */
+  total?: boolean
+  /**
+   * ⚠️ 答案鍵（合計格嘅組成公式）：唔可以入學生 payload——公式會洩漏邊幾格
+   * 相加減得出合計，等同俾咗解題路徑。
+   *
+   * 點解要加呢個欄位：WP-024F §4 原規格只有 total 標記，無講明合計由邊幾格
+   * 組成。無公式時判分引擎只能 fallback 用「同欄上方至上一個 total 為止相加」
+   * 推算，但損益表嘅合計經常跨段（例如淨利 = 毛利 − 各項費用，毛利係上面
+   * 嘅 total、費用又要扣減而非相加），fallback 推唔到。formula 明示每一項
+   * 嘅來源格（row＋col）同正負號（sign 缺省 +1），follow-through 先可以準確
+   * 用學生自己嘅數字重算期望合計。
+   */
+  formula?: {
+    terms: { row: string; col: string; sign?: 1 | -1 }[]
+  }
+  /**
+   * 學生版提示：呢格要入數字定文字。由 `toPublicTable()` 按答案鍵形態衍生
+   * （answer → 'number'，answer_text／accept → 'text'），令前端唔使見到
+   * 答案鍵都知用邊種輸入框。given 格無此欄。
+   */
+  input?: 'number' | 'text'
+}
+
+export interface TableSpec {
+  title: string
+  columns: TableColumn[]
+  rows: {
+    key: string
+    cells: Record<string, TableCell>
+  }[]
+  /**
+   * 各 kind 嘅判分容差（絕對值）：|學生值 − 答案| ≤ 容差先算啱。
+   * 缺省值見 cellGrading.ts（money 0、ratio 0.01、percent 0.1、number 0）；
+   * 呢度寫咗嘅值會覆寫缺省。percent 容差單位係百分點（答案 12.5 即 12.5%）。
+   */
+  tolerance?: {
+    money?: number
+    ratio?: number
+    percent?: number
+    number?: number
+  }
+  /**
+   * 是否開啟 follow-through（跟隨錯誤俾分）：合計格改用學生自己上文嘅數字
+   * 重算期望值判分，上文錯但合計跟自己數字啱都俾分。會計科慣例。
+   */
+  follow_through?: boolean
+}
+
 // ── Short free-text answer ────────────────────────────────────────────────────
 // A few words to one line (a formula, a value, a definition). NEVER auto-graded:
 // after submit we reveal the reference answer and the student self-marks. See the
@@ -88,6 +175,15 @@ export interface TextQuestion {
   explanation: string
   explanationEn?: string
   marks: number
+  /**
+   * 表格題格式（WP-024F §4）：`format: 'table'` 時 `table`／`tableEn` 載有
+   * 逐格判分嘅表格規格（中文版／英文版，數字相同、標籤對譯）。
+   * ⚠️ table 入面嘅 answer／answer_text／accept／formula 係答案鍵，
+   * 俾學生前必須經 `toPublicTable()` 剔除，唔可以原樣入學生 payload。
+   */
+  format?: string
+  table?: TableSpec
+  tableEn?: TableSpec
   knowledge_tags?: string[]
   difficulty_level?: number
   question_subtype?: 'calculation' | 'concept' | 'scenario'
@@ -123,6 +219,15 @@ export interface LongQuestion {
   explanationEn?: string
   suggestedMinutes?: number
   marks: number
+  /**
+   * 表格題格式（WP-024F §4）：`format: 'table'` 時 `table`／`tableEn` 載有
+   * 逐格判分嘅表格規格（中文版／英文版，數字相同、標籤對譯）。
+   * ⚠️ table 入面嘅 answer／answer_text／accept／formula 係答案鍵，
+   * 俾學生前必須經 `toPublicTable()` 剔除，唔可以原樣入學生 payload。
+   */
+  format?: string
+  table?: TableSpec
+  tableEn?: TableSpec
   knowledge_tags?: string[]
   difficulty_level?: number
   question_subtype?: 'calculation' | 'concept' | 'scenario'

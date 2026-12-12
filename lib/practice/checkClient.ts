@@ -45,11 +45,13 @@ export async function fetchWrittenKey(
   subjectId: string,
   questionId: string,
   submittedText: string,
+  tableInputs?: Record<string, string>,
 ): Promise<WrittenKeyResult> {
   const key = await postJson<WrittenKeyResult>('/api/practice/check', {
     subjectId,
     questionId,
     submittedText,
+    ...(tableInputs ? { tableInputs } : {}),
   })
   rememberWrittenSnippet(questionId, key.referenceAnswer)
   return key
