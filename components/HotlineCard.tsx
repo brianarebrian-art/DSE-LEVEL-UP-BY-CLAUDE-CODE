@@ -10,24 +10,24 @@ export default function HotlineCard({ emphasis = false }: { emphasis?: boolean }
   const en = locale === 'en'
   return (
     <div
-      className={`rounded-xl border p-4 ${
+      className={`hotline-card rounded-xl border p-4 ${
         emphasis ? 'border-rose/30 bg-rose/[0.06]' : 'border-gold/25 bg-gold/[0.06]'
       }`}
     >
       <p className="text-sm leading-relaxed text-ink-soft">
         {en ? "Feeling overwhelmed? You're not alone. " : '覺得頂唔順？你唔係一個人。'}
         {en ? 'The Samaritans (24 hr): ' : '撒瑪利亞會 24 小時熱線：'}
-        <a href="tel:28960000" className="min-h-11 inline-flex items-center px-1 font-medium text-accent-strong underline underline-offset-2">
+        <a href="tel:28960000" className="hotline-link text-[var(--btn-primary)]">
           2896 0000
         </a>
         {' · '}
         {en ? 'Suicide Prevention Services: ' : '生命熱線：'}
-        <a href="tel:23820000" className="min-h-11 inline-flex items-center px-1 font-medium text-accent-strong underline underline-offset-2">
+        <a href="tel:23820000" className="hotline-link text-[var(--btn-primary)]">
           2382 0000
         </a>
         {' · '}
         {en ? 'Emotional support: ' : '情緒支援熱線：'}
-        <a href="tel:18288" className="min-h-11 inline-flex items-center px-1 font-medium text-accent-strong underline underline-offset-2">
+        <a href="tel:18288" className="hotline-link text-[var(--btn-primary)]">
           18288
         </a>
       </p>

@@ -50,7 +50,7 @@ export function A11yButton({ className = '' }: { className?: string }) {
       aria-haspopup="dialog"
       aria-label={en ? 'Open reading settings' : '開啟閱讀設定'}
       title={en ? 'Reading settings · text size, easy-read font, reading ruler' : '閱讀設定 · 字級、易讀字體、閱讀尺'}
-      className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface-raised px-2.5 text-xs font-medium text-ink-soft hover:bg-surface-sunken hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent sm:px-3 sm:text-sm ${className}`}
+      className={`btn-secondary !min-h-[44px] shrink-0 whitespace-nowrap text-xs sm:text-sm ${className}`}
     >
  <Image src="/icons/accessibility.svg" alt="" aria-hidden width={20} height={20} className="shrink-0 object-contain" unoptimized />
       <span className="whitespace-nowrap">{en ? 'Reading settings' : '閱讀設定'}</span>
@@ -350,7 +350,7 @@ export default function A11yPanel() {
         aria-expanded={open}
         aria-label={en ? 'Open reading settings' : '開啟閱讀設定'}
         title={en ? 'Reading settings · text size, easy-read font, reading ruler' : '閱讀設定 · 字級、易讀字體、閱讀尺'}
-        className="a11y-fab no-print fixed floating-bottom floating-left z-50 min-h-11 shrink-0 whitespace-nowrap rounded-full bg-surface-raised border border-line-strong px-3 text-sm font-medium text-ink-soft flex items-center gap-1.5 hover:bg-surface-sunken hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+        className="a11y-fab btn-secondary no-print fixed floating-bottom floating-left z-50 !min-h-[44px] shrink-0 whitespace-nowrap text-sm"
       >
         {/* 通用無障礙圖標（/public/icons，向量重繪自用戶提供嘅參考圖 —— 原檔係實色底
             OG 圖，SVG 重繪先有真透明背景）。無障礙名稱由 button aria-label 提供。

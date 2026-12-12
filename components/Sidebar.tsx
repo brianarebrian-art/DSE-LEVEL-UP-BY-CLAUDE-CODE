@@ -55,7 +55,7 @@ export default function Sidebar() {
   if (hidden) return null
 
   const linkClass = (active: boolean) =>
-    `pressable flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] px-1 text-[10px] font-medium transition-colors xl:flex-row xl:justify-start xl:gap-3 xl:px-3 xl:text-[15px] ${
+    `pressable flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 text-[10px] font-medium transition-colors xl:flex-row xl:justify-start xl:gap-3 xl:px-3 xl:text-[15px] ${
       active
         ? 'bg-accent/12 text-accent'
         : 'text-ink-muted hover:bg-surface-sunken hover:text-ink'
@@ -84,7 +84,7 @@ export default function Sidebar() {
           <p className="mb-1 hidden px-2 text-[11px] font-medium uppercase tracking-wider text-ink-muted xl:block">
             {t.sidebar.groupMain}
           </p>
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-2">
             {PRIMARY.map(({ href, key, Icon, exact }) => {
               const active = isActive(pathname, href, exact)
               return (
@@ -109,7 +109,7 @@ export default function Sidebar() {
           <p className="mb-1 hidden px-2 text-[11px] font-medium uppercase tracking-wider text-ink-muted xl:block">
             {t.sidebar.groupMore}
           </p>
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-2">
             {MORE.map(({ href, key, Icon, exact }) => {
               const active = isActive(pathname, href, exact)
               return (

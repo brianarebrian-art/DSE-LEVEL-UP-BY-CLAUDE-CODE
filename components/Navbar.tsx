@@ -118,7 +118,7 @@ export default function Navbar() {
  <div className="hidden lg:block">
  <Greeting />
  </div>
- <Link href="/" aria-label="DSE Level Up" className="flex min-h-11 min-w-0 items-center gap-2 text-sm font-semibold leading-tight text-ink sm:text-lg md:hidden">
+ <Link href="/" aria-label="DSE Level Up" className="btn-text !no-underline flex min-h-11 min-w-11 items-center gap-2 text-sm font-semibold leading-tight text-ink sm:text-lg md:hidden">
  <img src="/icons/logo-owl.svg" alt="" aria-hidden width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
  <span className="hidden min-w-0 whitespace-nowrap min-[480px]:inline">
             DSE <span className="text-accent">Level{'\u00A0'}Up</span>
@@ -132,7 +132,7 @@ export default function Navbar() {
         <div className="hidden min-w-0 flex-1 items-center justify-end gap-3 md:flex lg:gap-5">
           <Link
             href="/subjects"
-            className="pressable min-h-11 shrink-0 whitespace-nowrap px-3.5 py-2 text-sm font-medium text-ink-soft hover:text-accent flex items-center gap-2 rounded-[var(--radius-control)] border border-line bg-surface-raised shadow-2xs hover:border-line-strong transition-colors"
+            className="pressable min-h-11 shrink-0 whitespace-nowrap px-3.5 py-2 text-sm font-medium text-ink-soft hover:text-accent flex items-center gap-2 rounded-[10px] border border-[var(--btn-primary)] bg-surface-raised hover:bg-surface-sunken transition-colors"
             aria-label={en ? 'Search subjects' : '搜尋科目'}
             title={en ? 'Search subjects' : '搜尋科目'}
           >
@@ -140,23 +140,14 @@ export default function Navbar() {
             <span className="whitespace-nowrap">{en ? 'Search subjects' : '搜尋科目'}</span>
           </Link>
           <Link
-            href="/subjects"
-            className="pressable hidden min-h-11 shrink-0 whitespace-nowrap px-3.5 py-2 text-sm font-medium text-ink-soft hover:text-accent lg:flex items-center gap-2 rounded-[var(--radius-control)] border border-line bg-surface-raised shadow-2xs hover:border-line-strong transition-colors"
-            aria-label={en ? 'Filter subjects' : '篩選科目'}
-            title={en ? 'Filter subjects, years and difficulty' : '篩選科目、年份、難度'}
-          >
-            <Icon name="filter" size={16} label={en ? 'Filter' : '篩選科目'} />
-            <span className="whitespace-nowrap">{en ? 'Filter' : '篩選科目'}</span>
-          </Link>
-          <Link
             href="/#quick-start"
-            className="pressable ml-1 inline-flex h-11 min-h-11 shrink-0 items-center whitespace-nowrap rounded-[var(--radius-control)] border border-line bg-transparent px-4 text-sm font-medium text-ink-muted transition-[background-color,transform] hover:bg-surface-sunken hover:text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.97]"
+            className="btn-primary pressable ml-1 shrink-0 whitespace-nowrap text-sm"
           >
             {t.nav.startPractice}
           </Link>
  </div>
 
-        <div className="ml-auto flex shrink-0 items-center gap-1 pr-2 sm:pr-4">
+        <div className="ml-auto flex shrink-0 items-center gap-2 pr-2 sm:pr-4">
           {showLanguage && <LanguageToggle compact />}
           <A11yButton />
           <div className="hidden items-center gap-2 border-l border-line pl-2 md:flex">
@@ -169,7 +160,7 @@ export default function Navbar() {
           {/* FIX: [C12類] icon-only 掣冇無障礙名，VoiceOver/TalkBack 用戶開唔到選單；
               順手補 44px 觸控目標（B10 標準）+ aria-expanded + aria-controls */}
           <button
-            className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-ink-soft hover:text-accent hover:bg-line transition-colors"
+            className="btn-icon min-h-11 min-w-11 flex items-center justify-center rounded-[10px] text-ink-soft hover:text-accent hover:bg-line transition-colors"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="site-menu"
@@ -253,7 +244,7 @@ export default function Navbar() {
             <Link
               href="/#quick-start"
               onClick={() => setOpen(false)}
-              className="mt-4 flex h-14 min-h-14 items-center justify-center rounded-[var(--radius-control)] border border-line-strong bg-transparent text-sm font-medium text-ink transition-colors hover:bg-surface-sunken focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="btn-primary mt-4 flex w-full text-sm"
             >
               {t.nav.startPractice}
             </Link>

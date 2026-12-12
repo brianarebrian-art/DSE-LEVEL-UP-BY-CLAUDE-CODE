@@ -260,17 +260,17 @@ export default function DashboardPageClient() {
           </ul>
           <Link
             href="/sign-in"
-            className="inline-flex min-h-12 items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-6 py-3 rounded-xl transition-[colors,transform] duration-100"
+            className="btn-primary"
           >
             {en ? 'Sign in to keep practising for free' : '登入免費繼續'} <ArrowRight size={16} />
           </Link>
           <SignInBenefits en={en} className="mt-6" />
           <GuestStorageNote en={en} className="mt-4" />
           <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <Link href="/result" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+            <Link href="/result" className="btn-text">
               {en ? 'See this session’s result' : '睇返今節結果'}
             </Link>
-            <Link href="/notes" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+            <Link href="/notes" className="btn-text">
               {en ? 'Read subject notes' : '睇學科筆記'}
             </Link>
           </div>
@@ -304,7 +304,7 @@ export default function DashboardPageClient() {
             </p>
  <Link
               href="/subjects"
-              className="inline-flex items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-6 py-3 rounded-xl transition-[colors,transform] duration-100"
+              className="btn-primary w-full sm:w-auto"
             >
               {d.emptyCta} <ArrowRight size={16} />
  </Link>
@@ -392,7 +392,7 @@ export default function DashboardPageClient() {
             </button>
  <Link
               href="/#quick-start"
-              className="inline-flex whitespace-nowrap min-h-11 items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-5 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm"
+              className="btn-primary whitespace-nowrap text-sm"
             >
               {d.continueP} <ArrowRight size={15} />
  </Link>
@@ -553,7 +553,7 @@ export default function DashboardPageClient() {
               </p>
  <button
                 onClick={onRepair}
-                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-5 py-3 rounded-xl transition-[colors,transform] duration-100"
+                className="btn-secondary"
               >
  <Sparkles size={16} /> {en ? 'Generate repair worksheet' : '一鍵生成：專屬盲點修復卷'}
               </button>

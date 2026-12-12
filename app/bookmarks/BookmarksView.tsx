@@ -169,7 +169,7 @@ export default function BookmarksView() {
             </p>
             <Link
               href="/#quick-start"
-              className="mt-2 inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent-strong px-5 py-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover"
+              className="btn-primary mt-2 w-full text-sm sm:w-auto"
             >
               <Icon name="filter" size={16} label={en ? 'Start practising' : '開始練習'} />
               <span>{en ? 'Start practising' : '開始練習'}</span>
@@ -239,7 +239,7 @@ export default function BookmarksView() {
  <button
                         onClick={() => drop(bm)}
                         aria-label={en ? 'Remove from saved' : '從收藏移除'}
-                        className="min-h-11 min-w-11 shrink-0 inline-flex items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-line hover:text-ink"
+                        className="btn-icon shrink-0 text-ink-muted hover:bg-line hover:text-ink"
                       >
  <BookmarkX size={15} aria-hidden />
  </button>

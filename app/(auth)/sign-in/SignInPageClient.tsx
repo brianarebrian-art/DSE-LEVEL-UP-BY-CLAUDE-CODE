@@ -51,7 +51,7 @@ export default function SignInPageClient({ error }: { error?: string | null }) {
 
         <p className="text-sm text-ink-muted mt-4 text-center">
           {en ? 'New here? ' : '第一次嚟？'}
-          <Link href="/sign-up" className="text-accent hover:underline">
+          <Link href="/sign-up" className="btn-text">
             {en ? 'Create account' : '建立帳戶'}
           </Link>
         </p>

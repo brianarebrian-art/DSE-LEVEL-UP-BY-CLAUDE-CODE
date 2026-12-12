@@ -97,7 +97,7 @@ export default function NotesOverview() {
         </div>
       </header>
 
-      <label className="no-print mb-5 flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface-raised px-3">
+      <label className="no-print mb-5 flex min-h-[48px] items-center gap-2 rounded-[10px] border border-line bg-surface-raised px-3">
         <Search size={16} className="shrink-0 text-ink-muted" aria-hidden="true" />
         <input
           value={query}
@@ -154,7 +154,7 @@ export default function NotesOverview() {
           <Link
             key={r.id}
             href={`/notes/${r.id}`}
-            className="group rounded-2xl border border-line bg-surface-raised p-4 transition-colors hover:border-brand/50"
+            className="group block min-h-[56px] rounded-[10px] border border-line bg-surface-raised p-4 transition-colors hover:border-[var(--btn-primary)]"
           >
             <div className="flex items-start justify-between gap-2">
               <span className="flex items-center gap-2 text-sm font-medium text-ink">

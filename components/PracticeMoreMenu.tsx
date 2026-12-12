@@ -50,7 +50,7 @@ export default function PracticeMoreMenu({
         aria-controls={panelId}
         aria-label={en ? 'More practice tools' : '更多練習工具'}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center gap-1 min-h-12 px-2 -my-2 rounded-lg text-ink-muted hover:text-ink-soft transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+        className="inline-flex items-center gap-1 min-h-12 px-2 -my-2 rounded-[10px] text-ink-muted hover:text-ink-soft transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent"
       >
         <MoreHorizontal size={16} aria-hidden />
         <span className="text-[11px]">{en ? 'More' : '更多'}</span>
@@ -90,7 +90,7 @@ export default function PracticeMoreMenu({
                   ? 'Per-question timer: off / 60s / 90s. Time-up never ends anything.'
                   : '逐題計時：關 / 60 秒 / 90 秒。時間到唔會強制結束。'
               }
-              className={`flex w-full min-h-12 items-center gap-2 rounded-lg px-3 text-left text-sm transition-colors hover:bg-surface-sunken ${
+              className={`flex w-full min-h-12 items-center gap-2 rounded-[10px] px-3 text-left text-sm transition-colors hover:bg-surface-sunken ${
                 perQTimer === 0 ? 'text-ink-muted' : 'text-accent'
               }`}
             >
@@ -110,7 +110,7 @@ export default function PracticeMoreMenu({
               setOpen(false)
               onRest()
             }}
-            className="flex w-full min-h-12 items-center gap-2 rounded-lg px-3 text-left text-sm text-ink-muted transition-colors hover:bg-surface-sunken hover:text-accent-strong"
+            className="flex w-full min-h-12 items-center gap-2 rounded-[10px] px-3 text-left text-sm text-ink-muted transition-colors hover:bg-surface-sunken hover:text-accent-strong"
           >
             <Coffee size={14} aria-hidden />
             {en ? 'Rest' : '休息吓'}

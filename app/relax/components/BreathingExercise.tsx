@@ -284,13 +284,13 @@ export default function BreathingExercise() {
           「見到」唔可以只係喺 DOM 入面存在。alpha 已剷走。
           呢兩條連結唔准再加透明度變體。 */}
       {/* 熱線喺版面流入面、唔用 absolute，任何螢幕高度都唔俾掣／圖案遮住。 */}
-      <p className="sticky bottom-0 mt-auto -mx-6 shrink-0 self-stretch border-t border-line bg-[#0a0a0f] px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 text-center text-[15px] font-medium leading-relaxed text-ink-soft">
+      <p className="hotline-bar sticky bottom-0 z-[75] mt-auto -mx-6 shrink-0 self-stretch border-t border-line bg-[#0a0a0f] px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 text-center text-[15px] font-medium leading-relaxed text-ink-soft">
         {en ? 'Feeling overwhelmed? The Samaritans 24hr: ' : '覺得頂唔順？撒瑪利亞會 24hr：'}
-        <a href="tel:28960000" className="inline-flex min-h-11 items-center px-1 font-medium text-accent underline underline-offset-2">2896 0000</a>
+        <a href="tel:28960000" className="hotline-link text-accent">2896 0000</a>
         {' · '}{en ? 'Suicide Prevention: ' : '生命熱線：'}
-        <a href="tel:23820000" className="inline-flex min-h-11 items-center px-1 font-medium text-accent underline underline-offset-2">2382 0000</a>
+        <a href="tel:23820000" className="hotline-link text-accent">2382 0000</a>
         {' · '}{en ? 'Emotional support: ' : '情緒支援熱線：'}
-        <a href="tel:18288" className="inline-flex min-h-11 items-center px-1 font-medium text-accent underline underline-offset-2">18288</a>
+        <a href="tel:18288" className="hotline-link text-accent">18288</a>
         {' · '}{en ? 'In an emergency call 999' : '緊急請致電 999'}
       </p>
  </div>

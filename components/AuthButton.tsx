@@ -36,7 +36,7 @@ function AuthButtonInner({ onAction }: { onAction?: () => void }) {
             onAction?.()
             authSignOut()
           }}
-          className="min-h-11 text-sm text-ink-muted hover:text-accent flex items-center gap-1 px-1"
+          className="btn-text text-sm"
         >
           <LogOut size={14} /> {t.auth.signOut}
         </button>
@@ -50,7 +50,7 @@ function AuthButtonInner({ onAction }: { onAction?: () => void }) {
       onClick={() => onAction?.()}
       // whitespace-nowrap：橫向導航條擠迫時「登入」會斷成兩行，令掣高度
       // 不一致。同 2026-07-28 導航條修正一致，一律唔准喺條 bar 入面斷行。
-      className="min-h-11 flex items-center gap-2 text-sm whitespace-nowrap border border-line-strong hover:border-accent text-ink-soft hover:text-accent rounded-lg px-3 py-1.5 transition-colors"
+      className="btn-secondary !min-h-[44px] text-sm whitespace-nowrap"
     >
       <LogIn size={14} /> {t.auth.signIn}
     </Link>

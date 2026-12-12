@@ -41,7 +41,7 @@ export default function GoogleSignInButton({
       aria-busy={busy}
       className={
         className ??
-        'w-full inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-accent-hover disabled:opacity-60 text-on-accent font-bold px-4 py-2.5 rounded-xl transition-colors'
+        'btn-primary w-full'
       }
     >
       {busy ? (

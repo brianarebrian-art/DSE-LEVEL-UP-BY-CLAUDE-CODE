@@ -152,7 +152,7 @@ export default function AccountPageClient() {
  )}
  <button
               onClick={leave}
-              className="inline-flex items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-bold px-5 py-2.5 rounded-xl transition-all"
+              className="btn-primary"
             >
               {en ? 'Back to home' : '返回首頁'}
             </button>
@@ -172,18 +172,18 @@ export default function AccountPageClient() {
  <button
                   onClick={wipeLocalOnly}
                   disabled={busy}
-                  className="bg-rose-strong hover:bg-rose text-on-accent font-bold px-4 py-2.5 rounded-xl text-sm transition-all disabled:opacity-50"
+                  className="btn-danger-confirm order-2 text-sm"
                 >
                   {busy ? (en ? 'Clearing…' : '清除中…') : en ? 'Confirm' : '確定清除'}
                 </button>
- <button onClick={() => setConfirming(false)} disabled={busy} className="min-h-11 px-2 text-ink-muted hover:text-ink text-sm">
+ <button onClick={() => setConfirming(false)} disabled={busy} className="btn-secondary order-1 text-sm">
                   {en ? 'Cancel' : '取消'}
                 </button>
  </div>
  ) : (
  <button
                 onClick={() => setConfirming(true)}
-                className="min-h-11 border border-rose/40 text-rose hover:bg-surface-sunken font-medium px-4 py-2.5 rounded-xl text-sm transition-all"
+                className="btn-danger text-sm"
               >
                 {en ? 'Clear this device' : '清除呢部機嘅資料'}
               </button>
@@ -210,14 +210,14 @@ export default function AccountPageClient() {
  <button
                   onClick={del}
                   disabled={busy}
-                  className="bg-rose-strong hover:bg-rose text-on-accent font-bold px-4 py-2.5 rounded-xl text-sm transition-all disabled:opacity-50"
+                  className="btn-danger-confirm order-2 text-sm"
                 >
                   {busy ? (en ? 'Deleting…' : '刪除中…') : en ? 'Confirm delete' : '確定刪除'}
                 </button>
  <button
                   onClick={() => setConfirming(false)}
                   disabled={busy}
-                  className="text-ink-muted hover:text-ink text-sm"
+                  className="btn-secondary order-1 text-sm"
                 >
                   {en ? 'Cancel' : '取消'}
                 </button>
@@ -225,7 +225,7 @@ export default function AccountPageClient() {
  ) : (
  <button
                 onClick={() => setConfirming(true)}
-                className="min-h-11 border border-rose/40 text-rose hover:bg-surface-sunken font-medium px-4 py-2.5 rounded-xl text-sm transition-all"
+                className="btn-danger text-sm"
               >
                 {en ? 'Delete my data' : '刪除我的資料'}
               </button>

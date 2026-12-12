@@ -1030,7 +1030,7 @@ export default function PracticeSession({
         </p>
  <Link
           href="/subjects"
-          className="pressable inline-flex min-h-12 items-center rounded-[var(--radius-control)] border border-line-strong px-4 text-sm font-medium text-accent hover:bg-surface-sunken"
+          className="btn-secondary pressable text-sm"
         >
           {t.practice.otherSubjects}
         </Link>
@@ -1084,11 +1084,11 @@ export default function PracticeSession({
 
         {/* 練習頂欄：返回｜科目｜題序；次要工具收入「更多」。判斷軌喺下面。 */}
         <div className="focus-dim sticky top-0 z-30 practice-sticky-head -mt-2 border-b border-line bg-surface pt-3 pb-3 mb-3">
- <div className="flex items-center gap-1.5 pr-14 text-sm sm:gap-2">
+ <div className="flex items-center gap-2 text-sm">
  <Link
               href="/subjects"
               aria-label={tr('返回科目選擇', 'Back to subject list')}
-              className="-ml-2 inline-flex shrink-0 items-center gap-0.5 min-h-12 pl-1 pr-2 rounded-lg text-ink-muted hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+              className="btn-text -ml-2 shrink-0 !no-underline"
             >
  <ChevronLeft size={16} aria-hidden />
  <span className="whitespace-nowrap text-xs">{tr('返回', 'Back')}</span>

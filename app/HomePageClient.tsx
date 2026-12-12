@@ -33,7 +33,7 @@ function QuickStartGrid({ labelledBy, en }: { labelledBy: string; en: boolean })
           <Link
             href={quickStartHref(s.id)}
             aria-label={en ? `${s.shortEn}: start ${SESSION_SIZE} questions` : `${s.short}：開始 ${SESSION_SIZE} 題`}
-            className="pressable flex min-h-16 items-center justify-center py-3 [overflow-wrap:anywhere] rounded-[var(--radius-control)] bg-accent-strong px-4 text-center text-xl font-bold tracking-wide text-on-accent transition-[background-color,transform] hover:bg-accent-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="btn-secondary pressable flex !min-h-[64px] w-full items-center justify-center py-3 [overflow-wrap:anywhere] text-center text-xl font-bold tracking-wide"
           >
             {en ? s.shortEn : s.short}
           </Link>
@@ -124,18 +124,19 @@ export default function HomePage() {
                   ? `Visitors can try one free set of ${SESSION_SIZE} questions, then sign in to keep practising for free — signing in never starts a charge. The visitor set does not reset daily.`
                   : `訪客免費試 1 節 ${SESSION_SIZE} 題，之後登入免費繼續，唔會自動收費。訪客額度唔會每日重置。`}
               </p>
+              <Link href="/subjects" className="btn-primary mb-3 flex w-full">{en ? 'Start practising' : '開始練習'}</Link>
               <QuickStartGrid labelledBy="quick-start-label" en={en} />
               <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 md:justify-start">
                 <Link
                   href="/dashboard"
                   prefetch={false}
-                  className="inline-flex min-h-12 items-center justify-center px-2 text-sm text-ink-muted underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="btn-text text-sm"
                 >
                   {en ? 'See my progress' : '睇我的進度'}
                 </Link>
                 <Link
                   href={hero.ctaStartHref}
-                  className="inline-flex min-h-12 items-center justify-center px-2 text-[15px] font-bold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="btn-secondary text-[15px]"
                 >
                   {en ? 'Browse subjects' : '瀏覽科目'}
                 </Link>
@@ -179,7 +180,7 @@ export default function HomePage() {
             <Link
               href="/about#method"
               prefetch={false}
-              className="pressable inline-flex min-h-12 items-center rounded-[var(--radius-control)] border border-line-strong bg-surface-raised px-4 text-sm font-semibold text-accent transition-[border-color,background-color,transform] hover:border-accent hover:bg-surface-sunken focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="btn-secondary pressable text-sm"
             >
               {en ? 'Sources & checks' : '題庫來源同核對'}
             </Link>
@@ -212,7 +213,7 @@ export default function HomePage() {
                 <Link
                   href={entry.href}
                   prefetch={false}
-                  className="group flex items-center gap-4 py-4 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="group flex items-center gap-4 py-4 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={entry.img} alt="" aria-hidden width={640} height={427} loading="lazy" className="h-14 w-20 shrink-0 rounded-lg object-cover transition-transform duration-200 group-hover:-translate-y-0.5" />
@@ -230,7 +231,7 @@ export default function HomePage() {
                 <Link
                   href={hero.ctaSecHref}
                   prefetch={false}
-                  className="block py-4 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="block py-4 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <span className="block text-base font-medium text-ink">{hero.ctaSecLabel}</span>
                 </Link>
@@ -273,14 +274,14 @@ export default function HomePage() {
             <Link
               href="/transparency"
               prefetch={false}
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="btn-text text-sm font-semibold"
             >
               {en ? 'Check any of this' : '逐項查得到'}
             </Link>
             <Link
               href="/transparency"
               prefetch={false}
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="btn-text text-sm font-semibold"
             >
               {en ? 'Trust page' : '信任頁'}
             </Link>

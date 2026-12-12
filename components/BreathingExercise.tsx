@@ -78,14 +78,14 @@ export default function BreathingExercise() {
       {phase === 'idle' ? (
         <button
           onClick={() => setPhase('in')}
-          className="min-h-11 bg-surface-sunken hover:bg-surface-sunken text-accent border border-accent/30 font-medium px-6 py-2.5 rounded-xl transition-all"
+          className="btn-primary"
         >
           {en ? 'Start' : '開始'}
         </button>
       ) : (
         <button
           onClick={stop}
-          className="inline-flex min-h-11 items-center gap-2 text-ink-muted hover:text-ink-soft border border-line-strong px-6 py-2.5 rounded-xl transition-all"
+          className="btn-secondary"
         >
           <Square size={14} /> {en ? 'Stop' : '停止'}
         </button>
@@ -93,8 +93,13 @@ export default function BreathingExercise() {
 
       <p className="mt-4 text-[13px] leading-relaxed text-ink-soft">
         {en
-          ? 'This is a simple relaxation exercise, not a medical or counselling service. If distress persists, talk to your school social worker, or call The Samaritans 24-hour hotline: 2896 0000.'
-          : '本功能只係簡單放鬆練習，並非醫療或心理輔導服務。如情緒持續困擾，請搵學校社工傾傾，或致電撒瑪利亞會 24 小時熱線 2896 0000。'}
+          ? 'This is a simple relaxation exercise, not a medical or counselling service. If distress persists, talk to your school social worker, or call:'
+          : '本功能只係簡單放鬆練習，並非醫療或心理輔導服務。如情緒持續困擾，請搵學校社工傾傾，或致電：'}
+      </p>
+      <p className="hotline-card mt-2 flex flex-wrap items-center justify-center gap-2 text-[15px] font-medium">
+        <a href="tel:28960000" className="hotline-link text-[var(--btn-primary)]">2896 0000</a>
+        <a href="tel:23820000" className="hotline-link text-[var(--btn-primary)]">2382 0000</a>
+        <a href="tel:18288" className="hotline-link text-[var(--btn-primary)]">18288</a>
       </p>
     </div>
   )

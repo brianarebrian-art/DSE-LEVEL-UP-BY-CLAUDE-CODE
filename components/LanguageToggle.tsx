@@ -18,7 +18,7 @@ export default function LanguageToggle({ className = '', compact = false }: { cl
           : 'Language / 語言: switch interface to 中文（Chinese）'
       }
       title={controlLabel}
-      className={`inline-flex h-11 min-h-11 shrink-0 touch-manipulation select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line bg-surface-raised px-3 text-sm font-medium text-ink shadow-sm hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:bg-surface-sunken ${className}`}
+      className={`btn-secondary !min-h-[44px] shrink-0 touch-manipulation select-none whitespace-nowrap text-sm ${className}`}
     >
       <Languages aria-hidden="true" className="size-4 shrink-0" />
       {/* compact（頂欄內）：只顯示切換目標，完整名稱保留喺 aria-label／title，

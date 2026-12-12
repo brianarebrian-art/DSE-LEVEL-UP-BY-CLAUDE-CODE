@@ -166,7 +166,7 @@ export default function SubjectsView() {
  <Link
             href={counts === null || (subjectInventory(counts, s.id)?.total ?? 0) === 0 ? `/subjects/${s.id}` : livePracticePath(s.id, null, counts)}
             aria-label={en ? `${s.nameEn}: ${startLabel}` : `${s.name}：${startLabel}`}
-            className="relative z-10 inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-accent-strong px-4 text-sm font-medium text-on-accent transition-[colors,transform] duration-100 hover:bg-accent-hover active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="btn-secondary relative z-10 text-sm"
           >
             {startLabel} <ArrowRight size={14} aria-hidden />
  </Link>
@@ -317,7 +317,7 @@ export default function SubjectsView() {
               key={val}
               type="button"
               onClick={() => setCategory(val)}
-              className={`inline-flex min-h-11 items-center text-xs px-3 rounded-full border transition-colors ${
+              className={`inline-flex min-h-11 items-center text-xs px-3 rounded-[10px] border transition-colors ${
  category === val
  ? 'bg-surface-sunken text-accent border-accent/40'
  : 'bg-surface-raised text-ink-muted border-line-strong hover:text-accent'
@@ -338,7 +338,7 @@ export default function SubjectsView() {
  <button
               type="button"
               onClick={() => { setQuery(''); setCategory('all') }}
-              className="text-sm text-accent hover:underline"
+              className="btn-text text-sm"
             >
               {en ? 'Clear filters' : '清除篩選'}
             </button>

@@ -431,7 +431,7 @@ export default function PaperWarriorClient() {
   )
 
   const optionButton = (active: boolean) =>
-    `min-h-11 rounded-lg px-4 text-sm transition-colors ${
+    `min-h-11 rounded-[10px] px-4 text-sm transition-colors ${
       active
         ? 'bg-surface-sunken text-accent-strong ring-1 ring-accent/40'
         : 'bg-line text-ink-muted hover:bg-line'
@@ -498,7 +498,7 @@ export default function PaperWarriorClient() {
                 type="button"
                 onClick={() => void buy('single')}
                 disabled={buying !== null || (paywall !== null && !paywall.configured)}
-                className="mt-3 min-h-11 w-full rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent-strong transition-colors hover:bg-surface-sunken disabled:cursor-not-allowed disabled:border-line-strong disabled:bg-surface-sunken disabled:text-ink-soft"
+                className="btn-secondary mt-3 w-full text-sm"
               >
                 {buying === 'single' ? tr('前往付款…', 'Going to checkout…') : tr('買單份 HK$12', 'Buy single — HK$12')}
               </button>
@@ -515,7 +515,7 @@ export default function PaperWarriorClient() {
                 type="button"
                 onClick={() => void buy('pack')}
                 disabled={buying !== null || (paywall !== null && !paywall.configured)}
-                className="mt-3 min-h-11 w-full rounded-lg border border-transparent bg-accent-strong px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:border-line-strong disabled:bg-surface-sunken disabled:text-ink-soft"
+                className="btn-secondary mt-3 w-full text-sm"
               >
                 {buying === 'pack' ? tr('前往付款…', 'Going to checkout…') : tr('買套裝 HK$79', 'Buy pack — HK$79')}
               </button>
@@ -548,14 +548,14 @@ export default function PaperWarriorClient() {
               </p>
             )}
             {referral?.loggedIn && referral.code && (
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-3 flex flex-wrap items-center gap-3">
                 <span className="rounded-lg bg-surface-sunken px-3 py-2 font-mono text-base tracking-widest text-ink">
                   {referral.code}
                 </span>
                 <button
                   type="button"
                   onClick={() => void copyReferralLink()}
-                  className="min-h-11 rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent-strong transition-colors hover:bg-surface-sunken"
+                  className="btn-secondary text-sm"
                 >
                   {tr('複製分享連結', 'Copy share link')}
                 </button>
@@ -568,7 +568,7 @@ export default function PaperWarriorClient() {
               </div>
             )}
             {referral?.loggedIn && !referral.redeemed && (
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-3 flex flex-wrap items-center gap-3">
                 <label className="sr-only" htmlFor="referral-code-input">
                   {tr('朋友嘅推薦碼', "Friend's referral code")}
                 </label>
@@ -585,7 +585,7 @@ export default function PaperWarriorClient() {
                   type="button"
                   onClick={() => void redeem()}
                   disabled={redeeming || redeemCode.trim().length !== 8}
-                  className="min-h-11 rounded-lg border border-transparent bg-accent-strong px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-soft"
+                  className="btn-secondary text-sm"
                 >
                   {redeeming ? tr('兌換緊…', 'Redeeming…') : tr('兌換 +5 份', 'Redeem +5 papers')}
                 </button>
@@ -772,7 +772,7 @@ export default function PaperWarriorClient() {
               onClick={generate}
               disabled={busy}
               aria-busy={busy}
-              className="min-h-11 inline-flex items-center gap-2 rounded-lg bg-accent-strong px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
+              className="btn-primary !min-h-[52px] text-sm"
             >
               <RefreshCw size={15} className={busy ? 'animate-spin' : undefined} />
               {busy ? tr('出緊卷…', 'Building…') : paper ? tr('換一份', 'Regenerate') : tr('生成試卷', 'Generate paper')}
@@ -781,14 +781,14 @@ export default function PaperWarriorClient() {
               <>
                 <button
                   onClick={() => printPaper('paper')}
-                  className="min-h-11 inline-flex items-center gap-2 rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent-strong transition-colors hover:bg-surface-sunken"
+                  className="btn-secondary text-sm"
                 >
                   <Printer size={15} /> {tr('只印試卷', 'Print paper only')}
                 </button>
                 {paper.withExplain && (
                   <button
                     onClick={() => printPaper('all')}
-                    className="min-h-11 inline-flex items-center gap-2 rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent-strong transition-colors hover:bg-surface-sunken"
+                    className="btn-secondary text-sm"
                   >
                     <Printer size={15} /> {tr('試卷＋答案卷', 'Paper + answer booklet')}
                   </button>
@@ -826,7 +826,7 @@ export default function PaperWarriorClient() {
                   <button
                     type="button"
                     onClick={() => setRevealCode(true)}
-                    className="min-h-11 rounded-lg border border-accent/40 px-3 text-sm font-medium text-accent-strong hover:bg-surface-raised"
+                    className="btn-secondary text-sm"
                   >
                     {tr('我做完了，顯示對答案連結', 'I have finished — show the answer link')}
                   </button>
@@ -1332,7 +1332,7 @@ export default function PaperWarriorClient() {
       )}
 
       <p className="no-print mt-6 text-center text-sm">
-        <Link href="/answer-sheet" className="inline-flex min-h-11 items-center gap-1.5 text-accent-strong hover:underline">
+        <Link href="/answer-sheet" className="btn-text">
           {tr('已經做完紙筆？去對答案', 'Already finished on paper? Check your answers')} <ArrowRight size={15} />
         </Link>
       </p>

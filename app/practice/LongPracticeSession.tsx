@@ -168,7 +168,7 @@ export default function LongPracticeSession({
           </p>
  <Link
             href={`/practice?subject=${subjectId}`}
-            className="pressable inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-control)] bg-accent-strong px-5 py-2.5 font-medium text-on-accent hover:bg-accent-hover"
+            className="btn-primary pressable"
           >
             {tr('去做選擇題', 'Practise multiple choice')} <ArrowRight size={16} aria-hidden />
  </Link>
@@ -209,13 +209,13 @@ export default function LongPracticeSession({
  <div className="flex flex-wrap gap-3">
  <Link
               href={`/practice?subject=${subjectId}&mode=long`}
-              className="min-h-12 inline-flex items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-5 py-2.5 rounded-xl transition-colors"
+              className="btn-primary"
             >
               {tr('再做一組', 'Another set')}
             </Link>
  <Link
               href="/dashboard"
-              className="min-h-12 inline-flex items-center gap-2 border border-line-strong text-ink-soft hover:text-accent hover:border-accent px-5 py-2.5 rounded-xl transition-colors"
+              className="btn-secondary"
             >
               {tr('睇返我嘅進度', 'See my progress')}
             </Link>
@@ -230,7 +230,7 @@ export default function LongPracticeSession({
     // A11yButton !inline-flex）。缺呢個 class 時，md+ 會頂欄＋FAB 雙入口開同一個 panel。
     <div className="practice-session min-h-screen bg-surface px-4 py-6 text-ink sm:px-8 sm:py-10">
       <div className="mx-auto max-w-2xl">
-        <div className="chrome-material sticky top-0 z-30 -mx-1 mb-4 flex items-center justify-between gap-2 border-b border-line px-1 pb-3 pt-[calc(4rem+env(safe-area-inset-top))]">
+        <div className="chrome-material sticky top-0 z-30 -mx-1 mb-4 flex items-center justify-between gap-2 border-b border-line px-1 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
           <span className="flex min-w-0 items-center gap-2">
             {/* 科目名同 MC 頂欄一致（2026-12-12 真機：書寫頁頂欄冇科目名）。 */}
             <span className="min-w-0 text-[13px] font-medium leading-tight text-ink">
@@ -272,7 +272,7 @@ export default function LongPracticeSession({
  <button
                   key={c.key}
                   onClick={() => logCause(inviteFor, c.key)}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 text-sm border border-line-strong hover:border-accent hover:text-accent text-ink-soft rounded-xl px-3 py-2.5 transition-colors"
+                  className="btn-secondary text-sm"
                 >
                   <CauseMark cause={c.key} size="sm" />
                   {en ? c.en : c.zh}
@@ -281,7 +281,7 @@ export default function LongPracticeSession({
  </div>
  <button
               onClick={advance}
-              className="min-h-12 mt-3 text-sm text-ink-muted hover:text-accent transition-colors"
+              className="btn-text mt-3 text-sm"
             >
               {tr('暫時唔使，繼續 →', 'Skip for now →')}
             </button>

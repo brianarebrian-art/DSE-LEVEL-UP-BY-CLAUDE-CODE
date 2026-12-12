@@ -10,14 +10,14 @@ export default function EmergencyBanner() {
   const { locale } = useLocale()
   const en = locale === 'en'
   return (
-    <div className="mb-6 p-4 rounded-xl border border-line-strong bg-surface-raised text-center">
+    <div className="hotline-card mb-6 p-4 rounded-xl border border-line-strong bg-surface-raised text-center">
       <p className="text-sm text-ink-soft leading-relaxed">
         {en ? "Feeling overwhelmed? You're not alone. The Samaritans 24hr hotline: " : '覺得頂唔順？你唔係一個人。撒瑪利亞會 24hr 熱線：'}
-        <a href="tel:28960000" className="text-accent underline underline-offset-2 px-1 min-h-11 inline-flex items-center">2896 0000</a>
+        <a href="tel:28960000" className="hotline-link text-[var(--btn-primary)]">2896 0000</a>
         {' | '}{en ? 'Suicide Prevention: ' : '生命熱線：'}
-        <a href="tel:23820000" className="text-accent underline underline-offset-2 px-1 min-h-11 inline-flex items-center">2382 0000</a>
+        <a href="tel:23820000" className="hotline-link text-[var(--btn-primary)]">2382 0000</a>
         {' | '}{en ? 'Emotional support: ' : '情緒支援熱線：'}
-        <a href="tel:18288" className="text-accent underline underline-offset-2 px-1 min-h-11 inline-flex items-center">18288</a>
+        <a href="tel:18288" className="hotline-link text-[var(--btn-primary)]">18288</a>
       </p>
       {/* FIX: [C14] 加醫療免責聲明；[B5] white/50（對比臨界）→ white/70 */}
       <p className="text-xs text-ink-muted mt-1 leading-relaxed">

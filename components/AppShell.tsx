@@ -49,7 +49,7 @@ export default function AppShell({
   // 沉浸式頁冇 Navbar，先至保留右上角固定掣。練習頁 sticky 頂欄已有 pt-14
   // 留白、其他沉浸頁用 immersiveOffset 避開，唔會遮題目（行為不變）。
   const studentLanguage = showsStudentLanguageControl(pathname)
-  const immersiveOffset = immersiveLanguageOffset(pathname) ? 'pt-14' : ''
+  const immersiveOffset = pathname?.startsWith('/relax') && immersiveLanguageOffset(pathname) ? 'pt-14' : ''
 
 
   // 側欄由 lg 起出現（80px），xl 起 260px —— 見 components/Sidebar.tsx。
@@ -78,6 +78,11 @@ export default function AppShell({
         id="main-content"
         className={immersive ? immersiveOffset : `pt-16 pb-[calc(var(--bottom-nav-h)_+_env(safe-area-inset-bottom))] ${inset}`}
       >
+        {immersive && studentLanguage && !pathname?.startsWith('/relax') && (
+          <div className="immersive-lang-bar no-print">
+            <LanguageToggle compact />
+          </div>
+        )}
         {children}
         {/* 前／後頁導航掛喺呢度一次，唔喺任何 page.tsx 出現 —— 一張要人記得去
             加 <PageNav> 嘅清單，遲早會漏，而漏嗰次通常就係最值錢嗰次。
@@ -87,10 +92,10 @@ export default function AppShell({
         <PageNav />
       </main>
       {!immersive && footer}
-      {immersive && studentLanguage && (
+      {immersive && studentLanguage && pathname?.startsWith('/relax') && (
         <LanguageToggle
           compact
-          className={`no-print right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.625rem,env(safe-area-inset-top))] z-[110] ${pathname?.startsWith('/practice') ? 'absolute' : 'fixed'}`}
+          className="no-print fixed right-[max(12px,env(safe-area-inset-right))] top-[max(10px,env(safe-area-inset-top))] z-[110]"
         />
       )}
       </div>
