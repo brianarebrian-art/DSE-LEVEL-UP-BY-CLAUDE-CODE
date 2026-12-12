@@ -28,6 +28,7 @@ OptionNote,
 TableSpec,
 TextQuestion,
 } from '@/data/questions/types'
+import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
 
 export interface RawBankRow {
 id: string
