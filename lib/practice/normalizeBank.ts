@@ -84,7 +84,7 @@ if (options.length!== 4) return options
 const letters: string[] = []
 const stripped: string[] = []
 for (const o of options) {
-const m = o.match(/^\s*([A-Da-d])\s*[.)、:：]\s*(.+)$/s)?? o.match(/^\s*([A-D])\s+(?=[A-Z\u4e00-\u9fff])(.+)$/s)
+    const m = o.match(/^\s*([A-Da-d])\s*[.)、:：]\s*([\s\S]+)$/) ?? o.match(/^\s*([A-D])\s+(?=[A-Z\u4e00-\u9fff])([\s\S]+)$/)
 if (!m) return options
 letters.push(m[1].toUpperCase())
 stripped.push(m[2].trim())
