@@ -90,7 +90,7 @@ export default function HomePage() {
             {/* 手機首屏：吉祥物細尺寸伴隨 h1（六項大改①），快選位置不變、唔推落摺疊下 */}
             <div className="flex items-center justify-center gap-3 md:block">
               <h1 id="homepage-heading" className="font-serif hero-rise-1 mb-3 text-balance text-[2.125rem] font-bold leading-[1.3] tracking-tight text-ink sm:text-5xl">
-                {en ? (<><span className="whitespace-nowrap">A little practice.</span>{' '}<span className="whitespace-nowrap">A clearer mind.</span></>) : (<><span className="whitespace-nowrap">每日行少少，</span><span className="whitespace-nowrap">個腦清晰啲。</span></>)}
+                {en ? (<><span className="whitespace-nowrap">Master the logic,</span>{' '}<span className="whitespace-nowrap">not memorised answers.</span></>) : (<><span className="whitespace-nowrap">掌握邏輯，</span><span className="whitespace-nowrap">唔係背答案。</span></>)}
               </h1>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden width={714} height={581} className="mascot mb-3 w-20 shrink-0 sm:w-24 md:hidden" />
