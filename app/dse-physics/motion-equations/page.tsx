@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb, RelatedTopics } from '@/components/Seo/SeoNavigation'
+import EditorialEnglishSummary from '@/components/EditorialEnglishSummary'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import { createSeoMetadata } from '@/lib/seo'
 import { SITE_ORIGIN } from '@/lib/site'
@@ -41,6 +42,7 @@ export default function MotionEquationsPage() {
           { name: pageHeading, path },
         ]}
       />
+      <EditorialEnglishSummary title="Equations of motion, without the guesswork" summary="How to choose between the equations of uniformly accelerated motion, keep signs and directions consistent, and read velocity–time graphs. Includes worked examples and the limits of each equation." notesHref="/notes/physics" practiceHref="/subjects/physics" />
       <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
         <article className="prose prose-slate max-w-3xl">
           <JsonLd data={articleSchema} />

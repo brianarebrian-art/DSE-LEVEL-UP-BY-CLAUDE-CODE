@@ -2,6 +2,8 @@
 
 import { Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
+import Link from 'next/link'
+import { useLocale } from '@/lib/i18n'
 
 /**
  * 練習頁上方題庫導覽。有 `?subject=` 時改為 sr-only：學生首屏見題目，
@@ -43,5 +45,35 @@ export default function PracticeCatalogHeader({
     >
       <CatalogBody>{children}</CatalogBody>
     </Suspense>
+  )
+}
+
+
+/**
+ * 練習頁頁頭文案（2026-12-12 雙語審計）：原本寫死中文喺 server
+ * page.tsx，英文介面之下仍然中文。搬入 client component 跟 locale。
+ */
+export function PracticePageIntro() {
+  const { locale } = useLocale()
+  const en = locale === 'en'
+  return (
+    <>
+      <h1>{en ? 'DSE practice' : 'DSE 練習'}</h1>
+      <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+        {en
+          ? 'Master the logic, not memorised answers. Multiple-choice answers come with an instant explanation; written questions are for you to answer and self-assess against the reference answer — this is not AI marking.'
+          : '掌握邏輯，唔係背答案。選擇題答錯即時睇解析；書寫題自己寫、對照參考答案自評，唔係 AI 批改。'}
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+        {en
+          ? 'Basic features are free, with no ads. Without signing in you can do one set of 10 questions first; after that, sign in with Google to keep practising and sync your progress.'
+          : '基本功能免費，冇廣告。唔登入可以先做 1 節 10 題練習；做完之後用 Google 登入，就可以繼續做，進度亦會同步。'}
+      </p>
+      <p className="mt-3 text-sm">
+        <Link href="/subjects" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-accent-strong">
+          {en ? 'Choose a subject to begin' : '去科目總覽揀科開始'}
+        </Link>
+      </p>
+    </>
   )
 }

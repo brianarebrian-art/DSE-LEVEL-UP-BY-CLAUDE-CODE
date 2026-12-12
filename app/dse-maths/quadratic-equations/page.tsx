@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb } from '@/components/Seo/SeoNavigation'
+import EditorialEnglishSummary from '@/components/EditorialEnglishSummary'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import { createSeoMetadata, articleJsonLd } from '@/lib/seo'
 
@@ -24,6 +25,7 @@ export default function QuadraticEquationsPage() {
         { name: 'DSE Maths', path: '/dse-maths' },
         { name: '一元二次方程', path: '/dse-maths/quadratic-equations' }, // i18n-exempt: zh-Hant editorial content
       ]} />
+      <EditorialEnglishSummary title="Quadratic equations: three methods, worked in full" summary="How to solve quadratic equations by factorisation, completing the square and the quadratic formula, how to choose between them, and how the discriminant describes the nature of the roots. Includes step-by-step original examples and the errors students most often make." notesHref="/notes/math" practiceHref="/subjects/math" />
       <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
         <article className="max-w-3xl">
           <JsonLd data={articleStructuredData} />

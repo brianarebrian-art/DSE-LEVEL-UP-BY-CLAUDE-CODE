@@ -17,7 +17,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'DSE Level Up',
     short_name: 'DSE Level Up',
-    description: '免費 DSE 練習平台，提供科目目錄同原創改寫練習。可用練習以科目頁即時資料為準。選擇題只練判斷，唔等於成卷掌握。',
+    description: '基本功能免費、冇廣告嘅 DSE 練習平台，提供科目目錄同原創改寫練習。Basic features are free, with no ads. Original DSE practice questions by subject and topic.',
     start_url: '/',
     display: 'standalone',
     background_color: '#F4F0EA',

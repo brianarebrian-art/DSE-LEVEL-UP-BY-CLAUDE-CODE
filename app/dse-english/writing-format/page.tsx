@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb, RelatedTopics } from '@/components/Seo/SeoNavigation'
+import EditorialEnglishSummary from '@/components/EditorialEnglishSummary'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import { articleJsonLd, createSeoMetadata } from '@/lib/seo'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
@@ -14,7 +15,8 @@ export const metadata: Metadata = createSeoMetadata({ title, description, path: 
 export default function WritingFormatPage() {
   return <>
     <Breadcrumb items={[{ name: '首頁', path: '/' }, { name: 'DSE English', path: '/dse-english' }, { name: 'Writing format', path: '/dse-english/writing-format' }]} /> {/* i18n-exempt: zh-Hant editorial content */}
-    <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
+    <EditorialEnglishSummary title="English writing formats, step by step" summary="How common DSE English writing formats are structured — purpose, reader, opening, development and closing — with a self-assessment checklist. This page supports your own revision; it does not mark your writing or award a level." notesHref="/notes/english" practiceHref="/subjects/english" />
+      <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
       <article className="max-w-3xl">
         <JsonLd data={articleJsonLd({ title: h1, description, path: '/dse-english/writing-format' })} />
         <header>

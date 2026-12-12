@@ -5,6 +5,7 @@ import { getActiveSubjects, getSubject } from '@/data/subjects'
 import { getSubjectStudyNotes, getStudyNote } from '@/lib/notes/studyNotes'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import NotesSubjectClient from '../NotesSubjectClient'
+import { NotesTopicHeader, NotesTopicSiblings } from './NotesTopicChrome'
 
 // Structured data mirrors the bilingual visible note, independent of client locale.
 const tr = (zh: string, en: string) => `${zh} · ${en}`
@@ -92,28 +93,11 @@ export default async function NotesTopicPage({
       <JsonLd data={jsonLd} />
       <div className="min-h-screen bg-surface text-ink-soft">
         {/* SEO／AEO 可見正文：列印同螢幕互動版交俾 client（MathText＋QR），避免雙份。 */}
-        <header className="no-print mx-auto max-w-4xl px-4 pt-8">
-          <h1>{h1}</h1>
-          <p className="mt-2 text-sm leading-relaxed">{note.conceptZh}</p>
-          <p className="mt-2 text-sm leading-relaxed" lang="en">{note.conceptEn}</p>
-        </header>
+        <NotesTopicHeader titleZh={note.titleZh} titleEn={note.titleEn} conceptZh={note.conceptZh} conceptEn={note.conceptEn} />
 
         <NotesSubjectClient subjectId={subject} initialTopic={topic} />
 
-        {siblings.length > 0 && (
-          <nav className="no-print mx-auto max-w-4xl px-4 pb-10" aria-labelledby="related-notes-heading">
-            <h2 id="related-notes-heading" className="font-serif text-xl font-semibold text-ink">同科其他課題筆記 · More {meta.name} notes{/* i18n-exempt: 雙語已並列（server component 冇 locale） */}</h2>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {siblings.map((n) => (
-                <li key={n.topicId}>
-                  <a href={`/notes/${subject}/${n.topicId}`} className="flex min-h-11 items-center rounded-lg border border-line bg-surface-raised px-3 py-2 text-sm text-ink transition-colors hover:border-brand/50 hover:text-brand">
-                    {n.titleZh}<span className="text-ink-muted">{` · ${n.titleEn}`}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
+        <NotesTopicSiblings subject={subject} nameZh={meta.name} nameEn={meta.nameEn} siblings={siblings} />
       </div>
     </>
   )

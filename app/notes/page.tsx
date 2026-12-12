@@ -1,7 +1,7 @@
 import { PageBreadcrumb } from '@/components/Seo/SeoNavigation'
 import { completeSeoMetadata } from '@/lib/seo'
-import Link from 'next/link'
 import NotesOverview from './NotesOverview'
+import NotesPageHeader from './NotesPageHeader'
 import KnowledgeCardSearch from '@/components/KnowledgeCardSearch'
 import { STUDY_NOTE_SUBJECT_IDS, getSubjectStudyNotes } from '@/lib/notes/studyNotes'
 
@@ -25,20 +25,7 @@ export default async function NotesPage() {
   return (
     <div className="min-h-screen bg-surface text-ink-soft">
       <PageBreadcrumb path="/notes" title={String(metadata.title).replace(/\s*\|\s*DSE Level Up$/, '')} />
-      <header className="mx-auto max-w-4xl px-4 pt-8">
-        <h1 className="font-serif text-3xl font-semibold text-ink">學科筆記 · Subject revision notes{/* i18n-exempt: server component 無 locale hook */}</h1>
-        <div className="mt-2 h-1 w-14 rounded bg-brand" aria-hidden="true" />
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">按學科與課題瀏覽自學筆記：核心概念、必記要點、考試技巧同常見陷阱；個人練習紀錄只會在你的裝置上顯示。基本功能免費，冇廣告；筆記並非考評局官方材料。{/* i18n-exempt: server component 無 locale hook */}</p>
-        {coverage && coverage.notes > 0 && (
-          <p className="mt-2 text-sm text-ink-muted">
-            現有 {coverage.subjects} 科、{coverage.notes} 份課題筆記可閱讀；未有筆記嘅課題會如實標示，唔會用其他內容填。{/* i18n-exempt: server component 無 locale hook */}
-          </p>
-        )}
-        <nav className="mt-4 flex flex-wrap gap-2" aria-label="筆記入口">
-          <a href="#concept-search" className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface-raised px-4 py-2 text-sm font-medium text-ink hover:border-brand/50">查概念{/* i18n-exempt: server component 無 locale hook */}</a>
-          <Link href="/subjects" className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface-raised px-4 py-2 text-sm font-medium text-ink hover:border-brand/50">揀科目練習{/* i18n-exempt: server component 無 locale hook */}</Link>
-        </nav>
-      </header>
+      <NotesPageHeader coverage={coverage} />
       {/* 查概念（前 SENSEI 知識卡，階段 3 併入）：頁頭下方直接嵌搜尋組件，
           唔係一張連去舊頁嘅卡。科目頁四科入口連去 /notes#concept-search；
           scroll-mt 俾頂欄留位，錨點唔好俾頂欄遮住標題。 */}

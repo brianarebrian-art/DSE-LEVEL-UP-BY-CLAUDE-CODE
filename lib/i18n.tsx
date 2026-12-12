@@ -73,6 +73,59 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = htmlLang(locale)
   }, [locale])
 
+  // 文件標題跟介面語言（2026-12-12 雙語審計）：SSR metadata 係中文
+  // SEO 標題，唔跟 client locale；切換英文後瀏覽器分頁標題仍然中文，
+  // 睇唔明中文嘅學生分唔出邊頁。呢度按路徑換上英文標題，中文模式
+  // 還原 server 標題。未知路徑（科目／筆記課題等）用通用英文標題，
+  // 唔留中文殘留；SEO 抓取嘅仍係 server metadata，唔受影響。
+  useEffect(() => {
+    const TITLES_EN: Record<string, string> = {
+      '/': 'DSE Level Up | DSE revision platform | Master the logic, not memorised answers',
+      '/subjects': 'Subjects | DSE Level Up',
+      '/practice': 'DSE practice | DSE Level Up',
+      '/result': 'Practice result | DSE Level Up',
+      '/dashboard': 'My progress | DSE Level Up',
+      '/bookmarks': 'Saved questions | DSE Level Up',
+      '/account': 'Account | DSE Level Up',
+      '/notes': 'Subject revision notes | DSE Level Up',
+      '/paper-warrior': 'Printable practice papers | DSE Level Up',
+      '/answer-sheet': 'Paper answer sheet | DSE Level Up',
+      '/relax': 'Breathing space | DSE Level Up',
+      '/about': 'About & method | DSE Level Up',
+      '/privacy': 'Privacy policy | DSE Level Up',
+      '/terms': 'Terms of use | DSE Level Up',
+      '/transparency': 'Trust & transparency | DSE Level Up',
+      '/feedback': 'Feedback | DSE Level Up',
+      '/reading': 'English reading practice | DSE Level Up',
+      '/writing': 'English writing self-assessment | DSE Level Up',
+      '/source-lab': 'Source Lab | DSE Level Up',
+      '/cantonese': 'Everyday Cantonese for newcomers | DSE Level Up',
+      '/exam-day': 'Exam-day planner | DSE Level Up',
+      '/capsule': 'Time capsule | DSE Level Up',
+      '/waiting': 'Before results day | DSE Level Up',
+      '/logic-log': 'Revision footprint | DSE Level Up',
+      '/concept-net': 'Concept map | DSE Level Up',
+    }
+    const apply = () => {
+      if (locale === 'en') {
+        const wanted = TITLES_EN[window.location.pathname] ?? 'DSE Level Up'
+        if (document.title !== wanted) document.title = wanted
+      }
+    }
+    apply()
+    // Next.js 客戶端導航會重設標題為新頁 server metadata；短暫觀察
+    // <title> 變化再套用，唔長期監聽。
+    const titleEl = document.querySelector('title')
+    if (!titleEl || locale !== 'en') return
+    const observer = new MutationObserver(apply)
+    observer.observe(titleEl, { childList: true })
+    const stop = window.setTimeout(() => observer.disconnect(), 3000)
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(stop)
+    }
+  }, [locale])
+
   useEffect(() => {
     if (!userActed.current) return
     setAnnouncement(interfaceLanguageAnnouncement(locale))

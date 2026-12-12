@@ -15,6 +15,7 @@ import { topicEvidence } from '@/lib/topicEvidence'
 import { isMCExamFormat, PAPER_STRUCTURE, QUESTION_KIND_LABELS } from '@/data/dse-paper-formats'
 import { notPractisedSentence } from '@/lib/notPractisedHere'
 import { subjectGeneralFaq } from '../seoCopy'
+import { isChineseOnlyPaperSubject, isEnglishPaperSubject } from '@/lib/localePreference'
 
 export default function SubjectDetailView({ meta, topicLabels }: { meta: SubjectMeta; topicLabels: TopicLabel[] }) {
   const counts = useLiveBankCounts()
@@ -182,6 +183,17 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             {name}
           </h1>
  <p className="text-ink-muted text-lg">{description}</p>
+          {(isChineseOnlyPaperSubject(meta.id) || isEnglishPaperSubject(meta.id)) && (
+            <p className="mt-2 text-sm text-ink-muted">
+              {isChineseOnlyPaperSubject(meta.id)
+                ? en
+                  ? 'This subject is examined in Chinese only, so its questions stay in Chinese; the interface around them follows your language choice.'
+                  : '本科只設中文試卷，題目以中文作答；介面語言跟你嘅選擇。'
+                : en
+                  ? 'This subject is examined in English only, so its questions stay in English; the interface around them follows your language choice.'
+                  : '本科只設英文試卷，題目以英文作答；介面語言跟你嘅選擇。'}
+            </p>
+          )}
           {comingSoon
             ? <p className="mt-2 text-sm text-ink-muted">{en ? 'Practice for this subject is not open yet. Opening will be announced here.' : '呢科練習暫未開放，開放後會喺呢度公佈。'}</p>
             : inventory === null

@@ -151,7 +151,7 @@ export default function BookmarkButton({
             onClick={() => setPickerOpen(false)}
             className="mt-2 min-h-12 text-xs text-ink-muted underline underline-offset-4 transition-colors hover:text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
-            {en ? `Leave it in ${DEFAULT_FOLDER}` : `就咁放喺「${DEFAULT_FOLDER}」`}
+            {en ? 'Leave it in Unsorted' : `就咁放喺「${DEFAULT_FOLDER}」`}
           </button>
         </div>
       )}

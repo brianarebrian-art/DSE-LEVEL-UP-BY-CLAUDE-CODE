@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb, InternalLinkCard } from '@/components/Seo/SeoNavigation'
+import EditorialEnglishSummary from '@/components/EditorialEnglishSummary'
 import { createSeoMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createSeoMetadata({
@@ -18,7 +19,8 @@ export default function DseEnglishPage() {
   ]
   return <>
     <Breadcrumb items={[{ name: '首頁', path: '/' }, { name: 'DSE English', path: '/dse-english' }]} /> {/* i18n-exempt: zh-Hant editorial content */}
-    <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
+    <EditorialEnglishSummary title="DSE English reading and writing routes" summary="Routes into English reading and writing practice: identifying reader and text type, finding evidence in a passage, and structuring a written response. Practice material here is original, not official HKEAA papers." notesHref="/notes/english" practiceHref="/subjects/english" />
+      <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
       <article className="max-w-3xl">
         <header><p className="text-sm font-medium text-accent">HKDSE English Language</p><h1 className="mt-3 text-4xl font-medium leading-tight text-ink sm:text-5xl">DSE English 英文學習路線：寫作、閱讀與自評</h1><p className="mt-5 text-lg leading-8 text-ink-muted">先辨認題目要求你向誰說話、達到什麼目的，再處理文體和語言。華麗詞彙不能取代清楚的意思。</p></header> {/* i18n-exempt: zh-Hant editorial content */}
         <section className="mt-10" aria-labelledby="english-start"><h2 id="english-start" className="text-2xl font-medium">先決定你需要練習什麼</h2><div className="mt-5 overflow-x-auto"><table className="w-full text-left leading-7"><caption className="mb-3 text-left text-ink-muted">從常見困難選擇學習入口</caption><thead><tr><th scope="col" className="p-3">目前困難</th><th scope="col" className="p-3">可操作的下一步</th></tr></thead><tbody><tr><td className="p-3">不懂作文格式</td><td className="p-3">圈出角色、讀者、文體及目的，再閱讀文體比較表。</td></tr><tr><td className="p-3">段落只有立場，沒有說明</td><td className="p-3">每段寫一個觀點，補原因、具體例子及它如何支持目的。</td></tr><tr><td className="p-3">閱讀只會抄原文</td><td className="p-3">判斷問題要主旨、細節還是推論，再選相關證據。</td></tr><tr><td className="p-3">同類文法錯誤反覆出現</td><td className="p-3">一次集中檢查時態、主謂一致或代詞指向中的一項。</td></tr></tbody></table></div></section> {/* i18n-exempt: zh-Hant editorial content */}

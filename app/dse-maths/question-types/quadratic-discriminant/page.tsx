@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb, InternalLinkCard } from '@/components/Seo/SeoNavigation'
+import EditorialEnglishSummary from '@/components/EditorialEnglishSummary'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import { articleJsonLd, createSeoMetadata } from '@/lib/seo'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
@@ -25,6 +26,7 @@ export default function QuadraticDiscriminantQuestionTypePage() {
           { name: h1, path: '/dse-maths/question-types/quadratic-discriminant' },
         ]}
       />
+      <EditorialEnglishSummary title="Discriminant parameter questions, explained" summary="What discriminant parameter questions are really testing: using the nature of the roots to set up an equation or inequality for the parameter, then substituting back to check. Includes original worked examples and common mistakes. Not an official HKEAA question or marking scheme." notesHref="/notes/math" practiceHref="/subjects/math" />
       <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
         <article className="max-w-3xl">
           <JsonLd data={articleJsonLd({ title: h1, description, path: '/dse-maths/question-types/quadratic-discriminant' })} />

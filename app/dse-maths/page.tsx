@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb, InternalLinkCard } from '@/components/Seo/SeoNavigation'
+import EditorialEnglishSummary from '@/components/EditorialEnglishSummary'
 import { createSeoMetadata } from '@/lib/seo'
 
 const h1 = 'DSE Maths 數學筆記與解題路線' // i18n-exempt: zh-Hant editorial content
@@ -19,7 +20,8 @@ export default function DseMathsPage() {
   ]
   return <>
     <Breadcrumb items={[{ name: '首頁', path: '/' }, { name: 'DSE Maths', path: '/dse-maths' }]} /> {/* i18n-exempt: zh-Hant editorial content */}
-    <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
+    <EditorialEnglishSummary title="DSE Maths notes and solution routes" summary="A route map for compulsory-part Maths: start from where you get stuck, then choose the matching notes, worked examples and practice. It covers factorisation, completing the square, the quadratic formula, the discriminant and parameter questions, with sign checks and common-error fixes. These are original examples, not official HKEAA questions, and M1/M2 have their own syllabus requirements." notesHref="/notes/math" practiceHref="/subjects/math" />
+      <section lang="zh-Hant" data-editorial-content className="mx-auto max-w-5xl px-4 py-10">
       <article className="max-w-3xl">
         <header><p className="text-sm font-medium text-accent">HKDSE Mathematics · 必修部分學習入口</p><h1 className="mt-3 text-4xl font-medium leading-tight text-ink sm:text-5xl">{h1}</h1><p className="mt-5 text-lg leading-8 text-ink-muted">不要一次重看所有公式。先找出你在題目中停下的位置，再選擇對應筆記、原創例題及練習。</p></header> {/* i18n-exempt: zh-Hant editorial content */}
         <section className="mt-10" aria-labelledby="route-choice"><h2 id="route-choice" className="text-2xl font-medium">如何選擇下一個數學主題？</h2><div className="mt-5 overflow-x-auto"><table className="w-full text-left leading-7"><caption className="mb-3 text-left text-ink-muted">按目前的解題困難安排溫習</caption><thead><tr><th scope="col" className="p-3">遇到的困難</th><th scope="col" className="p-3">先處理的概念</th></tr></thead><tbody><tr><td className="p-3">找不到方程的根</td><td className="p-3">整理標準形式，辨認 a、b、c，再選擇因式分解或二次公式。</td></tr><tr><td className="p-3">不懂參數值或重根條件</td><td className="p-3">先用判別式描述根的性質，再解參數方程或不等式。</td></tr><tr><td className="p-3">答案算出來但不合題意</td><td className="p-3">代回原式，核對長度、時間及指定範圍等限制。</td></tr></tbody></table></div></section> {/* i18n-exempt: zh-Hant editorial content */}

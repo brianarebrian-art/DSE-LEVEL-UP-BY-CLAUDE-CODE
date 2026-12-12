@@ -207,14 +207,14 @@ export default function BookmarksView() {
  </>
  ) : (
  <>
- <h2 className="text-lg font-medium text-ink">{folder}</h2>
+ <h2 className="text-lg font-medium text-ink">{en && folder === DEFAULT_FOLDER ? 'Unsorted' : folder}</h2>
  <span className="text-xs text-ink-muted">{list.length}</span>
  <button
                     onClick={() => {
                       setRenaming(folder)
                       setDraft(folder)
                     }}
-                    aria-label={en ? `Rename folder ${folder}` : `重新命名「${folder}」`}
+                    aria-label={en ? `Rename folder ${folder === DEFAULT_FOLDER ? 'Unsorted' : folder}` : `重新命名「${folder}」`}
                     className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-line hover:text-accent"
                   >
  <FolderPen size={14} aria-hidden />
