@@ -7,8 +7,15 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-const { encodePaperCode, decodePaperCode, buildPaper, buildWrittenSection } =
-  await import('../paper/paper.ts')
+const {
+  encodePaperCode,
+  decodePaperCode,
+  buildPaper,
+  buildWrittenSection,
+  MAX_WRITTEN,
+  WRITTEN_SIZES,
+  PAPER_SIZES,
+} = await import('../paper/paper.ts')
 const { getSubjectMCQuestions, getWrittenQuestions } = await import('../../data/questions/index.ts')
 
 const BASE = { subject: 'math', topic: '', size: 20, seed: 'k22k' }
@@ -33,7 +40,7 @@ test('有乙部時加第 5 段，並可完整往返', () => {
 
 test('第 5 段格式錯或超範圍一律當無效，唔會靜靜當 0', () => {
   // 靜靜當 0 係最壞情況：學生張紙有乙部，開返嚟就話冇
-  for (const bad of ['math~all~20~k22k~2', 'math~all~20~k22k~w0', 'math~all~20~k22k~w4', 'math~all~20~k22k~ww', 'math~all~20~k22k~w2~x']) {
+  for (const bad of ['math~all~20~k22k~2', 'math~all~20~k22k~w0', 'math~all~20~k22k~w16', 'math~all~20~k22k~ww', 'math~all~20~k22k~w2~x']) {
     assert.equal(decodePaperCode(bad), null, `${bad} 應為無效`)
   }
 })
@@ -121,4 +128,35 @@ test('唔同難度 preset 抽唔同組合，同一 preset 重建一致', () => {
   assert.deepEqual(a, b)
   assert.notDeepEqual(a, c)
   assert.equal(new Set(a).size, a.length, '唔可以出重複題')
+})
+
+// ── 書寫上限放寬至接近完整卷（15 題，MC 維持 40）────────────────────────
+
+test('MAX_WRITTEN 係 15，介面選項去到 15，MC 上限維持 40', () => {
+  assert.equal(MAX_WRITTEN, 15)
+  assert.equal(Math.max(...WRITTEN_SIZES), 15)
+  assert.equal(Math.max(...PAPER_SIZES), 40)
+})
+
+test('w15 卷號可完整往返，w4（舊上限以外）而家合法', () => {
+  const spec = { ...BASE, subject: 'chinese', written: 15 }
+  assert.equal(encodePaperCode(spec), 'chinese~all~20~k22k~w15')
+  assert.deepEqual(decodePaperCode('chinese~all~20~k22k~w15'), spec)
+  assert.deepEqual(decodePaperCode('math~all~20~k22k~w4'), { ...BASE, written: 4 })
+})
+
+test('乙部抽到 15 題唔重複，同一 spec 重建一致', () => {
+  const seedPool = getWrittenQuestions('chinese')
+  assert.ok(seedPool.length > 0, 'chinese 書寫題庫唔可以係空')
+  // 複製成 20 條唔同 id，令測試唔受靜態題庫存量影響
+  const pool = Array.from({ length: 20 }, (_, i) => ({
+    ...seedPool[i % seedPool.length],
+    id: `${seedPool[i % seedPool.length].id}-copy${i}`,
+  }))
+  const spec = { ...BASE, subject: 'chinese', written: 15 }
+  const a = buildWrittenSection(spec, pool).map((q) => q.id)
+  const b = buildWrittenSection(spec, pool).map((q) => q.id)
+  assert.equal(a.length, 15)
+  assert.equal(new Set(a).size, 15, '唔可以出重複題')
+  assert.deepEqual(a, b)
 })

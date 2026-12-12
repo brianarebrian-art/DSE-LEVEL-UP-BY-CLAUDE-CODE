@@ -7,6 +7,7 @@ import {
   buildPaper,
   buildWrittenSection,
   encodePaperCode,
+  MAX_WRITTEN,
   PAPER_DIFFICULTY_PRESETS,
   type PaperDifficultyPreset,
   type PaperSpec,
@@ -68,10 +69,18 @@ export async function POST(request: Request) {
   if (typeof size !== 'number' || !Number.isInteger(size) || size < 1 || size > 40) {
     return NextResponse.json({ error: 'invalid_size' }, { status: 400 })
   }
-  const writtenN =
-    typeof written === 'number' && Number.isInteger(written) && written >= 0 && written <= 3
-      ? written
-      : 0
+  // written 缺席 = 冇乙部（舊 client 相容）；有俾但唔係 0–MAX_WRITTEN 整數
+  // 一律 400，唔可以靜靜當 0 —— 學生揀咗書寫題，出到嚟冇乙部係最壞情況。
+  if (
+    written !== undefined &&
+    (typeof written !== 'number' ||
+      !Number.isInteger(written) ||
+      written < 0 ||
+      written > MAX_WRITTEN)
+  ) {
+    return NextResponse.json({ error: 'invalid_written' }, { status: 400 })
+  }
+  const writtenN: number = typeof written === 'number' ? written : 0
 
   const spec: PaperSpec = {
     subject,
@@ -125,11 +134,15 @@ export async function POST(request: Request) {
   }
 
   const items = buildPaper(spec, pool).map((item) => projectPaperMc(item, withExplain))
+  // 純書寫卷（冇 MC 題但有書寫題）：自動補乙部，題數跟 size 上限封頂
+  // MAX_WRITTEN，並寫入 spec／卷號 w 段，令對答案頁重建到同一批題；
+  // 唔再靠 key route 猜 fallback。舊卷號（冇 w 段）嘅 fallback 見 key route。
+  if (writtenN === 0 && items.length === 0) {
+    spec.written = Math.min(size, MAX_WRITTEN)
+  }
   // 答案卷模式（withExplain）先至附參考答案同評分準則，client 會將佢哋
   // 排喺試卷完之後嘅獨立答案卷，唔會同題目混埋；純題目模式一律唔附。
-  const writtenSpec =
-    writtenN > 0 ? spec : items.length === 0 ? { ...spec, written: Math.min(size, 3) } : spec
-  const writtenItems = buildWrittenSection(writtenSpec, writtenPool).map((q) =>
+  const writtenItems = buildWrittenSection(spec, writtenPool).map((q) =>
     projectPaperWritten(q, withExplain),
   )
 

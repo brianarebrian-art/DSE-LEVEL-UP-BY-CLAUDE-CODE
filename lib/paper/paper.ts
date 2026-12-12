@@ -52,10 +52,11 @@ const SEP = '~'
 export const PAPER_SIZES = [10, 20, 30, 40] as const
 const MAX_SIZE = 40
 
-// 乙部書寫題。上限 3 條，同 `DEFAULT_LONG_SESSION` 一致 —— 一條長題目建議用時
-// 5–15 分鐘，四條以上就唔再係「一份可以坐低做完嘅卷」。
-export const WRITTEN_SIZES = [0, 1, 2, 3] as const
-const MAX_WRITTEN = 3
+// 乙部書寫題。上限 15 條，接近完整卷嘅書寫量（甲部 MC 上限維持 40 條）。
+// 細份練習照揀 1–3 條；揀到 10／15 條就係成份卷咁做，建議時限會跟住
+// 每題 suggestedMinutes 累計，唔會扮短卷。題庫存量唔夠時取到幾多得幾多。
+export const WRITTEN_SIZES = [0, 1, 2, 3, 6, 10, 15] as const
+export const MAX_WRITTEN = 15
 
 // ── 確定性 PRNG（mulberry32）——同一 seed 永遠同一序列，跨裝置一致。
 function rngFrom(seedStr: string): () => number {
@@ -123,7 +124,7 @@ export function decodePaperCode(code: string): PaperSpec | null {
   if (!subject || !seed || !Number.isInteger(size) || size < 1 || size > MAX_SIZE) return null
 
   const spec: PaperSpec = { subject, topic: topic === 'all' ? '' : topic, size, seed }
-  // 附加段：w<1-3>（乙部題數）、d<preset>（難度分佈），各最多出現一次。
+  // 附加段：w<1-15>（乙部題數）、d<preset>（難度分佈），各最多出現一次。
   // 格式錯一律當無效，唔靜靜當預設 —— 學生張紙有乙部，開返嚟唔可以話冇。
   for (const extra of extras) {
     const w = /^w(\d+)$/.exec(extra)

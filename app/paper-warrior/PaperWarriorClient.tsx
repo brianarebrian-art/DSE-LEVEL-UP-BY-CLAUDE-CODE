@@ -538,8 +538,8 @@ export default function PaperWarriorClient() {
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
                 {tr(
-                  '書寫題冇客觀對錯，對答案時出參考答案同評分準則畀你自評，唔會計入甲部分數。',
-                  'Written questions have no objective right answer: the answer booklet shows a model answer and marking scheme for you to self-assess. They never count toward the Section A score.',
+                  '書寫題冇客觀對錯，對答案時出參考答案同評分準則畀你自評，唔會計入甲部分數。最多 15 題，接近完整卷嘅書寫量。',
+                  'Written questions have no objective right answer: the answer booklet shows a model answer and marking scheme for you to self-assess. They never count toward the Section A score. Up to 15 questions — close to a full paper’s written load.',
                 )}
               </p>
             </div>

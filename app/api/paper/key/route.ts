@@ -53,6 +53,10 @@ export async function POST(request: Request) {
   if (rawItems.length === 0 && writtenPool.length === 0) {
     return NextResponse.json({ error: 'empty_paper' }, { status: 404 })
   }
+  // 舊卷相容：上限放寬前印出嘅純書寫卷，卷號冇 w 段、乙部係當時
+  // fallback 嘅 min(size, 3) 題。呢度必須維持 3，唔可以跟新上限
+  // MAX_WRITTEN 放大，否則舊紙對答案會多出冇印過嘅題。新卷喺 build
+  // 時已把乙部題數寫入 w 段，唔會行呢條 fallback。
   const writtenSpec = spec.written
     ? spec
     : rawItems.length === 0
