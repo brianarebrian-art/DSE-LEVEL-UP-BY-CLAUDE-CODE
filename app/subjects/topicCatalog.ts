@@ -1393,36 +1393,36 @@ export const TOPIC_LABELS: Record<string, TopicLabel[]> = {
     },
     {
       "id": "set_texts_films_chinatown",
-      "zh": "set_texts_films_chinatown",
-      "en": "set_texts_films_chinatown",
+      "zh": "2027 set film: Chinatown (1974)",
+      "en": "2027 set film: Chinatown (1974)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_films_life_of_pi",
-      "zh": "set_texts_films_life_of_pi",
-      "en": "set_texts_films_life_of_pi",
+      "zh": "2027 set film: Life of Pi (2012)",
+      "en": "2027 set film: Life of Pi (2012)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_films_the_painted_veil",
-      "zh": "set_texts_films_the_painted_veil",
-      "en": "set_texts_films_the_painted_veil",
+      "zh": "2027 set films: The Painted Veil (2006), John Curran",
+      "en": "2027 set films: The Painted Veil (2006), John Curran",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_films_the_remains_of_the_day",
-      "zh": "set_texts_films_the_remains_of_the_day",
-      "en": "set_texts_films_the_remains_of_the_day",
+      "zh": "2027 set films: The Remains of the Day (1993), James Ivory",
+      "en": "2027 set films: The Remains of the Day (1993), James Ivory",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_films_vertigo",
-      "zh": "set_texts_films_vertigo",
-      "en": "set_texts_films_vertigo",
+      "zh": "2027 set films: Vertigo (1958)",
+      "en": "2027 set films: Vertigo (1958)",
       "framework": "",
       "frameworkEn": ""
     },
@@ -1456,120 +1456,120 @@ export const TOPIC_LABELS: Record<string, TopicLabel[]> = {
     },
     {
       "id": "set_texts_poetry_buffalo_bills",
-      "zh": "set_texts_poetry_buffalo_bills",
-      "en": "set_texts_poetry_buffalo_bills",
+      "zh": "Set poetry (Buffalo Bill's)",
+      "en": "Set poetry (Buffalo Bill's)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_crow_and_the_birds",
-      "zh": "set_texts_poetry_crow_and_the_birds",
-      "en": "set_texts_poetry_crow_and_the_birds",
+      "zh": "Set poetry (Crow and the Birds)",
+      "en": "Set poetry (Crow and the Birds)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_full_moon_and_little_frieda",
-      "zh": "set_texts_poetry_full_moon_and_little_frieda",
-      "en": "set_texts_poetry_full_moon_and_little_frieda",
+      "zh": "Set poetry (Full Moon and Little Frieda)",
+      "en": "Set poetry (Full Moon and Little Frieda)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_head_of_english",
-      "zh": "set_texts_poetry_head_of_english",
-      "en": "set_texts_poetry_head_of_english",
+      "zh": "2027 set poetry: Duffy, first prescribed poem",
+      "en": "2027 set poetry: Duffy, first prescribed poem",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_in_mrs_tilschers_class",
-      "zh": "set_texts_poetry_in_mrs_tilschers_class",
-      "en": "set_texts_poetry_in_mrs_tilschers_class",
+      "zh": "2027 set poetry: Duffy, third prescribed poem",
+      "en": "2027 set poetry: Duffy, third prescribed poem",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_it_doesnt_matter",
-      "zh": "set_texts_poetry_it_doesnt_matter",
-      "en": "set_texts_poetry_it_doesnt_matter",
+      "zh": "2027 set poetry: Dharker, third prescribed poem",
+      "en": "2027 set poetry: Dharker, third prescribed poem",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_like_rain_it_sounded_till_it_curved",
-      "zh": "set_texts_poetry_like_rain_it_sounded_till_it_curved",
-      "en": "set_texts_poetry_like_rain_it_sounded_till_it_curved",
+      "zh": "Set poetry (Like Rain it sounded till it curved)",
+      "en": "Set poetry (Like Rain it sounded till it curved)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_maggie_and_milly_and_molly_and_may",
-      "zh": "set_texts_poetry_maggie_and_milly_and_molly_and_may",
-      "en": "set_texts_poetry_maggie_and_milly_and_molly_and_may",
+      "zh": "Set poetry (maggie and milly and molly and may)",
+      "en": "Set poetry (maggie and milly and molly and may)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_nobody_loses_all_the_time",
-      "zh": "set_texts_poetry_nobody_loses_all_the_time",
-      "en": "set_texts_poetry_nobody_loses_all_the_time",
+      "zh": "Set poetry (nobody loses all the time)",
+      "en": "Set poetry (nobody loses all the time)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_number_106",
-      "zh": "set_texts_poetry_number_106",
-      "en": "set_texts_poetry_number_106",
+      "zh": "Set poetry (Number 106)",
+      "en": "Set poetry (Number 106)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_recognition",
-      "zh": "set_texts_poetry_recognition",
-      "en": "set_texts_poetry_recognition",
+      "zh": "Set poetry (Recognition)",
+      "en": "Set poetry (Recognition)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_speech_balloon",
-      "zh": "set_texts_poetry_speech_balloon",
-      "en": "set_texts_poetry_speech_balloon",
+      "zh": "Set poetry (Speech balloon)",
+      "en": "Set poetry (Speech balloon)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_there_came_a_wind_like_a_bugle",
-      "zh": "set_texts_poetry_there_came_a_wind_like_a_bugle",
-      "en": "set_texts_poetry_there_came_a_wind_like_a_bugle",
+      "zh": "Set poetry (There came a Wind like a Bugle)",
+      "en": "Set poetry (There came a Wind like a Bugle)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_theres_a_certain_slant_of_light",
-      "zh": "set_texts_poetry_theres_a_certain_slant_of_light",
-      "en": "set_texts_poetry_theres_a_certain_slant_of_light",
+      "zh": "Set poetry (There's a certain Slant of light)",
+      "en": "Set poetry (There's a certain Slant of light)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_poetry_thrushes",
-      "zh": "set_texts_poetry_thrushes",
-      "en": "set_texts_poetry_thrushes",
+      "zh": "Set poetry (Thrushes)",
+      "en": "Set poetry (Thrushes)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_short_stories_a_family_supper",
-      "zh": "set_texts_short_stories_a_family_supper",
-      "en": "set_texts_short_stories_a_family_supper",
+      "zh": "Set short story (A Family Supper)",
+      "en": "Set short story (A Family Supper)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_short_stories_i_can_speak",
-      "zh": "set_texts_short_stories_i_can_speak",
-      "en": "set_texts_short_stories_i_can_speak",
+      "zh": "Set short story (I Can Speak!™)",
+      "en": "Set short story (I Can Speak!™)",
       "framework": "",
       "frameworkEn": ""
     },
@@ -1582,15 +1582,15 @@ export const TOPIC_LABELS: Record<string, TopicLabel[]> = {
     },
     {
       "id": "set_texts_short_stories_sweetness",
-      "zh": "set_texts_short_stories_sweetness",
-      "en": "set_texts_short_stories_sweetness",
+      "zh": "Set short story (Sweetness)",
+      "en": "Set short story (Sweetness)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "set_texts_short_stories_thank_you_mam",
-      "zh": "set_texts_short_stories_thank_you_mam",
-      "en": "set_texts_short_stories_thank_you_mam",
+      "zh": "Set short story (Thank You, M'am)",
+      "en": "Set short story (Thank You, M'am)",
       "framework": "",
       "frameworkEn": ""
     },
@@ -1617,64 +1617,64 @@ export const TOPIC_LABELS: Record<string, TopicLabel[]> = {
     },
     {
       "id": "strands_appreciation_and_response",
-      "zh": "strands_appreciation_and_response",
-      "en": "strands_appreciation_and_response",
+      "zh": "Appreciation and Response strand: critical interpretation, informed personal response, intertextual and social connections, comparison, allusion tracing, cross-media links and creative expression",
+      "en": "Appreciation and Response strand: critical interpretation, informed personal response, intertextual and social connections, comparison, allusion tracing, cross-media links and creative expression",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "strands_knowledge_of_literary_forms_and_conventions",
-      "zh": "strands_knowledge_of_literary_forms_and_conventions",
-      "en": "strands_knowledge_of_literary_forms_and_conventions",
+      "zh": "Knowledge of Literary Forms and Conventions",
+      "en": "Knowledge of Literary Forms and Conventions",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "strands_language_enhancement",
-      "zh": "strands_language_enhancement",
-      "en": "strands_language_enhancement",
+      "zh": "2027 strands: Language Enhancement (C&A Guide 2023)",
+      "en": "2027 strands: Language Enhancement (C&A Guide 2023)",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "teaching_units_drama",
-      "zh": "teaching_units_drama",
-      "en": "teaching_units_drama",
+      "zh": "Teaching Units: Drama",
+      "en": "Teaching Units: Drama",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "teaching_units_film",
-      "zh": "teaching_units_film",
-      "en": "teaching_units_film",
+      "zh": "Teaching Units: Film",
+      "en": "Teaching Units: Film",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "teaching_units_literary_appreciation",
-      "zh": "teaching_units_literary_appreciation",
-      "en": "teaching_units_literary_appreciation",
+      "zh": "Teaching Units: Literary Appreciation",
+      "en": "Teaching Units: Literary Appreciation",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "teaching_units_poetry",
-      "zh": "teaching_units_poetry",
-      "en": "teaching_units_poetry",
+      "zh": "Teaching Units: Poetry",
+      "en": "Teaching Units: Poetry",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "teaching_units_prose_fiction",
-      "zh": "teaching_units_prose_fiction",
-      "en": "teaching_units_prose_fiction",
+      "zh": "2027 teaching unit: Prose Fiction",
+      "en": "2027 teaching unit: Prose Fiction",
       "framework": "",
       "frameworkEn": ""
     },
     {
       "id": "teaching_units_schools_of_literary_criticism",
-      "zh": "teaching_units_schools_of_literary_criticism",
-      "en": "teaching_units_schools_of_literary_criticism",
+      "zh": "Teaching Units: Schools of Literary Criticism",
+      "en": "Teaching Units: Schools of Literary Criticism",
       "framework": "",
       "frameworkEn": ""
     }
