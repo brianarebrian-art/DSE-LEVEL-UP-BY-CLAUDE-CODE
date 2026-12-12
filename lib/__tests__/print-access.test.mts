@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 const mod: any = await import('../paper/printAccess.ts')
-const { decidePrintAccess, validatePrintCheckout, refundTargetPapers, PRINT_PRODUCTS } =
+const { decidePrintAccess, validatePrintCheckout, refundTargetPapers, PRINT_PRODUCTS, generatePaperBeforeCharge } =
   mod.default ?? mod
 
 test('products: single HK$12/+1, pack HK$79/+10', () => {
@@ -68,4 +68,53 @@ test('refundTargetPapers: full refund revokes all, partial pro-rata floor', () =
   assert.equal(refundTargetPapers(10, 7900, 3950), 5)
   assert.equal(refundTargetPapers(1, 1200, 600), 0)
   assert.equal(refundTargetPapers(10, 7900, 0), 0)
+})
+
+// P0-1 故障注入：生成失敗唔扣額；扣額冪等重試唔重扣。
+test('fault injection: generation failure never charges', async () => {
+  let credits = 3
+  let chargeCalls = 0
+  const charge = async () => { chargeCalls++; credits--; return { source: 'credit' } }
+  await assert.rejects(
+    generatePaperBeforeCharge({
+      generate: async () => { throw new Error('supabase_500') },
+      charge,
+    }),
+    /supabase_500/,
+  )
+  assert.equal(chargeCalls, 0)
+  assert.equal(credits, 3)
+})
+
+test('fault injection: success charges once; same-spec retry is duplicate, no double charge', async () => {
+  let credits = 3
+  const ledger = new Set()
+  const chargeFor = (key) => async () => {
+    if (ledger.has(key)) return { source: 'credit', duplicate: true, creditsRemaining: credits }
+    ledger.add(key); credits--
+    return { source: 'credit', duplicate: false, creditsRemaining: credits }
+  }
+  const first = await generatePaperBeforeCharge({ generate: async () => ({ items: [1] }), charge: chargeFor('spec-a') })
+  assert.equal(first.access.duplicate, false)
+  assert.equal(credits, 2)
+  // 模擬扣額成功但回應遺失，同一規格（同一 seed）重試
+  const retry = await generatePaperBeforeCharge({ generate: async () => ({ items: [1] }), charge: chargeFor('spec-a') })
+  assert.equal(retry.access.duplicate, true)
+  assert.equal(credits, 2)
+  // 換規格係新一份，照扣
+  const other = await generatePaperBeforeCharge({ generate: async () => ({ items: [2] }), charge: chargeFor('spec-b') })
+  assert.equal(other.access.duplicate, false)
+  assert.equal(credits, 1)
+})
+
+test('fault injection: leak-guard style failure after build still never charges', async () => {
+  let chargeCalls = 0
+  await assert.rejects(
+    generatePaperBeforeCharge({
+      generate: async () => { const paper = { items: [1] }; throw new Error('answer_leak_guard') },
+      charge: async () => { chargeCalls++ },
+    }),
+    /answer_leak_guard/,
+  )
+  assert.equal(chargeCalls, 0)
 })

@@ -94,6 +94,9 @@ export default function PaperWarriorClient() {
   const [paper, setPaper] = useState<PaperView | null>(null)
   const [revealCode, setRevealCode] = useState(false)
   const [buildError, setBuildError] = useState(false)
+  const [chargeUnknown, setChargeUnknown] = useState(false)
+  // P0-1：同一規格重試沿用同一 seed，扣額 idempotency key 先至成立，唔會重扣。
+  const pendingSeed = useRef<{ fingerprint: string; seed: string } | null>(null)
   const [gateError, setGateError] = useState<'login_required' | 'print_not_entitled' | null>(null)
   const [paywall, setPaywall] = useState<{
     configured: boolean
@@ -147,10 +150,15 @@ export default function PaperWarriorClient() {
     const seq = ++requestSeq.current
     setBusy(true)
     setBuildError(false)
+    setChargeUnknown(false)
     setGateError(null)
     try {
       const wanted = subjectHasWritten ? written : 0
-      const seed = newSeed()
+      const fingerprint = JSON.stringify({ subject, topic, size, written: wanted, withExplain, diff })
+      if (!pendingSeed.current || pendingSeed.current.fingerprint !== fingerprint) {
+        pendingSeed.current = { fingerprint, seed: newSeed() }
+      }
+      const seed = pendingSeed.current.seed
       const res = await fetch('/api/paper/build', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -159,7 +167,11 @@ export default function PaperWarriorClient() {
       if (seq !== requestSeq.current) return
       if (!res.ok) {
         setPaper(null)
-        const errBody = (await res.json().catch(() => null)) as { error?: string } | null
+        const errBody = (await res.json().catch(() => null)) as {
+          error?: string
+          charged?: boolean | null
+        } | null
+        if (errBody?.charged === null) setChargeUnknown(true)
         if (res.status === 402 && errBody?.error === 'login_required') {
           setGateError('login_required')
         } else if (res.status === 402) {
@@ -173,14 +185,19 @@ export default function PaperWarriorClient() {
       const body = (await res.json()) as PaperView
       void loadPaywall()
       if (seq !== requestSeq.current) return
+      // 成功先清 pending seed：下一次撳生成係新一份新卷。
+      pendingSeed.current = null
       setRevealCode(false)
-      setPaper(body.items?.length ? body : null)
-      if (!body.items?.length) setBuildError(true)
+      const hasPaper = Boolean(body.items?.length || body.writtenItems?.length)
+      setPaper(hasPaper ? body : null)
+      if (!hasPaper) setBuildError(true)
     } catch {
       if (seq !== requestSeq.current) return
       setPaper(null)
       setRevealCode(false)
       setBuildError(true)
+      // 網絡中斷結果不明：可能已扣。沿用同一 seed 重試，總共只扣一次。
+      setChargeUnknown(true)
     } finally {
       setBusy(false)
     }
@@ -334,8 +351,8 @@ export default function PaperWarriorClient() {
           <h2 className="text-base font-medium text-ink">{tr('列印練習卷收費', 'Printable practice papers')}</h2>
           <p className="mt-1 text-sm text-ink-muted">
             {tr(
-              '基本功能免費、冇廣告；收費只限列印練習卷。每個帳戶可以免費試 1 份，之後按需要買額度。',
-              'Core features are free with no ads; only printable practice papers are paid. Every account gets 1 free trial paper, then buys credits as needed.',
+              '基本功能免費、冇廣告；收費只限列印練習卷。每個帳戶可以免費試 1 份，之後按需要買額度。試卷成功生成先至扣試用／額度，出唔到卷唔扣額。',
+              'Core features are free with no ads; only printable practice papers are paid. Every account gets 1 free trial paper, then buys credits as needed. Your trial or credit is only used once the paper is generated successfully — if generation fails, nothing is charged.',
             )}
           </p>
           {paywall && !paywall.configured && (
@@ -676,7 +693,15 @@ export default function PaperWarriorClient() {
           {paper === null && (
             <p className="mt-4 text-xs text-ink-muted" role={buildError ? 'status' : undefined}>
               {buildError
-                ? tr('這次未能生成試卷。可以再按一次。', 'The paper could not be built this time. You can try again.')
+                ? chargeUnknown
+                  ? tr(
+                      '未能確認扣額狀態。再按一次會用同一份規格重試，總共只會扣一次，唔會重扣。',
+                      'We could not confirm the charge status. Press again to retry the same paper — you will only be charged once in total.',
+                    )
+                  : tr(
+                      '這次未能生成試卷，冇扣免費試用／額度。可以再按一次。',
+                      'The paper could not be built this time, and no trial or credit was used. You can try again.',
+                    )
                 : tr('撳「生成試卷」就會即刻喺下面出現預覽。', 'Press “Generate paper” and a preview appears below.')}
             </p>
           )}

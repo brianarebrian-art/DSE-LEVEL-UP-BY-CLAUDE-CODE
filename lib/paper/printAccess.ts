@@ -43,6 +43,23 @@ export const PRINT_PRODUCTS: Readonly<Record<PrintProductCode, PrintProduct>> = 
   },
 }
 
+/**
+ * P0-1 生成失敗唔扣額：必須先完整生成試卷，成功先至扣試用／額度。
+ * generate 拋錯（題庫 500／逾時、組卷、答案洩漏 guard 等）時 charge
+ * 根本唔會被呼叫，額度同試用都唔會郁，唔使事後補償入帳。
+ * charge 本身以試卷規格 hash 做 idempotency key（見 printCredits.ts）：
+ * 扣額成功但回應遺失時，用同一規格重試只會 duplicate、唔重扣，
+ * 並攞返同一份卷。前端重試必須沿用同一 seed 先至成立。
+ */
+export async function generatePaperBeforeCharge<TPaper, TAccess>(deps: {
+  generate: () => Promise<TPaper> | TPaper
+  charge: () => Promise<TAccess> | TAccess
+}): Promise<{ paper: TPaper; access: TAccess }> {
+  const paper = await deps.generate()
+  const access = await deps.charge()
+  return { paper, access }
+}
+
 export function isPrintProductCode(value: unknown): value is PrintProductCode {
   return value === 'single' || value === 'pack'
 }

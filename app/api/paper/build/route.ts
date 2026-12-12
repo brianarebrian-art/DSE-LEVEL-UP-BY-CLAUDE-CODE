@@ -17,6 +17,7 @@ import {
   consumePrintPaper,
   getPrintPaywallStatus,
 } from '@/lib/paper/printCredits'
+import { generatePaperBeforeCharge } from '@/lib/paper/printAccess'
 import { safeLog } from '@/lib/safeLog'
 import { resolveTopicAlias } from '@/lib/practice/subjectMap'
 
@@ -92,73 +93,131 @@ export async function POST(request: Request) {
   }
 
   const resolvedTopic = resolveTopicAlias(subject, topic || null) ?? ''
-  const pool = resolvedTopic
-    ? (await loadMcBank(subject)).filter((q) => q.topic === resolvedTopic)
-    : await loadMcBank(subject)
-  const writtenPoolAll = await loadWrittenBank(subject)
-  const writtenPool = resolvedTopic
-    ? writtenPoolAll.filter((q) => q.topic === resolvedTopic)
-    : writtenPoolAll
-  // 純書寫卷：MC 空但有書寫題時照出卷，唔好先 404。
-  // 扣額前先確認出得到卷，唔好扣咗試用／額度先發現冇題。
-  if (pool.length === 0 && writtenPool.length === 0) {
-    return NextResponse.json({ error: 'empty_paper' }, { status: 404 })
-  }
 
   // 收費閘（見 lib/paper/printAccess.ts）：Stripe 未接通時唔鎖人、
   // 維持免費；接通後每帳戶免費試 1 份，之後扣額度。未登入要先登入，
-  // 唔用裝置計試用。扣額以試卷規格 hash 做 idempotency key，
-  // 同一份卷重試／重印唔重扣。
-  let printAccess: { source: string; creditsRemaining: number | null } = {
-    source: 'not_configured',
-    creditsRemaining: null,
-  }
-  if (getPrintPaywallStatus().configured) {
+  // 唔用裝置計試用。
+  //
+  // P0-1 生成失敗唔扣額：次序係「先完整生成、成功先扣」。
+  // 題庫載入（Supabase 500／逾時）、組卷、投影、答案洩漏 guard
+  // 任何一步失敗，consumePrintPaper 根本唔會被呼叫，試用同額度
+  // 都唔會郁，唔使事後補償。扣額以試卷規格 hash 做 idempotency
+  // key：扣額成功但回應遺失時，同一規格（同一 seed）重試只會
+  // duplicate、唔重扣，並攞返同一份卷；前端重試沿用同一 seed。
+  const configured = getPrintPaywallStatus().configured
+  let userId: string | null = null
+  if (configured) {
     const user = await getAuthUser()
     if (!user) {
-      return NextResponse.json({ error: 'login_required' }, { status: 402 })
-    }
-    try {
-      const consumed = await consumePrintPaper(
-        user.id,
-        JSON.stringify({ subject, topic: resolvedTopic, size, seed, written: writtenN, diff, withExplain }),
+      return NextResponse.json(
+        { error: 'login_required', charged: false },
+        { status: 402 },
       )
-      if (!consumed.ok) {
-        return NextResponse.json({ error: 'print_not_entitled' }, { status: 402 })
-      }
-      printAccess = { source: consumed.source, creditsRemaining: consumed.creditsRemaining }
-    } catch (error) {
-      safeLog('error', 'print consume failed', error)
-      return NextResponse.json({ error: 'print_credits_unavailable' }, { status: 503 })
     }
+    userId = user.id
   }
 
-  const items = buildPaper(spec, pool).map((item) => projectPaperMc(item, withExplain))
-  // 純書寫卷（冇 MC 題但有書寫題）：自動補乙部，題數跟 size 上限封頂
-  // MAX_WRITTEN，並寫入 spec／卷號 w 段，令對答案頁重建到同一批題；
-  // 唔再靠 key route 猜 fallback。舊卷號（冇 w 段）嘅 fallback 見 key route。
-  if (writtenN === 0 && items.length === 0) {
-    spec.written = Math.min(size, MAX_WRITTEN)
-  }
-  // 答案卷模式（withExplain）先至附參考答案同評分準則，client 會將佢哋
-  // 排喺試卷完之後嘅獨立答案卷，唔會同題目混埋；純題目模式一律唔附。
-  const writtenItems = buildWrittenSection(spec, writtenPool).map((q) =>
-    projectPaperWritten(q, withExplain),
-  )
+  const fail = (code: string, status: number) =>
+    Object.assign(new Error(code), { code, status })
 
-  const body = {
-    spec,
-    code: encodePaperCode(spec),
-    withExplain,
-    items,
-    writtenItems,
-    printAccess,
-  }
-  if (!withExplain) {
-    const leaks = assertNoAnswerLeak(body)
-    if (leaks.length) {
-      return NextResponse.json({ error: 'answer_leak_guard' }, { status: 500 })
+  try {
+    const { paper, access: printAccess } = await generatePaperBeforeCharge({
+      generate: async () => {
+        const pool = resolvedTopic
+          ? (await loadMcBank(subject)).filter((q) => q.topic === resolvedTopic)
+          : await loadMcBank(subject)
+        const writtenPoolAll = await loadWrittenBank(subject)
+        const writtenPool = resolvedTopic
+          ? writtenPoolAll.filter((q) => q.topic === resolvedTopic)
+          : writtenPoolAll
+        // 純書寫卷：MC 空但有書寫題時照出卷，唔好先 404。
+        if (pool.length === 0 && writtenPool.length === 0) {
+          throw fail('empty_paper', 404)
+        }
+        const items = buildPaper(spec, pool).map((item) =>
+          projectPaperMc(item, withExplain),
+        )
+        // 純書寫卷（冇 MC 題但有書寫題）：自動補乙部，題數跟 size
+        // 上限封頂 MAX_WRITTEN，並寫入 spec／卷號 w 段，令對答案頁
+        // 重建到同一批題；唔再靠 key route 猜 fallback。
+        if (writtenN === 0 && items.length === 0) {
+          spec.written = Math.min(size, MAX_WRITTEN)
+        }
+        // 答案卷模式（withExplain）先至附參考答案同評分準則；純題目
+        // 模式一律唔附。
+        const writtenItems = buildWrittenSection(spec, writtenPool).map((q) =>
+          projectPaperWritten(q, withExplain),
+        )
+        if (items.length === 0 && writtenItems.length === 0) {
+          throw fail('empty_paper', 404)
+        }
+        const body = {
+          spec,
+          code: encodePaperCode(spec),
+          withExplain,
+          items,
+          writtenItems,
+        }
+        if (!withExplain) {
+          const leaks = assertNoAnswerLeak(body)
+          if (leaks.length) throw fail('answer_leak_guard', 500)
+        }
+        return body
+      },
+      charge: async () => {
+        if (!configured || !userId) {
+          return { source: 'not_configured', creditsRemaining: null, duplicate: false }
+        }
+        let consumed
+        try {
+          consumed = await consumePrintPaper(
+            userId,
+            JSON.stringify({
+              subject,
+              topic: resolvedTopic,
+              size,
+              seed,
+              written: writtenN,
+              diff,
+              withExplain,
+            }),
+          )
+        } catch (error) {
+          // RPC 結果不明（可能已扣但回應遺失）：唔可以講冇扣。
+          // 同一規格重試靠 idempotency key 保證總共只扣一次。
+          safeLog('error', 'print consume failed', error)
+          throw fail('print_credits_unavailable', 503)
+        }
+        if (!consumed.ok) throw fail('print_not_entitled', 402)
+        return {
+          source: consumed.source,
+          creditsRemaining: consumed.creditsRemaining,
+          duplicate: consumed.duplicate,
+        }
+      },
+    })
+    return NextResponse.json(
+      { ...paper, printAccess },
+      { headers: { 'cache-control': 'no-store' } },
+    )
+  } catch (error) {
+    const code = (error as { code?: string })?.code
+    const status = (error as { status?: number })?.status
+    if (code && status) {
+      return NextResponse.json(
+        {
+          error: code,
+          // 生成／空卷／洩漏 guard／冇額度：肯定冇扣。
+          // 扣額 RPC 結果不明：charged=null，靠同規格重試冪等收尾。
+          charged: code === 'print_credits_unavailable' ? null : false,
+        },
+        { status },
+      )
     }
+    safeLog('error', 'paper generation failed', error)
+    return NextResponse.json(
+      { error: 'paper_generation_failed', charged: false },
+      { status: 503 },
+    )
   }
-  return NextResponse.json(body, { headers: { 'cache-control': 'no-store' } })
 }
