@@ -63,7 +63,7 @@ export default function TextQuestionCard({
  )}&body=${encodeURIComponent(en ? 'I disagree with the reference answer because:\n' : '我對這題參考答案有不同看法，因為：\n')}`
 
   return (
-    <div className="bg-surface-raised border border-line rounded-2xl p-6">
+    <div className="bg-surface-raised border border-line rounded-2xl p-4 sm:p-6">
       {/* 題型標籤 */}
       <div className="flex items-center gap-2 mb-3">
  <span className="text-[11px] font-bold tracking-wide text-gold bg-surface-sunken border border-gold/30 rounded-full px-2.5 py-1">

@@ -89,7 +89,7 @@ export default function LongQuestionCard({
   ]
 
   return (
-    <div className="bg-surface-raised border border-line rounded-2xl p-6">
+    <div className="bg-surface-raised border border-line rounded-2xl p-4 sm:p-6">
       {/* 題型標籤 + 建議用時 */}
       <div className="flex items-center gap-2 mb-3 flex-wrap">
  <span className="text-[11px] font-bold tracking-wide text-gold bg-surface-sunken border border-gold/30 rounded-full px-2.5 py-1">

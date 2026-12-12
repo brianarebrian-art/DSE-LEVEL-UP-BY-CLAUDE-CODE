@@ -49,77 +49,66 @@ function renderTex(tex: string, displayMode: boolean): string {
 }
 
 function renderMathText(text: string): string {
-  // Markdown 表格（生物數據表等）：只認「| 開頭成行 + 分隔行」先渲染做
-  // table，cell 入面再行 MathText；唔引入完整 markdown，避免新攻擊面。
-  // 絕對值 |x| 呢類唔成行嘅 | 唔會誤判。
+  // 表格（生物/經濟數據表等）：題庫有三種寫法，全部要認——
+  // (a) 標準 markdown「| 表頭 | + |---| 分隔行」；
+  // (b) 有邊框無分隔行「| 項目 | 數值 |」連續多行（書寫題最常見，
+  //     2026-12-12 真機重測：舊版無邊框分支用 !isRow 排除咗呢種，
+  //     長/短答題幹成表 raw 顯示）；
+  // (c) 無邊框「時期 | 價格 | 數量」連續多行。
+  // 統一規則：連續 ≥2 行、每行 ≥1 個 |、欄數一致（分隔行可有可無，
+  // 出現就跳過），單行絕對值 |x| 唔誤判；cell 入面再行 MathText。
   if (text.includes('|') && text.includes('\n')) {
     const lines = text.split('\n')
-    const isRow = (l: string) => /^\s*\|.*\|\s*$/.test(l)
-    const isSep = (l: string) => /^\s*\|[\s:|-]+\|\s*$/.test(l) && l.includes('-')
-    // 無邊框 pipe 表（題庫常見：「時期 | 價格 | 數量」連續多行、無分隔行）：
-    // 連續 ≥2 行、每行 ≥1 個 |、欄數一致先當表，單行絕對值唔誤判。
     const pipeCells = (l: string) =>
       l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
-    const isPipeRow = (l: string) => l.includes('|') && pipeCells(l).length >= 2 && pipeCells(l).every((c) => c.length > 0)
+    const isSep = (l: string) =>
+      l.includes('-') && pipeCells(l).length >= 2 &&
+      pipeCells(l).every((c) => /^:?-{1,}:?$/.test(c))
+    const isPipeRow = (l: string) =>
+      // 要有表格式 pipe（行首/行尾 |，或空白夾住嘅 |），
+      // 唔好將連續兩行絕對值 |x| 誤判成表。
+      (l.trim().startsWith('|') || l.trim().endsWith('|') || l.includes(' | ')) &&
+      !isSep(l) && pipeCells(l).length >= 2 &&
+      pipeCells(l).some((c) => c.length > 0)
+    const tableHtml = (rows: string[][]) => {
+      const [head, ...body] = rows
+      return (
+        '<span class="my-2 block max-w-full overflow-x-auto"><table class="w-full border-collapse text-[13px] sm:text-sm">' +
+        '<thead><tr>' +
+        head.map((c) => `<th scope="col" class="border border-line px-1.5 py-1 text-left font-medium break-words sm:px-2">${renderMathText(c)}</th>`).join('') +
+        '</tr></thead><tbody>' +
+        body
+          .map(
+            (r) =>
+              '<tr>' +
+              r.map((c) => `<td class="border border-line px-1.5 py-1 break-words sm:px-2">${renderMathText(c)}</td>`).join('') +
+              '</tr>',
+          )
+          .join('') +
+        '</tbody></table></span>'
+      )
+    }
     let html = ''
     let i = 0
     let foundTable = false
     while (i < lines.length) {
-      if (
-        isPipeRow(lines[i]) &&
-        i + 1 < lines.length &&
-        isPipeRow(lines[i + 1]) &&
-        !isSep(lines[i + 1]) &&
-        pipeCells(lines[i]).length === pipeCells(lines[i + 1]).length &&
-        !isRow(lines[i])
-      ) {
+      const cols = isPipeRow(lines[i]) ? pipeCells(lines[i]).length : 0
+      // 下一行係同欄數數據行，或者分隔行之後有同欄數數據行，先當表。
+      const nextIsData =
+        i + 1 < lines.length && isPipeRow(lines[i + 1]) && pipeCells(lines[i + 1]).length === cols
+      const sepThenData =
+        i + 2 < lines.length && isSep(lines[i + 1]) &&
+        isPipeRow(lines[i + 2]) && pipeCells(lines[i + 2]).length === cols
+      if (cols >= 2 && (nextIsData || sepThenData)) {
         foundTable = true
-        const cols = pipeCells(lines[i]).length
-        const rows: string[][] = []
+        const rows: string[][] = [pipeCells(lines[i])]
+        i++
+        if (i < lines.length && isSep(lines[i])) i++
         while (i < lines.length && isPipeRow(lines[i]) && pipeCells(lines[i]).length === cols) {
           rows.push(pipeCells(lines[i]))
           i++
         }
-        const [head, ...body] = rows
-        html +=
-          '<span class="my-2 block overflow-x-auto"><table class="w-full border-collapse text-sm">' +
-          '<thead><tr>' +
-          head.map((c) => `<th scope="col" class="border border-line px-2 py-1 text-left font-medium">${renderMathText(c)}</th>`).join('') +
-          '</tr></thead><tbody>' +
-          body
-            .map(
-              (r) =>
-                '<tr>' +
-                r.map((c) => `<td class="border border-line px-2 py-1">${renderMathText(c)}</td>`).join('') +
-                '</tr>',
-            )
-            .join('') +
-          '</tbody></table></span>'
-      } else if (isRow(lines[i]) && i + 1 < lines.length && isSep(lines[i + 1])) {
-        foundTable = true
-        const cells = (l: string) =>
-          l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
-        const head = cells(lines[i])
-        i += 2
-        const body: string[][] = []
-        while (i < lines.length && isRow(lines[i])) {
-          body.push(cells(lines[i]))
-          i++
-        }
-        html +=
-          '<span class="my-2 block overflow-x-auto"><table class="w-full border-collapse text-sm">' +
-          '<thead><tr>' +
-          head.map((c) => `<th scope="col" class="border border-line px-2 py-1 text-left font-medium">${renderMathText(c)}</th>`).join('') +
-          '</tr></thead><tbody>' +
-          body
-            .map(
-              (r) =>
-                '<tr>' +
-                r.map((c) => `<td class="border border-line px-2 py-1">${renderMathText(c)}</td>`).join('') +
-                '</tr>',
-            )
-            .join('') +
-          '</tbody></table></span>'
+        html += tableHtml(rows)
       } else {
         html += renderMathText(lines[i])
         if (i < lines.length - 1) html += '\n'

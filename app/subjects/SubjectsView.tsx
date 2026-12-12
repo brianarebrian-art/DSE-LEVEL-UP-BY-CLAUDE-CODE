@@ -118,7 +118,7 @@ export default function SubjectsView() {
         {/* 題數載入唔到就唔顯示，唔用「題數未確認」佔位扮數據。 */}
         {/* 階段 7：生成插圖（public/illustrations/subjects/），裝飾用，科目名載義 */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" className="-mx-5 mb-4 h-28 w-[calc(100%+2.5rem)] max-w-none bg-surface-sunken object-cover transition-transform duration-200 group-hover:scale-[1.02]" />
+        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="eager" decoding="async" className="-mx-5 mb-4 h-28 w-[calc(100%+2.5rem)] max-w-none bg-surface-sunken object-cover transition-transform duration-200 group-hover:scale-[1.02]" />
  <h2 className="text-xl font-semibold mb-1 text-ink tracking-tight">
  <Link
             href={`/subjects/${s.id}`}
@@ -175,7 +175,7 @@ export default function SubjectsView() {
         </span>
  </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" className="mb-4 h-24 w-full rounded-lg object-cover opacity-60" />
+        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="eager" decoding="async" className="mb-4 h-24 w-full rounded-lg object-cover opacity-60" />
  <Link href={`/subjects/${s.id}`} className="inline-flex min-h-11 font-medium mb-1 text-ink-muted hover:text-accent">{name(s)}</Link>
  <div className="text-xs text-ink-muted leading-relaxed">{desc(s)}</div>
  <p className="mt-3 text-xs text-ink-muted">

@@ -121,12 +121,31 @@ export default function TableQuestionInput({
   }
 
   return (
-    // 手機窄屏橫向捲動，表格本身保持最小闊度，唔擠壓輸入格。
-    <div className="overflow-x-auto">
+    // 手機適配（2026-12-12 真機重測：舊版 min-w-[32rem] 闊過畫面，
+    // 要橫捲先見金額欄同判分）。改 table-fixed 按欄比例分闊：
+    // 首欄（項目）佔多啲，其餘平均；輸入格可縮到欄闊，唔使橫捲。
+    <div className="max-w-full overflow-x-hidden">
       <table
-        className="w-full min-w-[32rem] border-collapse text-sm"
+        className="w-full table-fixed border-collapse text-[13px] sm:text-sm"
         aria-label={table.title || (en ? 'Table' : '表格')}
       >
+        <colgroup>
+          {table.columns.map((column, index) => (
+            <col
+              key={column.key}
+              style={{
+                width:
+                  table.columns.length <= 2
+                    ? index === 0
+                      ? '55%'
+                      : '45%'
+                    : index === 0
+                      ? '34%'
+                      : `${66 / (table.columns.length - 1)}%`,
+              }}
+            />
+          ))}
+        </colgroup>
         {table.title ? (
           <caption className="caption-top pb-2 text-left font-semibold text-ink">
             {table.title}
@@ -138,7 +157,7 @@ export default function TableQuestionInput({
               <th
                 key={column.key}
                 scope="col"
-                className={`border-b border-line-strong px-2 py-1.5 font-medium text-ink-muted ${
+                className={`border-b border-line-strong px-1 py-1.5 font-medium text-ink-muted break-words sm:px-2 ${
                   isNumericColumn(column.kind, index) ? 'text-right' : 'text-left'
                 }`}
               >
@@ -164,7 +183,7 @@ export default function TableQuestionInput({
                   const numeric = isNumericColumn(column.kind, index)
                   const align = numeric ? 'text-right tabular-nums' : 'text-left'
                   if (!cell) {
-                    return <td key={column.key} className={`px-2 py-1.5 align-top ${align}`} />
+                    return <td key={column.key} className={`px-1 py-1.5 align-top sm:px-2 ${align}`} />
                   }
 
                   const isGiven =
@@ -178,9 +197,9 @@ export default function TableQuestionInput({
 
                   if (isGiven) {
                     return (
-                      <td key={column.key} className={`px-2 py-1.5 align-middle text-ink ${align}`}>
+                      <td key={column.key} className={`px-1 py-1.5 align-middle text-ink break-words sm:px-2 ${align}`}>
                         <span
-                          className={`inline-block min-w-16 px-1 ${
+                          className={`inline-block max-w-full px-0.5 break-words sm:px-1 ${
                             cell.total
                               ? // 總數格：上方單線＋下方雙底線（會計慣例）。
                                 'border-t border-line-strong border-b-4 [border-bottom-style:double] font-semibold'
@@ -194,7 +213,7 @@ export default function TableQuestionInput({
                   }
 
                   if (!isAnswerCell) {
-                    return <td key={column.key} className={`px-2 py-1.5 align-top ${align}`} />
+                    return <td key={column.key} className={`px-1 py-1.5 align-top sm:px-2 ${align}`} />
                   }
 
                   const key = tableCellKey(row.key, column.key)
@@ -216,7 +235,7 @@ export default function TableQuestionInput({
                     : 'border-line-strong'
 
                   return (
-                    <td key={column.key} className="px-2 py-1.5 align-top">
+                    <td key={column.key} className="px-1 py-1.5 align-top sm:px-2">
                       <div className={`flex items-center gap-1.5 ${numeric ? 'justify-end' : ''}`}>
                         <input
                           type="text"
@@ -237,10 +256,10 @@ export default function TableQuestionInput({
                             const formatted = formatOnBlur(event.target.value)
                             if (formatted !== event.target.value) onChange(key, formatted)
                           }}
-                          className={`min-h-11 w-full rounded-lg border bg-surface-sunken px-2.5 py-2 text-sm text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-accent disabled:cursor-not-allowed disabled:opacity-60 ${statusBorder} ${
+                          className={`min-h-11 w-full min-w-0 rounded-lg border bg-surface-sunken px-1.5 py-2 text-[13px] text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-2.5 sm:text-sm ${statusBorder} ${
                             inputKind === 'number'
-                              ? 'min-w-28 text-right tabular-nums'
-                              : 'min-w-36 text-left'
+                              ? 'text-right tabular-nums'
+                              : 'text-left'
                           } ${
                             cell.total
                               ? // 總數輸入格：底邊雙底線（輸入框本身提供上方邊框）。
@@ -249,7 +268,7 @@ export default function TableQuestionInput({
                           }`}
                         />
                         {marksLabel ? (
-                          <span className="shrink-0 text-xs text-ink-muted">{marksLabel}</span>
+                          <span className="shrink-0 text-[11px] text-ink-muted">{marksLabel}</span>
                         ) : null}
                       </div>
                       {result ? (

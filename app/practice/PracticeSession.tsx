@@ -967,8 +967,8 @@ export default function PracticeSession({
     const doneCount = resumeOffer.current
     const totalCount = resumeOffer.questionIds.length
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-surface px-4 pt-16 text-ink-soft">
- <div className="w-full max-w-md rounded-[var(--radius-card)] border border-line bg-surface-raised p-7 text-center shadow-[var(--shadow-float)]">
+      <div className="relative z-[80] flex min-h-screen flex-col items-center justify-center bg-surface px-4 pt-16 text-ink-soft">
+ <div className="relative z-[80] w-full max-w-md rounded-[var(--radius-card)] border border-line bg-surface-raised p-7 text-center shadow-[var(--shadow-float)]">
  <MapPin size={36} aria-hidden className="mx-auto mb-3 text-accent" />
  <h2 className="mb-2 text-lg font-semibold text-ink">
             {tr('你有份未做完嘅練習', 'You have an unfinished run')}
@@ -984,14 +984,16 @@ export default function PracticeSession({
           </p>
  <div className="flex flex-col gap-2.5">
  <button
+              type="button"
               onClick={acceptResume}
-              className="pressable min-h-12 w-full rounded-[var(--radius-control)] bg-accent-strong px-6 py-3 font-medium text-on-accent hover:bg-accent-hover"
+              className="pressable relative z-[80] min-h-12 w-full touch-manipulation rounded-[var(--radius-control)] bg-accent-strong px-6 py-3 font-medium text-on-accent hover:bg-accent-hover"
             >
               {tr(`繼續做第 ${doneCount + 1} 題`, `Continue from question ${doneCount + 1}`)}
             </button>
  <button
+              type="button"
               onClick={declineResume}
-              className="pressable min-h-12 w-full rounded-[var(--radius-control)] border border-line-strong bg-surface-raised px-6 py-3 text-sm text-ink-muted hover:bg-surface-sunken"
+              className="pressable relative z-[80] min-h-12 w-full touch-manipulation rounded-[var(--radius-control)] border border-line-strong bg-surface-raised px-6 py-3 text-sm text-ink-muted hover:bg-surface-sunken"
             >
               {tr('重新開始一份', 'Start a fresh one')}
             </button>
@@ -1063,7 +1065,7 @@ export default function PracticeSession({
 
         {/* 練習頂欄：返回｜科目｜題序；次要工具收入「更多」。判斷軌喺下面。 */}
         <div className="focus-dim sticky top-0 z-30 practice-sticky-head -mt-2 border-b border-line bg-surface pt-3 pb-3 mb-3">
- <div className="flex items-center gap-2 pr-12 text-sm">
+ <div className="flex items-center gap-1.5 pr-14 text-sm sm:gap-2">
  <Link
               href="/subjects"
               aria-label={tr('返回科目選擇', 'Back to subject list')}
@@ -1073,7 +1075,7 @@ export default function PracticeSession({
  <span className="whitespace-nowrap text-xs">{tr('返回', 'Back')}</span>
  </Link>
             {subjectMeta && (
-              <span className="min-w-0 flex-1 truncate text-ink-soft font-medium">
+              <span className="min-w-[6.5rem] flex-1 break-words text-[13px] leading-tight text-ink-soft font-medium sm:text-sm">
                 {tr(subjectMeta.name, subjectMeta.nameEn)}
               </span>
             )}
