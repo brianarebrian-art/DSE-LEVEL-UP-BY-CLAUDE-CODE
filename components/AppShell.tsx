@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import Sidebar from '@/components/Sidebar'
 import PageNav from '@/components/PageNav'
@@ -24,6 +25,25 @@ export default function AppShell({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
+  // 入新頁返頂、返回保留位置（取捨申報）：
+  // 全站 html{scroll-behavior:smooth} 令 Next 換頁時嘅 scroll-to-top 變成
+  // 平滑捲動，真機上未捲完就俾半透明頂欄遮住標題，感覺似保留咗上一頁位置。
+  // 前進導航（撳連結入科目頁等）喺度即時（instant）返頂，唔受 smooth 影響；
+  // 返回／前進（popstate）唔掂，交返瀏覽器／Next 還原上一頁捲動位置。
+  // 錨點連結（#hash）同首次載入（重新整理還原）都唔掂。
+  const popNavigation = useRef(false)
+  const firstPathname = useRef(true)
+  useEffect(() => {
+    const onPopState = () => { popNavigation.current = true }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+  useEffect(() => {
+    if (firstPathname.current) { firstPathname.current = false; return }
+    if (popNavigation.current) { popNavigation.current = false; return }
+    if (window.location.hash) return
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+  }, [pathname])
   const immersive = isImmersiveRoute(pathname)
   // 語言切換：一般頁面入 Navbar 頂欄（唔再 fixed 浮掣遮無障礙掣／漢堡選單）；
   // 沉浸式頁冇 Navbar，先至保留右上角固定掣。練習頁 sticky 頂欄已有 pt-14
@@ -70,7 +90,7 @@ export default function AppShell({
       {immersive && studentLanguage && (
         <LanguageToggle
           compact
-          className={`no-print right-3 top-2.5 z-[110] ${pathname?.startsWith('/practice') ? 'absolute' : 'fixed'}`}
+          className={`no-print right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.625rem,env(safe-area-inset-top))] z-[110] ${pathname?.startsWith('/practice') ? 'absolute' : 'fixed'}`}
         />
       )}
       </div>

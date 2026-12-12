@@ -306,7 +306,7 @@ export default function DashboardPageClient() {
  <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-end justify-between mb-8 gap-4 flex-wrap">
- <div>
+ <div className="min-w-0 flex-1 basis-48">
  <h1 className="text-3xl sm:text-4xl font-serif mb-1 text-ink">{d.title}</h1>
             {!quiet && (
               <p className="text-ink-muted text-sm">
@@ -325,7 +325,7 @@ export default function DashboardPageClient() {
                 擺喺呢度而唔係 Navbar：Navbar 橫向已迫到盡（見該檔實測寬度）。 */}
             <Link
               href="/exam-day"
-              className="inline-flex items-center gap-2 bg-surface-raised border border-line-strong text-ink-soft hover:text-ink hover:border-accent/40 px-4 py-2.5 rounded-xl transition-colors text-sm min-h-11"
+              className="inline-flex whitespace-nowrap items-center gap-2 bg-surface-raised border border-line-strong text-ink-soft hover:text-ink hover:border-accent/40 px-4 py-2.5 rounded-xl transition-colors text-sm min-h-11"
             >
  <CloudSun size={15} aria-hidden /> {en ? 'Exam-day brief' : '考試日管家'}
             </Link>
@@ -333,7 +333,7 @@ export default function DashboardPageClient() {
                 Navbar 檔頭實測寬度），第 8 條會喺 1280px 斷點爆版。 */}
             <Link
               href="/bookmarks"
-              className="inline-flex items-center gap-2 bg-surface-raised hover:bg-surface-sunken border border-line-strong text-ink-soft px-4 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm min-h-11"
+              className="inline-flex whitespace-nowrap items-center gap-2 bg-surface-raised hover:bg-surface-sunken border border-line-strong text-ink-soft px-4 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm min-h-11"
             >
  <Bookmark size={15} aria-hidden /> {en ? 'Saved' : '收藏'}
             </Link>
@@ -341,13 +341,13 @@ export default function DashboardPageClient() {
             <button
               onClick={() => setNotTonight(true)}
               title={en ? 'Hide all nudges and counters until 04:00' : '收起所有題目推送同計數，到 04:00 自動恢復'}
-              className="inline-flex items-center gap-2 bg-surface-raised hover:bg-surface-sunken border border-line-strong text-accent px-4 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm min-h-11"
+              className="inline-flex whitespace-nowrap items-center gap-2 bg-surface-raised hover:bg-surface-sunken border border-line-strong text-accent px-4 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm min-h-11"
             >
  <Moon size={15} aria-hidden /> {en ? 'Not tonight' : '今晚唔溫得'}
             </button>
  <Link
               href="/#quick-start"
-              className="inline-flex min-h-11 items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-5 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm"
+              className="inline-flex whitespace-nowrap min-h-11 items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-5 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm"
             >
               {d.continueP} <ArrowRight size={15} />
  </Link>

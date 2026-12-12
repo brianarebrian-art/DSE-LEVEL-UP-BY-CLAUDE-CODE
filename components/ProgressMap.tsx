@@ -87,8 +87,10 @@ export default function ProgressMap() {
       {/* 足跡摘要帶：吉祥物＋真實總結＋繼續掣 */}
       <div className="flex flex-wrap items-center gap-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/illustrations/mascot-celebrate.svg" alt="" aria-hidden width={640} height={515} loading="lazy" className="mascot w-24 shrink-0 rounded-xl object-cover sm:w-28" />
-        <div className="min-w-0 flex-1">
+        <img src="/illustrations/mascot-celebrate.svg" alt="" aria-hidden width={640} height={515} loading="lazy" className="mascot w-20 shrink-0 rounded-xl object-cover sm:w-28" />
+        {/* basis-48：文字欄最少約 12rem，唔夠位就成粒「繼續練習」掣換落下一行，
+            唔好夾到中文逐字斷行（真機實測）。 */}
+        <div className="min-w-0 flex-1 basis-48">
           <h2 id="progress-map" className="font-serif text-xl font-bold text-ink">
             {en ? 'Your footprints so far' : '你行過嘅路'}
           </h2>
@@ -100,7 +102,7 @@ export default function ProgressMap() {
         </div>
         <Link
           href={lastSubject ? `/practice?subject=${encodeURIComponent(lastSubject)}` : '/subjects'}
-          className="inline-flex min-h-12 items-center rounded-xl bg-accent-strong px-5 text-sm font-medium text-on-accent transition-colors duration-200 hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-xl bg-accent-strong px-5 text-sm font-medium text-on-accent transition-colors duration-200 hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto"
         >
           {en ? 'Continue practising' : '繼續練習'}
         </Link>

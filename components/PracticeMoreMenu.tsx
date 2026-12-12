@@ -67,7 +67,7 @@ export default function PracticeMoreMenu({
         <div
           id={panelId}
           role="menu"
-          className="absolute right-0 top-full z-40 mt-1 min-w-[11rem] rounded-xl border border-line bg-surface-raised p-1 shadow-md"
+          className="absolute right-0 top-full z-[120] mt-1 min-w-[11rem] rounded-xl border border-line bg-surface-raised p-1 shadow-md"
         >
           {!hideTimer && (
             <button

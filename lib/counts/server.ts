@@ -86,8 +86,13 @@ async function fetchAllCounts(): Promise<LiveBankCounts> {
   }
 
   const groups = new Map<string, [string, string, string, string, number]>()
+  // 分頁期間有新題入庫會令 offset 視窗移位，同一行可能喺兩頁重複出現；
+  // 按 id 去重，唔好將同一題計兩次（題數一時高一時低嘅來源之一）。
+  const seenIds = new Set<string>()
   for (const row of rows) {
     if (!row || typeof row.id !== 'string' || row.id.endsWith('_en')) continue
+    if (seenIds.has(row.id)) continue
+    seenIds.add(row.id)
     const frontendId = frontendIdForDbTopic(row.subject, row.topic)
     if (!frontendId) continue
     // 同練習池同一謂詞：withdrawn／hidden topic／pending 唔計入題量。

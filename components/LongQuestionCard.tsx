@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { ChevronDown, Flag, Clock } from 'lucide-react'
 import MathText from '@/components/MathText'
-import ExplanationBody from '@/components/ExplanationBody'
+import ExplanationBody, { stripRedundantHeading } from '@/components/ExplanationBody'
 import { isGenericMarkingScale, isGenericWritingGuide } from '@/lib/genericWritingGuide'
 // 第 3 週 · 引擎五之三：分步提示（只俾方向，唔收學生嘅字，結構上做唔到自動評分）
 import StepHints from '@/components/StepHints'
@@ -269,7 +269,7 @@ export default function LongQuestionCard({
  </button>
           {showAnswer && (
             <div className="text-sm text-ink-soft leading-relaxed px-4 pb-3 mb-2 whitespace-pre-line">
- <MathText>{practiceText(q.subject, key?.referenceAnswer ?? '', key?.referenceAnswerEn, locale)}</MathText>
+ <MathText>{stripRedundantHeading(practiceText(q.subject, key?.referenceAnswer ?? '', key?.referenceAnswerEn, locale))}</MathText>
  </div>
           )}
 
@@ -289,7 +289,7 @@ export default function LongQuestionCard({
  </button>
               {showScheme && (
                 <div className="text-sm text-ink-soft leading-relaxed px-4 pb-3 mb-2 whitespace-pre-line">
- <MathText>{practiceText(q.subject, key?.markingScheme ?? q.markingScheme, key?.markingSchemeEn ?? q.markingSchemeEn, locale)}</MathText>
+ <MathText>{stripRedundantHeading(practiceText(q.subject, key?.markingScheme ?? q.markingScheme, key?.markingSchemeEn ?? q.markingSchemeEn, locale))}</MathText>
  </div>
  )}
  </>

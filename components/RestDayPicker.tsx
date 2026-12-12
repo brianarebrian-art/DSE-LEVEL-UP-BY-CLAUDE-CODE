@@ -49,7 +49,7 @@ export default function RestDayPicker() {
           : '揀定你打算休息嘅日子。嗰幾日，dashboard 唔會再推題畀你。冇任何嘢會被鎖 —— 你想做題，照樣入得去。'}
       </p>
 
- <div role="group" aria-label={en ? 'Rest days of the week' : '每星期休息日'} className="flex flex-wrap gap-2">
+ <div role="group" aria-label={en ? 'Rest days of the week' : '每星期休息日'} className="grid grid-cols-7 gap-1.5 sm:gap-2">
         {ORDER.map((d) => {
           const on = days.includes(d)
           const lbl = WEEKDAY_LABELS[d]
@@ -61,7 +61,7 @@ export default function RestDayPicker() {
               aria-pressed={on}
               // aria-label 用長名：讀屏聽到「一」「二」係冇意思嘅
               aria-label={en ? lbl.enLong : lbl.zhLong}
-              className={`min-h-11 min-w-11 px-3 rounded-xl border text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${
+              className={`min-h-11 min-w-0 w-full px-1 rounded-xl border text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${
  on
  ? 'bg-surface-sunken border-accent/50 text-accent'
  : 'bg-surface border-line-strong text-ink-soft hover:bg-surface-sunken'

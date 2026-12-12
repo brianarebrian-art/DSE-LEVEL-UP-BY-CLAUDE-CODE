@@ -131,9 +131,13 @@ export default function BreathingExercise() {
   const expanded = phase === 'in' || phase === 'hold'
 
   return (
-    <div className="on-dark-overlay fixed inset-0 z-50 flex flex-col items-center overflow-y-auto bg-[rgba(10,10,15,0.96)] px-6 pb-6 pt-16">
+    // 2026-12-12 真機修復：底色改實色（舊 rgba 0.96 令底層頁面頂欄／標題／
+    // 熱線橫幅以黑字黑底鬼影透出）；z-[70] 高於無障礙浮掣／底部導航（z-50），
+    // 熱線唔再俾浮掣遮；頂部預留 LanguageToggle 固定掣（z-[110]、top-2.5、h-11）
+    // 嘅位置＋safe-area，模式掣唔再同佢／標題重疊。
+    <div className="on-dark-overlay fixed inset-0 z-[70] flex flex-col items-center overflow-y-auto bg-[#0a0a0f] px-6 pb-0 pt-[calc(4.75rem+env(safe-area-inset-top))]">
       {done ? (
-        <div className="text-center max-w-xs">
+        <div className="w-full max-w-xs shrink-0 text-center">
           <div className="mb-4 flex justify-center text-accent" aria-hidden>
             <SpotIcon name="calm-done" size={36} />
           </div>
@@ -163,7 +167,7 @@ export default function BreathingExercise() {
  ) : (
  <>
           {/* 模式揀選 —— 描述場景，唔分難度、唔評價用家 */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-8" role="group">
+          <div className="mb-8 flex w-full max-w-xl shrink-0 flex-wrap items-center justify-center gap-2" role="group">
             {PATTERNS.map((p) => (
  <button
                 key={p.id}
@@ -181,7 +185,7 @@ export default function BreathingExercise() {
  </div>
 
           {/* 呼吸圈（reduced-motion 時唔縮放，只轉文字） */}
-          <div className="flex items-center justify-center h-64 mb-6">
+          <div className="mb-6 flex h-64 w-full shrink-0 items-center justify-center">
  <div
               className="w-20 h-20 rounded-full border-[3px] flex items-center justify-center"
               style={{
@@ -202,7 +206,7 @@ export default function BreathingExercise() {
  </div>
  </div>
 
-          <p className="text-[13px] text-ink-muted mb-1 text-center inline-flex items-center justify-center gap-1.5 w-full">
+          <p className="mb-1 mt-2 inline-flex w-full shrink-0 items-center justify-center gap-1.5 text-center text-[13px] text-ink-muted">
             <SpotIcon name="breath" size={14} className="text-accent" />
             {en ? p_when(pattern, true) : p_when(pattern, false)}
             {reduced ? (en ? ' (animation off per your system setting)' : '（已按系統設定停用動畫）') : ''}
@@ -210,13 +214,13 @@ export default function BreathingExercise() {
           {/* ⚠️ 呢句係健康安全提示，唔係裝飾 —— 一定唔可以用 ink-faint（2.91 / 2.70）。
               一個哮喘學生喺呼吸練習度睇唔清嗰句講緊佢自己嘅提示，就等於冇提示過。
               globals.css 明文：ink-faint 只准用於停用控件同 aria-hidden 裝飾。 */}
-          <p className="text-xs text-ink-muted mb-8 text-center max-w-xs leading-relaxed">
+          <p className="mb-8 max-w-xs shrink-0 text-center text-xs leading-relaxed text-ink-muted">
             {en
               ? 'If you have a respiratory condition (e.g. asthma), breathe naturally — don’t force deep breaths or hold.'
               : '如有呼吸系統疾病（如哮喘），請改為自然呼吸，唔好強迫深呼吸或屏息。'}
           </p>
 
- <div className="flex flex-wrap items-center justify-center gap-3">
+ <div className="mb-2 flex w-full max-w-xl shrink-0 flex-wrap items-center justify-center gap-3">
             {!started && (
               <button
                 onClick={() => setStarted(true)}
@@ -267,7 +271,7 @@ export default function BreathingExercise() {
           「見到」唔可以只係喺 DOM 入面存在。alpha 已剷走。
           呢兩條連結唔准再加透明度變體。 */}
       {/* 熱線喺版面流入面、唔用 absolute，任何螢幕高度都唔俾掣／圖案遮住。 */}
-      <p className="mt-auto w-full max-w-xl pt-8 text-center text-sm leading-relaxed text-ink-soft">
+      <p className="sticky bottom-0 mt-auto -mx-6 shrink-0 self-stretch border-t border-line bg-[#0a0a0f] px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 text-center text-[15px] font-medium leading-relaxed text-ink-soft">
         {en ? 'Feeling overwhelmed? The Samaritans 24hr: ' : '覺得頂唔順？撒瑪利亞會 24hr：'}
         <a href="tel:28960000" className="inline-flex min-h-11 items-center px-1 font-medium text-accent underline underline-offset-2">2896 0000</a>
         {' · '}{en ? 'Suicide Prevention: ' : '生命熱線：'}

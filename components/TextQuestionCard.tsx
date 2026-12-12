@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { CheckCircle2, Lightbulb, Flag } from 'lucide-react'
 import MathText from '@/components/MathText'
-import ExplanationBody from '@/components/ExplanationBody'
+import ExplanationBody, { stripRedundantHeading } from '@/components/ExplanationBody'
 import { useLocale } from '@/lib/i18n'
 import { practiceText } from '@/lib/localePreference'
 import type { TextQuestion } from '@/data/questions/types'
@@ -220,7 +220,7 @@ export default function TextQuestionCard({
           <div className="rounded-xl border border-accent/30 bg-surface-sunken px-4 py-3 mb-3">
  <div className="text-xs text-accent font-bold mb-1">{en ? 'Reference answer' : '參考答案'}</div>
  <div className="text-sm text-ink-soft leading-relaxed whitespace-pre-line">
- <MathText>{practiceText(q.subject, key?.referenceAnswer ?? '', key?.referenceAnswerEn, locale)}</MathText>
+ <MathText>{stripRedundantHeading(practiceText(q.subject, key?.referenceAnswer ?? '', key?.referenceAnswerEn, locale))}</MathText>
  </div>
  </div>
 

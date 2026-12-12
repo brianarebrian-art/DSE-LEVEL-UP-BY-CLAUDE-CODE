@@ -35,7 +35,9 @@ function start() {
       if (!Number.isSafeInteger(data.total) || data.total < 0 || !data.subjects || Array.isArray(data.subjects) || typeof data.subjects !== 'object') throw new Error('invalid')
       if (active && ticket === generation && visible()) publish(data)
     } catch {
-      if (active && ticket === generation) publish(null)
+      // 重攞失敗唔清走已有題數：清走會令全頁即刻變「題數未知」，
+      // 同另一頁啱啱顯示嘅數對唔上。保留上次成功快照，定時器會再試；
+      // 由未成功過（current=null）先至維持載入中狀態。
     } finally {
       window.clearTimeout(timeout)
       fetching = false
@@ -80,7 +82,9 @@ function start() {
     document.removeEventListener('visibilitychange', invalidate)
     for (const name of events) window.removeEventListener(name, invalidate)
     removeChannel?.()
-    publish(null)
+    // 唔 publish(null)：最後一個訂閱者卸載（例如 /notes 轉去 /subjects）
+    // 唔代表題數變未知。保留 module 層上次成功快照，下一頁即刻用同一組數
+    // 顯示（兩頁唔會一時一樣），同時 start() 會即刻重攞，成功先更新。
   }
 }
 function subscribe(listener: () => void) {

@@ -93,7 +93,7 @@ export default function SubjectsView() {
   }
   const totalMatched = matched.length
 
-  const SubjectCard = ({ s }: { s: SubjectMeta }) => {
+  const SubjectCard = ({ s, index }: { s: SubjectMeta; index: number }) => {
     // All availability, count labels and session sizes follow the shared live snapshot.
     const inventory = subjectInventory(counts, s.id)
     const mc = inventory?.mc ?? null
@@ -114,11 +114,20 @@ export default function SubjectsView() {
     //   ② 「開始 10 題」—— 疊在最上層，直接開始一節（與首頁快速開始同一條 URL）。
     // 不可把 ② 放在 ① 之內：連結不能巢狀，讀屏亦會讀成一條。
     return (
-      <div className={`group relative flex flex-col overflow-hidden bg-surface-raised border border-line rounded-2xl p-5 pt-0 transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-float)] ${accentRing[s.accent] ?? ''}`}>
-        {/* 題數載入唔到就唔顯示，唔用「題數未確認」佔位扮數據。 */}
-        {/* 階段 7：生成插圖（public/illustrations/subjects/），裝飾用，科目名載義 */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="eager" decoding="async" className="-mx-5 mb-4 h-28 w-[calc(100%+2.5rem)] max-w-none bg-surface-sunken object-cover transition-transform duration-200 group-hover:scale-[1.02]" />
+      <div className={`group relative flex flex-col overflow-hidden bg-surface-raised border border-line rounded-2xl transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-float)] ${accentRing[s.accent] ?? ''}`}>
+        {/* 插圖滿寬：卡本身唔加 padding，圖 wrapper 直接 w-full 貼邊，
+            唔再用 -mx-5 + calc(100%+2.5rem) 抵銷 padding（真機右邊留白邊）。
+            載入前佔位係漸變底＋科目標記，唔係一撻米色空白；
+            首屏幾張 eager/high，其餘 lazy/low，唔好 25 張圖爭頻寬
+            令快速捲動時成排空白佔位。 */}
+        <div aria-hidden className="relative h-28 w-full shrink-0 overflow-hidden bg-[linear-gradient(135deg,var(--color-surface-sunken),var(--color-surface-raised))]">
+          <span className="absolute inset-0 flex items-center justify-center opacity-40">
+            <SubjectMark subject={s} size="lg" />
+          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/illustrations/subjects/${s.id}.svg`} alt="" width={640} height={427} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index < 3 ? 'high' : 'low'} decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]" />
+        </div>
+        <div className="flex flex-1 flex-col p-5">
  <h2 className="text-xl font-semibold mb-1 text-ink tracking-tight">
  <Link
             href={`/subjects/${s.id}`}
@@ -160,6 +169,7 @@ export default function SubjectsView() {
             {en ? 'Topics & papers ›' : '課題及卷別 ›'}
           </span>
  </div>
+        </div>
  </div>
     )
   }
@@ -175,7 +185,7 @@ export default function SubjectsView() {
         </span>
  </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="eager" decoding="async" className="mb-4 h-24 w-full rounded-lg object-cover opacity-60" />
+        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" fetchPriority="low" decoding="async" className="mb-4 h-24 w-full rounded-lg bg-surface-sunken object-cover opacity-60" />
  <Link href={`/subjects/${s.id}`} className="inline-flex min-h-11 font-medium mb-1 text-ink-muted hover:text-accent">{name(s)}</Link>
  <div className="text-xs text-ink-muted leading-relaxed">{desc(s)}</div>
  <p className="mt-3 text-xs text-ink-muted">
@@ -191,20 +201,17 @@ export default function SubjectsView() {
  )
 
  return (
- <div className="min-h-screen px-4 py-12 bg-surface text-ink-soft">
+ <div className="min-h-screen px-4 pt-4 pb-12 bg-surface text-ink-soft">
  <div className="max-w-5xl mx-auto">
-        {/* Header */}
+        {/* Header —— 麵包屑只留 page.tsx 嘅 PageBreadcrumb 一組
+            （連 BreadcrumbList JSON-LD），呢度唔再重複一組。 */}
         <div className="mb-6">
- <div className="text-ink-muted text-sm mb-2 flex items-center gap-1">
- <Link href="/" className="inline-flex min-h-11 items-center hover:text-accent">{t.common.home}</Link>
- <span>/</span>
- <span>{tl.title}</span>
- </div>
  <h1 className="text-3xl sm:text-4xl font-medium mb-3 text-ink">{tl.title}</h1>
           {/* 手機用 text-sm：英文介紹比中文長一行，回訪學生多了「最近練過」一行時，
               第一張卡的「開始 10 題」會落到左下無障礙掣之下（375×812 實測 y=700–748）。 */}
           <p className="text-ink-muted text-sm sm:text-lg max-w-2xl">
             {tl.introA}
+            {counts === null && <span role="status">{en ? 'Loading question counts… ' : '正在載入題數… '}</span>}
             {activeCount !== null && <span className="text-accent">{activeCount}{tl.introLiveA}</span>}
             {writtenMax > 0 && <>{tl.introWrittenA}{writtenMin}{tl.introWrittenB}{writtenMax}{tl.introWrittenC}</>}
             {tl.introB}
@@ -311,13 +318,16 @@ export default function SubjectsView() {
 
         {/* One flat grid — basic features free, no ads; guest set then sign-in (see intro). */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {sortGroup(matched).map((s) =>
- s.status !== 'coming-soon' && (counts === null || (subjectInventory(counts, s.id)?.total ?? 0) > 0) ? (
- <SubjectCard key={s.id} s={s} />
- ) : (
- <ComingSoonCard key={s.id} s={s} />
- )
- )}
+          {/* SubjectCard/ComingSoonCard 係 render 內定義嘅函數：用 <SubjectCard/>
+              會令每次 render（題數到、打字搜尋）成卡 remount、插圖重新載入閃佔位。
+              直接呼叫回傳 JSX，React 就地 diff，圖片唔會重載。 */}
+          {sortGroup(matched).map((s, index) => (
+            <div key={s.id} className="contents">
+              {s.status !== 'coming-soon' && (counts === null || (subjectInventory(counts, s.id)?.total ?? 0) > 0)
+                ? SubjectCard({ s, index })
+                : ComingSoonCard({ s })}
+            </div>
+          ))}
  </div>
 
         {/* 紙筆戰士 2026-08-21 由頂部導覽降級落嚟。佢係一種【練習模式】

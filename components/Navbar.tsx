@@ -108,8 +108,10 @@ export default function Navbar() {
 
   // left 要跟側欄讓位。position:fixed 係對住 viewport，唔係對住父層 ——
   // 所以喺 AppShell 包一個有 padding 嘅 div 推唔郁佢，一定要喺呢度出。
+  // 2026-12-12 真機修復：頂欄改實色 bg-surface-raised（跟主題 token），
+  // 唔再用半透明 chrome-material，捲動文字唔透出重疊。
   return (
-    <nav className="chrome-material fixed top-0 right-0 left-0 z-50 border-b border-line md:left-20 xl:left-[260px]">
+    <nav className="fixed top-0 right-0 left-0 z-50 border-b border-line bg-surface-raised md:left-20 xl:left-[260px]">
  <div className="flex h-16 items-center gap-2 pl-4 sm:pl-8">
         {/* Logo */}
         <div className="flex min-w-0 items-center gap-2">

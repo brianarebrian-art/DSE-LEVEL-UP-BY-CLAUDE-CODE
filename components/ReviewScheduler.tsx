@@ -32,8 +32,15 @@ export default function ReviewScheduler() {
     setDue(dueReviews())
   }, [])
 
-  // 撳「開始重溫」＝當日完成呢條嘅排程（直入該課題操練）
-  const markDone = markReviewDone
+  // 同一課題多條到期題只出一行（真機實測「等差數列重溫」重複兩次）：
+  // 入口本身係課題級操練，逐題出一行只係同一掣重複。撳掣當同組全部完成。
+  const groups: { key: string; first: DueItem; items: DueItem[] }[] = []
+  for (const d of due ?? []) {
+    const key = `${d.subjectId}::${d.topicId ?? d.topic}`
+    const g = groups.find((x) => x.key === key)
+    if (g) g.items.push(d)
+    else groups.push({ key, first: d, items: [d] })
+  }
 
   if (!due) return null
 
@@ -57,18 +64,24 @@ export default function ReviewScheduler() {
         </div>
  ) : (
  <div className="space-y-2.5">
-          {due.map((d) => {
+          {groups.map(({ key, first: d, items }) => {
             const subj = getSubject(d.subjectId)
             const tag = d.cause ? CAUSE_TAG[d.cause] : null
             return (
-              <div key={d.questionId} className="flex flex-wrap items-center gap-3 bg-surface-sunken border border-line rounded-xl px-4 py-3">
+              <div key={key} className="flex flex-wrap items-center gap-3 bg-surface-sunken border border-line rounded-xl px-4 py-3">
  <div className="flex-1 min-w-[10rem]">
  <div className="text-sm text-ink font-medium">
                     {subj ? (en ? subj.nameEn : subj.name) : d.subjectId} · {d.topic}
                   </div>
  <div className="flex items-center gap-2 mt-1 text-xs text-ink-muted">
                     {tag && <span className={`px-2 py-0.5 rounded-full border text-[11px] ${tag.cls}`}>{en ? tag.en : tag.zh}</span>}
-                    {en ? `Slipped here ${d.daysAgo} day${d.daysAgo > 1 ? 's' : ''} ago · due today` : `上次喺呢度跌倒係 ${d.daysAgo} 日前 · 建議今日重溫`}
+                    {items.length > 1
+                      ? en
+                        ? `${items.length} questions due today · review this topic`
+                        : `有 ${items.length} 條今日到期 · 建議今日重溫`
+                      : en
+                        ? `Slipped here ${d.daysAgo} day${d.daysAgo > 1 ? 's' : ''} ago · due today`
+                        : `上次喺呢度跌倒係 ${d.daysAgo} 日前 · 建議今日重溫`}
                   </div>
  </div>
                 {/* 舊記錄冇 topicId → fallback 去科目層級（傳 label 會令題池清零） */}
@@ -76,7 +89,7 @@ export default function ReviewScheduler() {
                   href={d.topicId
                     ? `/practice?subject=${encodeURIComponent(d.subjectId)}&topic=${encodeURIComponent(d.topicId)}`
                     : `/practice?subject=${encodeURIComponent(d.subjectId)}`}
-                  onClick={() => markDone(d.questionId)}
+                  onClick={() => items.forEach((item) => markReviewDone(item.questionId))}
                   className="min-h-11 inline-flex items-center bg-surface-sunken text-accent border border-accent/30 hover:bg-surface-sunken rounded-lg px-4 py-2 text-sm font-medium transition-all"
                 >
                   {en ? 'Review this topic' : '開始重溫'}

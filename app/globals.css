@@ -1680,9 +1680,8 @@ body:has(.practice-session) [data-sos-fab] {
 
 /* Material chrome helpers — Apple-inspired translucent glass with subtle boundary */
 .chrome-material {
-  background: var(--color-material);
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  /* 實色底（2026-12-12 真機實測：半透明令捲動文字透出重疊） */
+  background: var(--color-surface-raised);
   box-shadow: 0 1px 0 rgba(44, 42, 41, 0.05);
 }
 @media (prefers-reduced-transparency: reduce) {

@@ -5,6 +5,7 @@ import { ChevronDown } from 'lucide-react'
 import MathText from '@/components/MathText'
 import { useLocale } from '@/lib/i18n'
 import { previewSteps } from '@/lib/explanationPreview'
+import { stripRedundantHeading } from '@/components/ExplanationBody'
 
 // Show two or three short pieces as soon as the answer is revealed.
 // A question that already carries real `steps` uses those. Prose explanations
@@ -29,8 +30,11 @@ export default function StagedExplanation({
 }) {
   const { locale } = useLocale()
   const en = locale === 'en'
-  const hasSteps = !!steps && steps.length > 1
-  const preview = hasSteps ? null : previewSteps(text)
+  // 內文開頭自帶「解析：／正解思路：」等標題時剔走，唔同 label 重複。
+  const cleanText = stripRedundantHeading(text)
+  const cleanSteps = steps?.map((s, i) => (i === 0 ? stripRedundantHeading(s) : s))
+  const hasSteps = !!cleanSteps && cleanSteps.length > 1
+  const preview = hasSteps ? null : previewSteps(cleanText)
 
   const [alwaysFull, setAlwaysFull] = useState(false)
   const [full, setFull] = useState(false)
@@ -45,7 +49,7 @@ export default function StagedExplanation({
 
   useEffect(() => {
     setFull(false)
-  }, [text])
+  }, [cleanText])
 
   const showAll = () => setFull(true)
   const moreButton = (zh: string, enLabel: string) => (
@@ -63,7 +67,7 @@ export default function StagedExplanation({
     return (
       <div className="text-sm leading-relaxed text-ink-soft">
         {label}
-        <MathText>{text}</MathText>
+        <MathText>{cleanText}</MathText>
       </div>
     )
   }
@@ -83,20 +87,20 @@ export default function StagedExplanation({
     )
   }
 
-  if (hasSteps && steps) {
-    const visible = full || steps.length <= 3 ? steps.length : Math.min(3, steps.length)
+  if (hasSteps && cleanSteps) {
+    const visible = full || cleanSteps.length <= 3 ? cleanSteps.length : Math.min(3, cleanSteps.length)
     return (
       <div className="text-sm leading-relaxed text-ink-soft">
         {label}
         <ol className="mt-1 space-y-2">
-          {steps.slice(0, visible).map((s, i) => (
+          {cleanSteps.slice(0, visible).map((s, i) => (
             <li key={i} className="flex gap-2">
               <span className="mt-0.5 shrink-0 text-xs font-medium text-gold">{i + 1}.</span>
               <MathText>{s}</MathText>
             </li>
           ))}
         </ol>
-        {visible < steps.length && moreButton('睇埋其餘', 'Show the rest') /* i18n-exempt: both languages are arguments */}
+        {visible < cleanSteps.length && moreButton('睇埋其餘', 'Show the rest') /* i18n-exempt: both languages are arguments */}
       </div>
     )
   }

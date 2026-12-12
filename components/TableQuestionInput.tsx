@@ -134,14 +134,20 @@ export default function TableQuestionInput({
             <col
               key={column.key}
               style={{
+                // 金額欄要夠闊放「1,320,000」唔斷行（真機實測斷成 1,320,0/00）：
+                // 欄愈多，首欄（項目名，可以換行）讓得愈多俾數字欄。
                 width:
                   table.columns.length <= 2
                     ? index === 0
                       ? '55%'
                       : '45%'
-                    : index === 0
-                      ? '30%'
-                      : `${70 / (table.columns.length - 1)}%`,
+                    : table.columns.length === 3
+                      ? index === 0
+                        ? '34%'
+                        : '33%'
+                      : index === 0
+                        ? '24%'
+                        : `${76 / (table.columns.length - 1)}%`,
               }}
             />
           ))}
@@ -157,8 +163,10 @@ export default function TableQuestionInput({
               <th
                 key={column.key}
                 scope="col"
-                className={`border-b border-line-strong px-1 py-1.5 font-medium text-ink-muted break-words sm:px-2 ${
-                  isNumericColumn(column.kind, index) ? 'text-right' : 'text-left'
+                className={`border-b border-line-strong px-0.5 py-1.5 font-medium text-ink-muted sm:px-2 ${
+                  isNumericColumn(column.kind, index)
+                    ? `text-right whitespace-nowrap ${table.columns.length >= 5 ? 'text-[11px]' : 'text-[12px]'} sm:text-sm`
+                    : 'text-left break-words'
                 }`}
               >
                 {column.label}
@@ -197,9 +205,9 @@ export default function TableQuestionInput({
 
                   if (isGiven) {
                     return (
-                      <td key={column.key} className={`px-1 py-1.5 align-middle text-ink break-words sm:px-2 ${align}`}>
+                      <td key={column.key} className={`px-0.5 py-1.5 align-middle text-ink sm:px-2 ${numeric ? '' : 'break-words'} ${align}`}>
                         <span
-                          className={`inline-block max-w-full px-0.5 break-words sm:px-1 ${
+                          className={`inline-block max-w-full px-0.5 sm:px-1 ${numeric ? `whitespace-nowrap ${table.columns.length >= 5 ? 'text-[11px]' : 'text-[12px]'} sm:text-sm` : 'break-words'} ${
                             cell.total
                               ? // 總數格：上方單線＋下方雙底線（會計慣例）。
                                 'border-t border-line-strong border-b-4 [border-bottom-style:double] font-semibold'
@@ -235,7 +243,7 @@ export default function TableQuestionInput({
                     : 'border-line-strong'
 
                   return (
-                    <td key={column.key} className="px-1 py-1.5 align-top sm:px-2">
+                    <td key={column.key} className="px-0.5 py-1.5 align-top sm:px-2">
                       {/* 分數標籤放輸入格下面，唔再同金額爭橫闊
                           （2026-12-12 真機：156,000 俾標籤擠到裁走）。 */}
                       <div className={`flex flex-col gap-0.5 ${numeric ? 'items-end' : 'items-start'}`}>
@@ -258,7 +266,7 @@ export default function TableQuestionInput({
                             const formatted = formatOnBlur(event.target.value)
                             if (formatted !== event.target.value) onChange(key, formatted)
                           }}
-                          className={`min-h-11 w-full min-w-0 rounded-lg border bg-surface-sunken px-1 py-2 text-[13px] text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-2.5 sm:text-sm ${statusBorder} ${
+                          className={`min-h-11 w-full min-w-0 rounded-lg border bg-surface-sunken px-1 py-2 ${table.columns.length >= 5 ? 'text-[11px]' : 'text-[12px]'} text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-2.5 sm:text-sm ${statusBorder} ${
                             inputKind === 'number'
                               ? 'text-right tabular-nums'
                               : 'text-left'

@@ -8,6 +8,7 @@ import Icon from '@/src/components/ui/Icon'
 import MathText from '@/components/MathText'
 import ReportQuestionButton from '@/components/ReportQuestionButton'
 import { useLocale } from '@/lib/i18n'
+import { useAuthSession } from '@/lib/auth/session'
 import { paperText } from '@/lib/localePreference'
 import { getSubject } from '@/data/subjects'
 import { isPendingReview, isWithdrawn, withdrawnReason } from '@/data/questions/hidden-topics'
@@ -39,6 +40,7 @@ interface Resolved {
 export default function BookmarksView() {
   const { locale } = useLocale()
   const en = locale === 'en'
+  const { status: authStatus } = useAuthSession()
 
   const [rows, setRows] = useState<Resolved[] | null>(null)
   const [loadError, setLoadError] = useState(false)
@@ -127,9 +129,19 @@ export default function BookmarksView() {
 
  <h1 className="mb-1 text-3xl font-medium text-ink">{en ? 'Saved questions' : '我嘅收藏'}</h1>
  <p className="mb-8 text-sm text-ink-muted">
-          {en
-            ? 'Only on this device unless you sign in. No counts, no ranking — just the questions you wanted to keep.'
-            : '未登入就只留喺呢部裝置。唔計數、唔排名 —— 淨係你想留低嗰啲題。'}
+          {/* 收藏純 localStorage（lib/bookmarks），登入唔會同步 —— 文案按登入狀態講實話，
+              唔好暗示登入咗就會跨裝置。loading 時用中性句，避免閃錯狀態。 */}
+          {authStatus === 'authenticated'
+            ? en
+              ? 'You are signed in, but saved questions still live only on this device — they do not sync to your other devices yet. No counts, no ranking — just the questions you wanted to keep.'
+              : '你已登入，但收藏目前仍然只留喺呢部裝置，未會跟帳戶同步去其他裝置。唔計數、唔排名 —— 淨係你想留低嗰啲題。'
+            : authStatus === 'unauthenticated'
+              ? en
+                ? 'Saved questions live only on this device, and signing in does not sync them to other devices yet. No counts, no ranking — just the questions you wanted to keep.'
+                : '收藏只留喺呢部裝置，登入都未會同步去其他裝置。唔計數、唔排名 —— 淨係你想留低嗰啲題。'
+              : en
+                ? 'Saved questions live only on this device. No counts, no ranking — just the questions you wanted to keep.'
+                : '收藏只留喺呢部裝置。唔計數、唔排名 —— 淨係你想留低嗰啲題。'}
         </p>
 
         {loadError && (

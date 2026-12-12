@@ -8,7 +8,7 @@ import { useLocale } from '@/lib/i18n'
 import { subjects, getSubject } from '@/data/subjects'
 // Public inventory uses the shared live snapshot; readable notes have independent coverage.
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
-import { subjectInventory, inventoryStatus } from '@/app/subjects/liveInventory'
+import { subjectInventory } from '@/app/subjects/liveInventory'
 import { getSubjectStudyNotes, STUDY_NOTE_SUBJECT_IDS } from '@/lib/notes/studyNotes'
 import { getTopicStats, type TopicStatEntry } from '@/lib/topicStats'
 
@@ -54,7 +54,9 @@ export default function NotesOverview() {
     for (const s of subjects) {
       const sum = subjectInventory(counts, s.id)
       const hasNoteCatalog = STUDY_NOTE_SUBJECT_IDS.some((id) => id === s.id)
-      if (!hasNoteCatalog && (sum === null || sum.total === 0)) continue
+      // 載入中（counts=null）先列晒全部科目配骨架，唔好等題數到先逐張彈出嚟；
+      // 載入完成先篩走冇筆記又冇題嘅科目。
+      if (counts !== null && !hasNoteCatalog && (sum === null || sum.total === 0)) continue
       const mine = stats.filter((e) => e.subjectId === s.id)
       out.push({
         id: s.id,
@@ -161,9 +163,18 @@ export default function NotesOverview() {
               </span>
               <ArrowRight size={16} className="mt-0.5 shrink-0 text-ink-muted transition-colors group-hover:text-brand" />
             </div>
-            <p className="mt-1.5 text-xs text-ink-muted">
-              {r.questions === null ? inventoryStatus(en) : tr(`即時題庫：${r.topics} 個有題課題 · ${r.questions} 題`, `Live bank: ${r.topics} topics with questions · ${r.questions} questions`)}
-            </p>
+            {r.questions === null ? (
+              // 載入初期唔好全卡寫「題數未知」扮冇數：骨架＋一句載入中文案，
+              // 題數到咗先顯示真數（同 /subjects 共用 useLiveBankCounts 同一快照）。
+              <p className="mt-1.5 flex items-center gap-2 text-xs text-ink-muted" role="status">
+                <span aria-hidden className="h-3 w-28 animate-pulse rounded bg-surface-sunken" />
+                {tr('正在載入題數…', 'Loading question counts…')}
+              </p>
+            ) : (
+              <p className="mt-1.5 text-xs text-ink-muted">
+                {tr(`即時題庫：${r.topics} 個有題課題 · ${r.questions} 題`, `Live bank: ${r.topics} topics with questions · ${r.questions} questions`)}
+              </p>
+            )}
             <p className="mt-1 text-xs text-ink-muted">
               {r.notes === null ? tr('筆記內容可獨立閱讀', 'Notes can be read independently') : tr(`${r.notes} 份可閱讀筆記`, `${r.notes} readable notes`)}
             </p>
