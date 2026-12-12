@@ -22,11 +22,14 @@
 import type {
 AnyQuestion,
 Difficulty,
+ClozeSpec,
 LongQuestion,
+MatchingSpec,
 MCQuestion,
 OptionNote,
 TableSpec,
 TextQuestion,
+TrueFalseSpec,
 } from '@/data/questions/types'
 import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
 
@@ -220,6 +223,9 @@ explanationEn?: string
 referenceAnswerEn?: string
 markingSchemeEn?: string
 tableEn?: TableSpec
+matchingEn?: MatchingSpec
+clozeEn?: ClozeSpec
+trueFalseEn?: TrueFalseSpec
 topicEn?: string
 frameworkEn?: string
 stepsEn?: string[]
@@ -254,6 +260,20 @@ const table = (d.format === 'table' && d.table && typeof d.table === 'object'
 ? (d.table as TableSpec)
 : undefined)
 const tableEn = (d.tableEn && typeof d.tableEn === 'object'? (d.tableEn as TableSpec): undefined)
+// 配對／填空／真假子格式：只喺 format 對應時先抄入池（allowlist），
+// 答案鍵留喺 server 物件，學生 payload 經 toPublic* 剔除。
+const matching = (d.format === 'matching' && d.matching && typeof d.matching === 'object'
+? (d.matching as MatchingSpec)
+: undefined)
+const matchingEn = (d.matchingEn && typeof d.matchingEn === 'object'? (d.matchingEn as MatchingSpec): undefined)
+const cloze = (d.format === 'cloze' && d.cloze && typeof d.cloze === 'object'
+? (d.cloze as ClozeSpec)
+: undefined)
+const clozeEn = (d.clozeEn && typeof d.clozeEn === 'object'? (d.clozeEn as ClozeSpec): undefined)
+const trueFalse = (d.format === 'true_false' && d.trueFalse && typeof d.trueFalse === 'object'
+? (d.trueFalse as TrueFalseSpec)
+: undefined)
+const trueFalseEn = (d.trueFalseEn && typeof d.trueFalseEn === 'object'? (d.trueFalseEn as TrueFalseSpec): undefined)
 
 const shared = {
 id: baseId,
@@ -303,7 +323,7 @@ expected_seconds: num(d.expected_seconds),
 question = q
 } else {
 const ref = referenceAnswer?? markingScheme?? (explanation || undefined)
-if (!ref &&!table) return null
+if (!ref &&!table &&!matching &&!cloze &&!trueFalse) return null
 const writtenShared = {
 ...shared,
 referenceAnswer: ref?? '',
@@ -311,6 +331,12 @@ referenceAnswerEn: str(d.referenceAnswerEn),
 format: str(d.format),
 table,
 tableEn,
+matching,
+matchingEn,
+cloze,
+clozeEn,
+trueFalse,
+trueFalseEn,
 }
 if (type === 'long') {
 const q: LongQuestion = {
@@ -345,6 +371,9 @@ explanationEn: explanation || undefined,
 referenceAnswerEn: referenceAnswer,
 markingSchemeEn: markingScheme,
 tableEn: table,
+matchingEn: matching,
+clozeEn: cloze,
+trueFalseEn: trueFalse,
 topicEn: topicEn?? topicZh,
 frameworkEn: frameworkEn?? frameworkZh,
 stepsEn: steps,
@@ -387,6 +416,9 @@ q.referenceAnswerEn??= f.referenceAnswerEn
 q.explanationEn??= f.explanationEn
 if (q.type === 'long') q.markingSchemeEn??= f.markingSchemeEn
 q.tableEn??= f.tableEn
+q.matchingEn??= f.matchingEn
+q.clozeEn??= f.clozeEn
+q.trueFalseEn??= f.trueFalseEn
 }
 out.push(q)
 } else if (zh) {
@@ -408,6 +440,9 @@ q.referenceAnswerEn??= f.referenceAnswerEn
 q.explanationEn??= f.explanationEn
 if (q.type === 'long') q.markingSchemeEn??= f.markingSchemeEn
 q.tableEn??= f.tableEn
+q.matchingEn??= f.matchingEn
+q.clozeEn??= f.clozeEn
+q.trueFalseEn??= f.trueFalseEn
 }
 out.push(q)
 }

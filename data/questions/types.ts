@@ -151,6 +151,85 @@ export interface TableSpec {
   follow_through?: boolean
 }
 
+// ── 配對／填空／真假互動題型（data.format 子格式，2026-12-12 Ho 拍板）────
+// 沿表格題模式：唔加新 type，Text/Long 題以 format 標示子格式，規格放
+// matching／cloze／trueFalse（中文版）同 matchingEn／clozeEn／trueFalseEn
+// （英文版，結構一致、key／marks 相同、只譯文字）。判分見
+// lib/practice/interactiveGrading.ts；示範見 lib/practice/interactiveFixture.ts。
+//
+// ⚠️ 答案鍵紅線：matching item.correct、cloze blank.accept／answer_text、
+// trueFalse statement.correct／correction 全部只可以留喺 server／題庫，
+// 【唔可以】入學生 payload。俾學生前必須經 toPublicMatching／toPublicCloze／
+// toPublicTrueFalse 以 allowlist 重建剔除。
+
+export interface MatchingItem {
+  key: string
+  text: string
+  /** ⚠️ 答案鍵：正確配對嘅右欄選項 key。唔可以入學生 payload。 */
+  correct?: string
+  /** 本項分數（缺省 1）。 */
+  marks?: number
+}
+
+export interface MatchingOption {
+  key: string
+  text: string
+}
+
+export interface MatchingSpec {
+  title?: string
+  leftLabel?: string
+  rightLabel?: string
+  items: MatchingItem[]
+  /** 右欄選項，可多於左欄（干擾項）；學生版次序由 server 洗牌。 */
+  options: MatchingOption[]
+}
+
+export interface ClozeBlank {
+  key: string
+  /** ⚠️ 答案鍵：可接受寫法清單（正規化後逐一比）。唔可以入學生 payload。 */
+  accept?: string[]
+  /** ⚠️ 答案鍵：參考答案（列印答案卷顯示；accept 缺省時作判分依據）。 */
+  answer_text?: string
+  /** 本格分數（缺省 1）。 */
+  marks?: number
+  /** 俾學生睇嘅提示（出題唔可以喺度寫答案）。 */
+  hint?: string
+}
+
+export interface ClozeSpec {
+  title?: string
+  /** 題幹，空格以 {{blankKey}} 標示，key 對應 blanks。 */
+  text: string
+  blanks: ClozeBlank[]
+}
+
+export interface TrueFalseStatement {
+  key: string
+  text: string
+  /** ⚠️ 答案鍵：呢句係真定假。唔可以入學生 payload。 */
+  correct?: boolean
+  /** 本句分數（缺省 1）。 */
+  marks?: number
+  /**
+   * ⚠️ 答案鍵：假句嘅改正答案。唔可以入學生 payload，亦唔可以逐句標示
+   * 邊句要改正（等同洩漏真假）——學生版只保留規格層 requireCorrection。
+   */
+  correction?: {
+    accept?: string[]
+    answer_text?: string
+  }
+}
+
+export interface TrueFalseSpec {
+  title?: string
+  /** 是否要求學生判假時寫改正（規格層，唔逐句標示，防洩漏）。 */
+  requireCorrection?: boolean
+  /** 每句假句嘅改正分（缺省 1；requireCorrection 開啟先適用）。 */
+  correctionMarks?: number
+  statements: TrueFalseStatement[]
+}
+
 // ── Short free-text answer ────────────────────────────────────────────────────
 // A few words to one line (a formula, a value, a definition). NEVER auto-graded:
 // after submit we reveal the reference answer and the student self-marks. See the
@@ -184,6 +263,15 @@ export interface TextQuestion {
   format?: string
   table?: TableSpec
   tableEn?: TableSpec
+  /** 配對／填空／真假子格式規格（format 為 'matching'／'cloze'／
+   *  'true_false' 時載有；答案鍵俾學生前必須經 interactiveGrading.ts
+   *  嘅 toPublic* 剔除，唔可以原樣入學生 payload）。 */
+  matching?: MatchingSpec
+  matchingEn?: MatchingSpec
+  cloze?: ClozeSpec
+  clozeEn?: ClozeSpec
+  trueFalse?: TrueFalseSpec
+  trueFalseEn?: TrueFalseSpec
   knowledge_tags?: string[]
   difficulty_level?: number
   question_subtype?: 'calculation' | 'concept' | 'scenario'
@@ -228,6 +316,15 @@ export interface LongQuestion {
   format?: string
   table?: TableSpec
   tableEn?: TableSpec
+  /** 配對／填空／真假子格式規格（format 為 'matching'／'cloze'／
+   *  'true_false' 時載有；答案鍵俾學生前必須經 interactiveGrading.ts
+   *  嘅 toPublic* 剔除，唔可以原樣入學生 payload）。 */
+  matching?: MatchingSpec
+  matchingEn?: MatchingSpec
+  cloze?: ClozeSpec
+  clozeEn?: ClozeSpec
+  trueFalse?: TrueFalseSpec
+  trueFalseEn?: TrueFalseSpec
   knowledge_tags?: string[]
   difficulty_level?: number
   question_subtype?: 'calculation' | 'concept' | 'scenario'

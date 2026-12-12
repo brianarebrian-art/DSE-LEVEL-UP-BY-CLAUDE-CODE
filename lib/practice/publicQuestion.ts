@@ -4,15 +4,28 @@
  * Allowlists only: a new secret field on the bank type is not copied by accident.
  */
 import type {
+  ClozeSpec,
   Difficulty,
   LongQuestion,
+  MatchingSpec,
   MCQuestion,
   OptionNote,
   TableSpec,
   TextQuestion,
+  TrueFalseSpec,
   WrittenQuestion,
 } from '@/data/questions/types'
 import { gradeTable, toPublicTable, type TableGrade as TableGradeResult } from './cellGrading'
+import {
+  gradeCloze,
+  gradeMatching,
+  gradeTrueFalse,
+  toPublicCloze,
+  toPublicMatching,
+  toPublicTrueFalse,
+  type InteractiveGrade,
+  type InteractiveInputs,
+} from './interactiveGrading'
 import { evaluateTimingFlag, seededOptionOrder, type TimingFlag } from './antiCheat'
 
 export type PublicMc = {
@@ -60,6 +73,13 @@ export type PublicWritten = {
   /** 表格結構（已剔除 answer/answer_text/accept/formula 答案鍵）。 */
   table?: TableSpec
   tableEn?: TableSpec
+  /** 配對／填空／真假結構（已剔除 correct/accept/answer_text/correction 答案鍵）。 */
+  matching?: MatchingSpec
+  matchingEn?: MatchingSpec
+  cloze?: ClozeSpec
+  clozeEn?: ClozeSpec
+  trueFalse?: TrueFalseSpec
+  trueFalseEn?: TrueFalseSpec
 }
 
 export type OptionNotePublic = {
@@ -91,6 +111,15 @@ export type WrittenKeyResult = {
   /** 完整表格（含答案），提交後先回，俾學生對照。 */
   table?: TableSpec
   tableEn?: TableSpec
+  /** 配對／填空／真假逐項判分結果（server 判分，提交後先回）。 */
+  interactiveResult?: InteractiveGrade
+  /** 完整規格（含答案鍵），提交後先回，俾學生對照。 */
+  matching?: MatchingSpec
+  matchingEn?: MatchingSpec
+  cloze?: ClozeSpec
+  clozeEn?: ClozeSpec
+  trueFalse?: TrueFalseSpec
+  trueFalseEn?: TrueFalseSpec
   referenceAnswerEn?: string
   markingScheme?: string
   markingSchemeEn?: string
@@ -198,6 +227,12 @@ export function withheldWritten(q: PublicWritten): WrittenQuestion {
     format: q.format,
     table: q.table,
     tableEn: q.tableEn,
+    matching: q.matching,
+    matchingEn: q.matchingEn,
+    cloze: q.cloze,
+    clozeEn: q.clozeEn,
+    trueFalse: q.trueFalse,
+    trueFalseEn: q.trueFalseEn,
   }
   if (q.type === 'long') {
     const longQ: LongQuestion = { ...shared, type: 'long', suggestedMinutes: q.suggestedMinutes }
@@ -249,6 +284,16 @@ export function toPublicWritten(q: WrittenQuestion): PublicWritten {
     format: q.format,
     table: q.table ? toPublicTable(q.table) : undefined,
     tableEn: q.tableEn ? toPublicTable(q.tableEn) : undefined,
+    // 配對／填空／真假：allowlist 重建剔除答案鍵先入學生 payload。
+    matching: q.format === 'matching' && q.matching ? toPublicMatching(q.matching) : undefined,
+    matchingEn:
+      q.format === 'matching' && q.matchingEn ? toPublicMatching(q.matchingEn) : undefined,
+    cloze: q.format === 'cloze' && q.cloze ? toPublicCloze(q.cloze) : undefined,
+    clozeEn: q.format === 'cloze' && q.clozeEn ? toPublicCloze(q.clozeEn) : undefined,
+    trueFalse:
+      q.format === 'true_false' && q.trueFalse ? toPublicTrueFalse(q.trueFalse) : undefined,
+    trueFalseEn:
+      q.format === 'true_false' && q.trueFalseEn ? toPublicTrueFalse(q.trueFalseEn) : undefined,
   }
 }
 
@@ -310,6 +355,7 @@ function notesFor(q: MCQuestion): OptionNotePublic[] | undefined {
 export function writtenKey(
   q: WrittenQuestion,
   tableInputs?: Record<string, string>,
+  interactiveInputs?: InteractiveInputs,
 ): WrittenKeyResult {
   // 表格題：逐格判分喺 server 做，答案鍵唔入學生 payload；
   // 提交後先回逐格結果同完整表格俾學生對照。
@@ -321,6 +367,30 @@ export function writtenKey(
           tableResult: gradeTable(q.table, tableInputs ?? {}),
         }
       : {}
+  // 配對／填空／真假：逐項判分喺 server 做，答案鍵唔入學生 payload；
+  // 提交後先回逐項結果同完整規格俾學生對照。判分以中文版規格為準
+  // （中英結構一致、key 相同）；無中文版時用英文版。
+  const inputs = interactiveInputs ?? {}
+  const interactivePart: Partial<WrittenKeyResult> =
+    q.format === 'matching' && (q.matching || q.matchingEn)
+      ? {
+          matching: q.matching,
+          matchingEn: q.matchingEn,
+          interactiveResult: gradeMatching((q.matching ?? q.matchingEn)!, inputs),
+        }
+      : q.format === 'cloze' && (q.cloze || q.clozeEn)
+        ? {
+            cloze: q.cloze,
+            clozeEn: q.clozeEn,
+            interactiveResult: gradeCloze((q.cloze ?? q.clozeEn)!, inputs),
+          }
+        : q.format === 'true_false' && (q.trueFalse || q.trueFalseEn)
+          ? {
+              trueFalse: q.trueFalse,
+              trueFalseEn: q.trueFalseEn,
+              interactiveResult: gradeTrueFalse((q.trueFalse ?? q.trueFalseEn)!, inputs),
+            }
+          : {}
   if (q.type === 'long') {
     return {
       referenceAnswer: q.referenceAnswer,
@@ -330,6 +400,7 @@ export function writtenKey(
       explanation: q.explanation,
       explanationEn: q.explanationEn,
       ...tablePart,
+      ...interactivePart,
     }
   }
   return {
@@ -338,6 +409,7 @@ export function writtenKey(
     explanation: q.explanation,
     explanationEn: q.explanationEn,
     ...tablePart,
+    ...interactivePart,
   }
 }
 

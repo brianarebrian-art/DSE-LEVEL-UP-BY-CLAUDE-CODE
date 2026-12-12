@@ -17,6 +17,12 @@ import type { PublicPaperMc, PublicWritten } from '@/lib/practice/publicQuestion
 import QRCode from '@/components/QRCode'
 import PrintTable from '@/components/PrintTable'
 import { isRenderableTable } from '@/components/TableQuestionInput'
+import PrintInteractive, {
+  isRenderableCloze,
+  isRenderableMatching,
+  isRenderableTrueFalse,
+} from '@/components/PrintInteractive'
+import type { ClozeSpec, MatchingSpec, TrueFalseSpec } from '@/data/questions/types'
 import {
   answerSheetUrl,
   newSeed,
@@ -615,6 +621,26 @@ export default function PaperWarriorClient() {
                             en={pen}
                           />
                         </div>
+                      ) : (q.format === 'matching' &&
+                          isRenderableMatching(pen && q.matchingEn ? q.matchingEn : q.matching)) ||
+                        (q.format === 'cloze' &&
+                          isRenderableCloze(pen && q.clozeEn ? q.clozeEn : q.cloze)) ||
+                        (q.format === 'true_false' &&
+                          isRenderableTrueFalse(pen && q.trueFalseEn ? q.trueFalseEn : q.trueFalse)) ? (
+                        <div className="mt-3">
+                          <PrintInteractive
+                            format={q.format as 'matching' | 'cloze' | 'true_false'}
+                            matching={(pen && q.matchingEn ? q.matchingEn : q.matching) as MatchingSpec | undefined}
+                            cloze={(pen && q.clozeEn ? q.clozeEn : q.cloze) as ClozeSpec | undefined}
+                            trueFalse={
+                              (pen && q.trueFalseEn ? q.trueFalseEn : q.trueFalse) as
+                                | TrueFalseSpec
+                                | undefined
+                            }
+                            mode="blank"
+                            en={pen}
+                          />
+                        </div>
                       ) : (
                         <div
                           className="exam-ruled paper-write-space mt-3"
@@ -742,6 +768,35 @@ export default function PaperWarriorClient() {
                           <div className="mt-2">
                             <PrintTable
                               table={(pen && q.tableEn ? q.tableEn : q.table)!}
+                              mode="answer"
+                              en={pen}
+                            />
+                          </div>
+                        )}
+                        {((q.format === 'matching' &&
+                          isRenderableMatching(pen && q.matchingEn ? q.matchingEn : q.matching)) ||
+                          (q.format === 'cloze' &&
+                            isRenderableCloze(pen && q.clozeEn ? q.clozeEn : q.cloze)) ||
+                          (q.format === 'true_false' &&
+                            isRenderableTrueFalse(
+                              pen && q.trueFalseEn ? q.trueFalseEn : q.trueFalse,
+                            ))) && (
+                          <div className="mt-2">
+                            <PrintInteractive
+                              format={q.format as 'matching' | 'cloze' | 'true_false'}
+                              matching={
+                                (pen && q.matchingEn ? q.matchingEn : q.matching) as
+                                  | MatchingSpec
+                                  | undefined
+                              }
+                              cloze={
+                                (pen && q.clozeEn ? q.clozeEn : q.cloze) as ClozeSpec | undefined
+                              }
+                              trueFalse={
+                                (pen && q.trueFalseEn ? q.trueFalseEn : q.trueFalse) as
+                                  | TrueFalseSpec
+                                  | undefined
+                              }
                               mode="answer"
                               en={pen}
                             />

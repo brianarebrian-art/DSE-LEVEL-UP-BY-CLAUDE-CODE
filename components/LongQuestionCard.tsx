@@ -12,6 +12,11 @@ import { practiceText } from '@/lib/localePreference'
 import type { LongQuestion, SelfAssessment } from '@/data/questions/types'
 import { fetchWrittenKey } from '@/lib/practice/checkClient'
 import TableQuestionInput, { isRenderableTable } from '@/components/TableQuestionInput'
+import InteractiveQuestionInput, {
+  isRenderableCloze,
+  isRenderableMatching,
+  isRenderableTrueFalse,
+} from '@/components/InteractiveQuestionInput'
 import type { WrittenKeyResult } from '@/lib/practice/publicQuestion'
 
 // 長題目 — multi-line structured working with optional live KaTeX preview. Same HONESTY
@@ -51,6 +56,21 @@ export default function LongQuestionCard({
   const tableSpec = q.format === 'table' ? (en && q.tableEn ? q.tableEn : q.table) : undefined
   const isTable = isRenderableTable(tableSpec)
   const hasTableInput = Object.values(tableValues).some((v) => v.trim().length > 0)
+  // 配對／填空／真假：逐項輸入，server 逐項判分；結構唔啱 fallback 純文字自評。
+  const [interactiveValues, setInteractiveValues] = useState<Record<string, string>>({})
+  const interactiveFormat =
+    q.format === 'matching' || q.format === 'cloze' || q.format === 'true_false'
+      ? q.format
+      : undefined
+  const matchingSpec = interactiveFormat === 'matching' ? (en && q.matchingEn ? q.matchingEn : q.matching) : undefined
+  const clozeSpec = interactiveFormat === 'cloze' ? (en && q.clozeEn ? q.clozeEn : q.cloze) : undefined
+  const trueFalseSpec =
+    interactiveFormat === 'true_false' ? (en && q.trueFalseEn ? q.trueFalseEn : q.trueFalse) : undefined
+  const isInteractive =
+    (interactiveFormat === 'matching' && isRenderableMatching(matchingSpec)) ||
+    (interactiveFormat === 'cloze' && isRenderableCloze(clozeSpec)) ||
+    (interactiveFormat === 'true_false' && isRenderableTrueFalse(trueFalseSpec))
+  const hasInteractiveInput = Object.values(interactiveValues).some((v) => v.trim().length > 0)
  const [submitted, setSubmitted] = useState(false)
  const [level, setLevel] = useState<Level | null>(null)
   const [showAnswer, setShowAnswer] = useState(true)
@@ -123,8 +143,21 @@ export default function LongQuestionCard({
               />
             </div>
           ) : null}
+          {isInteractive && interactiveFormat ? (
+            <div className="mb-3">
+              <InteractiveQuestionInput
+                format={interactiveFormat}
+                matching={matchingSpec}
+                cloze={clozeSpec}
+                trueFalse={trueFalseSpec}
+                en={en}
+                values={interactiveValues}
+                onChange={(k, v) => setInteractiveValues((prev) => ({ ...prev, [k]: v }))}
+              />
+            </div>
+          ) : null}
  <textarea
-            rows={isTable ? 3 : 7}
+            rows={isTable || isInteractive ? 3 : 7}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder={en ? 'Write your working… (LaTeX in $…$ renders below)' : '寫低你嘅步驟... （用 $…$ 打 LaTeX 會喺下面預覽）'}
@@ -142,14 +175,20 @@ export default function LongQuestionCard({
  )}
  <button
             onClick={() => {
-              if ((!value.trim() && !hasTableInput) || opening) return
+              if ((!value.trim() && !hasTableInput && !hasInteractiveInput) || opening) return
               if (key) {
                 setSubmitted(true)
                 return
               }
               setOpening(true)
               setOpenError(null)
-              void fetchWrittenKey(q.subject, q.id, value, isTable ? tableValues : undefined)
+              void fetchWrittenKey(
+                  q.subject,
+                  q.id,
+                  value,
+                  isTable ? tableValues : undefined,
+                  isInteractive ? interactiveValues : undefined,
+                )
                 .then((revealed) => {
                   setKey(revealed)
                   setSubmitted(true)
@@ -161,7 +200,7 @@ export default function LongQuestionCard({
                 })
                 .finally(() => setOpening(false))
             }}
-            disabled={(!value.trim() && !hasTableInput) || opening}
+            disabled={(!value.trim() && !hasTableInput && !hasInteractiveInput) || opening}
             aria-busy={opening}
             className="mt-3 w-full min-h-11 bg-accent-strong hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed text-on-accent font-bold py-3 rounded-xl transition-colors"
           >
@@ -195,6 +234,27 @@ export default function LongQuestionCard({
                     { status: c.status, marksAwarded: c.marksAwarded, marks: c.marks, expected: c.expected },
                   ]),
                 )}
+              />
+            </div>
+          ) : null}
+
+          {isInteractive && interactiveFormat && key?.interactiveResult ? (
+            <div className="mb-4">
+              <div className="text-xs text-ink-muted mb-1">
+                {en
+                  ? `Items: ${key.interactiveResult.awardedMarks} / ${key.interactiveResult.totalMarks} marks${key.interactiveResult.selfMarkMarks ? ` (${key.interactiveResult.selfMarkMarks} to self-check)` : ''}`
+                  : `逐項：${key.interactiveResult.awardedMarks} / ${key.interactiveResult.totalMarks} 分${key.interactiveResult.selfMarkMarks ? `（另有 ${key.interactiveResult.selfMarkMarks} 分自己對）` : ''}`}
+              </div>
+              <InteractiveQuestionInput
+                format={interactiveFormat}
+                matching={matchingSpec}
+                cloze={clozeSpec}
+                trueFalse={trueFalseSpec}
+                en={en}
+                values={interactiveValues}
+                onChange={() => {}}
+                disabled
+                result={key.interactiveResult}
               />
             </div>
           ) : null}

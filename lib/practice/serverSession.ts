@@ -290,7 +290,7 @@ export function assertNoAnswerLeak(payload: unknown): string[] {
             k,
           ) ||
           // 表格題答案鍵同生產 metadata：唔可以入學生 payload。
-          /^(answer|answer_text|accept|formula|skill_target|parameterization|optionNotes|distractor_analysis|common_errors|difficulty_validation|originality_check|deterministic_science_check|deterministic_math_check|answerIndex|marking_criteria|correct_answer|required_steps)$/.test(
+          /^(answer|answer_text|accept|formula|correct|correctOption|correct_option|answerKey|correction|skill_target|parameterization|optionNotes|distractor_analysis|common_errors|difficulty_validation|originality_check|deterministic_science_check|deterministic_math_check|answerIndex|marking_criteria|correct_answer|required_steps)$/.test(
             k,
           )
         ) {

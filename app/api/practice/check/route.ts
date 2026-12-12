@@ -26,6 +26,7 @@ export async function POST(request: Request) {
     chosenText?: unknown
     submittedText?: unknown
     tableInputs?: unknown
+    interactiveInputs?: unknown
     durationMs?: unknown
   }>(request, BODY_LIMIT.small)
   if (!read.ok) {
@@ -84,33 +85,44 @@ export async function POST(request: Request) {
     const submittedText = read.value?.submittedText
     // 表格題：逐格輸入以 tableInputs 傳入，server 逐格判分；
     // 純文字作答（submittedText）仍然接受，兩者至少要有一個。
-    const rawTableInputs = read.value?.tableInputs
-    let tableInputs: Record<string, string> | undefined
-    if (rawTableInputs !== undefined) {
-      if (!rawTableInputs || typeof rawTableInputs !== 'object' || Array.isArray(rawTableInputs)) {
-        return NextResponse.json({ error: 'invalid_table_inputs' }, { status: 400 })
-      }
-      const entries = Object.entries(rawTableInputs as Record<string, unknown>)
-      if (entries.length > 400) {
-        return NextResponse.json({ error: 'invalid_table_inputs' }, { status: 400 })
-      }
-      tableInputs = {}
+    // 逐格／逐項輸入（表格 tableInputs、配對／填空／真假 interactiveInputs）
+    // 共用同一套數量／長度上限驗證，server 判分。
+    const parseInputs = (
+      raw: unknown,
+    ): Record<string, string> | undefined | null => {
+      if (raw === undefined) return undefined
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+      const entries = Object.entries(raw as Record<string, unknown>)
+      if (entries.length > 400) return null
+      const out: Record<string, string> = {}
       for (const [k, v] of entries) {
-        if (k.length > 160 || typeof v !== 'string' || v.length > 200) {
-          return NextResponse.json({ error: 'invalid_table_inputs' }, { status: 400 })
-        }
-        tableInputs[k] = v
+        if (k.length > 160 || typeof v !== 'string' || v.length > 200) return null
+        out[k] = v
       }
+      return out
+    }
+    const tableInputs = parseInputs(read.value?.tableInputs)
+    if (tableInputs === null) {
+      return NextResponse.json({ error: 'invalid_table_inputs' }, { status: 400 })
+    }
+    const interactiveInputs = parseInputs(read.value?.interactiveInputs)
+    if (interactiveInputs === null) {
+      return NextResponse.json({ error: 'invalid_interactive_inputs' }, { status: 400 })
     }
     const hasText = typeof submittedText === 'string' && submittedText.trim().length > 0
     const hasTable = tableInputs !== undefined && Object.values(tableInputs).some((v) => v.trim().length > 0)
-    if (!hasText && !hasTable) {
+    const hasInteractive =
+      interactiveInputs !== undefined &&
+      Object.values(interactiveInputs).some((v) => v.trim().length > 0)
+    if (!hasText && !hasTable && !hasInteractive) {
       return NextResponse.json({ error: 'invalid_submission' }, { status: 400 })
     }
     if (typeof submittedText === 'string' && submittedText.length > 20000) {
       return NextResponse.json({ error: 'invalid_submission' }, { status: 400 })
     }
-    return NextResponse.json(writtenKey(question, tableInputs), { headers: noStore })
+    return NextResponse.json(writtenKey(question, tableInputs, interactiveInputs), {
+      headers: noStore,
+    })
   }
 
   return NextResponse.json({ error: 'not_found' }, { status: 404 })
