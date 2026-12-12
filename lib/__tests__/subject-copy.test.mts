@@ -54,10 +54,17 @@ test('subject pages use the fuller search description', async () => {
     const description = metadata.description
     assert.ok(typeof description === 'string', `${subject.id}: description is present`)
     const length = Array.from(description).length
-    assert.ok(length >= 150 && length <= 160, `${subject.id}: 150–160 code points`)
+    if (subject.id === 'ethics-religious') {
+      // 創辦人 2026-12-12 確認嘅指定頁 override：短描述對準查詢詞，
+      // 明示 2027 考卷無選擇題，豁免 150–160 字同無數字規則。
+      assert.equal(String(metadata.title), '倫理與宗教 DSE 題目 | 按課題練習 | DSE Level Up')
+      assert.equal(description, '倫理與宗教 DSE 題目按課題練習，以書寫題為主，另設選擇題供溫習概念。2027 年此科考卷沒有選擇題。題目只供溫習參考，並非考評局官方試題。')
+    } else {
+      assert.ok(length >= 150 && length <= 160, `${subject.id}: 150–160 code points`)
+      assert.doesNotMatch(description.replace(subject.name, ''), /\d/, `${subject.id}: cached metadata must not promise a stale question count`)
+      assert.ok(description.includes('即時') || description.includes('公開題庫會持續更新'), `${subject.id}: explains live inventory`)
+    }
     assert.ok(description.includes(subject.name), `${subject.id}: correct subject name`)
-    assert.doesNotMatch(description.replace(subject.name, ''), /\d/, `${subject.id}: cached metadata must not promise a stale question count`)
-    assert.ok(description.includes('即時') || description.includes('公開題庫會持續更新'), `${subject.id}: explains live inventory`)
     assert.doesNotMatch(description, INTERNAL_NOTES, `${subject.id}: no internal planning claims`)
     assert.equal(String(metadata.alternates?.canonical), `https://www.dselevelup.com/subjects/${subject.id}`)
     assert.ok(!descriptions.has(description), `${subject.id}: description is unique`)

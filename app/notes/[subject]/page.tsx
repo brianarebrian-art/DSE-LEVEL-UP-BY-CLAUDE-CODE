@@ -5,7 +5,7 @@ import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
 import { getSubjectStudyNotes } from '@/lib/notes/studyNotes'
 import { SITE_ORIGIN } from '@/lib/site'
 import { JsonLd } from '@/components/Seo/JsonLd'
-import { notesDescription } from '@/app/subjects/seoCopy'
+import { notesDescription, NOTES_METADATA_OVERRIDES } from '@/app/subjects/seoCopy'
 import NotesSubjectClient from './NotesSubjectClient'
 
 // 每科一版靜態頁（同 /subjects/[subject] 一致），課題用 ?topic= 深連結 ——
@@ -18,9 +18,10 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
   const { subject } = await params
   const meta = getSubject(subject)
   if (!meta) notFound()
+  const override = NOTES_METADATA_OVERRIDES[subject]
   return completeSeoMetadata({
-    title: `${meta.name}筆記 | DSE Level Up`, // i18n-exempt: 靜態 SEO <title>，Next.js metadata 唔跟 client locale
-    description: notesDescription(meta.name), // i18n-exempt: 靜態 SEO meta description
+    title: override?.title ?? `${meta.name}筆記 | DSE Level Up`, // i18n-exempt: 靜態 SEO <title>，Next.js metadata 唔跟 client locale
+    description: override?.description ?? notesDescription(meta.name), // i18n-exempt: 靜態 SEO meta description
   }, `/notes/${subject}`)
 }
 
@@ -32,7 +33,7 @@ export default async function NotesSubjectPage({ params }: { params: Promise<{ s
   const notes = await getSubjectStudyNotes(subject)
   const labels = TOPIC_LABELS[subject] ?? []
   const topics = Object.entries(notes).map(([id, note]) => ({ id, zh: labels.find((t) => t.id === id)?.zh ?? note.titleZh, en: labels.find((t) => t.id === id)?.en ?? note.titleEn }))
-  const description = notesDescription(meta.name)
+  const description = NOTES_METADATA_OVERRIDES[subject]?.description ?? notesDescription(meta.name)
   const h1 = `${meta.name}知識凝結筆記 · ${meta.name} revision notes` // i18n-exempt: actual bilingual resource title
   const jsonLd = {
     '@context': 'https://schema.org',

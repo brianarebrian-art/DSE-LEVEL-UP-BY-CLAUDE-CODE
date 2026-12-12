@@ -11,6 +11,22 @@ export function notesDescription(name: string): string {
   return Array.from(description).length < 150 ? `${description}可隨時選讀。` : description
 }
 
+// 創辦人 2026-12-12 確認嘅指定頁 SEO override（增長組草稿，對準查詢詞）。
+// 只影響列明嗰頁，其他科目照用上面 template。
+export const SUBJECT_METADATA_OVERRIDES: Record<string, { title: string; description: string }> = {
+  'ethics-religious': {
+    title: '倫理與宗教 DSE 題目 | 按課題練習 | DSE Level Up',
+    description: '倫理與宗教 DSE 題目按課題練習，以書寫題為主，另設選擇題供溫習概念。2027 年此科考卷沒有選擇題。題目只供溫習參考，並非考評局官方試題。',
+  },
+}
+
+export const NOTES_METADATA_OVERRIDES: Record<string, { title: string; description: string }> = {
+  pe: {
+    title: 'DSE PE Notes | 體育筆記，可免費列印 PDF | DSE Level Up',
+    description: 'DSE PE notes 按課題整理體育核心概念、考試技巧與常見陷阱，可免費閱讀、列印或儲存為 PDF，再做相關練習。只供溫習參考，並非考評局官方試題。',
+  },
+}
+
 export function subjectGeneralFaq(en: boolean) {
   return [
     {
