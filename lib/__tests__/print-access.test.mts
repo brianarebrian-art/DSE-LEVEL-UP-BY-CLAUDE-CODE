@@ -89,7 +89,7 @@ test('fault injection: generation failure never charges', async () => {
 test('fault injection: success charges once; same-spec retry is duplicate, no double charge', async () => {
   let credits = 3
   const ledger = new Set()
-  const chargeFor = (key) => async () => {
+  const chargeFor = (key: string) => async () => {
     if (ledger.has(key)) return { source: 'credit', duplicate: true, creditsRemaining: credits }
     ledger.add(key); credits--
     return { source: 'credit', duplicate: false, creditsRemaining: credits }

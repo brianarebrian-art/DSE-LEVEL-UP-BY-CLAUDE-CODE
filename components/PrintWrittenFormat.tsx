@@ -426,6 +426,8 @@ export interface PrintWrittenFormatProps {
   staffNotation?: StaffNotationSpec
   mode: 'blank' | 'answer'
   en?: boolean
+  /** 題幹文字：code 題幹已嵌入 starterCode 時唔重印（P0-2 去重）。 */
+  stemText?: string
 }
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -501,6 +503,7 @@ export default function PrintWrittenFormat({
   staffNotation,
   mode,
   en,
+  stemText,
 }: PrintWrittenFormatProps) {
   if (format === 'drawing' && drawing) {
     const height = Math.min(520, Math.max(220, drawing.canvas?.height ?? 420))
@@ -560,9 +563,13 @@ export default function PrintWrittenFormat({
     return (
       <div className="w-full min-w-0">
         {code.title ? <p className="exam-sans font-medium">{code.title}</p> : null}
-        <pre className="exam-keep-next mt-2 w-full min-w-0 whitespace-pre-wrap break-words border border-neutral-400 p-3 font-mono text-sm">
-          {code.starterCode}
-        </pre>
+        {/* P0-2：題幹已完整嵌入 starterCode（現存 40/40 行）就唔重印；
+            題幹冇嵌入嘅新題照印，唔會冇咗程式碼。 */}
+        {stemText && code.starterCode && stemText.includes(code.starterCode.trim()) ? null : (
+          <pre className="exam-keep-next mt-2 w-full min-w-0 whitespace-pre-wrap break-words border border-neutral-400 p-3 font-mono text-sm">
+            {code.starterCode}
+          </pre>
+        )}
         <ol className="mt-3 space-y-3">
           {code.blanks.map((blank, i) => (
             <li key={blank.key} className="exam-subq">
@@ -616,7 +623,8 @@ export default function PrintWrittenFormat({
           {en
             ? 'No audio — this is not a listening exercise.'
             : '無音頻——並非聆聽練習。'}
-          {staffNotation.keySignature ? ` ${staffNotation.keySignature}` : ''}
+          {/* P0-2：唔印調號文字（例「G 大調（一個升號）」會直接送答案俾
+              問調號升降號數目嘅子題）。調號要由譜面本身讀，唔改題目內容。 */}
         </p>
         <div className="exam-keep-next mt-2 w-full min-w-0">
           <StaffSvg spec={staffNotation} en={en} />

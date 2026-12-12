@@ -943,6 +943,7 @@ export default function PaperWarriorClient() {
                             }
                             mode="blank"
                             en={pen}
+                            stemText={pText(q.content, q.contentEn)}
                           />
                         </div>
                       ) : (
@@ -1126,6 +1127,7 @@ export default function PaperWarriorClient() {
                               }
                               mode="answer"
                               en={pen}
+                              stemText={pText(q.content, q.contentEn)}
                             />
                           </div>
                         )}
