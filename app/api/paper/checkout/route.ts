@@ -3,7 +3,7 @@ import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { getAuthUser } from '@/lib/auth/server'
 import { assertSameOrigin } from '@/lib/founder/origin'
 import { getPrintProduct } from '@/lib/paper/printAccess'
-import { getPrintStripe, printPriceId } from '@/lib/paper/printCredits'
+import { getPrintStripe } from '@/lib/paper/printCredits'
 import { safeLog } from '@/lib/safeLog'
 import { SITE_ORIGIN } from '@/lib/site'
 
@@ -14,7 +14,11 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
 
 /**
  * POST /api/paper/checkout { product: 'single' | 'pack' }
- * 建立 Stripe Checkout session（沙盒 price，env 可覆寫）。
+ * 建立 Stripe Checkout session。
+ * 預設用 inline price_data（金額由 PRINT_PRODUCTS 決定），唔依賴
+ * 預建 price id：price id 綁死建立嗰個 Stripe 帳戶，沙盒帳戶同
+ * 主帳戶 test mode 係兩個帳戶，跨帳戶用 price id 會建立失敗。
+ * 如 env 明確設定 STRIPE_PRICE_PRINT_SINGLE/PACK，先用嗰個 price。
  * Stripe 未接通回 503 stripe_not_configured，介面顯示即將推出，唔扮接通。
  */
 export async function POST(request: Request) {
@@ -33,13 +37,31 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'stripe_not_configured' }, { status: 503 })
   }
 
+  const envPriceId = process.env[product.priceEnvVar]
+  const lineItem = envPriceId
+    ? { quantity: 1, price: envPriceId }
+    : {
+        quantity: 1,
+        price_data: {
+          currency: 'hkd',
+          unit_amount: product.amountHkdCents,
+          product_data: {
+            name:
+              product.code === 'pack'
+                ? 'DSE Level Up 列印練習卷套裝 10份'
+                : 'DSE Level Up 列印練習卷單份',
+            description: '模擬練習材料，並非香港考試及評核局（考評局）試卷。',
+          },
+        },
+      }
+
   try {
     const session = await stripeConfig.stripe.checkout.sessions.create({
       mode: 'payment',
       allowed_payment_method_types: ['card'],
       client_reference_id: user.id,
       customer_email: user.email ?? undefined,
-      line_items: [{ quantity: 1, price: printPriceId(product) }],
+      line_items: [lineItem],
       metadata: {
         kind: 'print_paper',
         product_code: product.code,
