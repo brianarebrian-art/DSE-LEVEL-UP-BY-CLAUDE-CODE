@@ -58,13 +58,13 @@ export function PracticePageIntro() {
   const en = locale === 'en'
   return (
     <>
-      <h1>{en ? 'DSE practice' : 'DSE 練習'}</h1>
-      <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+      <h1 className="heading-balance">{en ? 'DSE practice' : 'DSE 練習'}</h1>
+      <p className="reading-pretty mt-3 text-sm leading-relaxed text-ink-soft">
         {en
           ? 'Master the logic, not memorised answers. Multiple-choice answers come with an instant explanation; written questions are for you to answer and self-assess against the reference answer — this is not AI marking.'
           : '掌握邏輯，唔係背答案。選擇題答錯即時睇解析；書寫題自己寫、對照參考答案自評，唔係 AI 批改。'}
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+      <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-soft">
         {en
           ? 'Basic features are free, with no ads. Without signing in you can do one set of 10 questions first; after that, sign in with Google to keep practising and sync your progress.'
           : '基本功能免費，冇廣告。唔登入可以先做 1 節 10 題練習；做完之後用 Google 登入，就可以繼續做，進度亦會同步。'}

@@ -100,8 +100,17 @@ function Loading({ kind }: { kind?: 'mc' }) {
   const slow = elapsedMs >= LOADING_SLOW_MS
   return (
     <div aria-busy="true" className="practice-session relative min-h-[100svh] overflow-x-clip">
+      {/* 載入緊都要有得走：唔好俾學生困喺骨架屏，隨時返去揀過第二科。 */}
+      <div className="absolute left-3 top-16 z-30">
+        <Link
+          href="/subjects"
+          className="inline-flex min-h-11 touch-manipulation items-center justify-center rounded-xl border border-line-strong bg-surface-raised px-4 text-sm font-medium text-ink hover:bg-surface-sunken"
+        >
+          {en ? '← Back to subjects' : '← 返回揀科'}
+        </Link>
+      </div>
       <div className="absolute right-3 top-16 z-30">
-        <A11yButton className="!inline-flex h-12 w-12 min-h-12 min-w-12" />
+        <A11yButton className="!inline-flex min-h-12" />
       </div>
       <div className="mx-auto w-full max-w-md px-4 pt-14 text-center">
         <div aria-hidden className="loading-mascot-stage relative mx-auto w-32 sm:w-36">
@@ -155,16 +164,24 @@ function Loading({ kind }: { kind?: 'mc' }) {
           <div role="status" aria-live="polite" className="mx-auto mt-2 max-w-sm rounded-2xl border border-line bg-surface-raised px-4 py-4">
             <p className="text-sm leading-relaxed text-ink-soft">
               {en
-                ? 'This is taking longer than usual — the connection may be slow. You can keep waiting, or try again.'
-                : '今次等得耐咗少少，可能係網絡慢。你可以繼續等，或者撳下面再試一次。'}
+                ? "This is taking longer than usual on our side — it's not your connection. You can keep waiting, try again, or pick another subject."
+                : '今次等得耐咗少少，係我哋嗰邊慢，唔係你部機冇網。你可以繼續等、撳下面再試一次，或者返去揀過第二科。'}
             </p>
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="mt-3 inline-flex min-h-11 touch-manipulation items-center justify-center rounded-xl bg-accent-strong px-5 text-sm font-medium text-on-accent hover:bg-accent-hover"
-            >
-              {en ? 'Try again' : '再試一次'}
-            </button>
+            <div className="mt-3 flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="inline-flex min-h-11 touch-manipulation items-center justify-center rounded-xl bg-accent-strong px-5 text-sm font-medium text-on-accent hover:bg-accent-hover"
+              >
+                {en ? 'Try again' : '再試一次'}
+              </button>
+              <Link
+                href="/subjects"
+                className="inline-flex min-h-11 touch-manipulation items-center justify-center rounded-xl border border-line-strong px-5 text-sm font-medium text-ink hover:bg-surface-sunken"
+              >
+                {en ? 'Back to subjects' : '返回揀科'}
+              </Link>
+            </div>
           </div>
         )}
       </div>
@@ -216,8 +233,8 @@ function BankLoadError({
               ? 'Too many practice sets requested'
               : '練習請求過於頻密，請稍等片刻'
             : en
-              ? 'This subject isn’t saved on this device yet'
-              : '呢科未存喺部機'}
+              ? "The questions couldn't load just now — it's not your connection"
+              : '題目暫時載入唔到，唔係你部機冇網'}
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-ink-muted">
         {reason === 'coming_soon'
@@ -233,8 +250,8 @@ function BankLoadError({
               ? 'To protect the question bank, please wait a minute before starting a new practice set.'
               : '為保護題庫安全，請稍候約一分鐘再開始新一輪練習。'
             : en
-              ? 'The questions could not be downloaded, probably because there is no connection right now. Open it once while you are online and it will be saved.'
-              : '題目下載唔到，多數係因為而家冇網。有網嗰陣開一次，就會存低喺部機。'}
+              ? "Something went wrong on our server for a moment, so there's nothing you need to check on your device. Tap “Try again”, or head back and pick another subject."
+              : '係我哋伺服器嗰邊暫時出咗問題，唔使檢查你部機。撳「再試一次」就得，或者返去揀過第二科。'}
       </p>
       {others.length > 0 && (
         <div className="mt-6">
@@ -254,8 +271,11 @@ function BankLoadError({
         <button type="button" onClick={() => window.location.reload()} className="min-h-11 rounded-xl bg-accent-strong px-5 text-sm font-medium text-on-accent hover:bg-accent-hover">
           {en ? 'Try again' : '再試一次'}
         </button>
-        <Link href="/subjects" className="inline-flex min-h-11 items-center px-3 text-sm text-accent underline underline-offset-4">
-          {en ? 'All subjects' : '全部科目'}
+        <Link
+          href="/subjects"
+          className="inline-flex min-h-11 touch-manipulation items-center justify-center rounded-xl border border-line-strong px-5 text-sm font-medium text-ink hover:bg-surface-sunken"
+        >
+          {en ? '← Back to subjects' : '← 返回揀科'}
         </Link>
       </div>
     </div>
@@ -329,8 +349,16 @@ export default function PracticeGate({
         params.set('exclude', recentIds.join(','))
       }
     }
+    // 伺服器暫時性 5xx（例如題池 cold load 撞正 Supabase 500）自動重試一次，
+    // 唔好一次失敗就彈錯誤畫面俾學生。404／429 係確定狀態，唔重試。
+    const attempt = (retriesLeft: number) => {
     fetch(`/api/practice/catalog?${params.toString()}`)
       .then(async (res) => {
+        if (res.status >= 500 && retriesLeft > 0) {
+          await new Promise((resolve) => setTimeout(resolve, 1_200))
+          if (alive) attempt(retriesLeft - 1)
+          return
+        }
         if (res.status === 404) {
           // 純書寫課題（例如中文命題／實用寫作）用 MC 入口入嚟會空池：
           // 自動轉去同一課題嘅書寫卷，唔好俾學生見「冇題」。
@@ -358,8 +386,16 @@ export default function PracticeGate({
         else setMcBank((body.questions ?? []) as PublicMc[])
       })
       .catch(() => {
+        if (retriesLeft > 0) {
+          setTimeout(() => {
+            if (alive) attempt(retriesLeft - 1)
+          }, 1_200)
+          return
+        }
         if (alive) setLoadError('network')
       })
+    }
+    attempt(1)
     return () => {
       alive = false
     }

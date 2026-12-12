@@ -76,7 +76,7 @@ export default function AppShell({
       <div className="relative">
       <main
         id="main-content"
-        className={immersive ? immersiveOffset : `pt-16 ${inset}`}
+        className={immersive ? immersiveOffset : `pt-16 pb-[calc(var(--bottom-nav-h)_+_env(safe-area-inset-bottom))] ${inset}`}
       >
         {children}
         {/* 前／後頁導航掛喺呢度一次，唔喺任何 page.tsx 出現 —— 一張要人記得去

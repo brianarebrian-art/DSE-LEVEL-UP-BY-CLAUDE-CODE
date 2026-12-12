@@ -122,7 +122,7 @@ export default function Sidebar() {
                     className={linkClass(active)}
                   >
                     <Icon size={20} strokeWidth={active ? 2.2 : 1.75} aria-hidden className="shrink-0" />
-                    <span className="sr-only xl:not-sr-only xl:truncate">{t.sidebar[key]}</span>
+                    <span className="max-w-full text-center leading-[1.15] xl:truncate xl:text-left">{t.sidebar[key]}</span>
                   </Link>
                 </li>
               )

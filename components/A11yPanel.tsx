@@ -34,11 +34,11 @@ export const OPEN_A11Y_EVENT = 'dse-open-a11y'
 
 // 手機頁頂的無障礙入口（2026-09-30 Yuna 決定 1，docs/ux-loop-progress.md）。
 //
-// 左下角浮動掣在手機上會蓋住每頁首屏底部的內容。頁頂一放這個按鈕，
-// globals.css 就在手機闊度收起浮動掣（`body:has([data-a11y-trigger]) .a11y-fab`）。
+// 左下角浮動掣會蓋住內容。頁頂一放這個按鈕（全闊度常駐，連可見文字
+// 「閱讀設定／Reading settings」），globals.css 就收起浮動掣
+// （`body:has([data-a11y-trigger]) .a11y-fab`）。
 // 用「有沒有這個按鈕」判斷，而不是列出路由：沒有頁頂入口的頁面（例如呼吸空間）
-// 浮動掣照舊顯示，任何頁面都不會失去無障礙入口。
-// 按鈕本身 `md:hidden`，與上面的 CSS 同一個斷點（768px），桌面維持浮動掣。
+// 浮動掣照舊顯示（同樣連文字），任何頁面都不會失去閱讀設定入口。
 export function A11yButton({ className = '' }: { className?: string }) {
   const { locale } = useLocale()
   const en = locale === 'en'
@@ -48,12 +48,13 @@ export function A11yButton({ className = '' }: { className?: string }) {
       data-a11y-trigger
       onClick={() => window.dispatchEvent(new Event(OPEN_A11Y_EVENT))}
       aria-haspopup="dialog"
-      aria-label={en ? 'Open accessibility menu' : '開啟無障礙功能選單'}
-      title={en ? 'Accessibility · text size, easy-read font, reading ruler' : '無障礙 · 字級、易讀字體、閱讀尺'}
-      className={`md:hidden inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-lg hover:bg-line transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${className}`}
+      aria-label={en ? 'Open reading settings' : '開啟閱讀設定'}
+      title={en ? 'Reading settings · text size, easy-read font, reading ruler' : '閱讀設定 · 字級、易讀字體、閱讀尺'}
+      className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface-raised px-2.5 text-xs font-medium text-ink-soft hover:bg-surface-sunken hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent sm:px-3 sm:text-sm ${className}`}
     >
- <Image src="/icons/accessibility.svg" alt="" aria-hidden width={24} height={24} className="object-contain" unoptimized />
- </button>
+ <Image src="/icons/accessibility.svg" alt="" aria-hidden width={20} height={20} className="shrink-0 object-contain" unoptimized />
+      <span className="whitespace-nowrap">{en ? 'Reading settings' : '閱讀設定'}</span>
+    </button>
   )
 }
 
@@ -347,26 +348,27 @@ export default function A11yPanel() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        aria-label={en ? 'Open accessibility menu' : '開啟無障礙功能選單'}
-        title={en ? 'Accessibility · text size, easy-read font, reading ruler' : '無障礙 · 字級、易讀字體、閱讀尺'}
-        className="a11y-fab no-print fixed floating-bottom floating-left z-50 min-h-12 min-w-12 w-12 h-12 rounded-full bg-surface-raised border border-line-strong flex items-center justify-center hover:bg-surface-sunken transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+        aria-label={en ? 'Open reading settings' : '開啟閱讀設定'}
+        title={en ? 'Reading settings · text size, easy-read font, reading ruler' : '閱讀設定 · 字級、易讀字體、閱讀尺'}
+        className="a11y-fab no-print fixed floating-bottom floating-left z-50 min-h-11 shrink-0 whitespace-nowrap rounded-full bg-surface-raised border border-line-strong px-3 text-sm font-medium text-ink-soft flex items-center gap-1.5 hover:bg-surface-sunken hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
       >
         {/* 通用無障礙圖標（/public/icons，向量重繪自用戶提供嘅參考圖 —— 原檔係實色底
             OG 圖，SVG 重繪先有真透明背景）。無障礙名稱由 button aria-label 提供。
             unoptimized：SVG 不經 next 優化器。 */}
-        <Image src="/icons/accessibility.svg" alt="" aria-hidden width={26} height={26} className="object-contain" unoptimized />
- </button>
+        <Image src="/icons/accessibility.svg" alt="" aria-hidden width={20} height={20} className="shrink-0 object-contain" unoptimized />
+        <span className="whitespace-nowrap">{en ? 'Reading settings' : '閱讀設定'}</span>
+      </button>
 
       {open && (
         <div
           className="no-print fixed floating-bottom-3 floating-panel-max-h floating-left z-50 w-72 max-w-[calc(100vw-var(--sidebar-w)-2rem)] bg-surface-sunken border border-line-strong rounded-2xl p-4 shadow-xl"
           role="dialog"
-          aria-label={en ? 'Accessibility options' : '無障礙設定'}
+          aria-label={en ? 'Reading settings' : '閱讀設定'}
         >
  <div className="flex items-center justify-between mb-3">
  <div className="flex items-center gap-2 text-ink font-bold text-sm">
  <Image src="/icons/accessibility.svg" alt="" aria-hidden width={20} height={20} className="object-contain" unoptimized />
-              {en ? 'Accessibility' : '無障礙設定'}
+              {en ? 'Reading settings' : '閱讀設定'}
             </div>
  <button
               ref={closeRef}

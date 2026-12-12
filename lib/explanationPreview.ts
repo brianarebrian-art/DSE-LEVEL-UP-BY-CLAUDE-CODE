@@ -74,9 +74,19 @@ function pieces(text: string): string[] {
 }
 
 /** At most three short pieces up front. Anything beyond that is `rest`. */
+const PREVIEW_CHAR_BUDGET = 360
+
 export function previewSteps(text: string): { steps: string[]; rest: string[] } {
   const all = pieces(text).filter((s) => s.length > 0)
   if (all.length === 0) return { steps: [], rest: [] }
-  const n = Math.min(3, all.length)
+  // At most three pieces AND about 360 characters up front: three very long
+  // sentences used to fill several phone screens before 「下一題」 was reachable.
+  // The first piece always shows whole (never cut mid-sentence).
+  let n = 1
+  let chars = all[0].length
+  while (n < Math.min(3, all.length) && chars + all[n].length <= PREVIEW_CHAR_BUDGET) {
+    chars += all[n].length
+    n += 1
+  }
   return { steps: all.slice(0, n), rest: all.slice(n) }
 }

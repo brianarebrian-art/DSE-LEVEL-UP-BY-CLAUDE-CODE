@@ -475,6 +475,30 @@ body {
   overflow-wrap: break-word;
 }
 
+/* 閱讀排版（2026-12-12 audit-fix worker C）—— 只畀明確標記嘅標題／正文／
+   短標籤用，唔全站亂加：pretty 減少段尾孤字（「需要。」「值。」「可以。」
+   單獨跌落最後一行）；balance 令短標題兩行長度接近；keep-all 只用喺
+   短中文詞組／標誌，令佢哋唔喺詞中間斷。keep-all 必須配 overflow-wrap，
+   否則 200% 字級下長詞組會撐爆 320px 欄而唔係斷行。 */
+.reading-pretty { text-wrap: pretty; }
+.heading-balance { text-wrap: balance; }
+.cjk-keep { word-break: keep-all; overflow-wrap: break-word; }
+.badge-keep {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  max-width: 100%;
+  min-width: 0;
+  line-height: 1.35;
+  text-align: center;
+}
+/* 150%／200% 字級（root 24px／32px 或瀏覽器縮放）唔裁切：
+   固定 height 嘅掣改 min-height，文字長咗就自己長高；
+   flex／grid 子項准縮（min-width:0），長英文詞／URL 斷得開。 */
+.practice-next-bar .practice-next-btn, .practice-next-bar .practice-retry-btn,
+.practice-check-bar .practice-next-btn, .practice-check-bar .practice-retry-btn { height: auto; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+
+
 .katex {
   font-size: 1em;
 }
@@ -894,6 +918,10 @@ html[data-bottomnav='on'] {
 }
 .floating-bottom {
   bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--bottom-nav-h));
+}
+/* 頁底／錨點捲動留白 >= 底欄高度（連安全區），捲到最底內容唔被底欄遮。 */
+html {
+  scroll-padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 1rem);
 }
 /* ── 左側欄讓位（2026-09-03，規格 §3.1）─────────────────────────────────
    同 --bottom-nav-h 一模一樣嘅道理，只係換成橫向。
@@ -1356,13 +1384,11 @@ html.font-easy .skeleton {
   section:has([data-continue-card]) .hero-mascot { display: none; }
 }
 
-/* 手機的無障礙入口在頁頂（2026-09-30，Yuna 決定 1，UX 循環 LOOP 18）。
-   頁面有頁頂按鈕（A11yButton，data-a11y-trigger）時，手機闊度收起左下角浮動掣；
-   沒有頁頂按鈕的頁面，浮動掣照舊顯示。斷點與按鈕的 md:hidden 相同（768px）。
+/* 閱讀設定入口在頁頂常駐連可見文字（全闊度，含橫向 844x390／667x375），
+   唔用浮動掣遮正文／科目掣。頁面有頁頂按鈕（A11yButton，data-a11y-trigger）時
+   收起左下角浮動掣；沒有頁頂按鈕的頁面，浮動掣照舊顯示（同樣連文字）。
    寫在 @layer 之外，蓋過 Tailwind 的 flex。 */
-@media (max-width: 767px) {
-  body:has([data-a11y-trigger]) .a11y-fab { display: none; }
-}
+body:has([data-a11y-trigger]) .a11y-fab { display: none; }
 
 /* practice-revealed-p0
    練習頁答完之後：下一題貼住內容欄底部，解析同掣同一屏。
@@ -1494,8 +1520,8 @@ html {
   outline-offset: 2px;
 }
 /* 練習頁的無障礙面板跟浮動掣一樣留在右上，避免蓋住底部的下一題。 */
-body:has(.practice-session) [role="dialog"][aria-label="無障礙設定"],
-body:has(.practice-session) [role="dialog"][aria-label="Accessibility options"] {
+body:has(.practice-session) [role="dialog"][aria-label="閱讀設定"],
+body:has(.practice-session) [role="dialog"][aria-label="Reading settings"] {
   top: max(64px, calc(env(safe-area-inset-top) + 56px));
   right: 12px;
   bottom: auto;
@@ -1548,13 +1574,25 @@ body:has(.practice-session) [data-sos-fab] {
 }
 @media (max-width: 639px) {
   /* 真機重測（2026-12-12）：sticky 抬高嘅檢查欄遮住未捲動時嘅 C/D 選項。
-     手機改為入流 static——永遠唔遮選項，捲到底先撳檢查；桌面維持 sticky。 */
-  .practice-next-bar,
+     手機檢查欄改為入流 static——永遠唔遮選項，捲到底先撳檢查。
+     但答完之後嘅「下一題」欄唔同：解析可以好長，static 會令個掣跌到
+     解析最底，學生要捲到底先去到下一題（2026-12-12 audit-fix）。
+     所以 next-bar 維持 sticky 貼底（safe-area 之上），check-bar 先 static；
+     解析底部已有 padding-bottom 讓位，sticky 欄唔會遮住解析尾。 */
   .practice-check-bar {
     position: static;
     padding-right: 0;
     margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
+  .practice-next-bar {
+    position: sticky;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  /* 320px：再試＋下一題並排，200% 字級下唔好擠爆——准換行、各自 min-width:0 */
+  .practice-next-bar, .practice-check-bar { flex-wrap: wrap; }
+  .practice-retry-btn { min-width: 0; flex: 1 1 7rem; }
+  .practice-next-btn { min-width: 0; flex: 2 1 9rem; width: auto; }
 }
 /* 練習頁唔准橫向撐爆：闊表格/長公式唔可以將主內容推離畫面（空白嫌疑之一）。 */
 .practice-session {

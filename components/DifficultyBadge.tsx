@@ -14,7 +14,7 @@ export default function DifficultyBadge({ difficulty }: { difficulty: Difficulty
   if (!label) return null
   return (
     <span
-      className={`inline-flex items-center text-[11px] font-bold tracking-wide px-2.5 py-1 rounded-md border ${t.badgeClass}`}
+      className={`badge-keep inline-flex shrink-0 items-center text-[11px] font-bold tracking-wide px-2.5 py-1 rounded-md border ${t.badgeClass}`}
     >
       {label}
     </span>

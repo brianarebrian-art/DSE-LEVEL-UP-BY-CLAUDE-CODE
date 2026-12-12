@@ -1,8 +1,9 @@
-// Phone accessibility entry in the page header (UX loop 18; Yuna decision 1, 2026-09-30).
+// Reading-settings entry in the page header (UX loop 18; Yuna decision 1, 2026-09-30;
+// audit-fix 2026-12-12: pill button with visible label, all widths).
 //
-// The bottom-left floating button covered the bottom of the first screen on every
-// phone page. On phones it now sits in the header; the floating button hides only
-// when the page has a header button, so no page loses its accessibility entry.
+// The bottom-left floating button covered content. It now sits in the header at
+// every width with visible text; the floating button hides only when the page
+// has a header button, so no page loses its reading-settings entry.
 // The bottom-right emotional support button stays where it was.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -21,25 +22,25 @@ function buttonSource(): string {
   return panel.slice(at, panel.indexOf('\n}\n', at))
 }
 
-test('the header button opens the same panel, is phone-only and 48px', () => {
+test('the header button opens the same panel, is a labelled pill at all widths', () => {
   const btn = buttonSource()
   assert.match(btn, /data-a11y-trigger/)
   assert.match(btn, /window\.dispatchEvent\(new Event\(OPEN_A11Y_EVENT\)\)/)
   assert.match(panel, /export const OPEN_A11Y_EVENT = 'dse-open-a11y'/)
   assert.match(btn, /aria-haspopup="dialog"/)
-  assert.match(btn, /aria-label=\{en \? 'Open accessibility menu' : '開啟無障礙功能選單'\}/)
+  assert.match(btn, /aria-label=\{en \? 'Open reading settings' : '開啟閱讀設定'\}/)
+  assert.match(btn, /\{en \? 'Reading settings' : '閱讀設定'\}/, 'visible label')
   const cls = btn.match(/className=\{`([^`]+)`\}/)![1]
-  for (const c of ['md:hidden', 'min-h-12', 'min-w-12']) assert.ok(cls.split(/\s+/).includes(c), c)
+  for (const c of ['inline-flex', 'min-h-11', 'whitespace-nowrap']) assert.ok(cls.split(/\s+/).includes(c), c)
+  assert.ok(!cls.split(/\s+/).includes('md:hidden'), 'not phone-only')
   // The footer link still opens the panel with the same event name.
   assert.match(read('components/Footer.tsx'), /new Event\('dse-open-a11y'\)/)
 })
 
-test('the floating button hides on phones only when the page has a header button', () => {
+test('the floating button hides at all widths only when the page has a header button', () => {
   assert.match(panel, /className="a11y-fab no-print fixed floating-bottom floating-left/)
-  const rule = css.match(/@media \(max-width: (\d+)px\) \{\s*body:has\(\[data-a11y-trigger\]\) \.a11y-fab \{ display: none; \}/)
-  assert.ok(rule, 'conditional rule in globals.css')
-  // Same breakpoint as md:hidden on the header button (Tailwind v4 md = 768px).
-  assert.equal(Number(rule[1]), 767)
+  // Unconditional (all widths): header pill is always present where rendered.
+  assert.match(css, /^body:has\(\[data-a11y-trigger\]\) \.a11y-fab \{ display: none; \}$/m)
   // Phone pages with a header button, plus practice immersives (sticky A11y always on).
   const hides = css.match(/[^\n{}]*\.a11y-fab[^{]*\{[^}]*display:\s*none/g) ?? []
   assert.ok(hides.length >= 1 && hides.length <= 2, `unexpected a11y-fab hide rules: ${hides.join(' | ')}`)
@@ -47,7 +48,7 @@ test('the floating button hides on phones only when the page has a header button
   assert.ok(hides.some((h) => /body:has\(\.practice-session\)/.test(h)), 'practice immersive hides the FAB')
 })
 
-test('every header students see on a phone carries the button', () => {
+test('every header students see carries the button', () => {
   const sites = {
     'components/Navbar.tsx': /<A11yButton \/>/,
     // 練習沉浸：A11y 常駐 sticky 頂欄（含桌面 !inline-flex）。

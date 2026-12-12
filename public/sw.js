@@ -202,7 +202,9 @@ function offlinePage() {
 main{max-width:420px}a{color:#445148;font-weight:600}p{margin:.5em 0}</style></head>
 <body><main><p><strong>你而家冇網絡。</strong></p>
 <p>呢一頁你之前未開過，所以部機冇存底。之前做過嘅科目仍然可以練習：</p>
+<p><button type="button" onclick="location.reload()" style="font:inherit;font-weight:600;padding:12px 18px;border:1px solid #445148;border-radius:12px;background:#FFFDF9;color:#445148;cursor:pointer">再試一次 · Retry</button></p>
 <p><a href="/practice">去練習</a> · <a href="/dashboard">睇進度</a></p>
+<script>addEventListener('online',function(){location.reload()})</script>
 <p lang="en" style="margin-top:1.5em">You are offline. This page was not saved on this device. Subjects you have practised before still work: <a href="/practice">Practice</a> · <a href="/dashboard">Progress</a></p>
 </main></body></html>`
   return new Response(html, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } })

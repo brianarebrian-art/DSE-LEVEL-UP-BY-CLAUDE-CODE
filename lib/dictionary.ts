@@ -16,7 +16,7 @@ const zh = {
     tabPractice: '練習',
     tabProgress: '進度',
     tabSaved: '收藏',
-    tabRelax: '呼吸',
+    tabRelax: '呼吸空間',
     tabAccount: '帳戶',
     // 漢堡／側欄次要區標題（四格以外：筆記、關於…）
     more: '更多',
@@ -467,7 +467,7 @@ const en: typeof zh = {
     tabPractice: 'Practise',
     tabProgress: 'Progress',
     tabSaved: 'Saved',
-    tabRelax: 'Breathe',
+    tabRelax: 'Breathing Space',
     tabAccount: 'Account',
     more: 'More',
   },

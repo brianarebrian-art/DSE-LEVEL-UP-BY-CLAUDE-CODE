@@ -120,7 +120,7 @@ export default function Navbar() {
  </div>
  <Link href="/" aria-label="DSE Level Up" className="flex min-h-11 min-w-0 items-center gap-2 text-sm font-semibold leading-tight text-ink sm:text-lg md:hidden">
  <img src="/icons/logo-owl.svg" alt="" aria-hidden width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
- <span className="min-w-0">
+ <span className="hidden min-w-0 whitespace-nowrap min-[480px]:inline">
             DSE <span className="text-accent">Level{'\u00A0'}Up</span>
  </span>
  </Link>
@@ -132,25 +132,25 @@ export default function Navbar() {
         <div className="hidden min-w-0 flex-1 items-center justify-end gap-3 md:flex lg:gap-5">
           <Link
             href="/subjects"
-            className="pressable min-h-11 px-3.5 py-2 text-sm font-medium text-ink-soft hover:text-accent flex items-center gap-2 rounded-[var(--radius-control)] border border-line bg-surface-raised shadow-2xs hover:border-line-strong transition-colors"
-            aria-label={en ? 'Search questions' : '搜尋題目'}
-            title={en ? 'Search questions' : '搜尋題目'}
+            className="pressable min-h-11 shrink-0 whitespace-nowrap px-3.5 py-2 text-sm font-medium text-ink-soft hover:text-accent flex items-center gap-2 rounded-[var(--radius-control)] border border-line bg-surface-raised shadow-2xs hover:border-line-strong transition-colors"
+            aria-label={en ? 'Search subjects' : '搜尋科目'}
+            title={en ? 'Search subjects' : '搜尋科目'}
           >
-            <Icon name="search" size={16} label={en ? 'Search' : '搜尋題目'} />
-            <span>{en ? 'Search' : '搜尋題目'}</span>
+            <Icon name="search" size={16} label={en ? 'Search subjects' : '搜尋科目'} />
+            <span className="whitespace-nowrap">{en ? 'Search subjects' : '搜尋科目'}</span>
           </Link>
           <Link
             href="/subjects"
-            className="pressable min-h-11 px-3.5 py-2 text-sm font-medium text-ink-soft hover:text-accent flex items-center gap-2 rounded-[var(--radius-control)] border border-line bg-surface-raised shadow-2xs hover:border-line-strong transition-colors"
+            className="pressable hidden min-h-11 shrink-0 whitespace-nowrap px-3.5 py-2 text-sm font-medium text-ink-soft hover:text-accent lg:flex items-center gap-2 rounded-[var(--radius-control)] border border-line bg-surface-raised shadow-2xs hover:border-line-strong transition-colors"
             aria-label={en ? 'Filter subjects' : '篩選科目'}
             title={en ? 'Filter subjects, years and difficulty' : '篩選科目、年份、難度'}
           >
             <Icon name="filter" size={16} label={en ? 'Filter' : '篩選科目'} />
-            <span>{en ? 'Filter' : '篩選科目'}</span>
+            <span className="whitespace-nowrap">{en ? 'Filter' : '篩選科目'}</span>
           </Link>
           <Link
             href="/#quick-start"
-            className="pressable ml-1 inline-flex h-12 min-h-12 items-center whitespace-nowrap rounded-[var(--radius-control)] border border-line-strong bg-transparent px-5 text-sm font-semibold tracking-wide text-ink shadow-xs transition-[background-color,transform,box-shadow] hover:bg-surface-sunken focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.97]"
+            className="pressable ml-1 inline-flex h-11 min-h-11 shrink-0 items-center whitespace-nowrap rounded-[var(--radius-control)] border border-line bg-transparent px-4 text-sm font-medium text-ink-muted transition-[background-color,transform] hover:bg-surface-sunken hover:text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.97]"
           >
             {t.nav.startPractice}
           </Link>
@@ -158,15 +158,14 @@ export default function Navbar() {
 
         <div className="ml-auto flex shrink-0 items-center gap-1 pr-2 sm:pr-4">
           {showLanguage && <LanguageToggle compact />}
+          <A11yButton />
           <div className="hidden items-center gap-2 border-l border-line pl-2 md:flex">
             <ThemeToggle compact />
             <AuthButton />
           </div>
         {/* 漢堡掣 —— 手機同平板都係佢（<1280px） */}
         <div className="md:hidden flex items-center gap-1">
-          {/* 手機的無障礙入口（2026-09-30 Yuna 決定 1）：放在漢堡掣旁邊，
-              左下角浮動掣在手機上因此收起。平板及以上不顯示，維持浮動掣。 */}
-          <A11yButton />
+          {/* 閱讀設定入口在上面右側常駐（連可見文字），唔用浮動掣遮內容。 */}
           {/* FIX: [C12類] icon-only 掣冇無障礙名，VoiceOver/TalkBack 用戶開唔到選單；
               順手補 44px 觸控目標（B10 標準）+ aria-expanded + aria-controls */}
           <button

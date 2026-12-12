@@ -7,7 +7,7 @@ import { BookOpen, TrendingUp, Bookmark, Leaf, UserRound } from 'lucide-react'
 import { useT, useLocale } from '@/lib/i18n'
 import { isImmersiveRoute } from '@/lib/immersiveRoutes'
 
-/** Morandi shell: five tabs — 練習／進度／收藏／呼吸／帳戶（新資訊架構）。
+/** Morandi shell: five tabs — 練習／進度／收藏／呼吸空間／帳戶（新資訊架構）。
  *  「呼吸」承載情緒支援入口，取代全站右下浮掣（浮掣碌動時遮題幹／解析）。 */
 export default function BottomNav() {
   const pathname = usePathname()
@@ -44,17 +44,17 @@ export default function BottomNav() {
         {tabs.map(({ href, label, Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`)
           return (
-            <li key={href} className="flex-1">
+            <li key={href} className="min-w-0 flex-1">
               <Link
                 href={href}
                 prefetch={BOTTOM_PREFETCH_OFF.has(href) ? false : undefined}
                 aria-current={active ? 'page' : undefined}
-                className={`pressable flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+                className={`pressable flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-center text-[11px] font-medium leading-tight [overflow-wrap:anywhere] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
                   active ? 'text-accent' : 'text-ink-muted'
                 }`}
               >
                 <Icon size={22} aria-hidden strokeWidth={active ? 2.25 : 1.75} />
-                <span>{label}</span>
+                <span className="px-0.5 text-center leading-[1.15]">{label}</span>
               </Link>
             </li>
           )

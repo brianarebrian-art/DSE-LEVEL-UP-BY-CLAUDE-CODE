@@ -33,7 +33,7 @@ function QuickStartGrid({ labelledBy, en }: { labelledBy: string; en: boolean })
           <Link
             href={quickStartHref(s.id)}
             aria-label={en ? `${s.shortEn}: start ${SESSION_SIZE} questions` : `${s.short}：開始 ${SESSION_SIZE} 題`}
-            className="pressable flex h-16 min-h-14 items-center justify-center rounded-[var(--radius-control)] bg-accent-strong px-4 text-center text-xl font-bold tracking-wide text-on-accent transition-[background-color,transform] hover:bg-accent-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="pressable flex min-h-16 items-center justify-center py-3 [overflow-wrap:anywhere] rounded-[var(--radius-control)] bg-accent-strong px-4 text-center text-xl font-bold tracking-wide text-on-accent transition-[background-color,transform] hover:bg-accent-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {en ? s.shortEn : s.short}
           </Link>
@@ -89,19 +89,22 @@ export default function HomePage() {
           <div className="hero-rise text-center md:text-left">
             {/* 手機首屏：吉祥物細尺寸伴隨 h1（六項大改①），快選位置不變、唔推落摺疊下 */}
             <div className="flex items-center justify-center gap-3 md:block">
-              <h1 id="homepage-heading" className="font-serif hero-rise-1 mb-3 text-balance text-[2.125rem] font-bold leading-[1.3] tracking-tight text-ink sm:text-5xl">
-                {en ? (<><span className="whitespace-nowrap">Master the logic,</span>{' '}<span className="whitespace-nowrap">not memorised answers.</span></>) : (<><span className="whitespace-nowrap">掌握邏輯，</span><span className="whitespace-nowrap">唔係背答案。</span></>)}
+              <h1 id="homepage-heading" className="font-serif hero-rise-1 heading-balance mb-3 min-w-0 flex-1 text-[2.125rem] font-bold leading-[1.3] tracking-normal text-ink sm:text-5xl">
+                {/* tracking-normal（唔用 tight）：全形句號前唔好留空位（「唔係背答案 。」）。
+                    唔用 whitespace-nowrap：200% 字級下整句 nowrap 會撐爆 320px；
+                    cjk-keep 令短語唔喺詞中斷、真係唔夠位先斷。 */}
+                {en ? (<><span className="cjk-keep">Master the logic,</span>{' '}<span className="cjk-keep">not memorised answers.</span></>) : (<><span className="cjk-keep">掌握邏輯，</span><span className="cjk-keep">唔係背答案。</span></>)}
               </h1>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden width={714} height={581} className="mascot mb-3 w-20 shrink-0 sm:w-24 md:hidden" />
+              <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden width={714} height={581} className="mascot mb-3 w-16 shrink-0 min-[400px]:w-20 sm:w-24 md:hidden" />
             </div>
             <div aria-hidden className="mx-auto mb-4 h-1 w-14 rounded-full bg-brand md:mx-0" />
-            <p className="mx-auto mb-3 max-w-xl text-base leading-relaxed text-ink-muted md:mx-0">
+            <p className="reading-pretty mx-auto mb-3 max-w-xl text-base leading-relaxed text-ink-muted md:mx-0">
               {en
                 ? `DSE multiple-choice practice · one set of ${SESSION_SIZE} questions a day, about ${sessionMins} minutes, at your own pace.`
                 : `DSE 選擇題練習 · 每日 1 節 ${SESSION_SIZE} 題，約 ${sessionMins} 分鐘。唔使趕，按自己節奏就可以。`}
             </p>
-            <p className="mx-auto mb-5 max-w-xl text-sm leading-relaxed text-ink-muted md:mx-0">
+            <p className="reading-pretty mx-auto mb-5 max-w-xl text-sm leading-relaxed text-ink-muted md:mx-0">
               {en
                 ? 'Core features are free, with no ads. Made for Hong Kong students, with SEN-friendly choices.'
                 : '基本功能免費，冇廣告。為香港同學而設，照顧 SEN 需要。'}
@@ -164,10 +167,10 @@ export default function HomePage() {
       {/* ── 點解咁設計 ── */}
       <section aria-labelledby="homepage-why" className="border-t border-line px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl">
-          <h2 id="homepage-why" className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <h2 id="homepage-why" className="heading-balance font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {en ? 'Learning can be gentler' : '學習可以溫柔啲'}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+          <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
             {en
               ? 'Ten considered questions, not endless drills. No leaderboards, streak pressure or comparison.'
               : '十題重判斷，唔使無止境操卷。無排行榜、無連續打卡壓力，亦唔比較同學。'}
@@ -187,7 +190,7 @@ export default function HomePage() {
       {/* ── 盲測示範 ── */}
       <section aria-labelledby="homepage-blind-test" className="border-t border-line px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-xl">
-          <h2 id="homepage-blind-test" className="font-serif text-2xl font-bold tracking-tight text-ink">
+          <h2 id="homepage-blind-test" className="heading-balance font-serif text-2xl font-bold tracking-tight text-ink">
             {en ? 'Try one blind question' : '試一題盲測'}
           </h2>
           <p className="mb-6 mt-2 text-sm leading-relaxed text-ink-muted">
@@ -200,7 +203,7 @@ export default function HomePage() {
       {/* ── 次要入口：筆記／列印／呼吸 ── */}
       <section aria-labelledby="homepage-more" className="border-t border-line px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl">
-          <h2 id="homepage-more" className="font-serif text-2xl font-bold tracking-tight text-ink">
+          <h2 id="homepage-more" className="heading-balance font-serif text-2xl font-bold tracking-tight text-ink">
             {en ? 'More ways to revise' : '其他溫書方法'}
           </h2>
           <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -215,7 +218,7 @@ export default function HomePage() {
                   <img src={entry.img} alt="" aria-hidden width={640} height={427} loading="lazy" className="h-14 w-20 shrink-0 rounded-lg object-cover transition-transform duration-200 group-hover:-translate-y-0.5" />
                   <span className="min-w-0">
                     <span className="block text-base font-medium text-ink">{entry.title}</span>
-                    <span className="mt-0.5 block text-sm leading-relaxed text-ink-muted">{entry.body}</span>
+                    <span className="reading-pretty mt-0.5 block text-sm leading-relaxed text-ink-muted">{entry.body}</span>
                   </span>
                 </Link>
               </li>
@@ -241,11 +244,11 @@ export default function HomePage() {
           統計載入唔到就唔顯示數字（唔出「— 條」佔位）。 */}
       <section aria-labelledby="homepage-trust" className="border-t border-line bg-surface-sunken px-4 py-12">
         <div className="mx-auto max-w-2xl">
-          <h2 id="homepage-trust" className="font-serif text-xl font-bold tracking-tight text-ink">
+          <h2 id="homepage-trust" className="heading-balance font-serif text-xl font-bold tracking-tight text-ink">
             {en ? 'What we can and cannot promise' : '我哋做到同做唔到嘅嘢'}
           </h2>
           {counts !== null && (
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+            <p className="reading-pretty mt-3 text-sm leading-relaxed text-ink-muted">
               {counts.total.toLocaleString()}
               {en ? ' published rewritten questions' : ' 條已上線改寫題目'}
               <span aria-hidden> · </span>
@@ -255,12 +258,12 @@ export default function HomePage() {
               {en ? 'Not affiliated with the HKEAA' : '與考評局無從屬關係'}
             </p>
           )}
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+          <p className="reading-pretty mt-3 text-sm leading-relaxed text-ink-muted">
             {en
               ? 'Questions go live after automated checks and have not been reviewed by registered teachers. Withdrawn questions are not necessarily answer errors: reasons include replaced pure-recall items and duplicate stems. Program-recomputed items without individual review are kept out of practice.'
               : '題目經自動檢查上線，未經註冊教師審定。收起原因不一定係答案錯誤，亦包括已換走的純背誦題同重複題幹。由程式重算、未經逐題人手覆核嘅題目唔會放入練習。'}
           </p>
-          <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+          <p className="reading-pretty mt-3 text-xs leading-relaxed text-ink-muted">
             {h.trust1.trim()}
             <span aria-hidden> · </span>
             {/* 唔用 dictionary trust2「全部功能免費」——同品牌紅線衝突。 */}

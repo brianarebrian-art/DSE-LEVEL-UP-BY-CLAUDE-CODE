@@ -106,9 +106,18 @@ test('C1: both bank loads have a catch that leads to an error screen', () => {
   // 404 (bank not ready), 429 (rate limited) and network/other errors.
   assert.match(gate, /res\.status === 404[\s\S]*?setLoadError\('empty'\)/)
   assert.match(gate, /res\.status === 429[\s\S]*?setLoadError\('rate_limited'\)/)
-  assert.match(gate, /\.catch\(\(\) => \{\s*if \(alive\) setLoadError\('network'\)/)
+  assert.match(gate, /\.catch\(\(\) => \{[\s\S]*?if \(alive\) setLoadError\('network'\)/)
   assert.match(gate, /if \(loadError\) return <BankLoadError subjectId=\{subjectId\} reason=\{loadError\} \/>/)
-  assert.match(gate, /呢科未存喺部機/)
+  // 載入失敗唔准怪學生部機冇網：文案要講明係伺服器嗰邊（中英同步），
+  // 錯誤畫面同載入畫面都要有看得見嘅返回揀科掣。
+  assert.match(gate, /題目暫時載入唔到，唔係你部機冇網/)
+  assert.match(gate, /it's not your connection/)
+  assert.match(gate, /返回揀科/)
+  assert.match(gate, /Back to subjects/)
+  assert.doesNotMatch(gate, /呢科未存喺部機/)
+  // 暫時性 5xx 自動重試一次先至彈錯誤畫面。
+  assert.match(gate, /res\.status >= 500 && retriesLeft > 0/)
+  assert.match(gate, /attempt\(1\)/)
 })
 
 test('C1: the version check gives up after a few seconds only when a local copy exists', () => {

@@ -372,7 +372,7 @@ export default function PaperWarriorClient() {
                 type="button"
                 onClick={() => void buy('single')}
                 disabled={buying !== null || (paywall !== null && !paywall.configured)}
-                className="mt-3 min-h-11 w-full rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent-strong transition-colors hover:bg-surface-sunken disabled:opacity-60"
+                className="mt-3 min-h-11 w-full rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent-strong transition-colors hover:bg-surface-sunken disabled:cursor-not-allowed disabled:border-line-strong disabled:bg-surface-sunken disabled:text-ink-soft"
               >
                 {buying === 'single' ? tr('前往付款…', 'Going to checkout…') : tr('買單份 HK$12', 'Buy single — HK$12')}
               </button>
@@ -389,7 +389,7 @@ export default function PaperWarriorClient() {
                 type="button"
                 onClick={() => void buy('pack')}
                 disabled={buying !== null || (paywall !== null && !paywall.configured)}
-                className="mt-3 min-h-11 w-full rounded-lg bg-accent-strong px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
+                className="mt-3 min-h-11 w-full rounded-lg border border-transparent bg-accent-strong px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:border-line-strong disabled:bg-surface-sunken disabled:text-ink-soft"
               >
                 {buying === 'pack' ? tr('前往付款…', 'Going to checkout…') : tr('買套裝 HK$79', 'Buy pack — HK$79')}
               </button>

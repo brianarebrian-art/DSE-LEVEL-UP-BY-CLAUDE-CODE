@@ -19,14 +19,67 @@ import { normalizeBankRows, type RawBankRow } from './normalizeBank'
 
 const PAGE_SIZE = 1000
 const VERSION_TTL_MS = 30_000
+/** 版本查唔到（null）時，舊池最多頂幾耐先至強制全庫重拉。 */
+const STALE_MAX_MS = 10 * 60_000
+const VERSION_TIMEOUT_MS = 3_000
+const PAGE_TIMEOUT_MS = 10_000
+const PAGE_MAX_ATTEMPTS = 3
 
 type CachedEntry = {
   version: string | null
+  /** 上次查版本嘅時間（TTL 用）。 */
   fetchedAt: number
+  /** 題池本身載入完成嘅時間（stale 上限用，唔好同 fetchedAt 混淆）。 */
+  loadedAt: number
   questions: AnyQuestion[]
 }
 
 const memCache = new Map<string, CachedEntry>()
+/**
+ * 同一科同時有多個請求撞正 cache miss（cold start／版本更新）時，
+ * 共用同一個載入 promise，唔好每個請求各自全庫分頁拉一次 ——
+ * 2026-12-12 math 事故就係咁：並發全庫查詢令 Supabase 回 500，
+ * 之後每個請求都未處理拋錯變 catalog 500（Sentry JAVASCRIPT-NEXTJS-E）。
+ */
+const inFlight = new Map<string, Promise<AnyQuestion[]>>()
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+/** 單次 fetch 加 timeout；逾時 abort，唔好等到 Vercel function timeout。 */
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<Response> {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+  try {
+    return await fetch(url, { ...init, signal: ctrl.signal })
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/**
+ * 分頁查詢專用：Supabase 暫時性 5xx／逾時／網絡錯誤就退避重試嗰一頁，
+ * 唔好一頁失敗就成科 500。非暫時性狀態（4xx）即刻交返俾 caller 處理。
+ */
+async function fetchPageWithRetry(url: string, init: RequestInit): Promise<Response> {
+  let lastError: unknown = null
+  for (let attempt = 1; attempt <= PAGE_MAX_ATTEMPTS; attempt++) {
+    try {
+      const res = await fetchWithTimeout(url, init, PAGE_TIMEOUT_MS)
+      const transient = res.status === 429 || res.status >= 500
+      if (!transient || attempt === PAGE_MAX_ATTEMPTS) return res
+      lastError = new Error(`Supabase questions fetch failed (${res.status})`)
+    } catch (err) {
+      lastError = err
+      if (attempt === PAGE_MAX_ATTEMPTS) throw err
+    }
+    await sleep(attempt * 400)
+  }
+  throw lastError instanceof Error ? lastError : new Error('Supabase questions fetch failed')
+}
 
 function resolveSupabaseUrl(): string | null {
   const raw = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || ''
@@ -57,13 +110,20 @@ function getHeaders(): Record<string, string> {
 async function fetchLiveVersion(subjectId: string): Promise<string | null> {
   const baseUrl = resolveSupabaseUrl()
   if (!baseUrl) return null
-  const res = await fetch(
-    `${baseUrl}/rest/v1/question_bank_versions?subject=eq.${encodeURIComponent(subjectId)}&select=version`,
-    { headers: getHeaders(), cache: 'no-store' },
-  )
-  if (!res.ok) return null
-  const rows = (await res.json()) as { version?: string }[]
-  return rows[0]?.version ?? null
+  // 版本查詢失敗（網絡／逾時／5xx）一律當「未知」回 null，唔准拋錯：
+  // 有舊池就照出舊池，冇舊池先至行全庫載入嗰條路自己承擔錯誤。
+  try {
+    const res = await fetchWithTimeout(
+      `${baseUrl}/rest/v1/question_bank_versions?subject=eq.${encodeURIComponent(subjectId)}&select=version`,
+      { headers: getHeaders(), cache: 'no-store' },
+      VERSION_TIMEOUT_MS,
+    )
+    if (!res.ok) return null
+    const rows = (await res.json()) as { version?: string }[]
+    return rows[0]?.version ?? null
+  } catch {
+    return null
+  }
 }
 
 async function fetchPublishedAGradeRows(
@@ -74,7 +134,7 @@ async function fetchPublishedAGradeRows(
   if (!baseUrl) throw new Error('SUPABASE_URL is not configured')
   const rows: RawBankRow[] = []
   for (let from = 0; ; from += PAGE_SIZE) {
-    const res = await fetch(
+    const res = await fetchPageWithRetry(
       `${baseUrl}/rest/v1/questions?subject=eq.${encodeURIComponent(dbSubject)}&published=eq.true&grade=eq.A&select=id,subject,topic,type,difficulty,data&order=id.asc`,
       {
         headers: {
@@ -103,33 +163,69 @@ async function fetchPublishedAGradeRows(
  * Load all published Grade-A questions for a subject directly from locked Supabase.
  * Automatically invalidates the in-memory cache when `question_bank_versions` changes.
  */
-export async function loadSubjectQuestionsFromSupabase(
+export function loadSubjectQuestionsFromSupabase(
   subjectId: string,
 ): Promise<AnyQuestion[]> {
   const mapping = subjectDbMapping(subjectId)
-  // 未上線科（音樂）／未知 id：明確回空池，唔查 DB、唔扮有題。
-  if (!mapping) return []
+  // 未上線科／未知 id：明確回空池，唔查 DB、唔扮有題。
+  if (!mapping) return Promise.resolve([])
+  const pending = inFlight.get(subjectId)
+  if (pending) return pending
+  const load = loadSubjectQuestions(subjectId, mapping.db).finally(() => {
+    if (inFlight.get(subjectId) === load) inFlight.delete(subjectId)
+  })
+  inFlight.set(subjectId, load)
+  return load
+}
+
+async function loadSubjectQuestions(
+  subjectId: string,
+  dbSubject: string,
+): Promise<AnyQuestion[]> {
   const now = Date.now()
   const existing = memCache.get(subjectId)
   if (existing && now - existing.fetchedAt < VERSION_TTL_MS) {
     return existing.questions
   }
 
-  const liveVersion = await fetchLiveVersion(mapping.db)
+  const liveVersion = await fetchLiveVersion(dbSubject)
   if (existing && liveVersion && existing.version === liveVersion) {
     existing.fetchedAt = now
     return existing.questions
   }
+  // 版本未知（版本表冇呢科／查詢失敗）：唔好每 30 秒全庫重拉一次。
+  // 舊池未過 stale 上限就照出，過咗先至強制重拉；重拉失敗下面有 stale 兜底。
+  if (existing && !liveVersion && now - existing.loadedAt < STALE_MAX_MS) {
+    existing.fetchedAt = now
+    return existing.questions
+  }
 
-  const questions = await fetchPublishedAGradeRows(subjectId, mapping.db)
-  memCache.set(subjectId, {
-    version: liveVersion,
-    fetchedAt: now,
-    questions,
-  })
-  return questions
+  try {
+    const questions = await fetchPublishedAGradeRows(subjectId, dbSubject)
+    const loadedAt = Date.now()
+    memCache.set(subjectId, {
+      version: liveVersion ?? existing?.version ?? null,
+      fetchedAt: loadedAt,
+      loadedAt,
+      questions,
+    })
+    return questions
+  } catch (err) {
+    // Stale-while-error：Supabase 暫時 5xx／逾時嗰陣，有舊池就照出題，
+    // 唔好俾學生食 500。fetchedAt 推前，唔好每個請求都即刻再撞一次 DB。
+    if (existing) {
+      console.error(
+        `supabaseBank: refresh failed for ${subjectId}, serving stale pool`,
+        err,
+      )
+      existing.fetchedAt = Date.now()
+      return existing.questions
+    }
+    throw err
+  }
 }
 
 export function clearSupabaseBankCache(): void {
   memCache.clear()
+  inFlight.clear()
 }

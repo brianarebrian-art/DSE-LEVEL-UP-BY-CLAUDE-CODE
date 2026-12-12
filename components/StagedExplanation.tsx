@@ -51,21 +51,21 @@ export default function StagedExplanation({
     setFull(false)
   }, [cleanText])
 
-  const showAll = () => setFull(true)
   const moreButton = (zh: string, enLabel: string) => (
     <button
       type="button"
-      onClick={showAll}
+      onClick={() => setFull((v) => !v)}
+      aria-expanded={full}
       className="mt-3 inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-accent/30 bg-surface-sunken px-3 text-xs font-medium text-accent transition-colors hover:bg-surface-sunken"
     >
-      {en ? enLabel : zh}
-      <ChevronDown size={13} aria-hidden />
+      {full ? (en ? 'Show less' : '收起解析') : en ? enLabel : zh}
+      <ChevronDown size={13} aria-hidden className={full ? 'rotate-180 transition-transform' : 'transition-transform'} />
     </button>
   )
 
   if (alwaysFull || (!hasSteps && preview && preview.rest.length === 0 && preview.steps.length <= 1)) {
     return (
-      <div className="text-sm leading-relaxed text-ink-soft">
+      <div className="reading-pretty min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed text-ink-soft">
         {label}
         <MathText>{cleanText}</MathText>
       </div>
@@ -74,7 +74,7 @@ export default function StagedExplanation({
 
   if (!hasSteps && preview && preview.rest.length === 0) {
     return (
-      <div className="text-sm leading-relaxed text-ink-soft">
+      <div className="reading-pretty min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed text-ink-soft">
         {label}
         <div className="mt-1 space-y-2">
           {preview.steps.map((s, i) => (
@@ -90,7 +90,7 @@ export default function StagedExplanation({
   if (hasSteps && cleanSteps) {
     const visible = full || cleanSteps.length <= 3 ? cleanSteps.length : Math.min(3, cleanSteps.length)
     return (
-      <div className="text-sm leading-relaxed text-ink-soft">
+      <div className="reading-pretty min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed text-ink-soft">
         {label}
         <ol className="mt-1 space-y-2">
           {cleanSteps.slice(0, visible).map((s, i) => (
@@ -100,14 +100,14 @@ export default function StagedExplanation({
             </li>
           ))}
         </ol>
-        {visible < cleanSteps.length && moreButton('睇埋其餘', 'Show the rest') /* i18n-exempt: both languages are arguments */}
+        {(visible < cleanSteps.length || full) && cleanSteps.length > 3 && moreButton('睇埋其餘', 'Show the rest') /* i18n-exempt: both languages are arguments */}
       </div>
     )
   }
 
   const shown = full ? [...(preview?.steps ?? []), ...(preview?.rest ?? [])] : (preview?.steps ?? [])
   return (
-    <div className="text-sm leading-relaxed text-ink-soft">
+    <div className="reading-pretty min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed text-ink-soft">
       {label}
       <div className="mt-1 space-y-2">
         {shown.map((s, i) => (
@@ -116,7 +116,7 @@ export default function StagedExplanation({
           </p>
         ))}
       </div>
-      {!full && (preview?.rest.length ?? 0) > 0 && moreButton('睇埋其餘', 'Show the rest') /* i18n-exempt: both languages are arguments */}
+      {(preview?.rest.length ?? 0) > 0 && moreButton('睇埋其餘', 'Show the rest') /* i18n-exempt: both languages are arguments */}
     </div>
   )
 }

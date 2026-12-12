@@ -55,7 +55,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/notes" className={linkClass}>
-                  {en ? 'Notes' : '筆記'}
+                  {en ? 'Notes' : '學科筆記'}
                 </Link>
               </li>
               <li>
@@ -88,7 +88,7 @@ export default function Footer() {
                   onClick={() => window.dispatchEvent(new Event('dse-open-a11y'))}
                   className="min-h-11 text-left hover:text-accent transition-colors"
                 >
-                  {en ? 'Accessibility' : '無障礙設定'}
+                  {en ? 'Reading settings' : '閱讀設定'}
                 </button>
               </li>
               <li>

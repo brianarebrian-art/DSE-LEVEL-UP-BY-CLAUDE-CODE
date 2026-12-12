@@ -15,6 +15,11 @@ import { resolveTopicAlias } from '@/lib/practice/subjectMap'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
+/**
+ * Cold instance 第一次載入成科題池實測可達 ~17 秒（2026-12-12 math），
+ * 明確俾足時間，唔好俾平台預設上限斬斷變 500。
+ */
+export const maxDuration = 60
 
 const SUBJECT_ID = /^[a-z0-9-]{1,40}$/
 const TOPIC_ID = /^[a-zA-Z0-9_-]{1,80}$/
@@ -112,24 +117,39 @@ export async function GET(request: Request) {
   const wantedIds = idsParam
     ? idsParam.split(',').map((x) => x.trim()).filter((x) => x && x.length <= 120).slice(0, MAX_CATALOG_SLICE)
     : []
-  const resolvedQuestions =
-    kind === 'written'
-      ? wantedIds.length > 0
-        ? pickByIds(await loadWrittenBank(subjectId), wantedIds).map(toPublicWritten)
-        : selectAntiCheatSlice(await loadWrittenBank(subjectId), {
-            seed: poolSeed,
-            limit,
-            topicFilter,
-            excludeIds,
-          }).map(toPublicWritten)
-      : wantedIds.length > 0
-        ? pickByIds(await loadMcBank(subjectId), wantedIds).map((q) => toPublicMcSeeded(q, studentSeed))
-        : selectAntiCheatSlice(await loadMcBank(subjectId), {
-            seed: poolSeed,
-            limit,
-            topicFilter,
-            excludeIds,
-          }).map((q) => toPublicMcSeeded(q, studentSeed))
+  // 載入／投影任何一步出錯（Supabase 5xx、逾時、正規化異常）都要回
+  // 結構化 503，唔好未處理拋錯變 HTML 500 —— 前端先至可以自動重試，
+  // 學生亦唔會俾誤導去以為自己部機冇網。錯誤細節只入 server log。
+  let resolvedQuestions: ReturnType<typeof toPublicWritten>[] | ReturnType<typeof toPublicMcSeeded>[]
+  try {
+    resolvedQuestions =
+      kind === 'written'
+        ? wantedIds.length > 0
+          ? pickByIds(await loadWrittenBank(subjectId), wantedIds).map(toPublicWritten)
+          : selectAntiCheatSlice(await loadWrittenBank(subjectId), {
+              seed: poolSeed,
+              limit,
+              topicFilter,
+              excludeIds,
+            }).map(toPublicWritten)
+        : wantedIds.length > 0
+          ? pickByIds(await loadMcBank(subjectId), wantedIds).map((q) => toPublicMcSeeded(q, studentSeed))
+          : selectAntiCheatSlice(await loadMcBank(subjectId), {
+              seed: poolSeed,
+              limit,
+              topicFilter,
+              excludeIds,
+            }).map((q) => toPublicMcSeeded(q, studentSeed))
+  } catch (err) {
+    console.error(`catalog: bank load failed for ${subjectId}/${kind}`, err)
+    return NextResponse.json(
+      { error: 'bank_unavailable' },
+      {
+        status: 503,
+        headers: { 'cache-control': 'no-store', 'retry-after': '5' },
+      },
+    )
+  }
 
   if (resolvedQuestions.length === 0) {
     return NextResponse.json({ error: 'empty_bank' }, { status: 404 })
@@ -138,6 +158,8 @@ export async function GET(request: Request) {
   const body = { subjectId, kind, questions: resolvedQuestions }
   const leaks = assertNoAnswerLeak(body)
   if (leaks.length) {
+    // Leak guard 照舊硬擋，唔出題；細節只入 server log，唔回俾 client。
+    console.error(`catalog: answer leak guard tripped for ${subjectId}/${kind}`, leaks)
     return NextResponse.json({ error: 'answer_leak_guard' }, { status: 500 })
   }
   const response = NextResponse.json(body, {

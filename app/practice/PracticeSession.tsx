@@ -1046,7 +1046,7 @@ export default function PracticeSession({
         aria-live="polite"
       >
         <div className="absolute right-3 top-16">
-          <A11yButton className="!inline-flex h-12 w-12 min-h-12 min-w-12" />
+          <A11yButton className="!inline-flex min-h-12" />
         </div>
  {/* 載入翻書姿勢（六項大改④）；舒適模式經 .mascot 收埋，文字照出 */}
  {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1094,7 +1094,7 @@ export default function PracticeSession({
  <span className="whitespace-nowrap text-xs">{tr('返回', 'Back')}</span>
  </Link>
             {subjectMeta && (
-              <span className="min-w-[6.5rem] flex-1 break-words text-[13px] leading-tight text-ink-soft font-medium sm:text-sm">
+              <span className="min-w-0 flex-1 break-words text-[13px] leading-tight text-ink-soft font-medium sm:text-sm">
                 {tr(subjectMeta.name, subjectMeta.nameEn)}
               </span>
             )}
@@ -1181,7 +1181,7 @@ export default function PracticeSession({
         <div key={currentQ.id} className="practice-q-card bg-surface-raised border border-line rounded-2xl p-5 sm:p-8 mb-4 ml-q-enter shadow-sm">
           {/* Meta：課題優先；難度次要。框架改入可選提示（Wave 2 brief）。 */}
           <div className="flex items-center gap-2 flex-wrap mb-5 sm:mb-6">
- <span className="text-xs font-medium text-ink bg-surface-sunken border border-line-strong px-3 py-1 rounded-full">
+ <span className="badge-keep text-xs font-medium text-ink bg-surface-sunken border border-line-strong px-2.5 py-1 rounded-full">
               {tr(currentQ.topicZh, currentQ.topicEn)}
             </span>
  <DifficultyBadge difficulty={currentQ.difficulty} />
@@ -1193,7 +1193,7 @@ export default function PracticeSession({
 
           {/* 題幹維持無襯線：呢度係要逐字讀嘅正文，唔係標題（BDA）。只跟模板加大。 */}
           {/* 練習題、選項與解析跟隨介面語言；缺少譯文時保留原文。 */}
-          <p id="practice-question" className="text-lg sm:text-xl leading-relaxed mb-5 sm:mb-8 text-ink">
+          <p id="practice-question" className="reading-pretty min-w-0 [overflow-wrap:anywhere] text-lg sm:text-xl leading-relaxed mb-5 sm:mb-8 text-ink">
             <MathText>{practiceText(subjectId, currentQ.content, currentQ.contentEn, locale)}</MathText>
 
  </p>
@@ -1286,7 +1286,7 @@ export default function PracticeSession({
  <span className={`shrink-0 flex h-7 w-7 items-center justify-center rounded-lg text-sm font-bold ${isPending ? 'bg-accent text-on-accent' : 'border border-line bg-surface-sunken text-ink-muted'}`}>
                     {optionLetters[idx]}
                   </span>
- <span className="leading-relaxed text-sm sm:text-base text-ink-soft">
+ <span className="reading-pretty min-w-0 [overflow-wrap:anywhere] leading-relaxed text-sm sm:text-base text-ink-soft">
  <MathText>{practiceText(subjectId, opt.zh, opt.en, locale)}</MathText>
  </span>
                   {answerState !== null && isCorrectOpt && (
@@ -1341,7 +1341,7 @@ export default function PracticeSession({
         {answerState !== null && (
           <div ref={feedbackRef} tabIndex={-1} className="animate-slide-up practice-feedback pb-28 lg:pb-0">
  <>
-                <p className="mb-3 text-base font-medium leading-relaxed text-ink">
+                <p className="reading-pretty mb-3 min-w-0 [overflow-wrap:anywhere] text-base font-medium leading-relaxed text-ink">
                   {tr('你選擇了「', 'You chose “')}
                   <MathText>{locale === 'en' ? currentQ.shuffledOptions.find((o) => o.zh === answerState.selectedZh)?.en || answerState.selectedZh : answerState.selectedZh}</MathText>
                   {correctText.trim()

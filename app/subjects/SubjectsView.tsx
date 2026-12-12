@@ -136,7 +136,7 @@ export default function SubjectsView() {
  <h2 className="text-xl font-semibold mb-1 text-ink tracking-tight">
  <Link
             href={`/subjects/${s.id}`}
-            className="after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-accent"
+            className="inline-flex min-h-11 items-center after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-accent"
           >
             {name(s)}
           </Link>
@@ -170,7 +170,7 @@ export default function SubjectsView() {
           >
             {startLabel} <ArrowRight size={14} aria-hidden />
  </Link>
- <span aria-hidden className="text-xs text-ink-muted group-hover:text-accent transition-colors">
+ <span aria-hidden className="inline-flex min-h-11 items-center text-xs font-medium text-ink-soft group-hover:text-accent transition-colors">
             {en ? 'Topics & papers ›' : '課題及卷別 ›'}
           </span>
  </div>
@@ -191,7 +191,7 @@ export default function SubjectsView() {
  </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" fetchPriority="low" decoding="async" className="mb-4 h-24 w-full rounded-lg bg-surface-sunken object-cover opacity-60" />
- <Link href={`/subjects/${s.id}`} className="inline-flex min-h-11 font-medium mb-1 text-ink-muted hover:text-accent">{name(s)}</Link>
+ <Link href={`/subjects/${s.id}`} className="inline-flex min-h-11 items-center font-medium mb-1 text-ink-muted hover:text-accent">{name(s)}</Link>
  <div className="text-xs text-ink-muted leading-relaxed">{desc(s)}</div>
  <p className="mt-3 text-xs text-ink-muted">
         {s.status === 'coming-soon'
