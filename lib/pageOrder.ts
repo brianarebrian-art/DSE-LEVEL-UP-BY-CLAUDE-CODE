@@ -55,6 +55,7 @@ export const EXCLUDED: Record<string, string> = {
   '/dev/loop-disclosure': '披露文案預覽，正式環境回 404，不屬學生導航',
   '/dev/loop-week58': '第 5–8 星期升級草稿預覽，正式環境回 404，學生練習不經此頁',
   '/dev/first-pass-grades': '首輪分級預覽，正式環境回 404，不屬學生導航',
+  '/dev/rubric-100-grades': '100 分預覽分級，正式環境回 404，不屬學生導航',
   '/sentry-example-page': '開發時確認 Sentry。production 回 404，不屬於學生導航',
 
   // 流程中途，有自己嘅去向
