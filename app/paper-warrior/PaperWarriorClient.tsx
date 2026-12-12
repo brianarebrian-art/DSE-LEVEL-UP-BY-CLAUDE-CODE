@@ -78,6 +78,21 @@ const DIFF_OPTIONS: { id: PaperDifficultyPreset; zh: string; en: string; ratio: 
   { id: 'challenge', zh: '挑戰', en: 'Challenge', ratio: '1:4:5' },
 ]
 
+/** 作答橫線逐行渲染：長題跨頁時逐行移動，唔切半行（P0-3）。 */
+function RuledLines({ lines, className = '' }: { lines: number; className?: string }) {
+  return (
+    <div className={`paper-write-space ${className}`} aria-hidden>
+      {Array.from({ length: lines }, (_, i) => (
+        <div
+          key={i}
+          className="exam-ruled-line"
+          style={{ height: '28px', borderBottom: '1px solid #c9c9c9' }}
+        />
+      ))}
+    </div>
+  )
+}
+
 export default function PaperWarriorClient() {
   const { locale } = useLocale()
   const en = locale === 'en'
@@ -321,6 +336,17 @@ export default function PaperWarriorClient() {
       : (topicMeta?.zh ?? topic)
     : ptr('全部課題', 'All topics')
 
+  // Safari 唔支援 @page margin box 頁碼／頁腳：in-flow 段落頁腳保底免責
+  // （唔印卷號，純題目卷唔洩漏對答案入口）。逐頁頁碼仍靠 Chrome margin box。
+  const sectionFooter = (
+    <p className="exam-section-footer exam-sans">
+      {ptr(
+        `DSE Level Up 模擬練習卷 — ${subjectName}。非香港考試及評核局試卷。`,
+        `DSE Level Up Mock Practice Paper — ${subjectName}. Not an HKEAA paper.`,
+      )}
+    </p>
+  )
+
   const optionButton = (active: boolean) =>
     `min-h-11 rounded-lg px-4 text-sm transition-colors ${
       active
@@ -329,7 +355,7 @@ export default function PaperWarriorClient() {
     }`
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
+    <div className="paper-page-wrap mx-auto max-w-3xl px-4 py-8">
       {/* ── 設定區（打印時隱藏）───────────────────────────────────────── */}
       <div className="no-print">
         <header className="mb-6">
@@ -726,11 +752,18 @@ export default function PaperWarriorClient() {
                 @bottom-center { content: "${ptr('第', 'Page')} " counter(page) " ${ptr('頁（共', 'of')} " counter(pages) "${ptr('頁）', '')}"; font-size: 9pt; color: #555; }
                 @bottom-right { content: "${ptr('非香港考試及評核局試卷', 'Not an HKEAA paper')}"; font-size: 8pt; color: #777; }
               }
-              .exam-paper { border: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; font-size: 11.5pt; line-height: 1.55; }
+              .exam-paper { border: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; font-size: 11.5pt; line-height: 1.55; break-inside: auto; }
               .exam-page-break { break-before: page; page-break-before: always; }
               .exam-cover { break-after: page; page-break-after: always; }
               .exam-q { break-inside: avoid; }
               .exam-q-long { break-inside: auto; }
+              .exam-subq { break-inside: avoid; }
+              .exam-keep-next { break-after: avoid; }
+              .exam-ruled-line { break-inside: avoid; }
+              .exam-paper h3, .exam-paper h4 { break-after: avoid; }
+              .exam-end { break-before: avoid; }
+              .exam-paper table thead { display: table-header-group; }
+              .exam-paper table tr { break-inside: avoid; }
               body[data-print-scope="paper"] .answer-booklet { display: none !important; }
             }
           `}</style>
@@ -847,7 +880,7 @@ export default function PaperWarriorClient() {
                   const lines = Math.min(28, Math.max(6, q.marks * 2))
                   return (
                     <li key={q.id} className={q.type === 'long' ? 'exam-q-long' : 'exam-q paper-q'}>
-                      <div className="flex items-start justify-between gap-4">
+                      <div className="exam-keep-next flex items-start justify-between gap-4">
                         <div className="leading-relaxed">
                           <span className="font-bold">{paper.items.length + i + 1}.</span>{' '}
                           <MathText>{pText(q.content, q.contentEn)}</MathText>
@@ -913,11 +946,7 @@ export default function PaperWarriorClient() {
                           />
                         </div>
                       ) : (
-                        <div
-                          className="exam-ruled paper-write-space mt-3"
-                          style={{ height: `${lines * 28}px` }}
-                          aria-hidden
-                        />
+                        <RuledLines lines={lines} className="mt-3" />
                       )}
                     </li>
                   )
@@ -926,9 +955,10 @@ export default function PaperWarriorClient() {
             </section>
           )}
 
-          <p className="exam-sans mt-10 text-center text-base font-bold tracking-[0.5em]">
+          <p className="exam-end exam-sans mt-10 text-center text-base font-bold tracking-[0.5em]">
             {ptr('全卷完', 'END OF PAPER')}
           </p>
+          {sectionFooter}
 
           {/* 甲部答題紙 */}
           <section className="exam-page-break">
@@ -956,7 +986,7 @@ export default function PaperWarriorClient() {
             <h3 className="exam-sans border-b-2 border-neutral-800 pb-1 text-lg font-bold">
               {ptr('草稿紙（不計分）', 'Rough Work (not marked)')}
             </h3>
-            <div className="exam-ruled mt-4" style={{ height: '640px' }} aria-hidden />
+            <RuledLines lines={23} className="mt-4" />
           </section>
 
           {/* 答案卷（分開列印） */}
@@ -1123,9 +1153,10 @@ export default function PaperWarriorClient() {
                 </>
               )}
 
-              <p className="exam-sans mt-10 text-center text-base font-bold tracking-[0.5em]">
+              <p className="exam-end exam-sans mt-10 text-center text-base font-bold tracking-[0.5em]">
                 {ptr('答案卷完', 'END OF ANSWER BOOKLET')}
               </p>
+              {sectionFooter}
             </section>
           )}
         </article>

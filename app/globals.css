@@ -615,6 +615,14 @@ body {
    flattens the dark theme into bordered white blocks with black text so the
    diagnostic report / writing draft prints legibly. Opt out with `.print-keep`.
    ─────────────────────────────────────────────────────────────────────────── */
+/* P0-3：螢幕預覽闊表可橫捲；段落頁腳只喺列印顯示。 */
+.print-table-wrap {
+  overflow-x: auto;
+}
+.exam-section-footer {
+  display: none;
+}
+
 @media print {
   /* 1 — hide site chrome & all interactive controls
   ⚠️ `footer` 必須寫 `:not(.print-keep)`。原本淨係寫 `footer`，一併殺埋紙筆戰士
@@ -689,6 +697,64 @@ body {
   }
   .paper-q {
     break-inside: avoid;
+  }
+  /* P0-3 Bug 1：全站 layout padding print reset。AppShell main 嘅
+     pt-16/md:pl-20 同紙筆戰士 wrapper px-4 py-8 喺紙上會將卷面
+     推右縮窄（內容闊 180→約 150mm）；紙上邊距只由 @page 話事。 */
+  main {
+    padding: 0 !important;
+  }
+  .paper-page-wrap {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  /* P0-3：成份卷唔准食 .rounded-2xl 嘅 break-inside avoid。 */
+  .exam-paper {
+    break-inside: auto !important;
+  }
+  /* P0-3 Bug 3：長題本身可跨頁，但子題／材料／題幹要綁定，
+     橫線逐行唔切半（逐行 div，唔用單一背景圖）。 */
+  .exam-subq {
+    break-inside: avoid;
+  }
+  .exam-keep-next {
+    break-after: avoid;
+  }
+  .exam-ruled-line {
+    break-inside: avoid;
+  }
+  .exam-paper h3,
+  .exam-paper h4 {
+    break-after: avoid;
+  }
+  .exam-end {
+    break-before: avoid;
+  }
+  /* P0-3 Bug 5：表格跨頁重複表頭、行唔切半；紙上取消螢幕橫捲同
+     儲存格最小闊，唔好裁右邊。 */
+  .exam-paper table thead {
+    display: table-header-group;
+  }
+  .exam-paper table tr {
+    break-inside: avoid;
+  }
+  .print-table-wrap {
+    overflow: visible !important;
+  }
+  .print-table-wrap td span {
+    min-width: 0 !important;
+  }
+  /* Safari 唔支援 @page margin box：in-flow 段落頁腳（print 先顯示）
+     保證每大段尾都有免責；逐頁頁碼仍靠 Chrome margin box，真機未驗。 */
+  .exam-section-footer {
+    display: block !important;
+    margin-top: 1.5rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid #cbd5e1;
+    font-size: 8pt;
+    color: #64748b !important;
+    break-before: avoid;
   }
   /* 乙部作答框：紙上一定要睇得見條虛線同界線。螢幕用嘅 border token 喺白紙上
      太淺（幾乎睇唔到），所以列印時寫死一個中灰。背景保持純白唔嘥墨。 */

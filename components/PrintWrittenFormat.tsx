@@ -430,6 +430,21 @@ export interface PrintWrittenFormatProps {
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
+/** 作答橫線逐行渲染：跨頁時逐行移動，唔會切半行（P0-3）。 */
+function RuledLines({ lines, className = '' }: { lines: number; className?: string }) {
+  return (
+    <div className={`paper-write-space ${className}`} aria-hidden>
+      {Array.from({ length: lines }, (_, i) => (
+        <div
+          key={i}
+          className="exam-ruled-line"
+          style={{ height: '28px', borderBottom: '1px solid #c9c9c9' }}
+        />
+      ))}
+    </div>
+  )
+}
+
 function SubQuestionsPrint({
   subQuestions,
   mode,
@@ -442,7 +457,7 @@ function SubQuestionsPrint({
   return (
     <ol className="mt-3 space-y-4">
       {subQuestions.map((sub, i) => (
-        <li key={sub.key}>
+        <li key={sub.key} className="exam-subq">
           <p>
             <span className="font-bold">({LETTERS[i].toLowerCase()})</span> {sub.text}
             <span className="exam-sans text-sm text-neutral-600">
@@ -465,7 +480,7 @@ function SubQuestionsPrint({
               ))}
             </ul>
           ) : mode === 'blank' ? (
-            <div className="exam-ruled paper-write-space mt-2" style={{ height: '56px' }} aria-hidden />
+            <RuledLines lines={2} className="mt-2" />
           ) : (
             <p className="mt-1 pl-5">
               <span className="exam-sans font-medium">{en ? 'Answer' : '答案'}：</span>
@@ -495,7 +510,7 @@ export default function PrintWrittenFormat({
         {drawing.prompt ? <p className="mt-1">{drawing.prompt}</p> : null}
         {mode === 'blank' ? (
           <div
-            className="mt-3 w-full border-2 border-neutral-700"
+            className="exam-subq mt-3 w-full border-2 border-neutral-700"
             style={{ height: `${height}px` }}
             aria-label={en ? 'Blank drawing box' : '空白繪圖框'}
           />
@@ -525,16 +540,18 @@ export default function PrintWrittenFormat({
   if (format === 'stimulus' && stimulus) {
     return (
       <div className="w-full min-w-0 text-neutral-900">
-        {stimulus.title ? <p className="exam-sans font-medium">{stimulus.title}</p> : null}
-        {stimulus.stimulus.title ? (
-          <p className="exam-sans mt-1 font-medium">{stimulus.stimulus.title}</p>
-        ) : null}
-        <div className="mt-2 w-full min-w-0">
-          <StimulusSvg material={stimulus.stimulus} />
+        <div className="exam-keep-next">
+          {stimulus.title ? <p className="exam-sans font-medium">{stimulus.title}</p> : null}
+          {stimulus.stimulus.title ? (
+            <p className="exam-sans mt-1 font-medium">{stimulus.stimulus.title}</p>
+          ) : null}
+          <div className="mt-2 w-full min-w-0">
+            <StimulusSvg material={stimulus.stimulus} />
+          </div>
+          {stimulus.stimulus.caption ? (
+            <p className="mt-1 text-sm text-neutral-600">{stimulus.stimulus.caption}</p>
+          ) : null}
         </div>
-        {stimulus.stimulus.caption ? (
-          <p className="mt-1 text-sm text-neutral-600">{stimulus.stimulus.caption}</p>
-        ) : null}
         <SubQuestionsPrint subQuestions={stimulus.subQuestions} mode={mode} en={en} />
       </div>
     )
@@ -543,12 +560,12 @@ export default function PrintWrittenFormat({
     return (
       <div className="w-full min-w-0">
         {code.title ? <p className="exam-sans font-medium">{code.title}</p> : null}
-        <pre className="mt-2 w-full min-w-0 whitespace-pre-wrap break-words border border-neutral-400 p-3 font-mono text-sm">
+        <pre className="exam-keep-next mt-2 w-full min-w-0 whitespace-pre-wrap break-words border border-neutral-400 p-3 font-mono text-sm">
           {code.starterCode}
         </pre>
         <ol className="mt-3 space-y-3">
           {code.blanks.map((blank, i) => (
-            <li key={blank.key}>
+            <li key={blank.key} className="exam-subq">
               <span className="font-bold">({i + 1})</span>{' '}
               {blank.prompt ?? (en ? 'Fill in the blank' : '填寫空格')}
               <span className="exam-sans text-sm text-neutral-600">
@@ -556,7 +573,7 @@ export default function PrintWrittenFormat({
                 {en ? `(${blank.marks ?? 1} marks)` : `（${blank.marks ?? 1} 分）`}
               </span>
               {mode === 'blank' ? (
-                <div className="exam-ruled paper-write-space mt-1" style={{ height: '28px' }} aria-hidden />
+                <RuledLines lines={1} className="mt-1" />
               ) : (
                 <p className="mt-1 pl-5 font-mono">{blank.answer_text ?? blank.accept?.[0] ?? ''}</p>
               )}
@@ -572,7 +589,7 @@ export default function PrintWrittenFormat({
                   : `（${code.expectedOutput.marks ?? 1} 分）`}
               </span>
               {mode === 'blank' ? (
-                <div className="exam-ruled paper-write-space mt-1" style={{ height: '28px' }} aria-hidden />
+                <RuledLines lines={1} className="mt-1" />
               ) : (
                 <p className="mt-1 pl-5 font-mono">
                   {code.expectedOutput.answer_text ?? code.expectedOutput.accept?.[0] ?? ''}
@@ -601,7 +618,7 @@ export default function PrintWrittenFormat({
             : '無音頻——並非聆聽練習。'}
           {staffNotation.keySignature ? ` ${staffNotation.keySignature}` : ''}
         </p>
-        <div className="mt-2 w-full min-w-0">
+        <div className="exam-keep-next mt-2 w-full min-w-0">
           <StaffSvg spec={staffNotation} en={en} />
         </div>
         <SubQuestionsPrint subQuestions={staffNotation.subQuestions} mode={mode} en={en} />

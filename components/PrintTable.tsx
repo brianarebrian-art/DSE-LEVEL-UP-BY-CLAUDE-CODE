@@ -134,7 +134,7 @@ export default function PrintTable({ table, mode, en = false }: PrintTableProps)
   if (!isRenderableTable(table)) return null
 
   return (
-    <div className="exam-sans text-sm text-neutral-900">
+    <div className="print-table-wrap exam-sans text-sm text-neutral-900">
       <table
         className="w-full border-collapse"
         aria-label={table.title || (en ? 'Table' : '表格')}

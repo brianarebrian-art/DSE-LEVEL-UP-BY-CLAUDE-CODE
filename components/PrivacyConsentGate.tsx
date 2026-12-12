@@ -109,7 +109,7 @@ export default function PrivacyConsentGate() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="consent-title"
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/40 px-4 pb-4 pt-16 sm:items-center"
+      className="no-print fixed inset-0 z-[70] flex items-end justify-center bg-ink/40 px-4 pb-4 pt-16 sm:items-center"
     >
  <div className="max-h-[calc(100dvh-5rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface-raised p-6 shadow-xl">
  <h2 id="consent-title" className="text-xl font-medium text-ink">
