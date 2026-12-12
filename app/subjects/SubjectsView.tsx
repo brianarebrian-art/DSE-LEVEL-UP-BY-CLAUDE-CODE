@@ -17,6 +17,8 @@ import { recentSubjectIds } from '@/lib/quickStart'
 import { loadAttempts } from '@/lib/progress'
 import { getTopicStats, topicLabel } from '@/lib/topicStats'
 import { SESSION_SIZE } from '@/lib/entitlements'
+import { hasUsedGuestFreeSession, isAuthUiEnabled } from '@/lib/guestPracticeQuota'
+import { useAuthSession } from '@/lib/auth/session'
 
 // Tailwind needs literal class names, so map accents explicitly.
 // 2026-09-02（規格 v4.0-B §1.3）：原本 16 隻高飽和 Tailwind 色收斂成六個
@@ -48,6 +50,9 @@ export default function SubjectsView() {
   // 科目卡個人化（六項大改⑥）：只用本機真實紀錄（登入同步後同樣喺本機）。
   // 冇紀錄嘅科目唔顯示任何數字，卡上描述本身就係代表課題。
   const [personal, setPersonal] = useState<Record<string, { done: number; recentTopic: string }>>({})
+  const { status: authStatus } = useAuthSession()
+  const [guestUsed, setGuestUsed] = useState(false)
+  useEffect(() => { setGuestUsed(hasUsedGuestFreeSession()) }, [])
   useEffect(() => {
     const live = (id: string) => counts !== null && (subjectInventory(counts, id)?.total ?? 0) > 0
     const attempts = loadAttempts()
@@ -224,6 +229,30 @@ export default function SubjectsView() {
             而嗰兩樣喺呢條科目層級嘅進度條上面永遠見唔到。
             一個永遠滿格嘅指標唔係報平安，係量錯咗嘢。
             覆蓋率而家逐科顯示（見 ActiveCard），跟實數行。 */}
+
+        {isAuthUiEnabled() && authStatus === 'unauthenticated' && guestUsed && (
+          <div className="mb-5 rounded-2xl border border-gold/30 bg-surface-raised p-4 text-sm leading-relaxed text-ink-muted" role="status">
+            <p className="font-medium text-ink">
+              {en ? 'Trial set used up — sign in to keep practising for free' : '試用額度已用完，登入免費繼續'}
+            </p>
+            <p className="mt-1">
+              {en
+                ? 'Signing in never starts a charge. You can still read subject notes and see this session’s result without signing in.'
+                : '登入唔會自動收費。唔登入都可以睇學科筆記同今節結果。'}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+              <Link href="/sign-in" className="inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-4">
+                {en ? 'Sign in for free' : '免費登入'}
+              </Link>
+              <Link href="/result" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+                {en ? 'See this session’s result' : '睇返今節結果'}
+              </Link>
+              <Link href="/notes" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+                {en ? 'Read subject notes' : '睇學科筆記'}
+              </Link>
+            </div>
+          </div>
+        )}
 
         {/* 最近練過：回訪學生毋須搜尋或捲動，直接再開一節。初次訪客沒有紀錄，這一行不出現。 */}
         {recent.length > 0 && (

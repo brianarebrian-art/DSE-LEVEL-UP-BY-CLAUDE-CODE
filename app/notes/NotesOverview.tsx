@@ -85,7 +85,7 @@ export default function NotesOverview() {
         <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden="true" width={714} height={581} className="mascot hidden w-24 shrink-0 sm:block" />
         <div>
         <h2 className="font-serif text-3xl font-semibold text-ink">
-          {tr('知識凝結', 'Condensed Notes')}
+          {tr('學科筆記', 'Subject notes')}
         </h2>
         <div className="mt-2 h-1 w-14 rounded bg-brand" aria-hidden="true" />
         <p className="mt-1 text-sm text-ink-muted">

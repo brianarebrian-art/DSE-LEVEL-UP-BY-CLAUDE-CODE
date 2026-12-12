@@ -79,9 +79,10 @@ const LOADING_SLOW_MS = 12_000
 function Loading({ kind }: { kind?: 'mc' }) {
   const { locale } = useLocale()
   const en = locale === 'en'
+  const { status: authStatus } = useAuthSession()
   const text =
     kind === 'mc'
-      ? en ? `Getting your ${SESSION_SIZE} practice questions ready…` : `正在準備你嘅 ${SESSION_SIZE} 條練習題…`
+      ? en ? `Getting your set of ${SESSION_SIZE} questions ready…` : `正在準備你嘅 1 節 ${SESSION_SIZE} 題…`
       : en ? 'Getting your questions ready…' : '正在準備題目…'
   const [elapsedMs, setElapsedMs] = useState(0)
   useEffect(() => {
@@ -118,6 +119,13 @@ function Loading({ kind }: { kind?: 'mc' }) {
         <p role="status" aria-live="polite" className="mt-4 text-center text-base font-medium text-ink">
           {text}
         </p>
+        {kind === 'mc' && authStatus === 'unauthenticated' && (
+          <p className="mt-1.5 text-center text-sm text-ink-muted">
+            {en
+              ? `Visitors try one free set of ${SESSION_SIZE} questions, then sign in to keep practising for free.`
+              : `訪客免費試做 1 節 ${SESSION_SIZE} 題，之後登入免費繼續。`}
+          </p>
+        )}
         <p aria-hidden className="mt-1.5 min-h-5 text-sm text-ink-muted">
           {step}
         </p>

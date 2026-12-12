@@ -85,8 +85,8 @@ export default function AccountPageClient() {
               : '你已登入。進度會存雲端、跨裝置同步。'
             : status === 'unauthenticated'
               ? en
-                ? 'Unsigned practice stays in this browser tab only. Sign in with Google to keep progress in the cloud across devices.'
-                : '未登入練習只留喺呢個分頁。用 Google 登入之後，進度會存雲端、跨裝置同步。'
+                ? 'Without signing in: this session’s result and topic tallies stay on this device; the full progress log lives in this browser tab only, and saved questions stay on this device. Sign in with Google to keep practising for free and sync progress across devices — signing in never starts a charge.'
+                : '未登入時：今節結果同課題統計留喺呢部裝置，完整進度紀錄只留喺呢個分頁，收藏只留喺呢部裝置。用 Google 登入可以繼續免費做練習、跨裝置同步進度，唔會自動收費。'
               : en
                 ? 'Checking your sign-in status…'
                 : '確認緊登入狀態…'}

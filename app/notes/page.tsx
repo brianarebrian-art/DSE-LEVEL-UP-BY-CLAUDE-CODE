@@ -10,7 +10,7 @@ import { STUDY_NOTE_SUBJECT_IDS, getSubjectStudyNotes } from '@/lib/notes/studyN
 
 export const metadata = completeSeoMetadata({
   title: '學科筆記 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  description: '瀏覽按 DSE 學科與課題整理的知識凝結筆記索引；每科頁面把題庫既有解析、常見陷阱和你的本機練習紀錄分開呈現，不在開啟時由模型即時改寫內容，讓你可回到原有題目脈絡溫習，並清楚分辨公開題庫資料與只屬於自己的練習紀錄。各項題數與課題會按現有資料顯示，學生可從索引進入相應科目繼續閱讀，方便作有脈絡的溫習。', // i18n-exempt: zh-Hant fixed search metadata
+  description: '瀏覽按 DSE 學科與課題整理的學科筆記索引；每科頁面把題庫既有解析、常見陷阱和你的本機練習紀錄分開呈現，不在開啟時由模型即時改寫內容，讓你可回到原有題目脈絡溫習，並清楚分辨公開題庫資料與只屬於自己的練習紀錄。各項題數與課題會按現有資料顯示，學生可從索引進入相應科目繼續閱讀，方便作有脈絡的溫習。', // i18n-exempt: zh-Hant fixed search metadata
 }, '/notes')
 
 export default async function NotesPage() {

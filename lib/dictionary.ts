@@ -9,7 +9,7 @@ const zh = {
     about: '關於我們',
     // 2026-09-30（LOOP 36）：主名稱用學生認得的「列印練習卷」，「紙筆戰士」只作頁面副題。
     paper: '列印練習卷',
-    notes: '知識凝結',
+    notes: '學科筆記',
     startPractice: '開始練習',
     // 手機底欄：刻意沿用各頁自己嘅叫法，唔另創「今日／回顧／我的」一套新詞 ——
     // 掣寫「今日」但撳落去個頁面寫「我的進度」，只會令學生要記兩套名。
@@ -99,7 +99,7 @@ const zh = {
     practice: '練習',
     saved: '收藏',
     account: '帳戶',
-    notes: '知識凝結',
+    notes: '學科筆記',
     // 2026-09-30（UX 循環 LOOP 25）：「DNA」暗示系統建立了學習者模型，實際只是學生自選錯因的統計。
     errorDna: '錯誤模式',
     relax: '呼吸空間',
@@ -353,7 +353,7 @@ const zh = {
     subtitleA: '已活躍 ',
     subtitleB: ' 日 · 共答對 ',
     continueP: '繼續練習',
-    loginTeaserA: '進度暫存喺呢部裝置。',
+    loginTeaserA: '未登入時，今節結果同課題統計留喺呢部裝置，完整進度紀錄只留喺呢個分頁。',
     loginTeaserGoogle: 'Google 登入',
     // Nielsen H1：唔再講「開發中」——登入同步已存在；AUTH 關／未 hydrate 時只講本機暫存。
     loginTeaserB: '之後可跨裝置同步。',
@@ -750,7 +750,7 @@ const en: typeof zh = {
     subtitleA: 'Active for ',
     subtitleB: ' days · ',
     continueP: 'Keep practising',
-    loginTeaserA: 'Progress is stored on this device. ',
+    loginTeaserA: 'Without signing in, this session’s result and topic tallies stay on this device; the full progress log lives in this tab only. ',
     loginTeaserGoogle: 'Google sign-in',
     loginTeaserB: ' enables cross-device sync when available.',
     statRecentDays: 'Practised (last 30d)',

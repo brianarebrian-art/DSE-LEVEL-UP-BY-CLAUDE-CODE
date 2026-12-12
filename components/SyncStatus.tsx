@@ -55,8 +55,8 @@ export default function SyncStatus() {
       <div className="bg-surface-raised border border-gold/30 rounded-2xl p-4 mb-8 flex items-center justify-between gap-4 flex-wrap">
         <span className="text-sm text-ink-muted">
           {en
-            ? 'Progress is saved on this device. Sign in to sync across devices (Google or email when enabled).'
-            : '進度暫存喺呢部裝置。登入即可跨裝置同步（Google；啟用後亦可用電郵）。'}
+            ? 'Without signing in: this session’s result and topic tallies stay on this device; the full progress log lives in this tab only. Sign in with Google to keep practising for free and sync across devices — no automatic charge.'
+            : '未登入時：今節結果同課題統計留喺呢部裝置，完整進度紀錄只留喺呢個分頁。用 Google 登入可以繼續免費做、跨裝置同步，唔會自動收費。'}
         </span>
         <Link
           href="/sign-in"

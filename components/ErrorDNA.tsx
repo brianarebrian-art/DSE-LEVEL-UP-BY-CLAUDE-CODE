@@ -77,8 +77,8 @@ export default function ErrorDNA() {
       {total === 0 ? (
         <p className="text-sm text-ink-muted bg-surface-sunken rounded-xl px-4 py-6 text-center">
           {en
-            ? 'Do written questions or check a paper answer sheet, and tag the cause of a mistake — your error patterns will appear here.'
-            : '做書寫題或者用答題紙對答案，答錯時揀一個錯因，你嘅錯誤模式就會喺度顯示。'}
+            ? 'Finish a practice set and, after a wrong answer, pick a cause (concept / misreading / calculation). Your error patterns build up here from the first cause you tag — no minimum number of questions.'
+            : '做完一節練習，答錯之後揀一個錯因（概念／審題／運算），錯誤模式就會由第一個錯因開始累積，唔使等做滿幾多題。'}
         </p>
  ) : (
  <>

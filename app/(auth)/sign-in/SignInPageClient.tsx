@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useLocale } from '@/lib/i18n'
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton'
+import { SignInBenefits, GuestStorageNote } from '@/components/SignInBenefits'
 
 export default function SignInPageClient({ error }: { error?: string | null }) {
   const { locale } = useLocale()
@@ -17,10 +18,17 @@ export default function SignInPageClient({ error }: { error?: string | null }) {
         </h1>
         <p className="text-sm text-ink-muted mb-5">
           {en
-            ? 'Sign in once with Google to sync progress across devices and keep practising after the free trial set. Core features are free, with no ads — sign-in never unlocks paid content. Without signing in you can finish one practice set; progress stays on this device only.'
-            : '用 Google 登入一次就可以跨裝置同步進度，並喺免費試用額度之後繼續練習。基本功能免費，冇廣告 —— 登入唔會解鎖任何付費內容。未登入最多可完成一節練習；進度只留喺呢部機。'}
+            ? 'Visitors can try one free set of 10 questions; after that, sign in to keep practising for free. Basic features are free with no ads, and signing in never starts a charge.'
+            : '訪客免費試 1 節 10 題；之後登入免費繼續。基本功能免費，冇廣告，登入唔會自動收費。'}
         </p>
 
+        <SignInBenefits en={en} className="mb-4" />
+        <GuestStorageNote en={en} className="mb-4" />
+        <p className="text-xs text-ink-muted mb-4">
+          {en
+            ? 'No Google account? Sign-in is Google-only for now, so continuing practice needs a Google account; your latest result and the subject notes stay open without one.'
+            : '冇 Google 帳戶？目前登入只支援 Google，繼續做練習需要 Google 帳戶；今節結果同學科筆記唔登入都睇得。'}
+        </p>
         <p className="text-xs text-ink-muted mb-4">
           {en
             ? 'If you opened this inside Instagram, Facebook, WeChat or LINE, use your system browser (Safari / Chrome) to sign in.'

@@ -7,7 +7,7 @@ export function subjectDescription(name: string, comingSoon = false): string {
 }
 
 export function notesDescription(name: string): string {
-  const description = `DSE Level Up 的${name}知識凝結筆記按課題整理核心概念、必記要點、考試技巧與常見陷阱，可閱讀、列印或儲存為 PDF，再連到相關課題練習。筆記內容與即時公開題庫分開呈現，個人進度按裝置練習紀錄顯示。材料並非香港考試及評核局官方試題或評分安排，只供溫習參考，應配合課本、課堂及教師指引使用。`
+  const description = `DSE Level Up 的${name}學科筆記按課題整理核心概念、必記要點、考試技巧與常見陷阱，可閱讀、列印或儲存為 PDF，再連到相關課題練習。筆記內容與即時公開題庫分開呈現，個人進度按裝置練習紀錄顯示。材料並非香港考試及評核局官方試題或評分安排，只供溫習參考，應配合課本、課堂及教師指引使用。`
   return Array.from(description).length < 150 ? `${description}可隨時選讀。` : description
 }
 

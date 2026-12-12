@@ -113,7 +113,9 @@ export default function ErrorRadar() {
 
       {total < 5 ? (
         <p className="text-sm text-ink-muted py-6 text-center">
-          {en ? 'Building up data — keep practising and this analysis gets sharper.' : '數據累積中，繼續做題會令分析更準確。'}
+          {en
+            ? `This chart appears once you have tagged 5 error causes (you have ${total} so far). Tag a cause after a wrong answer and it counts here.`
+            : `揀滿 5 個錯因之後，呢張圖就會出現（而家有 ${total} 個）。答錯之後揀錯因，就會計入呢度。`}
         </p>
       ) : (
         <>

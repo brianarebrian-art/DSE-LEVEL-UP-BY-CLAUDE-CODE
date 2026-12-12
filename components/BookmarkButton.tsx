@@ -56,14 +56,15 @@ export default function BookmarkButton({
       removeBookmark(subjectId, questionId)
       setSaved(false)
       setPickerOpen(false)
-      setToast(en ? 'Removed from saved questions' : '已從錯題本移除')
+      setToast(en ? 'Removed from saved questions' : '已從收藏移除')
       return
     }
+    // 一撳即收藏，唔即刻彈分類 —— 資料夾之後喺收藏頁整理，或者撳下面「分類」。
     addBookmark({ subjectId, questionId, topic })
     setSaved(true)
-    setToast(en ? 'Added to review notebook' : '已收藏到錯題本')
+    setToast(en ? 'Saved — organise folders later on the Saved page' : '已收藏，資料夾之後喺收藏頁整理')
     setFolders(getFolders().filter((f) => f !== DEFAULT_FOLDER))
-    setPickerOpen(true)
+    setPickerOpen(false)
   }
 
   const assign = (folder: string) => {
@@ -90,6 +91,15 @@ export default function BookmarkButton({
         {saved ? <Icon name="bookmark-filled" size={14} label={en ? 'Saved' : '已收藏'} /> : <Icon name="bookmark" size={14} label={en ? 'Save' : '收藏'} />}
         {saved ? (en ? 'Saved' : '已收藏') : en ? 'Save' : '收藏'}
       </button>
+      {saved && !pickerOpen && (
+        <button
+          type="button"
+          onClick={() => { setFolders(getFolders().filter((f) => f !== DEFAULT_FOLDER)); setPickerOpen(true) }}
+          className="min-h-12 inline-flex items-center rounded-lg px-2 text-xs text-ink-muted underline underline-offset-4 transition-colors hover:text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          {en ? 'Folder (optional)' : '分類（可選）'}
+        </button>
+      )}
 
       {toast && (
         <div

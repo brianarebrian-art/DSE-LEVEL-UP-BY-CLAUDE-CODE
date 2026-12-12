@@ -36,7 +36,7 @@ import { predictGrade } from '@/lib/grading'
 import { getPracticeCutoffs } from '@/data/cutoffs'
 import { recordAttempt } from '@/lib/progress'
 import { cameFromResult, sendPracticeCount } from '@/lib/practiceCount'
-import { markGuestFreeSessionUsed } from '@/lib/guestPracticeQuota'
+import { markGuestFreeSessionUsed, hasUsedGuestFreeSession } from '@/lib/guestPracticeQuota'
 import { useAuthSession } from '@/lib/auth/session'
 import { getSeen, recordSeen } from '@/lib/seen'
 import { weakestTopics, recordTopicOutcomes, getTopicStats } from '@/lib/topicStats'
@@ -146,6 +146,7 @@ function buildPool(
   sessionSize: number,
   mode: PracticeMode,
   cause: ReverseCause | null,
+  warmUp = false,
 ): PreparedQuestion[] {
   const scoped = topicFilter ? bank.filter((q) => q.topic === topicFilter) : bank
   // Serve the full 30/50/20 mix (補底/普通/拔尖) — pickByDifficulty stratifies below.
@@ -194,7 +195,15 @@ function buildPool(
   )
 
   // Stratify to the DSE 30/50/20 mix, then shuffle so difficulties aren't clustered.
-  return shuffle(pickByDifficulty(weighted, sessionSize, subjectId)).map(prepareQuestion)
+  const picked = shuffle(pickByDifficulty(weighted, sessionSize, subjectId))
+  if (warmUp && picked.length > 2) {
+    // 首節熱身：頭三題由易到難排，之後照隨機。題目集合不變，3:5:2 比例不變。
+    const rank = { easy: 0, medium: 1, hard: 2 } as const
+    const head = [...picked].sort((a, b) => rank[a.difficulty] - rank[b.difficulty]).slice(0, 3)
+    const rest = picked.filter((q) => !head.includes(q))
+    return [...head, ...rest].map(prepareQuestion)
+  }
+  return picked.map(prepareQuestion)
 }
 
 type AnswerState = { selectedZh: string; isCorrect: boolean } | null
@@ -284,7 +293,13 @@ export default function PracticeSession({
     if (authStatus === 'authenticated') sendPracticeCount(c)
   }, [authStatus])
 
-  const [questions, setQuestions] = useState<PreparedQuestion[]>(() => buildPool(bank, subjectId, topicFilter, sessionSize, mode, cause))
+  const [questions, setQuestions] = useState<PreparedQuestion[]>(() =>
+    buildPool(
+      bank, subjectId, topicFilter, sessionSize, mode, cause,
+      // 訪客首節（未用過試用額度、裝置上未有課題紀錄）先易後難熱身。
+      !hasUsedGuestFreeSession() && getTopicStats().length === 0,
+    ),
+  )
   // 第 3 週 · 引擎五：連續答對／答錯狀態。純 session 內存 ——
   // 唔寫 localStorage：呢個係「今日呢一刻嘅節奏」，唔應該變成一個跟住學生走嘅標籤。
   const [streak, setStreak] = useState<StreakState>(EMPTY_STREAK)
@@ -1037,7 +1052,11 @@ export default function PracticeSession({
  {/* eslint-disable-next-line @next/next/no-img-element */}
  <img src="/illustrations/mascot-loading.svg" alt="" aria-hidden width={640} height={640} className="mascot w-36 rounded-2xl object-cover" />
  <Loader2 size={20} aria-hidden className="animate-spin text-accent motion-reduce:animate-none" />
- <span className="text-sm">{t.practice.loading}</span>
+ <span className="max-w-sm text-center text-sm leading-relaxed">
+          {authStatus === 'unauthenticated'
+            ? tr('準備緊你嘅 1 節 10 題 — 訪客免費試做 1 節，之後登入免費繼續。', 'Preparing your set of 10 — visitors try one free set, then sign in to keep practising for free.')
+            : tr('準備緊你嘅 1 節 10 題…', 'Preparing your set of 10…')}
+        </span>
  </div>
  )
  }
@@ -1169,14 +1188,7 @@ export default function PracticeSession({
             {/* 機器閘題目為原創改寫，並無對應年份，入庫時記為 0 —— 不可以憑空填一個
                 年份充當「歷屆」（憲章 §8 禁止虛構數據），故 0 直接不顯示，
                 而非印出一個「0」。 */}
-            {currentQ.year ? (
-              <span
-                className="text-xs text-ink-muted bg-surface-sunken px-3 py-1 rounded-full ml-auto"
-                title={tr('內部題庫標記，唔係考評局年份', 'An internal bank tag, not an HKEAA paper year')}
-              >
-                {tr(`內部標記 ${currentQ.year}`, `Bank tag ${currentQ.year}`)}
-              </span>
- ) : null}
+            {/* 內部題庫標記（year）唔再顯示俾學生：唔係考評局年份，顯示只會誤導。 */}
  </div>
 
           {/* 題幹維持無襯線：呢度係要逐字讀嘅正文，唔係標題（BDA）。只跟模板加大。 */}
@@ -1201,8 +1213,8 @@ export default function PracticeSession({
               {hintOpen && (
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft rounded-xl border border-line bg-surface-sunken px-3 py-3">
                   {tr(
-                    `可以試用「${currentQ.frameworkZh}」嚟諗——唔一定啱，只係一個起步。`,
-                    `Try thinking with “${currentQ.frameworkEn}” — optional, just a starting point.`,
+                    `第一步：先用「${currentQ.frameworkZh}」呢個框架，圈出題目俾咗嘅條件，再逐個選項對返條件。提示嚟自呢條題嘅課題框架，唔會直接俾答案。`,
+                    `First step: use the “${currentQ.frameworkEn}” frame — mark the conditions the question gives, then test each option against them. This hint comes from the question’s topic frame and does not give the answer away.`,
                   )}
                 </p>
  )}
@@ -1305,7 +1317,7 @@ export default function PracticeSession({
           {/* focus-dim：快捷鍵提示係周邊 chrome；專注燈開時淡化，hover／focus-within 可還原。
               Wave 2 合併頂欄後 PracticeSession 內只剩 sticky＋右欄兩個 focus-dim，
               呢度補返第三個淡化區，令專注模式繼續收淡非題幹 UI。 */}
-          <p className="focus-dim hidden sm:block mt-3 text-[11px] text-ink-muted">
+          <p className="focus-dim hidden lg:block mt-3 text-[11px] text-ink-muted">
             {answerState === null
               ? tr('快捷鍵：1–4 或 A–D 揀答案；方向鍵移動，空白鍵或 Enter 確認', 'Shortcuts: 1–4 or A–D to answer. Arrow keys move, Space or Enter confirms')
               : tr('快捷鍵：Enter 落下一題', 'Shortcut: Enter for the next question')}
@@ -1327,7 +1339,7 @@ export default function PracticeSession({
 
         {/* Feedback + Next */}
         {answerState !== null && (
-          <div ref={feedbackRef} tabIndex={-1} className="animate-slide-up practice-feedback">
+          <div ref={feedbackRef} tabIndex={-1} className="animate-slide-up practice-feedback pb-28 lg:pb-0">
  <>
                 <p className="mb-3 text-base font-medium leading-relaxed text-ink">
                   {tr('你選擇了「', 'You chose “')}
@@ -1554,13 +1566,26 @@ export default function PracticeSession({
           <div className="practice-check-bar">
             <button
               type="button"
+              onClick={() => next()}
+              disabled={checking}
+              className="practice-retry-btn"
+              title={tr('跳過呢題，唔計答啱；之後可以喺解析同筆記再睇返', 'Skip this question — it will not count as correct')}
+            >
+              {tr('跳過呢題', 'Skip')}
+            </button>
+            <button
+              type="button"
               onClick={confirmPending}
               disabled={pendingZh === null || checking}
               aria-disabled={pendingZh === null || checking}
               aria-busy={checking}
               className="practice-next-btn"
             >
-              {checking ? tr('對緊…', 'Checking…') : tr('檢查', 'Check')}
+              {checking
+                ? tr('對緊…', 'Checking…')
+                : pendingZh === null
+                  ? tr('先揀一個選項', 'Pick an option first')
+                  : tr('檢查', 'Check')}
             </button>
             {checkNote && (
               <p role="status" className="mt-2 text-sm text-ink-muted">{checkNote}</p>

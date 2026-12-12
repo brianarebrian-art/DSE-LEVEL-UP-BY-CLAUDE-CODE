@@ -53,6 +53,7 @@ import TodayNote from '@/components/TodayNote'
 import TrailStrip from '@/components/TrailStrip'
 import ProgressMap from '@/components/ProgressMap'
 import { SESSION_SIZE } from '@/lib/entitlements'
+import { SignInBenefits, GuestStorageNote } from '@/components/SignInBenefits'
 import { IG_GROUP_ENTRY_NOTE } from '@/lib/site'
 
 function relativeTime(ts: number, d: Dictionary['dashboard']): string {
@@ -222,6 +223,62 @@ export default function DashboardPageClient() {
     return meta ? (en ? meta.nameEn : meta.name) : stored
   }
 
+  // 訪客／刷新後：完整進度紀錄只留喺分頁記憶體（lib/progress），刷新就冇，
+  // 但課題統計留喺呢部裝置（lib/topicStats），科目頁亦係讀呢份。
+  // 兩邊要一致：做過題就顯示真數字，唔好扮「未開始練習」。
+  const deviceDone = topics.reduce((sum, e) => sum + e.total, 0)
+  const deviceCorrect = topics.reduce((sum, e) => sum + Math.max(0, e.total - e.wrong), 0)
+  if (stats.totalAttempts === 0 && deviceDone > 0) {
+    const bySubject = new Map<string, { done: number; correct: number }>()
+    for (const e of topics) {
+      const cur = bySubject.get(e.subjectId) ?? { done: 0, correct: 0 }
+      cur.done += e.total
+      cur.correct += Math.max(0, e.total - e.wrong)
+      bySubject.set(e.subjectId, cur)
+    }
+    const devicePct = Math.round((deviceCorrect / deviceDone) * 100)
+    return (
+      <div className="min-h-screen px-4 py-12 bg-surface text-ink-soft">
+        <div className="max-w-md mx-auto">
+          <SyncReadyBannerGate />
+          <SyncStatus />
+          <h1 className="text-3xl font-serif mb-3 text-ink">{d.title}</h1>
+          <p className="text-ink-muted mb-6">
+            {en
+              ? `You have done ${deviceDone} questions on this device, with ${deviceCorrect} correct (${devicePct}%).`
+              : `你喺呢部裝置已做 ${deviceDone} 題，答啱 ${deviceCorrect} 題（${devicePct}%）。`}
+          </p>
+          <ul className="mb-8 space-y-2">
+            {[...bySubject.entries()].map(([subjectId, v]) => (
+              <li key={subjectId} className="flex items-center justify-between rounded-2xl border border-line bg-surface-raised px-5 py-4 text-sm">
+                <span className="font-medium text-ink">{subjName(subjectId, subjectId)}</span>
+                <span className="text-ink-muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                  {en ? `${v.correct}/${v.done} correct` : `答啱 ${v.correct}/${v.done} 題`}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/sign-in"
+            className="inline-flex min-h-12 items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-6 py-3 rounded-xl transition-[colors,transform] duration-100"
+          >
+            {en ? 'Sign in to keep practising for free' : '登入免費繼續'} <ArrowRight size={16} />
+          </Link>
+          <SignInBenefits en={en} className="mt-6" />
+          <GuestStorageNote en={en} className="mt-4" />
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <Link href="/result" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+              {en ? 'See this session’s result' : '睇返今節結果'}
+            </Link>
+            <Link href="/notes" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+              {en ? 'Read subject notes' : '睇學科筆記'}
+            </Link>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   // Empty state — no practice yet.
   if (stats.totalAttempts === 0) {
     return (
@@ -252,19 +309,7 @@ export default function DashboardPageClient() {
               {d.emptyCta} <ArrowRight size={16} />
  </Link>
  </div>
-          {/* C6：對住「開始第一份練習」都撳唔落手嗰個，先係最需要呢個入口嗰個 */}
-          <JustOneCard stack className="mt-8 text-left" />
-          <Link
-            href="/review/trace"
-            className="mt-4 block rounded-2xl border border-line bg-surface-raised px-5 py-4 text-left text-sm text-ink"
-          >
-            <span className="font-medium">{en ? 'Prerequisite trace' : '先備回溯'}</span>
-            <span className="mt-1 block text-xs text-ink-muted">
-              {en
-                ? 'A step that does not land walks back two layers.'
-                : '答不上的一步會回溯兩層先備。'}
-            </span>
-          </Link>
+          {/* 空狀態只留一個主下一步（揀科目開始）；其他入口等有紀錄先出現。 */}
 
           {/* 空狀態【必須】有呢張卡 —— 一題都未做過嗰個學生，正正最需要聽到
               「你有嚟過已經算數」。只放喺有數據嗰個分支等於淨係恭喜已經做緊嘅人。 */}

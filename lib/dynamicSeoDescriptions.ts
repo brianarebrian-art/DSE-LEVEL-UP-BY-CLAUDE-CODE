@@ -74,7 +74,7 @@ export function subjectSeoDescription({ name, description, questionCount, topicC
 
 export function notesSeoDescription({ name, questionCount, topicCount }: Omit<SubjectInput, 'description'>): string {
   return completeDescription(
-    `DSE Level Up 的${name}知識凝結筆記按${topicCount}個課題編排，頁面現有${questionCount}條獨立改寫題目，著重整理重點與常見陷阱。`,
+    `DSE Level Up 的${name}學科筆記按${topicCount}個課題編排，頁面現有${questionCount}條獨立改寫題目，著重整理重點與常見陷阱。`,
     [
       '可由課題入口閱讀筆記，再連到同一課題的練習。',
       '題數及課題列表均按已上載資料顯示。',

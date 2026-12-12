@@ -98,8 +98,8 @@ export default function HomePage() {
             <div aria-hidden className="mx-auto mb-4 h-1 w-14 rounded-full bg-brand md:mx-0" />
             <p className="mx-auto mb-3 max-w-xl text-base leading-relaxed text-ink-muted md:mx-0">
               {en
-                ? `${SESSION_SIZE} thoughtful questions · about ${sessionMins} minutes · take it at your own pace.`
-                : `每日 ${SESSION_SIZE} 題，約 ${sessionMins} 分鐘。唔使趕，按自己節奏就可以。`}
+                ? `DSE multiple-choice practice · one set of ${SESSION_SIZE} questions a day, about ${sessionMins} minutes, at your own pace.`
+                : `DSE 選擇題練習 · 每日 1 節 ${SESSION_SIZE} 題，約 ${sessionMins} 分鐘。唔使趕，按自己節奏就可以。`}
             </p>
             <p className="mx-auto mb-5 max-w-xl text-sm leading-relaxed text-ink-muted md:mx-0">
               {en
@@ -113,15 +113,20 @@ export default function HomePage() {
               <p id="quick-start-label" className="mb-2 text-lg font-bold text-ink">
                 {en ? 'Choose one subject to begin' : '揀一科，慢慢開始'}
               </p>
-              <p className="mb-4 text-sm leading-relaxed text-ink-muted">
+              <p className="mb-2 text-sm leading-relaxed text-ink-muted">
                 {en ? 'You can stop whenever you need. Your practice is not a test of your worth.' : '需要時隨時可以停。練習唔代表你嘅能力或價值。'}
+              </p>
+              <p className="mb-4 text-sm font-medium leading-relaxed text-ink">
+                {en
+                  ? `Visitors can try one free set of ${SESSION_SIZE} questions, then sign in to keep practising for free — signing in never starts a charge. The visitor set does not reset daily.`
+                  : `訪客免費試 1 節 ${SESSION_SIZE} 題，之後登入免費繼續，唔會自動收費。訪客額度唔會每日重置。`}
               </p>
               <QuickStartGrid labelledBy="quick-start-label" en={en} />
               <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 md:justify-start">
                 <Link
                   href="/dashboard"
                   prefetch={false}
-                  className="pressable inline-flex h-12 min-h-12 items-center justify-center rounded-[var(--radius-control)] border border-line-strong bg-transparent px-4 text-sm font-semibold text-ink-muted transition-[border-color,background-color,transform] hover:border-accent hover:bg-surface-sunken focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-12 items-center justify-center px-2 text-sm text-ink-muted underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {en ? 'See my progress' : '睇我的進度'}
                 </Link>

@@ -34,7 +34,7 @@ export default async function NotesSubjectPage({ params }: { params: Promise<{ s
   const labels = TOPIC_LABELS[subject] ?? []
   const topics = Object.entries(notes).map(([id, note]) => ({ id, zh: labels.find((t) => t.id === id)?.zh ?? note.titleZh, en: labels.find((t) => t.id === id)?.en ?? note.titleEn }))
   const description = NOTES_METADATA_OVERRIDES[subject]?.description ?? notesDescription(meta.name)
-  const h1 = `${meta.name}知識凝結筆記 · ${meta.name} revision notes` // i18n-exempt: actual bilingual resource title
+  const h1 = `${meta.name}學科筆記 · ${meta.name} revision notes` // i18n-exempt: actual bilingual resource title
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -68,7 +68,7 @@ export default async function NotesSubjectPage({ params }: { params: Promise<{ s
       <JsonLd data={jsonLd} />
       <div className="min-h-screen bg-surface text-ink-soft">
         <header className="mx-auto max-w-4xl px-4 pt-8">
-          <h1 className="font-serif text-3xl font-semibold text-ink">{meta.name}知識凝結筆記 · {meta.name} revision notes{/* i18n-exempt: 雙語已並列（server component 冇 locale） */}</h1>
+          <h1 className="font-serif text-3xl font-semibold text-ink">{meta.name}學科筆記 · {meta.name} revision notes{/* i18n-exempt: 雙語已並列（server component 冇 locale） */}</h1>
           <div className="mt-2 h-1 w-14 rounded bg-brand" aria-hidden="true" />
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">本頁按課題整理{meta.name}的重點與常見陷阱，筆記內容與即時公開題庫分開呈現。所有題目均為原創改寫，並非香港考試及評核局（HKEAA）官方試題。{/* i18n-exempt: 雙語已並列，緊接下段英文（server component 冇 locale） */}</p>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-ink-muted" lang="en">

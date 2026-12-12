@@ -59,8 +59,8 @@ function Note({ className, withButton }: { className?: string; withButton?: bool
   const text = (
     <p className="text-xs leading-relaxed text-ink-muted">
       {en
-        ? 'Optional: sign in to sync your progress, so it follows you to another device. Everything works without signing in. '
-        : '可選同步進度：登入之後，換部機都接得返；唔登入一樣用得。'}
+        ? 'Sign in to keep practising for free (no automatic charge), sync progress across devices, and keep this session’s result — sign in in this same tab and it syncs with you. Saved questions stay on this device for now. '
+        : '登入可以繼續免費做練習（唔會自動收費）、跨裝置同步進度，同保留今節成績——喺同一分頁登入就會一齊同步。收藏暫時只留喺呢部裝置。'}
       {en ? 'What is synced and how to delete it: ' : '會同步咩、點樣刪除：'}
       <Link href="/privacy" className="text-accent underline underline-offset-2">
         {en ? 'privacy policy' : '私隱政策'}

@@ -16,6 +16,7 @@ import { signInWithGoogle } from '@/lib/auth/google-auth'
 import { SITE_ORIGIN, OFFICIAL_SOCIAL } from '@/lib/site'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
 import SignInNote from '@/components/SignInNote'
+import { SignInBenefits, GuestStorageNote } from '@/components/SignInBenefits'
 import SessionFeedback from '@/components/SessionFeedback'
 import { upcomingReviews, type DueItem } from '@/lib/reviewSchedule'
 import EncouragementWall from '@/components/EncouragementWall'
@@ -413,26 +414,40 @@ export default function ResultPageClient() {
               {locale === 'en' ? `Another ${result.total}` : `再開 ${result.total} 題`}
             </Link>
           )}
-          <Link
-            href="/subjects"
-            className="mt-5 inline-flex min-h-12 items-center font-bold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {locale === 'en' ? 'Pick another subject' : '揀其他科目'}
-            <span aria-hidden>{' →'}</span>
-          </Link>
+          {guestMustSignIn ? (
+            <p className="mt-5 text-sm text-ink-muted">
+              {locale === 'en'
+                ? 'Picking another subject to practise opens after you sign in — it is free, with no automatic charge.'
+                : '登入後先可以揀其他科目繼續做，免費，唔會自動收費。'}
+            </p>
+          ) : (
+            <Link
+              href="/subjects"
+              className="mt-5 inline-flex min-h-12 items-center font-bold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {locale === 'en' ? 'Pick another subject' : '揀其他科目'}
+              <span aria-hidden>{' →'}</span>
+            </Link>
+          )}
         </section>
 
         <section className="rounded-[var(--radius-card)] border border-line bg-surface-sunken p-4 pr-16 text-sm leading-relaxed text-ink-muted">
           <p>
             {guestMustSignIn
               ? locale === 'en'
-                ? 'You have finished the free trial set. Sign in with Google to keep practising for free and save progress across devices.'
-                : '你已完成免費試用額度。登入 Google 帳戶後可繼續免費練習，並保存跨裝置進度。'
+                ? 'Trial set used up — sign in to keep practising for free.'
+                : '試用額度已用完，登入免費繼續。'
               : locale === 'en'
                 ? 'To keep this progress, sync with Google. Skipping is fine — you can start another set whenever you want.'
                 : '想記住進度，可用 Google 同步。唔同步都得，隨時可以再開另一份。'}
           </p>
-          {status !== 'authenticated' && !user && (
+          {guestMustSignIn && (
+            <>
+              <SignInBenefits en={locale === 'en'} className="mt-3" />
+              <GuestStorageNote en={locale === 'en'} className="mt-3" />
+            </>
+          )}
+          {status !== 'authenticated' && !user && !guestMustSignIn && (
             <button
               type="button"
               onClick={() => { void signInWithGoogle('/result') }}
@@ -502,8 +517,8 @@ export default function ResultPageClient() {
               <nav aria-label={en ? 'Next steps' : '下一步'} className="no-print space-y-3">
                 <p className="text-sm leading-relaxed text-ink-muted">
                   {en
-                    ? 'Sign in with Google to open another practice set. Core features stay free, with no ads.'
-                    : '登入 Google 後即可再開一節練習，基本功能免費，冇廣告。'}
+                    ? 'Trial set used up — sign in to keep practising for free. Basic features are free with no ads, and signing in never starts a charge.'
+                    : '試用額度已用完，登入免費繼續。基本功能免費，冇廣告，登入唔會自動收費。'}
                 </p>
                 <button
                   type="button"
@@ -513,10 +528,10 @@ export default function ResultPageClient() {
                   {en ? 'Continue with Google' : '用 Google 繼續'}
                 </button>
                 <Link
-                  href={steps.topicsHref}
+                  href="/notes"
                   className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface-raised py-3 text-ink-soft transition-[colors,transform] duration-100 hover:bg-surface-sunken"
                 >
-                  {r.pickTopic} <ArrowRight size={16} aria-hidden />
+                  {en ? 'Read subject notes (no sign-in needed)' : '睇學科筆記（唔使登入）'} <ArrowRight size={16} aria-hidden />
                 </Link>
               </nav>
             )
