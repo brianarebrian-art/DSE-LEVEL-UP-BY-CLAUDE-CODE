@@ -94,6 +94,16 @@ export default function PaperWarriorClient() {
   const [paper, setPaper] = useState<PaperView | null>(null)
   const [revealCode, setRevealCode] = useState(false)
   const [buildError, setBuildError] = useState(false)
+  const [gateError, setGateError] = useState<'login_required' | 'print_not_entitled' | null>(null)
+  const [paywall, setPaywall] = useState<{
+    configured: boolean
+    mode: 'test' | 'live' | null
+    loggedIn: boolean
+    trialUsed: boolean
+    credits: number
+  } | null>(null)
+  const [checkoutMsg, setCheckoutMsg] = useState<string | null>(null)
+  const [buying, setBuying] = useState<'single' | 'pack' | null>(null)
   const [busy, setBusy] = useState(false)
   const requestSeq = useRef(0)
 
@@ -122,11 +132,22 @@ export default function PaperWarriorClient() {
   }, [subject, subjectCounts, liveCounts])
   const topicMeta = topics.find((t) => t.id === topic)
 
+  // 收費狀態同額度。
+  const loadPaywall = useCallback(async () => {
+    try {
+      const res = await fetch('/api/paper/credits')
+      if (res.ok) setPaywall(await res.json())
+    } catch {
+      /* 收費狀態攞唔到就唔顯示，唔擋出卷 */
+    }
+  }, [])
+
   const generate = useCallback(async () => {
     if (busy) return
     const seq = ++requestSeq.current
     setBusy(true)
     setBuildError(false)
+    setGateError(null)
     try {
       const wanted = subjectHasWritten ? written : 0
       const seed = newSeed()
@@ -138,10 +159,19 @@ export default function PaperWarriorClient() {
       if (seq !== requestSeq.current) return
       if (!res.ok) {
         setPaper(null)
-        setBuildError(true)
+        const errBody = (await res.json().catch(() => null)) as { error?: string } | null
+        if (res.status === 402 && errBody?.error === 'login_required') {
+          setGateError('login_required')
+        } else if (res.status === 402) {
+          setGateError('print_not_entitled')
+          void loadPaywall()
+        } else {
+          setBuildError(true)
+        }
         return
       }
       const body = (await res.json()) as PaperView
+      void loadPaywall()
       if (seq !== requestSeq.current) return
       setRevealCode(false)
       setPaper(body.items?.length ? body : null)
@@ -154,7 +184,89 @@ export default function PaperWarriorClient() {
     } finally {
       setBusy(false)
     }
-  }, [subject, topic, size, written, subjectHasWritten, busy, withExplain, diff])
+  }, [subject, topic, size, written, subjectHasWritten, busy, withExplain, diff, loadPaywall])
+
+  // 付款回跳（?checkout=success&session_id=…）先向 server 核實 session 加額。
+  useEffect(() => {
+    void loadPaywall()
+    const params = new URLSearchParams(window.location.search)
+    const checkout = params.get('checkout')
+    if (!checkout) return
+    const sessionId = params.get('session_id')
+    window.history.replaceState(null, '', window.location.pathname)
+    if (checkout === 'cancelled') {
+      setCheckoutMsg(tr('已取消付款，冇扣任何錢。', 'Payment cancelled — nothing was charged.'))
+      return
+    }
+    if (checkout === 'success' && sessionId) {
+      void (async () => {
+        try {
+          const res = await fetch('/api/paper/checkout/verify', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ sessionId }),
+          })
+          const body = (await res.json().catch(() => null)) as { papers?: number } | null
+          setCheckoutMsg(
+            res.ok
+              ? tr(
+                  `付款完成，已加 ${body?.papers ?? ''} 份列印卷額度。`,
+                  `Payment complete — ${body?.papers ?? ''} printable paper credit(s) added.`,
+                )
+              : tr(
+                  '付款核實未完成，額度可能稍後先入帳；如一直未到，請聯絡我們。',
+                  'Payment verification is still pending; credits may arrive shortly. Contact us if they do not.',
+                ),
+          )
+        } catch {
+          setCheckoutMsg(
+            tr(
+              '付款核實未完成，額度可能稍後先入帳；如一直未到，請聯絡我們。',
+              'Payment verification is still pending; credits may arrive shortly. Contact us if they do not.',
+            ),
+          )
+        }
+        void loadPaywall()
+      })()
+    }
+    // tr 只跟 locale 變，唔使重跑回跳核實。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loadPaywall])
+
+  const buy = useCallback(
+    async (product: 'single' | 'pack') => {
+      if (buying) return
+      setBuying(product)
+      setCheckoutMsg(null)
+      try {
+        const res = await fetch('/api/paper/checkout', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ product }),
+        })
+        const body = (await res.json().catch(() => null)) as {
+          checkoutUrl?: string
+          error?: string
+        } | null
+        if (res.ok && body?.checkoutUrl) {
+          window.location.assign(body.checkoutUrl)
+          return
+        }
+        setCheckoutMsg(
+          body?.error === 'login_required'
+            ? tr('請先登入，先至買到列印卷額度。', 'Please sign in first to buy printable paper credits.')
+            : body?.error === 'stripe_not_configured'
+              ? tr('收費即將推出，沙盒未接通，現時列印維持免費。', 'Paid plans are coming soon — the sandbox is not connected yet, and printing stays free for now.')
+              : tr('暫時未能開始付款，請稍後再試。', 'Checkout could not start just now. Please try again later.'),
+        )
+      } catch {
+        setCheckoutMsg(tr('暫時未能開始付款，請稍後再試。', 'Checkout could not start just now. Please try again later.'))
+      } finally {
+        setBuying(null)
+      }
+    },
+    [buying, en],
+  )
 
   // 列印範圍：只印試卷（連草稿紙）定試卷＋答案卷。用 body 屬性切換，
   // print CSS 據此隱藏答案卷；印完即刻還原，螢幕預覽不受影響。
@@ -216,6 +328,83 @@ export default function PaperWarriorClient() {
             )}
           </p>
         </header>
+
+        {/* ── 列印卷收費（基本功能免費冇廣告，收費只限列印卷）────────── */}
+        <section aria-label={tr('列印練習卷收費', 'Printable paper pricing')} className="mb-6 rounded-2xl border border-line bg-surface-raised p-5">
+          <h2 className="text-base font-medium text-ink">{tr('列印練習卷收費', 'Printable practice papers')}</h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            {tr(
+              '基本功能免費、冇廣告；收費只限列印練習卷。每個帳戶可以免費試 1 份，之後按需要買額度。',
+              'Core features are free with no ads; only printable practice papers are paid. Every account gets 1 free trial paper, then buys credits as needed.',
+            )}
+          </p>
+          {paywall && !paywall.configured && (
+            <p className="mt-2 rounded-lg bg-surface-sunken px-3 py-2 text-sm text-ink-soft" role="status">
+              {tr(
+                '收費即將推出：沙盒未接通，現時列印維持免費，唔會收錢。',
+                'Paid plans are coming soon: the sandbox is not connected yet, printing stays free, and nothing is charged.',
+              )}
+            </p>
+          )}
+          {paywall?.configured && paywall.mode === 'test' && (
+            <p className="mt-2 rounded-lg bg-surface-sunken px-3 py-2 text-sm text-ink-soft" role="status">
+              {tr(
+                '而家係沙盒測試模式，唔會真收錢；請用 Stripe 測試卡付款。',
+                'Sandbox test mode: no real money is charged; please pay with a Stripe test card.',
+              )}
+            </p>
+          )}
+          {paywall?.configured && (
+            <p className="mt-2 text-sm text-ink-soft" role="status">
+              {!paywall.loggedIn
+                ? tr('登入後可以免費試 1 份。', 'Sign in to claim your free trial paper.')
+                : !paywall.trialUsed
+                  ? tr(`你仲有免費試用 1 份，付費額度 ${paywall.credits} 份。`, `Your free trial paper is still available; paid credits: ${paywall.credits}.`)
+                  : tr(`免費試用已用，付費額度剩 ${paywall.credits} 份。`, `Free trial used; paid credits remaining: ${paywall.credits}.`)}
+            </p>
+          )}
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-line p-4">
+              <p className="text-sm font-medium text-ink">{tr('單份', 'Single paper')}</p>
+              <p className="mt-1 text-2xl font-medium text-ink">HK$12</p>
+              <p className="mt-1 text-sm text-ink-muted">{tr('1 份列印卷額度', '1 printable paper credit')}</p>
+              <button
+                type="button"
+                onClick={() => void buy('single')}
+                disabled={buying !== null || (paywall !== null && !paywall.configured)}
+                className="mt-3 min-h-11 w-full rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent-strong transition-colors hover:bg-surface-sunken disabled:opacity-60"
+              >
+                {buying === 'single' ? tr('前往付款…', 'Going to checkout…') : tr('買單份 HK$12', 'Buy single — HK$12')}
+              </button>
+            </div>
+            <div className="rounded-xl border border-accent/40 p-4">
+              <p className="text-sm font-medium text-ink">
+                {tr('套裝（較抵）', 'Pack (better value)')}
+              </p>
+              <p className="mt-1 text-2xl font-medium text-ink">HK$79</p>
+              <p className="mt-1 text-sm text-ink-muted">
+                {tr('10 份列印卷額度，每份 $7.9，較單份抵。', '10 printable paper credits — $7.9 each, cheaper than single.')}
+              </p>
+              <button
+                type="button"
+                onClick={() => void buy('pack')}
+                disabled={buying !== null || (paywall !== null && !paywall.configured)}
+                className="mt-3 min-h-11 w-full rounded-lg bg-accent-strong px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
+              >
+                {buying === 'pack' ? tr('前往付款…', 'Going to checkout…') : tr('買套裝 HK$79', 'Buy pack — HK$79')}
+              </button>
+            </div>
+          </div>
+          {checkoutMsg && (
+            <p className="mt-3 text-sm text-ink-soft" role="status">{checkoutMsg}</p>
+          )}
+          <p className="mt-3 text-xs text-ink-muted">
+            {tr(
+              '列印卷係 DSE Level Up 原創模擬練習，非香港考試及評核局試卷；練習唔保證任何考試成績。',
+              'These are original DSE Level Up mock practice papers, not HKEAA papers; practice does not guarantee any exam result.',
+            )}
+          </p>
+        </section>
 
         <div className="rounded-2xl border border-line bg-surface-raised p-5">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -464,6 +653,24 @@ export default function PaperWarriorClient() {
                 </div>
               )}
             </div>
+          )}
+
+          {gateError && (
+            <p className="mt-4 text-sm text-ink-soft" role="status">
+              {gateError === 'login_required' ? (
+                <>
+                  {tr('列印卷免費試用要先登入帳戶。', 'Sign in to use your free trial printable paper.')}{' '}
+                  <Link href="/sign-in" className="font-medium underline underline-offset-2">
+                    {tr('登入', 'Sign in')}
+                  </Link>
+                </>
+              ) : (
+                tr(
+                  '免費試用已用完，額度亦已用晒。可以喺上面買單份 HK$12 或套裝 HK$79（10 份）。',
+                  'Your free trial and credits are used up. Buy a single paper for HK$12 or the 10-paper pack for HK$79 above.',
+                )
+              )}
+            </p>
           )}
 
           {paper === null && (

@@ -11,7 +11,12 @@ import {
   type PaperDifficultyPreset,
   type PaperSpec,
 } from '@/lib/paper/paper'
-import { canPrintPaper } from '@/lib/paper/printAccess'
+import { getAuthUser } from '@/lib/auth/server'
+import {
+  consumePrintPaper,
+  getPrintPaywallStatus,
+} from '@/lib/paper/printCredits'
+import { safeLog } from '@/lib/safeLog'
 import { resolveTopicAlias } from '@/lib/practice/subjectMap'
 
 export const dynamic = 'force-dynamic'
@@ -51,11 +56,6 @@ export async function POST(request: Request) {
       ? (diffRaw as PaperDifficultyPreset)
       : 'balanced'
 
-  // 存取閘預留位：現時免費全開（見 lib/paper/printAccess.ts）。
-  if (!canPrintPaper()) {
-    return NextResponse.json({ error: 'print_not_entitled' }, { status: 402 })
-  }
-
   if (typeof subject !== 'string' || !SUBJECT_ID.test(subject)) {
     return NextResponse.json({ error: 'invalid_subject' }, { status: 400 })
   }
@@ -86,15 +86,45 @@ export async function POST(request: Request) {
   const pool = resolvedTopic
     ? (await loadMcBank(subject)).filter((q) => q.topic === resolvedTopic)
     : await loadMcBank(subject)
-  const items = buildPaper(spec, pool).map((item) => projectPaperMc(item, withExplain))
   const writtenPoolAll = await loadWrittenBank(subject)
   const writtenPool = resolvedTopic
     ? writtenPoolAll.filter((q) => q.topic === resolvedTopic)
     : writtenPoolAll
   // 純書寫卷：MC 空但有書寫題時照出卷，唔好先 404。
-  if (items.length === 0 && writtenPool.length === 0) {
+  // 扣額前先確認出得到卷，唔好扣咗試用／額度先發現冇題。
+  if (pool.length === 0 && writtenPool.length === 0) {
     return NextResponse.json({ error: 'empty_paper' }, { status: 404 })
   }
+
+  // 收費閘（見 lib/paper/printAccess.ts）：Stripe 未接通時唔鎖人、
+  // 維持免費；接通後每帳戶免費試 1 份，之後扣額度。未登入要先登入，
+  // 唔用裝置計試用。扣額以試卷規格 hash 做 idempotency key，
+  // 同一份卷重試／重印唔重扣。
+  let printAccess: { source: string; creditsRemaining: number | null } = {
+    source: 'not_configured',
+    creditsRemaining: null,
+  }
+  if (getPrintPaywallStatus().configured) {
+    const user = await getAuthUser()
+    if (!user) {
+      return NextResponse.json({ error: 'login_required' }, { status: 402 })
+    }
+    try {
+      const consumed = await consumePrintPaper(
+        user.id,
+        JSON.stringify({ subject, topic: resolvedTopic, size, seed, written: writtenN, diff, withExplain }),
+      )
+      if (!consumed.ok) {
+        return NextResponse.json({ error: 'print_not_entitled' }, { status: 402 })
+      }
+      printAccess = { source: consumed.source, creditsRemaining: consumed.creditsRemaining }
+    } catch (error) {
+      safeLog('error', 'print consume failed', error)
+      return NextResponse.json({ error: 'print_credits_unavailable' }, { status: 503 })
+    }
+  }
+
+  const items = buildPaper(spec, pool).map((item) => projectPaperMc(item, withExplain))
   // 答案卷模式（withExplain）先至附參考答案同評分準則，client 會將佢哋
   // 排喺試卷完之後嘅獨立答案卷，唔會同題目混埋；純題目模式一律唔附。
   const writtenSpec =
@@ -109,6 +139,7 @@ export async function POST(request: Request) {
     withExplain,
     items,
     writtenItems,
+    printAccess,
   }
   if (!withExplain) {
     const leaks = assertNoAnswerLeak(body)
