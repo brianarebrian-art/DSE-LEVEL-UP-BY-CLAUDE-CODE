@@ -264,8 +264,8 @@ export default function LongPracticeSession({
               {tr('想唔想順手記低今次係邊種盲點？', 'Want to note what tripped you up?')}
             </p>
  <p className="text-xs text-ink-muted mb-3 leading-relaxed">
-              {tr('記低咗會入你嘅錯題本，之後溫書搵返會快好多。唔想記都完全冇問題。',
-                  'It goes into your error notebook so revision is faster later. Skipping is completely fine.')}
+              {tr('記低咗會入你嘅錯誤模式統計，之後溫書搵返會快好多。唔想記都完全冇問題。',
+                  'It goes into your error-pattern stats so revision is faster later. Skipping is completely fine.')}
             </p>
  <div className="grid gap-2 sm:grid-cols-3">
               {CAUSES.map((c) => (
