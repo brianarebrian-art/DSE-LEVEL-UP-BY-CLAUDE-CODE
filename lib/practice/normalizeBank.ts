@@ -215,8 +215,10 @@ const isEn = d.language === 'en' || id.endsWith('_en')
 const pairId = str(d.pair_id)
 const baseId = isEn? (pairId?? id.replace(/_en$/, '')): id
 
-const topicZh = str(d.topicZh)?? str(d.topic_label)?? str(d.topicEn)?? row.topic
-const topicEn = str(d.topicEn)?? (isEn? str(d.topicZh): undefined)
+const catalogLabel = TOPIC_LABELS[frontendSubject]?.find((l) => l.id === row.topic)
+const rawTopicZh = str(d.topicZh) ?? str(d.topic_label)
+const topicZh = rawTopicZh && rawTopicZh !== row.topic ? rawTopicZh : (catalogLabel?.zh ?? rawTopicZh ?? str(d.topicEn) ?? row.topic)
+const topicEn = str(d.topicEn) ?? catalogLabel?.en ?? (isEn ? str(d.topicZh) : undefined)
 const frameworkZh = str(d.frameworkZh)?? str(d.framework)?? topicZh
 const frameworkEn = str(d.frameworkEn)?? (isEn? str(d.framework): undefined)
 const explanation = str(d.explanation)?? ''
