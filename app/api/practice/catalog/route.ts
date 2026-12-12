@@ -11,6 +11,7 @@ import {
   STUDENT_SEED_COOKIE,
 } from '@/lib/practice/antiCheat'
 import { getSyncUserId } from '@/lib/auth/server'
+import { resolveTopicAlias } from '@/lib/practice/subjectMap'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -61,7 +62,7 @@ export async function GET(request: Request) {
   if (kind !== 'mc' && kind !== 'written') {
     return NextResponse.json({ error: 'invalid_kind' }, { status: 400 })
   }
-  const topicFilter = topicParam && TOPIC_ID.test(topicParam) ? topicParam : null
+  const topicFilter = topicParam && TOPIC_ID.test(topicParam) ? resolveTopicAlias(subjectId, topicParam) : null
   const parsedSize = sizeParam ? Number.parseInt(sizeParam, 10) : DEFAULT_CATALOG_SLICE
   const limit = Number.isFinite(parsedSize)
     ? Math.max(1, Math.min(MAX_CATALOG_SLICE, parsedSize))

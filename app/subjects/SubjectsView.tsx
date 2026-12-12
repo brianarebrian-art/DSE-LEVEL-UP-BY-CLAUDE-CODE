@@ -138,13 +138,9 @@ export default function SubjectsView() {
         {/* 2026-09-30（改進循環 2）：唔逐項口試／實作；數字跟即時公開題庫。 */}
         {inventory !== null && (
         <div className="text-[11px] text-ink-muted mb-3 tabular-nums">
-          {written! > 0
-            ? en
-              ? `${mc} MC · ${written} written (self-marked) · some assessment components are not offered here`
-              : `${mc} 條 MC · 書寫（自評）${written} 條 · 部分考核形式未於本站提供`
-            : en
-              ? `${mc} MC · some assessment components are not offered here`
-              : `${mc} 條 MC · 部分考核形式未於本站提供`}
+          {en
+            ? `${inventory!.total} questions · ${mc} MC · ${written} written (self-marked) · some assessment components are not offered here`
+            : `共 ${inventory!.total} 題 · MC ${mc} 條 · 書寫（自評）${written} 條 · 部分考核形式未於本站提供`}
         </div>
         )}
  <div className="mt-auto flex items-center justify-between gap-3">
@@ -178,9 +174,13 @@ export default function SubjectsView() {
  <Link href={`/subjects/${s.id}`} className="inline-flex min-h-11 font-medium mb-1 text-ink-muted hover:text-accent">{name(s)}</Link>
  <div className="text-xs text-ink-muted leading-relaxed">{desc(s)}</div>
  <p className="mt-3 text-xs text-ink-muted">
-        {en
-          ? 'The live published inventory is empty for this subject. You can still read its subject page.'
-          : '即時公開題庫中呢科暫未有題目，仍可閱讀科目頁。'}
+        {s.status === 'coming-soon'
+          ? en
+            ? 'This subject is not open for practice yet. You can still read its subject page; opening will be announced here.'
+            : '呢科暫未開放練習，仍可閱讀科目頁；開放後會喺呢度公佈。'
+          : en
+            ? 'The live published inventory is empty for this subject. You can still read its subject page.'
+            : '即時公開題庫中呢科暫未有題目，仍可閱讀科目頁。'}
       </p>
  </div>
  )
@@ -307,7 +307,7 @@ export default function SubjectsView() {
         {/* One flat grid — basic features free, no ads; guest set then sign-in (see intro). */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {sortGroup(matched).map((s) =>
- counts === null || (subjectInventory(counts, s.id)?.total ?? 0) > 0 ? (
+ s.status !== 'coming-soon' && (counts === null || (subjectInventory(counts, s.id)?.total ?? 0) > 0) ? (
  <SubjectCard key={s.id} s={s} />
  ) : (
  <ComingSoonCard key={s.id} s={s} />

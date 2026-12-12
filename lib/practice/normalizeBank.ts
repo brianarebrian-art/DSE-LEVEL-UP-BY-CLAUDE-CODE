@@ -1,0 +1,384 @@
+/**
+* 正規化＋語言合併層（唯一入口）。
+*
+* DB `questions` 行嘅 `data` JSON 歷年有多套 key 形狀，唔可以直接 cast 做
+* 前端題目物件。呢層做四件事，之後成個練習池先至係統一形狀：
+*
+* 1. 欄位正規化：DB 欄位（id／subject／topic／type／difficulty）為準，
+* `data` 入面舊 key 映射（question→content、correctAnswer／answer→
+* correctIndex 換算、solutionSteps→steps、marking_criteria→markingScheme
+* 等）。只抄白名單欄位入池，生產 metadata（skill_target、parameterization
+* 等）唔入池，唔會經任何投影漏出街。
+* 2. 無 correctIndex 嘅 MC（地理／經濟部分批次）：由 referenceAnswer 同
+* 選項比對推導（exact → 正規化 contains → 字元 bigram 相似度，門檻
+* 保守）。推導唔到嘅 MC 剔走，唔好出「正確答案空白」嘅題。
+* 3. 語言合併：中英配對行（pair_id／`_en` 後綴）合併成一題，中文行做主，
+* 英文行填 contentEn／optionsEn／explanationEn／referenceAnswerEn／
+* markingSchemeEn／tableEn。選項數唔一致就唔合併英文選項。
+* 無配對行（單語科、孤兒行）原樣保留。
+* 4. 必填缺失（無題幹、MC 無選項／推導唔到答案、書寫無參考答案亦無
+* 解析／評分準則）剔走，唔靜默出空白題。
+*/
+import type {
+AnyQuestion,
+Difficulty,
+LongQuestion,
+MCQuestion,
+OptionNote,
+TableSpec,
+TextQuestion,
+} from '@/data/questions/types'
+
+export interface RawBankRow {
+id: string
+subject: string
+topic: string
+type: string
+difficulty?: string | null
+data: Record<string, unknown> | null
+}
+
+type Raw = Record<string, unknown>
+
+const str = (v: unknown): string | undefined =>
+typeof v === 'string' && v.trim()? v: undefined
+const num = (v: unknown): number | undefined =>
+typeof v === 'number' && Number.isFinite(v)? v: undefined
+const strArray = (v: unknown): string[] | undefined =>
+Array.isArray(v) && v.length && v.every((x) => typeof x === 'string')
+? (v as string[])
+: undefined
+
+function difficultyOf(row: RawBankRow, d: Raw): Difficulty {
+const v = row.difficulty?? d.difficulty
+if (v === 'easy' || v === 'medium' || v === 'hard') return v
+const level = str(d.level)
+if (level === 'Level 1') return 'easy'
+if (level === 'Level 2') return 'medium'
+return 'hard'
+}
+
+/** 選項可以係字串陣列，或者物件陣列（{text}/{label}/{content}）。 */
+function optionsOf(d: Raw): string[] | undefined {
+const raw = d.options
+if (!Array.isArray(raw) || raw.length < 2) return undefined
+const out: string[] = []
+for (const o of raw) {
+if (typeof o === 'string' && o.trim()) out.push(o)
+else if (o && typeof o === 'object') {
+const t = str((o as Raw).text)?? str((o as Raw).label)?? str((o as Raw).content)
+if (!t) return undefined
+out.push(t)
+} else return undefined
+}
+return stripOptionPrefixes(out)
+}
+
+/**
+* 剝選項自帶字母前綴（「C. Vinegar」），避免同 UI 字母徽章雙重／錯位。
+* 只喺四個選項齊 A–D 前綴（互不重複）先剝，唔誤剝「A 型血」呢類正常開頭。
+* 喺 server 正規化階段做，判分用同一份文字，唔會對唔上。
+*/
+export function stripOptionPrefixes(options: string[]): string[] {
+if (options.length!== 4) return options
+const letters: string[] = []
+const stripped: string[] = []
+for (const o of options) {
+const m = o.match(/^\s*([A-Da-d])\s*[.)、:：]\s*(.+)$/s)?? o.match(/^\s*([A-D])\s+(?=[A-Z\u4e00-\u9fff])(.+)$/s)
+if (!m) return options
+letters.push(m[1].toUpperCase())
+stripped.push(m[2].trim())
+}
+if (new Set(letters).size!== 4) return options
+return stripped
+}
+
+/** 比對用正規化：去標點空白、統一大小寫。 */
+function normText(s: string): string {
+return s
+.toLowerCase()
+.replace(/[\s，。、；：？！·…—\-「」『』（）()[\]"'’‘“”.,;:?!/\\$%]/g, '')
+}
+
+function bigrams(s: string): Set<string> {
+const t = normText(s)
+const out = new Set<string>()
+if (t.length < 2) {
+if (t) out.add(t)
+return out
+}
+for (let i = 0; i < t.length - 1; i++) out.add(t.slice(i, i + 2))
+return out
+}
+
+/**
+* 由參考答案推導正確選項 index。次序：exact → 正規化 contains（唯一，
+* 或多個入面最長且嚴格最長）→ bigram 相似度（最佳 ≥0.5 且領先次佳
+* ≥0.15，保守門檻；喺地理 exact 已知題上驗證過相似度揀啱率）。
+* 推導唔到回 null，呼叫方剔走該題。
+*/
+export function deriveCorrectIndex(options: string[], reference: string | undefined): number | null {
+if (!reference) return null
+const exact = options.indexOf(reference)
+if (exact >= 0) return exact
+const refNorm = normText(reference)
+const hits = options
+.map((o, i) => ({ i, n: normText(o)}))
+.filter((x) => x.n.length >= 2 && refNorm.includes(x.n))
+if (hits.length === 1) return hits[0].i
+if (hits.length > 1) {
+const sorted = [...hits].sort((a, b) => b.n.length - a.n.length)
+if (sorted[0].n.length > sorted[1].n.length) return sorted[0].i
+}
+const refGrams = bigrams(reference)
+const scores = options.map((o) => {
+const g = bigrams(o)
+if (!g.size) return 0
+let hit = 0
+for (const x of g) if (refGrams.has(x)) hit++
+return hit / g.size
+})
+const order = scores.map((s, i) => ({ s, i})).sort((a, b) => b.s - a.s)
+if (order[0].s >= 0.5 && order[0].s - (order[1]?.s?? 0) >= 0.15) return order[0].i
+return null
+}
+
+function correctIndexOf(d: Raw, options: string[]): number | null {
+const direct = d.correctIndex?? d.correct_index?? d.answerIndex?? d.answer_index
+if (typeof direct === 'number' && Number.isInteger(direct) && direct >= 0 && direct < options.length) {
+return direct
+}
+for (const key of ['correctAnswer', 'correct_answer', 'answer']) {
+const v = d[key]
+if (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < options.length) return v
+if (typeof v === 'string' && v.trim()) {
+const letter = v.trim().match(/^[A-Da-d]$/)
+if (letter) {
+const idx = letter[0].toUpperCase().charCodeAt(0) - 65
+if (idx < options.length) return idx
+}
+const exact = options.indexOf(v)
+if (exact >= 0) return exact
+const derived = deriveCorrectIndex(options, v)
+if (derived!== null) return derived
+}
+}
+return (
+deriveCorrectIndex(options, str(d.referenceAnswer)?? str(d.reference_answer))??
+deriveCorrectIndex(options, str(d.explanation))
+)
+}
+
+function optionNotesOf(d: Raw, optionCount: number): OptionNote[] | undefined {
+const raw = d.optionNotes
+if (!Array.isArray(raw)) return undefined
+const out: OptionNote[] = []
+for (const n of raw) {
+if (!n || typeof n!== 'object') continue
+const note = n as Raw
+const optionId = num(note.optionId)
+const zh = str(note.zh)?? str(note.text)
+if (optionId === undefined ||!Number.isInteger(optionId) || optionId < 0 || optionId >= optionCount ||!zh) continue
+out.push({ optionId, zh, en: str(note.en)})
+}
+return out.length? out: undefined
+}
+
+interface NormalizedRow {
+question: AnyQuestion
+isEn: boolean
+baseId: string
+/** 英文行填主行 *En 欄位用嘅來源（已正規化）。 */
+enFields: {
+contentEn?: string
+optionsEn?: string[]
+explanationEn?: string
+referenceAnswerEn?: string
+markingSchemeEn?: string
+tableEn?: TableSpec
+topicEn?: string
+frameworkEn?: string
+stepsEn?: string[]
+}
+}
+
+function normalizeRow(row: RawBankRow, frontendSubject: string): NormalizedRow | null {
+const d: Raw = row.data && typeof row.data === 'object'? row.data: {}
+const id = row.id
+const type = row.type === 'mc' || row.type === 'text' || row.type === 'long'? row.type: null
+if (!id ||!type ||!row.topic) return null
+const content = str(d.content)?? str(d.question)?? str(d.stem)
+if (!content) return null
+
+const isEn = d.language === 'en' || id.endsWith('_en')
+const pairId = str(d.pair_id)
+const baseId = isEn? (pairId?? id.replace(/_en$/, '')): id
+
+const topicZh = str(d.topicZh)?? str(d.topic_label)?? str(d.topicEn)?? row.topic
+const topicEn = str(d.topicEn)?? (isEn? str(d.topicZh): undefined)
+const frameworkZh = str(d.frameworkZh)?? str(d.framework)?? topicZh
+const frameworkEn = str(d.frameworkEn)?? (isEn? str(d.framework): undefined)
+const explanation = str(d.explanation)?? ''
+const referenceAnswer =
+str(d.referenceAnswer)?? str(d.reference_answer)?? str(d.answer)?? undefined
+const markingScheme =
+str(d.markingScheme)?? str(d.marking_criteria)?? str(d.marking_scheme)?? undefined
+const steps = strArray(d.steps)?? strArray(d.solutionSteps)?? strArray(d.required_steps)
+const table = (d.format === 'table' && d.table && typeof d.table === 'object'
+? (d.table as TableSpec)
+: undefined)
+const tableEn = (d.tableEn && typeof d.tableEn === 'object'? (d.tableEn as TableSpec): undefined)
+
+const shared = {
+id: baseId,
+subject: frontendSubject,
+topic: row.topic,
+topicZh,
+topicEn,
+framework: frameworkZh,
+frameworkZh,
+frameworkEn,
+frameworkEmoji: str(d.frameworkEmoji)?? '',
+difficulty: difficultyOf(row, d),
+year: num(d.year)?? 2027,
+content,
+contentEn: str(d.contentEn),
+marks: num(d.marks)?? 1,
+}
+
+let question: AnyQuestion
+if (type === 'mc') {
+const options = optionsOf(d)
+if (!options) return null
+const correctIndex = correctIndexOf(d, options)
+if (correctIndex === null) return null
+const q: MCQuestion = {
+...shared,
+type: 'mc',
+options,
+optionsEn: (() => {
+const en = strArray(d.optionsEn)
+return en && en.length === options.length? stripOptionPrefixes(en): undefined
+})(),
+correctIndex,
+explanation,
+explanationEn: str(d.explanationEn),
+optionNotes: optionNotesOf(d, options.length),
+steps,
+stepsEn: strArray(d.stepsEn),
+expected_seconds: num(d.expected_seconds),
+}
+question = q
+} else {
+const ref = referenceAnswer?? markingScheme?? (explanation || undefined)
+if (!ref &&!table) return null
+const writtenShared = {
+...shared,
+referenceAnswer: ref?? '',
+referenceAnswerEn: str(d.referenceAnswerEn),
+format: str(d.format),
+table,
+tableEn,
+}
+if (type === 'long') {
+const q: LongQuestion = {
+...writtenShared,
+type: 'long',
+markingScheme,
+markingSchemeEn: str(d.markingSchemeEn),
+explanation: explanation || undefined,
+explanationEn: str(d.explanationEn),
+suggestedMinutes: num(d.suggestedMinutes)?? num(d.timeMinutes),
+}
+question = q
+} else {
+const q: TextQuestion = {
+...writtenShared,
+type: 'text',
+explanation,
+explanationEn: str(d.explanationEn),
+}
+question = q
+}
+}
+
+return {
+question,
+isEn,
+baseId,
+enFields: {
+contentEn: content,
+optionsEn: question.type === 'mc'? question.options: undefined,
+explanationEn: explanation || undefined,
+referenceAnswerEn: referenceAnswer,
+markingSchemeEn: markingScheme,
+tableEn: table,
+topicEn: topicEn?? topicZh,
+frameworkEn: frameworkEn?? frameworkZh,
+stepsEn: steps,
+},
+}
+}
+
+/**
+* 將 DB 行正規化＋合併中英配對，回傳統一題池。
+* `frontendSubject` 係前端 id（題目物件 subject 欄同前端一致）。
+*/
+export function normalizeBankRows(rows: RawBankRow[], frontendSubject: string): AnyQuestion[] {
+const byBase = new Map<string, { zh?: NormalizedRow; en?: NormalizedRow}>()
+for (const row of rows) {
+const normalized = normalizeRow(row, frontendSubject)
+if (!normalized) continue
+const slot = byBase.get(normalized.baseId)?? {}
+if (normalized.isEn) slot.en??= normalized
+else slot.zh??= normalized
+byBase.set(normalized.baseId, slot)
+}
+
+const out: AnyQuestion[] = []
+for (const { zh, en} of byBase.values()) {
+if (zh && en) {
+const q = zh.question
+const f = en.enFields
+q.contentEn??= f.contentEn
+q.topicEn??= f.topicEn
+q.frameworkEn??= f.frameworkEn
+if (q.type === 'mc') {
+// 選項數一致先合併英文選項，唔一致就只出中文版，唔好錯位判分。
+if (!q.optionsEn && f.optionsEn && f.optionsEn.length === q.options.length) {
+q.optionsEn = f.optionsEn
+}
+q.explanationEn??= f.explanationEn
+q.stepsEn??= f.stepsEn
+} else {
+q.referenceAnswerEn??= f.referenceAnswerEn
+q.explanationEn??= f.explanationEn
+if (q.type === 'long') q.markingSchemeEn??= f.markingSchemeEn
+q.tableEn??= f.tableEn
+}
+out.push(q)
+} else if (zh) {
+out.push(zh.question)
+} else if (en) {
+// 無中文配對嘅英文行（單語科／孤兒行）：原樣保留，補 *En 欄位
+// 等英文介面揀到英文欄，唔好當中文題咁出錯欄位。
+const q = en.question
+const f = en.enFields
+q.contentEn??= f.contentEn
+q.topicEn??= f.topicEn
+q.frameworkEn??= f.frameworkEn
+if (q.type === 'mc') {
+q.optionsEn??= f.optionsEn
+q.explanationEn??= f.explanationEn
+q.stepsEn??= f.stepsEn
+} else {
+q.referenceAnswerEn??= f.referenceAnswerEn
+q.explanationEn??= f.explanationEn
+if (q.type === 'long') q.markingSchemeEn??= f.markingSchemeEn
+q.tableEn??= f.tableEn
+}
+out.push(q)
+}
+}
+return out
+}

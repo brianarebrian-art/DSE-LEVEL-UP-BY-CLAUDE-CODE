@@ -1,4 +1,7 @@
-export function subjectDescription(name: string): string {
+export function subjectDescription(name: string, comingSoon = false): string {
+  if (comingSoon) {
+    return `DSE Level Up 的${name}頁說明本科課題範圍。${name}練習暫未開放，開放後會喺呢度公佈；現時唔好當本站有${name}練習題。材料並非香港考試及評核局官方試題或評分安排，只供溫習參考。`
+  }
   const description = `DSE Level Up 的${name}頁提供按課題選擇原創改寫練習的入口，並說明選擇題與書寫題的不同作答方式。題目與解析只供溫習參考，並非香港考試及評核局官方試題或評分安排，應配合課本、課堂及教師指引使用。公開題庫會持續更新，實際題數及可用題型在開啟頁面後確認，不把未提供的卷別或技能宣稱為已涵蓋。`
   return Array.from(description).length < 150 ? `${description}可隨時選讀。` : description
 }
@@ -16,7 +19,7 @@ export function subjectGeneralFaq(en: boolean) {
     },
     {
       q: en ? 'Is it free? Do I need an account?' : '使唔使錢？要唔要登入？',
-      a: en ? 'Practice is free and does not require an account. Signing in lets you sync progress across devices.' : '練習免費，毋須登入；登入後可以跨裝置同步進度。',
+      a: en ? 'Basic practice is free with no ads. Without signing in you can do one set of 10 questions first; sign in (free) to keep practising without limit and sync progress across devices.' : '基本練習免費、冇廣告。未登入可以先做一節 10 題；登入（免費）之後無限練習，仲可以跨裝置同步進度。',
     },
   ]
 }

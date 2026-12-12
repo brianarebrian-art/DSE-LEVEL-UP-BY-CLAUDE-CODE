@@ -1388,6 +1388,11 @@ html.font-easy .skeleton {
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* sticky 頂欄高度預留：程式化／錨點捲動唔好俾頂欄壓住題幹。 */
+  scroll-padding-top: 7.5rem;
+}
+html {
+  scroll-padding-top: 7.5rem;
 }
 .practice-option {
   min-height: 48px;

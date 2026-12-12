@@ -12,6 +12,7 @@ import {
   type PaperSpec,
 } from '@/lib/paper/paper'
 import { canPrintPaper } from '@/lib/paper/printAccess'
+import { resolveTopicAlias } from '@/lib/practice/subjectMap'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -81,17 +82,24 @@ export async function POST(request: Request) {
     ...(diff !== 'balanced' ? { diff } : {}),
   }
 
-  const pool = topic
-    ? (await loadMcBank(subject)).filter((q) => q.topic === topic)
+  const resolvedTopic = resolveTopicAlias(subject, topic || null) ?? ''
+  const pool = resolvedTopic
+    ? (await loadMcBank(subject)).filter((q) => q.topic === resolvedTopic)
     : await loadMcBank(subject)
   const items = buildPaper(spec, pool).map((item) => projectPaperMc(item, withExplain))
-  if (items.length === 0) {
+  const writtenPoolAll = await loadWrittenBank(subject)
+  const writtenPool = resolvedTopic
+    ? writtenPoolAll.filter((q) => q.topic === resolvedTopic)
+    : writtenPoolAll
+  // 純書寫卷：MC 空但有書寫題時照出卷，唔好先 404。
+  if (items.length === 0 && writtenPool.length === 0) {
     return NextResponse.json({ error: 'empty_paper' }, { status: 404 })
   }
-  const writtenPool = writtenN > 0 ? await loadWrittenBank(subject) : []
   // 答案卷模式（withExplain）先至附參考答案同評分準則，client 會將佢哋
   // 排喺試卷完之後嘅獨立答案卷，唔會同題目混埋；純題目模式一律唔附。
-  const writtenItems = buildWrittenSection(spec, writtenPool).map((q) =>
+  const writtenSpec =
+    writtenN > 0 ? spec : items.length === 0 ? { ...spec, written: Math.min(size, 3) } : spec
+  const writtenItems = buildWrittenSection(writtenSpec, writtenPool).map((q) =>
     projectPaperWritten(q, withExplain),
   )
 

@@ -434,7 +434,7 @@ export default function PracticeSession({
   const totalQ = questions.length
   const correctText = reveal?.correctText ?? ''
   const shownNotes = currentQ ? notesInSeenOrder(reveal?.optionNotes, currentQ.shuffledOptions) : []
-  const shownCorrectId = currentQ?.shuffledOptions.find((o) => o.zh === correctText)?.optionId ?? -1
+  const shownCorrectId = reveal?.correctOptionId ?? currentQ?.shuffledOptions.find((o) => o.zh === correctText)?.optionId ?? -1
   // 2026-09-09：「下一題」原本會喺反思鎖期間扣住（要答啱追問題 ＋ 等夠 30 秒）。
   // 鎖已剷除，所以永遠唔扣 —— 學生揀完錯因即刻睇得到解析，撳得到下一題。
 
@@ -1058,8 +1058,8 @@ export default function PracticeSession({
  <div className={answerState ? 'practice-revealed-scroll' : undefined}>
 
         {/* 練習頂欄：返回｜科目｜題序；次要工具收入「更多」。判斷軌喺下面。 */}
-        <div className="focus-dim chrome-material sticky top-0 z-30 practice-sticky-head -mt-2 border-b border-line pt-14 pb-3 mb-3">
- <div className="flex items-center gap-2 text-sm">
+        <div className="focus-dim sticky top-0 z-30 practice-sticky-head -mt-2 border-b border-line bg-surface pt-3 pb-3 mb-3">
+ <div className="flex items-center gap-2 pr-12 text-sm">
  <Link
               href="/subjects"
               aria-label={tr('返回科目選擇', 'Back to subject list')}
@@ -1223,7 +1223,7 @@ export default function PracticeSession({
             data-practice-options
           >
             {currentQ.shuffledOptions.map((opt, idx) => {
-              const isCorrectOpt = correctText !== '' && opt.zh === correctText
+              const isCorrectOpt = shownCorrectId >= 0 ? opt.optionId === shownCorrectId : correctText !== '' && opt.zh === correctText
               const isPending = answerState === null && pendingZh === opt.zh
               const isSelected = answerState !== null && opt.zh === answerState.selectedZh
               const isSelectedWrong = isSelected && !answerState.isCorrect
@@ -1324,12 +1324,11 @@ export default function PracticeSession({
           <div ref={feedbackRef} tabIndex={-1} className="animate-slide-up practice-feedback">
  <>
                 <p className="mb-3 text-base font-medium leading-relaxed text-ink">
-                  <MathText>
-                    {tr(
-                      `你選擇了「${answerState.selectedZh}」。正確答案是「${correctText}」。`,
-                      `You chose “${currentQ.shuffledOptions.find((o) => o.zh === answerState.selectedZh)?.en || answerState.selectedZh}”. The answer is “${currentQ.shuffledOptions.find((o) => o.zh === correctText)?.en || correctText}”.`,
-                    )}
-                  </MathText>
+                  {tr('你選擇了「', 'You chose “')}
+                  <MathText>{locale === 'en' ? currentQ.shuffledOptions.find((o) => o.zh === answerState.selectedZh)?.en || answerState.selectedZh : answerState.selectedZh}</MathText>
+                  {correctText.trim()
+                    ? <>{tr('」。正確答案是「', '”. The answer is “')}<MathText>{locale === 'en' ? currentQ.shuffledOptions.find((o) => o.optionId === shownCorrectId)?.en || correctText : correctText}</MathText>{tr('」。', '”.')}</>
+                    : tr('」。正確答案已喺上面標示。', '”. The correct answer is marked above.')}
                 </p>
                 {answerState.isCorrect ? (
                   /* Correct — calm acknowledgement, no fanfare. */

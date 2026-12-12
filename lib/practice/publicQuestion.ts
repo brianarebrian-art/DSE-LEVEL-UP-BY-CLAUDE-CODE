@@ -71,6 +71,8 @@ export type OptionNotePublic = {
 export type McCheckResult = {
   correct: boolean
   correctText: string
+  /** 正確選項喺儲存次序嘅 index，前端高亮用 id 唔用文字比對。 */
+  correctOptionId: number
   explanation: string
   explanationEn?: string
   steps?: string[]
@@ -260,7 +262,17 @@ export function checkMc(
     matchedIndex = q.optionsEn.indexOf(chosenText)
   }
   if (matchedIndex === -1) return null
-  const correctText = q.options[q.correctIndex] ?? ''
+  // 防呆：correctIndex 唔合法／正確選項空白就唔好回 200 扮正常
+  // （地理答案空白根因），回 null 等 route 報錯，唔出空白答案。
+  if (
+    !Number.isInteger(q.correctIndex) ||
+    q.correctIndex < 0 ||
+    q.correctIndex >= q.options.length ||
+    !q.options[q.correctIndex]?.trim()
+  ) {
+    return null
+  }
+  const correctText = q.options[q.correctIndex]
   const correct = matchedIndex === q.correctIndex
   const optionNotes = notesFor(q)
   const timing = evaluateTimingFlag({
@@ -272,6 +284,7 @@ export function checkMc(
   return {
     correct,
     correctText,
+    correctOptionId: q.correctIndex,
     explanation: q.explanation,
     explanationEn: q.explanationEn,
     steps: q.steps,

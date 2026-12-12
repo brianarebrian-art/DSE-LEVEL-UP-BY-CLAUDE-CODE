@@ -3,6 +3,7 @@ import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { loadBank } from '@/lib/practice/bankCache'
 import { checkMc, writtenKey } from '@/lib/practice/publicQuestion'
 import { isMCQuestion, isWrittenQuestion } from '@/data/questions/types'
+import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -40,8 +41,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'invalid_question' }, { status: 400 })
   }
 
+  // 限流：check 係提交後揭曉答案，唔好俾人逐題枚舉全庫答案。
+  const fwd = request.headers.get('x-forwarded-for')
+  const rateKey = `check:${fwd ? fwd.split(',')[0]?.trim() : request.headers.get('x-real-ip')?.trim() || 'unknown'}`
+  const rate = checkCatalogRateLimit(rateKey, Date.now(), 300)
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: 'rate_limited', retryAfterSeconds: rate.retryAfterSeconds },
+      { status: 429, headers: { 'cache-control': 'no-store', 'retry-after': String(rate.retryAfterSeconds) } },
+    )
+  }
+
   const bank = await loadBank(subjectId)
-  const question = bank.find((q) => q.id === questionId)
+  // 舊書籤／紀錄可能帶 _en 後綴 id，合併後主 id 冇後綴，兩邊都認。
+  const question =
+    bank.find((q) => q.id === questionId) ??
+    bank.find((q) => q.id === questionId.replace(/_en$/, ''))
   if (!question) {
     return NextResponse.json({ error: 'not_found' }, { status: 404 })
   }

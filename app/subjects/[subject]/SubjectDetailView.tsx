@@ -45,10 +45,11 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
   //
   // 呢張卡描述嘅係【撳落去會開始嗰一節練習】，所以兩個數都要跟 SESSION_SIZE。
   // 每題 1 分，所以滿分 = 一節題數。
+  const comingSoon = meta.status === 'coming-soon'
   const examHasMC = isMCExamFormat(meta.id)
   // Founders' reply 22a (audit #10): say which exam parts this site cannot practise.
   const notPractised = notPractisedSentence(meta.id, en)
-  const faq = inventory === null ? subjectGeneralFaq(en) : [{ q: en ? `How many ${name} practice questions are there?` : `${name}有幾多條練習題？`, a: en ? `The live published bank has ${inventory.total} questions: ${inventory.mc} multiple-choice and ${inventory.written} written. Written answers are self-assessed. Session size is limited by the available questions.` : `即時公開題庫現有 ${inventory.total} 題：${inventory.mc} 條選擇題同 ${inventory.written} 條書寫題。書寫題由你自己評分；每節題數不會超過可用題目。` }, ...subjectGeneralFaq(en)]
+  const faq = comingSoon || inventory === null ? subjectGeneralFaq(en) : [{ q: en ? `How many ${name} practice questions are there?` : `${name}有幾多條練習題？`, a: en ? `The live published bank has ${inventory.total} questions: ${inventory.mc} multiple-choice and ${inventory.written} written. Written answers are self-assessed. Session size is limited by the available questions.` : `即時公開題庫現有 ${inventory.total} 題：${inventory.mc} 條選擇題同 ${inventory.written} 條書寫題。書寫題由你自己評分；每節題數不會超過可用題目。` }, ...subjectGeneralFaq(en)]
   const structure = PAPER_STRUCTURE[meta.id]
   // 2026-09-29：此卡開始的是選擇題練習，所以只計選擇題。原本用全科總數（連書寫題），
   // 令數學科頁寫 1,624 題而科目總覽寫 1,594 條 MC，兩頁數字對不上。
@@ -180,7 +181,9 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             {name}
           </h1>
  <p className="text-ink-muted text-lg">{description}</p>
-          {inventory === null
+          {comingSoon
+            ? <p className="mt-2 text-sm text-ink-muted">{en ? 'Practice for this subject is not open yet. Opening will be announced here.' : '呢科練習暫未開放，開放後會喺呢度公佈。'}</p>
+            : inventory === null
             ? <p className="sr-only" role="status">{en ? 'Loading question counts…' : '正在載入題數…'}</p>
             : <p className="mt-2 text-sm text-ink-muted">{en ? `Live published bank: ${inventory.total} questions · ${inventory.mc} MC · ${inventory.written} written` : `即時公開題庫：${inventory.total} 題 · MC ${inventory.mc} · 書寫 ${inventory.written}`}</p>}
           {notPractised && (
@@ -188,9 +191,13 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  )}
  </div>
 
- <ElectiveSelector subject={meta.id} />
+ {!comingSoon && <ElectiveSelector subject={meta.id} />}
 
-        {examHasMC ? <>{mcCard}{writtenCard}</> : <>{writtenCard}{mcCard}</>}
+        {comingSoon ? (
+          <div className="mb-10 rounded-2xl border border-dashed border-line bg-surface-raised p-6 text-sm leading-relaxed text-ink-soft">
+            {en ? 'Listening, composing and performing practice is being prepared. There are no practice questions for this subject here yet — please do not treat the topic list below as available practice.' : '聆聽、創作同演奏練習準備中。本站暫時未有呢科練習題——下面課題列表只係範圍介紹，唔係可做嘅練習。'}
+          </div>
+        ) : examHasMC ? <>{mcCard}{writtenCard}</> : <>{writtenCard}{mcCard}</>}
 
         {/* English-only: Paper 2 Writing Studio entry */}
         {meta.id === 'english' && (
@@ -359,14 +366,14 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             四個課題各 10 條，練習頁 URL 亦服務得到，但科目頁一個都撳唔到。 */}
         <div className="mb-12 divide-y divide-line border-y border-line">
           {inventory === null && <p className="sr-only" role="status">{en ? 'Loading topics…' : '正在載入課題…'}</p>}
-          {topics.filter((t) => (t.mcCount ?? t.count) > 0 || (t.writtenCount ?? 0) > 0).map((topic) => {
+          {(comingSoon ? topicLabels.map((l) => ({ ...l, emoji: '', count: 0, mcCount: 0, writtenCount: 0 })) : topics.filter((t) => (t.mcCount ?? t.count) > 0 || (t.writtenCount ?? 0) > 0)).map((topic) => {
             const mc = topic.mcCount ?? topic.count
             const written = topic.writtenCount ?? 0
             const writtenOnly = mc === 0 && written > 0
  return (
  <Link
               key={topic.id}
-              href={`/practice?subject=${meta.id}&topic=${topic.id}${writtenOnly ? '&mode=long' : ''}`}
+              href={comingSoon ? `/subjects/${meta.id}` : `/practice?subject=${meta.id}&topic=${topic.id}${writtenOnly ? '&mode=long' : ''}`}
               className="group flex min-h-12 items-center justify-between gap-4 px-1 py-3 transition-colors hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
  <div className="flex items-center gap-4">
@@ -383,7 +390,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
                     {(en ? (topic.frameworkEn ?? topic.framework) : topic.framework)
                       ? <>{sd.topicFwPrefix}{en ? (topic.frameworkEn ?? topic.framework) : topic.framework}{sd.topicCountA}</>
                       : null}
-                    {writtenOnly ? `${written}${sd.topicWrittenCountB}` : `${mc}${sd.topicCountB}`}
+                    {comingSoon ? (en ? 'Not open yet' : '暫未開放') : en ? `${topic.count} questions (MC ${mc} · written ${written})` : `共 ${topic.count} 題（MC ${mc} · 書寫 ${written}）`}
                   </div>
                   {/* 本機答對率及題數（LOOP 32）。題數未夠只講題數，永不寫「已掌握」。 */}
                   {tally && tally[topic.id]?.total > 0 && (

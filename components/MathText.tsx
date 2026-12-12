@@ -49,8 +49,59 @@ function renderTex(tex: string, displayMode: boolean): string {
 }
 
 function renderMathText(text: string): string {
+  // Markdown 表格（生物數據表等）：只認「| 開頭成行 + 分隔行」先渲染做
+  // table，cell 入面再行 MathText；唔引入完整 markdown，避免新攻擊面。
+  // 絕對值 |x| 呢類唔成行嘅 | 唔會誤判。
+  if (text.includes('|') && text.includes('\n')) {
+    const lines = text.split('\n')
+    const isRow = (l: string) => /^\s*\|.*\|\s*$/.test(l)
+    const isSep = (l: string) => /^\s*\|[\s:|-]+\|\s*$/.test(l) && l.includes('-')
+    let html = ''
+    let i = 0
+    let foundTable = false
+    while (i < lines.length) {
+      if (isRow(lines[i]) && i + 1 < lines.length && isSep(lines[i + 1])) {
+        foundTable = true
+        const cells = (l: string) =>
+          l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
+        const head = cells(lines[i])
+        i += 2
+        const body: string[][] = []
+        while (i < lines.length && isRow(lines[i])) {
+          body.push(cells(lines[i]))
+          i++
+        }
+        html +=
+          '<span class="my-2 block overflow-x-auto"><table class="w-full border-collapse text-sm">' +
+          '<thead><tr>' +
+          head.map((c) => `<th scope="col" class="border border-line px-2 py-1 text-left font-medium">${renderMathText(c)}</th>`).join('') +
+          '</tr></thead><tbody>' +
+          body
+            .map(
+              (r) =>
+                '<tr>' +
+                r.map((c) => `<td class="border border-line px-2 py-1">${renderMathText(c)}</td>`).join('') +
+                '</tr>',
+            )
+            .join('') +
+          '</tbody></table></span>'
+      } else {
+        html += renderMathText(lines[i])
+        if (i < lines.length - 1) html += '\n'
+        i++
+      }
+    }
+    if (foundTable) return html
+  }
   // Protect escaped dollars (currency like \$1600) before splitting on math delimiters.
-  const protectedText = text.replace(/\\\$/g, ESC)
+  // 裸金額（$120,000、$45 十億、HK$45）亦保護：$ 後緊跟數字、唔係公式
+  // 收尾 $、後面係空白／標點／中文／行尾，先當金額；$5$、$x$ 真公式唔受影響。
+  const protectedText = text
+    .replace(/\\\$/g, ESC)
+    .replace(
+      /\$(\d[\d,]*(?:\.\d+)?)(?!\$)(?=$|[\s，。、；：？！）)%a-zA-Z\u4e00-\u9fff])/g,
+      `${ESC}$1`,
+    )
 
   // Tokenise on $$...$$ (display) OR $...$ (inline). The capturing group keeps the
   // delimited tokens; everything else is literal text. Display is tried first via
@@ -90,7 +141,7 @@ export default function MathText({ children, className }: MathTextProps) {
   const html = useMemo(() => renderMathText(children), [children])
  return (
  <span
-      className={className}
+      className={className ? `whitespace-pre-line ${className}` : 'whitespace-pre-line'}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   )

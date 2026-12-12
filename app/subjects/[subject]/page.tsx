@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
   if (!meta) notFound()
   return completeSeoMetadata({
     title: `${meta.name} | DSE Level Up`,
-    description: subjectDescription(meta.name),
+    description: subjectDescription(meta.name, meta.status === 'coming-soon'),
     openGraph: { type: 'article' },
   }, `/subjects/${subject}`)
 }
@@ -36,8 +36,9 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
         '@id': `${SITE_ORIGIN}/subjects/${subject}#resource`,
         url: `${SITE_ORIGIN}/subjects/${subject}`,
         name: `${meta.name} — DSE Level Up`,
-        description: subjectDescription(meta.name),
-        learningResourceType: 'Practice questions',
+        description: subjectDescription(meta.name, meta.status === 'coming-soon'),
+        // 未上線科唔宣稱有練習題。
+        learningResourceType: meta.status === 'coming-soon' ? 'Subject overview' : 'Practice questions',
         educationalLevel: 'Hong Kong Diploma of Secondary Education (HKDSE)',
         inLanguage: 'zh-HK',
         isAccessibleForFree: true,

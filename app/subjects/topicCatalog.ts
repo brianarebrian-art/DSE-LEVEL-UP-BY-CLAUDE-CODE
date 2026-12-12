@@ -1,1911 +1,2014 @@
 // Count-free navigation labels. Published inventory comes exclusively from the live counts API.
+//
+// 課題 id 同中文／英文名對齊 Supabase 題庫現行課題（2026-12-12 按 DB
+// distinct topic + 每課題 topicZh/topicEn 重新生成，303 個課題）。
+// 舊 slug 連結兼容見 lib/practice/subjectMap.ts TOPIC_ALIASES。
+// 音樂未上線，保留課題範圍標籤，唔代表有題。
 import type { TopicLabel } from './liveInventory'
 
 export const TOPIC_LABELS: Record<string, TopicLabel[]> = {
   "math": [
     {
+      "id": "arith_geo_sequences",
+      "zh": "等差及等比數列",
+      "en": "Arithmetic and Geometric Sequences",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "basic_properties_of_circles",
+      "zh": "圓的基本性質",
+      "en": "Basic Properties of Circles",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "equations_of_circles",
+      "zh": "圓方程",
+      "en": "Equations of circles",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "equations_straight_lines",
+      "zh": "直線方程",
+      "en": "Equations of Straight Lines",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "exp_log_functions",
+      "zh": "指數及對數函數",
+      "en": "Exponential and Logarithmic Functions",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "functions_graphs",
+      "zh": "函數與圖像",
+      "en": "Functions and Graphs",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "further_applications",
+      "zh": "進一步應用",
+      "en": "Further applications",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "inequalities_linear_programming",
+      "zh": "不等式與線性規劃",
+      "en": "Inequalities and Linear Programming",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "loci",
+      "zh": "軌跡",
+      "en": "Loci",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "measures_of_dispersion",
+      "zh": "離差的量度",
+      "en": "Measures of dispersion",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "more_about_probability",
+      "zh": "概率",
+      "en": "Probability",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "more_about_trigonometry",
+      "zh": "三角進階",
+      "en": "More about Trigonometry",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "more_equations",
+      "zh": "方程進階",
+      "en": "More about Equations",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "more_graphs_functions",
+      "zh": "函數圖像進階",
+      "en": "More about Graphs of Functions",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "more_polynomials",
+      "zh": "多項式進階",
+      "en": "More about Polynomials",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "permutations_combinations",
+      "zh": "排列與組合",
+      "en": "Permutations and combinations",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
       "id": "quadratic_equations",
       "zh": "二次方程",
       "en": "Quadratic Equations",
-      "framework": "轉化思維",
-      "frameworkEn": "Transformative Thinking"
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "probability",
-      "zh": "概率",
-      "en": "Probability",
-      "framework": "條件分解",
-      "frameworkEn": "Condition Decomposition"
+      "id": "uses_and_abuses_of_statistics",
+      "zh": "統計的運用與誤用",
+      "en": "Uses and abuses of statistics",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "functions",
-      "zh": "函數與建模",
-      "en": "Functions & Modelling",
-      "framework": "建模能力",
-      "frameworkEn": "Modelling"
-    },
-    {
-      "id": "trigonometry",
-      "zh": "三角函數",
-      "en": "Trigonometry",
-      "framework": "轉化思維",
-      "frameworkEn": "Transformative Thinking"
-    },
-    {
-      "id": "statistics",
-      "zh": "統計",
-      "en": "Statistics",
-      "framework": "條件分解",
-      "frameworkEn": "Condition Decomposition"
-    },
-    {
-      "id": "logarithms",
-      "zh": "對數與指數",
-      "en": "Logarithms & Exponents",
-      "framework": "轉化思維",
-      "frameworkEn": "Transformative Thinking"
-    },
-    {
-      "id": "sequences",
-      "zh": "數列",
-      "en": "Sequences",
-      "framework": "數列規律",
-      "frameworkEn": "Sequence Patterns"
-    },
-    {
-      "id": "percentage",
-      "zh": "百分數與利率",
-      "en": "Percentages & Interest",
-      "framework": "建模能力",
-      "frameworkEn": "Modelling"
-    },
-    {
-      "id": "coordinate_geometry",
-      "zh": "坐標幾何",
-      "en": "Coordinate Geometry",
-      "framework": "幾何直覺",
-      "frameworkEn": "Geometric Intuition"
-    },
-    {
-      "id": "inequalities",
-      "zh": "不等式",
-      "en": "Inequalities",
-      "framework": "條件分解",
-      "frameworkEn": "Condition Decomposition"
-    },
-    {
-      "id": "circles",
-      "zh": "圓的幾何特性",
-      "en": "Properties of Circles",
-      "framework": "幾何直覺",
-      "frameworkEn": "Geometric Intuition"
-    },
-    {
-      "id": "trig_3d",
-      "zh": "三維三角學",
-      "en": "3D Trigonometry",
-      "framework": "幾何直覺",
-      "frameworkEn": "Geometric Intuition"
-    },
-    {
-      "id": "permutation_combination",
-      "zh": "排列與組合",
-      "en": "Permutations & Combinations",
-      "framework": "條件分解",
-      "frameworkEn": "Condition Decomposition"
-    },
-    {
-      "id": "locus",
-      "zh": "軌跡與坐標",
-      "en": "Locus & Coordinates",
-      "framework": "幾何直覺",
-      "frameworkEn": "Geometric Intuition"
-    },
-    {
-      "id": "polygons",
-      "zh": "多邊形與角",
-      "en": "Polygons & Angles",
-      "framework": "幾何直覺",
-      "frameworkEn": "Geometric Intuition"
-    },
-    {
-      "id": "similar_solids",
-      "zh": "相似形與相似立體",
-      "en": "Similar Figures & Solids",
-      "framework": "幾何直覺",
-      "frameworkEn": "Geometric Intuition"
-    },
-    {
-      "id": "variation",
-      "zh": "變分",
-      "en": "Variation",
-      "framework": "建模能力",
-      "frameworkEn": "Modelling"
-    },
-    {
-      "id": "approximation",
-      "zh": "近似與誤差",
-      "en": "Approximation & Error",
-      "framework": "基礎運算",
-      "frameworkEn": "Foundation Computation"
-    },
-    {
-      "id": "number_systems",
-      "zh": "數系",
-      "en": "Number Systems",
-      "framework": "基礎運算",
-      "frameworkEn": "Foundation Computation"
-    },
-    {
-      "id": "indices",
-      "zh": "指數定律",
-      "en": "Laws of Indices",
-      "framework": "基礎運算",
-      "frameworkEn": "Foundation Computation"
-    },
-    {
-      "id": "linear_functions",
-      "zh": "一次函數",
-      "en": "Linear Functions",
-      "framework": "基礎運算",
-      "frameworkEn": "Foundation Computation"
-    },
-    {
-      "id": "factors_multiples",
-      "zh": "因數與倍數",
-      "en": "Factors & Multiples",
-      "framework": "基礎運算",
-      "frameworkEn": "Foundation Computation"
-    },
-    {
-      "id": "arithmetic_sequence",
-      "zh": "等差數列",
-      "en": "Arithmetic Sequences",
-      "framework": "代數思維",
-      "frameworkEn": "Algebraic Thinking"
-    },
-    {
-      "id": "geometric_sequence",
-      "zh": "等比數列",
-      "en": "Geometric Sequences",
-      "framework": "代數思維",
-      "frameworkEn": "Algebraic Thinking"
-    },
-    {
-      "id": "polynomials",
-      "zh": "餘式與因式定理",
-      "en": "Remainder & Factor Theorem",
-      "framework": "代數思維",
-      "frameworkEn": "Algebraic Thinking"
+      "id": "variations",
+      "zh": "變分法",
+      "en": "Variations",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "m2": [
     {
-      "id": "differentiation",
-      "zh": "微分法",
+      "id": "m2_applications_of_definite_integration",
+      "zh": "定積分應用",
+      "en": "Applications of Definite Integration",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m2_applications_of_differentiation",
+      "zh": "微分的應用",
+      "en": "Applications of differentiation",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m2_applications_of_vectors",
+      "zh": "向量應用",
+      "en": "Applications of vectors",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m2_binomial_theorem",
+      "zh": "二項定理",
+      "en": "The binomial theorem",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m2_definite_integration",
+      "zh": "定積分",
+      "en": "Definite Integration",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m2_determinants",
+      "zh": "行列式",
+      "en": "Determinants",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m2_differentiation",
+      "zh": "微分",
       "en": "Differentiation",
-      "framework": "變化率直覺",
-      "frameworkEn": "Rate-of-change Intuition"
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "integration",
-      "zh": "積分法",
-      "en": "Integration",
-      "framework": "轉化思維",
-      "frameworkEn": "Transformative Thinking"
+      "id": "m2_indefinite_integration",
+      "zh": "不定積分",
+      "en": "Indefinite integration",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "limits",
+      "id": "m2_inquiry_and_investigation",
+      "zh": "探究與研究",
+      "en": "Inquiry and investigation",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m2_introduction_to_e",
+      "zh": "e 的引入",
+      "en": "Introduction to e",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m2_introduction_to_vectors",
+      "zh": "向量導論",
+      "en": "Introduction to vectors",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m2_limits",
       "zh": "極限",
       "en": "Limits",
-      "framework": "轉化思維",
-      "frameworkEn": "Transformative Thinking"
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "matrices",
-      "zh": "矩陣與行列式",
-      "en": "Matrices & Determinants",
-      "framework": "條件分解",
-      "frameworkEn": "Condition Decomposition"
-    },
-    {
-      "id": "vectors",
-      "zh": "向量",
-      "en": "Vectors",
-      "framework": "幾何直覺",
-      "frameworkEn": "Geometric Intuition"
-    },
-    {
-      "id": "mathematical_induction",
+      "id": "m2_mathematical_induction",
       "zh": "數學歸納法",
-      "en": "Mathematical Induction",
-      "framework": "條件分解",
-      "frameworkEn": "Condition Decomposition"
+      "en": "Mathematical induction",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "binomial_theorem",
-      "zh": "二項式定理",
-      "en": "Binomial Theorem",
-      "framework": "條件分解",
-      "frameworkEn": "Condition Decomposition"
+      "id": "m2_matrices",
+      "zh": "矩陣",
+      "en": "Matrices",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "calculus_app",
-      "zh": "微積分應用",
-      "en": "Applications of Calculus",
-      "framework": "建模能力",
-      "frameworkEn": "Modelling"
+      "id": "m2_more_trigonometric_functions",
+      "zh": "更多三角函數",
+      "en": "More about trigonometric functions",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "m2_vectors_3d",
-      "zh": "三維向量",
-      "en": "3-D vectors",
-      "framework": "建模能力",
-      "frameworkEn": "Modelling"
+      "id": "m2_odd_and_even_functions",
+      "zh": "奇函數與偶函數",
+      "en": "Odd and even functions",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "linear_systems",
+      "id": "m2_scalar_product_and_vector_product",
+      "zh": "數量積與向量積",
+      "en": "Scalar product and vector product",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m2_systems_of_linear_equations",
       "zh": "線性方程組",
-      "en": "Systems of Linear Equations",
-      "framework": "代數",
-      "frameworkEn": "Algebra"
+      "en": "Systems of linear equations",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "m1": [
     {
-      "id": "permutation_combination",
-      "zh": "排列與組合",
-      "en": "Permutations & Combinations",
-      "framework": "條件分解",
-      "frameworkEn": "Condition Decomposition"
+      "id": "m1_applications_of_binomial_and_poisson_distributions",
+      "zh": "二項分布與泊松分布的應用",
+      "en": "Applications of the Binomial and Poisson Distributions",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "binomial",
-      "zh": "二項式定理",
-      "en": "Binomial Theorem",
-      "framework": "條件分解",
-      "frameworkEn": "Condition Decomposition"
+      "id": "m1_applications_of_differentiation",
+      "zh": "微分應用",
+      "en": "Applications of Differentiation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "exp_log_calculus",
-      "zh": "指數對數微積分",
-      "en": "Exp/Log Calculus",
-      "framework": "變化率直覺",
-      "frameworkEn": "Rate-of-change Intuition"
+      "id": "m1_applications_of_the_normal_distribution",
+      "zh": "正態分佈的應用",
+      "en": "Applications of the Normal Distribution",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "calculus_app",
-      "zh": "微積分應用",
-      "en": "Applications of Calculus",
-      "framework": "建模能力",
-      "frameworkEn": "Modelling"
+      "id": "m1_approximation_of_definite_integrals_using_the_trapezoidal_rule",
+      "zh": "梯形法則近似定積分",
+      "en": "Approximation of Definite Integrals Using the Trapezoidal Rule",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "probability_dist",
-      "zh": "概率分佈",
-      "en": "Probability Distributions",
-      "framework": "建模能力",
-      "frameworkEn": "Modelling"
+      "id": "m1_binomial_distribution",
+      "zh": "二項分布",
+      "en": "The Binomial Distribution",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "normal_distribution",
-      "zh": "正態分佈",
-      "en": "Normal Distribution",
-      "framework": "建模能力",
-      "frameworkEn": "Modelling"
+      "id": "m1_binomial_expansion",
+      "zh": "二項展開",
+      "en": "Binomial Expansion",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "statistics_inference",
-      "zh": "統計推斷",
-      "en": "Statistical Inference",
-      "framework": "建模能力",
-      "frameworkEn": "Modelling"
+      "id": "m1_conditional_probability_and_bayes_theorem",
+      "zh": "條件概率與貝葉斯定理",
+      "en": "Conditional Probability and Bayes' Theorem",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "m1_distributions",
-      "zh": "概率分佈（高階）",
-      "en": "Probability distributions",
-      "framework": "條件分解",
-      "frameworkEn": "Condition Decomposition"
+      "id": "m1_confidence_interval",
+      "zh": "母體平均數的置信區間",
+      "en": "Confidence Interval for a Population Mean",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "m1_normal_calc",
-      "zh": "正態分佈計算",
-      "en": "Normal distribution — calculation",
-      "framework": "建模能力",
-      "frameworkEn": "Modelling"
+      "id": "m1_definite_integration",
+      "zh": "定積分",
+      "en": "Definite Integration",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "differentiation",
-      "zh": "微分",
-      "en": "Differentiation",
-      "framework": "微積分",
-      "frameworkEn": "Calculus"
+      "id": "m1_derivative_of_a_function",
+      "zh": "導數",
+      "en": "Derivative of a Function",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "integration",
-      "zh": "積分",
-      "en": "Integration",
-      "framework": "微積分",
-      "frameworkEn": "Calculus"
+      "id": "m1_differentiation_of_a_function",
+      "zh": "微分法",
+      "en": "Differentiation of a Function",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "binomial_distribution",
-      "zh": "二項分佈",
-      "en": "Binomial Distribution",
-      "framework": "統計",
-      "frameworkEn": "Statistics"
+      "id": "m1_exponential_and_logarithmic_functions",
+      "zh": "指數及對數函數",
+      "en": "Exponential and Logarithmic Functions",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m1_inquiry_and_investigation",
+      "zh": "探究與調查",
+      "en": "Inquiry and Investigation",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m1_normal_distribution_definition_and_properties",
+      "zh": "正態分佈的定義與性質",
+      "en": "Normal Distribution: Definition and Properties",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m1_poisson_distribution",
+      "zh": "泊松分布",
+      "en": "Poisson Distribution",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m1_probability",
+      "zh": "概率分布、期望值與方差",
+      "en": "Probability Distribution, Expectation and Variance",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m1_sampling_distribution",
+      "zh": "抽樣分佈與點估計",
+      "en": "Sampling Distribution and Point Estimates",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m1_second_derivative",
+      "zh": "二階導數",
+      "en": "Second Derivative",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "m1_standardisation_of_a_normal_variable_and_use_of_normal_table",
+      "zh": "正態變量的標準化與標準正態表的使用",
+      "en": "Standardisation of a Normal Variable and Use of the Standard Normal Table",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "physics": [
     {
-      "id": "mechanics",
-      "zh": "力學",
-      "en": "Mechanics",
-      "framework": "守恆定律",
-      "frameworkEn": "Conservation Laws"
+      "id": "astronomy_space_science",
+      "zh": "天文學與太空科學",
+      "en": "Astronomy and Space Science",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "electricity",
-      "zh": "電學",
-      "en": "Electricity",
-      "framework": "電路分析",
-      "frameworkEn": "Circuit Analysis"
+      "id": "atomic_world",
+      "zh": "原子世界",
+      "en": "Atomic World",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "heat",
-      "zh": "熱學",
-      "en": "Heat",
-      "framework": "能量轉移",
-      "frameworkEn": "Energy Transfer"
+      "id": "electricity_magnetism",
+      "zh": "電與磁",
+      "en": "Electricity and Magnetism",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "waves",
-      "zh": "波動",
-      "en": "Waves",
-      "framework": "波的關係",
-      "frameworkEn": "Wave Relationships"
-    },
-    {
-      "id": "optics",
-      "zh": "光學",
-      "en": "Optics",
-      "framework": "光的傳播",
-      "frameworkEn": "Propagation of Light"
-    },
-    {
-      "id": "radioactivity",
-      "zh": "放射現象",
-      "en": "Radioactivity",
-      "framework": "衰變規律",
-      "frameworkEn": "Decay Laws"
-    },
-    {
-      "id": "phys_hell_mechanics",
-      "zh": "多步計算・力學",
-      "en": "Multi-step — Mechanics",
-      "framework": "守恆定律",
-      "frameworkEn": "Conservation Laws"
-    },
-    {
-      "id": "phys_hell_elec_heat",
-      "zh": "多步計算・電與熱",
-      "en": "Multi-step — Electricity & Heat",
-      "framework": "電路分析",
-      "frameworkEn": "Circuit Analysis"
-    },
-    {
-      "id": "phys_hell_wave_optics",
-      "zh": "多步計算・波動光學放射",
-      "en": "Multi-step — Waves, Optics & Radioactivity",
-      "framework": "波的關係",
-      "frameworkEn": "Wave Relationships"
-    },
-    {
-      "id": "kinematics",
-      "zh": "運動學",
-      "en": "Kinematics",
-      "framework": "基礎公式",
-      "frameworkEn": "Core Formula"
+      "id": "energy_and_use_of_energy",
+      "zh": "能源與能源的使用",
+      "en": "Energy and Use of Energy",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
       "id": "force_motion",
       "zh": "力與運動",
-      "en": "Force & Motion",
-      "framework": "基礎公式",
-      "frameworkEn": "Core Formula"
+      "en": "Force and Motion",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "pressure_density",
-      "zh": "壓強與密度",
-      "en": "Pressure & Density",
-      "framework": "基礎公式",
-      "frameworkEn": "Core Formula"
+      "id": "heat_gases",
+      "zh": "熱與氣體",
+      "en": "Heat and Gases",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "work_energy",
-      "zh": "功、能與功率",
-      "en": "Work, Energy & Power",
-      "framework": "能量守恆",
-      "frameworkEn": "Energy Conservation"
+      "id": "mechanics",
+      "zh": "Mechanics",
+      "en": "Mechanics",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "medical_physics",
+      "zh": "醫學物理",
+      "en": "Medical Physics",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "radioactivity_nuclear_energy",
+      "zh": "放射性與核能",
+      "en": "Radioactivity and Nuclear Energy",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "wave_motion",
+      "zh": "波動",
+      "en": "Wave Motion",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "chemistry": [
     {
-      "id": "mole",
-      "zh": "摩爾概念",
-      "en": "The Mole Concept",
-      "framework": "定量推理",
-      "frameworkEn": "Quantitative Reasoning"
-    },
-    {
       "id": "acids_bases",
-      "zh": "酸鹼",
-      "en": "Acids & Bases",
-      "framework": "平衡概念",
-      "frameworkEn": "Equilibrium Concepts"
+      "zh": "酸與鹼",
+      "en": "Acids and Bases",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "redox",
-      "zh": "氧化還原",
-      "en": "Redox",
-      "framework": "電子轉移",
-      "frameworkEn": "Electron Transfer"
+      "id": "analytical_chemistry",
+      "zh": "分析化學",
+      "en": "Analytical Chemistry",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "rates_energy",
-      "zh": "反應速率與能量",
-      "en": "Reaction Rates & Energy",
-      "framework": "反應動力",
-      "frameworkEn": "Reaction Dynamics"
+      "id": "chemical_equilibrium",
+      "zh": "化學平衡",
+      "en": "Chemical Equilibrium",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "bonding",
-      "zh": "化學鍵",
-      "en": "Chemical Bonding",
-      "framework": "結構與性質",
-      "frameworkEn": "Structure & Properties"
+      "id": "chemical_reactions_and_energy",
+      "zh": "化學反應與能量",
+      "en": "Chemical Reactions and Energy",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "periodic_table",
-      "zh": "週期表",
-      "en": "The Periodic Table",
-      "framework": "結構與性質",
-      "frameworkEn": "Structure & Properties"
+      "id": "chemistry_of_carbon_compounds",
+      "zh": "碳化合物的化學",
+      "en": "Chemistry of Carbon Compounds",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "organic",
-      "zh": "有機化學",
-      "en": "Organic Chemistry",
-      "framework": "碳化合物",
-      "frameworkEn": "Carbon Compounds"
+      "id": "fossil_fuels_carbon_compounds",
+      "zh": "化石燃料及碳化合物",
+      "en": "Fossil Fuels and Carbon Compounds",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "chem_hell_quant",
-      "zh": "定量計算（高階）",
-      "en": "Quantitative killers",
-      "framework": "定量推理",
-      "frameworkEn": "Quantitative Reasoning"
+      "id": "industrial_chemistry",
+      "zh": "工業化學",
+      "en": "Industrial Chemistry",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "chem_hell_redox_equil",
-      "zh": "氧化還原與平衡",
-      "en": "Redox & equilibrium",
-      "framework": "電子轉移",
-      "frameworkEn": "Electron Transfer"
+      "id": "materials_chemistry",
+      "zh": "材料化學",
+      "en": "Materials Chemistry",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "chem_hell_organic",
-      "zh": "有機化學（高階）",
-      "en": "Organic killers",
-      "framework": "碳化合物",
-      "frameworkEn": "Carbon Compounds"
+      "id": "metals",
+      "zh": "金屬",
+      "en": "Metals",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "formula_mass",
-      "zh": "化學式與式量",
-      "en": "Formulae & Formula Mass",
-      "framework": "公式運算",
-      "frameworkEn": "Formula Calculation"
+      "id": "microscopic_world_1",
+      "zh": "微觀世界 I",
+      "en": "Microscopic World I",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "concentration",
-      "zh": "濃度",
-      "en": "Concentration",
-      "framework": "公式運算",
-      "frameworkEn": "Formula Calculation"
+      "id": "microscopic_world_2",
+      "zh": "微觀世界 II",
+      "en": "Microscopic World II",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "gas_volume",
-      "zh": "氣體體積",
-      "en": "Gas Volume",
-      "framework": "反應分析",
-      "frameworkEn": "Reaction Analysis"
+      "id": "patterns_in_the_chemical_world",
+      "zh": "化學世界的規律",
+      "en": "Patterns in the Chemical World",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "stoichiometry",
-      "zh": "化學計量",
-      "en": "Stoichiometry",
-      "framework": "反應分析",
-      "frameworkEn": "Reaction Analysis"
+      "id": "planet_earth",
+      "zh": "地球",
+      "en": "Planet Earth",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "rate_of_reaction",
+      "zh": "反應速率",
+      "en": "Rate of Reaction",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "redox_reactions_chemical_cells_electrolysis",
+      "zh": "氧化還原反應、化學電池及電解",
+      "en": "Redox Reactions, Chemical Cells and Electrolysis",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "biology": [
     {
-      "id": "cells",
-      "zh": "細胞",
-      "en": "Cells",
-      "framework": "結構與功能",
-      "frameworkEn": "Structure & Function"
+      "id": "applied_ecology",
+      "zh": "應用生態學",
+      "en": "Applied Ecology",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "genetics",
-      "zh": "遺傳",
-      "en": "Genetics",
-      "framework": "遺傳邏輯",
-      "frameworkEn": "Genetic Logic"
+      "id": "biotechnology",
+      "zh": "生物科技",
+      "en": "Biotechnology",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "human_body",
-      "zh": "人體系統",
-      "en": "Human Body Systems",
-      "framework": "系統調節",
-      "frameworkEn": "System Regulation"
+      "id": "cells_and_molecules_of_life",
+      "zh": "細胞與生命分子",
+      "en": "Cells and Molecules of Life",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "coordination",
-      "zh": "神經與協調",
-      "en": "Nervous Coordination",
-      "framework": "系統調節",
-      "frameworkEn": "System Regulation"
+      "id": "genetics_and_evolution",
+      "zh": "遺傳與演化",
+      "en": "Genetics and Evolution",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "enzymes",
-      "zh": "酶",
-      "en": "Enzymes",
-      "framework": "系統調節",
-      "frameworkEn": "System Regulation"
+      "id": "health_and_diseases",
+      "zh": "健康與疾病",
+      "en": "Health and Diseases",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "photosynthesis",
-      "zh": "光合作用",
-      "en": "Photosynthesis",
-      "framework": "能量流動",
-      "frameworkEn": "Energy Flow"
+      "id": "human_physiology_regulation_and_control",
+      "zh": "人體生理：調節與控制",
+      "en": "Human Physiology: Regulation and Control",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "ecology",
-      "zh": "生態",
-      "en": "Ecology",
-      "framework": "能量流動",
-      "frameworkEn": "Energy Flow"
+      "id": "microorganisms_and_humans",
+      "zh": "微生物與人類",
+      "en": "Microorganisms and Humans",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "digestion",
-      "zh": "營養與消化",
-      "en": "Nutrition & Digestion",
-      "framework": "結構與功能",
-      "frameworkEn": "Structure & Function"
-    },
-    {
-      "id": "bio_genetics_logic",
-      "zh": "遺傳推理",
-      "en": "Genetics — reasoning",
-      "framework": "遺傳邏輯",
-      "frameworkEn": "Genetic Logic"
-    },
-    {
-      "id": "bio_physio_chain",
-      "zh": "生理機制・因果鏈",
-      "en": "Physiology — causal chains",
-      "framework": "系統調節",
-      "frameworkEn": "System Regulation"
-    },
-    {
-      "id": "bio_data_ecology",
-      "zh": "數據與生態",
-      "en": "Data & ecology",
-      "framework": "能量流動",
-      "frameworkEn": "Energy Flow"
+      "id": "organisms_and_environment",
+      "zh": "生物體與環境",
+      "en": "Organisms and Environment",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "english": [
     {
-      "id": "grammar",
-      "zh": "Grammar",
-      "en": "Grammar",
-      "framework": "Usage",
-      "frameworkEn": "Usage"
-    },
-    {
-      "id": "tenses",
-      "zh": "Tenses",
-      "en": "Tenses",
-      "framework": "Usage",
-      "frameworkEn": "Usage"
-    },
-    {
-      "id": "vocabulary",
-      "zh": "Vocabulary",
-      "en": "Vocabulary",
-      "framework": "Vocab",
-      "frameworkEn": "Vocab"
-    },
-    {
-      "id": "word_formation",
-      "zh": "Word Formation",
-      "en": "Word Formation",
-      "framework": "Vocab",
-      "frameworkEn": "Vocab"
-    },
-    {
-      "id": "reading",
-      "zh": "Reading Comprehension",
-      "en": "Reading Comprehension",
-      "framework": "Reading",
-      "frameworkEn": "Reading"
-    },
-    {
-      "id": "genre_tone",
-      "zh": "Genre, Tone & Register",
-      "en": "Genre, Tone & Register",
-      "framework": "Writing",
-      "frameworkEn": "Writing"
-    },
-    {
-      "id": "integrated",
-      "zh": "Integrated Skills",
-      "en": "Integrated Skills",
-      "framework": "Writing",
-      "frameworkEn": "Writing"
-    },
-    {
-      "id": "cloze",
-      "zh": "Cloze & Usage",
-      "en": "Cloze & Usage",
-      "framework": "Reading",
-      "frameworkEn": "Reading"
-    },
-    {
-      "id": "paper1_reading",
-      "zh": "DSE Paper 1 Reading",
-      "en": "DSE Paper 1 Reading",
-      "framework": "Reading",
-      "frameworkEn": "Reading"
-    },
-    {
       "id": "p1_inference",
       "zh": "Reading · Inference & Implication",
       "en": "Reading · Inference & Implication",
-      "framework": "Reading",
-      "frameworkEn": "Reading"
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "p1_tone",
-      "zh": "Reading · Tone & Attitude",
-      "en": "Reading · Tone & Attitude",
-      "framework": "Reading",
-      "frameworkEn": "Reading"
+      "id": "p1_reading_parta",
+      "zh": "Reading · Part A",
+      "en": "Reading · Part A",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "p1_vocab_ref",
-      "zh": "Reading · Vocabulary & Reference",
-      "en": "Reading · Vocabulary & Reference",
-      "framework": "Reading",
-      "frameworkEn": "Reading"
+      "id": "p1_reading_partb",
+      "zh": "Reading · Part B1",
+      "en": "Reading · Part B1",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "p2_writing_parta",
+      "zh": "寫作 · Part A 短篇引導寫作",
+      "en": "寫作 · Part A 短篇引導寫作",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "p2_writing_partb",
+      "zh": "寫作 · Part B 長篇開放寫作",
+      "en": "寫作 · Part B 長篇開放寫作",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "chinese": [
     {
-      "id": "fanwen_content",
-      "zh": "指定範文・內容",
-      "en": "Set Texts — Content",
-      "framework": "指定文言範文",
-      "frameworkEn": "Prescribed Classical Texts"
+      "id": "p2_writing_essay",
+      "zh": "寫作 · 命題寫作",
+      "en": "寫作 · 命題寫作",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "fanwen_diction",
-      "zh": "指定範文・字詞",
-      "en": "Set Texts — Diction",
-      "framework": "指定文言範文",
-      "frameworkEn": "Prescribed Classical Texts"
-    },
-    {
-      "id": "fanwen_lines",
-      "zh": "指定範文・名句手法",
-      "en": "Set Texts — Key Lines & Devices",
-      "framework": "指定文言範文",
-      "frameworkEn": "Prescribed Classical Texts"
-    },
-    {
-      "id": "classical",
-      "zh": "課外文言閱讀",
-      "en": "Unseen Classical Chinese",
-      "framework": "文言閱讀",
-      "frameworkEn": "Classical Chinese Reading"
-    },
-    {
-      "id": "comprehension",
-      "zh": "白話閱讀理解",
-      "en": "Modern Chinese Comprehension",
-      "framework": "閱讀理解",
-      "frameworkEn": "Reading Comprehension"
-    },
-    {
-      "id": "rhetoric",
-      "zh": "修辭手法",
-      "en": "Rhetorical Devices",
-      "framework": "語文運用",
-      "frameworkEn": "Language Use"
-    },
-    {
-      "id": "idioms_vocab",
-      "zh": "成語與詞語",
-      "en": "Idioms & Vocabulary",
-      "framework": "語文運用",
-      "frameworkEn": "Language Use"
-    },
-    {
-      "id": "chars_errors",
-      "zh": "字音字形與病句",
-      "en": "Characters, Sounds & Sentence Errors",
-      "framework": "語文運用",
-      "frameworkEn": "Language Use"
-    },
-    {
-      "id": "classical_lexis",
-      "zh": "文言實詞・一詞多義",
-      "en": "Classical Vocabulary — Multiple Meanings",
-      "framework": "文言閱讀",
-      "frameworkEn": "Classical Chinese Reading"
-    },
-    {
-      "id": "paragraph_function",
-      "zh": "段落結構與作用",
-      "en": "Paragraph Structure & Function",
-      "framework": "閱讀理解",
-      "frameworkEn": "Reading Comprehension"
-    },
-    {
-      "id": "argument_essay",
-      "zh": "論說文・思辨立意",
-      "en": "Argumentative Writing — Thesis & Reasoning",
-      "framework": "閱讀理解",
-      "frameworkEn": "Reading Comprehension"
-    },
-    {
-      "id": "narrative_essay",
-      "zh": "命題寫作・記敘抒情",
-      "en": "Set-Topic Writing — Narrative & Reflective",
-      "framework": "寫作能力",
-      "frameworkEn": "Writing"
-    },
-    {
-      "id": "descriptive_essay",
-      "zh": "命題寫作・描寫",
-      "en": "Set-Topic Writing — Descriptive",
-      "framework": "寫作能力",
-      "frameworkEn": "Writing"
-    },
-    {
-      "id": "mixed_essay",
-      "zh": "命題寫作・綜合",
-      "en": "Set-Topic Writing — Mixed Modes",
-      "framework": "寫作能力",
-      "frameworkEn": "Writing"
-    },
-    {
-      "id": "practical_writing",
+      "id": "p2_writing_practical",
       "zh": "實用寫作",
-      "en": "Practical Writing",
-      "framework": "寫作能力",
-      "frameworkEn": "Writing"
+      "en": "實用寫作",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "material_essay",
-      "zh": "材料作文・立意與引申",
-      "en": "Material-based Composition",
-      "framework": "寫作能力",
-      "frameworkEn": "Writing"
+      "id": "reading_classical",
+      "zh": "卷一閱讀能力 · 甲部文言經典",
+      "en": "卷一閱讀能力 · 甲部文言經典",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "classical_moral_infer",
-      "zh": "課外文言・寓意推論",
-      "en": "Unseen Classical — Inferring the Moral",
-      "framework": "文言閱讀",
-      "frameworkEn": "Classical Chinese Reading"
-    },
-    {
-      "id": "classical_passage_read",
-      "zh": "課外文言・篇章精讀",
-      "en": "Unseen Classical — Close Reading",
-      "framework": "文言閱讀",
-      "frameworkEn": "Classical Chinese Reading"
-    },
-    {
-      "id": "classical_compare",
-      "zh": "課外文言・比較閱讀",
-      "en": "Unseen Classical — Comparative Reading",
-      "framework": "文言閱讀",
-      "frameworkEn": "Classical Chinese Reading"
+      "id": "reading_unseen",
+      "zh": "閱讀 · 課外篇章",
+      "en": "閱讀 · 課外篇章",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "bafs": [
     {
-      "id": "business_env",
-      "zh": "商業環境",
+      "id": "basics_of_accounting",
+      "zh": "基礎會計",
+      "en": "Basics of Accounting",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "basics_of_management",
+      "zh": "基礎管理",
+      "en": "Basics of Management",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "basics_of_personal_financial_management",
+      "zh": "基礎個人理財",
+      "en": "Basics of Personal Financial Management",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "business_environment",
+      "zh": "營商環境",
       "en": "Business Environment",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "management",
-      "zh": "管理",
-      "en": "Management",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "cost_accounting",
+      "zh": "成本會計",
+      "en": "Cost Accounting",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "accounting",
-      "zh": "會計",
-      "en": "Accounting",
-      "framework": "計算分析",
-      "frameworkEn": "Quantitative Analysis"
+      "id": "financial_accounting",
+      "zh": "財務會計",
+      "en": "Financial Accounting",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "financial_mgmt",
+      "id": "financial_management",
       "zh": "財務管理",
       "en": "Financial Management",
-      "framework": "計算分析",
-      "frameworkEn": "Quantitative Analysis"
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "personal_finance",
-      "zh": "個人理財",
-      "en": "Personal Finance",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "human_resources_management",
+      "zh": "人力資源管理",
+      "en": "Human Resources Management",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "bafs_ratio_analysis",
-      "zh": "比率分析（高階）",
-      "en": "Ratio analysis",
-      "framework": "計算分析",
-      "frameworkEn": "Quantitative Analysis"
+      "id": "introduction_to_management",
+      "zh": "管理導論",
+      "en": "Introduction to Management",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "bafs_costing_pricing",
-      "zh": "成本・定價・回本",
-      "en": "Costing, pricing & payback",
-      "framework": "計算分析",
-      "frameworkEn": "Quantitative Analysis"
-    },
-    {
-      "id": "bafs_depreciation",
-      "zh": "折舊計算",
-      "en": "Depreciation",
-      "framework": "計算分析",
-      "frameworkEn": "Quantitative Analysis"
-    },
-    {
-      "id": "financial_statements",
-      "zh": "財務報表",
-      "en": "Financial Statements",
-      "framework": "會計",
-      "frameworkEn": "Accounting"
-    },
-    {
-      "id": "ratios",
-      "zh": "財務比率",
-      "en": "Financial Ratios",
-      "framework": "會計",
-      "frameworkEn": "Accounting"
-    },
-    {
-      "id": "depreciation",
-      "zh": "折舊",
-      "en": "Depreciation",
-      "framework": "會計",
-      "frameworkEn": "Accounting"
-    },
-    {
-      "id": "interest",
-      "zh": "利息",
-      "en": "Interest",
-      "framework": "財務",
-      "frameworkEn": "Finance"
-    },
-    {
-      "id": "costing",
-      "zh": "成本與定價",
-      "en": "Costing & Pricing",
-      "framework": "財務",
-      "frameworkEn": "Finance"
+      "id": "marketing_management",
+      "zh": "市場營銷管理",
+      "en": "Marketing Management",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "ict": [
     {
-      "id": "data_representation",
-      "zh": "資料表示與處理",
-      "en": "Data Representation & Processing",
-      "framework": "邏輯推理",
-      "frameworkEn": "Logical Reasoning"
+      "id": "algorithm_and_programming",
+      "zh": "選修 2C 算法與程式編寫",
+      "en": "Elective 2C Algorithm and Programming",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "computer_systems",
-      "zh": "電腦系統與硬件",
-      "en": "Computer Systems & Hardware",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "computational_thinking_and_programming",
+      "zh": "計算思維與程式編寫",
+      "en": "Computational Thinking and Programming",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "networking",
-      "zh": "網絡與互聯網",
-      "en": "Networking & the Internet",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
-    },
-    {
-      "id": "programming",
-      "zh": "程式編寫與算法",
-      "en": "Programming & Algorithms",
-      "framework": "邏輯推理",
-      "frameworkEn": "Logical Reasoning"
+      "id": "computer_system_fundamentals",
+      "zh": "電腦系統基礎",
+      "en": "Computer System Fundamentals",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
       "id": "databases",
-      "zh": "資料庫",
-      "en": "Databases",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "zh": "選修 2A 數據庫",
+      "en": "Elective 2A Databases",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "security_ethics",
-      "zh": "資訊保安與道德",
-      "en": "Security & Ethics",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "information_processing",
+      "zh": "資訊處理",
+      "en": "Information Processing",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "multimedia_web",
-      "zh": "多媒體與網絡技術",
-      "en": "Multimedia & Web",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "internet_and_its_applications",
+      "zh": "互聯網及其應用",
+      "en": "Internet and its Applications",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "ict_data_rep_calc",
-      "zh": "資料表示計算",
-      "en": "Data representation — calculation",
-      "framework": "應用分析",
-      "frameworkEn": "Application"
+      "id": "social_implications",
+      "zh": "資訊及通訊科技對社會的影響",
+      "en": "Social Implications",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "ict_logic_algo",
-      "zh": "邏輯與算法",
-      "en": "Logic & algorithms",
-      "framework": "邏輯推理",
-      "frameworkEn": "Logical Reasoning"
+      "id": "technological_innovations",
+      "zh": "科技創新",
+      "en": "Technological Innovations",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "ict_network_calc",
-      "zh": "網絡計算",
-      "en": "Networking — calculation",
-      "framework": "應用分析",
-      "frameworkEn": "Application"
+      "id": "web_application_development",
+      "zh": "選修 2B 網頁應用開發",
+      "en": "Elective 2B Web Application Development",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "economics": [
     {
-      "id": "basic_concepts",
-      "zh": "基礎概念",
-      "en": "Basic Concepts",
-      "framework": "稀缺與選擇",
-      "frameworkEn": "Scarcity & Choice"
+      "id": "basic_economic_concepts",
+      "zh": "基本經濟概念",
+      "en": "Basic Economic Concepts",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "ppf",
-      "zh": "生產可能線（PPF）",
-      "en": "Production Possibility Frontier",
-      "framework": "稀缺與選擇",
-      "frameworkEn": "Scarcity & Choice"
+      "id": "competition_and_market_structure",
+      "zh": "競爭與市場結構",
+      "en": "Competition and Market Structure",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "demand_supply",
-      "zh": "需求與供應",
-      "en": "Demand & Supply",
-      "framework": "市場機制",
-      "frameworkEn": "Market Mechanism"
+      "id": "efficiency_equity_and_the_role_of_government",
+      "zh": "效率、公平與政府角色",
+      "en": "Efficiency, Equity and the Role of Government",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "elasticity",
-      "zh": "彈性",
-      "en": "Elasticity",
-      "framework": "市場機制",
-      "frameworkEn": "Market Mechanism"
+      "id": "extension_of_trade_theory_economic_growth_and_development",
+      "zh": "貿易理論的延伸、經濟增長與發展",
+      "en": "Extension of Trade Theory, Economic Growth and Development",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "firm_production",
-      "zh": "廠商與生產",
-      "en": "Firms & Production",
-      "framework": "生產理論",
-      "frameworkEn": "Production Theory"
+      "id": "firms_and_production",
+      "zh": "企業與生產",
+      "en": "Firms and Production",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "market_structure",
-      "zh": "市場結構",
-      "en": "Market Structure",
-      "framework": "市場機制",
-      "frameworkEn": "Market Mechanism"
+      "id": "international_trade_and_finance",
+      "zh": "國際貿易與金融",
+      "en": "International Trade and Finance",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "market_failure",
-      "zh": "市場失靈",
-      "en": "Market Failure",
-      "framework": "效率與干預",
-      "frameworkEn": "Efficiency & Intervention"
+      "id": "macroeconomic_problems_and_policies",
+      "zh": "宏觀經濟問題與政策",
+      "en": "Macroeconomic Problems and Policies",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "macroeconomics",
-      "zh": "宏觀經濟",
-      "en": "Macroeconomics",
-      "framework": "市場機制",
-      "frameworkEn": "Market Mechanism"
+      "id": "market_and_price",
+      "zh": "市場與價格",
+      "en": "Market and Price",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "trade",
-      "zh": "國際貿易",
-      "en": "International Trade",
-      "framework": "國際經濟",
-      "frameworkEn": "International Economics"
+      "id": "measurement_of_economic_performance",
+      "zh": "經濟表現量度",
+      "en": "Measurement of Economic Performance",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "econ_micro_calc",
-      "zh": "微觀計算（高階）",
-      "en": "Microeconomics — calculation",
-      "framework": "市場機制",
-      "frameworkEn": "Market Mechanism"
+      "id": "money_and_banking",
+      "zh": "貨幣與銀行",
+      "en": "Money and Banking",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "econ_macro_calc",
-      "zh": "宏觀計算（高階）",
-      "en": "Macroeconomics — calculation",
-      "framework": "宏觀分析",
-      "frameworkEn": "Macro analysis"
+      "id": "monopoly_pricing_anticompetitive_behaviours_competition_policy",
+      "zh": "壟斷定價、反競爭行為與競爭政策",
+      "en": "Monopoly Pricing, Anti-competitive Behaviours and Competition Policy",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "econ_trade_failure",
-      "zh": "貿易與市場失靈",
-      "en": "Trade & market failure",
-      "framework": "國際經濟",
-      "frameworkEn": "International Economics"
-    },
-    {
-      "id": "market",
-      "zh": "市場效率",
-      "en": "Market Efficiency",
-      "framework": "量化分析",
-      "frameworkEn": "Quantitative Analysis"
+      "id": "national_income_determination_and_price_level",
+      "zh": "國民收入決定與物價水平",
+      "en": "National Income Determination and Price Level",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "csd": [
     {
-      "id": "hk_constitution",
-      "zh": "「一國兩制」與憲制秩序",
-      "en": "OCTS & Constitutional Order",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "cs_theme1",
+      "zh": "公民與社會發展 · 主題一「一國兩制」下的香港",
+      "en": "Citizenship and Social Development · Theme 1: Hong Kong under 'One Country, Two Systems'",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "hk_rule_of_law",
-      "zh": "法治、權利與責任",
-      "en": "Rule of Law, Rights & Duties",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "cs_theme2",
+      "zh": "公民與社會發展 · 主題二「改革開放以來的國家」",
+      "en": "Citizenship and Social Development · Theme 2: Our Country since Reform and Opening-up",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "hk_society",
-      "zh": "香港社會與參與",
-      "en": "Hong Kong Society & Participation",
-      "framework": "議題分析",
-      "frameworkEn": "Issue Analysis"
-    },
-    {
-      "id": "china_reform",
-      "zh": "改革開放與國家發展",
-      "en": "Reform & National Development",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
-    },
-    {
-      "id": "china_tech_power",
-      "zh": "科技創新與綜合國力",
-      "en": "Innovation & National Strength",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
-    },
-    {
-      "id": "globalization",
-      "zh": "經濟全球化",
-      "en": "Economic Globalisation",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
-    },
-    {
-      "id": "interdependence",
-      "zh": "互聯相依的世界",
-      "en": "An Interdependent World",
-      "framework": "議題分析",
-      "frameworkEn": "Issue Analysis"
-    },
-    {
-      "id": "sustainability",
-      "zh": "可持續發展與公共衞生",
-      "en": "Sustainability & Public Health",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
-    },
-    {
-      "id": "csd_data_response",
-      "zh": "資料回應・數據詮釋",
-      "en": "Data-response · interpreting data",
-      "framework": "資料回應",
-      "frameworkEn": "Data-response"
-    },
-    {
-      "id": "csd_stakeholder_eval",
-      "zh": "多角度評鑑・持份者權衡",
-      "en": "Multi-perspective · stakeholders",
-      "framework": "多角度評鑑",
-      "frameworkEn": "Evaluation"
-    },
-    {
-      "id": "csd_concept_apply",
-      "zh": "概念應用・當代世界",
-      "en": "Applying concepts · the contemporary world",
-      "framework": "議題分析",
-      "frameworkEn": "Issue analysis"
+      "id": "cs_theme3",
+      "zh": "公民與社會發展 · 主題三「當代世界的互聯依存」",
+      "en": "Citizenship and Social Development · Theme 3: Interconnectedness and Interdependence of the Contemporary World",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "chinese-history": [
     {
-      "id": "preqin_polity",
-      "zh": "先秦政治",
-      "en": "Pre-Qin Statecraft",
-      "framework": "古代史",
-      "frameworkEn": "Ancient History"
+      "id": "compulsory_part_a_ancient_to_mid_19c",
+      "zh": "上古至十九世紀中葉",
+      "en": "上古至十九世紀中葉",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "qinhan_tang",
-      "zh": "秦漢至隋唐制度",
-      "en": "Institutions: Qin–Han to Sui–Tang",
-      "framework": "古代史",
-      "frameworkEn": "Ancient History"
+      "id": "compulsory_part_b_mid_19c_to_late_20c",
+      "zh": "必修乙部：十九世紀中葉至二十世紀末",
+      "en": "必修乙部：十九世紀中葉至二十世紀末",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "song_qing",
-      "zh": "宋元明清",
-      "en": "Song, Yuan, Ming & Qing",
-      "framework": "古代史",
-      "frameworkEn": "Ancient History"
+      "id": "elective_unit1_traditional_culture",
+      "zh": "二十世紀中國傳統文化的發展——承傳與轉變",
+      "en": "二十世紀中國傳統文化的發展——承傳與轉變",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "late_qing",
-      "zh": "晚清變局",
-      "en": "Upheaval in the Late Qing",
-      "framework": "近代史",
-      "frameworkEn": "Modern History"
+      "id": "elective_unit2_region_resources",
+      "zh": "選修單元二：地域與資源運用",
+      "en": "選修單元二：地域與資源運用",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "revolution",
-      "zh": "辛亥革命",
-      "en": "The 1911 Revolution",
-      "framework": "近代史",
-      "frameworkEn": "Modern History"
+      "id": "elective_unit3_intellectuals",
+      "zh": "時代與知識份子",
+      "en": "時代與知識份子",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "republic",
-      "zh": "民國發展",
-      "en": "The Republican Era",
-      "framework": "近代史",
-      "frameworkEn": "Modern History"
+      "id": "elective_unit4_institutions_politics",
+      "zh": "選修單元四：制度與政治演變",
+      "en": "選修單元四：制度與政治演變",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "prc",
-      "zh": "中共建國至改革",
-      "en": "The PRC: Founding to Reform",
-      "framework": "現代史",
-      "frameworkEn": "Contemporary History"
+      "id": "elective_unit5_religion_culture",
+      "zh": "宗教傳播與文化交流",
+      "en": "宗教傳播與文化交流",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "hk_taiwan",
-      "zh": "香港與兩岸",
-      "en": "Hong Kong and Cross-Strait Relations",
-      "framework": "現代史",
-      "frameworkEn": "Contemporary History"
-    },
-    {
-      "id": "chist_ancient_institution",
-      "zh": "古代制度・因果",
-      "en": "Ancient Institutions — Cause & Effect",
-      "framework": "古代史",
-      "frameworkEn": "Ancient History"
-    },
-    {
-      "id": "chist_modern_causation",
-      "zh": "近現代變局・評價",
-      "en": "Modern Upheavals — Evaluation",
-      "framework": "近代史",
-      "frameworkEn": "Modern History"
+      "id": "elective_unit6_women_status",
+      "zh": "女性社會地位——傳統與變遷",
+      "en": "女性社會地位——傳統與變遷",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "history": [
     {
-      "id": "ww1",
-      "zh": "第一次世界大戰",
-      "en": "The First World War",
-      "framework": "因果分析",
-      "frameworkEn": "Causation"
-    },
-    {
-      "id": "ww2",
-      "zh": "第二次世界大戰",
-      "en": "The Second World War",
-      "framework": "因果分析",
-      "frameworkEn": "Causation"
-    },
-    {
-      "id": "cold_war",
-      "zh": "冷戰",
-      "en": "The Cold War",
-      "framework": "因果分析",
-      "frameworkEn": "Causation"
-    },
-    {
-      "id": "dictatorship",
-      "zh": "極權主義興起",
-      "en": "Rise of Dictatorships",
-      "framework": "因果分析",
-      "frameworkEn": "Causation"
-    },
-    {
-      "id": "intl_coop",
-      "zh": "國際合作",
-      "en": "International Cooperation",
-      "framework": "評價影響",
-      "frameworkEn": "Significance & Evaluation"
-    },
-    {
-      "id": "china_mod",
-      "zh": "中國現代化",
-      "en": "Modernisation of China",
-      "framework": "因果分析",
-      "frameworkEn": "Causation"
-    },
-    {
-      "id": "japan_mod",
-      "zh": "日本現代化",
-      "en": "Modernisation of Japan",
-      "framework": "因果分析",
-      "frameworkEn": "Causation"
-    },
-    {
-      "id": "hk_seasia",
-      "zh": "香港與東南亞",
-      "en": "Hong Kong & Southeast Asia",
-      "framework": "評價影響",
-      "frameworkEn": "Significance & Evaluation"
-    },
-    {
-      "id": "hk_mod",
-      "zh": "香港的現代化與蛻變",
-      "en": "Modernisation and Transformation of Hong Kong",
-      "framework": "評價影響",
-      "frameworkEn": "Significance & Evaluation"
-    },
-    {
-      "id": "seasia",
-      "zh": "東南亞：由殖民地到獨立國家",
-      "en": "Southeast Asia: From Colonies to Independent Countries",
-      "framework": "因果分析",
-      "frameworkEn": "Causation"
-    },
-    {
-      "id": "postwar_conflicts",
-      "zh": "戰後衝突與聯合國",
-      "en": "Post-war Conflicts and the United Nations",
-      "framework": "評價影響",
-      "frameworkEn": "Significance & Evaluation"
-    },
-    {
-      "id": "hist_causation",
-      "zh": "因果分析・導火線與根源",
-      "en": "Causation — trigger vs root cause",
-      "framework": "因果分析",
-      "frameworkEn": "Causation"
-    },
-    {
-      "id": "hist_significance",
-      "zh": "影響與意義評價",
-      "en": "Significance & evaluation",
-      "framework": "評價影響",
-      "frameworkEn": "Significance & Evaluation"
-    },
-    {
       "id": "hist_source",
       "zh": "史料判讀",
-      "en": "Source analysis",
-      "framework": "史料判讀",
-      "frameworkEn": "Source Analysis"
+      "en": "Source Interpretation",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "introduction_making_of_modern_world",
+      "zh": "導論：現代世界的形成",
+      "en": "Introduction: The Making of the Modern World",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "major_conflicts_quest_for_peace",
+      "zh": "重大衝突與和平嘗試",
+      "en": "Major Conflicts and the Quest for Peace",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "modernisation_transformation_of_china",
+      "zh": "主題甲：中國的現代化與轉變",
+      "en": "Theme A: Modernisation and Transformation of China",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "modernisation_transformation_of_hong_kong",
+      "zh": "主題甲：香港的現代化與轉變",
+      "en": "Theme A: Modernisation and Transformation of Hong Kong",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "modernisation_transformation_of_japan",
+      "zh": "日本的現代化與轉變",
+      "en": "Modernisation and Transformation of Japan",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "modernisation_transformation_of_southeast_asia",
+      "zh": "主題甲：東南亞的現代化與轉變",
+      "en": "Theme A: Modernisation and Transformation of Southeast Asia",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "quest_for_cooperation_and_prosperity",
+      "zh": "主題乙：追求合作與繁榮",
+      "en": "Theme B: The Quest for Cooperation and Prosperity",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "geography": [
     {
-      "id": "plate_hazards",
-      "zh": "板塊與自然災害",
-      "en": "Plates & Natural Hazards",
-      "framework": "地理過程",
-      "frameworkEn": "Geographical Processes"
+      "id": "building_a_sustainable_city",
+      "zh": "建設可持續城市——環境保育與城市發展是否互不相容？",
+      "en": "Building a Sustainable City — Are environmental conservation and urban development mutually exclusive?",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "rivers_coasts",
-      "zh": "河流與海岸環境",
-      "en": "River & Coastal Environments",
-      "framework": "地理過程",
-      "frameworkEn": "Geographical Processes"
-    },
-    {
-      "id": "weather_climate",
-      "zh": "天氣與氣候",
-      "en": "Weather & Climate",
-      "framework": "地理過程",
-      "frameworkEn": "Geographical Processes"
-    },
-    {
-      "id": "urban",
-      "zh": "城市發展",
-      "en": "Urban Development",
-      "framework": "地理過程",
-      "frameworkEn": "Geographical Processes"
-    },
-    {
-      "id": "industry",
-      "zh": "工業區位",
-      "en": "Industrial Location",
-      "framework": "成因分析",
-      "frameworkEn": "Causal Analysis"
-    },
-    {
-      "id": "food",
-      "zh": "糧食與飢荒",
-      "en": "Food & Famine",
-      "framework": "成因分析",
-      "frameworkEn": "Causal Analysis"
-    },
-    {
-      "id": "rainforest",
-      "zh": "熱帶雨林",
-      "en": "Tropical Rainforest",
-      "framework": "地理過程",
-      "frameworkEn": "Geographical Processes"
+      "id": "changing_industrial_location",
+      "zh": "工業區位的轉變——如何及為何隨空間與時間改變",
+      "en": "Changing Industrial Location — How and why does it change over space and time?",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
       "id": "climate_change",
-      "zh": "氣候變化與環境管理",
-      "en": "Climate Change & Management",
-      "framework": "管理與評鑑",
-      "frameworkEn": "Management & Evaluation"
+      "zh": "氣候變化——長期波動還是不可逆轉的趨勢？",
+      "en": "Climate Change — Long-term fluctuation or irreversible trend?",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "geo_process_chain",
-      "zh": "地理過程・因果鏈",
-      "en": "Geographical process chains",
-      "framework": "地理過程",
-      "frameworkEn": "Geographical Processes"
+      "id": "combating_famine",
+      "zh": "對抗饑荒——科技是否解決糧食短缺的萬靈丹？",
+      "en": "Combating Famine — Is technology a panacea for food shortage?",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "geo_data_manage",
-      "zh": "數據與環境管理",
-      "en": "Data & environmental management",
-      "framework": "成因分析",
-      "frameworkEn": "Causal Analysis"
+      "id": "disappearing_green_canopy",
+      "zh": "消失中的綠色樹冠——雨林地區大規模砍伐的代價應由誰承擔？",
+      "en": "Disappearing Green Canopy — Who should pay for the massive deforestation in rainforest regions?",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "dynamic_earth",
+      "zh": "動態的地球：香港的形成",
+      "en": "Dynamic Earth — The building of Hong Kong",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "managing_river_and_coastal_environments",
+      "zh": "管理河流與海岸環境——持續的挑戰",
+      "en": "Managing River and Coastal Environments — A continuing challenge",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "opportunities_and_risks",
+      "zh": "機會與風險——居於災害易發地區是否理性？",
+      "en": "Opportunities and Risks — Is it rational to live in hazard-prone areas?",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "regional_study_of_zhujiang_delta",
+      "zh": "珠江三角洲區域研習",
+      "en": "Regional Study of Zhujiang (Pearl River) Delta",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "transport_development_planning_management",
+      "zh": "運輸發展、規劃與管理",
+      "en": "Transport Development, Planning and Management",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "weather_and_climate",
+      "zh": "天氣與氣候",
+      "en": "Weather and Climate",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "chinese-literature": [
     {
-      "id": "pre_qin_han",
-      "zh": "先秦兩漢文學",
-      "en": "Pre-Qin and Han Literature",
-      "framework": "古典文學",
-      "frameworkEn": "Classical Literature"
+      "id": "paper1_creative_writing",
+      "zh": "卷一文學創作",
+      "en": "卷一文學創作",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "tang_poetry",
-      "zh": "唐詩",
-      "en": "Tang Poetry",
-      "framework": "詩詞曲",
-      "frameworkEn": "Poetry, Ci and Qu"
+      "id": "set_work_cuo_wu",
+      "zh": "指定作品《錯誤》",
+      "en": "指定作品《錯誤》",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "song_ci",
-      "zh": "宋詞",
-      "en": "Song Ci Lyrics",
-      "framework": "詩詞曲",
-      "frameworkEn": "Poetry, Ci and Qu"
+      "id": "set_work_deng_gao",
+      "zh": "指定作品《登高》",
+      "en": "指定作品《登高》",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "yuan_drama",
-      "zh": "元曲戲劇",
-      "en": "Yuan Qu and Drama",
-      "framework": "古典文學",
-      "frameworkEn": "Classical Literature"
+      "id": "set_work_duan_ge_xing",
+      "zh": "指定作品《短歌行》",
+      "en": "指定作品《短歌行》",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "ming_qing",
-      "zh": "明清小說",
-      "en": "Ming and Qing Fiction",
-      "framework": "古典文學",
-      "frameworkEn": "Classical Literature"
+      "id": "set_work_fa_chang",
+      "zh": "指定作品《法場》",
+      "en": "指定作品《法場》",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "genres",
-      "zh": "文學體裁",
-      "en": "Literary Genres",
-      "framework": "文學鑑賞",
-      "frameworkEn": "Literary Appreciation"
+      "id": "set_work_guiqulai_ci",
+      "zh": "指定作品《歸去來辭（並序）》",
+      "en": "指定作品《歸去來辭（並序）》",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "techniques",
-      "zh": "寫作手法",
-      "en": "Writing Techniques",
-      "framework": "文學鑑賞",
-      "frameworkEn": "Literary Appreciation"
+      "id": "set_work_hongmen_hui",
+      "zh": "指定作品《史記・鴻門會》",
+      "en": "指定作品《史記・鴻門會》",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "appreciation",
-      "zh": "文學鑑賞",
-      "en": "Literary Appreciation",
-      "framework": "文學鑑賞",
-      "frameworkEn": "Literary Appreciation"
+      "id": "set_work_jiang_jin_jiu",
+      "zh": "指定作品《將進酒》",
+      "en": "指定作品《將進酒》",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "clit_poetry_appreciation",
-      "zh": "詩詞鑑賞・手法與意境",
-      "en": "Poetry Appreciation — Devices & Imagery",
-      "framework": "詩詞曲",
-      "frameworkEn": "Poetry, Ci and Qu"
+      "id": "set_work_jianjia",
+      "zh": "指定作品《秦風・蒹葭》",
+      "en": "指定作品《秦風・蒹葭》",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "clit_craft_compare",
-      "zh": "風格比較・婉約與豪放",
-      "en": "Comparing Styles — Wanyue and Haofang",
-      "framework": "文學鑑賞",
-      "frameworkEn": "Literary Appreciation"
+      "id": "set_work_jie_wai_sun_jia_mu",
+      "zh": "指定作品《接外孫賈母惜孤女》",
+      "en": "指定作品《接外孫賈母惜孤女》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_jin_xue_jie",
+      "zh": "指定作品《進學解》（2027考期）",
+      "en": "指定作品《進學解》（2027考期）",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_nan_xiang_zi",
+      "zh": "指定作品《南鄉子（何處望神州）》",
+      "en": "指定作品《南鄉子（何處望神州）》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_paoding_jieniu",
+      "zh": "指定作品《莊子・庖丁解牛》",
+      "en": "指定作品《莊子・庖丁解牛》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_qi_tian_le",
+      "zh": "指定作品《齊天樂（綠蕪凋盡臺城路）》",
+      "en": "指定作品《齊天樂（綠蕪凋盡臺城路）》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_qian_chibi_fu",
+      "zh": "指定作品《前赤壁賦》",
+      "en": "指定作品《前赤壁賦》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_qihuan_jinwen",
+      "zh": "指定作品《孟子・齊桓晉文之事章》（節選）",
+      "en": "指定作品《孟子・齊桓晉文之事章》（節選）",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_que_lian",
+      "zh": "指定作品《卻奩》（2027考期）",
+      "en": "指定作品《卻奩》（2027考期）",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_ri_chu",
+      "zh": "指定作品《日出》",
+      "en": "指定作品《日出》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_shejiang",
+      "zh": "指定作品《九章・涉江》",
+      "en": "指定作品《九章・涉江》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_shu",
+      "zh": "指定作品《書》",
+      "en": "指定作品《書》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_si_shui",
+      "zh": "指定作品《死水》",
+      "en": "指定作品《死水》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_suqin_yuezong",
+      "zh": "指定作品《戰國策・蘇秦約縱》",
+      "en": "指定作品《戰國策・蘇秦約縱》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_wan",
+      "zh": "指定作品《碗》",
+      "en": "指定作品《碗》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_wo_de_si_ge_jia_xiang_di",
+      "zh": "指定作品《我的四個假想敵》",
+      "en": "指定作品《我的四個假想敵》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_xi_hu_qi_yue_ban",
+      "zh": "指定作品《西湖七月半》（2027考期）",
+      "en": "指定作品《西湖七月半》（2027考期）",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_yao",
+      "zh": "指定作品《藥》",
+      "en": "指定作品《藥》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_ye_xing_chuan_qiu_si",
+      "zh": "指定作品《雙調・夜行船 秋思》",
+      "en": "指定作品《雙調・夜行船 秋思》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_zhan_cheng_nan",
+      "zh": "指定作品《戰城南》",
+      "en": "指定作品《戰城南》",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_work_zuiweng_ting_ji",
+      "zh": "指定作品《醉翁亭記》",
+      "en": "指定作品《醉翁亭記》",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "english-literature": [
     {
-      "id": "poetry",
-      "zh": "Poetry",
-      "en": "Poetry",
-      "framework": "Genre & Form",
-      "frameworkEn": "Genre & Form"
+      "id": "genres_films",
+      "zh": "文類 · 電影",
+      "en": "文類 · 電影",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "drama",
-      "zh": "Drama",
-      "en": "Drama",
-      "framework": "Genre & Form",
-      "frameworkEn": "Genre & Form"
+      "id": "genres_novels",
+      "zh": "文類 · 小說",
+      "en": "文類 · 小說",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "prose_fiction",
-      "zh": "Prose Fiction",
-      "en": "Prose Fiction",
-      "framework": "Genre & Form",
-      "frameworkEn": "Genre & Form"
+      "id": "genres_plays",
+      "zh": "文類 · 劇作",
+      "en": "文類 · 劇作",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "devices",
-      "zh": "Literary Devices",
-      "en": "Literary Devices",
-      "framework": "Craft",
-      "frameworkEn": "Craft"
+      "id": "genres_poetry",
+      "zh": "文類 · 詩歌",
+      "en": "文類 · 詩歌",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "characterisation",
-      "zh": "Characterisation",
-      "en": "Characterisation",
-      "framework": "Analysis",
-      "frameworkEn": "Analysis"
+      "id": "genres_short_stories",
+      "zh": "文類 · 短篇小說",
+      "en": "文類 · 短篇小說",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "themes",
-      "zh": "Themes",
-      "en": "Themes",
-      "framework": "Analysis",
-      "frameworkEn": "Analysis"
+      "id": "set_texts_films_chinatown",
+      "zh": "set_texts_films_chinatown",
+      "en": "set_texts_films_chinatown",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "shakespeare",
-      "zh": "Shakespeare",
-      "en": "Shakespeare",
-      "framework": "Analysis",
-      "frameworkEn": "Analysis"
+      "id": "set_texts_films_life_of_pi",
+      "zh": "set_texts_films_life_of_pi",
+      "en": "set_texts_films_life_of_pi",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "criticism",
-      "zh": "Criticism",
-      "en": "Criticism",
-      "framework": "Analysis",
-      "frameworkEn": "Analysis"
+      "id": "set_texts_films_the_painted_veil",
+      "zh": "set_texts_films_the_painted_veil",
+      "en": "set_texts_films_the_painted_veil",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "elit_device_effect",
-      "zh": "Device & effect",
-      "en": "Device & effect",
-      "framework": "Craft",
-      "frameworkEn": "Craft"
+      "id": "set_texts_films_the_remains_of_the_day",
+      "zh": "set_texts_films_the_remains_of_the_day",
+      "en": "set_texts_films_the_remains_of_the_day",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "elit_theme_irony",
-      "zh": "Theme & irony",
-      "en": "Theme & irony",
-      "framework": "Analysis",
-      "frameworkEn": "Analysis"
+      "id": "set_texts_films_vertigo",
+      "zh": "set_texts_films_vertigo",
+      "en": "set_texts_films_vertigo",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_novels_brodie",
+      "zh": "指定文本 · 小說 · The Prime of Miss Jean Brodie",
+      "en": "指定文本 · 小說 · The Prime of Miss Jean Brodie",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_novels_rebecca",
+      "zh": "指定文本 · 小說 · Rebecca",
+      "en": "指定文本 · 小說 · Rebecca",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_plays_merchant_of_venice",
+      "zh": "指定文本 · 戲劇 · The Merchant of Venice",
+      "en": "指定文本 · 戲劇 · The Merchant of Venice",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_plays_top_girls",
+      "zh": "指定文本 · 戲劇 · Top Girls",
+      "en": "指定文本 · 戲劇 · Top Girls",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_buffalo_bills",
+      "zh": "set_texts_poetry_buffalo_bills",
+      "en": "set_texts_poetry_buffalo_bills",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_crow_and_the_birds",
+      "zh": "set_texts_poetry_crow_and_the_birds",
+      "en": "set_texts_poetry_crow_and_the_birds",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_full_moon_and_little_frieda",
+      "zh": "set_texts_poetry_full_moon_and_little_frieda",
+      "en": "set_texts_poetry_full_moon_and_little_frieda",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_head_of_english",
+      "zh": "set_texts_poetry_head_of_english",
+      "en": "set_texts_poetry_head_of_english",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_in_mrs_tilschers_class",
+      "zh": "set_texts_poetry_in_mrs_tilschers_class",
+      "en": "set_texts_poetry_in_mrs_tilschers_class",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_it_doesnt_matter",
+      "zh": "set_texts_poetry_it_doesnt_matter",
+      "en": "set_texts_poetry_it_doesnt_matter",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_like_rain_it_sounded_till_it_curved",
+      "zh": "set_texts_poetry_like_rain_it_sounded_till_it_curved",
+      "en": "set_texts_poetry_like_rain_it_sounded_till_it_curved",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_maggie_and_milly_and_molly_and_may",
+      "zh": "set_texts_poetry_maggie_and_milly_and_molly_and_may",
+      "en": "set_texts_poetry_maggie_and_milly_and_molly_and_may",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_nobody_loses_all_the_time",
+      "zh": "set_texts_poetry_nobody_loses_all_the_time",
+      "en": "set_texts_poetry_nobody_loses_all_the_time",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_number_106",
+      "zh": "set_texts_poetry_number_106",
+      "en": "set_texts_poetry_number_106",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_recognition",
+      "zh": "set_texts_poetry_recognition",
+      "en": "set_texts_poetry_recognition",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_speech_balloon",
+      "zh": "set_texts_poetry_speech_balloon",
+      "en": "set_texts_poetry_speech_balloon",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_there_came_a_wind_like_a_bugle",
+      "zh": "set_texts_poetry_there_came_a_wind_like_a_bugle",
+      "en": "set_texts_poetry_there_came_a_wind_like_a_bugle",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_theres_a_certain_slant_of_light",
+      "zh": "set_texts_poetry_theres_a_certain_slant_of_light",
+      "en": "set_texts_poetry_theres_a_certain_slant_of_light",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_poetry_thrushes",
+      "zh": "set_texts_poetry_thrushes",
+      "en": "set_texts_poetry_thrushes",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_short_stories_a_family_supper",
+      "zh": "set_texts_short_stories_a_family_supper",
+      "en": "set_texts_short_stories_a_family_supper",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_short_stories_i_can_speak",
+      "zh": "set_texts_short_stories_i_can_speak",
+      "en": "set_texts_short_stories_i_can_speak",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_short_stories_parsons_pleasure",
+      "zh": "指定文本 · 短篇小說 · Parson's Pleasure",
+      "en": "指定文本 · 短篇小說 · Parson's Pleasure",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_short_stories_sweetness",
+      "zh": "set_texts_short_stories_sweetness",
+      "en": "set_texts_short_stories_sweetness",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_short_stories_thank_you_mam",
+      "zh": "set_texts_short_stories_thank_you_mam",
+      "en": "set_texts_short_stories_thank_you_mam",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_short_stories_the_daemon_lover",
+      "zh": "指定文本 · 短篇小說 · The Daemon Lover",
+      "en": "指定文本 · 短篇小說 · The Daemon Lover",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_short_stories_the_paper_menagerie",
+      "zh": "指定文本 · 短篇小說 · The Paper Menagerie",
+      "en": "指定文本 · 短篇小說 · The Paper Menagerie",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "set_texts_short_stories_the_story_of_an_hour",
+      "zh": "指定文本 · 短篇小說 · The Story of an Hour",
+      "en": "指定文本 · 短篇小說 · The Story of an Hour",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "strands_appreciation_and_response",
+      "zh": "strands_appreciation_and_response",
+      "en": "strands_appreciation_and_response",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "strands_knowledge_of_literary_forms_and_conventions",
+      "zh": "strands_knowledge_of_literary_forms_and_conventions",
+      "en": "strands_knowledge_of_literary_forms_and_conventions",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "strands_language_enhancement",
+      "zh": "strands_language_enhancement",
+      "en": "strands_language_enhancement",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "teaching_units_drama",
+      "zh": "teaching_units_drama",
+      "en": "teaching_units_drama",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "teaching_units_film",
+      "zh": "teaching_units_film",
+      "en": "teaching_units_film",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "teaching_units_literary_appreciation",
+      "zh": "teaching_units_literary_appreciation",
+      "en": "teaching_units_literary_appreciation",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "teaching_units_poetry",
+      "zh": "teaching_units_poetry",
+      "en": "teaching_units_poetry",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "teaching_units_prose_fiction",
+      "zh": "teaching_units_prose_fiction",
+      "en": "teaching_units_prose_fiction",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "teaching_units_schools_of_literary_criticism",
+      "zh": "teaching_units_schools_of_literary_criticism",
+      "en": "teaching_units_schools_of_literary_criticism",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "ethics-religious": [
     {
-      "id": "ethical_theories",
+      "id": "buddhism_doctrine",
+      "zh": "佛教教義",
+      "en": "Basic Buddhist Doctrines",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "buddhism_history",
+      "zh": "佛教歷史",
+      "en": "History of Buddhism",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "buddhism_practice",
+      "zh": "佛法實踐",
+      "en": "Buddhist Practices",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "christianity_continuation",
+      "zh": "選修部分一宗教傳統模組二基督宗教單元三：耶穌職事的延續",
+      "en": "Elective Part I Religious Traditions Module 2 Christianity Unit 3: The Continuation of Jesus' Ministry",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "christianity_doctrine",
+      "zh": "選修部分一宗教傳統模組二基督宗教單元二：基督宗教起源——耶穌基督",
+      "en": "Elective Part I Religious Traditions Module 2 Christianity Unit 2: The Origin of Christianity - Jesus Christ",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "christianity_history_development",
+      "zh": "選修部分一宗教傳統模組二基督宗教單元一：背景",
+      "en": "Elective Part I Religious Traditions Module 2 Christianity Unit 1: Background",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "normative_ethics",
       "zh": "規範倫理學",
       "en": "Normative Ethics",
-      "framework": "規範倫理",
-      "frameworkEn": "Normative Ethics"
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "applied_ethics",
-      "zh": "應用倫理",
-      "en": "Applied Ethics",
-      "framework": "應用倫理",
-      "frameworkEn": "Applied Ethics"
+      "id": "personal_social_bioethics",
+      "zh": "個人及社會問題單元四：生命倫理",
+      "en": "Personal and Social Issues Unit 4: Bioethics",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "moral_concepts",
-      "zh": "道德概念",
-      "en": "Moral Concepts",
-      "framework": "道德反思",
-      "frameworkEn": "Moral Reflection"
+      "id": "personal_social_business_economic_ethics",
+      "zh": "個人及社會問題單元六：商業及經濟倫理",
+      "en": "Personal and Social Issues Unit 6: Business and Economic Ethics",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "christianity",
-      "zh": "基督宗教",
-      "en": "Christianity",
-      "framework": "宗教傳統",
-      "frameworkEn": "Religious Tradition"
+      "id": "personal_social_environmental_ethics",
+      "zh": "個人及社會問題單元五：環境倫理",
+      "en": "Personal and Social Issues Unit 5: Environmental Ethics",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "buddhism",
-      "zh": "佛教",
-      "en": "Buddhism",
-      "framework": "宗教傳統",
-      "frameworkEn": "Religious Tradition"
+      "id": "personal_social_human_rights",
+      "zh": "個人及社會問題單元一：人權",
+      "en": "Personal and Social Issues Unit 1: Human Rights",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "religion_ethics",
-      "zh": "宗教倫理",
-      "en": "Religious Ethics",
-      "framework": "宗教傳統",
-      "frameworkEn": "Religious Tradition"
+      "id": "personal_social_life_and_death",
+      "zh": "個人及社會問題單元二：生與死",
+      "en": "Personal and Social Issues Unit 2: Life and Death",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "eth_theory_apply",
-      "zh": "規範倫理・理論應用",
-      "en": "Normative theory — application",
-      "framework": "規範倫理",
-      "frameworkEn": "Normative Ethics"
+      "id": "personal_social_media_ethics",
+      "zh": "個人及社會問題單元七：傳媒倫理",
+      "en": "Personal and Social Issues Unit 7: Media Ethics",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "eth_meta_reason",
-      "zh": "道德推理・後設反思",
-      "en": "Moral reasoning — reflection",
-      "framework": "道德反思",
-      "frameworkEn": "Moral Reflection"
+      "id": "personal_social_sex_partnership_family",
+      "zh": "個人及社會問題單元三：性・伴侶與家庭",
+      "en": "Personal and Social Issues Unit 3: Sex, Companionship and Family",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "ths": [
     {
-      "id": "intro",
-      "zh": "旅遊與款待業概論",
-      "en": "Intro to Tourism & Hospitality",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "customer_relations_and_services",
+      "zh": "客務關係及服務",
+      "en": "Customer Relations and Services",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "service",
-      "zh": "優質顧客服務",
-      "en": "Quality Customer Service",
-      "framework": "服務技巧",
-      "frameworkEn": "Service Skills"
+      "id": "destination_geography",
+      "zh": "地理名勝",
+      "en": "Destination Geography",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "destinations",
-      "zh": "旅遊目的地",
-      "en": "Destinations",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "hospitality_marketing",
+      "zh": "款待業市場學",
+      "en": "Hospitality Marketing",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "accommodation",
-      "zh": "住宿營運",
-      "en": "Accommodation Operations",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "introduction_to_hospitality",
+      "zh": "款待導論",
+      "en": "Introduction to Hospitality",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "food_beverage",
-      "zh": "餐飲服務",
-      "en": "Food & Beverage",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "introduction_to_tourism",
+      "zh": "旅遊業導論",
+      "en": "Introduction to Tourism",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "travel_trade",
-      "zh": "旅行社與會展",
-      "en": "Travel Trade & MICE",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "mice",
+      "zh": "會議、獎勵、商務、展覽",
+      "en": "Meetings, Incentives, Conferences and Exhibitions (MICE)",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "sustainable",
-      "zh": "可持續旅遊",
-      "en": "Sustainable Tourism",
-      "framework": "分析評鑑",
-      "frameworkEn": "Analysis"
+      "id": "theme_parks_and_attractions",
+      "zh": "主題公園及景點",
+      "en": "Theme Parks and Attractions",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "impacts",
-      "zh": "旅遊影響",
-      "en": "Impacts of Tourism",
-      "framework": "分析評鑑",
-      "frameworkEn": "Analysis"
-    },
-    {
-      "id": "ths_hotel_metrics",
-      "zh": "酒店營運計算",
-      "en": "Hotel operations — metrics",
-      "framework": "分析評鑑",
-      "frameworkEn": "Analysis"
-    },
-    {
-      "id": "ths_concept_analysis",
-      "zh": "概念分析・服務與可持續",
-      "en": "Concepts — service & sustainability",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "trends_and_issues",
+      "zh": "趨勢及議題",
+      "en": "Trends and Issues",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "health-management": [
     {
-      "id": "health_concept",
-      "zh": "健康概念",
-      "en": "Concepts of Health",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "community_and_social_care_services_extension",
+      "zh": "社群與社會關懷服務延伸學習",
+      "en": "Extended Study on Community and Social Care Services",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "lifespan",
-      "zh": "人生發展",
-      "en": "Human Development",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "current_issues_of_health_and_social_care",
+      "zh": "健康與社會關懷時事議題",
+      "en": "Current Issues of Health and Social Care",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "care_systems",
-      "zh": "醫療與社會照顧系統",
-      "en": "Health & Social Care Systems",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "health_promotion_care_in_action",
+      "zh": "身體力行：健康推廣、保健與社會關懷",
+      "en": "Health Promotion and Maintenance and Social Care in Action",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "health_promotion",
-      "zh": "促進健康",
-      "en": "Health Promotion",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "health_promotion_health_maintenance_services_extension",
+      "zh": "健康推廣與健康護理／保健服務延伸學習",
+      "en": "Extended Study on Health Promotion and Health Maintenance Services",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "community_care",
-      "zh": "社區照顧",
-      "en": "Community Care",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "local_global_health_social_care_contexts",
+      "zh": "本地與全球的健康與社會關懷情境",
+      "en": "Local and global contexts of health and social care",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "public_health",
-      "zh": "公共衞生與疾病預防",
-      "en": "Public Health & Prevention",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "personal_development_lifespan",
+      "zh": "人生不同階段的個人發展、社會關懷及健康",
+      "en": "Personal development, social care and health at different stages of life",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "care_ethics",
-      "zh": "照顧倫理",
-      "en": "Ethics in Care",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "promoting_maintaining_community_health_social_care",
+      "zh": "推廣及維持社區內的健康與社會關懷",
+      "en": "Promoting and maintaining health and social care in the community",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "care_skills",
-      "zh": "照顧技巧",
-      "en": "Care Skills",
-      "framework": "應用判斷",
-      "frameworkEn": "Application"
-    },
-    {
-      "id": "hm_holistic_concept",
-      "zh": "整全健康・概念應用",
-      "en": "Holistic health — application",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
-    },
-    {
-      "id": "hm_prevention_levels",
-      "zh": "三級預防分類",
-      "en": "Levels of prevention",
-      "framework": "應用判斷",
-      "frameworkEn": "Application"
-    },
-    {
-      "id": "hm_care_ethics_determinants",
-      "zh": "照顧倫理與健康決定因素",
-      "en": "Care ethics & determinants",
-      "framework": "分析評鑑",
-      "frameworkEn": "Analysis"
+      "id": "responding_to_health_social_care_needs",
+      "zh": "回應健康與社會關懷範疇的需要",
+      "en": "Responding to needs in health and social care",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "design-tech": [
     {
-      "id": "design_process",
-      "zh": "設計過程",
-      "en": "Design Process",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "automation",
+      "zh": "自動化",
+      "en": "Automation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "design_elements",
-      "zh": "設計元素與原則",
-      "en": "Elements & Principles",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "creative_digital_media",
+      "zh": "創意數碼媒體",
+      "en": "Creative Digital Media",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "materials",
-      "zh": "材料與特性",
-      "en": "Materials & Properties",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "design_and_innovation",
+      "zh": "設計與創新",
+      "en": "Design and Innovation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "structures_mech",
-      "zh": "結構與機械",
-      "en": "Structures & Mechanisms",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "design_implementation_and_material_processing",
+      "zh": "設計實踐及材料處理",
+      "en": "Design Implementation and Material Processing",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "manufacturing",
-      "zh": "生產工序",
-      "en": "Manufacturing Processes",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "electronics",
+      "zh": "電子學",
+      "en": "Electronics",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "cad_cam",
-      "zh": "電腦輔助設計與製造",
-      "en": "CAD/CAM & Technology",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "technological_principles",
+      "zh": "科技原理",
+      "en": "Technological Principles",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "ergonomics",
-      "zh": "人體工學",
-      "en": "Ergonomics & Human Factors",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "value_and_impact",
+      "zh": "價值與影響",
+      "en": "Value and Impact",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "sustainability",
-      "zh": "可持續設計",
-      "en": "Sustainable Design",
-      "framework": "分析評鑑",
-      "frameworkEn": "Analysis"
-    },
-    {
-      "id": "dat_mechanisms_calc",
-      "zh": "結構與機械・計算",
-      "en": "Structures & mechanisms — calculation",
-      "framework": "應用判斷",
-      "frameworkEn": "Application"
-    },
-    {
-      "id": "dat_materials_reason",
-      "zh": "材料與結構・推理",
-      "en": "Materials & structures — reasoning",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "visualisation_and_cad_modelling",
+      "zh": "視覺化及CAD建模",
+      "en": "Visualisation and CAD Modelling",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "visual-arts": [
     {
-      "id": "art_appreciation",
-      "zh": "藝術評賞",
-      "en": "Art Appreciation",
-      "framework": "描述分析",
-      "frameworkEn": "Describe & Analyse"
+      "id": "ceramics_appreciation",
+      "zh": "陶藝評賞",
+      "en": "Ceramics Appreciation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "elements_principles",
-      "zh": "藝術元素與原則",
-      "en": "Elements & Principles",
-      "framework": "概念知識",
-      "frameworkEn": "Concepts"
+      "id": "digital_art_appreciation",
+      "zh": "數碼藝術評賞",
+      "en": "Digital Art Appreciation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "western_art",
-      "zh": "西方藝術",
-      "en": "Western Art",
-      "framework": "概念知識",
-      "frameworkEn": "Concepts"
+      "id": "painting_appreciation",
+      "zh": "繪畫評賞",
+      "en": "Painting Appreciation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "chinese_art",
-      "zh": "中國藝術",
-      "en": "Chinese Art",
-      "framework": "概念知識",
-      "frameworkEn": "Concepts"
+      "id": "photography_appreciation",
+      "zh": "攝影評賞",
+      "en": "Photography Appreciation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "media_techniques",
-      "zh": "媒材與技法",
-      "en": "Media & Techniques",
-      "framework": "概念知識",
-      "frameworkEn": "Concepts"
+      "id": "principles_of_organisation",
+      "zh": "組織原理",
+      "en": "Principles of Organisation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "modern_contemporary",
-      "zh": "現代與當代藝術",
-      "en": "Modern & Contemporary",
-      "framework": "詮釋判斷",
-      "frameworkEn": "Interpret & Judge"
+      "id": "printmaking_appreciation",
+      "zh": "版畫評賞",
+      "en": "Printmaking Appreciation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "visual_design",
-      "zh": "視覺設計",
-      "en": "Visual Design",
-      "framework": "概念知識",
-      "frameworkEn": "Concepts"
+      "id": "sculpture_appreciation",
+      "zh": "雕塑評賞",
+      "en": "Sculpture Appreciation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "art_context",
-      "zh": "藝術與文化",
-      "en": "Art, Culture & Society",
-      "framework": "詮釋判斷",
-      "frameworkEn": "Interpret & Judge"
-    },
-    {
-      "id": "va_formal_analysis",
-      "zh": "形式分析・元素與原則",
-      "en": "Formal analysis — elements & principles",
-      "framework": "描述分析",
-      "frameworkEn": "Describe & Analyse"
-    },
-    {
-      "id": "va_history_context",
-      "zh": "藝術史・技法與風格",
-      "en": "Art history — technique & style",
-      "framework": "詮釋判斷",
-      "frameworkEn": "Interpret & Judge"
+      "id": "visual_elements",
+      "zh": "視覺元素",
+      "en": "Visual Elements",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "music": [
@@ -1982,146 +2085,167 @@ export const TOPIC_LABELS: Record<string, TopicLabel[]> = {
   ],
   "pe": [
     {
-      "id": "anatomy",
-      "zh": "解剖學",
-      "en": "Anatomy",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "fitness_nutrition",
+      "zh": "體適能和營養",
+      "en": "Fitness and Nutrition",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "physiology",
-      "zh": "運動生理學",
-      "en": "Exercise Physiology",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "history_development",
+      "zh": "體育、運動、康樂、消閒與豐盛人生：歷史和發展",
+      "en": "Physical Education, Sport, Recreation, Leisure and a Flourishing Life: History and Development",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "biomechanics",
-      "zh": "生物力學",
-      "en": "Biomechanics",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "human_body",
+      "zh": "人體",
+      "en": "Human Body",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "fitness_training",
-      "zh": "體適能與訓練",
-      "en": "Fitness & Training",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "movement_analysis",
+      "zh": "動作分析",
+      "en": "Movement Analysis",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "nutrition_health",
-      "zh": "營養與健康",
-      "en": "Nutrition & Health",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "psychological_skills",
+      "zh": "體育、運動及康樂相關心理技能",
+      "en": "Psychological Skills for PE, Sport and Recreation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "injuries",
-      "zh": "運動創傷",
-      "en": "Sports Injuries",
-      "framework": "應用分析",
-      "frameworkEn": "Application"
+      "id": "social_aspects",
+      "zh": "體育、運動及康樂的社會影響",
+      "en": "Social Aspects of PE, Sport and Recreation",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "psychology",
-      "zh": "運動心理學",
-      "en": "Sport Psychology",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "sport_recreation_management",
+      "zh": "運動和康樂活動管理",
+      "en": "Sport and Recreation Management",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "sport_society",
-      "zh": "運動與社會",
-      "en": "Sport & Society",
-      "framework": "概念理解",
-      "frameworkEn": "Concepts"
+      "id": "sports_injuries",
+      "zh": "運動創傷、處理與預防方法",
+      "en": "Sports Injuries, Treatment and Prevention",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "pe_physiology_calc",
-      "zh": "運動生理計算",
-      "en": "Exercise physiology — calculation",
-      "framework": "計算分析",
-      "frameworkEn": "Quantitative"
-    },
-    {
-      "id": "pe_biomech_systems",
-      "zh": "生物力學與能量系統",
-      "en": "Biomechanics & energy systems",
-      "framework": "應用分析",
-      "frameworkEn": "Application"
+      "id": "training_physiology",
+      "zh": "運動與訓練的生理學基礎",
+      "en": "Physiological Basis of Exercise and Training",
+      "framework": "",
+      "frameworkEn": ""
     }
   ],
   "technology-living": [
     {
-      "id": "nutrition",
-      "zh": "膳食營養素",
-      "en": "Nutrients",
-      "framework": "營養健康",
-      "frameworkEn": "Nutrition & Health"
+      "id": "apparel_industry",
+      "zh": "成衣工業",
+      "en": "Apparel Industry",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "lifecycle",
-      "zh": "生命週期營養",
-      "en": "Lifecycle Nutrition",
-      "framework": "營養健康",
-      "frameworkEn": "Nutrition & Health"
+      "id": "consumer_behaviour_clothing",
+      "zh": "消費者選擇服裝的行為及涵義",
+      "en": "Consumer Behaviour in Clothing Choice",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "meal_planning",
-      "zh": "膳食計劃",
-      "en": "Meal Planning",
-      "framework": "營養健康",
-      "frameworkEn": "Nutrition & Health"
+      "id": "consumer_behaviour_food",
+      "zh": "消費者選擇食物的行為及涵義",
+      "en": "Consumer Behaviour in Food Choices and Implications",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "food_science",
-      "zh": "食物科學",
-      "en": "Food Science",
-      "framework": "食物科學",
-      "frameworkEn": "Food Science"
+      "id": "culture_and_fashion_design",
+      "zh": "文化與時裝設計",
+      "en": "Culture and Fashion Design",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "food_safety",
-      "zh": "食物安全",
-      "en": "Food Safety",
-      "framework": "食物科學",
-      "frameworkEn": "Food Science"
+      "id": "family_dimension_clothing",
+      "zh": "家庭部分（服裝角度）",
+      "en": "Family Dimension (Clothing Strand)",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "fibres",
-      "zh": "纖維與布料",
-      "en": "Fibres & Fabrics",
-      "framework": "紡織科學",
-      "frameworkEn": "Textile Science"
+      "id": "family_dimension_food",
+      "zh": "家庭部分（食品角度）",
+      "en": "Family Dimension (Food Strand)",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "fashion",
-      "zh": "成衣與時尚",
-      "en": "Garments & Fashion",
-      "framework": "紡織科學",
-      "frameworkEn": "Textile Science"
+      "id": "fashion_design_basics",
+      "zh": "基本時裝設計",
+      "en": "Fashion Design Basics",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "consumer",
-      "zh": "消費與可持續",
-      "en": "Consumer & Sustainability",
-      "framework": "消費文化",
-      "frameworkEn": "Consumer Culture"
+      "id": "food_culture",
+      "zh": "飲食文化",
+      "en": "Food Culture",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "tl_nutrition_calc",
-      "zh": "營養計算",
-      "en": "Nutrition — calculation",
-      "framework": "營養健康",
-      "frameworkEn": "Nutrition & Health"
+      "id": "food_preparation_technology",
+      "zh": "食品製作科技",
+      "en": "Food Preparation Technology",
+      "framework": "",
+      "frameworkEn": ""
     },
     {
-      "id": "tl_food_textile_sci",
-      "zh": "食物與紡織科學",
-      "en": "Food & textile science",
-      "framework": "食物科學",
-      "frameworkEn": "Food Science"
+      "id": "food_product_development",
+      "zh": "食品研究與開發",
+      "en": "Food Product Development",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "food_science_technology_extended",
+      "zh": "食物科學與科技延伸學習",
+      "en": "Food Science and Technology Extended Study",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "nutrition_diet_and_health",
+      "zh": "營養、飲食與健康的關注",
+      "en": "Nutrition, Diet and Health Concerns",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "textiles_and_clothing_technology",
+      "zh": "紡織及成衣科技",
+      "en": "Textiles and Clothing Technology",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "textiles_and_textile_technology",
+      "zh": "紡織品與紡織科技",
+      "en": "Textiles and Textile Technology",
+      "framework": "",
+      "frameworkEn": ""
     }
   ]
 }

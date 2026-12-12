@@ -72,7 +72,7 @@ function BankLoadError({
   reason = 'network',
 }: {
   subjectId: string
-  reason?: 'network' | 'empty' | 'rate_limited'
+  reason?: 'network' | 'empty' | 'rate_limited' | 'coming_soon'
 }) {
   const { locale } = useLocale()
   const en = locale === 'en'
@@ -91,7 +91,11 @@ function BankLoadError({
   return (
     <div role="alert" className="mx-auto max-w-md px-4 py-16 text-center">
       <h2 className="text-xl font-medium text-ink">
-        {reason === 'empty'
+        {reason === 'coming_soon'
+          ? en
+            ? 'This subject is not open for practice yet'
+            : '呢科暫未開放練習'
+          : reason === 'empty'
           ? en
             ? 'New Grade-A bilingual bank is being prepared'
             : '呢科嘅全新 A 級題庫正在審核上線中'
@@ -104,7 +108,11 @@ function BankLoadError({
               : '呢科未存喺部機'}
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-        {reason === 'empty'
+        {reason === 'coming_soon'
+          ? en
+            ? 'There are no practice questions for this subject here yet. Opening will be announced on the subject page.'
+            : '本站暫時未有呢科練習題，開放後會喺科目頁公佈。'
+          : reason === 'empty'
           ? en
             ? 'Every question is independently reviewed to Grade-A standard and synced directly from Supabase. Questions for this subject will appear automatically as soon as they pass review.'
             : '所有題目均須通過獨立覆核達 A 級標準後自動同步至 Supabase。此科目完成審核後會即時開放，歡迎先練習其他已上線科目。'
@@ -174,13 +182,15 @@ export default function PracticeGate({
   const [writtenBank, setWrittenBank] = useState<PublicWritten[] | null>(null)
   const [loadError, setLoadError] = useState<'network' | 'empty' | 'rate_limited' | null>(null)
 
+  const comingSoon = getSubject(subjectId)?.status === 'coming-soon'
   const guestBlocked =
+    !comingSoon &&
     isAuthUiEnabled() &&
     authStatus === 'unauthenticated' &&
     !mayStartGuestPractice({ authStatus, authUiEnabled: true })
 
   useEffect(() => {
-    if (guestBlocked) return
+    if (guestBlocked || comingSoon) return
     let alive = true
     setLoadError(null)
     const kind = long ? 'written' : 'mc'
@@ -217,7 +227,7 @@ export default function PracticeGate({
     return () => {
       alive = false
     }
-  }, [subjectId, long, guestBlocked, topicFilter, sessionSize])
+  }, [subjectId, long, guestBlocked, comingSoon, topicFilter, sessionSize])
 
   // Mixed practice follows the saved electives. A session the student opened on
   // one topic is left alone: choosing that topic is an explicit request. If the
@@ -243,6 +253,7 @@ export default function PracticeGate({
   if (isAuthUiEnabled() && authStatus === 'loading') return <Loading kind={long ? undefined : 'mc'} />
   if (guestBlocked) return <GuestSessionGate returnPath={returnPath} />
 
+  if (comingSoon) return <BankLoadError subjectId={subjectId} reason="coming_soon" />
   if (loadError) return <BankLoadError subjectId={subjectId} reason={loadError} />
 
   // A subject with electives needs an answer before the first session. The

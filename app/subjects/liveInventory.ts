@@ -1,5 +1,6 @@
 import type { LiveBankCounts } from '@/lib/counts/model'
 import type { Topic } from '@/data/questions/types'
+import { topicBelongsToFrontendSubject } from '@/lib/practice/subjectMap'
 
 /** Catalog labels describe navigation, never the published inventory. */
 export type TopicLabel = Pick<Topic, 'id' | 'zh' | 'en' | 'framework' | 'frameworkEn'>
@@ -16,7 +17,8 @@ export function topicInventory(counts: LiveBankCounts | null, subject: string, t
 }
 
 /** Include newly published topic IDs even before a friendly label is added. */
-// 未有目錄標籤嘅即時課題：唔可以將原始 slug（例如 m1_second_derivative）
+// 課題中文名以 topicCatalog 為準（已對齊 DB 全部 303 課題）。
+// 未有目錄標籤嘅即時課題（將來新課題）：唔可以將原始 slug（例如 m1_second_derivative）
 // 直接當標籤顯示。先查下面中文對照；冇對照就將 slug 拆成可讀英文詞，
 // 等新課題入目錄（topicCatalog）補正式中文名為止。只改呈現，唔改題庫數據。
 const TOPIC_ZH_FALLBACK: Record<string, string> = {
@@ -46,10 +48,10 @@ function fallbackTopicLabel(id: string): TopicLabel {
 
 /** M1／M2 課題唔混入必修數學（反之亦然）：按課題 id 前綴篩走，唔改數據。 */
 function topicBelongsToSubject(subject: string, topicId: string): boolean {
-  if (subject === 'math') return !/^m[12]_/.test(topicId)
-  if (subject === 'm1') return !/^m2_/.test(topicId)
-  if (subject === 'm2') return !/^m1_/.test(topicId)
-  return true
+  // 同題池同一規則（subjectMap）：m1 只收 m1_、m2 只收 m2_、math 篩走延伸。
+  // 音樂（未上線）counts 查唔到，目錄標籤照顯示課題範圍。
+  if (subject === 'music') return true
+  return topicBelongsToFrontendSubject(subject, topicId)
 }
 
 export function liveTopicLabels(labels: readonly TopicLabel[], counts: LiveBankCounts | null, subject: string): TopicLabel[] {

@@ -127,7 +127,7 @@ const QUESTION_DESCRIPTION_SENTENCES = [
 /** Homepage search snippet. Keeps the existing offer, then only whole sentences. */
 export function homeSeoDescription(): string {
   return completeDescription(
-    '免費、無廣告、毋須登入。一節約 10 題選擇題，大約 15 分鐘。題目為原創改寫，並非考評局試題，不作成績保證。',
+    '基本功能免費、無廣告。未登入可以先做一節 10 題，登入後無限練習。一節約 10 題選擇題，大約 15 分鐘。題目為原創改寫，並非考評局試題，不作成績保證。',
     QUESTION_DESCRIPTION_SENTENCES,
   )
 }

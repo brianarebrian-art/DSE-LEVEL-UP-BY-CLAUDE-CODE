@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   }
 
   const bank = await loadBank(subjectId)
-  const questions = bank.filter((q) => wanted.has(q.id)).map(toStem)
+  const questions = bank.filter((q) => wanted.has(q.id) || wanted.has(`${q.id}_en`)).map(toStem)
   const body = { subjectId, questions }
   const leaks = assertNoAnswerLeak(body)
   if (leaks.length) return NextResponse.json({ error: 'answer_leak_guard' }, { status: 500 })

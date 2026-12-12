@@ -8,6 +8,7 @@
  */
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import type { MCQuestion } from '@/data/questions/types'
+import { FRONTEND_TO_DB } from './subjectMap'
 
 export const PRACTICE_SERVER_GRADE_FLAG = 'PRACTICE_SERVER_GRADE'
 
@@ -22,14 +23,13 @@ export function serverGradeReady(): boolean {
   return typeof s === 'string' && s.length >= 32
 }
 
-const PILOT_SUBJECTS = new Set([
-  'math',
-  'physics',
-  'chemistry',
-  'biology',
-  'bafs',
-  'economics',
-])
+// Session（MC）可用科目：由 subjectMap 衍生——有 DB slug 嘅科全部入，
+// 音樂（db: null）唔入。純書寫科入咗都只會空池 404，唔會出錯題。
+const PILOT_SUBJECTS = new Set(
+  Object.entries(FRONTEND_TO_DB)
+    .filter(([, mapping]) => mapping !== null)
+    .map(([frontendId]) => frontendId),
+)
 
 export function isPilotSubject(subjectId: string): boolean {
   return PILOT_SUBJECTS.has(subjectId)
@@ -286,11 +286,11 @@ export function assertNoAnswerLeak(payload: unknown): string[] {
     if (v && typeof v === 'object') {
       for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
         if (
-          /correctIndex|correctShuffledIndex|correctZh|explanation|referenceAnswer|answer_key/i.test(
+          /correctIndex|correctShuffledIndex|correctZh|explanation|referenceAnswer|answer_key|answerIndex|markingScheme|marking_criteria|correct_answer|correctAnswer|required_steps|deterministic_math_check/i.test(
             k,
           ) ||
           // 表格題答案鍵同生產 metadata：唔可以入學生 payload。
-          /^(answer|answer_text|accept|formula|skill_target|parameterization|optionNotes|distractor_analysis|common_errors|difficulty_validation|originality_check|deterministic_science_check)$/.test(
+          /^(answer|answer_text|accept|formula|skill_target|parameterization|optionNotes|distractor_analysis|common_errors|difficulty_validation|originality_check|deterministic_science_check|deterministic_math_check|answerIndex|marking_criteria|correct_answer|required_steps)$/.test(
             k,
           )
         ) {

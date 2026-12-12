@@ -2,6 +2,8 @@ import 'server-only'
 
 import type { AnyQuestion } from '../../data/questions/types'
 import { withoutWithheld } from '../../data/questions/hidden-topics'
+import { subjectDbMapping, topicBelongsToFrontendSubject } from './subjectMap'
+import { normalizeBankRows, type RawBankRow } from './normalizeBank'
 
 /**
  * Server-side read-only Supabase question bank loader (v2.1 — Competitor-Protected).
@@ -64,13 +66,16 @@ async function fetchLiveVersion(subjectId: string): Promise<string | null> {
   return rows[0]?.version ?? null
 }
 
-async function fetchPublishedAGradeRows(subjectId: string): Promise<AnyQuestion[]> {
+async function fetchPublishedAGradeRows(
+  frontendSubject: string,
+  dbSubject: string,
+): Promise<AnyQuestion[]> {
   const baseUrl = resolveSupabaseUrl()
   if (!baseUrl) throw new Error('SUPABASE_URL is not configured')
-  const out: AnyQuestion[] = []
+  const rows: RawBankRow[] = []
   for (let from = 0; ; from += PAGE_SIZE) {
     const res = await fetch(
-      `${baseUrl}/rest/v1/questions?subject=eq.${encodeURIComponent(subjectId)}&published=eq.true&grade=eq.A&select=data&order=id.asc`,
+      `${baseUrl}/rest/v1/questions?subject=eq.${encodeURIComponent(dbSubject)}&published=eq.true&grade=eq.A&select=id,subject,topic,type,difficulty,data&order=id.asc`,
       {
         headers: {
           ...getHeaders(),
@@ -80,15 +85,18 @@ async function fetchPublishedAGradeRows(subjectId: string): Promise<AnyQuestion[
       },
     )
     if (!res.ok) {
-      throw new Error(`Supabase questions fetch failed (${res.status}) for ${subjectId}`)
+      throw new Error(`Supabase questions fetch failed (${res.status}) for ${dbSubject}`)
     }
-    const rows = (await res.json()) as { data: AnyQuestion }[]
-    for (const r of rows) {
-      if (r && r.data) out.push(r.data)
-    }
-    if (rows.length < PAGE_SIZE) break
+    const page = (await res.json()) as RawBankRow[]
+    rows.push(...page)
+    if (page.length < PAGE_SIZE) break
   }
-  return withoutWithheld(subjectId, out)
+  // 正規化＋中英合併（normalizeBank），再按前端科目篩 topic（m1／m2 前綴、
+  // math 篩走延伸），最後 withoutWithheld 用前端 id（隱藏課題名單係前端 id）。
+  const normalized = normalizeBankRows(rows, frontendSubject).filter((q) =>
+    topicBelongsToFrontendSubject(frontendSubject, q.topic),
+  )
+  return withoutWithheld(frontendSubject, normalized)
 }
 
 /**
@@ -98,19 +106,22 @@ async function fetchPublishedAGradeRows(subjectId: string): Promise<AnyQuestion[
 export async function loadSubjectQuestionsFromSupabase(
   subjectId: string,
 ): Promise<AnyQuestion[]> {
+  const mapping = subjectDbMapping(subjectId)
+  // 未上線科（音樂）／未知 id：明確回空池，唔查 DB、唔扮有題。
+  if (!mapping) return []
   const now = Date.now()
   const existing = memCache.get(subjectId)
   if (existing && now - existing.fetchedAt < VERSION_TTL_MS) {
     return existing.questions
   }
 
-  const liveVersion = await fetchLiveVersion(subjectId)
+  const liveVersion = await fetchLiveVersion(mapping.db)
   if (existing && liveVersion && existing.version === liveVersion) {
     existing.fetchedAt = now
     return existing.questions
   }
 
-  const questions = await fetchPublishedAGradeRows(subjectId)
+  const questions = await fetchPublishedAGradeRows(subjectId, mapping.db)
   memCache.set(subjectId, {
     version: liveVersion,
     fetchedAt: now,

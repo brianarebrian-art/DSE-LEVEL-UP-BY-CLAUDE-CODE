@@ -6,6 +6,7 @@ import {
 } from '@/lib/practice/supabaseBank'
 import type { AnyQuestion, MCQuestion, WrittenQuestion } from '@/data/questions/types'
 import { isWrittenQuestion } from '@/data/questions/types'
+import { subjectHasBank } from '@/lib/practice/subjectMap'
 
 const staticCache = new Map<string, Promise<AnyQuestion[]>>()
 
@@ -21,6 +22,9 @@ const staticCache = new Map<string, Promise<AnyQuestion[]>>()
  * does it fall back to `loadSubjectQuestions(subjectId)`.
  */
 export function loadBank(subjectId: string): Promise<AnyQuestion[]> {
+  // 中央入口：前端 id → DB slug 映射喺 supabaseBank 做；未上線科（音樂）
+  // 同未知 id 一律空池，唔好用靜態舊題扮上線。
+  if (!subjectHasBank(subjectId)) return Promise.resolve([])
   if (isSupabaseQuestionSourceEnabled()) {
     return loadSubjectQuestionsFromSupabase(subjectId)
   }
