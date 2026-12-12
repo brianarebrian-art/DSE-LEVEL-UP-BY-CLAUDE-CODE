@@ -42,6 +42,40 @@ const LongPracticeSession = dynamic(() => import('./LongPracticeSession'), {
 //
 // audit loop T08（2026-10-02）：加一行看得見的文字，同時以 role="status"（aria-live polite）
 // 讀出。選擇題講明題數（SESSION_SIZE），其他情況只講「正在準備題目」。
+// 2026-12-12 載入體驗升級（Ho 指示）：等嘅時間唔好悶、唔好覺得等好耐。
+// 吉祥物用返 PracticeSession 已有嘅 mascot-loading.svg（翻書姿勢，綠 hoodie），
+// 經 <img className="mascot"> 接入 —— 舒適模式（html.no-motion）會整隻收埋，
+// 同其他吉祥物同一條規則；唔用 Mascot 組件，因為 /practice 係做題範圍，
+// lib/__tests__/mascot.test.mts 鎖住嗰度唔准擺 Mascot 組件，而載入中唔係做緊題。
+// 動畫規格喺 globals.css `.loading-mascot-*`：只郁 transform，入場即刻可見
+// （opacity 唔由 0 起，之前兩次空白事故嘅教訓），prefers-reduced-motion 全停。
+//
+// 步驟文案／小貼士輪換全部 aria-hidden：讀屏只聽上面嗰句 role="status"，
+// 唔會每幾秒俾輪換文案騷擾。進度條係「感覺進度」唔係真進度 —— 封頂 90%，
+// 永遠唔假裝去到 100%，所以亦唔掛 progressbar role 呃讀屏。
+const LOADING_STEPS = {
+  zh: ['揀緊題目…', '排緊次序，唔好俾你估到答案…', '就快好，貓頭鷹翻緊最後一頁…'],
+  en: ['Picking your questions…', 'Shuffling the order so answers stay a surprise…', 'Almost there — the owl is on the last page…'],
+} as const
+const LOADING_TIPS = {
+  zh: [
+    '小貼士：掌握邏輯，唔係背答案。',
+    '小貼士：做錯唔緊要，睇明點解錯先係進步。',
+    '小貼士：唔識嘅題先跳過，返轉頭再諗，唔好卡死喺一題。',
+    '基本功能免費，冇廣告。安心慢慢做。',
+    '深呼吸一下。你肯開始，已經行咗第一步。',
+  ],
+  en: [
+    'Tip: master the logic, not memorised answers.',
+    'Tip: a wrong answer is fine — understanding why is the progress.',
+    'Tip: stuck on one question? Skip it and come back with fresh eyes.',
+    'Basic features are free, with no ads. Take your time.',
+    'Take a breath. Starting at all is already the first step.',
+  ],
+} as const
+/** 超過呢個時間仲未載入完，就俾提示＋重試掣，唔好俾學生對住骨架屏乾等。 */
+const LOADING_SLOW_MS = 12_000
+
 function Loading({ kind }: { kind?: 'mc' }) {
   const { locale } = useLocale()
   const en = locale === 'en'
@@ -49,14 +83,83 @@ function Loading({ kind }: { kind?: 'mc' }) {
     kind === 'mc'
       ? en ? `Getting your ${SESSION_SIZE} practice questions ready…` : `正在準備你嘅 ${SESSION_SIZE} 條練習題…`
       : en ? 'Getting your questions ready…' : '正在準備題目…'
+  const [elapsedMs, setElapsedMs] = useState(0)
+  useEffect(() => {
+    const started = Date.now()
+    const id = window.setInterval(() => setElapsedMs(Date.now() - started), 250)
+    return () => window.clearInterval(id)
+  }, [])
+  const steps = en ? LOADING_STEPS.en : LOADING_STEPS.zh
+  const tips = en ? LOADING_TIPS.en : LOADING_TIPS.zh
+  const step = steps[Math.min(steps.length - 1, Math.floor(elapsedMs / 2_400))]
+  const tipIndex = Math.floor(elapsedMs / 4_800) % tips.length
+  // 感覺進度：起步即見到郁，之後愈行愈慢，封頂 90% —— 真完成嗰陣成版換走，
+  // 唔需要行到 100% 先至「兌現」。
+  const progress = Math.min(90, 6 + 84 * (1 - Math.exp(-elapsedMs / 4_000)))
+  const slow = elapsedMs >= LOADING_SLOW_MS
   return (
-    <div aria-busy="true" className="practice-session relative min-h-[100svh]">
+    <div aria-busy="true" className="practice-session relative min-h-[100svh] overflow-x-clip">
       <div className="absolute right-3 top-16 z-30">
         <A11yButton className="!inline-flex h-12 w-12 min-h-12 min-w-12" />
       </div>
-      <p role="status" aria-live="polite" className="px-4 pt-16 text-center text-sm text-ink-muted">
-        {text}
-      </p>
+      <div className="mx-auto w-full max-w-md px-4 pt-14 text-center">
+        <div aria-hidden className="loading-mascot-stage relative mx-auto w-32 sm:w-36">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/illustrations/mascot-loading.svg"
+            alt=""
+            aria-hidden
+            width={640}
+            height={640}
+            className="mascot loading-mascot-bob pointer-events-none w-full select-none rounded-2xl object-cover"
+          />
+          <div className="loading-mascot-shadow mx-auto mt-1 h-2 w-3/5 rounded-full bg-ink/15" />
+        </div>
+        <p role="status" aria-live="polite" className="mt-4 text-center text-base font-medium text-ink">
+          {text}
+        </p>
+        <p aria-hidden className="mt-1.5 min-h-5 text-sm text-ink-muted">
+          {step}
+        </p>
+        <div aria-hidden className="mx-auto mt-4 h-2 w-full max-w-xs overflow-hidden rounded-full bg-line">
+          <div
+            className="loading-progress-fill h-full rounded-full bg-accent-strong"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+        <div aria-hidden className="mt-3 flex items-center justify-center gap-1.5">
+          {[0, 1, 2].map((i) => (
+            <span
+              key={i}
+              className="loading-dot h-1.5 w-1.5 rounded-full bg-accent-soft"
+              style={{ animationDelay: `${i * 0.18}s` }}
+            />
+          ))}
+        </div>
+        <p
+          key={tipIndex}
+          aria-hidden
+          className="loading-tip mx-auto mt-4 min-h-10 max-w-sm text-sm leading-relaxed text-ink-soft"
+        >
+          {tips[tipIndex]}
+        </p>
+        {slow && (
+          <div role="status" aria-live="polite" className="mx-auto mt-2 max-w-sm rounded-2xl border border-line bg-surface-raised px-4 py-4">
+            <p className="text-sm leading-relaxed text-ink-soft">
+              {en
+                ? 'This is taking longer than usual — the connection may be slow. You can keep waiting, or try again.'
+                : '今次等得耐咗少少，可能係網絡慢。你可以繼續等，或者撳下面再試一次。'}
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-3 inline-flex min-h-11 touch-manipulation items-center justify-center rounded-xl bg-accent-strong px-5 text-sm font-medium text-on-accent hover:bg-accent-hover"
+            >
+              {en ? 'Try again' : '再試一次'}
+            </button>
+          </div>
+        )}
+      </div>
       <PracticeSkeleton />
     </div>
   )

@@ -1878,3 +1878,59 @@ html[data-contrast='more'][data-theme='cyber'] {
     page-break-after: avoid;
   }
 }
+
+/* ── 練習載入吉祥物（2026-12-12）──────────────────────────────────────────
+   等待感設計：貓頭鷹輕輕彈跳＋搖擺（翻書感），影子跟住縮放，三粒點輪流跳，
+   小貼士換句時輕輕浮入。全部只郁 transform（貼士另加 opacity，但由 0.4 起，
+   入場即刻可見 —— opacity 由 0 入場曾經造成兩次空白事故，唔好重蹈）。
+   幅度刻意細（≤6px、≤2deg）：陪伴感，唔係表演；對前庭敏感用戶友善啲。
+   prefers-reduced-motion 全停並保留靜止最終狀態；舒適模式（html.no-motion）
+   經上面嘅 .mascot 規則整隻收埋吉祥物，通用選擇器亦會停晒其餘動畫。 */
+@keyframes loading-mascot-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.6deg); }
+  30%      { transform: translateY(-6px) rotate(1.2deg); }
+  55%      { transform: translateY(-2px) rotate(2deg); }
+  75%      { transform: translateY(-5px) rotate(-0.6deg); }
+}
+.loading-mascot-bob {
+  animation: loading-mascot-bob 2.4s ease-in-out infinite;
+  transform-origin: 50% 85%;
+  will-change: transform;
+}
+@keyframes loading-mascot-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.55; }
+  30%      { transform: scaleX(0.82); opacity: 0.38; }
+  55%      { transform: scaleX(0.92); opacity: 0.46; }
+  75%      { transform: scaleX(0.85); opacity: 0.4; }
+}
+.loading-mascot-shadow {
+  animation: loading-mascot-shadow 2.4s ease-in-out infinite;
+}
+@keyframes loading-dot-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  40%      { transform: translateY(-4px); opacity: 1; }
+}
+.loading-dot {
+  animation: loading-dot-bounce 1.2s ease-in-out infinite;
+}
+@keyframes loading-tip-in {
+  from { opacity: 0.4; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.loading-tip {
+  animation: loading-tip-in 0.45s ease-out;
+}
+.loading-progress-fill {
+  transition: width 0.3s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-mascot-bob,
+  .loading-mascot-shadow,
+  .loading-dot,
+  .loading-tip {
+    animation: none;
+  }
+  .loading-progress-fill {
+    transition: none;
+  }
+}
