@@ -286,11 +286,11 @@ export function assertNoAnswerLeak(payload: unknown): string[] {
     if (v && typeof v === 'object') {
       for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
         if (
-          /correctIndex|correctShuffledIndex|correctZh|explanation|referenceAnswer|answer_key|answerIndex|markingScheme|marking_criteria|correct_answer|correctAnswer|required_steps|deterministic_math_check/i.test(
+          /correctIndex|correctShuffledIndex|correctZh|explanation|referenceAnswer|answer_key|answerIndex|markingScheme|marking_criteria|correct_answer|correctAnswer|required_steps|deterministic_math_check|correctOptionId|correctText|solutionSteps|mcHack|expectedOutput|modelAnswer|skillTarget|difficulty_source|difficultySource|originality_check|originalityCheck|deterministic_science_check|parameterization/i.test(
             k,
           ) ||
           // 表格題答案鍵同生產 metadata：唔可以入學生 payload。
-          /^(answer|answer_text|accept|formula|correct|correctOption|correct_option|answerKey|correction|checklist|skill_target|parameterization|optionNotes|distractor_analysis|common_errors|difficulty_validation|originality_check|deterministic_science_check|deterministic_math_check|answerIndex|marking_criteria|correct_answer|required_steps)$/.test(
+          /^(answer|answer_text|accept|formula|correct|correctOption|correct_option|answerKey|correction|checklist|skill_target|skillTarget|parameterization|optionNotes|distractor_analysis|common_errors|difficulty_validation|difficulty_source|difficultySource|originality_check|originalityCheck|deterministic_science_check|deterministic_math_check|answerIndex|marking_criteria|correct_answer|required_steps|steps|stepsEn|solutionSteps|mcHack|expectedOutput|modelAnswer|correctOptionId|correctText)$/.test(
             k,
           )
         ) {

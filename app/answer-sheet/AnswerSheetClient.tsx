@@ -78,6 +78,7 @@ export default function AnswerSheetClient() {
   >(null)
  const [writtenLevels, setWrittenLevels] = useState<Record<string, WrittenLevel>>({})
   const [error, setError] = useState(false)
+  const [errorKind, setErrorKind] = useState<'login' | 'not_owned' | 'other'>('other')
   // 題目改成按需載入，所以開卷有一段等待。冇呢個狀態嘅話，撳「開卷」之後
   // 畫面幾百毫秒完全冇反應 —— 學生只會再撳多次。
   const [busy, setBusy] = useState(false)
@@ -113,6 +114,14 @@ export default function AnswerSheetClient() {
         body: JSON.stringify({ code: raw.trim() }),
       })
       if (!res.ok) {
+        const errBody = (await res.json().catch(() => null)) as { error?: string } | null
+        setErrorKind(
+          errBody?.error === 'login_required'
+            ? 'login'
+            : errBody?.error === 'paper_not_owned'
+              ? 'not_owned'
+              : 'other',
+        )
         setError(true)
         setPaper(null)
         return
@@ -421,11 +430,15 @@ export default function AnswerSheetClient() {
           </div>
         )}
         <p className="mt-3 text-xs leading-relaxed text-ink-muted">
-          {tr('唔登入都對到答案；紀錄會存喺呢部裝置，登入後先會跟帳戶同步。', 'No sign-in needed to check answers. Records stay on this device until you sign in to sync them.')}
+          {tr('對答案要登入返生成嗰份卷嘅帳戶；紀錄會存喺呢部裝置，登入後先會跟帳戶同步。', 'Sign in with the account that generated this paper to check answers. Records stay on this device until you sign in to sync them.')}
         </p>
         {error && (
           <p className="mt-3 rounded-lg border border-gold/30 bg-surface-sunken p-3 text-sm text-gold-strong">
-            {tr('搵唔到呢個卷號。再對一對卷號？', 'That code did not match a paper. Check it and try again.')}
+            {errorKind === 'login'
+              ? tr('請先登入生成嗰份卷嘅帳戶，先至對到答案。', 'Please sign in with the account that generated this paper first.')
+              : errorKind === 'not_owned'
+                ? tr('呢個帳戶未生成過呢個卷號，所以開唔到答案。請用返生成嗰陣嘅帳戶登入，或者去列印練習卷重新生成一份。', 'This account has not generated that paper code, so its answers cannot be opened. Sign in with the generating account, or generate a new paper.')
+                : tr('搵唔到呢個卷號。再對一對卷號？', 'That code did not match a paper. Check it and try again.')}
           </p>
         )}
         {!paper && !error && (

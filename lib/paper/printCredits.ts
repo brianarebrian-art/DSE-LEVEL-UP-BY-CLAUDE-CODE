@@ -54,6 +54,25 @@ export async function readPrintCredits(userId: string): Promise<PrintCreditState
   return { trialUsed: data?.trial_used ?? false, credits: data?.credits ?? 0 }
 }
 
+/** 卷號擁有權：該帳戶曾為同一規格扣試用／額度（ledger 有 build key）。 */
+export async function hasPaperOwnership(
+  userId: string,
+  specFingerprints: string[],
+): Promise<boolean> {
+  const keys = [...new Set(specFingerprints)].map(
+    (fp) => `build:${userId}:${createHash('sha256').update(fp).digest('hex')}`,
+  )
+  if (keys.length === 0) return false
+  const { data, error } = await getServiceSupabase()
+    .from('print_paper_ledger')
+    .select('id')
+    .eq('user_id', userId)
+    .in('idempotency_key', keys)
+    .limit(1)
+  if (error) throw new Error(`print_ownership_read:${error.code ?? 'unknown'}`)
+  return (data?.length ?? 0) > 0
+}
+
 export type ConsumeResult =
   | { ok: true; source: 'trial' | 'credit'; duplicate: boolean; creditsRemaining: number }
   | { ok: false; reason: 'no_credit' | 'key_conflict' }
@@ -128,7 +147,7 @@ export async function grantFromCheckoutSession(
  */
 export async function refundFromCharge(
   charge: Stripe.Charge,
-): Promise<{ deducted: number; duplicate: boolean } | null> {
+): Promise<{ deducted: number; duplicate: boolean } | 'pending' | null> {
   const paymentIntentId =
     typeof charge.payment_intent === 'string'
       ? charge.payment_intent
@@ -145,7 +164,14 @@ export async function refundFromCharge(
     .limit(1)
     .maybeSingle()
   if (error) throw new Error(`print_refund_read:${error.code ?? 'unknown'}`)
-  if (!grant) return null
+  if (!grant) {
+    // 事件亂序：charge.refunded 可能先於 checkout.session.completed 到。
+    // 金額同幣種吻合列印卷產品時當 pending，webhook 回 500 等 Stripe
+    // 重送，grant 入帳後再對銷；唔好 ack 吞掉。其他 charge 先忽略。
+    const looksLikePrint =
+      charge.currency === 'hkd' && (charge.amount === 1200 || charge.amount === 7900)
+    return looksLikePrint ? 'pending' : null
+  }
 
   const target = refundTargetPapers(grant.delta, charge.amount, charge.amount_refunded)
   if (target < 1) return { deducted: 0, duplicate: false }

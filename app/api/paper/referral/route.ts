@@ -11,6 +11,8 @@ import {
   referralWindowOpen,
 } from '@/lib/paper/referral'
 import { safeLog } from '@/lib/safeLog'
+import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
+import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -55,8 +57,16 @@ export async function POST(request: Request) {
   }
   const user = await getAuthUser()
   if (!user) return NextResponse.json({ error: 'login_required' }, { status: 401 })
-  const body = (await request.json().catch(() => null)) as { code?: unknown } | null
-  const code = normalizeReferralCode(body?.code)
+  const rate = checkCatalogRateLimit(`referral:${user.id}`, Date.now(), 10)
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: 'rate_limited', retryAfterSeconds: rate.retryAfterSeconds },
+      { status: 429, headers: { 'cache-control': 'no-store', 'retry-after': String(rate.retryAfterSeconds) } },
+    )
+  }
+  const read = await readJsonLimited<{ code?: unknown }>(request, BODY_LIMIT.small)
+  if (!read.ok) return NextResponse.json({ error: 'invalid_body' }, { status: read.status })
+  const code = normalizeReferralCode(read.value?.code)
   if (!code) return NextResponse.json({ error: 'invalid_code' }, { status: 400 })
   try {
     const result = await redeemReferralCode(user.id, user.created_at, code)

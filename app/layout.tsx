@@ -126,7 +126,7 @@ const jsonLd = {
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: 'DSE Level Up',
-      description: 'A free, independent HKDSE practice platform for Hong Kong secondary students.',
+      description: 'An independent HKDSE practice platform for Hong Kong secondary students. Core features are free with no ads; printable practice papers are paid.',
       inLanguage: ['zh-HK', 'en-HK'],
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
@@ -142,7 +142,7 @@ const jsonLd = {
       logo: `${SITE_URL}/icons/owl-512.png`,
       sameAs: OFFICIAL_SOCIAL.map((s) => s.href),
       description:
-        'An independent, non-commercial educational project. Not affiliated with, authorised by, or endorsed by the Hong Kong Examinations and Assessment Authority (HKEAA).',
+        'An independent educational platform. Core features are free with no ads; printable practice papers are paid. Not affiliated with, authorised by, or endorsed by the Hong Kong Examinations and Assessment Authority (HKEAA).',
     },
     {
       '@type': 'WebApplication',
@@ -153,10 +153,14 @@ const jsonLd = {
       operatingSystem: 'Web browser',
       inLanguage: ['zh-HK', 'en-HK'],
       isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'HKD' },
+      offers: [
+        { '@type': 'Offer', name: 'Core practice features', price: '0', priceCurrency: 'HKD' },
+        { '@type': 'Offer', name: 'Printable practice paper (single)', price: '12', priceCurrency: 'HKD' },
+        { '@type': 'Offer', name: 'Printable practice papers (pack of 10)', price: '79', priceCurrency: 'HKD' },
+      ],
       audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
       description:
-        'Free HKDSE revision platform with independently rewritten questions, printable paper-based mock sets, and accessibility features for students with SEN. Questions are original rewrites, not reproductions of HKEAA past papers.',
+        'HKDSE revision platform with independently rewritten questions. Core features are free with no ads; printable practice papers are paid (single HK$12, pack of 10 HK$79, one free trial paper). Questions are original rewrites, not reproductions of HKEAA past papers.',
     },
   ],
 }

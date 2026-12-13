@@ -12,6 +12,7 @@ import {
 } from '@/lib/practice/antiCheat'
 import { getSyncUserId } from '@/lib/auth/server'
 import { resolveTopicAlias } from '@/lib/practice/subjectMap'
+import { safeLog } from '@/lib/safeLog'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -141,7 +142,7 @@ export async function GET(request: Request) {
               excludeIds,
             }).map((q) => toPublicMcSeeded(q, studentSeed))
   } catch (err) {
-    console.error(`catalog: bank load failed for ${subjectId}/${kind}`, err)
+    safeLog('error', 'catalog bank load failed', err)
     return NextResponse.json(
       { error: 'bank_unavailable' },
       {
@@ -159,7 +160,7 @@ export async function GET(request: Request) {
   const leaks = assertNoAnswerLeak(body)
   if (leaks.length) {
     // Leak guard 照舊硬擋，唔出題；細節只入 server log，唔回俾 client。
-    console.error(`catalog: answer leak guard tripped for ${subjectId}/${kind}`, leaks)
+    safeLog('error', 'catalog answer leak guard tripped', { code: 'answer_leak_guard' })
     return NextResponse.json({ error: 'answer_leak_guard' }, { status: 500 })
   }
   const response = NextResponse.json(body, {

@@ -1,4 +1,5 @@
 import { completeSeoMetadata } from '@/lib/seo'
+import { getServerLocale } from '@/lib/serverLocale'
 import { Suspense } from 'react'
 import AnswerSheetClient from './AnswerSheetClient'
 
@@ -12,10 +13,14 @@ import AnswerSheetClient from './AnswerSheetClient'
 // 而家補返 server 端標題與用法說明（呢啲本來就係靜態文字，唔涉個人數據），
 // fallback 亦由「…」改為有意義嘅載入提示。互動邏輯無任何改動。
 
-export const metadata = completeSeoMetadata({
-  title: '紙筆對答案 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  description: '確認做完列印練習卷後，以卷號開啟答案紙，對照正確答案、解析並自行記錄紙筆練習結果。', // i18n-exempt: zh-Hant fixed search metadata
-}, '/answer-sheet')
+export async function generateMetadata() {
+  const locale = await getServerLocale()
+  const en = locale === 'en'
+  return completeSeoMetadata({
+    title: en ? 'Paper answer sheet | DSE Level Up' : '紙筆對答案 | DSE Level Up',
+    description: en ? 'After finishing a printable practice paper, sign in with the generating account and enter the paper code to check answers and explanations.' : '確認做完列印練習卷後，以卷號開啟答案紙，對照正確答案、解析並自行記錄紙筆練習結果。',
+  }, '/answer-sheet', locale)
+}
 
 export default function AnswerSheetPage() {
   return (

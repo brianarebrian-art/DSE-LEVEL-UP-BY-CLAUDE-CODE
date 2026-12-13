@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   // 限流：check 係提交後揭曉答案，唔好俾人逐題枚舉全庫答案。
   const fwd = request.headers.get('x-forwarded-for')
   const rateKey = `check:${fwd ? fwd.split(',')[0]?.trim() : request.headers.get('x-real-ip')?.trim() || 'unknown'}`
-  const rate = checkCatalogRateLimit(rateKey, Date.now(), 300)
+  const rate = checkCatalogRateLimit(rateKey, Date.now(), 120)
   if (!rate.allowed) {
     return NextResponse.json(
       { error: 'rate_limited', retryAfterSeconds: rate.retryAfterSeconds },

@@ -21,19 +21,13 @@ export const dynamic = 'force-dynamic'
 export async function POST(request: Request) {
   if (!serverGradeEnabled()) {
     return NextResponse.json(
-      {
-        error: 'server_grade_disabled',
-        hint: 'Set PRACTICE_SERVER_GRADE=1 after charter 2B sign-off',
-      },
+      { error: 'server_grade_disabled' },
       { status: 503 },
     )
   }
   if (!serverGradeReady()) {
     return NextResponse.json(
-      {
-        error: 'hmac_secret_required',
-        hint: 'Set PRACTICE_SESSION_HMAC_SECRET to a random string ≥32 characters',
-      },
+      { error: 'server_grade_disabled' },
       { status: 503 },
     )
   }

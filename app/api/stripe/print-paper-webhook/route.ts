@@ -58,14 +58,20 @@ export async function POST(request: Request) {
         }
         const granted = await grantFromCheckoutSession(session)
         if (!granted) {
+          // 永久性驗證失敗（金額／metadata 唔啱）：重送唔會變好，
+          // ack 停重送風暴，只留告警 log 俾人手跟進，唔加額。
           safeLog('warn', 'print-paper checkout rejected', { code: 'invalid_completed_checkout' })
-          return NextResponse.json({ error: 'invalid_completed_checkout' }, { status: 400 })
+          return NextResponse.json({ received: true, ignored: true, reason: 'invalid_completed_checkout' })
         }
         return NextResponse.json({ received: true, duplicate: granted.duplicate })
       }
       case 'charge.refunded': {
         const charge = event.data.object as Stripe.Charge
         const refunded = await refundFromCharge(charge)
+        if (refunded === 'pending') {
+          // grant 未入帳（事件亂序）：回 500 等 Stripe 重送對銷。
+          return NextResponse.json({ error: 'refund_grant_pending' }, { status: 500 })
+        }
         return NextResponse.json({
           received: true,
           ignored: refunded === null,

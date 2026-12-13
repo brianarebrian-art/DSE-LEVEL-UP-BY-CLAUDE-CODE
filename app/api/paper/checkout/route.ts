@@ -38,6 +38,25 @@ export async function POST(request: Request) {
   }
 
   const envPriceId = process.env[product.priceEnvVar]
+  if (envPriceId) {
+    // env price 金額／幣種唔啱會「收咗錢、唔加額」：建 session 前先核對，
+    // 唔啱回 503 唔俾人俾錢。金額只認 PRINT_PRODUCTS（1200／7900）。
+    try {
+      const price = await stripeConfig.stripe.prices.retrieve(envPriceId)
+      if (
+        price.active !== true ||
+        price.currency !== 'hkd' ||
+        price.unit_amount !== product.amountHkdCents ||
+        price.type !== 'one_time'
+      ) {
+        safeLog('warn', 'print checkout env price mismatch', { code: product.code })
+        return NextResponse.json({ error: 'checkout_price_misconfigured' }, { status: 503 })
+      }
+    } catch (error) {
+      safeLog('error', 'print checkout price check failed', error)
+      return NextResponse.json({ error: 'checkout_unavailable' }, { status: 503 })
+    }
+  }
   const lineItem = envPriceId
     ? { quantity: 1, price: envPriceId }
     : {

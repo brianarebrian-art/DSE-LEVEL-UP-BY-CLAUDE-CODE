@@ -16,9 +16,13 @@ import { getAuthUser } from '@/lib/auth/server'
 import {
   consumePrintPaper,
   getPrintPaywallStatus,
+  hasPaperOwnership,
+  readPrintCredits,
 } from '@/lib/paper/printCredits'
 import { generatePaperBeforeCharge } from '@/lib/paper/printAccess'
 import { safeLog } from '@/lib/safeLog'
+import { assertSameOrigin } from '@/lib/founder/origin'
+import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
 import { resolveTopicAlias } from '@/lib/practice/subjectMap'
 
 export const dynamic = 'force-dynamic'
@@ -33,6 +37,9 @@ const SEED = /^[a-z0-9]{4,12}$/
  * Questions-only responses omit answer index, explanations, and model answers.
  */
 export async function POST(request: Request) {
+  if (!assertSameOrigin(request)) {
+    return NextResponse.json({ error: 'invalid_origin', charged: false }, { status: 403 })
+  }
   const read = await readJsonLimited<{
     subject?: unknown
     topic?: unknown
@@ -105,16 +112,59 @@ export async function POST(request: Request) {
   // key：扣額成功但回應遺失時，同一規格（同一 seed）重試只會
   // duplicate、唔重扣，並攞返同一份卷；前端重試沿用同一 seed。
   const configured = getPrintPaywallStatus().configured
-  let userId: string | null = null
-  if (configured) {
-    const user = await getAuthUser()
-    if (!user) {
-      return NextResponse.json(
-        { error: 'login_required', charged: false },
-        { status: 402 },
-      )
+  if (!configured) {
+    // Fail closed: paywall config missing must not turn into free papers
+    // with answer booklets. Basic practice stays free elsewhere.
+    return NextResponse.json(
+      { error: 'print_not_configured', charged: false },
+      { status: 503 },
+    )
+  }
+  const user = await getAuthUser()
+  if (!user) {
+    return NextResponse.json(
+      { error: 'login_required', charged: false },
+      { status: 401 },
+    )
+  }
+  const userId: string = user.id
+  const rate = checkCatalogRateLimit(`paper-build:${userId}`, Date.now(), 20)
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: 'rate_limited', charged: false, retryAfterSeconds: rate.retryAfterSeconds },
+      { status: 429, headers: { 'cache-control': 'no-store', 'retry-after': String(rate.retryAfterSeconds) } },
+    )
+  }
+  // Entitlement precheck (cheap, no charge): no trial and no credits and
+  // not an already-owned spec -> refuse before the expensive generation.
+  // Generation still happens before the real charge, so a failed
+  // generation never deducts.
+  const specFingerprint = JSON.stringify({
+    subject,
+    topic: resolvedTopic,
+    size,
+    seed,
+    written: writtenN,
+    diff,
+    withExplain,
+  })
+  try {
+    const state = await readPrintCredits(userId)
+    if (state.trialUsed && state.credits < 1) {
+      const owned = await hasPaperOwnership(userId, [specFingerprint])
+      if (!owned) {
+        return NextResponse.json(
+          { error: 'print_not_entitled', charged: false },
+          { status: 402 },
+        )
+      }
     }
-    userId = user.id
+  } catch (error) {
+    safeLog('error', 'print entitlement precheck failed', error)
+    return NextResponse.json(
+      { error: 'print_credits_unavailable', charged: false },
+      { status: 503 },
+    )
   }
 
   const fail = (code: string, status: number) =>
@@ -165,23 +215,9 @@ export async function POST(request: Request) {
         return body
       },
       charge: async () => {
-        if (!configured || !userId) {
-          return { source: 'not_configured', creditsRemaining: null, duplicate: false }
-        }
         let consumed
         try {
-          consumed = await consumePrintPaper(
-            userId,
-            JSON.stringify({
-              subject,
-              topic: resolvedTopic,
-              size,
-              seed,
-              written: writtenN,
-              diff,
-              withExplain,
-            }),
-          )
+          consumed = await consumePrintPaper(userId, specFingerprint)
         } catch (error) {
           // RPC 結果不明（可能已扣但回應遺失）：唔可以講冇扣。
           // 同一規格重試靠 idempotency key 保證總共只扣一次。

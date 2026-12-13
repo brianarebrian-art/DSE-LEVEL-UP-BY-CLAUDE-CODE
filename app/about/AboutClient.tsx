@@ -112,8 +112,8 @@ export default function AboutClient() {
           </h1>
           <p className="text-ink-muted text-lg leading-relaxed">
             {en
-              ? 'A DSE practice platform for every Hong Kong student — core features are free, with no ads. Built on a simple, old idea: that real teaching adapts to the learner, and that no one should ever be shut out of it.'
-              : '一個畀全港 DSE 考生用嘅練習平台，基本功能免費，冇廣告。我哋相信一件好舊但好簡單嘅事：教書要睇人教，亦唔應該有人被拒諸門外。'}
+              ? 'A DSE practice platform for every Hong Kong student — core features are free, with no ads, and only printable practice papers are paid. You choose your own subjects and topics; there is no personalised study plan.'
+              : '一個畀全港 DSE 考生用嘅練習平台，基本功能免費，冇廣告，收費只限列印練習卷。你自己揀科目同課題；我哋冇個人化溫習計劃。'}
           </p>
           <p className="text-ink-muted text-sm mt-4 leading-relaxed">
             {en

@@ -170,7 +170,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 pb-28 sm:pb-8">
+    <div className="mx-auto max-w-4xl px-4 py-8 pb-44 md:pb-8">
       <div className="no-print fixed inset-x-0 top-0 z-50 h-1 bg-transparent" aria-hidden="true">
         <div className="h-full bg-brand transition-[width] duration-200 motion-reduce:transition-none" style={{ width: `${Math.round(readProgress * 100)}%` }} />
       </div>
@@ -586,7 +586,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
 
       {/* 手機固定操作列 */}
       {selected && (study || note) ? (
-        <div className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur supports-[padding:max(0px)]:pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
+        <div className="no-print fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom,0px))] z-40 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur md:hidden">
           <div className="mx-auto flex max-w-4xl gap-2">
             <button
               type="button"

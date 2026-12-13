@@ -7,6 +7,7 @@ import { SUBJECT_TOPICS } from '@/data/questions/summary.generated'
 import { readLiveBankCounts } from '@/lib/counts/server'
 import type { ReverseLogEntry } from '@/lib/reverseLog'
 import type { TopicStatEntry } from '@/lib/topicStats'
+import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -38,6 +39,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'invalid_topic' }, { status: 400 })
   }
 
+  const fwd = request.headers.get('x-forwarded-for')
+  const rateKey = `notes-topic:${fwd ? fwd.split(',')[0]?.trim() : request.headers.get('x-real-ip')?.trim() || 'unknown'}`
+  const rate = checkCatalogRateLimit(rateKey, Date.now(), 30)
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: 'rate_limited', retryAfterSeconds: rate.retryAfterSeconds },
+      { status: 429, headers: { 'cache-control': 'no-store', 'retry-after': String(rate.retryAfterSeconds) } },
+    )
+  }
+  // 自報 mistakes 上限收緊：最多派 5 題 explanation，唔俾批量自報掃答案。
   const topic = (SUBJECT_TOPICS[subjectId] ?? []).find((t) => t.id === topicId)
   const counts = await readLiveBankCounts().catch(() => null)
   if (!counts) {
@@ -64,7 +75,7 @@ export async function POST(request: Request) {
 function normalizeMistakes(value: unknown, topicId: string, topicZh: string): ReverseLogEntry[] {
   if (!Array.isArray(value)) return []
   const out: ReverseLogEntry[] = []
-  for (const row of value.slice(0, 40)) {
+  for (const row of value.slice(0, 10)) {
     if (!row || typeof row !== 'object') continue
     const item = row as Record<string, unknown>
     if (typeof item.questionId !== 'string' || item.questionId.length === 0 || item.questionId.length > 120) continue

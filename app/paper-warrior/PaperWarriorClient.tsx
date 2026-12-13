@@ -270,7 +270,7 @@ export default function PaperWarriorClient() {
           charged?: boolean | null
         } | null
         if (errBody?.charged === null) setChargeUnknown(true)
-        if (res.status === 402 && errBody?.error === 'login_required') {
+        if ((res.status === 401 || res.status === 402) && errBody?.error === 'login_required') {
           setGateError('login_required')
         } else if (res.status === 402) {
           setGateError('print_not_entitled')
@@ -762,7 +762,7 @@ export default function PaperWarriorClient() {
             <span className="text-sm text-ink-soft">
               {tr('連答案卷一齊印（分開列印）', 'Include the answer booklet (printed separately)')}
               <span className="ml-1 text-xs text-ink-muted">
-                {tr('唔剔＝純題目卷，當模擬考', 'Unchecked = questions only, like a real exam')}
+                {tr('唔剔＝純題目卷，當模擬考。生成後先加答案卷要重新生成，會再用一份額度。', 'Unchecked = questions only, like a real exam. Adding the answer booklet after generating means a new paper and uses another credit.')}
               </span>
             </span>
           </label>
