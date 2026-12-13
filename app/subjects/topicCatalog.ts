@@ -4,6 +4,7 @@
 // distinct topic + 每課題 topicZh/topicEn 重新生成）。
 // 舊 slug 連結兼容見 lib/practice/subjectMap.ts TOPIC_ALIASES。
 // 音樂 2026-12-12 同步上線：15 課題標籤對齊 DB（題數以即時 API 為準，未達 100 題嘅課題如實顯示）。
+// 倫理 2026-12-13 新增第 15 課題 faiths_in_action（宗教體驗反思練習，校內體驗學習，非公開考試卷別）。
 import type { TopicLabel } from './liveInventory'
 
 export const TOPIC_LABELS: Record<string, TopicLabel[]> = {
@@ -1719,6 +1720,13 @@ export const TOPIC_LABELS: Record<string, TopicLabel[]> = {
       "id": "christianity_history_development",
       "zh": "選修部分一宗教傳統模組二基督宗教單元一：背景",
       "en": "Elective Part I Religious Traditions Module 2 Christianity Unit 1: Background",
+      "framework": "",
+      "frameworkEn": ""
+    },
+    {
+      "id": "faiths_in_action",
+      "zh": "宗教體驗：服務與禮儀反思",
+      "en": "Faiths in Action: Reflecting on Service and Religious Practices",
       "framework": "",
       "frameworkEn": ""
     },
