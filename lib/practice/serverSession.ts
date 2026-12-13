@@ -9,6 +9,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import type { MCQuestion } from '@/data/questions/types'
 import { FRONTEND_TO_DB } from './subjectMap'
+import { isSafeFrameworkLabel } from './safeLabel'
 
 export const PRACTICE_SERVER_GRADE_FLAG = 'PRACTICE_SERVER_GRADE'
 
@@ -286,13 +287,23 @@ export function assertNoAnswerLeak(payload: unknown): string[] {
     if (v && typeof v === 'object') {
       for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
         if (
-          /correctIndex|correctShuffledIndex|correctZh|explanation|referenceAnswer|answer_key|answerIndex|markingScheme|marking_criteria|correct_answer|correctAnswer|required_steps|deterministic_math_check|correctOptionId|correctText|solutionSteps|mcHack|expectedOutput|modelAnswer|skillTarget|difficulty_source|difficultySource|originality_check|originalityCheck|deterministic_science_check|parameterization/i.test(
+          /correctIndex|correctShuffledIndex|correctZh|explanation|referenceAnswer|reference_answer|answer_key|answerIndex|markingScheme|marking_criteria|markingCriteria|correct_answer|correctAnswer|required_steps|deterministic_math_check|deterministic_science_check|correctOptionId|correctText|solutionSteps|mcHack|expectedOutput|modelAnswer|skill_target|skillTarget|difficulty_source|difficultySource|difficulty_validation|difficulty_note|difficulty_plus10|originality_check|originalityCheck|parameterization|parameterisation|distractor_analysis|common_errors|commonMistakes|editorial_|created_batch|author_math_verification|authoring_authorization|revision_issue|independentScore|evidenceRef|pipelineStatus|hardGates|spoiler_level|variant_notes|subtopic_quota|sba_gap_note|sen_support|learningObjectives/i.test(
             k,
           ) ||
           // 表格題答案鍵同生產 metadata：唔可以入學生 payload。
-          /^(answer|answer_text|accept|formula|correct|correctOption|correct_option|answerKey|correction|checklist|skill_target|skillTarget|parameterization|optionNotes|distractor_analysis|common_errors|difficulty_validation|difficulty_source|difficultySource|originality_check|originalityCheck|deterministic_science_check|deterministic_math_check|answerIndex|marking_criteria|correct_answer|required_steps|steps|stepsEn|solutionSteps|mcHack|expectedOutput|modelAnswer|correctOptionId|correctText)$/.test(
+          /^(answer|answer_text|accept|formula|correct|correctOption|correct_option|answerKey|correction|checklist|skill_target|skillTarget|skills|parameterization|parameterisation|parameters|optionNotes|distractor_analysis|common_errors|commonMistakes|difficulty_validation|difficulty_source|difficultySource|difficulty_note|originality_check|originalityCheck|originality|deterministic_science_check|deterministic_math_check|answerIndex|marking_criteria|markingCriteria|criteria|rubric|notes|correct_answer|required_steps|steps|stepsEn|solutionSteps|mcHack|expectedOutput|modelAnswer|correctOptionId|correctText)$/.test(
             k,
           )
+        ) {
+          bad.push(`${path}.${k}`)
+        }
+        // framework 係 allowlist 欄位，但值本身可以係載住答案嘅生產筆記；
+        // 值唔似短課題標籤就當洩漏擋截（2026-12-13 metadata 修補）。
+        if (
+          (k === 'framework' || k === 'frameworkZh' || k === 'frameworkEn') &&
+          typeof val === 'string' &&
+          val.trim() &&
+          !isSafeFrameworkLabel(val, k === 'frameworkEn' ? 'en' : 'zh')
         ) {
           bad.push(`${path}.${k}`)
         }

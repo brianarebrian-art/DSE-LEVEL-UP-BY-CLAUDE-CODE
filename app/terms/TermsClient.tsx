@@ -44,6 +44,25 @@ export default function TermsClient() {
       </section>
 
       <section className="mb-8 space-y-3 text-sm leading-relaxed text-ink-soft">
+        <h2 className="text-lg font-medium text-ink">{en ? 'How difficulty is set' : '難度點定'}</h2>
+        <p>
+          {en
+            ? 'Difficulty is set by us internally. Easy, medium and hard are our own labels. They are not HKEAA levels, and any difficulty mix you choose is our internal setting, not an HKEAA distribution.'
+            : '難度係我哋內部設定。易、中、難係我哋自己嘅標籤，唔係考評局等級。你揀嘅難度比例亦係內部設定，唔係考評局嘅分佈。'}
+        </p>
+        <p>
+          {en
+            ? 'In some subjects, questions were written about 10% above public-exam level. In other subjects, the aim was close to public-exam level. That 10% figure is a writing target for part of the bank. It is not a measured result for every subject.'
+            : '部分科目出題時約高過公開試水平一成。其他科目以接近公開試水平為目標。嗰一成係部分題庫嘅出題目標，唔係全科量度出嚟嘅結果。'}
+        </p>
+        <p>
+          {en
+            ? 'None of this difficulty setting has been calibrated with a sample of candidates. Practice is for learning the logic. It is not a prediction of a public-exam grade, and it does not promise any result. If a set feels hard, that says nothing about your worth or your final grade.'
+            : '呢套難度設定全部未經考生樣本校準。練習係用嚟掌握邏輯，唔係預測公開試等級，亦唔承諾任何成績。一節做得辛苦，唔代表你嘅價值，亦唔代表最終等級。'}
+        </p>
+      </section>
+
+      <section className="mb-8 space-y-3 text-sm leading-relaxed text-ink-soft">
         <h2 className="text-lg font-medium text-ink">{en ? 'How questions go live' : '題目點上線'}</h2>
         <p>
           {en

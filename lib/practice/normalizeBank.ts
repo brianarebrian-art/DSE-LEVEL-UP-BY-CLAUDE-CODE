@@ -36,6 +36,7 @@ TextQuestion,
 TrueFalseSpec,
 } from '@/data/questions/types'
 import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
+import { safeFrameworkLabel } from './safeLabel'
 
 export interface RawBankRow {
 id: string
@@ -258,8 +259,12 @@ const rawTopicZh = str(d.topicZh) ?? str(d.topic_label)
 // 目錄未有嘅新課題先用 DB topicZh/topicEn。
 const topicZh = catalogLabel?.zh ?? (rawTopicZh && rawTopicZh !== row.topic ? rawTopicZh : (rawTopicZh ?? str(d.topicEn) ?? row.topic))
 const topicEn = catalogLabel?.en ?? str(d.topicEn) ?? (isEn ? str(d.topicZh) : undefined)
-const frameworkZh = str(d.frameworkZh)?? str(d.framework)?? topicZh
-const frameworkEn = str(d.frameworkEn)?? (isEn? str(d.framework): undefined)
+// framework 喺好多行係生產筆記而唔係課題標籤，內容可以載住答案本身
+// （實測物理 framework 直接寫出題目要求嘅數值）。唔似短標籤就退回課題名，
+// 唔好俾答案經 allowlist 欄位入學生 payload（2026-12-13 metadata 修補）。
+const frameworkZh = safeFrameworkLabel(str(d.frameworkZh)?? str(d.framework), topicZh)
+const frameworkEnRaw = str(d.frameworkEn)?? (isEn? str(d.framework): undefined)
+const frameworkEn = frameworkEnRaw? safeFrameworkLabel(frameworkEnRaw, topicEn?? topicZh, 'en'): undefined
 const explanation = str(d.explanation)?? ''
 const referenceAnswer =
 str(d.referenceAnswer)?? str(d.reference_answer)?? str(d.answer)?? undefined

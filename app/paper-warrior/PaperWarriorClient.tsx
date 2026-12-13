@@ -716,6 +716,12 @@ export default function PaperWarriorClient() {
                 </button>
               ))}
             </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+              {tr(
+                '易、中、難係我哋內部標籤，比例亦係內部設定，唔係考評局嘅分佈。部分科目出題時約高過公開試水平一成，其他科目以接近公開試水平為目標。全部未經考生樣本校準。呢份卷只供練習，唔代表公開試等級。',
+                'Easy, medium and hard are our internal labels, and the mix is set by us. It is not an HKEAA distribution. In some subjects, questions were written about 10% above public-exam level; in others, the aim was close to public-exam level. None of this has been calibrated with a sample of candidates. This paper is for practice only and does not stand for a public-exam grade.',
+              )}
+            </p>
           </div>
 
           {subjectHasWritten && (
@@ -762,7 +768,7 @@ export default function PaperWarriorClient() {
             <span className="text-sm text-ink-soft">
               {tr('連答案卷一齊印（分開列印）', 'Include the answer booklet (printed separately)')}
               <span className="ml-1 text-xs text-ink-muted">
-                {tr('唔剔＝純題目卷，當模擬考。生成後先加答案卷要重新生成，會再用一份額度。', 'Unchecked = questions only, like a real exam. Adding the answer booklet after generating means a new paper and uses another credit.')}
+                {tr('唔剔＝純題目卷，可以計時做。生成後先加答案卷要重新生成，會再用一份額度。', 'Unchecked = questions only, so you can sit it timed. Adding the answer booklet after generating means a new paper and uses another credit.')}
               </span>
             </span>
           </label>

@@ -43,6 +43,7 @@ import {
   type WrittenFormatInputs,
 } from './writtenFormatsGrading'
 import { evaluateTimingFlag, seededOptionOrder, type TimingFlag } from './antiCheat'
+import { safeFrameworkLabel } from './safeLabel'
 
 export type PublicMc = {
   id: string
@@ -198,9 +199,11 @@ export function toPublicMc(q: MCQuestion, random: () => number = Math.random): P
     topic: q.topic,
     topicZh: q.topicZh,
     topicEn: q.topicEn,
-    framework: q.framework,
-    frameworkZh: q.frameworkZh,
-    frameworkEn: q.frameworkEn,
+    framework: safeFrameworkLabel(q.frameworkZh ?? q.framework, q.topicZh),
+    frameworkZh: safeFrameworkLabel(q.frameworkZh ?? q.framework, q.topicZh),
+    frameworkEn: q.frameworkEn
+      ? safeFrameworkLabel(q.frameworkEn, q.topicEn ?? q.topicZh, 'en')
+      : q.frameworkEn,
     frameworkEmoji: q.frameworkEmoji,
     difficulty: q.difficulty,
     year: q.year,
@@ -229,9 +232,11 @@ export function toPublicMcSeeded(q: MCQuestion, studentSeed: string): PublicMc {
     topic: q.topic,
     topicZh: q.topicZh,
     topicEn: q.topicEn,
-    framework: q.framework,
-    frameworkZh: q.frameworkZh,
-    frameworkEn: q.frameworkEn,
+    framework: safeFrameworkLabel(q.frameworkZh ?? q.framework, q.topicZh),
+    frameworkZh: safeFrameworkLabel(q.frameworkZh ?? q.framework, q.topicZh),
+    frameworkEn: q.frameworkEn
+      ? safeFrameworkLabel(q.frameworkEn, q.topicEn ?? q.topicZh, 'en')
+      : q.frameworkEn,
     frameworkEmoji: q.frameworkEmoji,
     difficulty: q.difficulty,
     year: q.year,
@@ -252,9 +257,11 @@ export function withheldWritten(q: PublicWritten): WrittenQuestion {
     topic: q.topic,
     topicZh: q.topicZh,
     topicEn: q.topicEn,
-    framework: q.framework,
-    frameworkZh: q.frameworkZh,
-    frameworkEn: q.frameworkEn,
+    framework: safeFrameworkLabel(q.frameworkZh ?? q.framework, q.topicZh),
+    frameworkZh: safeFrameworkLabel(q.frameworkZh ?? q.framework, q.topicZh),
+    frameworkEn: q.frameworkEn
+      ? safeFrameworkLabel(q.frameworkEn, q.topicEn ?? q.topicZh, 'en')
+      : q.frameworkEn,
     frameworkEmoji: q.frameworkEmoji,
     difficulty: q.difficulty,
     year: q.year,
@@ -317,9 +324,11 @@ export function toPublicWritten(q: WrittenQuestion): PublicWritten {
     topic: q.topic,
     topicZh: q.topicZh,
     topicEn: q.topicEn,
-    framework: q.framework,
-    frameworkZh: q.frameworkZh,
-    frameworkEn: q.frameworkEn,
+    framework: safeFrameworkLabel(q.frameworkZh ?? q.framework, q.topicZh),
+    frameworkZh: safeFrameworkLabel(q.frameworkZh ?? q.framework, q.topicZh),
+    frameworkEn: q.frameworkEn
+      ? safeFrameworkLabel(q.frameworkEn, q.topicEn ?? q.topicZh, 'en')
+      : q.frameworkEn,
     frameworkEmoji: q.frameworkEmoji,
     difficulty: q.difficulty,
     year: q.year,

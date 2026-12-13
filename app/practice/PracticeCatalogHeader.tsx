@@ -69,6 +69,11 @@ export function PracticePageIntro() {
           ? 'Basic features are free, with no ads. Without signing in you can do one set of 10 questions first; after that, sign in with Google to keep practising and sync your progress.'
           : '基本功能免費，冇廣告。唔登入可以先做 1 節 10 題練習；做完之後用 Google 登入，就可以繼續做，進度亦會同步。'}
       </p>
+      <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-soft">
+        {en
+          ? 'Difficulty is set by us internally. In some subjects, questions were written about 10% above public-exam level; in others, the aim was close to public-exam level. None of this has been calibrated with a sample of candidates. How a set feels is only a practice reference, not a public-exam grade. One set does not define you.'
+          : '難度係我哋內部設定。部分科目出題時約高過公開試水平一成，其他科目以接近公開試水平為目標。全部未經考生樣本校準。做得順唔順，只係練習參考，唔代表公開試等級。唔使因為一節練習灰心。'}
+      </p>
       <p className="mt-3 text-sm">
         <Link href="/subjects" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-accent-strong">
           {en ? 'Choose a subject to begin' : '去科目總覽揀科開始'}
