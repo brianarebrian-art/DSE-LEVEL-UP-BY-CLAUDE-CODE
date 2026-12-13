@@ -1996,7 +1996,7 @@ html[data-contrast='more'][data-theme='cyber'] {
   75%      { transform: translateY(-5px) rotate(-0.6deg); }
 }
 .loading-mascot-bob {
-  animation: loading-mascot-bob 2.4s ease-in-out infinite;
+  animation: loading-mascot-bob 0.9s ease-in-out infinite;
   transform-origin: 50% 85%;
   will-change: transform;
 }
@@ -2007,14 +2007,14 @@ html[data-contrast='more'][data-theme='cyber'] {
   75%      { transform: scaleX(0.85); opacity: 0.4; }
 }
 .loading-mascot-shadow {
-  animation: loading-mascot-shadow 2.4s ease-in-out infinite;
+  animation: loading-mascot-shadow 0.9s ease-in-out infinite;
 }
 @keyframes loading-dot-bounce {
   0%, 100% { transform: translateY(0); opacity: 0.45; }
   40%      { transform: translateY(-4px); opacity: 1; }
 }
 .loading-dot {
-  animation: loading-dot-bounce 1.2s ease-in-out infinite;
+  animation: loading-dot-bounce 0.9s ease-in-out infinite;
 }
 @keyframes loading-tip-in {
   from { opacity: 0.4; transform: translateY(4px); }

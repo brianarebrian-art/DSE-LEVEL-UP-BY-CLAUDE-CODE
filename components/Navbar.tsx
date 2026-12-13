@@ -141,7 +141,7 @@ export default function Navbar() {
           </Link>
           <Link
             href="/#quick-start"
-            className="btn-primary pressable ml-1 shrink-0 whitespace-nowrap text-sm"
+            className={`${pathname === '/' ? 'btn-secondary' : 'btn-primary'} pressable ml-1 shrink-0 whitespace-nowrap text-sm`}
           >
             {t.nav.startPractice}
           </Link>

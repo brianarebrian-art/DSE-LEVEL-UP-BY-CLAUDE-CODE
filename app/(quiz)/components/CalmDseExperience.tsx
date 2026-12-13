@@ -32,7 +32,7 @@ const gradeBars = [
   { label: '3', width: '54%' },
 ]
 
-const focusClasses = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#526354]'
+const focusClasses = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--btn-primary)]'
 const pillBase = 'inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border px-4 text-sm transition-colors motion-reduce:transition-none'
 
 export default function CalmDseExperience() {
@@ -57,15 +57,15 @@ export default function CalmDseExperience() {
       <div className="mx-auto flex max-w-5xl flex-col gap-14 px-4 pb-24 pt-8 sm:gap-20 sm:px-8 sm:pb-20 sm:pt-14">
         <header className="flex flex-col items-center gap-8 text-center sm:gap-10">
           <div className="max-w-3xl">
-            <p className="mb-4 text-sm font-medium text-[#4A656C]">{tr('DSE Level Up · 鬆綁練習', 'DSE Level Up · Calm practice')}</p>
+            <p className="mb-4 text-sm font-medium text-[var(--btn-primary)]">{tr('DSE Level Up · 鬆綁練習', 'DSE Level Up · Calm practice')}</p>
             <h1 className="text-balance font-serif text-4xl font-semibold leading-tight sm:text-6xl">
-              {tr('唔使死背，', 'No rote learning. ')}<span className="text-[#4A656C]">{tr('一樣 Level Up。', 'Still level up.')}</span>
+              {tr('唔使死背，', 'No rote learning. ')}<span className="text-[var(--btn-primary)]">{tr('一樣 Level Up。', 'Still level up.')}</span>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-pretty text-base text-[#6C6A65] sm:mt-6 sm:text-lg">
               {tr('15 分鐘重判斷・睇清出題邏輯', '15 minutes of thoughtful practice')} · {publishedSubjects} {tr('科有練習', 'subjects with practice')} · {counts === null ? '—' : counts.total.toLocaleString('en-US')} {tr('條已上線題目・基本功能免費，冇廣告', 'published questions · Core features free, no ads')}
             </p>
           </div>
-          <section aria-labelledby="display-settings-heading" className="mx-auto w-full max-w-3xl rounded-3xl border border-[#E8E2D8] bg-[#FFFEFB] p-5 text-left shadow-[0_8px_32px_rgba(0,0,0,0.04)] sm:p-6">
+          <section aria-labelledby="display-settings-heading" className="mx-auto w-full max-w-3xl rounded-3xl border border-[#E8E2D8] bg-[#FFFEFB] p-5 text-left sm:p-6">
             <div className="mb-5 flex items-start gap-3">
               <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full bg-[#E8DDD0]/70 text-[#514E48]">
                 <Accessibility aria-hidden="true" size={20} strokeWidth={1.5} />
@@ -93,7 +93,7 @@ export default function CalmDseExperience() {
                       aria-label={en ? nameEn : nameZh}
                       aria-pressed={fontScale === value}
                       onClick={() => setFontScale(value)}
-                      className={`min-h-11 rounded-full border px-3 text-sm font-semibold transition-colors motion-reduce:transition-none ${focusClasses} ${fontScale === value ? 'border-[#4A656C] bg-[#4A656C]' : 'border-[#DCD7CE] bg-[#FDFBF7] hover:bg-[#F0EEE7]'}`}
+                      className={`min-h-11 rounded-full border px-3 text-sm font-semibold transition-colors motion-reduce:transition-none ${focusClasses} ${fontScale === value ? 'border-[var(--btn-primary)] bg-[var(--btn-primary)]' : 'border-[#DCD7CE] bg-[#FDFBF7] hover:bg-[#F0EEE7]'}`}
                       style={{ color: fontScale === value ? 'var(--color-on-accent)' : '#57544E' }}
                     >
                       {label}
@@ -124,7 +124,7 @@ export default function CalmDseExperience() {
           </section>
           <a
             href="#practice"
-            className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#4A656C] px-7 py-3 text-base font-semibold text-white shadow-[0_8px_32px_rgba(0,0,0,0.04)] transition-colors hover:bg-[#526354] active:bg-[#465448] ${focusClasses}`}
+            className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[var(--btn-primary)] px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-[var(--btn-primary)] active:bg-[var(--btn-primary)] ${focusClasses}`}
           >
             {tr('即刻鬆綁，開始 15 分鐘', 'Start 15 calm minutes')}
             <ArrowRight aria-hidden="true" size={20} strokeWidth={1.5} />
@@ -158,7 +158,7 @@ export default function CalmDseExperience() {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => setSelectedSubject(subject.id)}
-                    className={`${pillBase} ${focusClasses} ${selected ? 'border-[#687966] bg-[#4A656C] hover:bg-[#3E555B]' : 'border-[#DCD7CE] bg-[#FFFEFB] hover:border-[#899783] hover:bg-[#F0EEE7]'}`}
+                    className={`${pillBase} ${focusClasses} ${selected ? 'border-[var(--btn-primary)] bg-[var(--btn-primary)] hover:bg-[var(--btn-primary)]' : 'border-[#DCD7CE] bg-[#FFFEFB] hover:border-[var(--btn-primary)] hover:bg-[#F0EEE7]'}`}
                     style={{ color: selected ? 'var(--color-on-accent)' : '#57544E' }}
                   >
                     {en ? subject.nameEn : subject.name}
@@ -170,11 +170,11 @@ export default function CalmDseExperience() {
             <div className="mb-4 flex items-center gap-3" aria-label={tr('練習進度：第 3 題，共 10 題', 'Practice progress: question 3 of 10')}>
               <span className="shrink-0 text-sm tabular-nums text-[#6C6A65]">3 / 10</span>
               <div className="h-0.5 flex-1 overflow-hidden rounded-full bg-[#E2DED5]">
-                <div className="h-full w-[30%] rounded-full bg-[#899783]" />
+                <div className="h-full w-[30%] rounded-full bg-[var(--btn-primary)]" />
               </div>
             </div>
 
-            <article className="rounded-3xl border border-[#EEEAE2] bg-[#FFFEFB] p-6 shadow-[0_8px_32px_rgba(0,0,0,0.04)] sm:p-10">
+            <article className="rounded-3xl border border-[#EEEAE2] bg-[#FFFEFB] p-6 sm:p-10">
               <p className="mb-5 text-sm text-[#69635F]">{tr('概念判斷 · 連續性', 'Concept check · Continuity')}</p>
               <h3 className="mb-4 text-xl font-semibold leading-relaxed text-[#2B2B2B] sm:text-2xl">
                 {tr('若函數', 'If')} <MathText className="break-words">$f(x)$</MathText> {tr('在', 'is continuous at')} <MathText className="break-words">$x=a$</MathText>{tr('連續，以下說法是否正確？', ', is the following statement correct?')}
@@ -188,7 +188,7 @@ export default function CalmDseExperience() {
                   type="button"
                   aria-pressed={answer === 'correct'}
                   onClick={() => setAnswer('correct')}
-                  className={`flex min-h-14 items-center justify-center gap-2 rounded-full border px-5 text-base font-semibold transition-colors motion-reduce:transition-none ${focusClasses} ${answer === 'correct' ? 'border-[#687966] bg-[#E5EBE2] text-[#354435]' : 'border-[#D8DDD4] bg-[#F7F8F4] text-[#4C594A] hover:bg-[#E9EEE6]'}`}
+                  className={`flex min-h-14 items-center justify-center gap-2 rounded-full border px-5 text-base font-semibold transition-colors motion-reduce:transition-none ${focusClasses} ${answer === 'correct' ? 'border-[var(--btn-primary)] bg-[#E5EBE2] text-[#354435]' : 'border-[#D8DDD4] bg-[#F7F8F4] text-[#4C594A] hover:bg-[#E9EEE6]'}`}
                 >
                   <Check aria-hidden="true" size={20} strokeWidth={1.5} /> {tr('正確', 'Correct')}
                 </button>
@@ -242,7 +242,7 @@ export default function CalmDseExperience() {
         </section>
 
         <section aria-labelledby="capsule-heading" className="mx-auto w-full max-w-3xl">
-          <div className="rounded-3xl border border-[#E8E2D8] bg-[#FFFEFB] p-6 shadow-[0_8px_32px_rgba(0,0,0,0.04)] sm:p-8">
+          <div className="rounded-3xl border border-[#E8E2D8] bg-[#FFFEFB] p-6 sm:p-8">
             <div className="mb-4 flex items-center gap-3">
               <span className="flex size-10 items-center justify-center rounded-full bg-[#E8DDD0]/70 text-[#514E48]">
                 <Lightbulb aria-hidden="true" size={20} strokeWidth={1.5} />
@@ -267,7 +267,7 @@ export default function CalmDseExperience() {
                 type="button"
                 aria-pressed={capsuleSealed}
                 onClick={() => setCapsuleSealed((sealed) => !sealed)}
-                className={`inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 font-semibold transition-colors motion-reduce:transition-none sm:w-auto ${focusClasses} ${capsuleSealed ? 'bg-[#E8DDD0] text-[#514E48]' : 'bg-[#4A656C] text-white hover:bg-[#526354]'}`}
+                className={`inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 font-semibold transition-colors motion-reduce:transition-none sm:w-auto ${focusClasses} ${capsuleSealed ? 'bg-[#E8DDD0] text-[#514E48]' : 'bg-[var(--btn-primary)] text-white hover:bg-[var(--btn-primary)]'}`}
               >
                 {capsuleSealed ? tr('已封存', 'Sealed') : tr('封存', 'Seal')}
               </button>
