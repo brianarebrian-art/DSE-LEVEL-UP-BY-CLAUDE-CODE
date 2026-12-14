@@ -3,14 +3,12 @@
 import { useEffect, useMemo } from 'react'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
+import { tokenizeMathText } from '@/lib/mathTextTokens'
 
 interface MathTextProps {
   children: string
   className?: string
 }
-
-// Placeholder for escaped dollar signs (\$) so they aren't treated as math delimiters.
-const ESC = ' DLR '
 
 // HTML-escape literal (non-math) text before it reaches dangerouslySetInnerHTML.
 // Without this, a stray "<" / ">" in question text -- an inequality written outside
@@ -38,13 +36,13 @@ function escapeHtml(s: string): string {
 // 代價：每條數式多幾百 bytes。呢個代價唔值得慳。
 function renderTex(tex: string, displayMode: boolean): string {
   try {
-    return katex.renderToString(tex.split(ESC).join('\\$'), {
+    return katex.renderToString(tex, {
       throwOnError: false,
       output: 'htmlAndMathml',
       displayMode,
     })
   } catch {
-    return escapeHtml(tex.split(ESC).join('$'))
+    return escapeHtml(tex.replace(/\\\$/g, '$'))
   }
 }
 
@@ -117,29 +115,16 @@ function renderMathText(text: string): string {
     }
     if (foundTable) return html
   }
-  // Protect escaped dollars (currency like \$1600) before splitting on math delimiters.
-  // 裸金額（$120,000、$45 十億、HK$45）亦保護：$ 後緊跟數字、唔係公式
-  // 收尾 $、後面係空白／標點／中文／行尾，先當金額；$5$、$x$ 真公式唔受影響。
-  const protectedText = text
-    .replace(/\\\$/g, ESC)
-    .replace(
-      /\$(\d[\d,]*(?:\.\d+)?)(?!\$)(?=$|[\s，。、；：？！）)%a-zA-Z\u4e00-\u9fff])/g,
-      `${ESC}$1`,
-    )
-
-  // Tokenise on $$...$$ (display) OR $...$ (inline). The capturing group keeps the
-  // delimited tokens; everything else is literal text. Display is tried first via
-  // alternation order so $$ is never mis-parsed as two empty inline spans.
-  const parts = protectedText.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g)
+  // 切分交 lib/mathTextTokens 掃描式 tokeniser：HK$金額永遠 literal、
+  // 裸 $金額只喺配唔到合理公式時 literal、數字開頭真公式照渲染。
+  // 舊金額保護 regex 兩個方向都誤傷，根因同判準見該檔檔頭。
   let out = ''
-  for (const part of parts) {
-    if (part.length > 4 && part.startsWith('$$') && part.endsWith('$$')) {
-      out += renderTex(part.slice(2, -2), true)
-    } else if (part.length > 2 && part.startsWith('$') && part.endsWith('$')) {
-      out += renderTex(part.slice(1, -1), false)
+  for (const token of tokenizeMathText(text)) {
+    if (token.kind === 'math') {
+      out += renderTex(token.tex, token.display)
     } else {
       // Literal text -> MUST be HTML-escaped before it goes into innerHTML.
-      out += escapeHtml(part.split(ESC).join('$'))
+      out += escapeHtml(token.text)
     }
   }
   return out
