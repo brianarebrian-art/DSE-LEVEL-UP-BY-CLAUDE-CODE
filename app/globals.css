@@ -2305,3 +2305,39 @@ html, body { overflow-x: clip; }
   h1 { line-height: 1.15; }
   img, video, svg { max-width: 100%; }
 }
+
+/* ══ 全站固定頂／底欄（Ho 2026-12-14）═══════════════════════════════
+   Navbar fixed top-0、BottomNav fixed bottom-0（手機）全學生頁常駐，
+   包括練習／呼吸／列印卷／答題紙。內容靠 AppShell pt-16 +
+   pb-[bottom-nav] 讓位；呢度補三樣：
+   1. 錨點捲動唔俾頂欄遮（scroll-padding-top）。
+   2. 練習下一題／檢查欄 sticky 抬到固定底欄之上，唔俾底欄遮掣。
+   3. 熱線卡捲到底完整露出（scroll-margin 已有，再加 padding 保底）。 */
+html { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px) + 12px); }
+.practice-next-bar {
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
+}
+@media (max-width: 639px) {
+  .practice-next-bar {
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
+    margin-bottom: 0;
+  }
+  .practice-check-bar {
+    margin-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+}
+.hotline-card, .hotline-bar {
+  scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px) + 12px);
+}
+@media print {
+  nav.fixed, .no-print { display: none !important; }
+}
+/* 練習自家 sticky 頂欄讓位全站固定 Navbar，唔俾遮住題號／離開掣 */
+.practice-sticky-head,
+.practice-session .chrome-material.sticky {
+  top: calc(64px + env(safe-area-inset-top, 0px)) !important;
+}
+/* 呼吸頁熱線 sticky bar 抬到固定底欄之上，熱線同底欄同時可見可撳 */
+.hotline-bar {
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
+}

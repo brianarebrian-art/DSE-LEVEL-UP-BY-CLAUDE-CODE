@@ -87,7 +87,7 @@ test('底欄高度只喺一個地方定義，浮動掣一律靠變數讓位', ()
   assert.ok(footer.includes('href="/relax"'), '頁腳冇 /relax 入口')
 })
 
-test('底欄四個入口指向真實路由，並且喺沉浸式模式收起', () => {
+test('底欄入口指向真實路由，全學生頁固定頂底常駐', () => {
   const src = readFileSync(new URL('../BottomNav.tsx', import.meta.url).pathname, 'utf8')
   for (const href of ['/subjects', '/dashboard', '/bookmarks', '/account']) {
     assert.ok(src.includes(`'${href}'`), `底欄冇 ${href}`)
@@ -101,10 +101,14 @@ test('底欄四個入口指向真實路由，並且喺沉浸式模式收起', ()
 
   const list = readFileSync(new URL('../../lib/immersiveRoutes.ts', import.meta.url).pathname, 'utf8')
   assert.ok(/IMMERSIVE_ROUTES/.test(list), '冇沉浸式路由名單')
-  assert.ok(/'\/practice'/.test(list), '練習頁應收起底欄，否則會食走垂直空間兼易誤撳')
+  // Ho 2026-12-14：全學生頁固定頂底，練習／呼吸／列印卷／答題紙唔喺沉浸名單
+  for (const r of ['/practice','/relax','/paper-warrior','/answer-sheet']) {
+    assert.ok(!list.includes(`'${r}'`), `${r} 唔應收起頂底欄`)
+  }
+  assert.ok(list.includes("'/founder'"), 'Founder 例外應保留')
 
   const shell = readFileSync(new URL('../AppShell.tsx', import.meta.url).pathname, 'utf8')
-  assert.ok(/isImmersiveRoute/.test(shell), 'AppShell 冇用沉浸式判斷 —— 練習頁會走返個 Navbar 出嚟')
+  assert.ok(/isImmersiveRoute/.test(shell), 'AppShell 冇用沉浸式判斷')
   assert.ok(/!immersive && navbar/.test(shell), 'AppShell 冇喺沉浸式模式收起 Navbar')
   assert.ok(/!immersive && footer/.test(shell), 'AppShell 冇喺沉浸式模式收起 Footer')
 
