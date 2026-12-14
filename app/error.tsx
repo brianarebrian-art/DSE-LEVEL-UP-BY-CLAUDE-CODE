@@ -83,8 +83,8 @@ export default function RouteError({
             改為講學生實際做得到嘅嘢。 */}
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           {en
-            ? 'Your practice progress is stored on this device and is not affected. Try again — if it keeps happening, tell us and we will look at it.'
-            : '你嘅練習紀錄存喺呢部裝置度，冇受影響。試多次先；如果一直都係咁，話我哋知，我哋會睇。'}
+            ? 'This is not your fault. Your practice progress is stored on this device and is not affected. Try again. If it keeps happening, tell us and we will look at it together.'
+            : '呢個唔係你嘅錯。你嘅練習紀錄存喺呢部裝置度，冇受影響。試多次先；如果一直都係咁，話我哋知，我哋一齊睇。'}
         </p>
 
         <div className="mt-6 flex flex-wrap justify-center gap-2">

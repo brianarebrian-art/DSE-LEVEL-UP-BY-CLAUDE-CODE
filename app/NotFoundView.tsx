@@ -19,7 +19,7 @@ export default function NotFoundView() {
         <h1 className="text-2xl font-extrabold mb-2">{en ? 'Page not found' : '搵唔到呢一頁'}</h1>
         {/* light-first 遷移漏網：text-slate-400 落 #FAFAF8 只有 2.52:1，未過 AA。 */}
         <p className="text-ink-muted mb-6 text-sm">
-          {en ? 'The link may have changed, or the address was mistyped.' : '連結可能已經改咗，或者你打錯咗網址。'}
+          {en ? 'The link may have changed, or the address was mistyped. No problem. We can find the next step together.' : '連結可能已經改咗，或者你打錯咗網址。冇問題，我哋一齊搵下一步。'}
         </p>
  <Link
           href="/"

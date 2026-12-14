@@ -97,15 +97,15 @@ export default function PracticeSupport() {
             <div className="mb-3 flex justify-center text-accent" aria-hidden>
               <SpotIcon name="calm-done" size={36} />
             </div>
-            <p id="enough-today-title" className="text-ink font-medium mb-2">{en ? 'Good work. See you next time.' : '你已經好叻，下次再戰。'}</p>
+            <p id="enough-today-title" className="text-ink font-medium mb-2">{en ? 'You took a step today. See you next time.' : '你今日已經行咗一步。下次我哋再一齊行。'}</p>
  <p className="text-sm text-ink-muted mb-5 leading-relaxed">
               {blindSpotsToday > 0
                 ? en
-                  ? `You uncovered ${blindSpotsToday} blind spot${blindSpotsToday > 1 ? 's' : ''} today — each one is a mark saved in the exam.`
-                  : `今日發現咗 ${blindSpotsToday} 個盲點 —— 每一個都係考場慳返嘅分。`
+                  ? `Today you understood ${blindSpotsToday} place${blindSpotsToday > 1 ? 's' : ''} where you got stuck. That understanding is value you created for yourself.`
+                  : `今日你睇清楚咗 ${blindSpotsToday} 個卡住嘅地方。呢份理解，係你為自己創造嘅價值。`
                 : en
-                  ? 'Rest is part of the plan. See you tomorrow.'
-                  : '休息一下係為咗行更遠嘅路。聽日見。'}
+                  ? 'Rest is part of learning. Take care of yourself. See you tomorrow.'
+                  : '休息係學習嘅一部分。照顧好自己，聽日見。'}
             </p>
  <div className="space-y-2">
  <Link
@@ -120,7 +120,7 @@ export default function PracticeSupport() {
                 onClick={() => setDoneToday(false)}
                 className="block w-full min-h-12 rounded-[10px] border border-line-strong text-ink-muted text-sm px-4 py-3 hover:text-ink-soft transition-colors"
               >
-                {en ? 'Actually, one more' : '諗返轉頭，再做多陣'}
+                {en ? 'I would like one more small step' : '我想再行一小步'}
               </button>
  </div>
  </div>

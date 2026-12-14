@@ -39,12 +39,12 @@ export default function GentleSuggestions() {
     <div className="bg-surface-raised border border-line rounded-2xl p-6 mb-10">
       <div className="flex items-center gap-2.5 mb-1">
         <Sparkles size={18} aria-hidden className="text-gold shrink-0" />
-        <h2 className="text-lg font-medium text-ink">{en ? 'General suggestions' : '一般建議'}</h2>
+        <h2 className="text-lg font-medium text-ink">{en ? 'One small step, if you want it' : '一小步建議，你揀'}</h2>
       </div>
       <p className="text-xs text-ink-muted mb-4 leading-relaxed">
         {en
-          ? 'Suggestions, not tasks. Swipe any of them away — nothing is deducted.'
-          : '係建議，唔係任務。唔啱就撳走佢，唔會扣任何嘢。'}
+          ? 'Suggestions, not tasks. You choose. Swipe any of them away and nothing is deducted. Today, just one small step is enough.'
+          : '係建議，唔係任務，由你揀。唔啱就撳走佢，唔會扣任何嘢。今日先做好這一小步就可以。'}
       </p>
 
       <ul className="space-y-2.5">

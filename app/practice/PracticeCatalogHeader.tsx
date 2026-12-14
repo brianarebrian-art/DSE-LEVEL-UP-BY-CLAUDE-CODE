@@ -61,8 +61,8 @@ export function PracticePageIntro() {
       <h1 className="heading-balance">{en ? 'DSE practice' : 'DSE 練習'}</h1>
       <p className="reading-pretty mt-3 text-sm leading-relaxed text-ink-soft">
         {en
-          ? 'Master the logic, not memorised answers. Multiple-choice answers come with an instant explanation; written questions are for you to answer and self-assess against the reference answer — this is not AI marking.'
-          : '掌握邏輯，唔係背答案。選擇題答錯即時睇解析；書寫題自己寫、對照參考答案自評，唔係 AI 批改。'}
+          ? 'Master the logic, not memorised answers. A wrong answer is not failure. It is a chance for us to look clearly together: multiple-choice answers come with an instant explanation; written questions are for you to answer and self-assess against the reference answer. This is not AI marking. Today, just this small step is enough.'
+          : '掌握邏輯，唔係背答案。答錯唔係失敗，係我哋一齊睇清楚嘅機會：選擇題即時睇解析；書寫題自己寫、對照參考答案自評，唔係 AI 批改。今日先做好這一小步就可以。'}
       </p>
       <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-soft">
         {en
@@ -76,7 +76,7 @@ export function PracticePageIntro() {
       </p>
       <p className="mt-3 text-sm">
         <Link href="/subjects" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-accent-strong">
-          {en ? 'Choose a subject to begin' : '去科目總覽揀科開始'}
+          {en ? 'Choose a subject. We begin together' : '去科目總覽揀科，我哋一齊開始'}
         </Link>
       </p>
     </>

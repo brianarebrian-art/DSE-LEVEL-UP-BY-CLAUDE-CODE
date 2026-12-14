@@ -64,19 +64,19 @@ export default function HomePage() {
       href: '/notes',
       img: '/illustrations/subjects/chinese.svg',
       title: en ? 'Subject notes and concept lookup' : '學科筆記同查概念',
-      body: en ? 'Read topic notes, or look up a concept on a checked knowledge card.' : '按課題睇筆記，或者查一張經真人審核嘅知識卡。',
+      body: en ? 'Read one topic at a time, or look up a concept when a question raises it. We work through it with you, step by step.' : '一次睇一個課題，或者做題時查一個概念。我哋陪你一步一步拆清楚。',
     },
     {
       href: '/paper-warrior',
       img: '/illustrations/empty-print.svg',
       title: en ? 'Printable practice papers' : '列印練習卷',
-      body: en ? 'Print a set and work through it on paper.' : '印一份出嚟，用紙筆慢慢做。',
+      body: en ? 'Print one set and work through it on paper, at your own pace. Today, just this small step is enough.' : '印一份出嚟，用紙筆慢慢做。今日先做好呢一小步，已經足夠。',
     },
     {
       href: '/relax',
       img: '/illustrations/sound-lofi.svg',
       title: en ? 'Breathing space' : '呼吸空間',
-      body: en ? 'Breathing, sounds, grounding and the time capsule, whenever you need a pause.' : '呼吸、聲音、落地練習同時間囊，需要唞嗰陣入嚟。',
+      body: en ? 'Breathing, sounds, grounding and the time capsule. Resting is part of learning, not falling behind.' : '呼吸、聲音、落地練習同時間囊。休息係學習嘅一部分，唔係落後。',
     },
   ]
 
@@ -112,15 +112,15 @@ export default function HomePage() {
             </p>
             <p className="hero-line hero-line-4 reading-pretty mx-auto mb-5 max-w-xl text-sm leading-relaxed text-ink-muted md:mx-0">
               {en
-                ? 'People come first: a score does not define you. Each practice turns a difficulty into value you create for yourself and others.'
-                : '以人為本：成績唔定義你。每一次練習，都係將困難變成自己創造嘅價值。'}
+                ? 'People come first: a score does not define you. Each practice turns a difficulty into value you create, for yourself and for the people around you.'
+                : '以人為本：成績唔定義你。每一次練習，都係將困難變成自己創造嘅價值，亦可以幫到身邊嘅人。'}
             </p>
             <div className="mb-4">
               <ContinueCard />
             </div>
             <div id="quick-start" className="mx-auto max-w-md scroll-mt-24 text-center md:mx-0 md:text-left">
               <p id="quick-start-label" className="mb-2 text-lg font-bold text-ink">
-                {en ? 'Choose one subject to begin' : '揀一科，慢慢開始'}
+                {en ? 'Choose one subject. We begin together' : '揀一科，我哋一齊開始'}
               </p>
               <p className="mb-2 text-sm leading-relaxed text-ink-muted">
                 {en ? 'You can stop whenever you need. Your practice is not a test of your worth.' : '需要時隨時可以停。練習唔代表你嘅能力或價值。'}
@@ -178,8 +178,8 @@ export default function HomePage() {
           </h2>
           <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
             {en
-              ? 'Ten considered questions, not endless drills. No leaderboards, streak pressure or comparison.'
-              : '十題重判斷，唔使無止境操卷。無排行榜、無連續打卡壓力，亦唔比較同學。'}
+              ? 'Ten considered questions, not endless drills. No leaderboards, streak pressure or comparison. We talk through each answer with you: what you understood, where it got hard, and one next step you can take.'
+              : '十題重判斷，唔使無止境操卷。無排行榜、無連續打卡壓力，亦唔比較同學。我哋同你一齊睇每一題：你明咗邊度、邊度卡住、下一步可以點行。'}
           </p>
           <p className="mt-4">
             <Link
@@ -200,7 +200,7 @@ export default function HomePage() {
             {en ? 'Try one blind question' : '試一題盲測'}
           </h2>
           <p className="mb-6 mt-2 text-sm leading-relaxed text-ink-muted">
-            {en ? 'One question, no sign-in. See how the explanations read.' : '唔使登入，做一題，睇吓解析點寫。'}
+            {en ? 'One question, no sign-in. Getting it wrong is fine. See how the explanation walks with you to the next step.' : '唔使登入，做一題。答錯都冇問題，睇吓解析點陪你行到下一步。'}
           </p>
           <BlindTestQuestion />
         </div>
@@ -210,7 +210,7 @@ export default function HomePage() {
       <section aria-labelledby="homepage-more" className="border-t border-line px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl">
           <h2 id="homepage-more" className="heading-balance font-serif text-2xl font-bold tracking-tight text-ink">
-            {en ? 'More ways to revise' : '其他溫書方法'}
+            {en ? 'More ways to learn, at your pace' : '其他學習方法，按你節奏'}
           </h2>
           <ul className="mt-4 divide-y divide-line border-y border-line">
             {secondaryEntries.map((entry) => (

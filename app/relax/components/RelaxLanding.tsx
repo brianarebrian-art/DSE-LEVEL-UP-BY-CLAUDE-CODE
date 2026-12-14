@@ -46,13 +46,13 @@ return (
 <img src="/illustrations/mascot-breathe.svg" alt="" aria-hidden width={640} height={640} loading="lazy" className="mascot w-36 rounded-2xl object-cover" />
 </div>
 <h1 className="font-serif text-3xl italic text-ink text-balance sm:text-4xl">
-{en? "You don't have to push every minute.": '唔使每一分鐘都逼自己。'}
+{en? 'You do not have to push every minute. Your life matters more than a score.': '唔使每一分鐘都逼自己。你嘅生命，比分數重要。'}
 </h1>
 <p className="mt-3 text-sm font-medium text-accent">
-{en? 'Study-tired? Come take a breather · recharge before heading back out': '溫書攰咗？入嚟唞一唞 · 狀態回滿再出發'}
+{en? 'Study-tired? Come take a breather. We rest together, then take the next step': '溫書攰咗？入嚟唞一唞。我哋一齊休息，再行下一步'}
 </p>
 <p className="mt-1 text-sm leading-relaxed text-ink-soft">
-{en? 'Just opening this today already takes guts. No questions here, no countdown, no one rushing you.': '今日肯打開嚟已經好叻。呢度冇題目、冇倒數、冇人會催促你。'}
+{en? 'Opening this today is already a step you took for yourself. No questions here, no countdown, no one rushing you.': '今日打開嚟，已經係你為自己行嘅一步。呢度冇題目、冇倒數、冇人會催促你。'}
 </p>
 <button
 onClick={onReopenMenu}
@@ -167,7 +167,7 @@ className="flex size-28 shrink-0 flex-col items-center justify-center rounded-fu
 {/* ── 同戰友傾偈 ── */}
 <section aria-labelledby="relax-group" className="border-t border-line py-6">
 <h2 id="relax-group" className="font-serif text-xl text-ink">
-{en? 'Chat with study buddies': '同戰友傾偈'}
+{en? 'Talk with fellow students': '同同學傾偈'}
 </h2>
 <p className="mt-1 text-sm leading-relaxed text-ink-soft">
 {en? 'Chat, ask questions, or just watch others log their mood.': '傾偈、問問題、純粹睇人記錄心情都得。'}
@@ -179,7 +179,7 @@ className="flex size-28 shrink-0 flex-col items-center justify-center rounded-fu
 </section>
 
 <p className="border-t border-line pt-4 text-center text-xs text-ink-soft">
-{en? "Even one minute counts. Skip it if you're not up for it — no one will blame you.": '唞 1 分鐘都得。唔想做就唔做，冇人會怪你。'}
+{en? 'Even one minute counts. Skip it if you are not up for it. No one will blame you.': '唞 1 分鐘都得。唔想做就唔做，冇人會怪你。照顧自己，唔需要理由。'}
 </p>
 </div>
 )

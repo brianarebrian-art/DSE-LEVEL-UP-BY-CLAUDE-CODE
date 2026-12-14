@@ -446,11 +446,11 @@ export default function PaperWarriorClient() {
             <FileText size={22} className="text-accent" />
             {tr('列印練習卷', 'Printable practice set')}
           </h1>
-          <p className="mt-0.5 text-xs text-ink-muted">{tr('紙筆戰士', 'Paper Warrior')}</p>
+          <p className="mt-0.5 text-xs text-ink-muted">{tr('用紙筆，一步一步做', 'Pen and paper, step by step')}</p>
           <p className="mt-1 text-sm text-ink-muted">
             {tr(
-              '印一份好似模擬考試卷咁嘅練習卷出嚟，計時用紙同筆做一次。做完返嚟對答案，錯嘅照樣入錯題紀錄。',
-              'Print a practice paper laid out like a mock exam, sit it timed on paper, then come back to check — your mistakes still feed your error log.',
+              '印一份練習卷出嚟，用紙同筆慢慢做。可以計時，亦可以唔計時，按你今日嘅狀態揀。做完返嚟對答案，答錯唔係失敗，係一齊睇清楚嘅機會，紀錄會幫你揀下一步。',
+              'Print a practice paper and work through it on paper. Time it if you want, or not. You choose for today. When you check answers, a wrong answer is not failure. It is a chance to look clearly together, and the record helps you choose a next step.',
             )}
           </p>
         </header>
@@ -534,12 +534,12 @@ export default function PaperWarriorClient() {
           {/* ── 推薦獎勵碼：雙向各送 5 份 ─────────────────────────────── */}
           <div className="mt-5 border-t border-line pt-4">
             <h3 className="text-sm font-medium text-ink">
-              {tr('推薦朋友，雙向各送 5 份', 'Invite a friend — 5 free papers each')}
+              {tr('同朋友一齊學，雙向各送 5 份', 'Learn together with a friend, 5 free papers each')}
             </h3>
             <p className="mt-1 text-sm text-ink-muted">
               {tr(
-                '將你嘅推薦碼分享俾朋友，朋友註冊後 48 小時內兌換，你哋兩個各加 5 份列印卷額度。每個帳戶只可以兌換一次，每組碼最多成功兌換 20 次。',
-                'Share your referral code: when a friend redeems it within 48 hours of signing up, you both get 5 printable paper credits. One redemption per account; each code works up to 20 times.',
+                '將你嘅推薦碼分享俾朋友，朋友註冊後 48 小時內兌換，你哋兩個各加 5 份列印卷額度。一齊學，兩個人一齊得益。每個帳戶只可以兌換一次，每組碼最多成功兌換 20 次。',
+                'Share your referral code: when a friend redeems it within 48 hours of signing up, you both get 5 printable paper credits. Learning together helps you both. One redemption per account; each code works up to 20 times.',
               )}
             </p>
             {referral && !referral.loggedIn && (

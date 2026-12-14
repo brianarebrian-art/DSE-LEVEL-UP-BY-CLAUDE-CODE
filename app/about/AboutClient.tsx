@@ -164,6 +164,30 @@ export default function AboutClient() {
                 ? 'Real change starts with one person deciding not to give up. One topic, one question, one honest retry at a time, you build a stronger self.'
                 : '真正嘅改變，由一個人決定唔放棄開始。一個課題、一條題、一次認真重做，慢慢建立更強嘅自己。'}
             </p>
+            <p>
+              <strong className="text-ink">{en ? 'Dialogue, not labels. ' : '對話，唔貼標籤。'}</strong>
+              {en
+                ? 'A wrong answer starts a conversation, not a judgement. We ask what you were thinking, show the first step, and let you decide what to try next. No one here is a band, a rank, or a weak student.'
+                : '答錯係對話嘅開始，唔係判詞。我哋先睇你點諗，畀你第一步，再由你決定下一步試乜。呢度冇人係一個 band、一個排名，或者一個「弱」嘅標籤。'}
+            </p>
+            <p>
+              <strong className="text-ink">{en ? 'Grow together. ' : '自他共榮。'}</strong>
+              {en
+                ? 'What you learn can steady you and help someone beside you. That is why the basics stay free with no ads, and why sharing a paper with a friend helps you both.'
+                : '你學到嘅嘢，可以穩住自己，亦可以幫到身邊嘅人。所以基本功能免費、冇廣告；同朋友分享一份卷，兩個人一齊得益。'}
+            </p>
+            <p>
+              <strong className="text-ink">{en ? 'Hope you can act on. ' : '可以行動嘅希望。'}</strong>
+              {en
+                ? 'Hope is not a slogan here. It is one topic today, one honest retry, one rest taken without guilt. Small steps, taken by you, change what tomorrow can hold.'
+                : '希望唔係口號。係今日一個課題、一次認真重做、一次唔帶罪疚嘅休息。你親手行嘅每一小步，都會改變聽日嘅可能。'}
+            </p>
+            <p>
+              <strong className="text-ink">{en ? 'Walking beside you. ' : '陪你同行。'}</strong>
+              {en
+                ? 'We do not stand above you with answers. Like a senior who has walked this road, we walk beside you, believe in your capacity to grow, and stay for the next step.'
+                : '我哋唔企喺上面派答案。我哋好似行過呢條路嘅前輩，陪喺你身邊，相信你可以成長，陪你行下一步。'}
+            </p>
             <p className="text-ink-muted">
               {en
                 ? 'These values are inspired by Daisaku Ikeda and the Soka Gakkai spirit of humanism, value creation, and human revolution. DSE Level Up is not an official Soka Gakkai website and does not teach religion. Students of every background are welcome here.'
@@ -495,7 +519,7 @@ export default function AboutClient() {
           <li>
             {en
               ? 'The three tiers are combined 3 : 5 : 2 — the same basic : intermediate : hard mix the question bank is written to.'
-              : '三層按 3 : 5 : 2 合成 —— 同題庫出題嘅基礎:普通:拔尖比例一致。'}
+              : '三層按 3 : 5 : 2 合成 —— 同題庫出題嘅基礎:標準:較難比例一致。'}
           </li>
           <li>
             {en
@@ -541,7 +565,7 @@ export default function AboutClient() {
         <p>
           {en
             ? 'This does mean the estimate stays quiet longer for very strong candidates: the top three levels together occupy about 17 percentage points in economics, while Levels 3 and 4 are 25 points apart. Telling 5 from 5* genuinely needs far more evidence.'
-            : '呢個做法對拔尖生嚟講會靜耐啲：經濟科頂三級加埋先約 17 個百分點，而 3 級同 4 級之間有 25 個。分辨 5 同 5* 本來就需要多好多證據。'}
+            : '呢個做法對表現較高嘅同學嚟講會靜耐啲：經濟科頂三級加埋先約 17 個百分點，而 3 級同 4 級之間有 25 個。分辨 5 同 5* 本來就需要多好多證據。'}
         </p>
       </FiguresSection>
 

@@ -293,8 +293,8 @@ export default function ExamDayClient() {
  </div>
 
  <p className="text-sm text-ink-muted mb-6 leading-relaxed">
-          {tr('考試朝早最重要嘅唔係題目，係準時。打返你住邊、去邊試場，我幫你計幾點出門口。',
-              'On exam morning the thing that matters is being on time. Tell me where you start and where the centre is.')}
+          {tr('考試朝早，先照顧好自己，再準時到場就可以。打返你住邊、去邊試場，我哋一齊計幾點出門口，一步一步嚟。',
+              'On exam morning, take care of yourself first, then arrive on time. Tell us where you start and where the centre is. We work out your leaving time together, step by step.')}
         </p>
 
         {/* ── 設定 ── */}

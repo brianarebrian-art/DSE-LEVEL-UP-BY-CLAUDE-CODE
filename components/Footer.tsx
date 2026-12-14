@@ -41,6 +41,11 @@ export default function Footer() {
             {t.footer.tagline1}
             <br />{t.footer.tagline2}
           </p>
+          <p className="mt-2 text-ink-muted text-sm leading-relaxed">
+            {en
+              ? 'People come first. A score does not define you. We learn together, step by step.'
+              : '以人為本。成績唔定義你。我哋一齊學，一步一步嚟。'}
+          </p>
         </div>
 
         <div className="grid sm:grid-cols-3 gap-8 mb-10">

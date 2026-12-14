@@ -15,8 +15,8 @@ export default function TermsClient() {
         <h1 className="text-2xl font-medium text-ink">{en ? 'Terms of use' : '使用條款'}</h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           {en
-            ? 'This page states the limits of the site. It is not a contract reviewed by a lawyer, and it does not claim that any wording has been legally cleared.'
-            : '呢版只講本站嘅限制。佢唔係經律師審定嘅合約，亦唔聲稱任何字句已經通過法律審核。'}
+            ? 'This page states the limits of the site, plainly and with respect for you. It is not a contract reviewed by a lawyer, and it does not claim that any wording has been legally cleared. If anything here is unclear, ask us. Dialogue helps us do better.'
+            : '呢版用平實嘅說話講清楚本站嘅限制，尊重每一位同學。佢唔係經律師審定嘅合約，亦唔聲稱任何字句已經通過法律審核。有唔清楚嘅地方，歡迎問我哋。對話令我哋做得更好。'}
         </p>
       </header>
 
@@ -126,7 +126,7 @@ export default function TermsClient() {
           <a href={`mailto:${CONTACT}`} className="font-medium text-accent-strong underline underline-offset-2">
             {CONTACT}
           </a>
-          {en ? '. A person replies.' : '。會有人回覆。'}
+          {en ? '. A person replies, and we will talk it through with you.' : '。會有人回覆，同你一齊傾清楚。'}
         </p>
       </section>
     </div>

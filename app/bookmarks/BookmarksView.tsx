@@ -161,18 +161,18 @@ export default function BookmarksView() {
           <div className="rounded-2xl border border-line bg-surface-raised p-8 text-center flex flex-col items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/illustrations/mascot-waiting.svg" alt="" aria-hidden width={640} height={533} loading="lazy" className="mascot mb-4 w-56 rounded-2xl object-cover" />
-            <h2 className="mb-1 text-lg font-semibold text-ink">{en ? 'Nothing saved yet' : '仲未收藏過'}</h2>
+            <h2 className="mb-1 text-lg font-semibold text-ink">{en ? 'Nothing saved yet. That is fine' : '仲未收藏過，冇問題'}</h2>
             <p className="text-sm text-ink-muted max-w-sm mb-4">
               {en
-                ? 'Nothing saved yet. While practising, tap “Save” under the explanation.'
-                : '仲未收藏過。做練習嗰陣，喺解析下面撳「收藏」就得。'}
+                ? 'Nothing saved yet. That is fine. While practising, tap “Save” under any explanation you want to revisit together later.'
+                : '仲未收藏過，冇問題。做練習嗰陣，遇到想之後一齊重溫嘅解析，撳「收藏」就得。'}
             </p>
             <Link
               href="/#quick-start"
               className="btn-primary mt-2 w-full text-sm sm:w-auto"
             >
               <Icon name="filter" size={16} label={en ? 'Start practising' : '開始練習'} />
-              <span>{en ? 'Start practising' : '開始練習'}</span>
+              <span>{en ? 'Start one small step' : '開始一小步'}</span>
             </Link>
           </div>
         )}

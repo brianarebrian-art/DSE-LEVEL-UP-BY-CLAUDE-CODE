@@ -314,7 +314,7 @@ export default function SubjectsView() {
             {/* 標題只給讀屏；可見的「最近練過」與科目放同一行。375×812 實測，標題獨佔一行時，
                 第一張卡的「開始 10 題」會被推到左下無障礙掣之下。 */}
             <h2 id="recent-subjects" className="sr-only">
-              {en ? 'Practised recently' : '最近練過'}
+              {en ? 'Recently, step by step' : '最近一步一步練過'}
             </h2>
  <ul className="flex flex-wrap items-center gap-2">
  <li aria-hidden className="text-sm text-ink-muted">{en ? 'Recent' : '最近練過'}</li>
@@ -393,7 +393,7 @@ export default function SubjectsView() {
             <div className="mb-3 flex justify-center text-accent">
               <Illustration name="empty-state" width={144} height={112} className="text-accent" />
             </div>
-            <p className="mb-4">{en ? 'No subjects match your search.' : '搵唔到符合嘅科目。'}</p>
+            <p className="mb-4">{en ? 'No subjects match your search. No problem. Clear the search and choose one subject to begin together.' : '搵唔到符合嘅科目。冇問題，清走搜尋，揀一科，我哋一齊開始。'}</p>
  <button
               type="button"
               onClick={() => { setQuery(''); setCategory('all') }}

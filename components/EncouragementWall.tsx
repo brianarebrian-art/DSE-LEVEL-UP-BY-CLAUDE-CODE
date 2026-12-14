@@ -21,14 +21,16 @@ import { useLocale } from '@/lib/i18n'
 //      改寫成唔假託任何人嘅講法，唔會削弱佢哋想講嘅嘢。
 
 const MESSAGES: { zh: string; en: string }[] = [
-  { zh: '入到大學嘅路唔止一條，band 幾都好，都唔係終點。', en: 'There is more than one road into university — whichever band you are in, it is not the end of the line.' },
-  { zh: '錯題係寶藏，唔係垃圾。今日搵到一個盲點，考試就少一個伏。', en: 'Wrong answers are treasure, not trash — every blind spot you find now is one fewer trap in the exam.' },
-  { zh: '今日肯打開嚟做題，已經贏咗好多同齡人。', en: 'Just showing up to practise today already puts you ahead.' },
-  { zh: '溫唔入腦嗰陣，唞 5 分鐘好過死撐 50 分鐘。', en: 'When nothing goes in, a 5-minute break beats 50 minutes of forcing it.' },
-  { zh: 'DSE 係一場馬拉松，唔係鬥快 100 米。穩住自己個 pace。', en: 'The DSE is a marathon, not a 100m sprint. Hold your own pace.' },
-  { zh: '分數只反映嗰一日嘅你，唔代表你嘅上限。', en: 'A score reflects you on one day — never your ceiling.' },
-  { zh: 'Mock 嘅分數唔係判詞。由 Mock 到正式考仲有好多時間。', en: 'A mock result is not a verdict — there is still a lot of time between it and the real thing.' },
-  { zh: '攰就早啲瞓。瞓夠先記得入腦，通頂溫書係假努力。', en: 'Tired? Sleep. Memory consolidates when you rest — all-nighters are fake diligence.' },
+  { zh: '你嘅路唔止一條。今日先揀一小步，行咗先，路會慢慢清楚。', en: 'Your road is not only one road. Choose one small step today, take it, and the way gets clearer.' },
+  { zh: '答錯唔係失敗。今日睇清楚一題點解錯，已經將困難變成自己嘅理解。', en: 'A wrong answer is not failure. Understanding one mistake today turns a difficulty into your own understanding.' },
+  { zh: '唔使同任何人比。今日肯打開嚟做一題，已經係你為自己行嘅一步。', en: 'You do not need to compare yourself with anyone. Opening one question today is a step you took for yourself.' },
+  { zh: '溫唔入腦嗰陣，可以唞 5 分鐘。休息唔係放棄，係畀自己回氣再行。', en: 'When nothing goes in, you can rest for 5 minutes. Resting is not giving up. It lets you breathe and continue.' },
+  { zh: '一步一步嚟就可以。你嘅節奏，由你決定。', en: 'Step by step is enough. Your pace is yours to decide.' },
+  { zh: '分數只反映嗰一日嘅練習，唔定義你，唔代表你嘅上限。', en: 'A score reflects one day of practice. It does not define you or your ceiling.' },
+  { zh: 'Mock 分數唔係判詞。揀一個課題，今日先做好這一小步。', en: 'A mock result is not a verdict. Choose one topic. Today, just this small step.' },
+  { zh: '攰就可以早啲瞓。照顧好自己，先有力氣繼續學，亦有力氣幫身邊嘅人。', en: 'If you are tired, you can sleep early. Caring for yourself gives you strength to keep learning and to help others.' },
+  { zh: '你學到嘅嘢，將來可以幫到自己，亦可以幫到身邊嘅人。', en: 'What you learn can help you, and it can also help the people around you.' },
+  { zh: '卡住嗰陣唔使一個人死撐。可以睇解析第一步，或者搵老師朋友傾一傾。', en: 'When you are stuck, you do not have to push alone. Read the first step of the explanation, or talk it through with a teacher or friend.' },
 ]
 
 export default function EncouragementWall() {

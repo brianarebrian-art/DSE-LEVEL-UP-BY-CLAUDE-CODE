@@ -445,7 +445,7 @@ export default function DashboardPageClient() {
                 href: '/relax',
                 Icon: Wind,
                 title: en ? 'Breathing Space' : '呼吸空間',
-                body: en ? 'Reset your mind, breathe, recharge.' : '停一停，呼吸，回一回氣。',
+                body: en ? 'Pause, breathe, and take care of yourself. Rest is part of learning.' : '停一停，呼吸，照顧好自己。休息係學習嘅一部分。',
                 cta: en ? 'Breathe' : '去唞',
                 tone: 'bg-violet/15 text-violet-strong',
               },
@@ -453,7 +453,7 @@ export default function DashboardPageClient() {
                 href: '#practice-performance',
                 Icon: ChartColumnIncreasing,
                 title: en ? 'Practice performance' : '練習表現',
-                body: en ? 'A range, not a promise — per subject.' : '每科一個範圍，唔係一個承諾。',
+                body: en ? 'A range, not a label and not a promise, per subject.' : '每科一個範圍，唔係標籤，唔係承諾。',
                 cta: en ? 'Have a look' : '睇吓',
                 tone: 'bg-accent/15 text-accent',
               },
@@ -519,13 +519,13 @@ export default function DashboardPageClient() {
         <div className="bg-surface-raised border border-line rounded-2xl p-6 mb-10">
  <div className="flex items-start justify-between gap-3 mb-5 flex-wrap">
  <div>
- <div className="text-xs text-ink-muted mb-1">{en ? 'Efficiency ROI' : '高效溫習 ROI'}</div>
+ <div className="text-xs text-ink-muted mb-1">{en ? 'Your growth, in your own record' : '你嘅成長，只睇你自己嘅紀錄'}</div>
  <div className="text-xl font-medium text-ink">
-                {en ? 'Every drill, a real return' : '每一卷，都係實打實嘅回報'}
+                {en ? 'Each small step becomes understanding you created' : '每一小步，都變成你自己創造嘅理解'}
               </div>
  </div>
  <span className="inline-flex items-center gap-1.5 text-xs text-accent bg-surface-sunken border border-accent/20 px-3 py-1.5 rounded-full">
- <Coins size={13} /> {en ? 'Core features free · no tutoring fees' : '基本功能免費 · 慳返補習費'}
+ <Coins size={13} /> {en ? 'Core features free, no ads · we learn together' : '基本功能免費，冇廣告 · 我哋一齊學'}
             </span>
  </div>
 
@@ -536,26 +536,26 @@ export default function DashboardPageClient() {
  ) : (
  <div className="text-center text-sm text-ink-muted py-12">
                   {en
-                    ? 'Practise a few more topics to unlock your ability radar.'
-                    : '再操多幾個唔同課題，就會解鎖你嘅能力雷達圖。'}
+                    ? 'Practise a few more topics, step by step, and this picture of your learning will grow with you.'
+                    : '一步一步再練幾個課題，呢幅學習圖會陪你慢慢成長。'}
                 </div>
  )}
  </div>
  <div className="text-center sm:text-left">
  <h3 className="mb-1 flex items-center gap-2 text-lg font-medium text-ink">
  <Wrench size={17} aria-hidden className="shrink-0 text-ink-muted" />
-                {en ? 'Blind-spot Repair Worksheet' : '盲點修復卷'}
+                {en ? 'One topic to revisit together' : '一齊重溫一個課題'}
               </h3>
  <p className="text-sm text-ink-muted mb-4">
                 {en
-                  ? `Auto-build a ${SESSION_SIZE}-question drill from your lowest win-rate topics.`
-                  : `自動由你勝率最低嘅課題，砌一份 ${SESSION_SIZE} 題專屬特訓卷。`}
+                  ? `Build a ${SESSION_SIZE}-question set from a topic that has been hard lately. Hard does not mean you cannot. We look at it together, one question at a time.`
+                  : `由最近比較難嘅課題，砌一份 ${SESSION_SIZE} 題練習。難唔代表你唔得，我哋一齊一題一題睇。`}
               </p>
  <button
                 onClick={onRepair}
                 className="btn-secondary"
               >
- <Sparkles size={16} /> {en ? 'Generate repair worksheet' : '一鍵生成：專屬盲點修復卷'}
+ <Sparkles size={16} /> {en ? 'Start with this topic' : '由呢個課題開始'}
               </button>
  </div>
  </div>

@@ -18,8 +18,8 @@ export default function NotesPageHeader({ coverage }: { coverage: { subjects: nu
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
         {en
-          ? 'Read topic notes by subject: core concepts, must-know points, exam technique and common traps. Basic features are free, with no ads; these notes are not official HKEAA material.'
-          : '按學科與課題閱讀自學筆記：核心概念、必記要點、考試技巧同常見陷阱。基本功能免費，冇廣告；筆記並非考評局官方材料。'}
+          ? 'Read one topic at a time: core concepts, key points, exam technique and common traps. You do not need to finish everything today. Basic features are free, with no ads; these notes are not official HKEAA material.'
+          : '一次睇一個課題：核心概念、重點、考試技巧同常見陷阱。今日唔使睇晒全部，先做好這一小步。基本功能免費，冇廣告；筆記並非考評局官方材料。'}
       </p>
       {coverage && coverage.notes > 0 && (
         <p className="mt-1.5 text-sm font-medium text-brand">
@@ -33,7 +33,7 @@ export default function NotesPageHeader({ coverage }: { coverage: { subjects: nu
           {en ? 'Look up a concept' : '查概念'}
         </a>
         <Link href="/subjects" className="inline-flex min-h-11 items-center text-sm font-medium text-brand underline-offset-4 transition-colors duration-150 hover:underline motion-reduce:transition-none">
-          {en ? 'Choose a subject to practise' : '揀科目練習'}
+          {en ? 'Choose a subject. We practise together' : '揀科目，我哋一齊練習'}
         </Link>
       </nav>
     </header>

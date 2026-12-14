@@ -44,7 +44,7 @@ export default function BreathingExercise() {
         ? en ? 'Hold… (7s)' : '屏息⋯⋯（7 秒）'
         : phase === 'out'
           ? en ? 'Breathe out… (8s)' : '呼氣⋯⋯（8 秒）'
-          : en ? 'Take a break — no questions now.' : '而家唔使做題，我哋一齊唞一唞。'
+          : en ? 'Take a break. No questions now. We breathe together, step by step.' : '而家唔使做題。我哋一齊唞一唞，一步一步嚟。'
 
   const scale = phase === 'in' || phase === 'hold' ? 1.45 : 1
   const duration = phase === 'idle' ? 300 : PHASE_MS[phase]
