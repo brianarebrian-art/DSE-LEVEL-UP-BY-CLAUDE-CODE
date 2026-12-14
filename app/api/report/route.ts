@@ -14,7 +14,9 @@ import { safeLog } from '@/lib/safeLog'
 // a student. No IP address or user agent is read. Abuse is limited per IP in proxy.ts
 // (in memory only, never written down).
 //
-// The button treats { error: 'unauthenticated' } as "not saved, please sign in", and any
+// On success the response carries `reference`, an unguessable UUID the student keeps to
+// check status at GET /api/report/status. It is not the sequential row id and links to no
+// account. The button treats { error: 'unauthenticated' } as "not saved, please sign in", and any
 // other non-{ ok: true } as "not sent" with email instead. If the table has not been
 // created yet (migration 0020 not applied), the answer is 503 and the student is pointed
 // to email, so a signed-in report is never silently lost.
@@ -35,9 +37,11 @@ export async function POST(request: Request) {
   try {
     let reference: string | null = null
     const outcome = await insertOnlyIfSignedIn(userId, toRow(parsed.value), async (row) => {
-      const { data, error } = await getServiceSupabase().from(TABLE).insert(row).select('id').single()
+      // 回條編號係資料庫生成嘅不可猜 UUID（reference 欄），唔係順序數字 id：
+      // 數字 id 可以逐個試，查到其他人嘅報告。編號唔連帳戶，只用嚟查狀態。
+      const { data, error } = await getServiceSupabase().from(TABLE).insert(row).select('reference').single()
       if (error) safeLog('error', 'api/report insert', error)
-      else reference = (data as { id?: string } | null)?.id ?? null
+      else reference = (data as { reference?: string } | null)?.reference ?? null
       return { error }
     })
     const http = signedInsertHttp(outcome)

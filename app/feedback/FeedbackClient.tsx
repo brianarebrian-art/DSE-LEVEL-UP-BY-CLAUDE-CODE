@@ -15,6 +15,7 @@ import {
   reflectionCard,
 } from '@/lib/generalFeedback'
 import GuestProductWriteNote from '@/components/GuestProductWriteNote'
+import ReportStatusLookup from '@/components/ReportStatusLookup'
 import { useLocale } from '@/lib/i18n'
 
 const FEATURE_HINT: Record<FeatureId, { zh: string; en: string }> = {
@@ -183,6 +184,9 @@ export default function FeedbackClient() {
           )}
           <p className="mt-4 text-sm text-ink-muted">{tr('可以關閉呢頁。', 'You can close this page.')}</p>
         </article>
+        <div className="mt-6">
+          <ReportStatusLookup />
+        </div>
       </div>
     )
   }
@@ -201,6 +205,12 @@ export default function FeedbackClient() {
           {tr('慢慢揀就得，冇快慢之分。', 'Take your time. There is no pace to keep.')}
         </p>
       </header>
+
+      {/* 報錯回條查詢放喺表格之前：查狀態嘅學生唔使填意見先搵到入口。
+          同報錯對話框共用同一元件，狀態講法一致。 */}
+      <div className="mb-10">
+        <ReportStatusLookup />
+      </div>
 
       <form
         className="space-y-10"

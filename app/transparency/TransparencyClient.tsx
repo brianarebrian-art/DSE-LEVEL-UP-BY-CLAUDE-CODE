@@ -6,6 +6,7 @@ import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 import BankCountScope from '@/components/BankCountScope'
 import type { WithdrawalBatch } from '@/data/questions/repair-stats'
 import HotlineCard from '@/components/HotlineCard'
+import { useHashScrollFocus } from '@/lib/useHashScrollFocus'
 
 const CONTACT = 'dselevelup@gmail.com'
 
@@ -73,6 +74,9 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
   const { locale } = useLocale()
   const en = locale === 'en'
   const counts = useLiveBankCounts()
+  // /community-safety redirect 落嚟嘅 #student-safety（同其他 hash）
+  // 要喺 client render 同即時題數載入之後再捲一次，先入到視口。
+  useHashScrollFocus()
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
@@ -194,7 +198,7 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
       </section>
 
       {/* 學生安全（原 /community-safety 全段；錨點落標題，熱線喺下面清晰顯示、唔摺埋） */}
-      <section id="student-safety" aria-labelledby="student-safety-title" className="scroll-mt-20 border-t border-line pt-10 mt-12">
+      <section id="student-safety" tabIndex={-1} aria-labelledby="student-safety-title" className="scroll-mt-20 border-t border-line pt-10 mt-12 focus:outline-none">
         <h2 id="student-safety-title" className="text-2xl font-medium text-ink mb-3">
           {en ? 'Student safety' : '學生安全'}
         </h2>

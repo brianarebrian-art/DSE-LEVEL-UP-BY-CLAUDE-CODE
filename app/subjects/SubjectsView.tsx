@@ -11,7 +11,7 @@ import {
 } from '@/data/subjects'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 import BankCountScope from '@/components/BankCountScope'
-import { notPractisedSentence } from '@/lib/notPractisedHere'
+import { subjectGapSentence } from '@/lib/notPractisedHere'
 import { subjectInventory, livePracticePath } from './liveInventory'
 import { useLocale } from '@/lib/i18n'
 import { searchSubjects } from '@/lib/subjectSearch'
@@ -55,6 +55,15 @@ export default function SubjectsView() {
   const { status: authStatus } = useAuthSession()
   const [guestUsed, setGuestUsed] = useState(false)
   useEffect(() => { setGuestUsed(hasUsedGuestFreeSession()) }, [])
+  // 題數載入中同載入失敗喺 useLiveBankCounts 都係 counts === null（失敗會
+  // 自動重試，唔清走舊數）。等太耐就講明未能確認，唔好扮仲載入緊；
+  // 期間卡上入口只去科目頁，唔出「開始 N 題」假入口（見 SubjectCard）。
+  const [countsSlow, setCountsSlow] = useState(false)
+  useEffect(() => {
+    if (counts !== null) { setCountsSlow(false); return }
+    const timer = window.setTimeout(() => setCountsSlow(true), 20_000)
+    return () => window.clearTimeout(timer)
+  }, [counts])
   useEffect(() => {
     const live = (id: string) => counts !== null && (subjectInventory(counts, id)?.total ?? 0) > 0
     const attempts = loadAttempts()
@@ -106,15 +115,33 @@ export default function SubjectsView() {
     const mc = inventory?.mc ?? null
     const written = inventory?.written ?? null
     const size = inventory === null ? null : Math.min(SESSION_SIZE, inventory.mc)
-    // 0 條 MC 唔出「開始 N 題」：淨係書寫題嘅科目講明係書寫自評；
-    // 完全 0 題嘅科目行 ComingSoonCard，根本冇開始掣。
+    // 開始掣嘅文字同去向用同一個 inventory（subjectInventory(counts)，
+    // 即 live counts 嘅 mc／written 欄，同卡上題數同一資料源），唔寫死
+    // 科目名：任何科目 MC 跌到 0 都自動跟住變，唔會出「開始 10 題」假入口。
+    //  - mc > 0：開始 min(SESSION_SIZE, mc) 題，去 MC 練習。
+    //  - mc === 0、written > 0：講明暫無選擇題、只有書寫自評；去向經
+    //    livePracticePath 加 &mode=long，真去書寫自評流程（PracticeGate
+    //    嘅 long runner）。唔可以去無 mode 嘅 /practice：嗰度係 MC 池，
+    //    0 MC 科目會空池出錯，唔會自動轉書寫。
+    //  - inventory === null（載入中／未能確認）：唔知有冇 MC，唔出開始掣，
+    //    只去科目頁，唔誤隱藏成科、亦唔出假入口；題數到咗先換返真入口。
+    //  - 完全 0 題：行 ComingSoonCard；呢度保留防禦分支，唔出連結。
     const startLabel = inventory === null
       ? (en ? 'View subject' : '查看科目')
       : inventory.mc > 0
         ? (en ? `Start ${size} questions` : `開始 ${size} 題`)
         : inventory.written > 0
-          ? (en ? 'Start written self-assessment' : '開始書寫自評')
+          ? (en ? 'Start written self-assessment (no MC yet)' : '開始書寫自評（暫無選擇題）')
           : (en ? 'No published questions yet' : '暫未有已公開題目')
+    const startHref = inventory === null
+      ? `/subjects/${s.id}`
+      : inventory.total === 0
+        ? null
+        : livePracticePath(s.id, null, counts)
+    // 逐卡缺口句：25 科每卡都有，中英雙版，來源見 lib/notPractisedHere
+    // subjectGapSentence（卷別結構數據＋同一 inventory）。載入中都出，
+    // 只係唔講 MC／書寫數，唔用全頁通用聲明扮逐卡。
+    const gapSentence = subjectGapSentence(s.id, en, inventory)
     // 2026-09-30（UX 循環 LOOP 5）：卡的底部原本寫「開始練習」，但整張卡只連去科目頁，
     // 學生要在科目頁再撳一次「立即開始」。現在分成兩個連結：
     //   ① 科目名稱 —— 延伸覆蓋整張卡（after:inset-0），去科目頁，行為與以前相同；
@@ -155,23 +182,32 @@ export default function SubjectsView() {
         {inventory !== null ? (
         <div className="text-[11px] text-ink-muted mb-3 tabular-nums">
           {en
-            ? `${inventory!.total} questions · ${mc} MC · ${written} written (self-marked). ${notPractisedSentence(s.id, true) ?? 'This exam has no listening, speaking, practical or school-based assessment; written papers here are self-assessed only.'}`
-            : `共 ${inventory!.total} 題 · MC ${mc} 條 · 書寫（自評）${written} 條。${notPractisedSentence(s.id, false) ?? '本科考試沒有聆聽、口試、實作或校本評核；本站書寫題只作自評。'}`}
+            ? `${inventory!.total} questions · ${mc} MC · ${written} written (self-marked). ${gapSentence}`
+            : `共 ${inventory!.total} 題 · MC ${mc} 條 · 書寫（自評）${written} 條。${gapSentence}`}
         </div>
         ) : (
-        <div aria-hidden className="mb-3 space-y-1.5">
-          <div className="h-3 w-3/4 animate-pulse rounded bg-surface-sunken" />
-          <div className="h-3 w-1/2 animate-pulse rounded bg-surface-sunken" />
+        <div className="mb-3">
+          <div aria-hidden className="mb-1.5 space-y-1.5">
+            <div className="h-3 w-3/4 animate-pulse rounded bg-surface-sunken" />
+            <div className="h-3 w-1/2 animate-pulse rounded bg-surface-sunken" />
+          </div>
+          <p className="text-[11px] text-ink-muted leading-relaxed">{gapSentence}</p>
         </div>
         )}
  <div className="mt-auto flex items-center justify-between gap-3">
- <Link
-            href={counts === null || (subjectInventory(counts, s.id)?.total ?? 0) === 0 ? `/subjects/${s.id}` : livePracticePath(s.id, null, counts)}
+ {startHref !== null ? (
+          <Link
+            href={startHref}
             aria-label={en ? `${s.nameEn}: ${startLabel}` : `${s.name}：${startLabel}`}
             className="btn-secondary relative z-10 text-sm"
           >
             {startLabel} <ArrowRight size={14} aria-hidden />
- </Link>
+          </Link>
+          ) : (
+          <span aria-disabled="true" className="btn-secondary relative z-10 text-sm opacity-60">
+            {startLabel}
+          </span>
+          )}
  <span aria-hidden className="inline-flex min-h-11 items-center text-xs font-medium text-ink-soft group-hover:text-accent transition-colors">
             {en ? 'Topics & papers ›' : '課題及卷別 ›'}
           </span>
@@ -204,6 +240,11 @@ export default function SubjectsView() {
             ? 'The live published inventory is empty for this subject. You can still read its subject page.'
             : '即時公開題庫中呢科暫未有題目，仍可閱讀科目頁。'}
       </p>
+      {/* 0 題／未開放都係 25 卡之一，缺口句照出（卷別＋本站唔包乜），
+          唔可以因為冇題就冇句。題數未知時傳 null，唔講 MC／書寫數。 */}
+      <p className="mt-2 text-[11px] text-ink-muted leading-relaxed">
+        {subjectGapSentence(s.id, en, subjectInventory(counts, s.id))}
+      </p>
  </div>
  )
 
@@ -218,7 +259,17 @@ export default function SubjectsView() {
               第一張卡的「開始 10 題」會落到左下無障礙掣之下（375×812 實測 y=700–748）。 */}
           <p className="text-ink-muted text-sm sm:text-lg max-w-2xl">
             {tl.introA}
-            {counts === null && <span role="status">{en ? 'Loading question counts… ' : '正在載入題數… '}</span>}
+            {counts === null && (
+              <span role="status">
+                {countsSlow
+                  ? en
+                    ? 'Question counts could not be confirmed yet and will retry automatically; subject links below go to each subject page meanwhile. '
+                    : '題數暫時未能確認，會自動重試；下面入口先去各科科目頁。'
+                  : en
+                    ? 'Loading question counts… '
+                    : '正在載入題數… '}
+              </span>
+            )}
             {activeCount !== null && <span className="text-accent">{activeCount}{tl.introLiveA}</span>}
             {writtenMax > 0 && <>{tl.introWrittenA}{writtenMin}{tl.introWrittenB}{writtenMax}{tl.introWrittenC}</>}
             {tl.introB}
@@ -271,7 +322,12 @@ export default function SubjectsView() {
  <li key={s.id}>
  <Link
                     href={counts === null || (subjectInventory(counts, s.id)?.total ?? 0) === 0 ? `/subjects/${s.id}` : livePracticePath(s.id, null, counts)}
-                    aria-label={en ? `${s.nameEn}: open practice` : `${s.name}：開啟練習`}
+                    aria-label={(() => {
+                      const inv = subjectInventory(counts, s.id)
+                      if (inv === null) return en ? `${s.nameEn}: view subject` : `${s.name}：查看科目`
+                      if (inv.mc === 0 && inv.written > 0) return en ? `${s.nameEn}: start written self-assessment (no MC yet)` : `${s.name}：開始書寫自評（暫無選擇題）`
+                      return en ? `${s.nameEn}: open practice` : `${s.name}：開啟練習`
+                    })()}
                     className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-accent/40 bg-surface-raised px-3 text-sm font-medium text-ink transition-colors hover:border-accent"
                   >
                     <SubjectMark subject={s} size="sm" />

@@ -97,9 +97,23 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="mailto:dselevelup@gmail.com" className={linkClass}>
+                {/* 聯絡我們：連去關於頁聯絡段，撳落一定有跳轉。以前淨係
+                    mailto，裝置冇郵件 app 時撳落冇反應，似壞咗（A14）。 */}
+                <Link href="/about#contact" className={linkClass}>
                   {t.footer.contact}
+                </Link>
+              </li>
+              <li>
+                {/* 電郵原文列出，唔使撳先知地址；mailto 只係方便。 */}
+                <a href="mailto:dselevelup@gmail.com" className={`${linkClass} break-all`}>
+                  dselevelup@gmail.com
                 </a>
+              </li>
+              <li>
+                {/* 安全求助入口：學生安全段有熱線，唔摺埋。 */}
+                <Link href="/transparency#student-safety" className={linkClass}>
+                  {en ? 'Student safety and hotlines' : '學生安全及求助熱線'}
+                </Link>
               </li>
               {/* 官方帳戶。經出口閘門，先講明將離開本站。 */}
               {OFFICIAL_SOCIAL.map((s) => (

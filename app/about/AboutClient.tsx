@@ -14,6 +14,7 @@ import Illustration from '@/src/components/ui/Illustration'
 import { MIN_BAND_EVIDENCE } from '@/lib/practiceBand'
 import { lengthBiasedSubjects, OPTION_LENGTH_MEASURED_AT } from '@/lib/optionLengthBias'
 import { getSubject } from '@/data/subjects'
+import { useHashScrollFocus } from '@/lib/useHashScrollFocus'
 
 // 階段 3 合併（2026-12-11）：/about 改為「關於＋方法」一頁。
 // 併入原 /methodology（id="method"）、書寫題自評、適用範圍、
@@ -82,6 +83,8 @@ export default function AboutClient() {
   const { t, locale } = useLocale()
   const m = t.methodology
   const en = locale === 'en'
+  // 頁尾「聯絡我們」連去 #contact；client render 後主動捲動＋焦點。
+  useHashScrollFocus()
   // Frameworks accordion（原 /methodology）：第一個預設打開，頁面唔會空白。
   const [open, setOpen] = useState<Set<number>>(() => new Set([0]))
   const toggle = (i: number) =>
@@ -580,8 +583,8 @@ export default function AboutClient() {
         <FAQSection />
 
         {/* Contact */}
-        <div className="border-t border-line py-6 mt-5">
-          <h2 className="font-medium text-lg mb-3 text-ink">{en ? 'Get in touch' : '聯絡我們'}</h2>
+        <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="scroll-mt-20 border-t border-line py-6 mt-5 focus:outline-none">
+          <h2 id="contact-title" className="font-medium text-lg mb-3 text-ink">{en ? 'Get in touch' : '聯絡我們'}</h2>
           <p className="text-ink-muted mb-4 text-sm leading-relaxed">
             {en
               ? 'Spotted a mistake in a question, or want a subject prioritised? Tell us — accuracy depends on it.'
@@ -608,7 +611,7 @@ export default function AboutClient() {
               </ExternalLinkGate>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* 守護者致謝名單（原 /credits 同一份名單，保留呢份） */}
         <section id="guardians" aria-labelledby="guardians-title" className="scroll-mt-20 mt-5">

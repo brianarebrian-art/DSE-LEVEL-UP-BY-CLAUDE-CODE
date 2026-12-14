@@ -70,3 +70,67 @@ export function notPractisedSentence(subjectId: string, en: boolean): string | n
     ? `Not covered here: ${parts.map((p) => p.en).join(', ')}. Prepare for these separately.`
     : `本站練唔到：${parts.map((p) => p.zh).join('、')}。呢啲部分要另外準備。`
 }
+
+/**
+ * Per-card gap sentence for the subjects grid: ALWAYS a sentence, for every
+ * subject, in both languages. Unlike notPractisedSentence (null when every
+ * part is a written paper, kept for the subject detail page), a card must
+ * never fall back to a page-wide generic line or to a claim about parts the
+ * subject may not have.
+ *
+ * Built only from data already on the page:
+ *  - the subject's real paper list and not-practised parts, from
+ *    PAPER_STRUCTURE via notPractisedHere above (no hand-kept subject list,
+ *    no invented papers);
+ *  - what this site actually offers for the subject right now, from the
+ *    same live inventory the card's counts and start link use
+ *    (`inventory.mc` / `inventory.written`). A subject with 0 MC therefore
+ *    says so here as well as on its start link, and a subject that later
+ *    gains MC stops saying it without a code change.
+ * `inventory === null` means counts are still loading or could not be
+ * confirmed: the offer clause then makes no claim about MC/written counts.
+ * A subject missing from PAPER_STRUCTURE gets the conservative sentence
+ * only (no paper list is invented for it).
+ */
+export function subjectGapSentence(
+  subjectId: string,
+  en: boolean,
+  inventory: { mc: number; written: number } | null,
+): string {
+  const st = PAPER_STRUCTURE[subjectId]
+  const papers = st ? [...new Set(st.sections.map((s) => s.paper))] : []
+  const parts = notPractisedHere(subjectId)
+
+  const offer = inventory === null
+    ? en
+      ? 'Practice here is not a full mock of the exam papers; written questions are self-assessed only, with no human marking'
+      : '本站練習唔係完整公開試卷別模擬，書寫題只作自評、無真人批改'
+    : inventory.mc > 0 && inventory.written > 0
+      ? en
+        ? 'This site only has multiple-choice and self-assessed written questions; it is not a full mock of the exam papers, and written answers get no human marking'
+        : '本站只有選擇題同書寫自評題，唔係完整公開試卷別模擬；書寫答案無真人批改'
+      : inventory.mc === 0 && inventory.written > 0
+        ? en
+          ? 'This site has no multiple-choice questions for this subject yet, only self-assessed written questions; it is not a full mock of the exam papers, and written answers get no human marking'
+          : '本站暫無選擇題，只有書寫自評題，唔係完整公開試卷別模擬；書寫答案無真人批改'
+        : inventory.mc > 0
+          ? en
+            ? 'This site only has multiple-choice questions for this subject, with no self-assessed written questions yet; it is not a full mock of the exam papers'
+            : '本站只有選擇題，暫無書寫自評題，唔係完整公開試卷別模擬'
+          : en
+            ? 'This site has no published questions for this subject yet, and practice here is not a full mock of the exam papers'
+            : '本站暫未有已公開題目，練習亦唔係完整公開試卷別模擬'
+
+  if (en) {
+    const paperPart = papers.length ? `Exam papers: Paper ${papers.join(', ')}. ` : ''
+    const missingPart = parts.length
+      ? `Not covered here: ${parts.map((p) => p.en).join(', ')}. Prepare for these separately. `
+      : ''
+    return `${paperPart}${missingPart}${offer}.`
+  }
+  const paperPart = papers.length ? `本科公開試卷別：卷 ${papers.join('、')}。` : ''
+  const missingPart = parts.length
+    ? `本站練唔到：${parts.map((p) => p.zh).join('、')}。呢啲部分要另外準備。`
+    : ''
+  return `${paperPart}${missingPart}${offer}。`
+}
