@@ -2341,3 +2341,96 @@ html { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px) + 12px); }
 .hotline-bar {
   bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
 }
+
+/* ══ 深色對比修復 + 底部 IG 動態（Ho 2026-12-14）══════════════════════
+   根因：--btn-primary 只喺 :root 定義深青 #0e4f4a，深色主題冇覆寫。
+   次要／文字／圖示掣、熱線連結、底部選中格全部用佢做字色，
+   落深底 #252422 只有 1.65:1，近乎隱形。主掣白字雖清楚，
+   但深青底同深色頁底融埋，掣邊界睇唔出。
+   修法：深色實心掣改淺青填色 + 深字（同 accent 方向一致），
+   正文／輔助字整體調亮一階，邊線加深，危險色調亮。
+   對比（最差底 #2f2e2c）：ink #f5efe4 11.9、ink-soft #e3ddd2 10.0、
+   ink-muted #c9c2b8 7.7、btn-primary #8fc1b8 6.8（落卡面 7.8）、
+   深字 on 淺青 8.4、danger #f0a08e 6.5。全部過 AA 正文 4.5。 */
+:root[data-theme='cyber'] {
+  --btn-primary: #8fc1b8;
+  --btn-primary-hover: #a8d2c9;
+  --btn-primary-active: #c2e2da;
+  --btn-danger: #f0a08e;
+  --btn-danger-hover: #f7bda9;
+  --btn-focus: #f0b090;
+  --color-ink: #f5efe4;
+  --color-ink-soft: #e3ddd2;
+  --color-ink-muted: #c9c2b8;
+  --color-ink-faint: #a8a095;
+  --color-ml-ink: #f5efe4;
+  --color-ml-ink-soft: #c9c2b8;
+  --color-line: rgba(240, 232, 220, 0.18);
+  --color-line-strong: rgba(240, 232, 220, 0.36);
+}
+/* 淺填色掣配深字：白字落淺青只有約 1.9:1，必須覆寫寫死嘅 #fff */
+:root[data-theme='cyber'] .btn-primary,
+:root[data-theme='cyber'] .practice-next-btn {
+  color: #10201d;
+}
+:root[data-theme='cyber'] .btn-danger-confirm {
+  color: #2a130d;
+}
+:root[data-theme='cyber'] .btn-secondary,
+:root[data-theme='cyber'] .practice-retry-btn {
+  border-color: var(--btn-primary);
+  color: var(--btn-primary);
+}
+:root[data-theme='cyber'] .btn-primary:disabled,
+:root[data-theme='cyber'] .btn-secondary:disabled,
+:root[data-theme='cyber'] .btn-danger:disabled,
+:root[data-theme='cyber'] .btn-danger-confirm:disabled {
+  opacity: 0.75;
+}
+/* 深色 placeholder／停用字唔好沉底 */
+:root[data-theme='cyber'] ::placeholder { color: #b8b0a4; opacity: 1; }
+
+/* ── 底部導航 IG 式動態反饋 ──────────────────────────────────────────
+   按下：icon 即刻縮到 0.82（觸感回饋，唔等跳頁）；
+   放手／選中：彈回 1.1 並微微上移，spring 曲線帶少少 overshoot；
+   選中格 icon 有藥丸底襯 + 填色，標籤加粗變主色。
+   只郁 transform／background，唔郁版面；reduced-motion 全停。 */
+.bottom-tab {
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms var(--ease-out);
+}
+.bottom-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 14px;
+  border-radius: 999px;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 180ms var(--ease-out);
+  will-change: transform;
+}
+.bottom-tab:active .bottom-tab-icon {
+  transform: scale(0.82);
+  transition-duration: 90ms;
+}
+.bottom-tab[aria-current='page'] .bottom-tab-icon {
+  transform: translateY(-1px) scale(1.08);
+  background: var(--color-brand-soft);
+}
+.bottom-tab[aria-current='page']:active .bottom-tab-icon {
+  transform: translateY(-1px) scale(0.88);
+  transition-duration: 90ms;
+}
+.bottom-tab-label {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bottom-tab:active .bottom-tab-label { transform: scale(0.94); }
+@media (prefers-reduced-motion: reduce) {
+  .bottom-tab-icon, .bottom-tab-label { transition: none; }
+  .bottom-tab:active .bottom-tab-icon,
+  .bottom-tab[aria-current='page'] .bottom-tab-icon,
+  .bottom-tab:active .bottom-tab-label { transform: none; }
+}
+html.no-motion .bottom-tab-icon,
+html.no-motion .bottom-tab-label { transition: none !important; }
+html.no-motion .bottom-tab:active .bottom-tab-icon { transform: none !important; }

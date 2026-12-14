@@ -49,12 +49,20 @@ export default function BottomNav() {
                 href={href}
                 prefetch={BOTTOM_PREFETCH_OFF.has(href) ? false : undefined}
                 aria-current={active ? 'page' : undefined}
-                className={`pressable flex min-h-[56px] min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-center text-[11px] leading-tight [overflow-wrap:anywhere] ${
+                className={`bottom-tab flex min-h-[56px] min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-center text-[11px] leading-tight [overflow-wrap:anywhere] ${
                   active ? 'font-bold text-[var(--btn-primary)] shadow-[inset_0_3px_0_var(--btn-primary)]' : 'font-medium text-ink-muted'
                 }`}
               >
-                <Icon size={22} aria-hidden strokeWidth={active ? 2.25 : 1.75} />
-                <span className="px-0.5 text-center leading-[1.15]">{label}</span>
+                <span className="bottom-tab-icon">
+                  <Icon
+                    size={22}
+                    aria-hidden
+                    strokeWidth={active ? 2.25 : 1.75}
+                    fill={active ? 'currentColor' : 'none'}
+                    fillOpacity={active ? 0.18 : 0}
+                  />
+                </span>
+                <span className="bottom-tab-label px-0.5 text-center leading-[1.15]">{label}</span>
               </Link>
             </li>
           )
