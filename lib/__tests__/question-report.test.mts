@@ -99,7 +99,7 @@ test('reference is an unguessable UUID and status lookup leaks nothing extra', (
     assert.match(status, new RegExp(`${db}: '(received|checking|fixed|no_change)'`), db)
   }
   assert.doesNotMatch(status, /\?\? 'received'/)
-  assert.match(status, /error: 'unavailable'.*503/s)
+  assert.match(status, /error: 'unavailable'[\s\S]*503/)
 
   const migration = read('supabase/migrations/20261214161500_question_report_reference.sql')
   assert.match(migration, /add column if not exists reference uuid/)
