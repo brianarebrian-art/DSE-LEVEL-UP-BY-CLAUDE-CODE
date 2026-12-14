@@ -105,10 +105,15 @@ export default function HomePage() {
                 ? `DSE multiple-choice practice · one set of ${SESSION_SIZE} questions a day, about ${sessionMins} minutes, at your own pace.`
                 : `DSE 選擇題練習 · 每日 1 節 ${SESSION_SIZE} 題，約 ${sessionMins} 分鐘。唔使趕，按自己節奏就可以。`}
             </p>
-            <p className="hero-line hero-line-4 reading-pretty mx-auto mb-5 max-w-xl text-sm leading-relaxed text-ink-muted md:mx-0">
+            <p className="hero-line hero-line-4 reading-pretty mx-auto mb-3 max-w-xl text-sm leading-relaxed text-ink-muted md:mx-0">
               {en
                 ? 'Core features are free, with no ads. Made for Hong Kong students, with SEN-friendly choices.'
                 : '基本功能免費，冇廣告。為香港同學而設，照顧 SEN 需要。'}
+            </p>
+            <p className="hero-line hero-line-4 reading-pretty mx-auto mb-5 max-w-xl text-sm leading-relaxed text-ink-muted md:mx-0">
+              {en
+                ? 'People come first: a score does not define you. Each practice turns a difficulty into value you create for yourself and others.'
+                : '以人為本：成績唔定義你。每一次練習，都係將困難變成自己創造嘅價值。'}
             </p>
             <div className="mb-4">
               <ContinueCard />

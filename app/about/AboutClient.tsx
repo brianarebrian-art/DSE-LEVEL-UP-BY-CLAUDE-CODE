@@ -120,8 +120,8 @@ export default function AboutClient() {
           </p>
           <p className="text-ink-muted text-sm mt-4 leading-relaxed">
             {en
-              ? 'We turn four ideas from Confucius into the platform’s design: teach to the learner, education for all, learning through struggle, and benevolence at the core. Below that: how the questions are written, what the method does and does not cover, and how the practice figures are worked out.'
-              : '我哋將孔子四個教育理念放咗入平台設計入面：因材施教、有教無類、啟發式教學，同埋仁。下面仲會講出題方法、呢套方法涵蓋到咩同涵蓋唔到咩，同埋練習表現係點計出嚟。'}
+              ? 'We turn four ideas from Confucius into the platform’s design: teach to the learner, education for all, learning through struggle, and benevolence at the core. We also hold to people first, value creation, and growing from within. Below that: how the questions are written, what the method does and does not cover, and how the practice figures are worked out.'
+              : '我哋將孔子四個教育理念放咗入平台設計入面：因材施教、有教無類、啟發式教學，同埋仁。我哋亦堅持以人為本、價值創造、人間革命。下面仲會講出題方法、呢套方法涵蓋到咩同涵蓋唔到咩，同埋練習表現係點計出嚟。'}
           </p>
         </div>
 
@@ -140,6 +140,36 @@ export default function AboutClient() {
               </p>
             </div>
           ))}
+        </div>
+
+        {/* 價值觀：以人為本、價值創造、人間革命。只講做事原則，唔宣教，唔扮官方。 */}
+        <div className="border-t border-line py-6">
+          <h2 className="font-medium text-lg text-ink mb-3">{en ? 'What we believe' : '我哋相信嘅事'}</h2>
+          <div className="space-y-4 text-sm leading-relaxed text-ink-soft">
+            <p>
+              <strong className="text-ink">{en ? 'People come first. ' : '以人為本。'}</strong>
+              {en
+                ? 'Every student has worth that no score can measure. We design for the person in front of the screen, including students who need more time, clearer steps, or a quieter space.'
+                : '每個學生都有分數量度唔到嘅價值。我哋為螢幕前嗰個人而設計，包括需要多啲時間、清楚啲步驟，或者安靜啲空間嘅同學。'}
+            </p>
+            <p>
+              <strong className="text-ink">{en ? 'Create value. ' : '價值創造。'}</strong>
+              {en
+                ? 'Learning is not only about getting an answer right. It is about turning a difficulty into understanding, and using what you learn to help yourself and the people around you.'
+                : '學習唔只係答啱一題。係將困難變成理解，再用學到嘅嘢幫助自己同身邊嘅人。'}
+            </p>
+            <p>
+              <strong className="text-ink">{en ? 'Grow from within. ' : '人間革命。'}</strong>
+              {en
+                ? 'Real change starts with one person deciding not to give up. One topic, one question, one honest retry at a time, you build a stronger self.'
+                : '真正嘅改變，由一個人決定唔放棄開始。一個課題、一條題、一次認真重做，慢慢建立更強嘅自己。'}
+            </p>
+            <p className="text-ink-muted">
+              {en
+                ? 'These values are inspired by Daisaku Ikeda and the Soka Gakkai spirit of humanism, value creation, and human revolution. DSE Level Up is not an official Soka Gakkai website and does not teach religion. Students of every background are welcome here.'
+                : '呢啲價值觀受池田大作先生同創價學會以人為本、價值創造、人間革命嘅精神啟發。DSE Level Up 唔係創價學會官方網站，唔會宣教。任何背景嘅學生都歡迎使用。'}
+            </p>
+          </div>
         </div>
 
         {/* Promise — 去重後只留三點；自動檢查詳述見 /transparency */}
