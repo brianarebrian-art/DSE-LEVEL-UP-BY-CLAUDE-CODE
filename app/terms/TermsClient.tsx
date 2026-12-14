@@ -99,8 +99,8 @@ export default function TermsClient() {
         </p>
         <p>
           {en
-            ? 'One credit generates one paper. If generation fails, no trial or credit is deducted. Regenerating the same paper specification does not deduct again; changing the specification, including adding the answer booklet afterwards, is a new paper and uses another credit. Credits have no cash value, cannot be transferred, and do not expire while the account remains in use unless we give reasonable notice of a change.'
-            : '一份額度生成一份卷。生成失敗唔會扣試用或額度。同一規格重新生成唔會重扣；改規格，包括生成後先加答案卷，係新一份卷，會再用一份額度。額度冇現金價值、唔可以轉讓；帳戶使用期間唔設到期，如有改變會合理通知。'}
+            ? 'Each successfully generated new paper uses one credit, including generating again with the same specification, because the questions are newly drawn. If generation fails or is interrupted, retrying does not deduct again. Reprinting a paper you have already generated costs nothing. Changing the subject, topics, difficulty or language, or adding the answer booklet afterwards, is a new paper and uses another credit. Credits have no cash value, cannot be transferred, and do not expire while the account remains in use unless we give reasonable notice of a change.'
+            : '每次成功生成一份新卷用一份額度，包括同一規格再生成，因為題目會重新抽。生成失敗或中斷後重試，唔會重扣。重印已生成嘅卷唔扣額。改科目、課題、難度或語言，或者生成後先加答案卷，係新一份卷，會再用一份額度。額度冇現金價值、唔可以轉讓；帳戶使用期間唔設到期，如有改變會合理通知。'}
         </p>
         <p>
           {en

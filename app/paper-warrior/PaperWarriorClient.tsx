@@ -779,7 +779,7 @@ export default function PaperWarriorClient() {
               : !paywall.trialUsed
                 ? tr(`今次用免費試用 1 份。現有付費額度 ${paywall.credits} 份；生成後付費額度不變。生成失敗唔扣額。`, `This paper uses your free trial. Paid credits now: ${paywall.credits}; unchanged after generating. If generation fails, nothing is deducted.`)
                 : tr(`今次扣 1 份額度。現有餘額 ${paywall.credits} 份；生成後剩 ${Math.max(paywall.credits - 1, 0)} 份。生成失敗唔扣額。`, `This paper costs 1 credit. Balance now: ${paywall.credits}; after generating: ${Math.max(paywall.credits - 1, 0)}. If generation fails, nothing is deducted.`)}</p>
-            <p className="mt-2 text-ink-soft">{tr('重新生成一份新卷（改科目、課題、難度、語言，或者生成後先加答案卷）會再扣 1 份額度。重印同一份已生成嘅卷唔扣額。基本功能免費，冇廣告；收費只限列印練習卷。', 'Generating a new paper again (changing subject, topics, difficulty or language, or adding the answer booklet afterwards) costs another credit. Reprinting the same generated paper costs nothing. Core features are free with no ads; only printable papers are paid.')}</p>
+            <p className="mt-2 text-ink-soft">{tr('每次成功生成一份新卷扣 1 份額度，包括同一規格再生成（題目會重新抽），同改科目、課題、難度、語言，或者生成後先加答案卷。生成失敗或中斷後重試唔重扣。重印同一份已生成嘅卷唔扣額。基本功能免費，冇廣告；收費只限列印練習卷。', 'Each successfully generated new paper costs 1 credit, including generating again with the same specification (questions are newly drawn), and changing subject, topics, difficulty or language, or adding the answer booklet afterwards. Retrying after a failed or interrupted generation does not deduct again. Reprinting the same generated paper costs nothing. Core features are free with no ads; only printable papers are paid.')}</p>
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
             <button
