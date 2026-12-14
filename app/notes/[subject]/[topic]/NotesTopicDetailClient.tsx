@@ -376,7 +376,7 @@ export default function NotesTopicDetailClient({
 
           {/* 工具列只留一處 */}
           <div className="no-print mt-4 flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-            <button type="button" onClick={() => window.print()} className={`${toolBtn} border-brand bg-brand text-on-accent hover:border-brand`}>
+            <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 shrink-0 touch-manipulation items-center gap-1.5 rounded-lg border border-brand bg-brand px-3.5 py-2 text-sm font-semibold text-on-accent transition-transform duration-150 hover:border-brand active:scale-[0.97] motion-reduce:transition-none">
               <Printer size={15} aria-hidden="true" />
               {tr('列印／儲存 PDF', 'Print / Save PDF')}
             </button>
@@ -407,7 +407,11 @@ export default function NotesTopicDetailClient({
               type="button"
               onClick={toggleBookmark}
               aria-pressed={bookmarked}
-              className={`${toolBtn} ${bookmarked ? 'border-brand/50 bg-brand-soft text-brand' : ''}`}
+              className={
+                bookmarked
+                  ? 'inline-flex min-h-11 shrink-0 touch-manipulation items-center gap-1.5 rounded-lg border border-brand/50 bg-brand-soft px-3.5 py-2 text-sm font-medium text-brand transition-transform duration-150 active:scale-[0.97] motion-reduce:transition-none'
+                  : toolBtn
+              }
             >
               <Bookmark size={15} aria-hidden="true" fill={bookmarked ? 'currentColor' : 'none'} />
               {bookmarked ? tr('已收藏', 'Bookmarked') : tr('收藏', 'Bookmark')}
