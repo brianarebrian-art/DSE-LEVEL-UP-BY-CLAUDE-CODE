@@ -3,9 +3,9 @@ import { topicNotesSeoDescription } from '@/lib/dynamicSeoDescriptions'
 import { notFound } from 'next/navigation'
 import { getActiveSubjects, getSubject } from '@/data/subjects'
 import { getSubjectStudyNotes, getStudyNote } from '@/lib/notes/studyNotes'
+import { orderedNoteTopics } from '@/lib/notes/topicOrder'
 import { JsonLd } from '@/components/Seo/JsonLd'
-import NotesSubjectClient from '../NotesSubjectClient'
-import { NotesTopicHeader, NotesTopicSiblings } from './NotesTopicChrome'
+import NotesTopicDetailClient from './NotesTopicDetailClient'
 
 // Structured data mirrors the bilingual visible note, independent of client locale.
 const tr = (zh: string, en: string) => `${zh} · ${en}`
@@ -43,7 +43,7 @@ export default async function NotesTopicPage({
   const note = await getStudyNote(subject, topic)
   if (!meta || !note) notFound()
 
-  const siblings = Object.values(await getSubjectStudyNotes(subject)).filter((n) => n.topicId !== topic)
+  const topics = orderedNoteTopics(subject, await getSubjectStudyNotes(subject), topic)
   const path = `/notes/${subject}/${topic}`
   const h1 = `${note.titleZh}自學筆記 · ${note.titleEn} revision notes` // i18n-exempt: bilingual H1
 
@@ -92,12 +92,16 @@ export default async function NotesTopicPage({
     <>
       <JsonLd data={jsonLd} />
       <div className="min-h-screen bg-surface text-ink-soft">
-        {/* SEO／AEO 可見正文：列印同螢幕互動版交俾 client（MathText＋QR），避免雙份。 */}
-        <NotesTopicHeader titleZh={note.titleZh} titleEn={note.titleEn} conceptZh={note.conceptZh} conceptEn={note.conceptEn} />
-
-        <NotesSubjectClient subjectId={subject} initialTopic={topic} />
-
-        <NotesTopicSiblings subject={subject} nameZh={meta.name} nameEn={meta.nameEn} siblings={siblings} />
+        {/* 詳情頁專用閱讀模板（2026-12-14）：標題＋正文即刻見，
+            課題導航收埋抽屜，次序同科目頁共用 orderedNoteTopics。
+            唔再疊頁首摘要（同核心概念逐字重複）同同科課題格。 */}
+        <NotesTopicDetailClient
+          subjectId={subject}
+          subjectNameZh={meta.name}
+          subjectNameEn={meta.nameEn}
+          note={note}
+          topics={topics}
+        />
       </div>
     </>
   )

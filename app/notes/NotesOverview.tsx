@@ -12,19 +12,52 @@ import { subjectInventory } from '@/app/subjects/liveInventory'
 import { getSubjectStudyNotes, STUDY_NOTE_SUBJECT_IDS } from '@/lib/notes/studyNotes'
 import { getTopicStats, type TopicStatEntry } from '@/lib/topicStats'
 
-// 知識凝結總覽 —— 每個有題目嘅科目一張卡。全部數字由真題庫／你嘅 localStorage 計，
-// 冇做過就顯示「仲未做過」，唔會當 0% 咁寫。
+// 學科筆記列表（2026-12-14 大改）：科目行先，手機第一版見到科目。
+// 查概念移到科目之後（見 app/notes/page.tsx）；呢度只做搜尋、
+// 分類篩選同科目索引。卡片資訊以筆記為主，題庫題數同個人紀錄次要。
+//
+// 分類按科目真實屬性分：必修（category=core）同數學延伸
+// （category=extended）跟 data/subjects.ts；選修科按學科領域分組，
+// 經濟歸「商科與經濟」、健社同旅遊歸「商科與服務」係保守分組，
+// 唔係考評局官方分類，介面唔會咁宣稱。
+// 排序固定：分類次序 → subjects.ts 內原有次序，唔再按做題量浮動，
+// 學生每次入嚟都喺同一位置搵到同一科。
+
+type GroupId = 'core' | 'maths' | 'science' | 'humanities' | 'language' | 'business' | 'technology' | 'arts'
+
+const GROUPS: { id: GroupId; zh: string; en: string; subjectIds: string[] }[] = [
+  { id: 'core', zh: '必修', en: 'Core', subjectIds: ['chinese', 'english', 'math', 'csd'] },
+  { id: 'maths', zh: '數學延伸', en: 'Maths extended', subjectIds: ['m1', 'm2'] },
+  { id: 'science', zh: '理科', en: 'Science', subjectIds: ['physics', 'chemistry', 'biology'] },
+  { id: 'humanities', zh: '人文與社會', en: 'Humanities', subjectIds: ['chinese-history', 'history', 'geography', 'ethics-religious'] },
+  { id: 'language', zh: '語文與文學', en: 'Language & literature', subjectIds: ['chinese-literature', 'english-literature'] },
+  { id: 'business', zh: '商科與服務', en: 'Business & services', subjectIds: ['bafs', 'economics', 'ths', 'health-management'] },
+  { id: 'technology', zh: '科技與應用', en: 'Technology', subjectIds: ['ict', 'design-tech', 'technology-living'] },
+  { id: 'arts', zh: '藝術與體育', en: 'Arts & PE', subjectIds: ['visual-arts', 'music', 'pe'] },
+]
+
+const GROUP_OF = new Map<string, GroupId>()
+const ORDER_OF = new Map<string, number>()
+GROUPS.forEach((g, gi) => g.subjectIds.forEach((id, i) => {
+  GROUP_OF.set(id, g.id)
+  ORDER_OF.set(id, gi * 100 + i)
+}))
 
 interface Row {
   id: string
   name: string
   nameEn: string
+  group: GroupId | null
   topics: number | null
   questions: number | null
   notes: number | null
+  sampleZh: string[]
+  sampleEn: string[]
   attempted: number
   wrong: number
 }
+
+const hasCjk = (s: string) => /[\u3400-\u9fff]/.test(s)
 
 export default function NotesOverview() {
   const { locale } = useLocale()
@@ -32,14 +65,23 @@ export default function NotesOverview() {
   const tr = (zh: string, e: string) => (en ? e : zh)
   const [stats, setStats] = useState<TopicStatEntry[]>([])
   const [query, setQuery] = useState('')
+  const [group, setGroup] = useState<GroupId | 'all'>('all')
   const [saved, setSaved] = useState<{ subjectId: string; topicId: string; title: string }[]>([])
   const counts = useLiveBankCounts()
-  const [noteCoverage, setNoteCoverage] = useState<Record<string, number>>({})
+  const [noteInfo, setNoteInfo] = useState<Record<string, { count: number; sampleZh: string[]; sampleEn: string[] }> | null>(null)
+  const [noteError, setNoteError] = useState(false)
   useEffect(() => {
     let alive = true
-    Promise.all(STUDY_NOTE_SUBJECT_IDS.map(async (id) => [id, Object.keys(await getSubjectStudyNotes(id)).length] as const))
-      .then((entries) => { if (alive) setNoteCoverage(Object.fromEntries(entries)) })
-      .catch(() => { /* Unknown note coverage never becomes a false zero. */ })
+    Promise.all(STUDY_NOTE_SUBJECT_IDS.map(async (id) => {
+      const notes = Object.values(await getSubjectStudyNotes(id))
+      return [id, {
+        count: notes.length,
+        sampleZh: notes.slice(0, 3).map((n) => n.titleZh),
+        sampleEn: notes.slice(0, 3).map((n) => n.titleEn).filter((t) => t && !hasCjk(t)),
+      }] as const
+    }))
+      .then((entries) => { if (alive) setNoteInfo(Object.fromEntries(entries)) })
+      .catch(() => { if (alive) setNoteError(true) })
     return () => { alive = false }
   }, [])
 
@@ -54,149 +96,150 @@ export default function NotesOverview() {
     for (const s of subjects) {
       const sum = subjectInventory(counts, s.id)
       const hasNoteCatalog = STUDY_NOTE_SUBJECT_IDS.some((id) => id === s.id)
-      // 載入中（counts=null）先列晒全部科目配骨架，唔好等題數到先逐張彈出嚟；
+      // 載入中（counts=null）先列晒全部科目，唔好等題數到先逐張彈出嚟；
       // 載入完成先篩走冇筆記又冇題嘅科目。
       if (counts !== null && !hasNoteCatalog && (sum === null || sum.total === 0)) continue
       const mine = stats.filter((e) => e.subjectId === s.id)
+      const info = noteInfo?.[s.id]
       out.push({
         id: s.id,
         name: s.name,
         nameEn: s.nameEn,
+        group: GROUP_OF.get(s.id) ?? null,
         topics: sum === null ? null : Object.values(sum.topics).filter((t) => t.total > 0).length,
         questions: sum?.total ?? null,
-        notes: noteCoverage[s.id] ?? null,
+        notes: info?.count ?? null,
+        sampleZh: info?.sampleZh ?? [],
+        sampleEn: info?.sampleEn ?? [],
         attempted: mine.reduce((n, e) => n + e.total, 0),
         wrong: mine.reduce((n, e) => n + e.wrong, 0),
       })
     }
-    // 做得最多嘅排前（你最落力嗰科最想溫）
-    return out.sort((a, b) => b.attempted - a.attempted || (b.questions ?? -1) - (a.questions ?? -1))
-  }, [stats, counts, noteCoverage])
+    return out.sort((a, b) => (ORDER_OF.get(a.id) ?? 999) - (ORDER_OF.get(b.id) ?? 999))
+  }, [stats, counts, noteInfo])
 
-  const totalAttempted = rows.reduce((n, r) => n + r.attempted, 0)
-  const visibleRows = query.trim()
-    ? rows.filter((r) => `${r.name} ${r.nameEn}`.toLowerCase().includes(query.trim().toLowerCase()))
-    : rows
+  const q = query.trim().toLowerCase()
+  const visibleRows = rows.filter((r) =>
+    (group === 'all' || r.group === group) &&
+    (!q || `${r.name} ${r.nameEn}`.toLowerCase().includes(q)),
+  )
+  const presentGroups = GROUPS.filter((g) => rows.some((r) => r.group === g.id))
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
-      <header className="mb-6 flex items-start gap-4">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden="true" width={714} height={581} className="mascot hidden w-24 shrink-0 sm:block" />
-        <div>
-        <h2 className="font-serif text-3xl font-semibold text-ink">
-          {tr('學科筆記', 'Subject notes')}
-        </h2>
-        <div className="mt-2 h-1 w-14 rounded bg-brand" aria-hidden="true" />
-        <p className="mt-1 text-sm text-ink-muted">
-          {tr(
-            '按課題閱讀現有自學筆記，可列印／儲存 PDF；筆記內容與即時公開題庫分開顯示。',
-            'Read available topic notes and print or save them as PDF. Note availability is separate from the live published question inventory.',
-          )}
-        </p>
-        </div>
-      </header>
-
-      <label className="no-print mb-5 flex min-h-[48px] items-center gap-2 rounded-[10px] border border-line bg-surface-raised px-3">
+    <div className="mx-auto max-w-4xl px-4 pb-4 pt-5">
+      <label className="no-print flex min-h-[48px] items-center gap-2 rounded-[10px] border border-line bg-surface-raised px-3 focus-within:border-brand">
         <Search size={16} className="shrink-0 text-ink-muted" aria-hidden="true" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={tr('搜尋科目…', 'Search subjects…')}
           aria-label={tr('搜尋科目', 'Search subjects')}
-          className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-muted"
+          className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-muted"
         />
       </label>
 
+      <div className="no-print mt-3 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:thin]" role="group" aria-label={tr('按分類篩選', 'Filter by group')}>
+        {[{ id: 'all' as const, zh: '全部', en: 'All' }, ...presentGroups].map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            aria-pressed={group === g.id}
+            onClick={() => setGroup(g.id)}
+            className={`min-h-11 shrink-0 touch-manipulation rounded-full px-3.5 text-sm transition-colors duration-150 motion-reduce:transition-none active:scale-[0.97] ${
+              group === g.id
+                ? 'bg-brand font-medium text-on-accent'
+                : 'border border-line bg-surface-raised text-ink-muted hover:text-ink'
+            }`}
+          >
+            {en ? g.en : g.zh}
+          </button>
+        ))}
+      </div>
+
+      <p className="mt-2 text-xs text-ink-muted" role="status">
+        {tr(
+          `顯示 ${visibleRows.length} 科，按必修、延伸、選修分類排列。`,
+          `Showing ${visibleRows.length} subjects, ordered core first, then extended and elective groups.`,
+        )}
+      </p>
+
+      <ul className="mt-2 grid sm:grid-cols-2 sm:gap-x-8">
+        {visibleRows.map((r) => {
+          const sub = getSubject(r.id)
+          const sample = en ? r.sampleEn : r.sampleZh
+          return (
+            <li key={r.id} className="border-b border-line">
+              <Link
+                href={`/notes/${r.id}`}
+                className="group flex min-h-[72px] items-center gap-3 py-3.5 transition-colors duration-150 motion-reduce:transition-none active:bg-surface-sunken"
+              >
+                {sub ? <SubjectMark subject={sub} size="sm" /> : null}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-base font-semibold text-ink group-hover:text-brand">
+                    {en ? r.nameEn : r.name}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-ink-muted">
+                    {r.notes !== null
+                      ? tr(`${r.notes} 份課題筆記`, `${r.notes} topic notes`)
+                      : noteError
+                        ? tr('筆記份數暫時未能確認', 'Note count unavailable right now')
+                        : tr('正在載入筆記份數…', 'Loading note counts…')}
+                    {sample.length > 0 && (
+                      <span className="text-ink-muted"> · {sample.join(en ? ' · ' : '、')}</span>
+                    )}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-ink-muted">
+                    {r.questions === null
+                      ? tr('即時題數載入中／暫時未能確認', 'Live question count loading or unavailable')
+                      : tr(`題庫 ${r.questions} 題 · ${r.topics} 個有題課題`, `Bank: ${r.questions} questions · ${r.topics} topics`)}
+                    {r.attempted > 0 && tr(` · 你做過 ${r.attempted} 題，錯 ${r.wrong} 題`, ` · You did ${r.attempted}, missed ${r.wrong}`)}
+                  </span>
+                </span>
+                <ArrowRight size={16} className="shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-brand motion-reduce:transition-none" aria-hidden="true" />
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+      {visibleRows.length === 0 && (
+        <p className="py-10 text-center text-sm text-ink-muted">
+          {tr('搵唔到呢科，試吓其他字或分類。', 'No subject matches that search or group.')}
+        </p>
+      )}
+
       {saved.length > 0 && (
-        <section className="mb-6" aria-label={tr('收藏咗嘅筆記', 'Bookmarked notes')}>
-          <h3 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-brand">
-            <Bookmark size={15} aria-hidden="true" /> {tr('收藏咗嘅筆記', 'Bookmarked notes')}
-          </h3>
-          <ul className="divide-y divide-line border-y border-line">
-            {saved.map((s) => (
-              <li key={`${s.subjectId}/${s.topicId}`}>
-                <Link href={`/notes/${s.subjectId}/${s.topicId}`} className="flex min-h-11 items-center justify-between gap-2 py-2 text-sm text-ink hover:text-brand">
-                  <span>{s.title}</span>
-                  <span className="text-xs text-ink-muted">{getSubject(s.subjectId)?.name ?? s.subjectId}</span>
-                </Link>
-              </li>
-            ))}
+        <section className="mt-8" aria-label={tr('收藏咗嘅筆記', 'Bookmarked notes')}>
+          <h2 className="flex items-center gap-1.5 text-base font-semibold text-ink">
+            <Bookmark size={15} className="text-brand" aria-hidden="true" /> {tr('收藏咗嘅筆記', 'Bookmarked notes')}
+          </h2>
+          <ul className="mt-1 divide-y divide-line border-y border-line">
+            {saved.map((s) => {
+              const sub = getSubject(s.subjectId)
+              // 收藏標題係收藏當刻存落嘅中文；英文介面唔顯示中文殘留，
+              // 改顯示英文科目名加課題 id 嘅可讀寫法。
+              const label = en
+                ? `${sub?.nameEn ?? s.subjectId} · ${s.topicId.replace(/_/g, ' ')}`
+                : s.title
+              return (
+                <li key={`${s.subjectId}/${s.topicId}`}>
+                  <Link href={`/notes/${s.subjectId}/${s.topicId}`} className="flex min-h-11 items-center justify-between gap-2 py-2 text-sm text-ink transition-colors duration-150 hover:text-brand motion-reduce:transition-none">
+                    <span className="min-w-0 truncate">{label}</span>
+                    {!en && <span className="shrink-0 text-xs text-ink-muted">{sub?.name ?? s.subjectId}</span>}
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
         </section>
       )}
 
-      {/* AI 參與範圍 —— 2026-08-21 重寫。
-          原文寫「冇任何機器改寫」／「Nothing is machine-rewritten」，而首頁同透明度頁
-          寫住「DSE 舊生 + AI 協作」。兩句都係真嘅（AI 參與嘅係出題階段，唔係你打開
-          筆記嗰刻），但擺埋一齊讀落好似互相矛盾。含糊嘅澄清等於冇澄清，所以呢度直接
-          講明 AI 參與到邊一步、唔參與到邊一步。 */}
-      <p className="mb-5 rounded-xl border border-line bg-surface-raised p-3 text-xs leading-relaxed text-ink-muted">
+      {/* AI 參與範圍同列印講法放科目之後，唔擋揀科。 */}
+      <p className="mt-8 max-w-2xl text-xs leading-relaxed text-ink-muted">
         {tr(
-          '每篇筆記都係由真實題庫同你自己嘅練習紀錄整理出嚟。AI 有參與題目初稿同分類；呢度顯示嘅係經覆核之後嘅解析原文，唔會喺你打開嗰刻由 AI 即時改寫。',
-          'Every note is assembled from the real question bank and your own practice record. AI takes part in drafting and classifying questions; what you see here is the reviewed explanation as written, not something an AI rewrites at the moment you open the page.',
+          '每篇筆記都係由真實題庫同你自己嘅練習紀錄整理出嚟。AI 有參與題目初稿同分類；呢度顯示嘅係經覆核之後嘅解析原文，唔會喺你打開嗰刻由 AI 即時改寫。打開課題後可列印／儲存 PDF，只印筆記正文。',
+          'Every note is assembled from the real question bank and your own practice record. AI takes part in drafting and classifying questions; what you see is the reviewed explanation as written, not rewritten by AI when you open the page. Open a topic to print or save it as PDF; only the note body prints.',
         )}
       </p>
-
-      {totalAttempted === 0 && (
-        <p className="mb-5 rounded-xl border border-gold/25 bg-surface-sunken p-3 text-sm text-gold-strong">
-          {tr(
-            '你仲未做過練習。你可以先閱讀筆記；做過練習後，呢度會顯示你自己嘅紀錄。',
-            'You have not practised yet. You can read notes first; your own record will appear after you practise.',
-          )}
-        </p>
-      )}
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        {visibleRows.map((r) => {
-          const sub = getSubject(r.id)
-          return (
-          <Link
-            key={r.id}
-            href={`/notes/${r.id}`}
-            className="group block min-h-[56px] rounded-[10px] border border-line bg-surface-raised p-4 transition-colors hover:border-[var(--btn-primary)]"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <span className="flex items-center gap-2 text-sm font-medium text-ink">
-                {sub ? <SubjectMark subject={sub} size="sm" /> : null}
-                {en ? r.nameEn : r.name}
-              </span>
-              <ArrowRight size={16} className="mt-0.5 shrink-0 text-ink-muted transition-colors group-hover:text-brand" />
-            </div>
-            {r.questions === null ? (
-              // 載入初期唔好全卡寫「題數未知」扮冇數：骨架＋一句載入中文案，
-              // 題數到咗先顯示真數（同 /subjects 共用 useLiveBankCounts 同一快照）。
-              <p className="mt-1.5 flex items-center gap-2 text-xs text-ink-muted" role="status">
-                <span aria-hidden className="h-3 w-28 animate-pulse rounded bg-surface-sunken" />
-                {tr('正在載入題數…', 'Loading question counts…')}
-              </p>
-            ) : (
-              <p className="mt-1.5 text-xs text-ink-muted">
-                {tr(`即時題庫：${r.topics} 個有題課題 · ${r.questions} 題`, `Live bank: ${r.topics} topics with questions · ${r.questions} questions`)}
-              </p>
-            )}
-            <p className="mt-1 text-xs text-ink-muted">
-              {r.notes === null ? tr('筆記內容可獨立閱讀', 'Notes can be read independently') : tr(`${r.notes} 份可閱讀筆記`, `${r.notes} readable notes`)}
-            </p>
-            <p className="mt-1 text-xs">
-              {r.attempted > 0 ? (
-                <span className="text-accent-strong">
-                  {tr(
-                    `你做過 ${r.attempted} 題，錯咗 ${r.wrong} 題`,
-                    `You have done ${r.attempted}, missed ${r.wrong}`,
-                  )}
-                </span>
-              ) : (
-                <span className="text-ink-muted">{tr('仲未做過', 'Not practised yet')}</span>
-              )}
-            </p>
-          </Link>
-          )
-        })}
-      </div>
-      {visibleRows.length === 0 && (
-        <p className="py-8 text-center text-sm text-ink-muted">{tr('搵唔到呢科，試吓其他字。', 'No subject matches that search.')}</p>
-      )}
     </div>
   )
 }

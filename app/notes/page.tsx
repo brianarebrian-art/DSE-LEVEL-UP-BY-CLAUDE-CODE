@@ -27,17 +27,18 @@ export default async function NotesPage() {
     )
     coverage = { subjects: counts.filter((n) => n > 0).length, notes: counts.reduce((a, b) => a + b, 0) }
   } catch { coverage = null }
+  const en = (await getServerLocale()) === 'en'
   return (
     <div className="min-h-screen bg-surface text-ink-soft">
-      <PageBreadcrumb path="/notes" title={(await getServerLocale()) === 'en' ? 'Subject notes' : '學科筆記'} />
+      <PageBreadcrumb path="/notes" title={en ? 'Subject notes' : '學科筆記'} />
       <NotesPageHeader coverage={coverage} />
-      {/* 查概念（前 SENSEI 知識卡，階段 3 併入）：頁頭下方直接嵌搜尋組件，
-          唔係一張連去舊頁嘅卡。科目頁四科入口連去 /notes#concept-search；
+      {/* 科目行先（2026-12-14 大改）：手機第一版即見科目同分類篩選。
+          查概念移到科目之後，錨點 #concept-search 不變，舊連結照跳到；
           scroll-mt 俾頂欄留位，錨點唔好俾頂欄遮住標題。 */}
-      <section id="concept-search" className="mx-auto max-w-4xl scroll-mt-24 px-4 pt-8">
+      <NotesOverview />
+      <section id="concept-search" className="no-print mx-auto max-w-4xl scroll-mt-24 px-4 pb-14 pt-10">
         <KnowledgeCardSearch />
       </section>
-      <NotesOverview />
     </div>
   )
 }
