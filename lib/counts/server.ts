@@ -114,7 +114,7 @@ export async function readLiveBankCounts(): Promise<LiveBankCounts> {
         return counts
       })
       .catch((err) => {
-        if (cached) return cached.counts
+        if (cached) return { ...cached.counts, stale: true }
         throw err
       })
       .finally(() => {

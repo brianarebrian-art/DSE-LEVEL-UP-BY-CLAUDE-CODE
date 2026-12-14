@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   experimental: {
     webpackMemoryOptimizations: true,
+    optimizePackageImports: ['lucide-react'],
   },
   images: {
     dangerouslyAllowSVG: false,
@@ -119,6 +120,14 @@ const nextConfig: NextConfig = {
       {
         source: '/icons/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/illustrations/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
+      {
+        source: '/fonts/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
       },
       // The /supermarket/:path* iframe exception (SAMEORIGIN) was removed on 2026-09-16.
       // Its only consumer, the virtual supermarket, was deleted on 2026-09-05 (charter §8.1.1).

@@ -11,7 +11,7 @@ export interface CountBreakdown {
   hard: number
 }
 export interface SubjectCounts extends CountBreakdown { topics: Record<string, CountBreakdown> }
-export interface LiveBankCounts extends CountBreakdown { subjects: Record<string, SubjectCounts> }
+export interface LiveBankCounts extends CountBreakdown { subjects: Record<string, SubjectCounts>; fetchedAt: string; stale?: boolean }
 
 const blank = (): CountBreakdown => ({ total: 0, mc: 0, written: 0, text: 0, long: 0, easy: 0, medium: 0, hard: 0 })
 const slug = (v: unknown): v is string => typeof v === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/.test(v) && !(v in Object.prototype)
@@ -28,7 +28,7 @@ const slug = (v: unknown): v is string => typeof v === 'string' && /^[a-zA-Z0-9]
  */
 export function aggregateCountGroups(groups: unknown): LiveBankCounts {
   if (!Array.isArray(groups)) throw new Error('invalid_count_groups')
-  const bank: LiveBankCounts = { ...blank(), subjects: Object.create(null) }
+  const bank: LiveBankCounts = { ...blank(), subjects: Object.create(null), fetchedAt: new Date().toISOString() }
   const seen = new Set<string>()
   for (const row of groups) {
     if (!Array.isArray(row) || row.length !== 5) throw new Error('invalid_count_group')

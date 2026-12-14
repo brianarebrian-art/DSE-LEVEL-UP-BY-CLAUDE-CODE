@@ -33,13 +33,16 @@ export async function POST(request: Request) {
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 })
 
   try {
+    let reference: string | null = null
     const outcome = await insertOnlyIfSignedIn(userId, toRow(parsed.value), async (row) => {
-      const { error } = await getServiceSupabase().from(TABLE).insert(row)
+      const { data, error } = await getServiceSupabase().from(TABLE).insert(row).select('id').single()
       if (error) safeLog('error', 'api/report insert', error)
+      else reference = (data as { id?: string } | null)?.id ?? null
       return { error }
     })
     const http = signedInsertHttp(outcome)
-    return NextResponse.json(http.body, { status: http.status })
+    const body = http.status < 300 && reference ? { ...http.body, reference, status: 'received' } : http.body
+    return NextResponse.json(body, { status: http.status })
   } catch (e) {
     // Never echo the raw error: a Postgres message can name tables, columns or constraints.
     safeLog('error', 'api/report', e)

@@ -8,6 +8,7 @@ import InstallHint from '@/components/InstallHint'
 import ContinueCard from '@/components/ContinueCard'
 import { getActiveSubjects } from '@/data/subjects'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import BankCountScope from '@/components/BankCountScope'
 import { SESSION_SIZE, sessionMinutes } from '@/lib/entitlements'
 import { quickStartSubjects, quickStartHref } from '@/lib/quickStart'
 import { useLocale } from '@/lib/i18n'
@@ -258,6 +259,7 @@ export default function HomePage() {
               {en ? 'Not affiliated with the HKEAA' : '與考評局無從屬關係'}
             </p>
           )}
+          {counts !== null && <div className="mt-2"><BankCountScope counts={counts} /></div>}
           <p className="reading-pretty mt-3 text-sm leading-relaxed text-ink-muted">
             {en
               ? 'Questions go live after automated checks and have not been reviewed by registered teachers. Withdrawn questions are not necessarily answer errors: reasons include replaced pure-recall items and duplicate stems. Program-recomputed items without individual review are kept out of practice.'

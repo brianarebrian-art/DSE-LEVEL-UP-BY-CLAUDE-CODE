@@ -1,5 +1,6 @@
 'use client'
 
+import PracticeEstimateWarning from '@/components/PracticeEstimateWarning'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Leaf } from 'lucide-react'
@@ -152,6 +153,7 @@ function Body({ data, p, en }: { data: Data; p: P; en: boolean }) {
       <section className="mt-8">
         <SectionTitle>{p.subjectsTitle}</SectionTitle>
         <p className="mt-1 max-w-prose text-sm text-ink-muted">{p.subjectsLead}</p>
+        <div className="mt-2"><PracticeEstimateWarning /></div>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {subjects.map((s) => {
             const meta = getSubject(s.subjectId)

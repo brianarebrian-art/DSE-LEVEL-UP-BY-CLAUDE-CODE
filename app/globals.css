@@ -790,6 +790,15 @@ html.no-motion *::after {
 html.no-motion {
   scroll-behavior: auto !important;
 }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* 骨架屏（載入佔位）。純 CSS，零套件。
    用途：慢網絡下唔好淨係得「載入中」三個字 —— 見到內容輪廓，等待焦慮細好多，

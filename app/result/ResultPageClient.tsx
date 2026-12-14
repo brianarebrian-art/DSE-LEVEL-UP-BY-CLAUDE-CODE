@@ -1,5 +1,6 @@
 'use client'
 
+import PracticeEstimateWarning from '@/components/PracticeEstimateWarning'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronLeft, Share2, RotateCcw, ClipboardCopy, ClipboardCheck } from 'lucide-react'
@@ -486,6 +487,7 @@ export default function ResultPageClient() {
  <p className="max-w-md mx-auto mb-6 text-xs leading-relaxed text-ink-muted">
             {band === 'insufficient' ? r.bandTooFew : r.bandNote}
           </p>
+          <div className="mx-auto mb-6 max-w-md"><PracticeEstimateWarning /></div>
 
           {/* 服務端覆核結果。語氣係【安心】唔係【監察】—— 呢個數係核對過嘅，
               你可以信。對唔上時亦唔指控學生（答案庫本身就喺瀏覽器，覆核擋唔到

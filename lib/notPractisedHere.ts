@@ -15,6 +15,8 @@ const KINDS: Partial<Record<QuestionKind, { zh: string; en: string; noteZh?: str
   practical: { zh: '實習考試', en: 'practical exam' },
   'art-making': { zh: '藝術創作', en: 'art making' },
   design: { zh: '設計題', en: 'design tasks', noteZh: '要繪圖', noteEn: 'needs drawing' },
+  integrated: { zh: '綜合能力（聆聽錄音）', en: 'integrated skills (listening recordings)' },
+  fieldwork: { zh: '實地考察題', en: 'fieldwork-based question' },
 }
 
 export interface NotPractisedPart {

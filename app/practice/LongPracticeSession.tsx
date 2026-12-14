@@ -7,6 +7,7 @@ import CauseMark from '@/components/marks/CauseMark'
 import { writtenSnippet } from '@/lib/practice/checkClient'
 import TextQuestionCard from '@/components/TextQuestionCard'
 import LongQuestionCard from '@/components/LongQuestionCard'
+import QuestionProvenance from '@/components/QuestionProvenance'
 import { EnoughTodayButton } from '@/components/PracticeSupport'
 import { A11yButton } from '@/components/A11yPanel'
 import { useLocale } from '@/lib/i18n'
@@ -255,6 +256,7 @@ export default function LongPracticeSession({
  ) : (
  <TextQuestionCard key={current.id} q={current} onResult={(l) => handleResult(current, l)} />
         )}
+        <QuestionProvenance questionId={current.id} />
 
         {/* ③ 溫和邀請 —— 唔係強制凍結。撳「暫時唔使」一樣可以行落去。 */}
         {inviteFor && (

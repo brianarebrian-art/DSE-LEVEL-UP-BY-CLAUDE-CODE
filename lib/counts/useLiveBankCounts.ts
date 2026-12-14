@@ -32,7 +32,7 @@ function start() {
       const r = await fetch('/api/bank-counts', { cache: 'no-store', signal: ctrl.signal })
       if (!r.ok) throw new Error('unavailable')
       const data: LiveBankCounts = await r.json()
-      if (!Number.isSafeInteger(data.total) || data.total < 0 || !data.subjects || Array.isArray(data.subjects) || typeof data.subjects !== 'object') throw new Error('invalid')
+      if (!Number.isSafeInteger(data.total) || data.total < 0 || !data.subjects || Array.isArray(data.subjects) || typeof data.subjects !== 'object' || typeof data.fetchedAt !== 'string') throw new Error('invalid')
       if (active && ticket === generation && visible()) publish(data)
     } catch {
       // 重攞失敗唔清走已有題數：清走會令全頁即刻變「題數未知」，

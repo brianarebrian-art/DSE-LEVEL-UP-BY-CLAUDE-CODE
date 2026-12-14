@@ -45,7 +45,7 @@ export function createSeoMetadata({ title, description, path, type = 'article', 
       alternateLocale: [locale === 'en' ? 'zh_HK' : 'en_HK'],
       title,
       description,
-      images: [{ url: imageUrl, alt: title }],
+      images: [{ url: imageUrl, alt: title, width: 1200, height: 630 }],
     },
     twitter: { card: 'summary_large_image', title, description, images: [imageUrl] },
   }

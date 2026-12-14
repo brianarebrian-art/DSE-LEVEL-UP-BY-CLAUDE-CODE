@@ -71,6 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...subjectIds.map((id) => ({
       url: `${DOMAIN}/notes/${id}`,
+      ...(BANK_UPDATED_AT[id] ? { lastModified: BANK_UPDATED_AT[id].date } : {}),
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     })),
@@ -78,6 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...subjectIds.flatMap((id) =>
       (SUBJECT_TOPICS[id] ?? []).map((t) => ({
         url: `${DOMAIN}/notes/${id}/${t.id}`,
+        ...(BANK_UPDATED_AT[id] ? { lastModified: BANK_UPDATED_AT[id].date } : {}),
         changeFrequency: 'weekly' as const,
         priority: 0.65,
       })),

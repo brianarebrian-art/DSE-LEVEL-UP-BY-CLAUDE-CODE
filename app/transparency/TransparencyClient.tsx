@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useLocale } from '@/lib/i18n'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import BankCountScope from '@/components/BankCountScope'
 import type { WithdrawalBatch } from '@/data/questions/repair-stats'
 import HotlineCard from '@/components/HotlineCard'
 
@@ -127,8 +128,8 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
         {/* 2026-09-30（UX 循環 LOOP 12）：講清楚每題有咩、冇咩資料，冇嘅就唔標示。 */}
         <p className="text-ink-soft leading-relaxed mb-5">
           {en
-            ? 'Every question has an ID, shown under the explanation after you answer; quote it when you report a problem. Our question records do not store, question by question, which syllabus year a question was checked against or when it was last revised, so we do not show either.'
-            : '每條題目都有題號，答完之後喺解析底部見到；報錯時引用題號就得。題目紀錄冇逐題記低對照邊一年嘅課綱、幾時最後修訂，所以題目度唔會標示呢兩樣。'}
+            ? 'Every question has an ID, shown under the explanation after you answer; quote it when you report a problem. Each question label shows the syllabus version, last revised date and review status honestly: where there is no per-question record it says unknown, and it always says the question was not reviewed question by question by a registered teacher.'
+            : '每條題目都有題號，答完之後喺解析底部見到；報錯時引用題號就得。每題標籤會照實顯示考綱版本、最後修訂日期同審核狀態：未有逐題紀錄就顯示「未知」，而且會寫明未經註冊教師逐題審定，唔會用課題層面初步對照扮逐題紀錄。'}
         </p>
         <h3 className="text-base font-medium text-ink mb-2">{en ? 'Live published inventory' : '即時已上線題數'}</h3>
         {counts !== null && (
@@ -139,6 +140,7 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
             </div>
           </dl>
         )}
+        {counts !== null && <div className="mb-3"><BankCountScope counts={counts} /></div>}
         <p className="text-ink-muted text-sm leading-relaxed mb-5">
           {en
             ? 'This figure comes only from the live published-bank count service. If the service is offline or unavailable, no figure is shown — never a local or generated fallback. Current withdrawn, held-topic, pending-review and program-recomputed totals are not available from this service, so no figures are shown for them. Program-recomputed items without individual review stay out of practice. Withdrawal does not always mean an answer error: reasons also include pure-recall replacement and duplicate stems.'
@@ -179,7 +181,7 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
         </h2>
         <ul className="space-y-2.5 text-sm text-ink-soft leading-relaxed list-disc pl-5">
           <li>{en ? 'Your practice records stay in your own browser (localStorage) by default — our server can’t read them.' : '你嘅練習記錄預設只存喺你部裝置嘅瀏覽器（localStorage），我哋伺服器讀唔到。'}</li>
-          <li>{en ? 'If you sign in with Google, it’s ONLY to sync progress across devices. It unlocks nothing.' : '如果你用 Google 登入，純粹係為咗跨裝置同步進度。佢唔解鎖任何嘢。'}</li>
+          <li>{en ? 'Signing in with Google is free. It syncs progress across devices, lets you keep practising after the free guest set, and gives you the free trial printable paper. It never charges you automatically; only printable papers are paid.' : '用 Google 登入免費。佢會跨裝置同步進度，等你做完訪客免費嗰節之後繼續練習，同埋用免費試列印卷。登入唔會自動收費；收費只限列印練習卷。'}</li>
           <li>{en ? 'We never sell user data to anyone.' : '我哋永遠唔會將用戶數據賣俾任何人。'}</li>
         </ul>
         <p className="text-sm text-ink-muted mt-3">

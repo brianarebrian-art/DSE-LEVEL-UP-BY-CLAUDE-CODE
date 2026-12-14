@@ -96,6 +96,7 @@ export default function ReportQuestionButton({
   // 撳咗「用電郵寄出」：只代表郵件程式已開啟（或者冇反應），唔代表已寄出。
   const [prepared, setPrepared] = useState(false)
   const [send, setSend] = useState<'idle' | 'sending' | 'sent' | 'failed' | 'guest'>('idle')
+  const [reference, setReference] = useState<string | null>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const wasOpen = useRef(false)
@@ -153,7 +154,8 @@ export default function ReportQuestionButton({
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ questionId, category: cat, locale: en ? 'en' : 'zh' }),
       })
-      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; reference?: string } | null
+      if (data?.reference) setReference(data.reference)
       if (res.status === 401 || data?.error === 'unauthenticated') {
         setSend('guest')
         return
@@ -255,8 +257,8 @@ export default function ReportQuestionButton({
               <div aria-live="polite" className="mt-2 text-xs leading-relaxed text-ink-muted">
                 {send === 'sent'
                   ? en
-                    ? `Received — ${tutorLabel} are checking. Reports are anonymous, so we cannot message you when it is fixed; withdrawn items show on Transparency.`
-                    : `已收到，${tutorLabel}查緊。舉報係匿名，修好唔會私人通知你；下架紀錄可喺透明度頁睇到。`
+                    ? `Received — ${tutorLabel} are checking. Keep your reference ${reference ?? ''}: reports are anonymous, so it is the only way to check status (received, being checked, fixed, or checked with no change). Target: possible wrong answers checked within 2 working days (confirmed wrong answers are withdrawn first), other reports within 7 days. We are two people, so exam peaks may take longer.`
+                    : `已收到，${tutorLabel}查緊。請留低回條編號 ${reference ?? ''}：報告係匿名，編號係查狀態（已收到、核查中、已修正、查證後不作修改）嘅唯一方法。目標：懷疑答案錯誤 2 個工作天內核查（確認錯先收起），其他報告 7 日內處理。我哋得兩個人，考試高峰可能耐啲。`
                   : send === 'failed'
                     ? en
                       ? 'It did not go through. Please send it by email below instead.'

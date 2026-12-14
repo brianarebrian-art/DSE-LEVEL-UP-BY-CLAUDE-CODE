@@ -773,6 +773,14 @@ export default function PaperWarriorClient() {
             </span>
           </label>
 
+          <div aria-live="polite" className="mt-5 rounded-2xl border border-line bg-surface-raised p-4 text-sm leading-relaxed">
+            <p className="text-ink">{!paywall?.loggedIn
+              ? tr('登入之後先睇到餘額。每個帳戶免費試 1 份；之後單份 HK$12、10 份套裝 HK$79。2027 年 1 月 1 日正式收費；之前係 Stripe 沙盒測試，唔會真收錢。', 'Sign in to see your balance. Every account gets 1 free trial paper; after that a single paper is HK$12 and a pack of 10 is HK$79. Charging starts on 1 January 2027; before that, checkout runs in Stripe test mode and no real money is taken.')
+              : !paywall.trialUsed
+                ? tr(`今次用免費試用 1 份。現有付費額度 ${paywall.credits} 份；生成後付費額度不變。生成失敗唔扣額。`, `This paper uses your free trial. Paid credits now: ${paywall.credits}; unchanged after generating. If generation fails, nothing is deducted.`)
+                : tr(`今次扣 1 份額度。現有餘額 ${paywall.credits} 份；生成後剩 ${Math.max(paywall.credits - 1, 0)} 份。生成失敗唔扣額。`, `This paper costs 1 credit. Balance now: ${paywall.credits}; after generating: ${Math.max(paywall.credits - 1, 0)}. If generation fails, nothing is deducted.`)}</p>
+            <p className="mt-2 text-ink-soft">{tr('重新生成一份新卷（改科目、課題、難度、語言，或者生成後先加答案卷）會再扣 1 份額度。重印同一份已生成嘅卷唔扣額。基本功能免費，冇廣告；收費只限列印練習卷。', 'Generating a new paper again (changing subject, topics, difficulty or language, or adding the answer booklet afterwards) costs another credit. Reprinting the same generated paper costs nothing. Core features are free with no ads; only printable papers are paid.')}</p>
+          </div>
           <div className="mt-5 flex flex-wrap gap-2">
             <button
               onClick={generate}
@@ -781,7 +789,7 @@ export default function PaperWarriorClient() {
               className="btn-primary !min-h-[52px] text-sm"
             >
               <RefreshCw size={15} className={busy ? 'animate-spin' : undefined} />
-              {busy ? tr('出緊卷…', 'Building…') : paper ? tr('換一份', 'Regenerate') : tr('生成試卷', 'Generate paper')}
+              {busy ? tr('出緊卷…', 'Building…') : paper ? tr('重新生成新卷（再扣 1 份額度）', 'Generate a new paper (uses 1 more credit)') : paywall?.loggedIn && !paywall.trialUsed ? tr('生成試卷（用免費試用）', 'Generate paper (uses free trial)') : tr('生成試卷（扣 1 份額度）', 'Generate paper (uses 1 credit)')}
             </button>
             {paper && (
               <>

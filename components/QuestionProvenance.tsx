@@ -5,6 +5,7 @@ import { FLAGGED, type QualityFlag } from '@/data/qualityFlags'
 import { isMachineRestored } from '@/data/questions/machine-restored-ids'
 import { useLocale } from '@/lib/i18n'
 import ReportQuestionButton from './ReportQuestionButton'
+import { provenanceLines, UNKNOWN_PROVENANCE, type QuestionProvenanceMeta } from '@/lib/questionProvenance'
 
 // 題目來源披露 —— 答完之後喺解析區底部出現。
 //
@@ -42,7 +43,7 @@ import ReportQuestionButton from './ReportQuestionButton'
 const ZH_FLAGS: QualityFlag[] = ['posref']
 const EN_FLAGS: QualityFlag[] = ['posref-en']
 
-export default function QuestionProvenance({ questionId }: { questionId: string }) {
+export default function QuestionProvenance({ questionId, meta }: { questionId: string; meta?: QuestionProvenanceMeta }) {
   const { locale } = useLocale()
   const en = locale === 'en'
   const pending = (FLAGGED[questionId] ?? []).filter((f) => (en ? EN_FLAGS : ZH_FLAGS).includes(f))
@@ -56,6 +57,9 @@ export default function QuestionProvenance({ questionId }: { questionId: string 
         {en ? 'Question ID ' : '題號 '}
         <span className="font-mono select-all text-ink-soft">{questionId}</span>
       </p>
+      {provenanceLines(meta ?? { ...UNKNOWN_PROVENANCE, reviewStatus: pending.length ? 'pending-fix' : machineRestored ? 'machine-recomputed' : 'machine-checked' }, en).map((line) => (
+        <p key={line} className="mb-0.5 text-[11px] leading-relaxed text-ink-muted">{line}</p>
+      ))}
       <p className="text-[11px] text-ink-muted leading-relaxed">
         {/* 色點係裝飾（aria-hidden）—— 狀態由後面嘅文字表達，唔靠顏色（WCAG 1.4.1）。 */}
         <span

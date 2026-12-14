@@ -37,6 +37,18 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
             : '對照香港《個人資料（私隱）條例》寫。以下每一句最近一次喺 2026 年 12 月 13 日對住實際代碼同實際資料庫核實過 —— 唔係對住一份文件。'}
         </p>
       </header>
+      <section id="student-summary" aria-labelledby="student-summary-title" className="mb-10 rounded-2xl border border-line bg-surface-raised p-5">
+        <h2 id="student-summary-title" className="text-lg font-medium text-ink">{en ? 'The short version for students' : '學生摘要（一分鐘睇完）'}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{en ? 'Core features are free with no ads. Only printable practice papers are paid. This summary does not replace the full policy below.' : '基本功能免費，冇廣告；收費只限列印練習卷。呢段摘要唔代替下面完整版。'}</p>
+        <dl className="mt-4 space-y-3 text-sm leading-relaxed">
+          <div><dt className="font-medium text-ink">{en ? 'Without signing in' : '唔登入'}</dt><dd className="text-ink-soft">{en ? 'You can try one free set of 10 questions and read all notes. Scores, mistakes, saved questions and drafts stay in your browser; we cannot see them. Clearing browser data deletes them.' : '可以免費試 1 節 10 題，筆記照睇。分數、錯題、收藏同草稿只存喺你瀏覽器，我哋睇唔到。清除瀏覽器資料就會刪走。'}</dd></div>
+          <div><dt className="font-medium text-ink">{en ? 'If you sign in' : '登入之後'}</dt><dd className="text-ink-soft">{en ? 'Signing in is free and never charges you automatically. It syncs only the items listed below. Time capsule, saved questions, writing drafts and your latest result are never uploaded.' : '登入免費，唔會自動收費。只同步下面清單寫明嘅嘢。時間囊、收藏、寫作草稿同最近一次結果永遠唔上傳。'}</dd></div>
+          <div><dt className="font-medium text-ink">{en ? 'Who else handles data' : '資料去咗邊'}</dt><dd className="text-ink-soft">{en ? 'Supabase stores synced progress, Vercel hosts the site, Sentry reports errors, and Stripe handles card payment. We do not sell data and run no ads or tracking pixels.' : 'Supabase 存同步進度，Vercel 寄存網站，Sentry 報告錯誤，Stripe 處理付款。我哋唔賣數據，冇廣告，冇追蹤像素。'}</dd></div>
+          <div><dt className="font-medium text-ink">{en ? 'Reporting a question' : '報告題目問題'}</dt><dd className="text-ink-soft">{en ? 'The report stores only the question ID, category, interface language and time, plus a reference number for checking status. It does not store your account, email or IP.' : '報告只存題號、類別、介面語言、時間，同一個查狀態用嘅回條編號。唔存帳戶、電郵或 IP。'}</dd></div>
+          <div><dt className="font-medium text-ink">{en ? 'Delete' : '點刪除'}</dt><dd className="text-ink-soft">{en ? 'Sign in, go to /account, and use the delete option there. Payment records may be kept only as long as accounting, refunds or disputes require. Help: dselevelup@gmail.com.' : '登入，去 /account，用嗰度嘅刪除功能。付款紀錄只保留會計、退款或爭議所需時間。求助：dselevelup@gmail.com。'}</dd></div>
+          <div><dt className="font-medium text-ink">{en ? 'Under 18' : '未夠 18 歲'}</dt><dd className="text-ink-soft">{en ? 'We collect only what this page lists, build no profile of you, and share nothing for marketing.' : '我哋只收集呢版列明嘅嘢，唔建立個人檔案，唔為營銷分享任何嘢。'}</dd></div>
+        </dl>
+      </section>
 
       <Section title={en ? 'Who we are' : '我哋係邊個'}>
         <p>

@@ -10,6 +10,8 @@ import {
   type SubjectMeta,
 } from '@/data/subjects'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import BankCountScope from '@/components/BankCountScope'
+import { notPractisedSentence } from '@/lib/notPractisedHere'
 import { subjectInventory, livePracticePath } from './liveInventory'
 import { useLocale } from '@/lib/i18n'
 import { searchSubjects } from '@/lib/subjectSearch'
@@ -153,8 +155,8 @@ export default function SubjectsView() {
         {inventory !== null ? (
         <div className="text-[11px] text-ink-muted mb-3 tabular-nums">
           {en
-            ? `${inventory!.total} questions · ${mc} MC · ${written} written (self-marked) · some assessment components are not offered here`
-            : `共 ${inventory!.total} 題 · MC ${mc} 條 · 書寫（自評）${written} 條 · 部分考核形式未於本站提供`}
+            ? `${inventory!.total} questions · ${mc} MC · ${written} written (self-marked). ${notPractisedSentence(s.id, true) ?? 'This exam has no listening, speaking, practical or school-based assessment; written papers here are self-assessed only.'}`
+            : `共 ${inventory!.total} 題 · MC ${mc} 條 · 書寫（自評）${written} 條。${notPractisedSentence(s.id, false) ?? '本科考試沒有聆聽、口試、實作或校本評核；本站書寫題只作自評。'}`}
         </div>
         ) : (
         <div aria-hidden className="mb-3 space-y-1.5">
@@ -221,6 +223,7 @@ export default function SubjectsView() {
             {writtenMax > 0 && <>{tl.introWrittenA}{writtenMin}{tl.introWrittenB}{writtenMax}{tl.introWrittenC}</>}
             {tl.introB}
           </p>
+          {counts !== null && <div className="mt-2"><BankCountScope counts={counts} /></div>}
  </div>
 
         {/* 2026-09-05：「內容生產進度」進度條喺呢度剷走。
