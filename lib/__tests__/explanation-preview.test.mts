@@ -33,3 +33,54 @@ test('the scolding always-show control is gone from the explanation component', 
   assert.doesNotMatch(src, /以後唔好收埋/)
   assert.match(src, /previewSteps/)
 })
+
+test('currency amounts do not mask the English between them', () => {
+  const parts = splitSentences(
+    'Assets are HK$480,000 and liabilities of HK$170,000. Find the capital.',
+  )
+  assert.deepEqual(parts, [
+    'Assets are HK$480,000 and liabilities of HK$170,000.',
+    'Find the capital.',
+  ])
+
+  // A full stop between two amounts is a real sentence break. The old
+  // regex masked from the first $ to the second, swallowing that stop.
+  const stopped = splitSentences(
+    'He paid HK$480,000. The balance is HK$170,000. Find the capital.',
+  )
+  assert.deepEqual(stopped, [
+    'He paid HK$480,000.',
+    'The balance is HK$170,000.',
+    'Find the capital.',
+  ])
+
+  const bare = splitSentences('售價 $120,000，成本 $80,000。求利潤。')
+  assert.deepEqual(bare, ['售價 $120,000，成本 $80,000。', '求利潤。'])
+})
+
+test('a real formula is still masked when splitting', () => {
+  const parts = splitSentences('Solve the equation $2x^2-5x-3=0$. Then check both roots.')
+  assert.deepEqual(parts, ['Solve the equation $2x^2-5x-3=0$.', 'Then check both roots.'])
+
+  const decimal = splitSentences('The root is $x = 1.5$. Substitute it back.')
+  assert.deepEqual(decimal, ['The root is $x = 1.5$.', 'Substitute it back.'])
+})
+
+test('currency and a formula in the same passage split cleanly', () => {
+  const parts = splitSentences(
+    'Assets are HK$480,000. Solve $2x^2-5x-3=0$ for x. Then state the capital.',
+  )
+  assert.deepEqual(parts, [
+    'Assets are HK$480,000.',
+    'Solve $2x^2-5x-3=0$ for x.',
+    'Then state the capital.',
+  ])
+
+  const mixed = splitSentences(
+    'Capital is HK$480,000 minus HK$170,000, so $480000-170000=310000$. State it.',
+  )
+  assert.deepEqual(mixed, [
+    'Capital is HK$480,000 minus HK$170,000, so $480000-170000=310000$.',
+    'State it.',
+  ])
+})
