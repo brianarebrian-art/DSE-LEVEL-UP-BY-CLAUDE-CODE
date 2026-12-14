@@ -21,8 +21,8 @@ export interface FaqItem { q: string; a: string }
 export const ABOUT_FAQS: FaqEntry[] = [
   {
     qZh: '呢個平台真係免費？', qEn: 'Is this platform really free?',
-    aZh: '基本功能免費，冇廣告。未登入可以先做 1 節 10 題練習，登入後繼續做。收費只限列印練習卷：免費試 1 份，之後單份 HK$12、10 份套裝 HK$79；2027 年 1 月 1 日正式收費，而家係沙盒測試，唔會真收錢。',
-    aEn: 'Core features are free, with no ads. Without signing in you can do one set of 10 questions; sign in to keep practising. Only printable practice papers are paid: one free trial paper, then HK$12 single or HK$79 for a pack of 10. Real charging starts on 1 January 2027; it is sandbox testing now, with no real charge.',
+    aZh: '基本功能免費，冇廣告。未登入可以先做 1 節 10 題練習，登入後繼續做。收費只限列印練習卷：免費試 1 份，之後單份 HK$12、10 份套裝 HK$79；2026 年 12 月 15 日開始收費。',
+    aEn: 'Core features are free, with no ads. Without signing in you can do one set of 10 questions; sign in to keep practising. Only printable practice papers are paid: one free trial paper, then HK$12 single or HK$79 for a pack of 10. Charging starts on 15 December 2026.',
   },
   {
     qZh: '題目係咪抄歷屆試題？', qEn: 'Are the questions copied from past papers?',

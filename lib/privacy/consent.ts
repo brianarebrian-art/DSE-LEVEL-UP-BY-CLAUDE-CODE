@@ -72,8 +72,11 @@
  *
  * 2026-12-11.v1 —— 私隱頁文案修訂（登入／收費講法矛盾修正）。指紋閘要求 bump，
  * 登入學生會再見一次同意視窗。
+ *
+ * 2026-12-14.v2 —— 列印卷收費日期改為 2026 年 12 月 15 日開始。
+ * 指紋閘要求 bump，登入學生會再見一次同意視窗。
  */
-export const POLICY_VERSION = '2026-12-14.v1'
+export const POLICY_VERSION = '2026-12-14.v2'
 
 /** 同意狀態。`unknown` = 未問過或者查緊。 */
 export type ConsentState = 'unknown' | 'granted' | 'declined'

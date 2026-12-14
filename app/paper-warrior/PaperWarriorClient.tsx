@@ -371,7 +371,7 @@ export default function PaperWarriorClient() {
           body?.error === 'login_required'
             ? tr('請先登入，先至買到列印卷額度。', 'Please sign in first to buy printable paper credits.')
             : body?.error === 'stripe_not_configured'
-              ? tr('收費即將推出，沙盒未接通，現時列印維持免費。', 'Paid plans are coming soon — the sandbox is not connected yet, and printing stays free for now.')
+              ? tr('列印卷收費 2026 年 12 月 15 日開始，現時列印維持免費。', 'Charging for printable papers starts on 15 December 2026; printing stays free for now.')
               : tr('暫時未能開始付款，請稍後再試。', 'Checkout could not start just now. Please try again later.'),
         )
       } catch {
@@ -467,16 +467,16 @@ export default function PaperWarriorClient() {
           {paywall && !paywall.configured && (
             <p className="mt-2 rounded-lg bg-surface-sunken px-3 py-2 text-sm text-ink-soft" role="status">
               {tr(
-                '收費即將推出：沙盒未接通，現時列印維持免費，唔會收錢。',
-                'Paid plans are coming soon: the sandbox is not connected yet, printing stays free, and nothing is charged.',
+                '列印卷收費 2026 年 12 月 15 日開始；現時列印維持免費，唔會收錢。',
+                'Charging for printable papers starts on 15 December 2026; printing stays free for now, and nothing is charged.',
               )}
             </p>
           )}
           {paywall?.configured && paywall.mode === 'test' && (
             <p className="mt-2 rounded-lg bg-surface-sunken px-3 py-2 text-sm text-ink-soft" role="status">
               {tr(
-                '而家係沙盒測試模式，唔會真收錢；請用 Stripe 測試卡付款。',
-                'Sandbox test mode: no real money is charged; please pay with a Stripe test card.',
+                '列印卷收費 2026 年 12 月 15 日開始；現時係測試模式，唔會真收錢，請用 Stripe 測試卡付款。',
+                'Charging for printable papers starts on 15 December 2026; this is test mode for now, no real money is charged, so please pay with a Stripe test card.',
               )}
             </p>
           )}
@@ -775,7 +775,7 @@ export default function PaperWarriorClient() {
 
           <div aria-live="polite" className="mt-5 rounded-2xl border border-line bg-surface-raised p-4 text-sm leading-relaxed">
             <p className="text-ink">{!paywall?.loggedIn
-              ? tr('登入之後先睇到餘額。每個帳戶免費試 1 份；之後單份 HK$12、10 份套裝 HK$79。2027 年 1 月 1 日正式收費；之前係 Stripe 沙盒測試，唔會真收錢。', 'Sign in to see your balance. Every account gets 1 free trial paper; after that a single paper is HK$12 and a pack of 10 is HK$79. Charging starts on 1 January 2027; before that, checkout runs in Stripe test mode and no real money is taken.')
+              ? tr('登入之後先睇到餘額。每個帳戶免費試 1 份；之後單份 HK$12、10 份套裝 HK$79。2026 年 12 月 15 日開始收費。', 'Sign in to see your balance. Every account gets 1 free trial paper; after that a single paper is HK$12 and a pack of 10 is HK$79. Charging starts on 15 December 2026.')
               : !paywall.trialUsed
                 ? tr(`今次用免費試用 1 份。現有付費額度 ${paywall.credits} 份；生成後付費額度不變。生成失敗唔扣額。`, `This paper uses your free trial. Paid credits now: ${paywall.credits}; unchanged after generating. If generation fails, nothing is deducted.`)
                 : tr(`今次扣 1 份額度。現有餘額 ${paywall.credits} 份；生成後剩 ${Math.max(paywall.credits - 1, 0)} 份。生成失敗唔扣額。`, `This paper costs 1 credit. Balance now: ${paywall.credits}; after generating: ${Math.max(paywall.credits - 1, 0)}. If generation fails, nothing is deducted.`)}</p>

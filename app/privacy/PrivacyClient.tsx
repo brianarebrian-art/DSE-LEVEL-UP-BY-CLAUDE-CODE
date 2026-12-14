@@ -239,8 +239,8 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
       <Section title={en ? 'Printable papers, payment and referral records' : '列印卷、付款同推薦紀錄'}>
         <p>
           {en
-            ? 'Core features are free with no ads. Only printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. Real charging starts on 1 January 2027. Before that, payment is in Stripe sandbox test mode and no real money is taken.'
-            : '基本功能免費，冇廣告。收費只限列印練習卷：每帳戶免費試 1 份，之後單份 HK$12、10 份套裝 HK$79。2027 年 1 月 1 日正式收費；之前係 Stripe 沙盒測試模式，唔會真收錢。'}
+            ? 'Core features are free with no ads. Only printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. Charging starts on 15 December 2026.'
+            : '基本功能免費，冇廣告。收費只限列印練習卷：每帳戶免費試 1 份，之後單份 HK$12、10 份套裝 HK$79。2026 年 12 月 15 日開始收費。'}
         </p>
         <p>
           {en

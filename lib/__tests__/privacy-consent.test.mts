@@ -32,10 +32,10 @@ const { POLICY_VERSION, CONSENT_POINTS, DECLINE_NOTE } = await import('../privac
 //   2. 跑 npm test，由 fail 訊息抄返新 hash 入下面 EXPECTED
 //   3. 兩步都做完先 commit —— 只做第 2 步就係喺閘度作弊
 const EXPECTED = {
-  version: '2026-12-14.v1',
-  // 2026-11-20 (2026-11-20.v2): unsigned session feedback, /feedback and question
-  // reports are not stored. Previous: 78e4b613a4c46d7b (2026-11-20.v1, practice counts).
-  hash: '68dc33b551d34c53',
+  version: '2026-12-14.v2',
+  // 2026-12-14 (2026-12-14.v2): printable paper charging date moved to
+  // 15 December 2026. Previous: 68dc33b551d34c53 (2026-12-14.v1).
+  hash: '4bea369ba774357e',
 }
 
 function policyFingerprint(): string {

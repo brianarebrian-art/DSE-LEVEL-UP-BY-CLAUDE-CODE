@@ -94,8 +94,8 @@ export default function TermsClient() {
         <h2 className="text-lg font-medium text-ink">{en ? 'Printable practice papers and payment' : '列印練習卷同付款'}</h2>
         <p>
           {en
-            ? 'Core features are free with no ads. Only printable practice papers are paid. Each account gets one free trial paper. After that, a single paper is HK$12 and a pack of 10 papers is HK$79. Real charging starts on 1 January 2027; before that, payment runs in Stripe sandbox test mode and no real money is taken. Printable papers are original mock practice, not HKEAA papers.'
-            : '基本功能免費，冇廣告。收費只限列印練習卷。每帳戶免費試 1 份；之後單份 HK$12、10 份套裝 HK$79。2027 年 1 月 1 日正式收費；之前係 Stripe 沙盒測試模式，唔會真收錢。列印卷係原創模擬練習，唔係考評局試卷。'}
+            ? 'Core features are free with no ads. Only printable practice papers are paid. Each account gets one free trial paper. After that, a single paper is HK$12 and a pack of 10 papers is HK$79. Charging starts on 15 December 2026. Printable papers are original mock practice, not HKEAA papers.'
+            : '基本功能免費，冇廣告。收費只限列印練習卷。每帳戶免費試 1 份；之後單份 HK$12、10 份套裝 HK$79。2026 年 12 月 15 日開始收費。列印卷係原創模擬練習，唔係考評局試卷。'}
         </p>
         <p>
           {en
