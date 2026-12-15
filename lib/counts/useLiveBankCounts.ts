@@ -29,7 +29,7 @@ function start() {
     // 冷啟動題量聚合可達 ~12 秒；9 秒逾時會令課題列成段空白（中文科實測症狀）。
     const timeout = window.setTimeout(() => ctrl.abort(), 30000)
     try {
-      const r = await fetch('/api/bank-counts', { cache: 'no-store', signal: ctrl.signal })
+      const r = await fetch('/api/bank-counts', { signal: ctrl.signal })
       if (!r.ok) throw new Error('unavailable')
       const data: LiveBankCounts = await r.json()
       if (!Number.isSafeInteger(data.total) || data.total < 0 || !data.subjects || Array.isArray(data.subjects) || typeof data.subjects !== 'object' || typeof data.fetchedAt !== 'string') throw new Error('invalid')

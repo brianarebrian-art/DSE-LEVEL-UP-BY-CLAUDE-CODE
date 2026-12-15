@@ -137,7 +137,9 @@ export default function PaperWarriorClient() {
   const requestSeq = useRef(0)
 
   const subjectCounts = liveCounts?.subjects[subject]
-  const subjectHasWritten = subjectCounts !== undefined && subjectCounts.written > 0
+  // 題數未載入完都先顯示書寫選項：25 科全部有書寫題，唔使學生等。
+  // 載入完證實本科冇書寫題先收起。
+  const subjectHasWritten = !liveCounts || (subjectCounts !== undefined && subjectCounts.written > 0)
   const subjectMeta = activeSubjects.find((s) => s.id === subject)
 
   // 卷面語言：單語科目鎖定，雙語科目任揀一種，唔會中英雙版重複出。
@@ -650,7 +652,7 @@ export default function PaperWarriorClient() {
 
           {!liveCounts && (
             <p className="mt-3 text-xs text-ink-muted" role="status">
-              {tr('即時題數暫未取得；書寫題選項會在確認供應後顯示。', 'Live counts are not available yet; written options appear once availability is confirmed.')}
+              {tr('題數載入緊，你可以照揀科目同課題出卷。', 'Question counts are loading. You can still choose a subject and topic.')}
             </p>
           )}
 
