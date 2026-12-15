@@ -581,7 +581,7 @@ export default function PaperWarriorClient() {
                   placeholder={tr('輸入朋友嘅推薦碼', "Enter a friend's code")}
                   autoCapitalize="characters"
                   autoComplete="off"
-                  className="min-h-11 w-52 rounded-lg border border-line-strong bg-surface px-3 font-mono text-sm tracking-widest text-ink focus:border-accent focus:outline-none"
+                  className="min-h-12 w-52 rounded-lg border border-line-strong bg-surface px-3 font-mono text-base tracking-widest text-ink focus:border-accent focus:outline-none"
                 />
                 <button
                   type="button"
@@ -591,6 +591,11 @@ export default function PaperWarriorClient() {
                 >
                   {redeeming ? tr('兌換緊…', 'Redeeming…') : tr('兌換 +5 份', 'Redeem +5 papers')}
                 </button>
+                {redeemCode.trim().length !== 8 && (
+                  <span className="text-xs text-ink-muted" role="status">
+                    {tr(`輸入完整 8 位推薦碼先可以兌換（而家 ${redeemCode.trim().length}／8 位）。`, `Enter the full 8-character code to redeem (${redeemCode.trim().length}/8 so far).`)}
+                  </span>
+                )}
                 {!referral.canRedeem && (
                   <span className="text-xs text-ink-muted">
                     {tr('兌換只限註冊後 48 小時內。', 'Redemption is only available within 48 hours of signing up.')}

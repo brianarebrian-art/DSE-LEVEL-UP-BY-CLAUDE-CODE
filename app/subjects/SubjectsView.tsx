@@ -61,7 +61,7 @@ export default function SubjectsView() {
   const [countsSlow, setCountsSlow] = useState(false)
   useEffect(() => {
     if (counts !== null) { setCountsSlow(false); return }
-    const timer = window.setTimeout(() => setCountsSlow(true), 20_000)
+    const timer = window.setTimeout(() => setCountsSlow(true), 8_000)
     return () => window.clearTimeout(timer)
   }, [counts])
   useEffect(() => {
@@ -89,6 +89,17 @@ export default function SubjectsView() {
   // Search / category / sort — over the single free, open subject grid.
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<'all' | 'core' | 'extended' | 'elective'>('all')
+  // 記住搜尋同分類，入科目頁再返嚟唔使重新搵（P0 25科尋找）
+  useEffect(() => {
+    try {
+      const q = sessionStorage.getItem('subjects-query'); if (q) setQuery(q)
+      const c = sessionStorage.getItem('subjects-category')
+      if (c === 'core' || c === 'extended' || c === 'elective') setCategory(c)
+    } catch {}
+  }, [])
+  useEffect(() => {
+    try { sessionStorage.setItem('subjects-query', query); sessionStorage.setItem('subjects-category', category) } catch {}
+  }, [query, category])
  const [sort, setSort] = useState<'default' | 'az' | 'live'>('default')
 
   // 2026-07-31：由「精確 includes」改為錯字容忍比對（藍圖功能 09 的前端版）。
@@ -349,14 +360,17 @@ export default function SubjectsView() {
               type="search"
               aria-label={en ? 'Search subjects, e.g. Chem, ICT, 通識' : '搜尋科目，例如：數學、Chem、通識'}
               placeholder={en ? 'Search subjects…' : '搜尋科目…'}
-              className="w-full min-h-11 bg-surface-raised border border-line-strong rounded-xl pl-9 pr-3 py-2.5 text-sm text-ink-soft placeholder-ink-muted focus:border-accent/50 focus:outline-none"
+              className="w-full min-h-12 bg-surface-raised border border-line-strong rounded-xl pl-9 pr-12 py-2.5 text-base text-ink-soft placeholder-ink-muted focus:border-accent/50 focus:outline-none"
             />
+            {query && (
+              <button type="button" onClick={() => setQuery('')} aria-label={en ? 'Clear search' : '清除搜尋'} className="absolute right-1 top-1/2 grid min-h-11 min-w-11 -translate-y-1/2 place-items-center rounded-lg text-lg text-ink-muted">×</button>
+            )}
  </div>
  <select
             aria-label={en ? 'Sort subjects' : '科目排序'}
             value={sort}
             onChange={(e) => setSort(e.target.value as 'default' | 'az' | 'live')}
- className="min-h-11 bg-surface-raised border border-line-strong rounded-xl px-3 py-2.5 text-sm text-ink-soft focus:border-accent/50 focus:outline-none"
+ className="min-h-12 bg-surface-raised border border-line-strong rounded-xl px-3 py-2.5 text-base text-ink-soft focus:border-accent/50 focus:outline-none"
  >
  <option value="default">{en ? 'Default order' : '預設排序'}</option>
  <option value="az">{en ? 'Name A–Z' : '名稱 A–Z'}</option>
@@ -364,6 +378,7 @@ export default function SubjectsView() {
  </select>
  </div>
 
+        <p role="status" aria-live="polite" className="mb-3 text-sm text-ink-muted">{en ? `${totalMatched} subjects shown` : `顯示 ${totalMatched} 科`}</p>
         {/* Category chips */}
         <div className="flex gap-2 mb-6 flex-wrap">
           {([
@@ -376,9 +391,10 @@ export default function SubjectsView() {
               key={val}
               type="button"
               onClick={() => setCategory(val)}
+              aria-pressed={category === val}
               className={`inline-flex min-h-11 items-center text-xs px-3 rounded-[10px] border transition-colors ${
  category === val
- ? 'bg-surface-sunken text-accent border-accent/40'
+ ? 'bg-[var(--btn-primary)] text-white border-[var(--btn-primary)] font-bold'
  : 'bg-surface-raised text-ink-muted border-line-strong hover:text-accent'
  }`}
             >
@@ -397,7 +413,7 @@ export default function SubjectsView() {
  <button
               type="button"
               onClick={() => { setQuery(''); setCategory('all') }}
-              className="btn-text text-sm"
+              className="btn-secondary text-sm"
             >
               {en ? 'Clear filters' : '清除篩選'}
             </button>

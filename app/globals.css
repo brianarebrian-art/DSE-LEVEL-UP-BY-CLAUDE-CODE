@@ -2434,3 +2434,9 @@ html { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px) + 12px); }
 html.no-motion .bottom-tab-icon,
 html.no-motion .bottom-tab-label { transition: none !important; }
 html.no-motion .bottom-tab:active .bottom-tab-icon { transform: none !important; }
+
+/* P0 UI/UX 2026-12-15：手機輸入唔自動放大、灰掣有游標提示 */
+@media (max-width: 640px) {
+  input, select, textarea { font-size: max(16px, 1em); }
+}
+button:disabled { cursor: not-allowed; }

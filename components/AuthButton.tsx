@@ -17,7 +17,11 @@ function AuthButtonInner({ onAction }: { onAction?: () => void }) {
   const t = useT()
 
   if (status === 'loading') {
-    return <div className="w-7 h-7 rounded-full bg-black/10 animate-pulse" />
+    return (
+      <div className="grid min-h-11 min-w-11 place-items-center" aria-hidden>
+        <div className="w-7 h-7 rounded-full bg-black/10 animate-pulse" />
+      </div>
+    )
   }
 
   if (user) {
@@ -25,12 +29,17 @@ function AuthButtonInner({ onAction }: { onAction?: () => void }) {
     const initial = label.charAt(0).toUpperCase()
     return (
       <div className="flex items-center gap-2">
-        <div
-          className="w-7 h-7 rounded-full bg-accent-strong text-on-accent grid place-items-center text-xs font-medium"
+        <Link
+          href="/account"
+          onClick={() => onAction?.()}
+          aria-label={label}
           title={user.email ?? label}
+          className="grid min-h-11 min-w-11 place-items-center rounded-full"
         >
-          {initial}
-        </div>
+          <span className="w-7 h-7 rounded-full bg-accent-strong text-on-accent grid place-items-center text-xs font-medium">
+            {initial}
+          </span>
+        </Link>
         <button
           onClick={() => {
             onAction?.()

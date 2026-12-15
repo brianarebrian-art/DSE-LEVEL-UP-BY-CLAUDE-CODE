@@ -34,7 +34,7 @@ function QuickStartGrid({ labelledBy, en }: { labelledBy: string; en: boolean })
           <Link
             href={quickStartHref(s.id)}
             aria-label={en ? `${s.shortEn}: start ${SESSION_SIZE} questions` : `${s.short}：開始 ${SESSION_SIZE} 題`}
-            className="btn-secondary pressable flex !min-h-[64px] w-full items-center justify-center py-3 [overflow-wrap:anywhere] text-center text-xl font-bold tracking-wide"
+            className="btn-secondary pressable flex !min-h-[56px] w-full items-center justify-center py-2 [overflow-wrap:anywhere] text-center text-lg font-semibold tracking-wide"
           >
             {en ? s.shortEn : s.short}
           </Link>
@@ -85,40 +85,35 @@ export default function HomePage() {
       <CountdownBanner />
 
       {/* ── Hero ＋ 科目快選 ── */}
-      <section id="homepage-hero" aria-labelledby="homepage-heading" className="relative px-4 pb-12 pt-5 sm:pb-16 sm:pt-8">
+      <section id="homepage-hero" aria-labelledby="homepage-heading" className="relative px-4 pb-10 pt-5 sm:pb-14 sm:pt-8">
         <div className="relative z-10 mx-auto grid max-w-5xl items-start gap-8 md:grid-cols-[1.1fr_0.9fr] md:gap-14">
-          <div className="hero-rise text-center md:text-left">
+          <div className="hero-rise text-left">
             {/* 手機首屏：吉祥物細尺寸伴隨 h1（六項大改①），快選位置不變、唔推落摺疊下 */}
-            <div className="flex items-center justify-center gap-3 md:block">
-              <h1 id="homepage-heading" className="font-serif heading-balance mb-4 min-w-0 flex-1 text-[clamp(2.5rem,11vw,4.25rem)] font-black leading-[1.12] tracking-normal text-ink">
+            <div className="flex items-center justify-start gap-2 md:block">
+              <h1 id="homepage-heading" className="font-serif heading-balance mb-4 min-w-0 flex-1 text-[clamp(2.25rem,10vw,4.25rem)] font-black leading-[1.12] tracking-normal text-ink">
                 {/* tracking-normal（唔用 tight）：全形句號前唔好留空位（「唔係背答案 。」）。
                     唔用 whitespace-nowrap：200% 字級下整句 nowrap 會撐爆 320px；
                     cjk-keep 令短語唔喺詞中斷、真係唔夠位先斷。 */}
                 {en ? (<><span className="hero-line cjk-keep block">Master the logic,</span><span className="hero-line hero-line-2 cjk-keep block">not memorised answers.</span></>) : (<><span className="hero-line cjk-keep block">掌握邏輯，</span><span className="hero-line hero-line-2 cjk-keep block">唔係背答案。</span></>)}
               </h1>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden width={714} height={581} className="mascot mb-3 w-16 shrink-0 min-[400px]:w-20 sm:w-24 md:hidden" />
+              <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden width={714} height={581} className="mascot mb-3 w-14 shrink-0 min-[400px]:w-16 sm:w-20 md:hidden" />
             </div>
-            <div aria-hidden className="hero-line hero-line-3 mx-auto mb-5 h-[3px] w-14 bg-[var(--color-terracotta)] md:mx-0" />
-            <p className="hero-line hero-line-3 reading-pretty mx-auto mb-3 max-w-xl text-base leading-relaxed text-ink-muted md:mx-0">
+            <div aria-hidden className="hero-line hero-line-3 mb-5 h-[3px] w-14 bg-[var(--color-terracotta)]" />
+            <p className="hero-line hero-line-3 reading-pretty mb-3 max-w-xl text-base leading-relaxed text-ink-muted">
               {en
                 ? `DSE multiple-choice practice · one set of ${SESSION_SIZE} questions a day, about ${sessionMins} minutes, at your own pace.`
                 : `DSE 選擇題練習 · 每日 1 節 ${SESSION_SIZE} 題，約 ${sessionMins} 分鐘。唔使趕，按自己節奏就可以。`}
             </p>
-            <p className="hero-line hero-line-4 reading-pretty mx-auto mb-3 max-w-xl text-sm leading-relaxed text-ink-muted md:mx-0">
+            <p className="hero-line hero-line-4 reading-pretty mb-3 max-w-xl text-sm leading-relaxed text-ink-muted">
               {en
                 ? 'Core features are free, with no ads. Made for Hong Kong students, with SEN-friendly choices.'
                 : '基本功能免費，冇廣告。為香港同學而設，照顧 SEN 需要。'}
             </p>
-            <p className="hero-line hero-line-4 reading-pretty mx-auto mb-5 max-w-xl text-sm leading-relaxed text-ink-muted md:mx-0">
-              {en
-                ? 'People come first: a score does not define you. Each practice turns a difficulty into value you create, for yourself and for the people around you.'
-                : '以人為本：成績唔定義你。每一次練習，都係將困難變成自己創造嘅價值，亦可以幫到身邊嘅人。'}
-            </p>
             <div className="mb-4">
               <ContinueCard />
             </div>
-            <div id="quick-start" className="mx-auto max-w-md scroll-mt-24 text-center md:mx-0 md:text-left">
+            <div id="quick-start" className="max-w-md scroll-mt-24 text-left">
               <p id="quick-start-label" className="mb-2 text-lg font-bold text-ink">
                 {en ? 'Choose one subject. We begin together' : '揀一科，我哋一齊開始'}
               </p>
@@ -127,24 +122,19 @@ export default function HomePage() {
               </p>
               <p className="mb-4 text-sm font-medium leading-relaxed text-ink">
                 {en
-                  ? `Visitors can try one free set of ${SESSION_SIZE} questions, then sign in to keep practising for free — signing in never starts a charge. The visitor set does not reset daily.`
-                  : `訪客免費試 1 節 ${SESSION_SIZE} 題，之後登入免費繼續，唔會自動收費。訪客額度唔會每日重置。`}
+                  ? `Visitors: one free set of ${SESSION_SIZE}. Then sign in to keep practising free.`
+                  : `訪客免費試 1 節 ${SESSION_SIZE} 題，之後登入免費繼續。`}
               </p>
-              <Link href="/subjects" className="btn-primary mb-3 flex w-full">{en ? 'Start practising' : '開始練習'}</Link>
+              <Link href="/subjects" className="btn-primary mb-3 flex min-h-14 w-full text-lg font-bold">{en ? 'Start practising' : '開始練習'}</Link>
               <QuickStartGrid labelledBy="quick-start-label" en={en} />
-              <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 md:justify-start">
+              <div className="mt-4 flex flex-wrap items-center justify-start gap-2">
+                <Link href="/subjects" className="btn-text text-sm font-semibold">{en ? 'All 25 subjects' : '睇晒 25 科'}</Link>
                 <Link
                   href="/dashboard"
                   prefetch={false}
                   className="btn-text text-sm"
                 >
                   {en ? 'See my progress' : '睇我的進度'}
-                </Link>
-                <Link
-                  href={hero.ctaStartHref}
-                  className="btn-secondary text-[15px]"
-                >
-                  {en ? 'Browse subjects' : '瀏覽科目'}
                 </Link>
               </div>
             </div>
