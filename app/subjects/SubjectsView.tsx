@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Lock, Search, Printer } from 'lucide-react'
+import { ArrowRight, Lock, Search, Printer, SlidersHorizontal } from 'lucide-react'
+import BottomSheet from '@/components/BottomSheet'
 import Illustration from '@/src/components/ui/Illustration'
 import SubjectMark from '@/components/marks/SubjectMark'
 import {
@@ -101,6 +102,7 @@ export default function SubjectsView() {
     try { sessionStorage.setItem('subjects-query', query); sessionStorage.setItem('subjects-category', category) } catch {}
   }, [query, category])
  const [sort, setSort] = useState<'default' | 'az' | 'live'>('default')
+  const [filterOpen, setFilterOpen] = useState(false)
 
   // 2026-07-31：由「精確 includes」改為錯字容忍比對（藍圖功能 09 的前端版）。
   //
@@ -366,11 +368,25 @@ export default function SubjectsView() {
               <button type="button" onClick={() => setQuery('')} aria-label={en ? 'Clear search' : '清除搜尋'} className="absolute right-1 top-1/2 grid min-h-11 min-w-11 -translate-y-1/2 place-items-center rounded-lg text-lg text-ink-muted">×</button>
             )}
  </div>
+ {/* P2 次要流程 bottom sheet：手機篩選由底部出，近拇指；桌面維持 chips＋排序。 */}
+ <button
+            type="button"
+            onClick={() => setFilterOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={filterOpen}
+            className="btn-secondary shrink-0 text-sm sm:hidden"
+          >
+            <SlidersHorizontal size={16} aria-hidden />
+            {en ? 'Filter' : '篩選'}
+            {(category !== 'all' || sort !== 'default') && (
+              <span className="ds-badge ds-badge-info">{en ? 'On' : '已選'}</span>
+            )}
+          </button>
  <select
             aria-label={en ? 'Sort subjects' : '科目排序'}
             value={sort}
             onChange={(e) => setSort(e.target.value as 'default' | 'az' | 'live')}
- className="min-h-12 bg-surface-raised border border-line-strong rounded-xl px-3 py-2.5 text-base text-ink-soft focus:border-accent/50 focus:outline-none"
+ className="hidden min-h-12 bg-surface-raised border border-line-strong rounded-xl px-3 py-2.5 text-base text-ink-soft focus:border-accent/50 focus:outline-none sm:block"
  >
  <option value="default">{en ? 'Default order' : '預設排序'}</option>
  <option value="az">{en ? 'Name A–Z' : '名稱 A–Z'}</option>
@@ -380,7 +396,7 @@ export default function SubjectsView() {
 
         <p role="status" aria-live="polite" className="mb-3 text-sm text-ink-muted">{en ? `${totalMatched} subjects shown` : `顯示 ${totalMatched} 科`}</p>
         {/* Category chips */}
-        <div className="flex gap-2 mb-6 flex-wrap">
+        <div className="mb-6 hidden flex-wrap gap-2 sm:flex">
           {([
             ['all', en ? 'All' : '全部'],
             ['core', en ? 'Core' : '核心'],
@@ -394,7 +410,7 @@ export default function SubjectsView() {
               aria-pressed={category === val}
               className={`inline-flex min-h-11 items-center text-xs px-3 rounded-[10px] border transition-colors ${
  category === val
- ? 'bg-[var(--btn-primary)] text-white border-[var(--btn-primary)] font-bold'
+ ? 'bg-[var(--btn-primary)] text-[var(--color-on-accent)] border-[var(--btn-primary)] font-bold'
  : 'bg-surface-raised text-ink-muted border-line-strong hover:text-accent'
  }`}
             >
@@ -402,6 +418,62 @@ export default function SubjectsView() {
             </button>
  ))}
  </div>
+
+        <BottomSheet
+          open={filterOpen}
+          onClose={() => setFilterOpen(false)}
+          title={en ? 'Filter subjects' : '篩選科目'}
+          closeLabel={en ? 'Close filters' : '關閉篩選'}
+        >
+          <p className="mb-2 text-sm font-semibold text-ink">{en ? 'Category' : '組別'}</p>
+          <div className="mb-5 flex flex-wrap gap-2">
+            {([
+              ['all', en ? 'All' : '全部'],
+              ['core', en ? 'Core' : '核心'],
+              ['extended', en ? 'Extended (M1·M2)' : '延伸 M1·M2'],
+              ['elective', en ? 'Elective' : '選修'],
+            ] as const).map(([val, label]) => (
+              <button
+                key={val}
+                type="button"
+                onClick={() => setCategory(val)}
+                aria-pressed={category === val}
+                className={`inline-flex min-h-12 items-center rounded-[10px] border px-4 text-sm transition-colors ${
+                  category === val
+                    ? 'border-[var(--btn-primary)] bg-[var(--btn-primary)] font-bold text-white'
+                    : 'border-line-strong bg-surface-raised text-ink-muted'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <label className="mb-2 block text-sm font-semibold text-ink" htmlFor="subjects-sort-sheet">
+            {en ? 'Sort' : '排序'}
+          </label>
+          <select
+            id="subjects-sort-sheet"
+            value={sort}
+            onChange={(e) => setSort(e.target.value as 'default' | 'az' | 'live')}
+            className="mb-5 min-h-12 w-full rounded-xl border border-line-strong bg-surface-raised px-3 py-2.5 text-base text-ink-soft"
+          >
+            <option value="default">{en ? 'Default order' : '預設排序'}</option>
+            <option value="az">{en ? 'Name A–Z' : '名稱 A–Z'}</option>
+            <option value="live">{en ? 'Live first' : '已上線優先'}</option>
+          </select>
+          <div className="question-cta-row">
+            <button
+              type="button"
+              className="btn-secondary flex-1"
+              onClick={() => { setQuery(''); setCategory('all'); setSort('default') }}
+            >
+              {en ? 'Clear filters' : '清除篩選'}
+            </button>
+            <button type="button" className="btn-primary flex-1" onClick={() => setFilterOpen(false)}>
+              {en ? `Show ${totalMatched} subjects` : `顯示 ${totalMatched} 科`}
+            </button>
+          </div>
+        </BottomSheet>
 
         {/* No results */}
         {totalMatched === 0 && (

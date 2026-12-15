@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
-  CalendarCheck, Target, BookOpen, TrendingUp, ArrowRight, RotateCcw, Sparkles, Coins,
+  ArrowRight, RotateCcw, Sparkles, Coins,
   Bookmark, Moon, Leaf, Wrench, Network, CloudSun, Wind, ChartColumnIncreasing, Route } from 'lucide-react'
 import {
   loadAttempts,
@@ -216,7 +216,6 @@ export default function DashboardPageClient() {
     )
   }
 
-  const accuracyPct = Math.round(stats.overallAccuracy * 100)
   // A subject's name in the active locale (falls back to the stored name).
   const subjName = (subjectId: string, stored: string) => {
     const meta = getSubject(subjectId)
@@ -236,7 +235,6 @@ export default function DashboardPageClient() {
       cur.correct += Math.max(0, e.total - e.wrong)
       bySubject.set(e.subjectId, cur)
     }
-    const devicePct = Math.round((deviceCorrect / deviceDone) * 100)
     return (
       <div className="min-h-screen px-4 py-12 bg-surface text-ink-soft">
         <div className="max-w-md mx-auto">
@@ -245,8 +243,8 @@ export default function DashboardPageClient() {
           <h1 className="text-3xl font-serif mb-3 text-ink">{d.title}</h1>
           <p className="text-ink-muted mb-6">
             {en
-              ? `You have done ${deviceDone} questions on this device, with ${deviceCorrect} correct (${devicePct}%).`
-              : `你喺呢部裝置已做 ${deviceDone} 題，答啱 ${deviceCorrect} 題（${devicePct}%）。`}
+              ? `You have done ${deviceDone} questions on this device, with ${deviceCorrect} correct. Your next step is below.`
+              : `你喺呢部裝置已做 ${deviceDone} 題，答啱 ${deviceCorrect} 題。下一步喺下面。`}
           </p>
           <ul className="mb-8 space-y-2">
             {[...bySubject.entries()].map(([subjectId, v]) => (
@@ -287,7 +285,7 @@ export default function DashboardPageClient() {
           {/* Even with zero history, let new users bind Google to sync */}
           <SyncReadyBannerGate />
  <SyncStatus />
- <div className="text-center">
+ <div className="ds-empty text-left">
             {/* 2026-09-03：📊 換成吉祥物（捧杯、瞇眼笑）。
                 呢個係「你仲未開始練習」嘅空狀態 —— 即係新用戶第一次入到嚟
                 見到嗰版。一個圖表 emoji 喺呢一刻讀落係「你冇數據」；
@@ -336,15 +334,7 @@ export default function DashboardPageClient() {
     if (sid) router.push(`/practice?subject=${sid}&mode=weakness`)
   }
 
-  // 統計徽章：第一格顯示「近 30 日練習日數」，而非「連續打卡」。
-  // 連續計數中斷一日即歸零，等同宣告過往努力作廢，屬壓力來源（憲章 §7 大愛設計）；
-  // 窗口計數則休息一日只少一，習慣回饋仍在。火焰符號與橙色早前已按憲章 §8 移除。
-  const statCards = [
-    { icon: CalendarCheck, label: d.statRecentDays, value: `${stats.recentActiveDays}`, unit: d.statRecentDaysUnit, accent: 'text-accent' },
-    { icon: BookOpen, label: d.statQuestions, value: `${stats.totalQuestions}`, unit: d.statQuestionsUnit, accent: 'text-accent' },
-    { icon: Target, label: d.statAccuracy, value: `${accuracyPct}`, unit: '%', accent: 'text-accent' },
-    { icon: TrendingUp, label: d.statAttempts, value: `${stats.totalAttempts}`, unit: d.statAttemptsUnit, accent: 'text-gold' },
-  ]
+  // P2 數據頁摘要先行：唔再出 KPI 牆同無意義百分比，只留下一步需要嘅數。
 
   return (
     <div className="min-h-screen px-4 py-12 bg-surface text-ink-soft">
@@ -399,9 +389,35 @@ export default function DashboardPageClient() {
  </div>
  </div>
 
-        {/* Quiet mode toggle (lib/quietMode.ts), placed before the stat cards so a
-            student can hide the numbers before seeing them (UX audit B5 (b)). */}
-        {/* 足跡摘要帶＋掌握地圖＋熱力圖（六項大改②⑤）：真實紀錄，冇數據自行收埋 */}
+        {/* P2 摘要先行：只留下一步需要嘅數，唔出 KPI 牆同無意義百分比。 */}
+        {!quiet && (
+          <section aria-labelledby="dashboard-summary" className="mb-8 rounded-2xl border border-line bg-surface-raised p-5 text-left">
+            <h2 id="dashboard-summary" className="font-serif text-lg font-bold text-ink">
+              {en ? 'Where you are, and one next step' : '你去到邊，同下一步'}
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-ink-soft">
+              {en
+                ? `You have done ${stats.totalQuestions} questions, with ${stats.totalCorrect} correct. You practised on ${stats.recentActiveDays} of the last 30 days. Rest days do not erase what you did.`
+                : `你已做 ${stats.totalQuestions} 題，答啱 ${stats.totalCorrect} 題。近 30 日有 ${stats.recentActiveDays} 日練過。休息唔會抹走你做過嘅嘢。`}
+            </p>
+            <div className="question-cta-row mt-4">
+              <Link href="/#quick-start" className="btn-primary flex-1 text-base font-bold">
+                {en ? 'Continue practising' : '繼續練習'} <ArrowRight size={16} aria-hidden />
+              </Link>
+              <button type="button" onClick={onRepair} className="btn-secondary flex-1 text-base">
+                {en ? 'Revisit one topic together' : '一齊重溫一個課題'}
+              </button>
+            </div>
+            <p className="ds-progress-note">
+              {en
+                ? 'Detailed records are below. You do not need to read them all to take the next step.'
+                : '詳細紀錄喺下面。唔使睇晒，先行下一步都得。'}
+            </p>
+          </section>
+        )}
+
+        {/* Quiet mode toggle (lib/quietMode.ts), placed before the detailed
+            records so a student can hide numbers first (UX audit B5 (b)). */}
         {!quiet && <ProgressMap />}
 
         <QuietModeToggle />
@@ -414,22 +430,6 @@ export default function DashboardPageClient() {
             擺喺數據卡之前：一打開就見到「今日做啲乜」，正正針對 ADHD 嘅啟動困難。
             冇提示時組件自行回傳 null，唔會留低空殼。 */}
         <TodayNote className="mb-10" />
-
-        {/* Stat cards, hidden in quiet mode */}
-        {!quiet && (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
-            {statCards.map((c) => (
- <div key={c.label} className="bg-surface-raised border border-line rounded-2xl p-5">
- <c.icon size={18} className={`${c.accent} mb-3`} />
- <div className="text-2xl font-medium text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                  {c.value}
-                  <span className="text-sm text-ink-muted font-normal ml-1">{c.unit}</span>
- </div>
- <div className="text-xs text-ink-muted mt-1">{c.label}</div>
- </div>
- ))}
- </div>
-        )}
 
         {/* 今日節奏（Night Study 模板「Today's rhythm」）。
             模板嘅 dashboard 畫咗五格，其餘四格呢頁本身已經有（近 30 日統計卡、

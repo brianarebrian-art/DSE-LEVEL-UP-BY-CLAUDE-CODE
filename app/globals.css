@@ -2440,3 +2440,169 @@ html.no-motion .bottom-tab:active .bottom-tab-icon { transform: none !important;
   input, select, textarea { font-size: max(16px, 1em); }
 }
 button:disabled { cursor: not-allowed; }
+
+/* ══ P1+P2 UI/UX 2026-12-15（何善恒 Brian 批准）═══════════════════════════
+   輕量 design system：只抽真係重複嘅嘢（題幹／選項／解釋／badge／狀態／
+   bottom sheet），唔預先起完整組件庫。語意色沿用 tokens-clear 嘅
+   success／warning／error／info，組件唔直接寫 hex。
+   動畫只做 150–400ms 回饋；題目區保持靜（淡入，唔滑動）；reduced motion 全停。
+   紅線不變：基本功能免費冇廣告、無個人化計劃、唔保證成績、人本精神。 */
+:root {
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-radius-control: 10px;
+  --ds-radius-card: 16px;
+  --ds-duration-feedback: 180ms;
+  --ds-duration-panel: 280ms;
+  --duration-press: 150ms;
+}
+
+/* 題目閱讀層次：題幹最大、選項次之、解釋再細一階；全部左對齊，
+   用留白分組，少邊框。長題唔置中、唔兩端對齊，掃讀唔攰。 */
+.question-stem {
+  text-align: left;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  font-weight: 500;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 640px) {
+  .question-stem { font-size: 1.25rem; line-height: 1.8; }
+}
+.question-option-text {
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.question-explanation {
+  text-align: left;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.question-explanation :where(p, li) { margin-block: var(--ds-space-2); }
+.question-meta-row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: var(--ds-space-2); margin-bottom: var(--ds-space-5);
+}
+.question-cta-row {
+  display: flex; flex-wrap: wrap; align-items: stretch;
+  gap: var(--ds-space-3);
+}
+.question-cta-row > * { min-height: 52px; }
+
+/* Badge：同一款，狀態唔只靠顏色（文字本身講明）。 */
+.ds-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 28px; padding: 3px 10px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font-size: 0.75rem; font-weight: 600; line-height: 1.35;
+}
+.ds-badge-success { border-color: var(--color-success); color: var(--color-success-strong); }
+.ds-badge-warning { border-color: var(--color-warning); color: var(--color-warning-strong); }
+.ds-badge-error { border-color: var(--color-error); color: var(--color-error-strong); }
+.ds-badge-info { border-color: var(--color-info); color: var(--color-info-strong); }
+
+/* 狀態訊息：載入／成功／錯誤／資訊同一版式，左色條加文字，唔只靠顏色。 */
+.ds-status {
+  border: 1px solid var(--color-line);
+  border-left: 4px solid var(--color-info);
+  border-radius: var(--ds-radius-control);
+  background: var(--color-surface-raised);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  color: var(--color-ink-soft);
+  font-size: 0.875rem; line-height: 1.65; text-align: left;
+}
+.ds-status-success { border-left-color: var(--color-success); }
+.ds-status-warning { border-left-color: var(--color-warning); }
+.ds-status-error { border-left-color: var(--color-error); }
+.ds-status-loading { border-left-color: var(--color-info); }
+
+/* 空狀態：一個主下一步，唔堆入口。 */
+.ds-empty {
+  text-align: left;
+  padding: var(--ds-space-5) 0;
+}
+.ds-empty > :first-child { margin-top: 0; }
+
+/* 進度安心行：講清第幾題同完成後下一步，唔用 streak／假進度／倒數。 */
+.ds-progress-note {
+  margin-top: var(--ds-space-2);
+  font-size: 0.8125rem; line-height: 1.6;
+  color: var(--color-ink-muted); text-align: left;
+}
+
+/* Bottom sheet：次要流程（篩選、工具、確認）手機由底部出，
+   近拇指、可撳遮罩／Esc 關、留 safe-area 同底欄位。
+   長答同列印設定唔用 sheet，維持全頁防遺失。 */
+.ds-sheet-backdrop {
+  position: fixed; inset: 0; z-index: 130;
+  background: var(--color-scrim-soft);
+  border: 0; padding: 0; cursor: pointer;
+}
+.ds-bottom-sheet {
+  position: fixed; left: 0; right: 0; z-index: 131;
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+  max-height: min(78dvh, 640px); overflow-y: auto;
+  border: 1px solid var(--color-line-strong); border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--color-surface-raised);
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-5);
+  animation: ds-sheet-in var(--ds-duration-panel) var(--ease-out) both;
+}
+.ds-bottom-sheet::before {
+  content: ""; display: block; width: 44px; height: 4px;
+  margin: 2px auto var(--ds-space-3); border-radius: 999px;
+  background: var(--color-line-strong);
+}
+@keyframes ds-sheet-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (min-width: 640px) {
+  .ds-bottom-sheet {
+    left: 50%; right: auto; width: min(480px, calc(100vw - 32px));
+    transform: translateX(-50%);
+    border-radius: 20px; border-bottom: 1px solid var(--color-line-strong);
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 16px);
+    animation: ds-sheet-in-desktop var(--ds-duration-panel) var(--ease-out) both;
+  }
+  @keyframes ds-sheet-in-desktop {
+    from { opacity: 0; transform: translate(-50%, 12px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+}
+
+/* 題目區靜：換題只淡入 200ms，唔滑動、唔彈跳，唔搶閱讀。 */
+.practice-q-card.ml-q-enter { animation: ds-question-in 200ms ease-out both; }
+@keyframes ds-question-in {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+/* 首頁逐行入場收返入 400ms 內（原本 450ms＋延遲）。 */
+.hero-line { animation-duration: 300ms; }
+.hero-line-2 { animation-delay: 40ms; }
+.hero-line-3 { animation-delay: 80ms; }
+.hero-line-4 { animation-delay: 120ms; }
+.loading-tip { animation-duration: 300ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-bottom-sheet, .practice-q-card.ml-q-enter, .hero-line, .loading-tip {
+    animation: none !important;
+  }
+  .ds-bottom-sheet { transform: none; }
+}
+@media (min-width: 640px) and (prefers-reduced-motion: reduce) {
+  .ds-bottom-sheet { transform: translateX(-50%); }
+}
+html.no-motion .ds-bottom-sheet,
+html.no-motion .practice-q-card.ml-q-enter { animation: none !important; }

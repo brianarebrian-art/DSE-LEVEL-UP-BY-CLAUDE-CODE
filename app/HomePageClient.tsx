@@ -44,6 +44,67 @@ function QuickStartGrid({ labelledBy, en }: { labelledBy: string; en: boolean })
   )
 }
 
+/**
+ * 首頁真實介面示範（P2）：用同練習頁一樣嘅版式講價值，
+ * 唔用假見證、假排名、Grade Predictor。題目係示範題，標明示範，唔計分。
+ * 學生撳「開始練習」先入真題庫；呢度唔扮截圖、唔扮真學生數據。
+ */
+function PracticeDemo({ en }: { en: boolean }) {
+  const options = en
+    ? ['It must be true', 'It cannot be true', 'It may or may not be true', 'There is not enough information in the question']
+    : ['一定啱', '一定唔啱', '可能啱，可能唔啱', '題目資料唔夠判斷']
+  return (
+    <div className="rounded-2xl border border-line bg-surface-raised p-5 text-left sm:p-6">
+      <div className="question-meta-row">
+        <span className="ds-badge ds-badge-info">{en ? 'Demo screen' : '示範畫面'}</span>
+        <span className="ds-badge">{en ? 'Question 3 of 10' : '第 3 / 10 題'}</span>
+      </div>
+      <p className="question-stem">
+        {en
+          ? 'Every student in a class handed in the homework. Mei is in that class. “Mei handed in the homework” — which is right?'
+          : '一班同學全部交咗功課。小美係呢班嘅同學。「小美交咗功課」呢句點睇？'}
+      </p>
+      <ul className="mt-5 space-y-3" aria-label={en ? 'Demo options' : '示範選項'}>
+        {options.map((opt, i) => (
+          <li
+            key={opt}
+            className={`flex min-h-12 items-center gap-3 rounded-[10px] border px-4 py-3 ${
+              i === 0 ? 'border-2 border-accent bg-surface-sunken' : 'border-line-strong'
+            }`}
+          >
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-sunken text-sm font-bold text-ink-muted">
+              {['A', 'B', 'C', 'D'][i]}
+            </span>
+            <span className="question-option-text text-ink-soft">{opt}</span>
+            {i === 0 && <span className="ds-badge ds-badge-success ml-auto shrink-0">{en ? 'Answer' : '答案'}</span>}
+          </li>
+        ))}
+      </ul>
+      <div className="question-explanation mt-5 border-t border-line pt-4 text-ink-soft">
+        <p className="font-semibold text-ink">{en ? 'How the explanation walks with you' : '解析點陪你行'}</p>
+        <p>
+          {en
+            ? 'First mark the condition: everyone in the class handed it in. Then place Mei inside that group. The conclusion follows step by step, with no guessing.'
+            : '先圈條件：全班都交咗。再將小美放返入呢班入面。結論一步一步跟住嚟，唔使估。'}
+        </p>
+        <p className="ds-progress-note">
+          {en
+            ? 'Demo question, not scored. In real practice you see which question you are on, and after the set you choose one next step.'
+            : '示範題，唔計分。真練習會講清第幾題，做完一節再揀下一步。'}
+        </p>
+      </div>
+      <div className="question-cta-row mt-5">
+        <Link href="/subjects" className="btn-primary flex-1 text-base font-bold">
+          {en ? 'Start practising' : '開始練習'}
+        </Link>
+        <Link href="/paper-warrior" prefetch={false} className="btn-secondary flex-1 text-base">
+          {en ? 'Printable papers' : '列印練習卷'}
+        </Link>
+      </div>
+    </div>
+  )
+}
+
 export default function HomePage() {
   const { t, locale } = useLocale()
   const h = t.home
@@ -118,7 +179,7 @@ export default function HomePage() {
                 {en ? 'Choose one subject. We begin together' : '揀一科，我哋一齊開始'}
               </p>
               <p className="mb-2 text-sm leading-relaxed text-ink-muted">
-                {en ? 'You can stop whenever you need. Your practice is not a test of your worth.' : '需要時隨時可以停。練習唔代表你嘅能力或價值。'}
+                {en ? 'No questionnaire. Tap one subject and begin. You can stop whenever you need. Your practice is not a test of your worth.' : '唔使填問卷，撳一科就開始。需要時隨時可以停。練習唔代表你嘅能力或價值。'}
               </p>
               <p className="mb-4 text-sm font-medium leading-relaxed text-ink">
                 {en
@@ -180,6 +241,21 @@ export default function HomePage() {
               {en ? 'Sources & checks' : '題庫來源同核對'}
             </Link>
           </p>
+        </div>
+      </section>
+
+      {/* ── 真實介面示範（P2）：真練習版式，標明示範 ── */}
+      <section aria-labelledby="homepage-demo" className="border-t border-line px-4 py-12 sm:py-16">
+        <div className="mx-auto max-w-2xl">
+          <h2 id="homepage-demo" className="heading-balance font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            {en ? 'See how one question feels' : '睇吓一題點做'}
+          </h2>
+          <p className="reading-pretty mb-6 mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+            {en
+              ? 'This is the real practice layout with a demo question. One question at a time, a clear explanation, then one next step you choose.'
+              : '呢個係真練習版式，題目係示範。一次一題，解析講清楚，做完再由你揀下一步。'}
+          </p>
+          <PracticeDemo en={en} />
         </div>
       </section>
 

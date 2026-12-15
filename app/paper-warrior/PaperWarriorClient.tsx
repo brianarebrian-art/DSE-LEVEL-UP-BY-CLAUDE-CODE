@@ -499,6 +499,7 @@ export default function PaperWarriorClient() {
               <button
                 type="button"
                 onClick={() => void buy('single')}
+                aria-describedby="paper-buy-trust"
                 disabled={buying !== null || (paywall !== null && !paywall.configured)}
                 className="btn-secondary mt-3 w-full text-sm"
               >
@@ -516,6 +517,7 @@ export default function PaperWarriorClient() {
               <button
                 type="button"
                 onClick={() => void buy('pack')}
+                aria-describedby="paper-buy-trust"
                 disabled={buying !== null || (paywall !== null && !paywall.configured)}
                 className="btn-secondary mt-3 w-full text-sm"
               >
@@ -523,8 +525,38 @@ export default function PaperWarriorClient() {
               </button>
             </div>
           </div>
+          {/* P1 購買信任位：總價已放付款掣；免費試、額度、退款、下一步貼近購買位。 */}
+          <div id="paper-buy-trust" className="ds-status mt-4">
+            <p className="font-semibold text-ink">{tr('買之前，講清楚', 'Before you buy, clearly')}</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              <li>
+                {paywall?.configured && paywall.loggedIn
+                  ? paywall.trialUsed
+                    ? tr(`免費試用已用，付費額度剩 ${paywall.credits} 份。`, `Free trial used; paid credits remaining: ${paywall.credits}.`)
+                    : tr(`你仲有免費試用 1 份，付費額度 ${paywall.credits} 份。先用免費試都得。`, `Your free trial paper is still available; paid credits: ${paywall.credits}. You can use the free trial first.`)
+                  : tr('每個帳戶免費試 1 份。登入後先睇到你嘅免費試同額度。', 'Every account gets 1 free trial paper. Sign in to see your trial and credits.')}
+              </li>
+              <li>{tr('下一步：撳掣去 Stripe 付款，成功後額度自動加入帳戶，再返嚟揀科生成。生成成功先扣額，出唔到卷唔扣。', 'Next step: tap to pay with Stripe. Credits are added automatically after payment, then come back to choose a subject and generate. A credit is only used when generation succeeds.')}</li>
+              <li>
+                {tr('退款：買錯或付款後冇加額，電郵我哋並提供付款日期同金額，唔好電郵卡號。如經 Stripe 退款，未用額度按比例扣回，已生成嘅卷唔收回。', 'Refunds: for a mistaken purchase or credits not added, email us with the payment date and amount. Do not email card numbers. If refunded through Stripe, unused credits are deducted in proportion; papers already generated are not taken back.')}{' '}
+                <Link href="/terms" className="btn-text !min-h-11 px-1 font-semibold">
+                  {tr('睇條款', 'Read the terms')}
+                </Link>
+              </li>
+            </ul>
+            {paywall !== null && !paywall.configured && (
+              <p className="mt-2" role="status">
+                {tr('購買掣暫時停用，因為收費未開啟；現時列印維持免費，唔會收錢。', 'Buy buttons are paused because charging is not on yet; printing stays free for now and nothing is charged.')}
+              </p>
+            )}
+            {buying !== null && (
+              <p className="mt-2" role="status">
+                {tr('前往付款期間，其他購買掣會暫停，避免重複付款。', 'While checkout opens, the other buy button pauses to avoid double payment.')}
+              </p>
+            )}
+          </div>
           {checkoutMsg && (
-            <p className="mt-3 text-sm text-ink-soft" role="status">{checkoutMsg}</p>
+            <p className="ds-status ds-status-success mt-3" role="status">{checkoutMsg}</p>
           )}
           <p className="mt-3 text-xs text-ink-muted">
             {tr(

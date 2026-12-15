@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Coffee, MoreHorizontal, Timer } from 'lucide-react'
 import { EnoughTodayButton } from '@/components/PracticeSupport'
+import BottomSheet from '@/components/BottomSheet'
 
 /** 練習頂欄次要操作：計時／休息／今日夠了，收入「更多」以免搶題號焦點。 */
 export default function PracticeMoreMenu({
@@ -63,16 +64,17 @@ export default function PracticeMoreMenu({
           </span>
         )}
       </button>
-      {open && (
-        <div
-          id={panelId}
-          role="menu"
-          className="absolute right-0 top-full z-[120] mt-1 min-w-[11rem] rounded-xl border border-line bg-surface-raised p-1 shadow-md"
-        >
+      {/* P2：次要工具用 bottom sheet，近拇指；做題區唔俾下拉選單遮。 */}
+      <BottomSheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title={en ? 'More practice tools' : '更多練習工具'}
+        closeLabel={en ? 'Close practice tools' : '關閉練習工具'}
+      >
+        <div id={panelId} className="space-y-1">
           {!hideTimer && (
             <button
               type="button"
-              role="menuitem"
               onClick={() => {
                 onCycleTimer()
               }}
@@ -105,7 +107,6 @@ export default function PracticeMoreMenu({
           )}
           <button
             type="button"
-            role="menuitem"
             onClick={() => {
               setOpen(false)
               onRest()
@@ -115,11 +116,11 @@ export default function PracticeMoreMenu({
             <Coffee size={14} aria-hidden />
             {en ? 'Rest' : '休息吓'}
           </button>
-          <div className="border-t border-line px-1 py-0.5" role="none">
+          <div className="border-t border-line px-1 py-0.5">
             <EnoughTodayButton />
           </div>
         </div>
-      )}
+      </BottomSheet>
     </div>
   )
 }

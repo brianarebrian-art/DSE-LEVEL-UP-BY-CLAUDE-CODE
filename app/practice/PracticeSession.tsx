@@ -1062,7 +1062,8 @@ export default function PracticeSession({
  }
 
   const progressValue = answerState ? current + 1 : current
-  const progressPct = totalQ <= 0 ? 0 : progressValue === 0 ? 4 : (progressValue / totalQ) * 100
+  // P1 進度安心：唔用假進度。未答就係 0，答完一題先郁。
+  const progressPct = totalQ <= 0 ? 0 : (progressValue / totalQ) * 100
   const progressStatuses = questionStatuses(
     totalQ,
     answerState ? [...answers, answerState] : answers,
@@ -1155,13 +1156,18 @@ export default function PracticeSession({
           >
             <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progressPct}%` }} />
           </div>
-          {(current + 1 === totalQ && totalQ > 1) || (totalQ >= 6 && current + 1 === Math.ceil(totalQ / 2)) ? (
-            <p className="mt-1.5 text-xs text-ink-muted" aria-hidden>
-              {current + 1 === totalQ
-                ? tr('最後一題，慢慢睇。', 'Last one — take your time.')
-                : tr('過咗一半，慢慢嚟。', 'Halfway there — steady pace.')}
-            </p>
-          ) : null}
+          {/* P1 進度安心：永遠講清第幾題、完成後下一步；唔用 streak、假進度、倒數催迫。 */}
+          <p className="ds-progress-note">
+            {current + 1 === totalQ && totalQ > 1
+              ? tr(
+                  `最後一題（第 ${current + 1} / ${totalQ} 題），慢慢睇。做完會去結果頁，再揀下一步。`,
+                  `Last one (question ${current + 1} of ${totalQ}) — take your time. Then you see the result and choose one next step.`,
+                )
+              : tr(
+                  `第 ${current + 1} / ${totalQ} 題。做完呢節會去結果頁，再揀下一步。可以隨時停，唔使趕。`,
+                  `Question ${current + 1} of ${totalQ}. After this set you see the result and choose one next step. Stop whenever you need; no rush.`,
+                )}
+          </p>
         </div>
  </div>
 
@@ -1180,8 +1186,8 @@ export default function PracticeSession({
             8 秒白等。方向感由入場方向已經帶到，離場暫時唔做。 */}
         <div key={currentQ.id} className="practice-q-card bg-surface-raised border border-line rounded-2xl p-5 sm:p-8 mb-4 ml-q-enter shadow-sm">
           {/* Meta：課題優先；難度次要。框架改入可選提示（Wave 2 brief）。 */}
-          <div className="flex items-center gap-2 flex-wrap mb-5 sm:mb-6">
- <span className="badge-keep text-xs font-medium text-ink bg-surface-sunken border border-line-strong px-2.5 py-1 rounded-full">
+          <div className="question-meta-row">
+ <span className="ds-badge">
               {tr(currentQ.topicZh, currentQ.topicEn)}
             </span>
  <DifficultyBadge difficulty={currentQ.difficulty} />
@@ -1193,7 +1199,7 @@ export default function PracticeSession({
 
           {/* 題幹維持無襯線：呢度係要逐字讀嘅正文，唔係標題（BDA）。只跟模板加大。 */}
           {/* 練習題、選項與解析跟隨介面語言；缺少譯文時保留原文。 */}
-          <p id="practice-question" className="reading-pretty min-w-0 [overflow-wrap:anywhere] text-lg sm:text-xl leading-relaxed mb-5 sm:mb-8 text-ink">
+          <p id="practice-question" className="question-stem reading-pretty min-w-0 mb-5 sm:mb-8">
             <MathText>{practiceText(subjectId, currentQ.content, currentQ.contentEn, locale)}</MathText>
 
  </p>
@@ -1286,7 +1292,7 @@ export default function PracticeSession({
  <span className={`shrink-0 flex h-7 w-7 items-center justify-center rounded-lg text-sm font-bold ${isPending ? 'bg-accent text-on-accent' : 'border border-line bg-surface-sunken text-ink-muted'}`}>
                     {optionLetters[idx]}
                   </span>
- <span className="reading-pretty min-w-0 [overflow-wrap:anywhere] leading-relaxed text-sm sm:text-base text-ink-soft">
+ <span className="question-option-text reading-pretty min-w-0 text-ink-soft">
  <MathText>{practiceText(subjectId, opt.zh, opt.en, locale)}</MathText>
  </span>
                   {answerState !== null && isCorrectOpt && (
@@ -1350,7 +1356,7 @@ export default function PracticeSession({
                 </p>
                 {answerState.isCorrect ? (
                   /* Correct — calm acknowledgement, no fanfare. */
-                  <div className="practice-explain rounded-2xl p-5 mb-4 border bg-success/[0.10] border-success/30 shadow-sm">
+                  <div className="practice-explain question-explanation rounded-2xl p-5 mb-4 border bg-success/[0.10] border-success/30">
  <div className="flex items-center gap-2 mb-2">
  <CheckCircle size={18} aria-hidden className="text-success" />
  <span className="text-success font-medium">{t.practice.correct}</span>
@@ -1379,7 +1385,7 @@ export default function PracticeSession({
  </div>
                 ) : (
                   /* Wrong → the solution shows straight away (2026-10-02, charter §7.2). */
-                  <div className="practice-explain practice-miss rounded-2xl p-5 mb-4 border border-warning/30 bg-warning/[0.06] shadow-sm">
+                  <div className="practice-explain practice-miss question-explanation rounded-2xl p-5 mb-4 border border-warning/30 bg-warning/[0.06]">
  <div className="flex items-center gap-3 mb-3">
  {/* 答錯陪伴姿勢（六項大改④）：只喺答完之後嘅解析出現，做緊題嗰陣唔擺，唔嘲笑 */}
  {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1563,7 +1569,7 @@ export default function PracticeSession({
  </div>
  </div>
         {answerState === null && (
-          <div className="practice-check-bar">
+          <div className="practice-check-bar question-cta-row">
             <button
               type="button"
               onClick={() => next()}
@@ -1588,12 +1594,12 @@ export default function PracticeSession({
                   : tr('檢查', 'Check')}
             </button>
             {checkNote && (
-              <p role="status" className="mt-2 text-sm text-ink-muted">{checkNote}</p>
+              <p role="status" className="ds-status ds-status-warning mt-2 w-full">{checkNote}</p>
             )}
           </div>
         )}
         {answerState !== null && (
-          <div className="practice-next-bar">
+          <div className="practice-next-bar question-cta-row">
  <button
               type="button"
               onClick={retryCurrent}

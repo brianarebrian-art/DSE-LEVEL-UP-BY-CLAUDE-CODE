@@ -155,10 +155,10 @@ export default function BookmarksView() {
           </p>
         )}
 
-        {rows === null && !loadError && <p className="text-sm text-ink-muted">{en ? 'Loading…' : '載入中⋯'}</p>}
+        {rows === null && !loadError && <p className="ds-status ds-status-loading" role="status">{en ? 'Loading…' : '載入中⋯'}</p>}
 
         {rows?.length === 0 && (
-          <div className="rounded-2xl border border-line bg-surface-raised p-8 text-center flex flex-col items-center">
+          <div className="ds-empty rounded-2xl border border-line bg-surface-raised p-8 flex flex-col items-start">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/illustrations/mascot-waiting.svg" alt="" aria-hidden width={640} height={533} loading="lazy" className="mascot mb-4 w-56 rounded-2xl object-cover" />
             <h2 className="mb-1 text-lg font-semibold text-ink">{en ? 'Nothing saved yet. That is fine' : '仲未收藏過，冇問題'}</h2>
