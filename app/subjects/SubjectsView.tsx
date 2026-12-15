@@ -440,7 +440,7 @@ export default function SubjectsView() {
                 aria-pressed={category === val}
                 className={`inline-flex min-h-12 items-center rounded-[10px] border px-4 text-sm transition-colors ${
                   category === val
-                    ? 'border-[var(--btn-primary)] bg-[var(--btn-primary)] font-bold text-white'
+                    ? 'border-[var(--btn-primary)] bg-[var(--btn-primary)] font-bold text-[var(--color-on-accent)]'
                     : 'border-line-strong bg-surface-raised text-ink-muted'
                 }`}
               >
