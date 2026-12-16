@@ -251,6 +251,7 @@ export default function LongPracticeSession({
           </span>
         </div>
 
+        <p className="mb-3 text-xs leading-relaxed text-ink-muted">{en ? 'Written self-assessment practice, not a full mock paper. Questions have not been reviewed question by question by a registered teacher.' : '書寫自評練習，唔係完整模擬卷。題目未經註冊教師逐題審定。'}</p>
         {current.type === 'long' ? (
           <LongQuestionCard key={current.id} q={current} onResult={(l) => handleResult(current, l)} />
  ) : (

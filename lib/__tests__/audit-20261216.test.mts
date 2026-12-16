@@ -22,3 +22,9 @@ test('new audit: sitemap lists canonical trust page not redirects',()=>{
  assert.doesNotMatch(s,/path: '\/trust'/)
  assert.doesNotMatch(s,/path: '\/community-safety'/)
 })
+test('third audit: per-question label, non-full-paper warning, contact SLA',()=>{
+ assert.match(read('app/practice/PracticeSession.tsx'),/未經註冊教師逐題審定/)
+ assert.match(read('app/practice/PracticeSession.tsx'),/唔係完整模擬卷/)
+ assert.match(read('app/transparency/TransparencyClient.tsx'),/聯絡目標：7 日內回覆/)
+ assert.match(read('app/transparency/TransparencyClient.tsx'),/2 個工作天內核查/)
+})

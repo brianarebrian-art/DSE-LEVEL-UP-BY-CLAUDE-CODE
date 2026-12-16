@@ -193,7 +193,8 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
         <ul className="space-y-2.5 text-sm text-ink-soft leading-relaxed list-disc pl-5">
           <li>{en ? 'Registered-teacher review coverage is currently 0%. Spot checks or automated checks are never counted as teacher review.' : '註冊教師逐題審定覆蓋率目前係 0%。人手抽查同自動檢查永遠唔會當教師審定。'}</li>
           <li>{en ? 'A confirmed error rate is not published yet because reports have not been classified against a complete denominator. We will not invent a rate.' : '已確認題目錯誤率未公布，因為報錯未按完整分母分類。我哋唔會作一個數字出嚟。'}</li>
-          <li>{en ? 'Report target: every report is read, with a reply or status update within 7 days. A question with a confirmed answer or safety problem is withdrawn as soon as it is confirmed, before the next release.' : '報錯目標：每宗都會睇，7 日內回覆或者更新狀態。已確認答案或安全有問題嘅題，會即時收起，唔等下一次更新。'}</li>
+          <li>{en ? 'Report target: possible wrong answers are checked within 2 working days, other reports within 7 days, with a reference number for status tracking. A confirmed wrong answer is withdrawn first.' : '報錯目標：懷疑答案錯誤 2 個工作天內核查，其他報告 7 日內處理，並有回條編號查狀態。確認答案錯會先收起。'}</li>
+          <li>{en ? 'Practice start and completion are counted only as anonymous daily totals by subject for signed-in practice. No account, answer or question is stored in that count, and guest sessions are not counted.' : '練習開始同完成只按日、按科作匿名總數統計，而且只計登入練習。該統計唔存帳戶、答案或題目，訪客練習唔計入。'}</li>
           <li>{en ? 'Difficulty has not been calibrated with a candidate sample, so practice results must not be read as an HKEAA grade prediction.' : '難度未經考生樣本校準，練習結果唔可以當考評局成績預測。'}</li>
         </ul>
       </section>
@@ -384,7 +385,7 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
           <a href={`mailto:${CONTACT}`} className="font-medium text-accent-strong underline underline-offset-2">
             {CONTACT}
           </a>
-          {en ? '. We are two people, so it will not be instant — but a real person reads it.' : '。我哋得兩個人，所以唔會即時 —— 但係會有真人睇。'}
+          {en ? '. We are two people. Contact target: a reply within 7 days; urgent safety matters should use the hotlines above, not email.' : '。我哋得兩個人。聯絡目標：7 日內回覆；緊急安全事項請用上面熱線，唔好等電郵。'}
         </p>
       </section>
     </div>

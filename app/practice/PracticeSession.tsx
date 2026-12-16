@@ -1193,6 +1193,7 @@ export default function PracticeSession({
         </div>
  </div>
 
+        <p className="mb-3 px-1 text-xs text-ink-muted">{tr('本節係課題練習，唔係完整模擬卷，亦唔包聆聽、說話、實作或校本評核。', 'This is topic practice, not a full mock paper. It does not cover listening, speaking, practical work or school-based assessment.')}</p>
         {/* 2026-09-30（UX 循環 LOOP 8）：≥1024px 題目與回饋並排。1024×768 實測，題目卡只佔中間 672px、
             兩邊各約 170px 空白，答題後回饋由 y=668 開始，「下一題」在 y=1171，要捲約 500px。
             並排後回饋在題目右邊由頂開始；1023px 或以下維持單欄，行為不變。 */}
@@ -1213,6 +1214,7 @@ export default function PracticeSession({
               {tr(currentQ.topicZh, currentQ.topicEn)}
             </span>
  <DifficultyBadge difficulty={currentQ.difficulty} />
+ <span className="ds-badge">{tr('未經註冊教師逐題審定', 'Not reviewed by a registered teacher')}</span>
             {/* 機器閘題目為原創改寫，並無對應年份，入庫時記為 0 —— 不可以憑空填一個
                 年份充當「歷屆」（憲章 §8 禁止虛構數據），故 0 直接不顯示，
                 而非印出一個「0」。 */}
