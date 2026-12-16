@@ -129,6 +129,14 @@ const nextConfig: NextConfig = {
         source: '/fonts/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
       },
+      {
+        source: '/assets/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
+      {
+        source: '/explainers/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
       // The /supermarket/:path* iframe exception (SAMEORIGIN) was removed on 2026-09-16.
       // Its only consumer, the virtual supermarket, was deleted on 2026-09-05 (charter §8.1.1).
       // An unused relaxation of a security header must not remain in place.
