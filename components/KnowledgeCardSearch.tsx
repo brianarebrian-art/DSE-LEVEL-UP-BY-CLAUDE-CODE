@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Search, BookOpen, Target, AlertTriangle, Lightbulb, Check, SlidersHorizontal } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
@@ -10,6 +10,15 @@ import { loadPrefs, savePrefs, pickGreeting, orderSections, DEFAULT_PREFS, type 
 import { loadSenseiCards } from '@/data/sensei/load'
 import { SENSEI_SUBJECTS } from '@/data/sensei/types'
 import { SENSEI_STARTERS } from '@/lib/sensei/starters'
+import { practiceHrefForCard, hasPracticeTopic } from '@/lib/sensei/cardLinks'
+import type { KnowledgeCard } from '@/data/sensei/types'
+
+const SUBJECT_LABELS: Record<string, { zh: string; en: string }> = {
+  chinese: { zh: '中國語文', en: 'Chinese Language' },
+  english: { zh: '英國語文', en: 'English Language' },
+  math: { zh: '數學', en: 'Mathematics' },
+  economics: { zh: '經濟', en: 'Economics' },
+}
 
 // 知識卡查概念（前 SENSEI，階段 3 併入筆記頁 /notes#concept-search）。
 // 零模型版。學生問一句，我哋【檢索】一張真人簽過名嘅卡，【唔生成】任何內容。
@@ -43,6 +52,19 @@ export default function KnowledgeCardSearch() {
   const [prefs, setPrefs] = useState<TonePrefs>(DEFAULT_PREFS)
   const [showPrefs, setShowPrefs] = useState(false)
   const [revealed, setRevealed] = useState<Record<string, number>>({})
+  const [subjectFilter, setSubjectFilter] = useState<string>('all')
+  const [suggestions, setSuggestions] = useState<Match[]>([])
+  const [cardCount, setCardCount] = useState<number | null>(null)
+  const banksRef = useRef<KnowledgeCard[] | null>(null)
+
+  async function loadBanks(): Promise<KnowledgeCard[]> {
+    if (!banksRef.current) {
+      const banks = await Promise.all(SENSEI_SUBJECTS.map((s) => loadSenseiCards(s)))
+      banksRef.current = banks.flat()
+      setCardCount(banksRef.current.length)
+    }
+    return banksRef.current
+  }
 
   useEffect(() => { setPrefs(loadPrefs()) }, [])
 
@@ -63,9 +85,11 @@ export default function KnowledgeCardSearch() {
     if (isIdentityQuestion(q)) { setResult({ kind: 'identity' }); return }
 
     setBusy(true)
+    setSuggestions([])
     try {
-      const banks = await Promise.all(SENSEI_SUBJECTS.map((s) => loadSenseiCards(s)))
-      const matches = rankCards(q, banks.flat())
+      const all = await loadBanks()
+      const pool = subjectFilter === 'all' ? all : all.filter((c) => c.subject === subjectFilter)
+      const matches = rankCards(q, pool)
       setRevealed({})
       setResult(matches.length ? { kind: 'hit', matches, question: q } : { kind: 'miss' })
     } finally {
@@ -93,14 +117,45 @@ export default function KnowledgeCardSearch() {
           : '答案只來自本站已由具名真人審核的知識卡。問一個概念，就會展示對應的卡；不會自行寫新答案。沒有卡片時，會直接說沒有。'}
       </p>
 
+      <p className="text-xs text-ink-muted mb-4">
+        {en
+          ? `Coverage now: Chinese Language, English Language, Mathematics and Economics${cardCount ? ` · ${cardCount} cards` : ''}. Other subjects have no cards yet.`
+          : `目前涵蓋：中國語文、英國語文、數學、經濟${cardCount ? ` · ${cardCount} 張卡` : ''}。其他科目暫時未有卡。`}
+      </p>
+      <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={en ? 'Filter by subject' : '按科目篩選'}>
+        {['all', ...SENSEI_SUBJECTS].map((id) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={subjectFilter === id}
+            onClick={() => setSubjectFilter(id)}
+            className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm ${subjectFilter === id ? 'border-accent/60 bg-surface-sunken text-accent' : 'border-ink/15 text-ink-muted hover:text-ink'}`}
+          >
+            {id === 'all' ? (en ? 'All subjects' : '全部科目') : (en ? SUBJECT_LABELS[id].en : SUBJECT_LABELS[id].zh)}
+          </button>
+        ))}
+      </div>
+
       <form onSubmit={ask} className="mb-3">
         <div className="flex flex-col sm:flex-row gap-2">
           <input
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            type="search"
+            enterKeyHint="search"
+            autoComplete="off"
+            onChange={(e) => {
+              const v = e.target.value
+              setInput(v)
+              if (v.trim().length >= 2 && !isIdentityQuestion(v)) {
+                void loadBanks().then((all) => {
+                  const pool = subjectFilter === 'all' ? all : all.filter((c) => c.subject === subjectFilter)
+                  setSuggestions(rankCards(v, pool, 5))
+                })
+              } else setSuggestions([])
+            }}
             placeholder={en ? 'e.g. why do public goods have a free-rider problem?' : '例如：點解共用品會有搭便車問題？'}
             aria-label={en ? 'Search knowledge cards' : '搜尋知識卡'}
-            className="min-h-11 flex-1 min-w-0 rounded-lg bg-ink/[0.04] border border-ink/15 px-3 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:outline-none focus:border-accent/50"
+            className="min-h-11 flex-1 min-w-0 rounded-lg bg-ink/[0.04] border border-ink/15 px-3 py-2 text-base text-ink placeholder:text-ink-muted/70 focus:outline-none focus:border-accent/50"
           />
           <button
             type="submit"
@@ -112,7 +167,7 @@ export default function KnowledgeCardSearch() {
           {(input || result) && (
             <button
               type="button"
-              onClick={() => { setInput(''); setResult(null); setRevealed({}) }}
+              onClick={() => { setInput(''); setResult(null); setRevealed({}); setSuggestions([]) }}
               className="inline-flex min-h-11 items-center justify-center rounded-lg border border-ink/15 px-4 py-2 text-sm text-ink-muted hover:text-ink"
             >
               {en ? 'Clear' : '清除'}
@@ -120,6 +175,23 @@ export default function KnowledgeCardSearch() {
           )}
         </div>
       </form>
+
+      {suggestions.length > 0 && !result && (
+        <ul className="mb-4 divide-y divide-line rounded-xl border border-line" aria-label={en ? 'Matching concepts' : '相符概念'}>
+          {suggestions.map(({ card }) => (
+            <li key={card.id}>
+              <button
+                type="button"
+                onClick={() => { setInput(card.topic); void run(card.topic) }}
+                className="flex min-h-11 w-full flex-wrap items-center gap-x-2 px-3 py-2 text-left text-sm text-ink-soft hover:text-accent"
+              >
+                <span className="font-medium text-ink">{card.topic}</span>
+                <span className="text-xs text-ink-muted">{en ? SUBJECT_LABELS[card.subject]?.en : SUBJECT_LABELS[card.subject]?.zh}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* 起手問題：每條都保證找到一張已批准的卡（lib/sensei/starters.ts）。 */}
       <ul className="mb-4 divide-y divide-line border-y border-line" aria-label={en ? 'Try asking' : '可以咁問'}>
@@ -191,11 +263,19 @@ export default function KnowledgeCardSearch() {
           {en
             ? 'No knowledge card covers that yet. Nothing will be made up — a card only appears here after a person has written and approved it.'
             : '暫時沒有知識卡涵蓋這一題。這裡不會自行編一個出來 —— 卡片必須經真人撰寫並批准後才會在此出現。'}
+          <span className="mt-2 block">
+            {en
+              ? 'Try a shorter concept name (for example “discriminant” or “free rider”), or pick a subject above and try again.'
+              : '可以試下打短啲嘅概念名（例如「判別式」或「搭便車」），或者揀上面科目再試。'}
+          </span>
         </div>
       )}
 
       {result?.kind === 'hit' && (
         <div className="space-y-4">
+          <p className="text-sm text-ink-muted">
+            {en ? `${result.matches.length} matching card${result.matches.length === 1 ? '' : 's'}` : `搵到 ${result.matches.length} 張相符知識卡`}
+          </p>
           {prefs.greeting && (
             <p className="text-sm text-accent/90">
               {en ? pickGreeting(result.question).en : pickGreeting(result.question).zh}
@@ -207,8 +287,12 @@ export default function KnowledgeCardSearch() {
               <article key={card.id} className="rounded-xl border border-ink/15 bg-ink/[0.03] p-4">
                 <header className="mb-3">
                   <h3 className="text-base font-medium text-ink">{card.topic}</h3>
+                  <p className="text-xs text-ink-muted mt-1">
+                    {en ? SUBJECT_LABELS[card.subject]?.en : SUBJECT_LABELS[card.subject]?.zh}
+                    {en && !card.conceptEn ? ' · This card is written in Chinese' : ''}
+                  </p>
                   <p className="text-[11px] text-ink-muted mt-1">
-                    {en ? 'Matched: ' : '命中：'}{hits.join('、')}
+                    {en ? 'Matched: ' : '命中：'}{hits.join(en ? ', ' : '、')}
                     {' · '}
                     {en ? 'reviewed by ' : '審核人 '}{card.reviewer}（{card.reviewedAt}）
                   </p>
@@ -237,11 +321,31 @@ export default function KnowledgeCardSearch() {
                     {en ? `Next section (${shown}/${order.length})` : `下一段（${shown}/${order.length}）`}
                   </button>
                 )}
-                <p className="mt-4">
+                <p className="mt-4 flex flex-wrap gap-2">
+                  <Link href={practiceHrefForCard(card)} className="inline-flex min-h-11 items-center rounded-lg border border-accent/40 bg-surface-sunken px-3 py-2 text-sm font-medium text-accent">
+                    {hasPracticeTopic(card)
+                      ? (en ? 'Practise this topic' : '練呢個課題')
+                      : (en ? 'Practise this subject' : '練呢科')}
+                  </Link>
                   <Link href={`/notes/${card.subject}`} className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface-raised px-3 py-2 text-sm font-medium text-ink hover:border-brand/50 hover:text-brand">
                     {en ? 'Read this subject’s notes' : '睇呢科筆記'}
                   </Link>
                 </p>
+                {card.relatedTopics && card.relatedTopics.length > 0 && (
+                  <p className="mt-3 flex flex-wrap items-center gap-2">
+                    <span className="text-xs text-ink-muted">{en ? 'Related:' : '相關概念：'}</span>
+                    {card.relatedTopics.map((t) => (
+                      <button
+                        key={t}
+                        type="button"
+                        onClick={() => { setInput(t); void run(t) }}
+                        className="inline-flex min-h-11 items-center rounded-full border border-ink/15 px-3 py-1 text-sm text-ink-soft hover:text-accent"
+                      >
+                        {t}
+                      </button>
+                    ))}
+                  </p>
+                )}
                 {/* 核對清單由四段式結構直接得出，唔係生成出嚟嘅新內容。 */}
                 {prefs.showChecklist && shown >= order.length && (
                   <ul className="mt-4 border-t border-ink/10 pt-3 space-y-1">

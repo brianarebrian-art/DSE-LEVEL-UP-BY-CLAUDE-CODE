@@ -64,3 +64,23 @@ test('檢索層冇任何生成邏輯（唔可以有 template 拼句）', () => {
   // 檢索層只准揀卡，唔准砌字。有 template literal 拼內容就係開始生成。
   assert.ok(!/`[^`]*\$\{[^}]*card\.[^}]*\}/.test(src), 'intent.ts 唔可以用 card 內容拼字串')
 })
+
+test('英文查詢搵到中文關鍵字卡（別名）', () => {
+  const bank2 = [
+    card('ma-discriminant', '判別式', ['判別式', '二次方程', '交點']),
+    card('ec-free-rider', '搭便車問題', ['搭便車', '共用品']),
+  ]
+  assert.equal(rankCards('discriminant', bank2)[0]?.card.id, 'ma-discriminant')
+  assert.equal(rankCards('free rider problem', bank2)[0]?.card.id, 'ec-free-rider')
+})
+
+test('簡體字同部分詞都搵到', () => {
+  const bank2 = [card('ma-discriminant', '判別式', ['判別式', '二次方程'])]
+  assert.equal(rankCards('判别式', bank2)[0]?.card.id, 'ma-discriminant')
+  assert.equal(rankCards('判別', bank2)[0]?.card.id, 'ma-discriminant')
+})
+
+test('泛詞唔會亂出卡', () => {
+  const bank2 = [card('ma-discriminant', '判別式', ['判別式', '圖像'])]
+  assert.deepEqual(rankCards('點樣煮飯好食', bank2), [])
+})
