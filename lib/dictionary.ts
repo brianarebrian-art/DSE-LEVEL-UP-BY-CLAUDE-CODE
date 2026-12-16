@@ -18,6 +18,10 @@ const zh = {
     tabSaved: '收藏',
     tabRelax: '呼吸空間',
     tabAccount: '帳戶',
+    tabNotes: '筆記',
+    tabPrint: '列印卷',
+    tabMine: '我的',
+    tabCompanion: '陪伴',
     // 漢堡／側欄次要區標題（四格以外：筆記、關於…）
     more: '更多',
   },
@@ -103,6 +107,9 @@ const zh = {
     // 2026-09-30（UX 循環 LOOP 25）：「DNA」暗示系統建立了學習者模型，實際只是學生自選錯因的統計。
     errorDna: '錯誤模式',
     relax: '呼吸空間',
+    print: '列印卷',
+    mine: '我的',
+    companion: '陪伴',
     // 側欄組名：主要四格 ＋ 更多（次要工具）。
     groupMain: '主要',
     groupMore: '更多',
@@ -469,6 +476,10 @@ const en: typeof zh = {
     tabSaved: 'Saved',
     tabRelax: 'Breathing Space',
     tabAccount: 'Account',
+    tabNotes: 'Notes',
+    tabPrint: 'Print',
+    tabMine: 'Mine',
+    tabCompanion: 'Companion',
     more: 'More',
   },
   cantonese: {
@@ -526,6 +537,9 @@ const en: typeof zh = {
     notes: 'Notes',
     errorDna: 'Error patterns',
     relax: 'Breathing Space',
+    print: 'Print',
+    mine: 'Mine',
+    companion: 'Companion',
     groupMain: 'Main',
     groupMore: 'More',
     quote: 'Multiple-choice trains judgement, not memorised answers, and not the whole paper.',

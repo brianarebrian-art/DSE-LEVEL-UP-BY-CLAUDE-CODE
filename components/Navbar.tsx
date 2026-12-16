@@ -66,20 +66,19 @@ const NAV_PREFETCH_OFF = new Set([
 // 2026-11-20：非 DSE 趣味內容入口已刪，此處不再保留。
 const primaryLinks: {
   href: string
-  key: 'tabPractice' | 'tabProgress' | 'tabSaved' | 'tabAccount'
+  key: 'tabPractice' | 'tabNotes' | 'tabPrint' | 'tabMine' | 'tabCompanion'
 }[] = [
   { href: '/subjects', key: 'tabPractice' },
-  { href: '/dashboard', key: 'tabProgress' },
-  { href: '/bookmarks', key: 'tabSaved' },
-  { href: '/account', key: 'tabAccount' },
+  { href: '/notes', key: 'tabNotes' },
+  { href: '/paper-warrior', key: 'tabPrint' },
+  { href: '/dashboard', key: 'tabMine' },
+  { href: '/relax', key: 'tabCompanion' },
 ]
 
 const moreLinks: {
   href: string
   key: 'notes'
-}[] = [
-  { href: '/notes', key: 'notes' },
-]
+}[] = []
 
 export default function Navbar() {
   const pathname = usePathname()

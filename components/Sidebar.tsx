@@ -5,11 +5,9 @@ import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import {
   BookOpen,
-  TrendingUp,
-  Bookmark,
+  Printer,
   UserRound,
   NotebookPen,
-  Dna,
   Leaf,
 } from 'lucide-react'
 import { useT, useLocale } from '@/lib/i18n'
@@ -18,16 +16,13 @@ import { isImmersiveRoute } from '@/lib/immersiveRoutes'
 /** Morandi shell: narrow left rail — four primary tabs match BottomNav. */
 const PRIMARY = [
   { href: '/subjects', key: 'practice' as const, Icon: BookOpen, exact: false },
-  { href: '/dashboard', key: 'progress' as const, Icon: TrendingUp, exact: true },
-  { href: '/bookmarks', key: 'saved' as const, Icon: Bookmark, exact: false },
-  { href: '/account', key: 'account' as const, Icon: UserRound, exact: false },
+  { href: '/notes', key: 'notes' as const, Icon: NotebookPen, exact: false },
+  { href: '/paper-warrior', key: 'print' as const, Icon: Printer, exact: false },
+  { href: '/dashboard', key: 'mine' as const, Icon: UserRound, exact: false },
+  { href: '/relax', key: 'companion' as const, Icon: Leaf, exact: false },
 ]
 
-const MORE = [
-  { href: '/notes', key: 'notes' as const, Icon: NotebookPen, exact: false },
-  { href: '/dashboard#error-dna', key: 'errorDna' as const, Icon: Dna, exact: true },
-  { href: '/relax', key: 'relax' as const, Icon: Leaf, exact: false },
-]
+const MORE: typeof PRIMARY = []
 
 const SIDEBAR_PREFETCH_OFF: ReadonlySet<string> = new Set(
   [...PRIMARY, ...MORE].map((i) => i.href).filter((href) => href !== '/subjects'),

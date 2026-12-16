@@ -3,11 +3,11 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
-import { BookOpen, TrendingUp, Bookmark, Leaf, UserRound } from 'lucide-react'
+import { BookOpen, NotebookPen, Printer, UserRound, Leaf } from 'lucide-react'
 import { useT, useLocale } from '@/lib/i18n'
 import { isImmersiveRoute } from '@/lib/immersiveRoutes'
 
-/** Morandi shell: five tabs — 練習／進度／收藏／呼吸空間／帳戶（新資訊架構）。
+/** Morandi shell: five tabs — 練習／筆記／列印卷／我的／陪伴（新資訊架構）。
  *  「呼吸」承載情緒支援入口，取代全站右下浮掣（浮掣碌動時遮題幹／解析）。 */
 export default function BottomNav() {
   const pathname = usePathname()
@@ -25,13 +25,13 @@ export default function BottomNav() {
 
   if (hidden) return null
 
-  const BOTTOM_PREFETCH_OFF = new Set(['/dashboard', '/bookmarks', '/account'])
+  const BOTTOM_PREFETCH_OFF = new Set(['/dashboard', '/notes', '/paper-warrior'])
   const tabs = [
     { href: '/subjects', label: t.nav.tabPractice, Icon: BookOpen },
-    { href: '/dashboard', label: t.nav.tabProgress, Icon: TrendingUp },
-    { href: '/bookmarks', label: t.nav.tabSaved, Icon: Bookmark },
-    { href: '/relax', label: t.nav.tabRelax, Icon: Leaf },
-    { href: '/account', label: t.nav.tabAccount, Icon: UserRound },
+    { href: '/notes', label: t.nav.tabNotes, Icon: NotebookPen },
+    { href: '/paper-warrior', label: t.nav.tabPrint, Icon: Printer },
+    { href: '/dashboard', label: t.nav.tabMine, Icon: UserRound },
+    { href: '/relax', label: t.nav.tabCompanion, Icon: Leaf },
   ]
 
   return (
