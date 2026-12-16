@@ -42,6 +42,31 @@ function openDb() {
   })
 }
 
+function writeConfig(cfg) {
+  return openDb().then((db) => new Promise((resolve) => {
+    const tx = db.transaction(STORE, 'readwrite')
+    tx.objectStore(STORE).put(cfg, KEY)
+    tx.oncomplete = () => resolve()
+    tx.onerror = () => resolve()
+  })).catch(() => {})
+}
+function readStore(key) {
+  return openDb().then((db) => new Promise((resolve) => {
+    const tx = db.transaction(STORE, 'readonly')
+    const req = tx.objectStore(STORE).get(key)
+    req.onsuccess = () => resolve(req.result || null)
+    req.onerror = () => resolve(null)
+  })).catch(() => null)
+}
+function writeStore(key, value) {
+  return openDb().then((db) => new Promise((resolve) => {
+    const tx = db.transaction(STORE, 'readwrite')
+    tx.objectStore(STORE).put(value, key)
+    tx.oncomplete = () => resolve()
+    tx.onerror = () => resolve()
+  })).catch(() => {})
+}
+
 function readConfig() {
   return openDb()
     .then(
@@ -74,6 +99,10 @@ function hkHour() {
 }
 
 const TEXT = {
+  test: {
+    zh: { title: '測試通知 —— 推送正常', body: '收到呢個就代表設定好。考試前一晚 22:00 同朝早 06:30 先會再提你，唔會日日彈。' },
+    en: { title: 'Test notification — push works', body: 'You are set. The next reminders are 22:00 the night before and 06:30 on the exam morning. No daily spam.' },
+  },
   night: {
     zh: { title: '聽日考試 —— 執嘢喇', body: '准考證、身分證、文具、計數機。撳入嚟睇聽朝天氣同幾點出門。' },
     en: { title: 'Exam tomorrow — pack now', body: 'Admission form, ID, stationery, calculator. Tap for tomorrow’s weather and departure time.' },
@@ -98,9 +127,15 @@ const TEXT = {
  * @param tomorrowHk 香港聽日 YYYY-MM-DD
  * @returns null = 唔出通知
  */
-function decideNotification(cfg, hour, todayHk, tomorrowHk) {
+function decideNotification(cfg, hour, todayHk, tomorrowHk, nowMs) {
   // 冇設定 = 學生訂閱咗但未填考試時間。唔出通知 ——
   // 一個日日彈但幫唔到手嘅通知，只會令人索性關咗成個功能。
+  // 測試推送：用戶喺本機撳「測試」先會寫 testUntil，2 分鐘內有效。
+  // 伺服器send嘅仍然係空白推送，測試與否都係部機自己決定。
+  if (cfg && typeof cfg.testUntil === 'number' && cfg.testUntil > (nowMs || Date.now())) {
+    const t = TEXT.test[cfg.lang === 'en' ? 'en' : 'zh']
+    return { slot: 'test', title: t.title, body: t.body }
+  }
   const dates = cfg && Array.isArray(cfg.examDates) && cfg.examDates.length
     ? cfg.examDates
     : cfg && cfg.examDate ? [cfg.examDate] : []
@@ -124,16 +159,51 @@ self.addEventListener('push', (event) => {
       const t = decideNotification(cfg, hkHour(), hkDate(0), hkDate(1))
       if (!t) return
       const slot = t.slot
-      return self.registration.showNotification(t.title, {
+      const show = self.registration.showNotification(t.title, {
         body: t.body,
-        // 冇 icon／badge：repo 入面得 app/favicon.ico，冇 192px PNG。
-        // 指住一個唔存在嘅檔唔會報錯，佢會靜靜哋用返瀏覽器預設 ——
-        // 即係一個「睇落做咗嘢，其實冇」嘅寫法。有咗真圖先加。
+        icon: '/icons/owl-192.png',
+        badge: '/icons/owl-192.png',
         tag: `exam-day-${slot}`, // 同一時段唔會疊幾個通知出嚟
+        renotify: false,
         data: { url: '/exam-day' },
       })
+      // 測試旗出完即清，唔可以留低變成之後任何空白推送都彈。
+      if (slot === 'test' && cfg) {
+        const next = { ...cfg }
+        delete next.testUntil
+        return show.then(() => writeConfig(next))
+      }
+      return show
     }),
   )
+})
+
+// 瀏覽器換咗訂閱端點（清資料、換機同步等）：用舊訂閱嘅金鑰重新訂閱，
+ // 連 management token 更新伺服器。失敗就靜靜哋，用戶下次入頁會見到未開。
+self.addEventListener('pushsubscriptionchange', (event) => {
+  event.waitUntil((async () => {
+    try {
+      const key = event.oldSubscription && event.oldSubscription.options
+        ? event.oldSubscription.options.applicationServerKey : null
+      if (!key) return
+      const sub = event.newSubscription ||
+        await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
+      const j = sub.toJSON()
+      const token = await readStore('mgmtToken')
+      const r = await fetch('/api/push/subscribe', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          endpoint: j.endpoint, p256dh: j.keys && j.keys.p256dh, auth: j.keys && j.keys.auth,
+          ...(token ? { managementToken: token } : {}),
+        }),
+      })
+      if (r.ok) {
+        const payload = await r.json().catch(() => null)
+        if (payload && payload.managementToken) await writeStore('mgmtToken', payload.managementToken)
+      }
+    } catch { /* 唔好因為換端點失敗搞冧 SW */ }
+  })())
 })
 
 self.addEventListener('notificationclick', (event) => {

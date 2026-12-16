@@ -26,6 +26,8 @@ export interface PushConfig {
   /** 考試日朝早嗰個「出門時間」提示 */
   morning: boolean
   lang: 'zh' | 'en'
+  /** 測試推送有效期（epoch ms）。SW 出完一次就清走，唔會變成長期開關。 */
+  testUntil?: number
 }
 
 function openDb(): Promise<IDBDatabase> {
@@ -214,18 +216,65 @@ export async function subscribePush(publicKey: string | undefined): Promise<Subs
   }
 }
 
-export async function unsubscribePush(): Promise<void> {
+export async function unsubscribePush(): Promise<boolean> {
   const sub = await currentSubscription()
-  if (!sub) return
+  if (!sub) return true
   const endpoint = sub.endpoint
   const managementToken = await readMgmtToken()
   await sub.unsubscribe().catch(() => {})
   // 就算瀏覽器嗰邊退咗，都要通知伺服器刪走 —— 唔刪就會日日打去一個
   // 死咗嘅端點，而且張表會無限膨脹。SEC-R1-001：要連 management token。
-  await fetch('/api/push/subscribe', {
-    method: 'DELETE',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ endpoint, ...(managementToken ? { managementToken } : {}) }),
-  }).catch(() => {})
+  let serverOk = false
+  try {
+    const r = await fetch('/api/push/subscribe', {
+      method: 'DELETE',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ endpoint, ...(managementToken ? { managementToken } : {}) }),
+    })
+    serverOk = r.ok
+  } catch { /* 瀏覽器嗰邊已退，通知唔會再出；伺服器行會俾 cron 清走 */ }
   await clearMgmtToken()
+  return serverOk
+}
+
+export type PushPermission = NotificationPermission | 'unsupported'
+export function pushPermission(): PushPermission {
+  if (!pushSupported()) return 'unsupported'
+  return Notification.permission
+}
+
+export interface DeviceHints { ios: boolean; standalone: boolean; android: boolean }
+export function deviceHints(ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''): DeviceHints {
+  const ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1)
+  const standalone = typeof window !== 'undefined' && (
+    window.matchMedia?.('(display-mode: standalone)').matches ||
+    (navigator as unknown as { standalone?: boolean }).standalone === true)
+  return { ios, standalone, android: /Android/.test(ua) }
+}
+
+export type TestPushResult = 'sent' | 'not-subscribed' | 'forbidden' | 'gone' | 'not-configured' | 'failed'
+/**
+ * 測試推送：先喺本機 IDB 寫低 2 分鐘有效嘅 testUntil，再叫伺服器
+ * 對【自己呢個端點】send 一個空白推送（要 management token）。
+ * SW 見到未過期嘅 testUntil 就出測試通知，出完清走。
+ * 伺服器仍然唔知考試日期，測試亦唔會 send 俾其他人。
+ */
+export async function sendTestPush(cfg: PushConfig): Promise<TestPushResult> {
+  const sub = await currentSubscription()
+  if (!sub) return 'not-subscribed'
+  const managementToken = await readMgmtToken()
+  if (!managementToken) return 'forbidden'
+  await writePushConfig({ ...cfg, testUntil: Date.now() + 2 * 60_000 })
+  try {
+    const r = await fetch('/api/push/test', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ endpoint: sub.endpoint, managementToken }),
+    })
+    if (r.ok) return 'sent'
+    if (r.status === 410) return 'gone'
+    if (r.status === 403 || r.status === 401) return 'forbidden'
+    if (r.status === 503) return 'not-configured'
+    return 'failed'
+  } catch { return 'failed' }
 }
