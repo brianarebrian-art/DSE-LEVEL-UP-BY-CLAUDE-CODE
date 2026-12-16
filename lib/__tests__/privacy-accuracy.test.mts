@@ -33,6 +33,7 @@ test('account deletion lists only tables that exist', () => {
       'mock_exam_student_question_history',
       'mock_exam_students',
       'mock_exam_topic_performance',
+      'notes_entitlements',
       'practice_attempts',
       'privacy_consents',
       'profiles',

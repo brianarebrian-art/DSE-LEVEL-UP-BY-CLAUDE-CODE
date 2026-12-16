@@ -29,6 +29,7 @@ export const USER_SCOPED_TABLES = [
   'mock_exam_topic_performance',
   'mock_exam_email_logs',
   'mock_exam_profiles',
+  'notes_entitlements', // 收費筆記下載權；刪帳號即清走，唔保留下載資格
 ] as const
 
 /**
@@ -36,6 +37,11 @@ export const USER_SCOPED_TABLES = [
  * 冇理由嘅豁免遲早會變成「加咗落去就算」，到時個測試等於冇。
  */
 export const NOT_USER_SCOPED = [
+  {
+    table: 'notes_orders',
+    why: '收費筆記訂單係付款紀錄。私隱政策已寫明付款紀錄只保留會計、退款或爭議所需時間；' +
+      '刪帳號唔即時刪訂單，否則退款同爭議無從核對。下載權（notes_entitlements）則照刪。',
+  },
   {
     table: 'review_decisions',
     why: '題目審批紀錄。`reviewer_email` 係內部審題人（Brian／Yuna），唔係學生資料；' +

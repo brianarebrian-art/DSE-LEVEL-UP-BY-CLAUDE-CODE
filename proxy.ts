@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { apiRouteClass, createLimiter, isUnmeteredApiPath, limitForRouteClass } from '@/lib/rateLimit'
 import { buildCsp, createNonce } from '@/lib/csp'
 import { canonicalSiteRedirectUrl } from '@/lib/site'
+import { paidNotesProxyBlock } from '@/lib/notesPack/proxyGate'
 
 // API rate limiting (Eric/資安 — $0 方案). In-memory sliding window per IP + route class.
 // Next 16 renamed `middleware` → `proxy` (see node_modules/next/dist/docs/…/proxy.md).
@@ -74,6 +75,10 @@ export function proxy(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl
+
+  // 收費筆記 flag 關時，喺 streaming 前回真 404，唔洩漏功能存在。
+  const notesBlocked = paidNotesProxyBlock(pathname)
+  if (notesBlocked) return notesBlocked
 
   // Hardening for CVE-2026-114139 tunnelRoute bypass:
   // Sentry tunnelRoute uses exact '/monitoring'. Any subpath like '/monitoring/*' must be rejected with 404.
