@@ -169,21 +169,21 @@ export default function SubjectsView() {
     //   ② 「開始 10 題」—— 疊在最上層，直接開始一節（與首頁快速開始同一條 URL）。
     // 不可把 ② 放在 ① 之內：連結不能巢狀，讀屏亦會讀成一條。
     return (
-      <div className={`group relative flex flex-col overflow-hidden bg-surface-raised border border-line rounded-2xl transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-float)] ${accentRing[s.accent] ?? ''}`}>
+      <div className={`group relative flex flex-row overflow-hidden sm:flex-col bg-surface-raised border border-line rounded-2xl transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-float)] ${accentRing[s.accent] ?? ''}`}>
         {/* 插圖滿寬：卡本身唔加 padding，圖 wrapper 直接 w-full 貼邊，
             唔再用 -mx-5 + calc(100%+2.5rem) 抵銷 padding（真機右邊留白邊）。
             載入前佔位係漸變底＋科目標記，唔係一撻米色空白；
             首屏幾張 eager/high，其餘 lazy/low，唔好 25 張圖爭頻寬
             令快速捲動時成排空白佔位。 */}
-        <div aria-hidden className="relative aspect-[640/427] w-full shrink-0 overflow-hidden bg-surface-sunken">
-          <span className="absolute inset-0 flex items-center justify-center opacity-40">
+        <div aria-hidden className="relative aspect-[640/427] w-28 shrink-0 self-start overflow-hidden bg-surface-sunken min-[420px]:w-36 sm:w-full sm:self-auto">
+          <span className="absolute inset-0 hidden items-center justify-center opacity-40 sm:flex">
             <SubjectMark subject={s} size="lg" />
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/illustrations/subjects/${s.id}.svg`} alt="" width={640} height={427} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index < 3 ? 'high' : 'low'} decoding="async" className="absolute inset-0 h-full w-full object-contain" />
         </div>
-        <div className="flex flex-1 flex-col p-5">
- <h2 className="text-xl font-semibold mb-1 text-ink tracking-tight">
+        <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+ <h2 className="text-lg font-semibold mb-1 text-ink tracking-tight sm:text-xl">
  <Link
             href={`/subjects/${s.id}`}
             className="inline-flex min-h-11 items-center after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-accent"
@@ -191,7 +191,7 @@ export default function SubjectsView() {
             {name(s)}
           </Link>
  </h2>
- <div className="text-xs text-ink-muted mb-2 leading-relaxed">{desc(s)}</div>
+ <div className="text-xs text-ink-muted mb-2 leading-relaxed line-clamp-2 sm:line-clamp-none">{desc(s)}</div>
         {personal[s.id] && personal[s.id].done > 0 && (
           <p className="mb-2 text-xs text-brand" style={{ fontVariantNumeric: 'tabular-nums' }}>
             {en
@@ -215,7 +215,7 @@ export default function SubjectsView() {
           <p className="text-xs text-ink-muted leading-relaxed">{gapSentence}</p>
         </div>
         )}
- <div className="mt-auto flex items-center justify-between gap-3">
+ <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
  {startHref !== null ? (
           <Link
             href={withAttribution(startHref, search)}
@@ -230,9 +230,13 @@ export default function SubjectsView() {
             {startLabel}
           </span>
           )}
- <span aria-hidden className="inline-flex min-h-11 items-center text-xs font-medium text-ink-soft group-hover:text-accent transition-colors">
+ <Link
+            href={`/subjects/${s.id}`}
+            aria-label={en ? `${s.nameEn}: topics and papers` : `${s.name}：課題及卷別`}
+            className="relative z-10 inline-flex min-h-11 items-center px-1 text-xs font-medium text-ink-soft transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          >
             {en ? 'Topics & papers ›' : '課題及卷別 ›'}
-          </span>
+          </Link>
  </div>
         </div>
  </div>
@@ -370,8 +374,10 @@ export default function SubjectsView() {
  </section>
         )}
 
-        {/* Controls: search + sort */}
-        <div className="flex gap-3 mb-4">
+        {/* Controls: search + sort —— sticky 喺頂欄（h-16）之下，
+            捲到第 20 科都唔使碌返上頂先搜尋／轉組。 */}
+        <div className="sticky top-16 z-20 -mx-4 bg-surface px-4 pb-1 pt-2">
+        <div className="flex gap-3 mb-3">
  <div className="relative flex-1">
  <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" />
  <input
@@ -415,7 +421,7 @@ export default function SubjectsView() {
 
         <p role="status" aria-live="polite" className="mb-3 text-sm text-ink-muted">{en ? `${totalMatched} subjects shown${q ? ` · ${topicHits.length} topics matched` : ''}` : `顯示 ${totalMatched} 科${q ? ` · 搵到 ${topicHits.length} 個課題` : ''}`}</p>
         {/* Category chips */}
-        <div className="mb-6 hidden flex-wrap gap-2 sm:flex">
+        <div className="mb-3 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {([
             ['all', en ? 'All' : '全部'],
             ['core', en ? 'Core' : '核心'],
@@ -427,7 +433,7 @@ export default function SubjectsView() {
               type="button"
               onClick={() => setCategory(val)}
               aria-pressed={category === val}
-              className={`inline-flex min-h-11 items-center text-xs px-3 rounded-[10px] border transition-colors ${
+              className={`inline-flex min-h-11 shrink-0 items-center text-xs px-3 rounded-[10px] border transition-colors ${
  category === val
  ? 'bg-[var(--btn-primary)] text-[var(--color-on-accent)] border-[var(--btn-primary)] font-bold'
  : 'bg-surface-raised text-ink-muted border-line-strong hover:text-accent'
@@ -437,6 +443,7 @@ export default function SubjectsView() {
             </button>
  ))}
  </div>
+        </div>
 
         <BottomSheet
           open={filterOpen}
@@ -556,18 +563,49 @@ export default function SubjectsView() {
         )}
 
         {/* One flat grid — basic features free, no ads; guest set then sign-in (see intro). */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {/* SubjectCard/ComingSoonCard 係 render 內定義嘅函數：用 <SubjectCard/>
-              會令每次 render（題數到、打字搜尋）成卡 remount、插圖重新載入閃佔位。
-              直接呼叫回傳 JSX，React 就地 diff，圖片唔會重載。 */}
-          {sortGroup(matched).map((s, index) => (
+        {(() => {
+          // SubjectCard/ComingSoonCard 係 render 內定義嘅函數：直接呼叫回傳 JSX，
+          // React 就地 diff，圖片唔會因 remount 重載。
+          const renderCard = (s: SubjectMeta, index: number) => (
             <div key={s.id} className="contents">
               {s.status !== 'coming-soon' && (counts === null || (subjectInventory(counts, s.id)?.total ?? 0) > 0)
                 ? SubjectCard({ s, index })
                 : ComingSoonCard({ s })}
             </div>
-          ))}
- </div>
+          )
+          const grid = (list: SubjectMeta[], offset = 0) => (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-busy={counts === null}>
+              {list.map((s, i) => renderCard(s, offset + i))}
+            </div>
+          )
+          // 預設瀏覽（冇搜尋、全部、預設排序）按核心／延伸／選修分組，
+          // 25 科唔使逐張數；搜尋或篩選時維持相關度／選擇次序，唔分組。
+          if (q || category !== 'all' || sort !== 'default') return grid(sortGroup(matched))
+          const coreOrder = ['chinese', 'english', 'math', 'csd']
+          const extOrder = ['m1', 'm2']
+          const byOrder = (order: string[]) => (a: SubjectMeta, b: SubjectMeta) => order.indexOf(a.id) - order.indexOf(b.id)
+          const groups = [
+            { key: 'core', label: en ? 'Core subjects' : '核心科目', list: matched.filter((s) => s.category === 'core').sort(byOrder(coreOrder)) },
+            { key: 'extended', label: en ? 'Extended modules (M1 · M2)' : '延伸單元 M1 · M2', list: matched.filter((s) => s.category === 'extended').sort(byOrder(extOrder)) },
+            { key: 'elective', label: en ? 'Elective subjects' : '選修科目', list: matched.filter((s) => s.category === 'elective') },
+          ]
+          let offset = 0
+          return groups.map((g) => {
+            const start = offset
+            offset += g.list.length
+            return (
+              <section key={g.key} aria-labelledby={`subjects-group-${g.key}`} className="mb-8 last:mb-0">
+                <h2 id={`subjects-group-${g.key}`} className="mb-3 flex items-baseline gap-2 text-lg font-semibold text-ink">
+                  {g.label}
+                  <span className="text-sm font-normal tabular-nums text-ink-muted">
+                    {en ? `${g.list.length} subjects` : `${g.list.length} 科`}
+                  </span>
+                </h2>
+                {grid(g.list, start)}
+              </section>
+            )
+          })
+        })()}
 
         {/* 紙筆戰士 2026-08-21 由頂部導覽降級落嚟。佢係一種【練習模式】
             （生成可打印 A4 卷），結構上屬於呢個 hub，唔係「進度」「收藏」嘅同級物。
