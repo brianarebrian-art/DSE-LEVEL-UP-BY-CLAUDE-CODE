@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import CountdownBanner from '@/components/CountdownBanner'
@@ -16,6 +16,8 @@ import { getCurrentSeason } from '@/utils/season'
 import { getSeasonalHero } from '@/data/heroContent'
 import BlindTestQuestion from '@/components/BlindTestQuestion'
 import FAQSection from '@/components/FAQSection'
+import SharePracticeButton from '@/components/SharePracticeButton'
+import { currentSearch, trackAggregateEvent, withAttribution } from '@/lib/attribution'
 
 // 首頁區塊次序（階段 5 架構表）：Hero（主視覺＋開始）→科目快選→點解咁設計
 // →盲測示範→筆記／列印／呼吸次要入口→信任摘要→FAQ。先做嘢，後解釋。
@@ -26,13 +28,14 @@ const activeSubjects = getActiveSubjects()
 const quickSubjects = quickStartSubjects()
 const sessionMins = sessionMinutes()
 
-function QuickStartGrid({ labelledBy, en }: { labelledBy: string; en: boolean }) {
+function QuickStartGrid({ labelledBy, en, search }: { labelledBy: string; en: boolean; search: string }) {
   return (
     <ul aria-labelledby={labelledBy} className="grid grid-cols-2 gap-3">
       {quickSubjects.map((s) => (
         <li key={s.id}>
           <Link
-            href={quickStartHref(s.id)}
+            href={withAttribution(quickStartHref(s.id), search)}
+            onClick={() => trackAggregateEvent('practice_start_click', { placement: 'home_quick', subject: s.id })}
             aria-label={en ? `${s.shortEn}: start ${SESSION_SIZE} questions` : `${s.short}：開始 ${SESSION_SIZE} 題`}
             className="btn-secondary pressable flex !min-h-[56px] w-full items-center justify-center py-2 [overflow-wrap:anywhere] text-center text-lg font-semibold tracking-wide"
           >
@@ -94,7 +97,7 @@ function PracticeDemo({ en }: { en: boolean }) {
         </p>
       </div>
       <div className="question-cta-row mt-5">
-        <Link href="/subjects" className="btn-primary flex-1 text-base font-bold">
+        <Link href="/subjects" onClick={() => trackAggregateEvent('practice_start_click', { placement: 'home_demo' })} className="btn-primary flex-1 text-base font-bold">
           {en ? 'Start practising' : '開始練習'}
         </Link>
         <Link href="/paper-warrior" prefetch={false} className="btn-secondary flex-1 text-base">
@@ -112,6 +115,8 @@ export default function HomePage() {
   const en = locale === 'en'
   const hero = getSeasonalHero(getCurrentSeason(), locale === 'en')
   const pathname = usePathname()
+  const [search, setSearch] = useState('')
+  useEffect(() => { setSearch(currentSearch()) }, [])
 
   // /start is rewritten to this same document. Scroll here; do not navigate again.
   useEffect(() => {
@@ -192,8 +197,8 @@ export default function HomePage() {
                   ? `Visitors: one free set of ${SESSION_SIZE} every day. Sign in to keep practising free today.`
                   : `訪客每日免費試 1 節 ${SESSION_SIZE} 題；登入今日免費繼續。`}
               </p>
-              <Link href="/subjects" className="btn-primary mb-3 flex min-h-14 w-full text-lg font-bold">{en ? 'Start practising' : '開始練習'}</Link>
-              <QuickStartGrid labelledBy="quick-start-label" en={en} />
+              <Link href={withAttribution('/subjects', search)} onClick={() => trackAggregateEvent('practice_start_click', { placement: 'home_hero' })} className="btn-primary mb-3 flex min-h-14 w-full text-lg font-bold">{en ? 'Start practising' : '開始練習'}</Link>
+              <QuickStartGrid labelledBy="quick-start-label" en={en} search={search} />
               <div className="mt-4 flex flex-wrap items-center justify-start gap-2">
                 <Link href="/subjects" className="btn-text text-sm font-semibold">{en ? 'All 25 subjects' : '睇晒 25 科'}</Link>
                 <Link
@@ -202,6 +207,12 @@ export default function HomePage() {
                   className="btn-text text-sm"
                 >
                   {en ? 'See my progress' : '睇我的進度'}
+                </Link>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <SharePracticeButton en={en} />
+                <Link href={withAttribution('/paper-warrior', search)} className="btn-secondary pressable min-h-12 text-sm font-semibold">
+                  {en ? 'Invite a friend: 5 papers each' : '推薦朋友：雙方各送 5 份卷'}
                 </Link>
               </div>
             </div>

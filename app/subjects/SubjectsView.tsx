@@ -24,6 +24,8 @@ import { getTopicStats, topicLabel } from '@/lib/topicStats'
 import { SESSION_SIZE } from '@/lib/entitlements'
 import { hasUsedGuestFreeSession, isAuthUiEnabled } from '@/lib/guestPracticeQuota'
 import { useAuthSession } from '@/lib/auth/session'
+import SharePracticeButton from '@/components/SharePracticeButton'
+import { currentSearch, trackAggregateEvent, withAttribution } from '@/lib/attribution'
 
 // Tailwind needs literal class names, so map accents explicitly.
 // 2026-09-02（規格 v4.0-B §1.3）：原本 16 隻高飽和 Tailwind 色收斂成六個
@@ -57,6 +59,8 @@ export default function SubjectsView() {
   const [personal, setPersonal] = useState<Record<string, { done: number; recentTopic: string }>>({})
   const { status: authStatus } = useAuthSession()
   const [guestUsed, setGuestUsed] = useState(false)
+  const [search, setSearch] = useState('')
+  useEffect(() => { setSearch(currentSearch()) }, [])
   useEffect(() => { setGuestUsed(hasUsedGuestFreeSession()) }, [])
   // 題數載入中同載入失敗喺 useLiveBankCounts 都係 counts === null（失敗會
   // 自動重試，唔清走舊數）。等太耐就講明未能確認，唔好扮仲載入緊；
@@ -214,7 +218,8 @@ export default function SubjectsView() {
  <div className="mt-auto flex items-center justify-between gap-3">
  {startHref !== null ? (
           <Link
-            href={startHref}
+            href={withAttribution(startHref, search)}
+            onClick={() => trackAggregateEvent('practice_start_click', { placement: 'subjects_card', subject: s.id })}
             aria-label={en ? `${s.nameEn}: ${startLabel}` : `${s.name}：${startLabel}`}
             className="btn-secondary relative z-10 text-sm"
           >
@@ -292,6 +297,15 @@ export default function SubjectsView() {
             {tl.introB}
           </p>
           {counts !== null && <div className="mt-2"><BankCountScope counts={counts} /></div>}
+          <div className="mt-4 flex flex-wrap gap-2">
+            <SharePracticeButton en={en} />
+            <Link href={withAttribution('/paper-warrior', search)} className="btn-secondary pressable min-h-12 text-sm font-semibold">
+              {en ? 'Invite a friend: 5 papers each' : '推薦朋友：雙方各送 5 份卷'}
+            </Link>
+            <Link href="/notes" className="btn-secondary pressable min-h-12 text-sm font-semibold">
+              {en ? 'Free subject notes' : '免費學科筆記'}
+            </Link>
+          </div>
  </div>
 
         {/* 2026-09-05：「內容生產進度」進度條喺呢度剷走。
@@ -493,7 +507,8 @@ export default function SubjectsView() {
                 return (
                   <li key={`${hit.subjectId}:${hit.topic.id}`}>
                     <Link
-                      href={has ? livePracticePath(hit.subjectId, hit.topic.id, counts) : `/subjects/${hit.subjectId}`}
+                      href={withAttribution(has ? livePracticePath(hit.subjectId, hit.topic.id, counts) : `/subjects/${hit.subjectId}`, search)}
+                      onClick={() => { if (has) trackAggregateEvent('practice_start_click', { placement: 'subjects_topic', subject: hit.subjectId }) }}
                       className={`flex min-h-14 flex-col justify-center rounded-xl border bg-surface-raised px-4 py-2 transition-colors hover:border-accent/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${hitIndex === 0 ? 'border-accent/60' : 'border-line'}`}
                     >
                       <span className="text-sm font-medium text-ink">

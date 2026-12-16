@@ -90,7 +90,7 @@ test('the quick start sits in the hero, before the trust chips, with the other-s
   // Since audit loop T09 the grid is a shared QuickStartGrid, also used by the bottom CTA.
   const at = hero.indexOf('<QuickStartGrid labelledBy="quick-start-label"')
   assert.ok(at > 0, 'quick-start links in the hero')
-  assert.match(page, /function QuickStartGrid[\s\S]{0,400}href=\{quickStartHref\(s\.id\)\}/)
+  assert.match(page, /function QuickStartGrid[\s\S]{0,400}href=\{withAttribution\(quickStartHref\(s\.id\), search\)\}/)
   assert.ok(page.indexOf('<QuickStartGrid labelledBy="quick-start-label"') < page.indexOf('h.trust1'), 'quick start before trust chips')
   assert.ok(hero.indexOf('hero.ctaStartHref') > at, 'other-subjects link after the quick start')
   assert.match(hero, /睇我的進度/)

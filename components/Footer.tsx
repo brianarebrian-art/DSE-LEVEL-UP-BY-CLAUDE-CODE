@@ -73,6 +73,21 @@ export default function Footer() {
                   {en ? 'English reading' : '英文閱讀'}
                 </Link>
               </li>
+              <li>
+                <Link href="/start" className={linkClass}>
+                  {en ? 'Free practice: start here' : '免費練習：由呢度開始'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/dse-maths" className={linkClass}>
+                  {en ? 'HKDSE Maths practice' : 'DSE 數學練習'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/dse-english" className={linkClass}>
+                  {en ? 'HKDSE English practice' : 'DSE 英文練習'}
+                </Link>
+              </li>
             </ul>
           </nav>
 
