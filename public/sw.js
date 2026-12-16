@@ -101,7 +101,10 @@ const TEXT = {
 function decideNotification(cfg, hour, todayHk, tomorrowHk) {
   // 冇設定 = 學生訂閱咗但未填考試時間。唔出通知 ——
   // 一個日日彈但幫唔到手嘅通知，只會令人索性關咗成個功能。
-  if (!cfg || !cfg.examDate) return null
+  const dates = cfg && Array.isArray(cfg.examDates) && cfg.examDates.length
+    ? cfg.examDates
+    : cfg && cfg.examDate ? [cfg.examDate] : []
+  if (!dates.length) return null
 
   const slot = hour >= 19 ? 'night' : hour < 12 ? 'morning' : null
   if (!slot) return null
@@ -109,7 +112,7 @@ function decideNotification(cfg, hour, todayHk, tomorrowHk) {
 
   // 夜晚嗰個講聽日，朝早嗰個講今日。對唔上就唔關事。
   const target = slot === 'night' ? tomorrowHk : todayHk
-  if (cfg.examDate !== target) return null
+  if (!dates.includes(target)) return null
 
   const t = TEXT[slot][cfg.lang === 'en' ? 'en' : 'zh']
   return { slot, title: t.title, body: t.body }

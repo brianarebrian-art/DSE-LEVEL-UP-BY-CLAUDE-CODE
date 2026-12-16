@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { ChevronLeft, CloudSun, TrainFront, Clock, RefreshCw, Bus, Footprints, Bell, BellOff } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
+import ExamPlanner, { PLANNER_KEY, PLANNER_EVENT } from './ExamPlanner'
+import { TIMETABLE_2027 } from '@/lib/examDay/timetable2027'
 import {
   pushSupported, currentSubscription, subscribePush, unsubscribePush,
   writePushConfig, examDateOf, type SubscribeResult,
@@ -143,14 +145,33 @@ export default function ExamDayClient() {
 
   // 把考試日期鏡一份落 IndexedDB —— service worker 冇 localStorage，
   // 讀唔到就永遠判斷唔到「今日係咪你考試」，於是永遠唔會出通知。
+  const [plannerDates, setPlannerDates] = useState<string[]>([])
   useEffect(() => {
+    const read = () => {
+      try {
+        const raw = localStorage.getItem(PLANNER_KEY)
+        const ids: string[] = raw ? (JSON.parse(raw).subjects ?? []) : []
+        const dates = TIMETABLE_2027
+          .filter((e) => ids.includes(e.subjectId) && !e.tentative)
+          .flatMap((e) => e.dates)
+        setPlannerDates([...new Set(dates)])
+      } catch { setPlannerDates([]) }
+    }
+    read()
+    window.addEventListener(PLANNER_EVENT, read)
+    return () => window.removeEventListener(PLANNER_EVENT, read)
+  }, [])
+
+  useEffect(() => {
+    const manual = examDateOf(prefs.examAt)
     void writePushConfig({
-      examDate: examDateOf(prefs.examAt),
+      examDate: manual,
+      examDates: [...new Set([...(manual ? [manual] : []), ...plannerDates])],
       night: true,
       morning: true,
       lang: en ? 'en' : 'zh',
     })
-  }, [prefs.examAt, en])
+  }, [prefs.examAt, en, plannerDates])
 
   const save = (p: Prefs) => {
     setPrefs(p)
@@ -296,6 +317,8 @@ export default function ExamDayClient() {
           {tr('考試朝早，先照顧好自己，再準時到場就可以。打返你住邊、去邊試場，我哋一齊計幾點出門口，一步一步嚟。',
               'On exam morning, take care of yourself first, then arrive on time. Tell us where you start and where the centre is. We work out your leaving time together, step by step.')}
         </p>
+
+        <ExamPlanner en={en} />
 
         {/* ── 設定 ── */}
         <div className="bg-surface-raised border border-line rounded-2xl p-5 mb-4 ml-q-enter">

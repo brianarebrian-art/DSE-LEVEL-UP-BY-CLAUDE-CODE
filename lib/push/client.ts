@@ -19,6 +19,8 @@ const MGMT_TOKEN_KEY = 'mgmtToken'
 export interface PushConfig {
   /** 香港日期 YYYY-MM-DD。冇就唔會出任何通知。 */
   examDate: string | null
+  /** 全部考試日（自選科目時間表）；舊版只有 examDate 都兼容 */
+  examDates?: string[]
   /** 前一晚 19:00 之後嗰個「執嘢」提示 */
   night: boolean
   /** 考試日朝早嗰個「出門時間」提示 */
