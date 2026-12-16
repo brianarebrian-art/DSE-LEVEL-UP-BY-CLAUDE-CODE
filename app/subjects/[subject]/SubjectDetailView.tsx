@@ -18,6 +18,7 @@ import { notPractisedSentence } from '@/lib/notPractisedHere'
 import { subjectGeneralFaq } from '../seoCopy'
 import { isChineseOnlyPaperSubject, isEnglishPaperSubject } from '@/lib/localePreference'
 import { BANK_UPDATED_AT } from '@/data/questions/bank-dates.generated'
+import SetTextPracticeSection from './SetTextPracticeSection'
 
 export default function SubjectDetailView({ meta, topicLabels }: { meta: SubjectMeta; topicLabels: TopicLabel[] }) {
   const counts = useLiveBankCounts()
@@ -213,6 +214,10 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             {en ? 'Listening, composing and performing practice is being prepared. There are no practice questions for this subject here yet — please do not treat the topic list below as available practice.' : '聆聽、創作同演奏練習準備中。本站暫時未有呢科練習題——下面課題列表只係範圍介紹，唔係可做嘅練習。'}
           </div>
         ) : examHasMC ? <>{mcCard}{writtenCard}</> : <>{writtenCard}{mcCard}</>}
+
+        {/* 中文科：按指定文言篇章練習（十二篇 × 混合／純 MC／純短答／純長答）。
+            放在課題列表之前 —— 學生溫指定篇章時係按篇搵，唔係按課題搵。 */}
+        {meta.id === 'chinese' && !comingSoon && <SetTextPracticeSection />}
 
         {/* English-only: Paper 2 Writing Studio entry */}
         {meta.id === 'english' && (

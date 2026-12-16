@@ -70,11 +70,17 @@ export default function LongPracticeSession({
   subjectId,
   topicFilter,
   sessionSize = DEFAULT_LONG_SESSION,
+  sessionLabel,
+  againHref,
 }: {
   bank: WrittenQuestion[]
   subjectId: string
   topicFilter: string | null
   sessionSize?: number
+  /** 頂欄 session 標籤（例如指定篇章純短答）；唔傳就用預設「長題目練習 · 自評制」。 */
+  sessionLabel?: { zh: string; en: string }
+  /** 收結「再做一組」連結；唔傳就返本科書寫卷。按篇練習要傳返同一篇同一題型。 */
+  againHref?: string
 }) {
   const { locale } = useLocale()
   const { status: authStatus } = useAuthSession()
@@ -185,11 +191,11 @@ export default function LongPracticeSession({
       <div className="min-h-screen bg-surface px-4 pb-24 pt-16 text-ink sm:px-8">
  <div className="mx-auto max-w-2xl">
  <h2 className="text-2xl font-medium mb-3">
-            {tr(`你做完咗 ${assessed.length} 條長題目`, `You worked through ${assessed.length} written questions`)}
+            {tr(`你做完咗 ${assessed.length} 條書寫題`, `You worked through ${assessed.length} written questions`)}
           </h2>
  <p className="text-sm text-ink-muted leading-relaxed mb-8">
             {tr(
-              '長題目冇機器分數 —— 因為真正嘅評分準則要人先睇得懂。你嘅自評已寫入課題練習紀錄，唔會計入準確率或練習表現估算。',
+              '書寫題冇機器分數 —— 因為真正嘅評分準則要人先睇得懂。你嘅自評已寫入課題練習紀錄，唔會計入準確率或練習表現估算。',
               'There is no machine score here — a real marking scheme needs a human eye. Your self-assessment goes into your topic practice record only; it never counts towards accuracy or the practice performance estimate.',
             )}
           </p>
@@ -209,7 +215,7 @@ export default function LongPracticeSession({
 
  <div className="flex flex-wrap gap-3">
  <Link
-              href={`/practice?subject=${subjectId}&mode=long`}
+              href={againHref ?? `/practice?subject=${subjectId}&mode=long`}
               className="btn-primary"
             >
               {tr('再做一組', 'Another set')}
@@ -243,7 +249,7 @@ export default function LongPracticeSession({
           </span>
           <span className="flex items-center gap-2 sm:gap-3">
             <span className="text-[11px] text-ink-muted">
-              {tr('長題目練習 · 自評制', 'Written practice · self-assessed')}
+              {sessionLabel ? tr(sessionLabel.zh, sessionLabel.en) : tr('書寫練習 · 自評制', 'Written practice · self-assessed')}
             </span>
             <EnoughTodayButton />
             {/* 手機的無障礙入口（2026-09-30 Yuna 決定 1）；!inline-flex 令桌面頂欄亦顯示。 */}

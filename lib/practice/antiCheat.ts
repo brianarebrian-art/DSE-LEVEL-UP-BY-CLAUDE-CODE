@@ -170,6 +170,62 @@ export function selectAntiCheatSlice<T extends PoolCandidate>(
   return picked.slice(0, limit)
 }
 
+/**
+ * 混合題型抽題（指定文言篇章按篇練習）：MC／短答／長答三種題型輪流抽，
+ * 保證一節入面三種都出現（池入面有嘅話），唔會因為 MC 題多就成節都係 MC。
+ * 同 selectAntiCheatSlice 一樣：seeded 洗牌、未見過優先、slice 上限照舊。
+ * 回傳次序係抽題次序（題型交錯），唔再全洗牌 —— 交錯本身就係混合練習的節奏。
+ */
+export function selectMixedSlice<T extends PoolCandidate & { type: string }>(
+  bank: readonly T[],
+  opts: {
+    seed: string
+    limit?: number
+    topicFilter?: string | null
+    excludeIds?: ReadonlySet<string>
+  },
+): T[] {
+  const requested = Number.isFinite(opts.limit) ? Math.floor(opts.limit as number) : DEFAULT_CATALOG_SLICE
+  const limit = Math.max(1, Math.min(MAX_CATALOG_SLICE, requested))
+  const scoped = opts.topicFilter
+    ? bank.filter((q) => q.topic === opts.topicFilter)
+    : [...bank]
+  if (scoped.length === 0) return []
+
+  const exclude = opts.excludeIds ?? new Set<string>()
+  const fresh = scoped.filter((q) => !exclude.has(q.id))
+  const cooled = scoped.filter((q) => exclude.has(q.id))
+
+  const pickRoundRobin = (pool: T[], count: number, salt: string): T[] => {
+    const queues = (['mc', 'text', 'long'] as const).map((type) =>
+      fisherYatesCopy(pool.filter((q) => q.type === type), seededRandom(`${opts.seed}:${salt}:${type}`)),
+    )
+    // 題型起點跟 seed 轉，唔好每節都由 MC 開始。
+    const start = Math.floor(seededRandom(`${opts.seed}:${salt}:start`)() * queues.length)
+    const ordered = queues.map((_, i) => queues[(start + i) % queues.length])
+    const selected: T[] = []
+    let round = 0
+    while (selected.length < count) {
+      let added = false
+      for (const q of ordered) {
+        if (round < q.length && selected.length < count) {
+          selected.push(q[round])
+          added = true
+        }
+      }
+      if (!added) break
+      round++
+    }
+    return selected
+  }
+
+  const picked = pickRoundRobin(fresh, limit, 'fresh')
+  if (picked.length < limit && cooled.length > 0) {
+    picked.push(...pickRoundRobin(cooled, limit - picked.length, 'cooled'))
+  }
+  return picked.slice(0, limit)
+}
+
 export type TimingFlag = 'normal' | 'suspicious_fast'
 
 /**

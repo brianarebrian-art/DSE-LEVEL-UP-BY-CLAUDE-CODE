@@ -18,6 +18,15 @@ import ElectiveSelector, { useElectiveSelection } from '@/components/ElectiveSel
 import GuestSessionGate from '@/components/GuestSessionGate'
 import { hasElectives, isQuestionInScope, type ElectiveSelection } from '@/lib/electives'
 import type { ReverseCause } from '@/lib/reverseLog'
+import {
+  SET_TEXT_QTYPES,
+  SET_TEXT_QTYPE_LABELS,
+  SET_TEXT_SESSION_SIZE,
+  setTextById,
+  setTextPracticeHref,
+  type SetTextQType,
+} from '@/lib/setTexts'
+import type { MixedItem } from './SetTextMixedSession'
 
 // Client-only quiz runner. Signed-in practice is unlimited and free.
 // Unsigned visitors get one free set, then Google sign-in (Fluid CPU / §5).
@@ -30,6 +39,13 @@ const PracticeSession = dynamic(() => import('./PracticeSession'), {
 // 嗰邊由選項洗牌、客觀對錯、反思鎖到成績結算都係為 MC 而寫，混入去就要
 // 喺 1,039 行入面到處加 if，反而更易整爛現有流程。
 const LongPracticeSession = dynamic(() => import('./LongPracticeSession'), {
+  ssr: false,
+  loading: () => <Loading />,
+})
+
+// 指定文言篇章「混合」練習（MC＋短答＋長答交錯）先需要呢個 runner；
+// 純 MC／純短答／純長答分別行返上面兩個現有 runner。
+const SetTextMixedSession = dynamic(() => import('./SetTextMixedSession'), {
   ssr: false,
   loading: () => <Loading />,
 })
@@ -282,12 +298,58 @@ function BankLoadError({
   )
 }
 
+/**
+ * 按篇練習空池：呢篇呢種題型暫時真係冇題（唔係載入失敗）。
+ * 講明邊篇邊種題型冇題，俾學生即刻轉其他題型或者其他篇，
+ * 唔好用「題庫準備中」嗰種成科講法遮住。
+ */
+function SetTextEmpty({ textId, qtype }: { textId: string; qtype: SetTextQType }) {
+  const { locale } = useLocale()
+  const en = locale === 'en'
+  const text = setTextById(textId)
+  const name = text ? (en ? text.en : text.zh) : textId
+  const label = en ? SET_TEXT_QTYPE_LABELS[qtype].en : SET_TEXT_QTYPE_LABELS[qtype].zh
+  return (
+    <div role="alert" className="mx-auto max-w-md px-4 py-16 text-center">
+      <h2 className="text-xl font-medium text-ink">
+        {en
+          ? `No ${label.toLowerCase()} questions for this text yet`
+          : `《${name}》暫時未有${label}題目`}
+      </h2>
+      <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+        {en
+          ? 'New questions appear here automatically once they pass review. Meanwhile, try another question type for this text, or another text.'
+          : '新題通過審核後會自動喺呢度出現。可以先試呢篇嘅其他題型，或者揀其他篇章。'}
+      </p>
+      <div className="mt-6 flex flex-wrap justify-center gap-2">
+        {SET_TEXT_QTYPES.filter((t) => t !== qtype).map((t) => (
+          <Link
+            key={t}
+            href={setTextPracticeHref(textId, t)}
+            className="inline-flex min-h-11 items-center rounded-xl border border-line-strong px-4 text-sm text-ink hover:bg-surface-sunken"
+          >
+            {en ? SET_TEXT_QTYPE_LABELS[t].en : SET_TEXT_QTYPE_LABELS[t].zh}
+          </Link>
+        ))}
+        <Link
+          href="/subjects/chinese"
+          className="inline-flex min-h-11 items-center rounded-xl bg-accent-strong px-4 text-sm font-medium text-on-accent hover:bg-accent-hover"
+        >
+          {en ? 'All twelve texts' : '十二篇總覽'}
+        </Link>
+      </div>
+    </div>
+  )
+}
+
 export default function PracticeGate({
   subjectId,
   topicFilter,
   mode = 'normal',
   cause = null,
   sessionSize,
+  setText = null,
+  qtype = null,
 }: {
   subjectId: string
   topicFilter: string | null
@@ -296,8 +358,16 @@ export default function PracticeGate({
   cause?: ReverseCause | null
   /** C6「只做 1 題」會傳 1；其餘一律用標準卷長。 */
   sessionSize?: number
+  /** 指定文言篇章按篇練習的篇 id（中文科）；null = 一般練習。 */
+  setText?: string | null
+  /** 按篇練習題型；setText 有值時必有值。 */
+  qtype?: SetTextQType | null
 }) {
-  const long = mode === 'long'
+  const long = setText ? qtype === 'text' || qtype === 'long' : mode === 'long'
+  const mixed = setText !== null && qtype === 'mixed'
+  const effectiveSessionSize = setText && qtype
+    ? SET_TEXT_SESSION_SIZE[qtype]
+    : sessionSize
   const electives = useElectiveSelection(subjectId)
   const { status: authStatus } = useAuthSession()
   const returnPath = guestPracticeReturnPath({
@@ -306,12 +376,15 @@ export default function PracticeGate({
     mode,
     cause,
     sessionSize,
+    setText,
+    qtype,
   })
 
   // The subject's question bank, lazily fetched as its own chunk.
   // 兩條路各自只攞自己嗰種題 —— MC runner 讀 options／correctIndex，攞錯會即時爆。
   const [mcBank, setMcBank] = useState<PublicMc[] | null>(null)
   const [writtenBank, setWrittenBank] = useState<PublicWritten[] | null>(null)
+  const [mixedBank, setMixedBank] = useState<(PublicMc | PublicWritten)[] | null>(null)
   const [loadError, setLoadError] = useState<'network' | 'empty' | 'rate_limited' | null>(null)
 
   const comingSoon = getSubject(subjectId)?.status === 'coming-soon'
@@ -325,16 +398,21 @@ export default function PracticeGate({
     if (guestBlocked || comingSoon) return
     let alive = true
     setLoadError(null)
-    const kind = long ? 'written' : 'mc'
+    const kind = mixed ? 'mixed' : long ? 'written' : 'mc'
     const params = new URLSearchParams()
     params.set('subject', subjectId)
     params.set('kind', kind)
     if (topicFilter) params.set('topic', topicFilter)
-    const reqSize = Math.min(25, Math.max(1, sessionSize ?? SESSION_SIZE))
+    if (setText && qtype) {
+      params.set('text', setText)
+      params.set('qtype', qtype)
+    }
+    const reqSize = Math.min(25, Math.max(1, effectiveSessionSize ?? SESSION_SIZE))
     params.set('size', String(reqSize))
     // 續做上一節：有未做完嘅節就按 id 攞返嗰節題，唔好隨機抽新池令
     // PracticeSession 因題目唔喺池而放棄接續、扮重新開始。
-    const saved = !long ? loadActiveSession() : null
+    // 按篇練習唔續做：續做紀錄冇記低邊一篇，攞返嚟會出錯篇嘅題。
+    const saved = !long && !setText ? loadActiveSession() : null
     const resumeIds =
       saved && (mode === 'normal' || mode === 'weakness') && isResumable(saved, subjectId, topicFilter, mode)
         ? saved.questionIds.slice(0, 25)
@@ -344,7 +422,11 @@ export default function PracticeGate({
       params.set('size', String(resumeIds.length))
     } else {
       // DOCX P3 cooldown: exclude recently attempted questions for this subject when possible
-      const recentIds = getSeen(subjectId).slice(0, 80)
+      // 按篇書寫／混合要避開書寫輪替名單，唔係 MC 名單。
+      const seenKeys = setText && (long || mixed)
+        ? [subjectId, `${subjectId}:long`]
+        : [subjectId]
+      const recentIds = [...new Set(seenKeys.flatMap((k) => getSeen(k)))].slice(0, 80)
       if (recentIds.length > 0) {
         params.set('exclude', recentIds.join(','))
       }
@@ -353,7 +435,12 @@ export default function PracticeGate({
     // 唔好一次失敗就彈錯誤畫面俾學生。404／429 係確定狀態，唔重試。
     // Runner chunk 同題目並行預載：以前要等 catalog 返嚟先開始載
     // PracticeSession，兩段等待串聯。預載失敗唔理，dynamic() 會再試。
-    void (long ? import('./LongPracticeSession') : import('./PracticeSession')).catch(() => {})
+    void (mixed
+      ? import('./SetTextMixedSession')
+      : long
+        ? import('./LongPracticeSession')
+        : import('./PracticeSession')
+    ).catch(() => {})
     const attempt = (retriesLeft: number) => {
     fetch(`/api/practice/catalog?${params.toString()}`)
       .then(async (res) => {
@@ -365,7 +452,8 @@ export default function PracticeGate({
         if (res.status === 404) {
           // 純書寫課題（例如中文命題／實用寫作）用 MC 入口入嚟會空池：
           // 自動轉去同一課題嘅書寫卷，唔好俾學生見「冇題」。
-          if (!long && topicFilter && alive) {
+          // 按篇練習唔自動轉：學生明揀咗題型，空池要如實講（SetTextEmpty）。
+          if (!long && !setText && topicFilter && alive) {
             const w = new URLSearchParams({ subject: subjectId, kind: 'written', topic: topicFilter, size: '1' })
             try {
               const wr = await fetch(`/api/practice/catalog?${w.toString()}`)
@@ -383,9 +471,10 @@ export default function PracticeGate({
           return
         }
         if (!res.ok) throw new Error('catalog')
-        const body = (await res.json()) as { questions?: PublicMc[] | PublicWritten[] }
+        const body = (await res.json()) as { questions?: (PublicMc | PublicWritten)[] }
         if (!alive) return
-        if (long) setWrittenBank((body.questions ?? []) as PublicWritten[])
+        if (mixed) setMixedBank(body.questions ?? [])
+        else if (long) setWrittenBank((body.questions ?? []) as PublicWritten[])
         else setMcBank((body.questions ?? []) as PublicMc[])
       })
       .catch(() => {
@@ -402,7 +491,7 @@ export default function PracticeGate({
     return () => {
       alive = false
     }
-  }, [subjectId, long, guestBlocked, comingSoon, topicFilter, sessionSize, mode])
+  }, [subjectId, long, mixed, guestBlocked, comingSoon, topicFilter, effectiveSessionSize, mode, setText, qtype])
 
   // Mixed practice follows the saved electives. A session the student opened on
   // one topic is left alone: choosing that topic is an explicit request. If the
@@ -423,12 +512,28 @@ export default function PracticeGate({
     () => (scopedWritten ? scopedWritten.map(withheldWritten) : null),
     [scopedWritten],
   )
+  // 混合池：MC 原樣、書寫轉 withheld（答案提交後先由 check 接口回）。
+  // Memoised 同上 —— 新陣列身份會令 runner 重置作答狀態。
+  const mixedItems = useMemo<MixedItem[] | null>(
+    () =>
+      mixedBank
+        ? mixedBank.map((q) =>
+            q.type === 'mc'
+              ? { kind: 'mc' as const, q }
+              : { kind: 'written' as const, q: withheldWritten(q) },
+          )
+        : null,
+    [mixedBank],
+  )
 
   // Wait for auth before gating — avoids a flash of the runner then the wall.
   if (isAuthUiEnabled() && authStatus === 'loading') return <Loading kind={long ? undefined : 'mc'} />
   if (guestBlocked) return <GuestSessionGate returnPath={returnPath} />
 
   if (comingSoon) return <BankLoadError subjectId={subjectId} reason="coming_soon" />
+  if (loadError === 'empty' && setText && qtype) {
+    return <SetTextEmpty textId={setText} qtype={qtype} />
+  }
   if (loadError) return <BankLoadError subjectId={subjectId} reason={loadError} />
 
   // A subject with electives needs an answer before the first session. The
@@ -437,14 +542,37 @@ export default function PracticeGate({
     return electives.ready ? <ElectiveSelector subject={subjectId} /> : <Loading />
   }
 
+  if (mixed && setText) {
+    if (mixedItems === null) return <Loading />
+    return (
+      <SetTextMixedSession
+        key={subjectId + '|' + setText + '|mixed'}
+        items={mixedItems}
+        textId={setText}
+      />
+    )
+  }
+
   if (long) {
     if (scopedWritten === null) return <Loading />
     return (
       <LongPracticeSession
-        key={subjectId + '|' + (topicFilter ?? '') + '|long'}
+        key={subjectId + '|' + (topicFilter ?? '') + '|long|' + (setText ?? '') + '|' + (qtype ?? '')}
         bank={writtenForSession ?? []}
         subjectId={subjectId}
         topicFilter={topicFilter}
+        sessionSize={effectiveSessionSize}
+        sessionLabel={
+          setText && qtype
+            ? {
+                zh: `《${setTextById(setText)?.zh ?? ''}》${SET_TEXT_QTYPE_LABELS[qtype].zh} · 自評制`,
+                en: `${setTextById(setText)?.en ?? ''} · ${SET_TEXT_QTYPE_LABELS[qtype].en} · self-assessed`,
+              }
+            : undefined
+        }
+        againHref={
+          setText && qtype ? setTextPracticeHref(setText, qtype) : undefined
+        }
       />
     )
   }
@@ -453,11 +581,11 @@ export default function PracticeGate({
 
   return (
     <PracticeSession
-      key={subjectId + '|' + (topicFilter ?? '') + '|' + mode + '|' + (cause ?? '') + '|' + (sessionSize ?? '')}
+      key={subjectId + '|' + (topicFilter ?? '') + '|' + mode + '|' + (cause ?? '') + '|' + (effectiveSessionSize ?? '') + '|' + (setText ?? '')}
       bank={scopedMc}
       subjectId={subjectId}
       topicFilter={topicFilter}
-      sessionSize={sessionSize ?? SESSION_SIZE}
+      sessionSize={effectiveSessionSize ?? SESSION_SIZE}
       mode={mode === 'weakness' || mode === 'cause' ? mode : 'normal'}
       cause={cause}
     />
@@ -477,7 +605,10 @@ function guestPracticeReturnPath(opts: {
   mode: 'normal' | 'weakness' | 'long' | 'cause'
   cause: ReverseCause | null | undefined
   sessionSize?: number
+  setText?: string | null
+  qtype?: SetTextQType | null
 }): string {
+  if (opts.setText && opts.qtype) return setTextPracticeHref(opts.setText, opts.qtype)
   const q = new URLSearchParams()
   q.set('subject', opts.subjectId)
   if (opts.topicFilter) q.set('topic', opts.topicFilter)

@@ -13,6 +13,7 @@ import ConceptNet from '@/components/ConceptNet'
 import MathText from '@/components/MathText'
 import { useLocale } from '@/lib/i18n'
 import type { ConceptNode } from '@/lib/conceptNet'
+import { setTextPracticeHref } from '@/lib/setTexts'
 
 type PreviewItem = { id: string; content: string; explanation: string }
 
@@ -118,10 +119,10 @@ export default function ConceptNetView() {
  )}
 
  <Link
-            href="/practice?subject=chinese&topic=fanwen_content"
+            href={setTextPracticeHref(selected.id, 'mixed')}
             className="mt-5 inline-flex items-center gap-2 text-sm bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-4 py-2.5 rounded-xl transition-colors"
           >
- <Sparkles size={15} /> {en ? 'Practise the set texts' : '練指定範文'}
+ <Sparkles size={15} /> {en ? 'Practise this text (mixed)' : '練呢篇（混合題型）'}
           </Link>
  </div>
  ) : (
