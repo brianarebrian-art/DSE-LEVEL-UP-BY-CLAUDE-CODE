@@ -43,6 +43,52 @@ describe('safeFrameworkLabel', () => {
     assert.equal(safeFrameworkLabel('應用生態學', '生態系'), '應用生態學')
     assert.equal(safeFrameworkLabel(undefined, '生態系'), '生態系')
   })
+
+  it('never returns an over-long fallback (PE history topic, 94 chars)', () => {
+    const pe =
+      'Physical Education, Sport, Recreation, Leisure and a Flourishing Life: History and Development'
+    assert.equal(pe.length, 94)
+    assert.equal(isSafeFrameworkLabel(pe, 'en'), false)
+    const out = safeFrameworkLabel(pe, pe, 'en')
+    assert.ok(out.length > 0 && out.length <= 80)
+    assert.equal(isSafeFrameworkLabel(out, 'en'), true)
+    // Colon head is preferred over a mid-phrase truncation.
+    assert.equal(
+      out,
+      'Physical Education, Sport, Recreation, Leisure and a Flourishing Life',
+    )
+  })
+
+  it('never returns an over-long Chinese fallback', () => {
+    const longZh = '體育運動康樂消閒與豐盛人生歷史和發展'.repeat(4)
+    assert.ok(longZh.length > 48)
+    const out = safeFrameworkLabel(longZh, longZh)
+    assert.ok(out === '' || isSafeFrameworkLabel(out))
+    assert.ok(out.length <= 48)
+  })
+
+  it('never returns an unsafe fallback verbatim', () => {
+    const bad = '答案等於 42。'
+    const out = safeFrameworkLabel(bad, bad)
+    assert.equal(out, '')
+    const badEn = 'The result equals 42; therefore done'
+    assert.equal(safeFrameworkLabel(badEn, badEn, 'en'), '')
+  })
+
+  it('keeps a safe value even when the fallback is unsafe', () => {
+    assert.equal(safeFrameworkLabel('應用生態學', '答案等於 42。'), '應用生態學')
+    assert.equal(safeFrameworkLabel('Writing', 'x'.repeat(200), 'en'), 'Writing')
+  })
+
+  it('guard passes a payload built from the repaired label', () => {
+    const pe =
+      'Physical Education, Sport, Recreation, Leisure and a Flourishing Life: History and Development'
+    const label = safeFrameworkLabel(pe, pe, 'en')
+    assert.deepEqual(
+      assertNoAnswerLeak({ questions: [{ id: 'q1', frameworkEn: label }] }),
+      [],
+    )
+  })
 })
 
 describe('assertNoAnswerLeak metadata keys', () => {

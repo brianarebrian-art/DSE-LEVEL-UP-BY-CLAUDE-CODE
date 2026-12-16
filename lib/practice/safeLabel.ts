@@ -45,11 +45,53 @@ export function isSafeFrameworkLabel(
   return true
 }
 
-/** The label itself when safe, otherwise the topic fallback. */
+function truncateLabel(label: string, lang: 'zh' | 'en'): string {
+  const ascii = [...label].filter((c) => c.charCodeAt(0) < 128).length
+  const mostlyAscii = ascii / label.length > 0.8
+  const max = lang === 'en' || mostlyAscii ? MAX_LABEL_LENGTH_EN : MAX_LABEL_LENGTH
+  if (label.length <= max) return label
+  const cut = label.slice(0, max)
+  const boundary = Math.max(
+    cut.lastIndexOf(' '),
+    cut.lastIndexOf(','),
+    cut.lastIndexOf('，'),
+    cut.lastIndexOf('、'),
+    cut.lastIndexOf('·'),
+    cut.lastIndexOf('-'),
+    cut.lastIndexOf('—'),
+  )
+  // Only honour a boundary reasonably close to the limit; otherwise a hard
+  // cut at the limit (Chinese labels often have no spaces).
+  const end = boundary >= max * 0.6 ? boundary : max
+  return cut.slice(0, end).replace(/[\s,，、·:：\-—]+$/u, '')
+}
+
+/**
+ * The label itself when safe, otherwise a guaranteed-safe fallback.
+ *
+ * The fallback is usually the topic label, but some topic labels are
+ * themselves over the length cap (e.g. the PE history topic English name
+ * is 94 chars). Returning it unchecked made the answer-leak guard reject
+ * the whole catalog request (500 for the entire subject). So the fallback
+ * is validated too: colon-head first, then boundary truncation, then
+ * empty string. The return value always passes isSafeFrameworkLabel or
+ * is empty. Guard limits are unchanged.
+ */
 export function safeFrameworkLabel(
   value: string | undefined | null,
   fallback: string,
   lang: 'zh' | 'en' = 'zh',
 ): string {
-  return isSafeFrameworkLabel(value, lang) ? value!.trim() : fallback
+  if (isSafeFrameworkLabel(value, lang)) return value!.trim()
+  const fb = (fallback ?? '').trim()
+  if (!fb) return ''
+  if (isSafeFrameworkLabel(fb, lang)) return fb
+  const colon = fb.search(/[:：]/)
+  if (colon > 0) {
+    const head = fb.slice(0, colon).trim()
+    if (isSafeFrameworkLabel(head, lang)) return head
+  }
+  const truncated = truncateLabel(fb, lang)
+  if (isSafeFrameworkLabel(truncated, lang)) return truncated
+  return ''
 }
