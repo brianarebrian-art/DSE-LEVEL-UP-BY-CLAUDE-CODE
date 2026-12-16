@@ -115,8 +115,8 @@ test('students are told about the reference before sending and can check it in t
   assert.match(button, /今次冇回條編號，網上查唔到狀態/)
 
   const lookup = read('components/ReportStatusLookup.tsx')
-  assert.match(lookup, /查報錯狀態/)
-  assert.match(lookup, /Check a report status/)
+  assert.match(lookup, /查工單／報錯狀態/)
+  assert.match(lookup, /Check ticket or report status/)
   assert.match(lookup, /\/api\/report\/status\?ref=/)
   assert.match(lookup, /搵唔到呢個編號。編號可能唔正確，或者未有紀錄/)
   assert.match(lookup, /舊格式編號（純數字），網上查唔到/)

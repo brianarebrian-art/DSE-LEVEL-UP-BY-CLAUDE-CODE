@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react'
 import { useLocale } from '@/lib/i18n'
+import { supportCategoryLabel } from '@/lib/supportTicket'
 
 // 報錯回條狀態查詢 —— 報錯對話框同 /feedback 共用呢一個元件，兩處講法一致。
 //
@@ -19,7 +20,7 @@ type LookupState =
   | { kind: 'idle' }
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
-  | { kind: 'done'; status: string; createdAt: string | null }
+  | { kind: 'done'; status: string; createdAt: string | null; category?: string; reply?: string | null; updatedAt?: string | null }
 
 const STATUS_COPY: Record<string, { zh: string; en: string; zhDetail: string; enDetail: string }> = {
   received: {
@@ -39,6 +40,24 @@ const STATUS_COPY: Record<string, { zh: string; en: string; zhDetail: string; en
     en: 'Fixed',
     zhDetail: '條題已經處理：修正或者落架。',
     enDetail: 'The question has been handled: fixed or withdrawn.',
+  },
+  waiting_user: {
+    zh: '等你補充',
+    en: 'Waiting for your reply',
+    zhDetail: '我哋回覆咗，請睇下面內容。',
+    enDetail: 'We replied. Please read the reply below.',
+  },
+  resolved: {
+    zh: '已處理',
+    en: 'Resolved',
+    zhDetail: '呢張工單已經處理。',
+    enDetail: 'This ticket has been handled.',
+  },
+  closed: {
+    zh: '已關閉',
+    en: 'Closed',
+    zhDetail: '呢張工單已經關閉。',
+    enDetail: 'This ticket is closed.',
   },
   no_change: {
     zh: '查證後不作修改',
@@ -93,15 +112,25 @@ export default function ReportStatusLookup({
     }
     setState({ kind: 'loading' })
     try {
-      const res = await fetch(`/api/report/status?ref=${encodeURIComponent(ref)}`, {
+      let res = await fetch(`/api/support-ticket/status?ref=${encodeURIComponent(ref)}`, {
         credentials: 'same-origin',
         headers: { accept: 'application/json' },
       })
-      const data = (await res.json().catch(() => null)) as {
+      let data = (await res.json().catch(() => null)) as {
         status?: string
         createdAt?: string
+        category?: string
+        reply?: string | null
+        updatedAt?: string
         error?: string
       } | null
+      if (res.status === 404) {
+        res = await fetch(`/api/report/status?ref=${encodeURIComponent(ref)}`, {
+          credentials: 'same-origin',
+          headers: { accept: 'application/json' },
+        })
+        data = (await res.json().catch(() => null)) as typeof data
+      }
       if (res.status === 404 || data?.error === 'not_found') {
         setState({
           kind: 'error',
@@ -126,6 +155,9 @@ export default function ReportStatusLookup({
         kind: 'done',
         status: data.status,
         createdAt: typeof data.createdAt === 'string' ? data.createdAt : null,
+        category: typeof data.category === 'string' ? data.category : undefined,
+        reply: typeof data.reply === 'string' ? data.reply : null,
+        updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : null,
       })
     } catch {
       setState({
@@ -150,12 +182,12 @@ export default function ReportStatusLookup({
   return (
     <section aria-labelledby={`${inputId}-heading`} className="rounded-2xl border border-line bg-surface-sunken/60 p-4">
       <Heading id={`${inputId}-heading`} className="text-sm font-medium text-ink">
-        {tr('查報錯狀態', 'Check a report status')}
+        {tr('查工單／報錯狀態', 'Check ticket or report status')}
       </Heading>
       <p className="mt-1 text-xs leading-relaxed text-ink-muted">
         {tr(
-          '輸入提交報錯後收到嘅回條編號。呢度只顯示狀態同報告日期，唔顯示報告內容、題目或者個人資料。唔使登入。',
-          'Enter the reference you got after sending a report. This only shows the status and the report date, never the report content, the question, or personal details. No sign-in needed.',
+          '輸入工單或報錯回條編號。呢度顯示狀態、日期同工單回覆，唔顯示你寫嘅內容、電郵或附件。唔使登入。',
+          'Enter a ticket or report reference. This shows status, dates and any ticket reply, never your message, email or attachment. No sign-in needed.',
         )}
       </p>
       <label htmlFor={inputId} className="mt-3 block text-xs font-medium text-ink-soft">
@@ -208,6 +240,8 @@ export default function ReportStatusLookup({
                   {tr(`報告日期：${reportDate}。`, `Report date: ${reportDate}.`)}
                 </>
               ) : null}
+              {state.category ? <> {tr(`分類：${supportCategoryLabel(state.category, false)}。`, `Category: ${supportCategoryLabel(state.category, true)}.`)} </> : null}
+              {state.reply ? <span className="mt-2 block whitespace-pre-wrap rounded-lg bg-surface px-3 py-2 text-ink">{tr('回覆：', 'Reply: ')}{state.reply}</span> : null}
             </p>
           ) : (
             <p role="alert" className="text-rose">

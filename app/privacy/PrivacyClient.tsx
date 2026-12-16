@@ -238,6 +238,14 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
         </p>
       </Section>
 
+      <Section title={en ? 'Feedback and support tickets' : '意見同支援工單'}>
+        <p>
+          {en
+            ? 'The ticket form on /feedback does not need sign-in. We store the category, whether you say you are a student, parent, teacher or other, your message, the language, the time, a random reference, the ticket status and any reply we write for that reference. An email address is stored only if you choose to leave one and tick consent for a reply. A screenshot is stored only if you choose one; your browser resizes and re-encodes it first to remove photo location data, and it sits in a private file area that other students cannot open. We do not store your account, IP address or device with the ticket. Anyone who has the reference can see the status and reply, so keep it private. We aim to delete resolved tickets and attachments when they are no longer needed for support, and you can ask us to delete one sooner by email with the reference. This section was added on 16 December 2026.'
+            : '/feedback 上面嘅工單唔使登入。我哋會存分類、你自稱學生／家長／老師／其他、你寫嘅內容、語言、時間、隨機回條編號、工單狀態，同我哋為呢個編號寫嘅回覆。電郵只會喺你主動留下並剔同意回覆時先存。截圖只會喺你主動揀時先存；瀏覽器會先縮細同重新編碼，去走相片定位資料，檔案放私人位置，其他學生開唔到。工單唔會存帳戶、IP 位址或裝置。任何人有回條編號都睇到狀態同回覆，所以要自己保管。已處理工單同附件唔再需要支援時，我哋目標係刪除；你亦可以連回條編號電郵要求早啲刪除。本節於 2026 年 12 月 16 日加入。'}
+        </p>
+      </Section>
+
       {/* 2026-10-08（創辦人回覆 40a、42a、43a）：匿名練習計數，只存每日每科總數（migration 0023）。 */}
       <Section title={en ? 'Counting practice sets' : '數練習次數'}>
         <p>
