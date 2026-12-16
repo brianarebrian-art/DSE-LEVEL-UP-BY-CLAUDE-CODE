@@ -198,6 +198,8 @@ test('學生載入器仍送出未套用分級的題；已收起的兩條不在�
     'lib/loop-engineering/first-pass-abc.ts',
     'app/dev/first-pass-grades/page.tsx',
     'components/loop/FirstPassGradePreview.tsx',
+    // 只在披露句點名舊目錄，說明那些分數不可上架。不讀分級檔。
+    'lib/loop-engineering/rubric-100-v1.ts',
   ])
   const hits: string[] = []
   for (const root of ['app', 'components', 'data/questions', 'lib']) {
@@ -207,6 +209,10 @@ test('學生載入器仍送出未套用分級的題；已收起的兩條不在�
     }
   }
   assert.deepEqual(hits, [])
+  const rubricSource = read('lib/loop-engineering/rubric-100-v1.ts')
+  assert.equal(rubricSource.includes('first-pass-abc/grades'), false)
+  assert.equal(rubricSource.includes("from './first-pass-abc"), false)
+  assert.equal(rubricSource.includes('first-pass-abc/summary.json'), false)
 
   const withdrawn = JSON.parse(read('data/questions/withdrawn.json')) as Record<string, Record<string, { reason?: string }>>
   assert.equal(withdrawn.math?.math_fl_ns04?.reason, 'DUPLICATE_STEM')

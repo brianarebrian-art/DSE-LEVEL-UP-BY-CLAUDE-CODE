@@ -1,0 +1,307 @@
+{
+  "methodVersion": "rubric-100-v1",
+  "policyDate": "2026-12-03",
+  "unverified": true,
+  "teacherReviewed": false,
+  "verifiedDsePlus10": false,
+  "officialStatistic": false,
+  "appliedToStudentPool": false,
+  "servedSet": {
+    "itemCount": 26620,
+    "subjectCount": 25,
+    "week58ServedDrafts": 200,
+    "definitionZh": "在練題是所有 isActive 科目經 loadSubjectQuestions 在伺服器路徑取出的題目：靜態題庫合併機器閘與實名批次，套用難度覆寫，不套用全庫升級 overlay（只在明確傳入 skipUpgradeOverlay 為 false 時回滾套用），再以 withoutWithheld 只留下 published。不讀雲端鏡像，不補雲端缺少的題，也不刪雲端多出的題。題數必須與 TOTAL_QUESTIONS 相同。"
+  },
+  "byGrade": {
+    "A": 0,
+    "B": 547,
+    "C": 26073,
+    "ungraded": 0
+  },
+  "bySubject": [
+    {
+      "subject": "bafs",
+      "itemCount": 990,
+      "A": 0,
+      "B": 45,
+      "C": 945,
+      "ungraded": 0
+    },
+    {
+      "subject": "biology",
+      "itemCount": 1112,
+      "A": 0,
+      "B": 77,
+      "C": 1035,
+      "ungraded": 0
+    },
+    {
+      "subject": "chemistry",
+      "itemCount": 979,
+      "A": 0,
+      "B": 41,
+      "C": 938,
+      "ungraded": 0
+    },
+    {
+      "subject": "chinese",
+      "itemCount": 1101,
+      "A": 0,
+      "B": 0,
+      "C": 1101,
+      "ungraded": 0
+    },
+    {
+      "subject": "chinese-history",
+      "itemCount": 1087,
+      "A": 0,
+      "B": 2,
+      "C": 1085,
+      "ungraded": 0
+    },
+    {
+      "subject": "chinese-literature",
+      "itemCount": 1055,
+      "A": 0,
+      "B": 3,
+      "C": 1052,
+      "ungraded": 0
+    },
+    {
+      "subject": "csd",
+      "itemCount": 984,
+      "A": 0,
+      "B": 2,
+      "C": 982,
+      "ungraded": 0
+    },
+    {
+      "subject": "design-tech",
+      "itemCount": 1022,
+      "A": 0,
+      "B": 3,
+      "C": 1019,
+      "ungraded": 0
+    },
+    {
+      "subject": "economics",
+      "itemCount": 1061,
+      "A": 0,
+      "B": 82,
+      "C": 979,
+      "ungraded": 0
+    },
+    {
+      "subject": "english",
+      "itemCount": 1049,
+      "A": 0,
+      "B": 1,
+      "C": 1048,
+      "ungraded": 0
+    },
+    {
+      "subject": "english-literature",
+      "itemCount": 1027,
+      "A": 0,
+      "B": 2,
+      "C": 1025,
+      "ungraded": 0
+    },
+    {
+      "subject": "ethics-religious",
+      "itemCount": 866,
+      "A": 0,
+      "B": 2,
+      "C": 864,
+      "ungraded": 0
+    },
+    {
+      "subject": "geography",
+      "itemCount": 1108,
+      "A": 0,
+      "B": 93,
+      "C": 1015,
+      "ungraded": 0
+    },
+    {
+      "subject": "health-management",
+      "itemCount": 1021,
+      "A": 0,
+      "B": 2,
+      "C": 1019,
+      "ungraded": 0
+    },
+    {
+      "subject": "history",
+      "itemCount": 1089,
+      "A": 0,
+      "B": 0,
+      "C": 1089,
+      "ungraded": 0
+    },
+    {
+      "subject": "ict",
+      "itemCount": 1111,
+      "A": 0,
+      "B": 106,
+      "C": 1005,
+      "ungraded": 0
+    },
+    {
+      "subject": "m1",
+      "itemCount": 898,
+      "A": 0,
+      "B": 4,
+      "C": 894,
+      "ungraded": 0
+    },
+    {
+      "subject": "m2",
+      "itemCount": 983,
+      "A": 0,
+      "B": 4,
+      "C": 979,
+      "ungraded": 0
+    },
+    {
+      "subject": "math",
+      "itemCount": 1831,
+      "A": 0,
+      "B": 5,
+      "C": 1826,
+      "ungraded": 0
+    },
+    {
+      "subject": "music",
+      "itemCount": 1027,
+      "A": 0,
+      "B": 3,
+      "C": 1024,
+      "ungraded": 0
+    },
+    {
+      "subject": "pe",
+      "itemCount": 1032,
+      "A": 0,
+      "B": 3,
+      "C": 1029,
+      "ungraded": 0
+    },
+    {
+      "subject": "physics",
+      "itemCount": 1120,
+      "A": 0,
+      "B": 59,
+      "C": 1061,
+      "ungraded": 0
+    },
+    {
+      "subject": "technology-living",
+      "itemCount": 1033,
+      "A": 0,
+      "B": 2,
+      "C": 1031,
+      "ungraded": 0
+    },
+    {
+      "subject": "ths",
+      "itemCount": 1021,
+      "A": 0,
+      "B": 3,
+      "C": 1018,
+      "ungraded": 0
+    },
+    {
+      "subject": "visual-arts",
+      "itemCount": 1013,
+      "A": 0,
+      "B": 3,
+      "C": 1010,
+      "ungraded": 0
+    }
+  ],
+  "reasonCounts": {
+    "display_shuffle_fixed_stem": 25529,
+    "duplicate_stem": 169,
+    "machine_internal_check_no_register": 26451,
+    "no_unverifiable_data_claim": 4797,
+    "numbers_not_recomputed": 21823,
+    "positional_rationale": 2,
+    "readable_unverified": 26398,
+    "score_70_banded_as_C": 74,
+    "sen_lexicon_clear_not_full_marks": 26620,
+    "structure_complete_correctness_unverified": 26620,
+    "structure_proxy_unverified_not_official_plus10": 26620,
+    "syllabus_topic_compulsory_unverified_depth": 23430,
+    "syllabus_topic_elective": 1684,
+    "syllabus_topic_partial": 1177,
+    "syllabus_topic_prerequisite": 329,
+    "unbalanced_math": 222,
+    "unique_longest_correct": 8152,
+    "written_no_option_shuffle": 1091
+  },
+  "syllabusMap": {
+    "source": "docs/topic-syllabus-map-2027.md",
+    "reviewedOn": "2026-09-26",
+    "unverified": true,
+    "topicCount": 298,
+    "subjectCount": 25,
+    "noteZh": "課程對照用 docs/topic-syllabus-map-2027.md（2026-09-26 AI 對照，可能過時）。必修只表示課題名稱相符，不保證單題深度。"
+  },
+  "confirmedWithdrawnC": {
+    "count": 8,
+    "inServedSet": 0,
+    "remainWithdrawn": [
+      {
+        "id": "math_fl_ns04",
+        "subject": "math"
+      },
+      {
+        "id": "mb_n1_5_2",
+        "subject": "math"
+      },
+      {
+        "id": "zh_ch_106",
+        "subject": "chinese"
+      },
+      {
+        "id": "zh_ch_110",
+        "subject": "chinese"
+      },
+      {
+        "id": "zh_ch_112",
+        "subject": "chinese"
+      },
+      {
+        "id": "zh_ch_120",
+        "subject": "chinese"
+      },
+      {
+        "id": "en_gr_1",
+        "subject": "english"
+      },
+      {
+        "id": "en_gr_2",
+        "subject": "english"
+      }
+    ],
+    "noteZh": "已確認收起。本輪沒有重做收起，也沒有放回練習池。"
+  },
+  "immediateC": {
+    "candidateCount": 26073,
+    "writtenToWithdrawn": false,
+    "noteZh": "新候選 C，包含分數落在 C 與即時不合格。沒有寫入 withdrawn.json。"
+  },
+  "poolImpact": {
+    "served": 26620,
+    "verifiedTeacherReviewedA": 0,
+    "wouldRemainIfOnlyVerifiedA": 0,
+    "wouldLeavePracticeIfOnlyVerifiedA": 26620,
+    "wouldRemainIfUnverifiedBStoredAndNewCWithdrawn": 0,
+    "noteZh": "在練題 26620。A 0、B 547、C 26073、未評 0。已驗證且教師審核的 A 是 0。若日後只上架已驗證 A，練習池會由 26620 變為 0，離開練習的是 26620。若未驗證 B 留倉、未驗證 C 收起，而未驗證 A 亦不上架，練習池會剩下未評的 0。本輪不改上架。"
+  },
+  "unverifiedCeiling": 80,
+  "ceilingNoteZh": "未經驗證時八維上限合計 80，低於 A 的 86。教師審核為 false 時，機器不把未驗證分數標成已驗證 A。",
+  "historyNoteZh": "data/loop-engineering/first-pass-abc 是 first-pass-abc-v1 的歷史產物，不是 rubric-100-v1 的分數，不得用作上架依據。",
+  "disclaimerZh": "這是未經核實、未經教師審核的 rubric-100-v1 評分。沒有套用到學生練習、目錄或批改。這不是官方考試統計，也不是已驗證的難度提升。"
+}

@@ -31,6 +31,7 @@ const ALLOW_UNLINKED = {
   '/dev/loop-disclosure': '披露文案預覽，正式環境回 404，唔屬於學生流程',
   '/dev/loop-week58': '第 5–8 星期升級草稿預覽，正式環境回 404，學生練習不經此頁',
   '/dev/first-pass-grades': '首輪分級預覽，正式環境回 404，唔屬於學生流程',
+  '/dev/rubric-100-grades': '100 分預覽分級，正式環境回 404，唔屬於學生流程',
   '/sign-in-error': '登入失敗時由 OAuth／callback 重新導向入嚟，唔應該有站內連結',
   '/sentry-example-page': '開發時確認 Sentry 收到錯誤。production 直接 notFound，不應出現在學生導覽',
 }
