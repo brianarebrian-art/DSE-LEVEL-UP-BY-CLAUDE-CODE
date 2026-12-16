@@ -11,7 +11,10 @@ import { fetchWrittenKey } from '@/lib/practice/checkClient'
 import TableQuestionInput, { isRenderableTable } from '@/components/TableQuestionInput'
 import InteractiveQuestionInput, {
   isRenderableCloze,
+  isRenderableLabelling,
   isRenderableMatching,
+  isRenderableNoteTaking,
+  isRenderableOrdering,
   isRenderableTrueFalse,
 } from '@/components/InteractiveQuestionInput'
 import WrittenFormatInput, {
@@ -56,17 +59,35 @@ export default function TextQuestionCard({
   // 配對／填空／真假：逐項輸入，server 逐項判分；結構唔啱 fallback 純文字自評。
   const [interactiveValues, setInteractiveValues] = useState<Record<string, string>>({})
   const interactiveFormat =
-    q.format === 'matching' || q.format === 'cloze' || q.format === 'true_false'
+    q.format === 'matching' ||
+    q.format === 'cloze' ||
+    q.format === 'true_false' ||
+    q.format === 'ordering' ||
+    q.format === 'labelling' ||
+    q.format === 'note_taking'
       ? q.format
       : undefined
   const matchingSpec = interactiveFormat === 'matching' ? (en && q.matchingEn ? q.matchingEn : q.matching) : undefined
   const clozeSpec = interactiveFormat === 'cloze' ? (en && q.clozeEn ? q.clozeEn : q.cloze) : undefined
   const trueFalseSpec =
     interactiveFormat === 'true_false' ? (en && q.trueFalseEn ? q.trueFalseEn : q.trueFalse) : undefined
+  const orderingSpec =
+    interactiveFormat === 'ordering' ? (en && q.orderingEn ? q.orderingEn : q.ordering) : undefined
+  const labellingSpec =
+    interactiveFormat === 'labelling' ? (en && q.labellingEn ? q.labellingEn : q.labelling) : undefined
+  const noteTakingSpec =
+    interactiveFormat === 'note_taking'
+      ? en && q.noteTakingEn
+        ? q.noteTakingEn
+        : q.noteTaking
+      : undefined
   const isInteractive =
     (interactiveFormat === 'matching' && isRenderableMatching(matchingSpec)) ||
     (interactiveFormat === 'cloze' && isRenderableCloze(clozeSpec)) ||
-    (interactiveFormat === 'true_false' && isRenderableTrueFalse(trueFalseSpec))
+    (interactiveFormat === 'true_false' && isRenderableTrueFalse(trueFalseSpec)) ||
+    (interactiveFormat === 'ordering' && isRenderableOrdering(orderingSpec)) ||
+    (interactiveFormat === 'labelling' && isRenderableLabelling(labellingSpec)) ||
+    (interactiveFormat === 'note_taking' && isRenderableNoteTaking(noteTakingSpec))
   const hasInteractiveInput = Object.values(interactiveValues).some((v) => v.trim().length > 0)
   // 繪圖／材料／程式碼／五線譜：逐項輸入，server 判分（drawing 自評）；
   // 結構唔啱 fallback 純文字自評。
@@ -178,6 +199,9 @@ export default function TextQuestionCard({
                 matching={matchingSpec}
                 cloze={clozeSpec}
                 trueFalse={trueFalseSpec}
+                ordering={orderingSpec}
+                labelling={labellingSpec}
+                noteTaking={noteTakingSpec}
                 en={en}
                 values={interactiveValues}
                 onChange={(k, v) => setInteractiveValues((prev) => ({ ...prev, [k]: v }))}
@@ -271,6 +295,9 @@ export default function TextQuestionCard({
                 matching={matchingSpec}
                 cloze={clozeSpec}
                 trueFalse={trueFalseSpec}
+                ordering={orderingSpec}
+                labelling={labellingSpec}
+                noteTaking={noteTakingSpec}
                 en={en}
                 values={interactiveValues}
                 onChange={() => {}}

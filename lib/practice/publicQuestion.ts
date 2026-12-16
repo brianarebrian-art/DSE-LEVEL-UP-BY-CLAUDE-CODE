@@ -10,8 +10,11 @@ import type {
   StaffNotationSpec,
   StimulusSpec,
   Difficulty,
+  LabellingSpec,
   LongQuestion,
   MatchingSpec,
+  NoteTakingSpec,
+  OrderingSpec,
   MCQuestion,
   OptionNote,
   TableSpec,
@@ -22,10 +25,16 @@ import type {
 import { gradeTable, toPublicTable, type TableGrade as TableGradeResult } from './cellGrading'
 import {
   gradeCloze,
+  gradeLabelling,
   gradeMatching,
+  gradeNoteTaking,
+  gradeOrdering,
   gradeTrueFalse,
   toPublicCloze,
+  toPublicLabelling,
   toPublicMatching,
+  toPublicNoteTaking,
+  toPublicOrdering,
   toPublicTrueFalse,
   type InteractiveGrade,
   type InteractiveInputs,
@@ -97,6 +106,13 @@ export type PublicWritten = {
   clozeEn?: ClozeSpec
   trueFalse?: TrueFalseSpec
   trueFalseEn?: TrueFalseSpec
+  /** 排序／標籤／筆記結構（已剔除 correctPosition／correct／accept 答案鍵）。 */
+  ordering?: OrderingSpec
+  orderingEn?: OrderingSpec
+  labelling?: LabellingSpec
+  labellingEn?: LabellingSpec
+  noteTaking?: NoteTakingSpec
+  noteTakingEn?: NoteTakingSpec
   /** 繪圖／材料／程式碼／五線譜結構（已剔除 checklist／correct／accept／
    *  answer_text／expectedOutput 答案鍵）。 */
   drawing?: DrawingSpec
@@ -147,6 +163,13 @@ export type WrittenKeyResult = {
   clozeEn?: ClozeSpec
   trueFalse?: TrueFalseSpec
   trueFalseEn?: TrueFalseSpec
+  /** 完整規格（含答案鍵），提交後先回，俾學生對照。 */
+  ordering?: OrderingSpec
+  orderingEn?: OrderingSpec
+  labelling?: LabellingSpec
+  labellingEn?: LabellingSpec
+  noteTaking?: NoteTakingSpec
+  noteTakingEn?: NoteTakingSpec
   /** 繪圖／材料／程式碼／五線譜逐項判分結果（server 判分，提交後先回；
    *  drawing 全部 selfMarkMarks，唔扮 AI 判圖）。 */
   writtenFormatResult?: WrittenFormatGrade
@@ -278,6 +301,12 @@ export function withheldWritten(q: PublicWritten): WrittenQuestion {
     clozeEn: q.clozeEn,
     trueFalse: q.trueFalse,
     trueFalseEn: q.trueFalseEn,
+    ordering: q.ordering,
+    orderingEn: q.orderingEn,
+    labelling: q.labelling,
+    labellingEn: q.labellingEn,
+    noteTaking: q.noteTaking,
+    noteTakingEn: q.noteTakingEn,
     drawing: q.drawing,
     drawingEn: q.drawingEn,
     stimulus: q.stimulus,
@@ -349,6 +378,20 @@ export function toPublicWritten(q: WrittenQuestion): PublicWritten {
       q.format === 'true_false' && q.trueFalse ? toPublicTrueFalse(q.trueFalse) : undefined,
     trueFalseEn:
       q.format === 'true_false' && q.trueFalseEn ? toPublicTrueFalse(q.trueFalseEn) : undefined,
+    // 排序／標籤／筆記：allowlist 重建剔除答案鍵先入學生 payload。
+    ordering: q.format === 'ordering' && q.ordering ? toPublicOrdering(q.ordering) : undefined,
+    orderingEn:
+      q.format === 'ordering' && q.orderingEn ? toPublicOrdering(q.orderingEn) : undefined,
+    labelling:
+      q.format === 'labelling' && q.labelling ? toPublicLabelling(q.labelling) : undefined,
+    labellingEn:
+      q.format === 'labelling' && q.labellingEn ? toPublicLabelling(q.labellingEn) : undefined,
+    noteTaking:
+      q.format === 'note_taking' && q.noteTaking ? toPublicNoteTaking(q.noteTaking) : undefined,
+    noteTakingEn:
+      q.format === 'note_taking' && q.noteTakingEn
+        ? toPublicNoteTaking(q.noteTakingEn)
+        : undefined,
     // 繪圖／材料／程式碼／五線譜：allowlist 重建剔除答案鍵先入學生 payload。
     drawing: q.format === 'drawing' && q.drawing ? toPublicDrawing(q.drawing) : undefined,
     drawingEn:
@@ -464,7 +507,28 @@ export function writtenKey(
               trueFalseEn: q.trueFalseEn,
               interactiveResult: gradeTrueFalse((q.trueFalse ?? q.trueFalseEn)!, inputs),
             }
-          : {}
+          : q.format === 'ordering' && (q.ordering || q.orderingEn)
+            ? {
+                ordering: q.ordering,
+                orderingEn: q.orderingEn,
+                interactiveResult: gradeOrdering((q.ordering ?? q.orderingEn)!, inputs),
+              }
+            : q.format === 'labelling' && (q.labelling || q.labellingEn)
+              ? {
+                  labelling: q.labelling,
+                  labellingEn: q.labellingEn,
+                  interactiveResult: gradeLabelling((q.labelling ?? q.labellingEn)!, inputs),
+                }
+              : q.format === 'note_taking' && (q.noteTaking || q.noteTakingEn)
+                ? {
+                    noteTaking: q.noteTaking,
+                    noteTakingEn: q.noteTakingEn,
+                    interactiveResult: gradeNoteTaking(
+                      (q.noteTaking ?? q.noteTakingEn)!,
+                      inputs,
+                    ),
+                  }
+                : {}
   // 繪圖／材料／程式碼／五線譜：判分喺 server 做（drawing 只回要點自評，
   // code 唔執行程式碼），答案鍵唔入學生 payload；提交後先回結果同完整
   // 規格。判分以中文版規格為準（中英結構一致）；無中文版時用英文版。

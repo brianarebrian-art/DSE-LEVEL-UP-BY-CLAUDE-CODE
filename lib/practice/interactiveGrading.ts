@@ -28,7 +28,10 @@
 
 import type {
   ClozeSpec,
+  LabellingSpec,
   MatchingSpec,
+  NoteTakingSpec,
+  OrderingSpec,
   TrueFalseSpec,
 } from '../../data/questions/types.ts'
 import { normalizeTextInput, type CellGradeStatus } from './cellGrading.ts'
@@ -45,7 +48,7 @@ export interface InteractiveItemGrade {
 }
 
 export interface InteractiveGrade {
-  format: 'matching' | 'cloze' | 'true_false'
+  format: 'matching' | 'cloze' | 'true_false' | 'ordering' | 'labelling' | 'note_taking'
   items: InteractiveItemGrade[]
   /** 所有判分項總分（包括待自評嘅改正分）。 */
   totalMarks: number
@@ -232,4 +235,150 @@ export function gradeTrueFalse(
     items.push(grade)
   }
   return { format: 'true_false', items, totalMarks, awardedMarks, selfMarkMarks }
+}
+
+// ── 排序／標籤／筆記（2026-12-16 補齊）──────────────────────────────────
+// 判分口徑（申報）：
+// - ordering：逐項獨立，學生為每項揀位置（1 起計），位置啱俾該項 marks。
+//   容許重複位置（唔強制排列組合），重複揀中嘅位置只有真身嗰項得分。
+// - labelling：逐位獨立，揀啱標籤選項 key 俾該位 marks，同 matching 一致。
+// - note_taking：逐欄獨立，輸入正規化後中 accept 俾全分；非空白唔中
+//   回 'self' 待自評（筆記寫法開放，唔判錯，同真假改正一致）；空白 'blank'。
+
+/** 學生版排序：allowlist 重建，剔除 correctPosition，items 洗牌防次序洩漏。 */
+export function toPublicOrdering(
+  spec: OrderingSpec,
+  random: () => number = Math.random,
+): OrderingSpec {
+  return {
+    ...(spec.title ? { title: spec.title } : {}),
+    ...(spec.instruction ? { instruction: spec.instruction } : {}),
+    items: shuffle(spec.items, random).map((item) => ({
+      key: item.key,
+      text: item.text,
+      ...(item.marks !== undefined ? { marks: item.marks } : {}),
+    })),
+  }
+}
+
+/** 學生版標籤：allowlist 重建，剔除 spot.correct，options 洗牌。 */
+export function toPublicLabelling(
+  spec: LabellingSpec,
+  random: () => number = Math.random,
+): LabellingSpec {
+  return {
+    ...(spec.title ? { title: spec.title } : {}),
+    alt: spec.alt,
+    shapes: spec.shapes.map((shape) => ({ ...shape })),
+    spots: spec.spots.map((spot) => ({
+      key: spot.key,
+      hint: spot.hint,
+      x: spot.x,
+      y: spot.y,
+      ...(spot.marks !== undefined ? { marks: spot.marks } : {}),
+    })),
+    options: shuffle(spec.options, random).map((option) => ({
+      key: option.key,
+      text: option.text,
+    })),
+  }
+}
+
+/** 學生版筆記：allowlist 重建，剔除 field.accept／answer_text。 */
+export function toPublicNoteTaking(spec: NoteTakingSpec): NoteTakingSpec {
+  return {
+    ...(spec.title ? { title: spec.title } : {}),
+    sourceText: spec.sourceText,
+    fields: spec.fields.map((field) => ({
+      key: field.key,
+      label: field.label,
+      ...(field.marks !== undefined ? { marks: field.marks } : {}),
+      ...(field.hint ? { hint: field.hint } : {}),
+    })),
+  }
+}
+
+export function gradeOrdering(
+  spec: OrderingSpec,
+  inputs: InteractiveInputs,
+): InteractiveGrade {
+  const items: InteractiveItemGrade[] = []
+  let totalMarks = 0
+  let awardedMarks = 0
+  for (const item of spec.items) {
+    const marks = item.marks ?? 1
+    const raw = (inputs[item.key] ?? '').trim()
+    const chosen = raw === '' ? null : Number.parseInt(raw, 10)
+    const status: CellGradeStatus =
+      chosen === null || Number.isNaN(chosen)
+        ? 'blank'
+        : chosen === item.correctPosition
+          ? 'correct'
+          : 'wrong'
+    const marksAwarded = status === 'correct' ? marks : 0
+    items.push({ key: item.key, status, marksAwarded, marks })
+    totalMarks += marks
+    awardedMarks += marksAwarded
+  }
+  return { format: 'ordering', items, totalMarks, awardedMarks, selfMarkMarks: 0 }
+}
+
+export function gradeLabelling(
+  spec: LabellingSpec,
+  inputs: InteractiveInputs,
+): InteractiveGrade {
+  const items: InteractiveItemGrade[] = []
+  let totalMarks = 0
+  let awardedMarks = 0
+  for (const spot of spec.spots) {
+    const marks = spot.marks ?? 1
+    const chosen = (inputs[spot.key] ?? '').trim()
+    const status: CellGradeStatus =
+      chosen === '' ? 'blank' : chosen === spot.correct ? 'correct' : 'wrong'
+    const marksAwarded = status === 'correct' ? marks : 0
+    items.push({ key: spot.key, status, marksAwarded, marks })
+    totalMarks += marks
+    awardedMarks += marksAwarded
+  }
+  return { format: 'labelling', items, totalMarks, awardedMarks, selfMarkMarks: 0 }
+}
+
+export function gradeNoteTaking(
+  spec: NoteTakingSpec,
+  inputs: InteractiveInputs,
+): InteractiveGrade {
+  const items: InteractiveItemGrade[] = []
+  let totalMarks = 0
+  let awardedMarks = 0
+  let selfMarkMarks = 0
+  for (const field of spec.fields) {
+    const marks = field.marks ?? 1
+    const raw = inputs[field.key] ?? ''
+    let status: CellGradeStatus
+    if (raw.trim() === '') {
+      status = 'blank'
+    } else {
+      const accept =
+        field.accept && field.accept.length > 0
+          ? field.accept
+          : field.answer_text !== undefined
+            ? [field.answer_text]
+            : []
+      const normalized = normalizeTextInput(raw)
+      // 筆記容許寫多過要點：輸入包含任一 accept 要點即中（要點式判分），
+      // 唔要求逐字等於參考筆記；完全唔中先交自評。
+      status = accept.some((candidate) => {
+        const c = normalizeTextInput(candidate)
+        return c !== '' && (normalized === c || normalized.includes(c))
+      })
+        ? 'correct'
+        : 'self'
+    }
+    const marksAwarded = status === 'correct' ? marks : 0
+    if (status === 'self') selfMarkMarks += marks
+    items.push({ key: field.key, status, marksAwarded, marks })
+    totalMarks += marks
+    awardedMarks += marksAwarded
+  }
+  return { format: 'note_taking', items, totalMarks, awardedMarks, selfMarkMarks }
 }

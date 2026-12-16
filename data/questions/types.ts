@@ -230,6 +230,91 @@ export interface TrueFalseSpec {
   statements: TrueFalseStatement[]
 }
 
+// ── 排序／標籤／筆記（data.format 子格式，2026-12-16 補齊互動小格式）──────
+// 沿配對／填空／真假模式：唔加新 type，Text/Long 以 format 標示，規格放
+// ordering／labelling／noteTaking（中文版）同 *En（英文版，key／marks／
+// 座標相同、只譯文字）。判分見 lib/practice/interactiveGrading.ts。
+//
+// ⚠️ 答案鍵紅線：ordering item.correctPosition、labelling spot.correct、
+// noteTaking field.accept／answer_text 全部只可以留喺 server／題庫，
+// 【唔可以】入學生 payload。俾學生前必須經 toPublicOrdering／
+// toPublicLabelling／toPublicNoteTaking 以 allowlist 重建剔除，
+// ordering items 同 labelling options 另洗牌，次序唔洩漏答案。
+// 誠實申報：note_taking 嘅 sourceText 係書面材料，唔係聆聽錄音，
+// 介面同列印都要標明；labelling 示意圖係原創結構化形狀，唔抄考評局圖。
+
+/** 排序一項。correctPosition（1 起計）係答案鍵。 */
+export interface OrderingItem {
+  key: string
+  text: string
+  /** ⚠️ 答案鍵：正確次序位置（1 = 最先）。唔可以入學生 payload。 */
+  correctPosition?: number
+  marks?: number
+}
+
+export interface OrderingSpec {
+  title?: string
+  /** 排序準則（例如「由最早到最遲」）；唔可以寫埋答案次序。 */
+  instruction?: string
+  items: OrderingItem[]
+}
+
+/** 標籤示意圖形狀（原創結構化描述，前端 SVG 繪製；座標 0–100 × 0–72）。 */
+export interface LabellingShape {
+  kind: 'rect' | 'circle' | 'line'
+  x: number
+  y: number
+  /** rect 闊高／circle 半徑用 r。 */
+  w?: number
+  h?: number
+  r?: number
+  /** line 終點。 */
+  x2?: number
+  y2?: number
+  dashed?: boolean
+}
+
+/** 標籤一個標示位。correct（選項 key）係答案鍵；hint 只講位置唔講答案。 */
+export interface LabellingSpot {
+  key: string
+  /** 位置提示（例如「左上方開口」），俾學生對位；唔可以寫答案名稱。 */
+  hint: string
+  x: number
+  y: number
+  /** ⚠️ 答案鍵：正確標籤選項 key。唔可以入學生 payload。 */
+  correct?: string
+  marks?: number
+}
+
+export interface LabellingSpec {
+  title?: string
+  /** 示意圖無障礙說明（必填，唔可以逐位寫答案）。 */
+  alt: string
+  shapes: LabellingShape[]
+  spots: LabellingSpot[]
+  /** 標籤選項，可多於標示位（干擾項）；學生版次序由 server 洗牌。 */
+  options: { key: string; text: string }[]
+}
+
+/** 筆記一欄。accept／answer_text 係答案鍵；唔中 accept 交自評唔判錯。 */
+export interface NoteTakingField {
+  key: string
+  label: string
+  /** ⚠️ 答案鍵：可接受寫法（正規化後逐一比）。唔可以入學生 payload。 */
+  accept?: string[]
+  /** ⚠️ 答案鍵：參考筆記（列印答案卷顯示）。 */
+  answer_text?: string
+  marks?: number
+  hint?: string
+}
+
+export interface NoteTakingSpec {
+  title?: string
+  /** 書面材料原文（學生可見；唔係聆聽錄音，唔可以扮聆聽練習）。 */
+  sourceText: string
+  fields: NoteTakingField[]
+}
+
 
 // ── 繪圖／材料／程式碼／五線譜（data.format 子格式，2026-12-12 全筆試格式）──
 // 沿表格／互動題模式：唔加新 type，Text/Long 以 format 標示，規格放
@@ -404,6 +489,15 @@ export interface TextQuestion {
   clozeEn?: ClozeSpec
   trueFalse?: TrueFalseSpec
   trueFalseEn?: TrueFalseSpec
+  /** 排序／標籤／筆記子格式規格（format 為 'ordering'／'labelling'／
+   *  'note_taking' 時載有；答案鍵俾學生前必須經 interactiveGrading.ts
+   *  嘅 toPublic* 剔除，唔可以原樣入學生 payload）。 */
+  ordering?: OrderingSpec
+  orderingEn?: OrderingSpec
+  labelling?: LabellingSpec
+  labellingEn?: LabellingSpec
+  noteTaking?: NoteTakingSpec
+  noteTakingEn?: NoteTakingSpec
   /** 繪圖／材料／程式碼／五線譜子格式規格（format 為 'drawing'／
    *  'stimulus'／'code'／'staff_notation' 時載有；答案鍵俾學生前必須經
    *  writtenFormatsGrading.ts 嘅 toPublic* 剔除，唔可以原樣入學生 payload）。 */
@@ -468,6 +562,15 @@ export interface LongQuestion {
   clozeEn?: ClozeSpec
   trueFalse?: TrueFalseSpec
   trueFalseEn?: TrueFalseSpec
+  /** 排序／標籤／筆記子格式規格（format 為 'ordering'／'labelling'／
+   *  'note_taking' 時載有；答案鍵俾學生前必須經 interactiveGrading.ts
+   *  嘅 toPublic* 剔除，唔可以原樣入學生 payload）。 */
+  ordering?: OrderingSpec
+  orderingEn?: OrderingSpec
+  labelling?: LabellingSpec
+  labellingEn?: LabellingSpec
+  noteTaking?: NoteTakingSpec
+  noteTakingEn?: NoteTakingSpec
   /** 繪圖／材料／程式碼／五線譜子格式規格（format 為 'drawing'／
    *  'stimulus'／'code'／'staff_notation' 時載有；答案鍵俾學生前必須經
    *  writtenFormatsGrading.ts 嘅 toPublic* 剔除，唔可以原樣入學生 payload）。 */

@@ -21,7 +21,10 @@ import PrintTable from '@/components/PrintTable'
 import { isRenderableTable } from '@/components/TableQuestionInput'
 import PrintInteractive, {
   isRenderableCloze,
+  isRenderableLabelling,
   isRenderableMatching,
+  isRenderableNoteTaking,
+  isRenderableOrdering,
   isRenderableTrueFalse,
 } from '@/components/PrintInteractive'
 import PrintWrittenFormat, {
@@ -34,7 +37,10 @@ import type {
   ClozeSpec,
   CodeSpec,
   DrawingSpec,
+  LabellingSpec,
   MatchingSpec,
+  NoteTakingSpec,
+  OrderingSpec,
   StaffNotationSpec,
   StimulusSpec,
   TrueFalseSpec,
@@ -1170,10 +1176,24 @@ export default function PaperWarriorClient() {
                         (q.format === 'cloze' &&
                           isRenderableCloze(pen && q.clozeEn ? q.clozeEn : q.cloze)) ||
                         (q.format === 'true_false' &&
-                          isRenderableTrueFalse(pen && q.trueFalseEn ? q.trueFalseEn : q.trueFalse)) ? (
+                          isRenderableTrueFalse(pen && q.trueFalseEn ? q.trueFalseEn : q.trueFalse)) ||
+                        (q.format === 'ordering' &&
+                          isRenderableOrdering(pen && q.orderingEn ? q.orderingEn : q.ordering)) ||
+                        (q.format === 'labelling' &&
+                          isRenderableLabelling(pen && q.labellingEn ? q.labellingEn : q.labelling)) ||
+                        (q.format === 'note_taking' &&
+                          isRenderableNoteTaking(pen && q.noteTakingEn ? q.noteTakingEn : q.noteTaking)) ? (
                         <div className="mt-3">
                           <PrintInteractive
-                            format={q.format as 'matching' | 'cloze' | 'true_false'}
+                            format={
+                              q.format as
+                                | 'matching'
+                                | 'cloze'
+                                | 'true_false'
+                                | 'ordering'
+                                | 'labelling'
+                                | 'note_taking'
+                            }
                             matching={(pen && q.matchingEn ? q.matchingEn : q.matching) as MatchingSpec | undefined}
                             cloze={(pen && q.clozeEn ? q.clozeEn : q.cloze) as ClozeSpec | undefined}
                             trueFalse={
@@ -1181,6 +1201,9 @@ export default function PaperWarriorClient() {
                                 | TrueFalseSpec
                                 | undefined
                             }
+                            ordering={(pen && q.orderingEn ? q.orderingEn : q.ordering) as OrderingSpec | undefined}
+                            labelling={(pen && q.labellingEn ? q.labellingEn : q.labelling) as LabellingSpec | undefined}
+                            noteTaking={(pen && q.noteTakingEn ? q.noteTakingEn : q.noteTaking) as NoteTakingSpec | undefined}
                             mode="blank"
                             en={pen}
                           />
@@ -1347,10 +1370,26 @@ export default function PaperWarriorClient() {
                           (q.format === 'true_false' &&
                             isRenderableTrueFalse(
                               pen && q.trueFalseEn ? q.trueFalseEn : q.trueFalse,
+                            )) ||
+                          (q.format === 'ordering' &&
+                            isRenderableOrdering(pen && q.orderingEn ? q.orderingEn : q.ordering)) ||
+                          (q.format === 'labelling' &&
+                            isRenderableLabelling(pen && q.labellingEn ? q.labellingEn : q.labelling)) ||
+                          (q.format === 'note_taking' &&
+                            isRenderableNoteTaking(
+                              pen && q.noteTakingEn ? q.noteTakingEn : q.noteTaking,
                             ))) && (
                           <div className="mt-2">
                             <PrintInteractive
-                              format={q.format as 'matching' | 'cloze' | 'true_false'}
+                              format={
+                                q.format as
+                                  | 'matching'
+                                  | 'cloze'
+                                  | 'true_false'
+                                  | 'ordering'
+                                  | 'labelling'
+                                  | 'note_taking'
+                              }
                               matching={
                                 (pen && q.matchingEn ? q.matchingEn : q.matching) as
                                   | MatchingSpec
@@ -1364,6 +1403,9 @@ export default function PaperWarriorClient() {
                                   | TrueFalseSpec
                                   | undefined
                               }
+                              ordering={(pen && q.orderingEn ? q.orderingEn : q.ordering) as OrderingSpec | undefined}
+                              labelling={(pen && q.labellingEn ? q.labellingEn : q.labelling) as LabellingSpec | undefined}
+                              noteTaking={(pen && q.noteTakingEn ? q.noteTakingEn : q.noteTaking) as NoteTakingSpec | undefined}
                               mode="answer"
                               en={pen}
                             />

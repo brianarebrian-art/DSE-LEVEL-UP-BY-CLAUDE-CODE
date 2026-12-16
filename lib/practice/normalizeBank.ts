@@ -28,8 +28,11 @@ DrawingSpec,
 StaffNotationSpec,
 StimulusSpec,
 LongQuestion,
+LabellingSpec,
 MatchingSpec,
 MCQuestion,
+NoteTakingSpec,
+OrderingSpec,
 OptionNote,
 TableSpec,
 TextQuestion,
@@ -231,6 +234,9 @@ tableEn?: TableSpec
 matchingEn?: MatchingSpec
 clozeEn?: ClozeSpec
 trueFalseEn?: TrueFalseSpec
+orderingEn?: OrderingSpec
+labellingEn?: LabellingSpec
+noteTakingEn?: NoteTakingSpec
 drawingEn?: DrawingSpec
 stimulusEn?: StimulusSpec
 codeEn?: CodeSpec
@@ -289,6 +295,19 @@ const trueFalse = (d.format === 'true_false' && d.trueFalse && typeof d.trueFals
 ? (d.trueFalse as TrueFalseSpec)
 : undefined)
 const trueFalseEn = (d.trueFalseEn && typeof d.trueFalseEn === 'object'? (d.trueFalseEn as TrueFalseSpec): undefined)
+// 排序／標籤／筆記子格式：同上 allowlist，答案鍵留 server，學生版經 toPublic* 剔除。
+const ordering = (d.format === 'ordering' && d.ordering && typeof d.ordering === 'object'
+? (d.ordering as OrderingSpec)
+: undefined)
+const orderingEn = (d.orderingEn && typeof d.orderingEn === 'object'? (d.orderingEn as OrderingSpec): undefined)
+const labelling = (d.format === 'labelling' && d.labelling && typeof d.labelling === 'object'
+? (d.labelling as LabellingSpec)
+: undefined)
+const labellingEn = (d.labellingEn && typeof d.labellingEn === 'object'? (d.labellingEn as LabellingSpec): undefined)
+const noteTaking = (d.format === 'note_taking' && d.noteTaking && typeof d.noteTaking === 'object'
+? (d.noteTaking as NoteTakingSpec)
+: undefined)
+const noteTakingEn = (d.noteTakingEn && typeof d.noteTakingEn === 'object'? (d.noteTakingEn as NoteTakingSpec): undefined)
 // 繪圖／材料／程式碼／五線譜子格式：只喺 format 對應時先抄入池
 // （allowlist），答案鍵留喺 server 物件，學生 payload 經 toPublic* 剔除。
 const drawing = (d.format === 'drawing' && d.drawing && typeof d.drawing === 'object'
@@ -356,7 +375,7 @@ expected_seconds: num(d.expected_seconds),
 question = q
 } else {
 const ref = referenceAnswer?? markingScheme?? (explanation || undefined)
-if (!ref &&!table &&!matching &&!cloze &&!trueFalse &&!drawing &&!stimulus &&!code &&!staffNotation) return null
+if (!ref &&!table &&!matching &&!cloze &&!trueFalse &&!ordering &&!labelling &&!noteTaking &&!drawing &&!stimulus &&!code &&!staffNotation) return null
 const writtenShared = {
 ...shared,
 referenceAnswer: ref?? '',
@@ -370,6 +389,12 @@ cloze,
 clozeEn,
 trueFalse,
 trueFalseEn,
+ordering,
+orderingEn,
+labelling,
+labellingEn,
+noteTaking,
+noteTakingEn,
 drawing,
 drawingEn,
 stimulus,
@@ -415,6 +440,9 @@ tableEn: table,
 matchingEn: matching,
 clozeEn: cloze,
 trueFalseEn: trueFalse,
+orderingEn: ordering,
+labellingEn: labelling,
+noteTakingEn: noteTaking,
 drawingEn: drawing,
 stimulusEn: stimulus,
 codeEn: code,
@@ -442,7 +470,15 @@ const MISSING_FIGURE_REF =
 
 export function hasMissingFigureReference(q: AnyQuestion): boolean {
   const hasRenderableMaterial =
-    q.type !== 'mc' && Boolean(q.stimulus || q.stimulusEn)
+    q.type !== 'mc' &&
+    Boolean(
+      q.stimulus ||
+        q.stimulusEn ||
+        q.labelling ||
+        q.labellingEn ||
+        q.drawing ||
+        q.drawingEn,
+    )
   if (hasRenderableMaterial) return false
   return MISSING_FIGURE_REF.test(q.content) || MISSING_FIGURE_REF.test(q.contentEn ?? '')
 }
@@ -485,6 +521,9 @@ q.tableEn??= f.tableEn
 q.matchingEn??= f.matchingEn
 q.clozeEn??= f.clozeEn
 q.trueFalseEn??= f.trueFalseEn
+q.orderingEn??= f.orderingEn
+q.labellingEn??= f.labellingEn
+q.noteTakingEn??= f.noteTakingEn
 q.drawingEn??= f.drawingEn
 q.stimulusEn??= f.stimulusEn
 q.codeEn??= f.codeEn
@@ -513,6 +552,9 @@ q.tableEn??= f.tableEn
 q.matchingEn??= f.matchingEn
 q.clozeEn??= f.clozeEn
 q.trueFalseEn??= f.trueFalseEn
+q.orderingEn??= f.orderingEn
+q.labellingEn??= f.labellingEn
+q.noteTakingEn??= f.noteTakingEn
 q.drawingEn??= f.drawingEn
 q.stimulusEn??= f.stimulusEn
 q.codeEn??= f.codeEn

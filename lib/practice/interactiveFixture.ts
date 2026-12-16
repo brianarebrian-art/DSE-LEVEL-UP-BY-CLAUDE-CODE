@@ -146,3 +146,72 @@ answer_text: 'Sound cannot travel through a vacuum; it needs a medium.',
 },
 ],
 }
+
+// ── 排序／標籤／筆記示範（原創內容，2026-12-16）────────────────────────
+// 同上：只做格式樣本同 tests，正式題目入庫形狀跟呢度。
+import type {
+  LabellingSpec,
+  NoteTakingSpec,
+  OrderingSpec,
+} from '../../data/questions/types.ts'
+
+export const ORDERING_FIXTURE_ZH: OrderingSpec = {
+  title: '示範：將滴定步驟排序',
+  instruction: '由最先做到最後做',
+  items: [
+    { key: 'read', text: '讀取滴定管最後讀數', correctPosition: 4, marks: 1 },
+    { key: 'rinse', text: '用待測溶液沖洗移液管', correctPosition: 1, marks: 1 },
+    { key: 'titrate', text: '逐滴加入溶液直至指示劑變色', correctPosition: 3, marks: 1 },
+    { key: 'pipette', text: '移取固定體積溶液入錐形瓶', correctPosition: 2, marks: 1 },
+  ],
+}
+
+export const LABELLING_FIXTURE_ZH: LabellingSpec = {
+  title: '示範：標示蒸餾裝置',
+  alt: '蒸餾裝置示意圖：左邊燒瓶加熱，蒸氣經斜管去右邊收集瓶。',
+  shapes: [
+    { kind: 'circle', x: 22, y: 48, r: 13 },
+    { kind: 'line', x: 30, y: 38, x2: 68, y2: 30 },
+    { kind: 'rect', x: 66, y: 34, w: 16, h: 26 },
+  ],
+  spots: [
+    { key: 'flask', hint: '左邊圓形容器', x: 22, y: 48, correct: 'round_flask', marks: 1 },
+    { key: 'condenser', hint: '中間斜管', x: 50, y: 33, correct: 'condenser', marks: 1 },
+    { key: 'receiver', hint: '右邊收集容器', x: 74, y: 47, correct: 'conical_flask', marks: 1 },
+  ],
+  options: [
+    { key: 'condenser', text: '冷凝器' },
+    { key: 'burette', text: '滴定管' },
+    { key: 'round_flask', text: '圓底燒瓶' },
+    { key: 'conical_flask', text: '錐形瓶' },
+  ],
+}
+
+export const NOTE_TAKING_FIXTURE_ZH: NoteTakingSpec = {
+  title: '示範：閱讀材料，寫低要點',
+  sourceText:
+    '社區圖書館下月起逢星期六延長開放至晚上九時。新安排先試行三個月，館方會按使用人數決定是否長期實施。',
+  fields: [
+    {
+      key: 'day',
+      label: '延長開放的日子',
+      accept: ['星期六', '週六'],
+      answer_text: '星期六',
+      marks: 1,
+    },
+    {
+      key: 'until',
+      label: '延長至甚麼時間',
+      accept: ['晚上九時', '九時', '21:00'],
+      answer_text: '晚上九時',
+      marks: 1,
+    },
+    {
+      key: 'trial',
+      label: '試行期多久',
+      accept: ['三個月', '3個月'],
+      answer_text: '三個月',
+      marks: 1,
+    },
+  ],
+}

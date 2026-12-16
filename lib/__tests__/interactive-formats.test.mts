@@ -159,3 +159,82 @@ describe('fixture 中英結構一致', () => {
     )
   })
 })
+
+// ── 排序／標籤／筆記（2026-12-16 補齊）──────────────────────────────────
+import {
+  gradeLabelling,
+  gradeNoteTaking,
+  gradeOrdering,
+  toPublicLabelling,
+  toPublicNoteTaking,
+  toPublicOrdering,
+} from '../practice/interactiveGrading.ts'
+import {
+  LABELLING_FIXTURE_ZH,
+  NOTE_TAKING_FIXTURE_ZH,
+  ORDERING_FIXTURE_ZH,
+} from '../practice/interactiveFixture.ts'
+
+describe('gradeOrdering', () => {
+  it('逐項位置判分：全對滿分，重複位置只有真身得分', () => {
+    const all = gradeOrdering(ORDERING_FIXTURE_ZH, {
+      rinse: '1',
+      pipette: '2',
+      titrate: '3',
+      read: '4',
+    })
+    assert.equal(all.awardedMarks, 4)
+    const dup = gradeOrdering(ORDERING_FIXTURE_ZH, { rinse: '1', pipette: '1' })
+    assert.equal(dup.awardedMarks, 1)
+    assert.equal(dup.items.find((i) => i.key === 'titrate')?.status, 'blank')
+  })
+  it('toPublicOrdering 剔除 correctPosition', () => {
+    const pub = toPublicOrdering(ORDERING_FIXTURE_ZH, () => 0.5)
+    assert.ok(!JSON.stringify(pub).includes('correctPosition'))
+    assert.equal(pub.items.length, 4)
+  })
+})
+
+describe('gradeLabelling', () => {
+  it('逐位判分，干擾項揀錯 0 分', () => {
+    const grade = gradeLabelling(LABELLING_FIXTURE_ZH, {
+      flask: 'round_flask',
+      condenser: 'burette',
+    })
+    assert.equal(grade.awardedMarks, 1)
+    assert.equal(grade.totalMarks, 3)
+    assert.deepEqual(
+      grade.items.map((i) => i.status),
+      ['correct', 'wrong', 'blank'],
+    )
+  })
+  it('toPublicLabelling 剔除 correct、保留形狀同提示', () => {
+    const pub = toPublicLabelling(LABELLING_FIXTURE_ZH, () => 0.5)
+    assert.ok(!JSON.stringify(pub).includes('"correct"'))
+    assert.equal(pub.shapes.length, 3)
+    assert.equal(pub.options.length, 4)
+  })
+})
+
+describe('gradeNoteTaking', () => {
+  it('要點包含即中，唔中交自評唔判錯，空白 blank', () => {
+    const grade = gradeNoteTaking(NOTE_TAKING_FIXTURE_ZH, {
+      day: '逢星期六',
+      until: '夜晚好晏',
+    })
+    assert.deepEqual(
+      grade.items.map((i) => i.status),
+      ['correct', 'self', 'blank'],
+    )
+    assert.equal(grade.awardedMarks, 1)
+    assert.equal(grade.selfMarkMarks, 1)
+    assert.equal(grade.totalMarks, 3)
+  })
+  it('toPublicNoteTaking 剔除 accept／answer_text、保留材料', () => {
+    const pub = toPublicNoteTaking(NOTE_TAKING_FIXTURE_ZH)
+    const json = JSON.stringify(pub)
+    assert.ok(!json.includes('accept'))
+    assert.ok(!json.includes('answer_text'))
+    assert.ok(pub.sourceText.includes('圖書館'))
+  })
+})

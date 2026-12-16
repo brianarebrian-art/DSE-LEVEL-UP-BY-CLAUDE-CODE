@@ -8,22 +8,36 @@
 // 唔用大紅交叉／emoji）。
 
 import { Check, Minus, Circle, Lightbulb } from 'lucide-react'
-import type { ClozeSpec, MatchingSpec, TrueFalseSpec } from '@/data/questions/types'
+import type {
+  ClozeSpec,
+  LabellingSpec,
+  MatchingSpec,
+  NoteTakingSpec,
+  OrderingSpec,
+  TrueFalseSpec,
+} from '@/data/questions/types'
+import { LabellingDiagram } from '@/components/PrintInteractive'
 import type { InteractiveGrade, InteractiveInputs } from '@/lib/practice/interactiveGrading'
 
 export {
   isRenderableCloze,
+  isRenderableLabelling,
   isRenderableMatching,
+  isRenderableNoteTaking,
+  isRenderableOrdering,
   isRenderableTrueFalse,
 } from '@/components/PrintInteractive'
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 export interface InteractiveQuestionInputProps {
-  format: 'matching' | 'cloze' | 'true_false'
+  format: 'matching' | 'cloze' | 'true_false' | 'ordering' | 'labelling' | 'note_taking'
   matching?: MatchingSpec
   cloze?: ClozeSpec
   trueFalse?: TrueFalseSpec
+  ordering?: OrderingSpec
+  labelling?: LabellingSpec
+  noteTaking?: NoteTakingSpec
   en?: boolean
   values: InteractiveInputs
   onChange: (key: string, value: string) => void
@@ -81,6 +95,9 @@ export default function InteractiveQuestionInput({
   matching,
   cloze,
   trueFalse,
+  ordering,
+  labelling,
+  noteTaking,
   en,
   values,
   onChange,
@@ -239,6 +256,142 @@ export default function InteractiveQuestionInput({
                     />
                   </div>
                 )}
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    )
+  }
+
+  if (format === 'ordering' && ordering) {
+    const positions = ordering.items.map((_, i) => i + 1)
+    const chosen = ordering.items.map((item) => values[item.key]).filter(Boolean)
+    const hasDuplicate = new Set(chosen).size !== chosen.length
+    return (
+      <div className="w-full min-w-0">
+        <ResultSummary result={result} en={en} />
+        {ordering.title && <p className="mb-1 text-sm font-medium text-ink">{ordering.title}</p>}
+        {ordering.instruction && (
+          <p className="mb-2 text-sm text-ink-muted">{ordering.instruction}</p>
+        )}
+        <ol className="space-y-3">
+          {ordering.items.map((item, i) => {
+            const grade = gradeOf(item.key)
+            return (
+              <li key={item.key} className="min-w-0">
+                <label
+                  htmlFor={`ordering-${item.key}`}
+                  className="mb-1 flex items-baseline gap-2 text-sm text-ink"
+                >
+                  <span className="font-bold">{LETTERS[i]}.</span>
+                  <span className="min-w-0 flex-1 break-words">{item.text}</span>
+                  <StatusBadge status={grade?.status} en={en} />
+                </label>
+                <select
+                  id={`ordering-${item.key}`}
+                  value={values[item.key] ?? ''}
+                  disabled={disabled}
+                  onChange={(e) => onChange(item.key, e.target.value)}
+                  className="min-h-11 w-full min-w-0 touch-manipulation rounded-xl border border-line-strong bg-surface-sunken px-3 py-2.5 text-sm text-ink-soft outline-none focus:border-accent disabled:opacity-60"
+                >
+                  <option value="">{en ? 'Choose its position…' : '揀佢嘅次序…'}</option>
+                  {positions.map((pos) => (
+                    <option key={pos} value={String(pos)}>
+                      {en ? `Position ${pos}` : `第 ${pos} 位`}
+                    </option>
+                  ))}
+                </select>
+              </li>
+            )
+          })}
+        </ol>
+        {hasDuplicate && !disabled && (
+          <p role="status" className="mt-2 text-xs text-gold">
+            {en
+              ? 'Two items share the same position — each position can be used once.'
+              : '有兩項揀咗同一位置，每個位置只可以用一次。'}
+          </p>
+        )}
+      </div>
+    )
+  }
+
+  if (format === 'labelling' && labelling) {
+    return (
+      <div className="w-full min-w-0">
+        <ResultSummary result={result} en={en} />
+        {labelling.title && <p className="mb-2 text-sm font-medium text-ink">{labelling.title}</p>}
+        <LabellingDiagram spec={labelling} en={en} />
+        <ol className="mt-3 space-y-3">
+          {labelling.spots.map((spot, i) => {
+            const grade = gradeOf(spot.key)
+            return (
+              <li key={spot.key} className="min-w-0">
+                <label
+                  htmlFor={`labelling-${spot.key}`}
+                  className="mb-1 flex items-baseline gap-2 text-sm text-ink"
+                >
+                  <span className="font-bold">{i + 1}.</span>
+                  <span className="min-w-0 flex-1 break-words">{spot.hint}</span>
+                  <StatusBadge status={grade?.status} en={en} />
+                </label>
+                <select
+                  id={`labelling-${spot.key}`}
+                  value={values[spot.key] ?? ''}
+                  disabled={disabled}
+                  onChange={(e) => onChange(spot.key, e.target.value)}
+                  className="min-h-11 w-full min-w-0 touch-manipulation rounded-xl border border-line-strong bg-surface-sunken px-3 py-2.5 text-sm text-ink-soft outline-none focus:border-accent disabled:opacity-60"
+                >
+                  <option value="">{en ? 'Choose a label…' : '揀標籤…'}</option>
+                  {labelling.options.map((option, oi) => (
+                    <option key={option.key} value={option.key}>
+                      {LETTERS[oi]}. {option.text}
+                    </option>
+                  ))}
+                </select>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    )
+  }
+
+  if (format === 'note_taking' && noteTaking) {
+    return (
+      <div className="w-full min-w-0">
+        <ResultSummary result={result} en={en} />
+        {noteTaking.title && <p className="mb-2 text-sm font-medium text-ink">{noteTaking.title}</p>}
+        <p className="mb-1 text-xs text-ink-muted">
+          {en ? 'Written source (not a listening recording)' : '書面材料（並非聆聽錄音）'}
+        </p>
+        <blockquote className="mb-3 whitespace-pre-line rounded-xl border border-line bg-surface-sunken px-3 py-2.5 text-sm leading-relaxed text-ink">
+          {noteTaking.sourceText}
+        </blockquote>
+        <ol className="space-y-3">
+          {noteTaking.fields.map((field, i) => {
+            const grade = gradeOf(field.key)
+            return (
+              <li key={field.key} className="min-w-0">
+                <label
+                  htmlFor={`note-${field.key}`}
+                  className="mb-1 flex items-baseline gap-2 text-sm text-ink"
+                >
+                  <span className="font-bold">{i + 1}.</span>
+                  <span className="min-w-0 flex-1 break-words">{field.label}</span>
+                  <StatusBadge status={grade?.status} en={en} />
+                </label>
+                <input
+                  id={`note-${field.key}`}
+                  type="text"
+                  value={values[field.key] ?? ''}
+                  disabled={disabled}
+                  onChange={(e) => onChange(field.key, e.target.value)}
+                  placeholder={field.hint ?? (en ? 'Write a short note…' : '寫低要點…')}
+                  autoComplete="off"
+                  className="min-h-11 w-full min-w-0 touch-manipulation rounded-xl border border-line-strong bg-surface-sunken px-3 py-2.5 text-sm text-ink-soft outline-none focus:border-accent disabled:opacity-60"
+                />
               </li>
             )
           })}
