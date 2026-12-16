@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-labelledby="t d">
+  <title id="t">串聯電路：電池、開關、燈泡、電流錶 / Series circuit: cell, switch, lamp, ammeter</title>
+  <desc id="d">Original diagram created for DSE LEVEL UP. Ink uses currentColor for light and dark themes.</desc>
+  <style>
+    .ink{stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .thin{stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+    .dash{stroke:currentColor;fill:none;stroke-width:1.4;stroke-dasharray:5 5;opacity:.6}
+    .fill-soft{fill:currentColor;opacity:.08}
+    .fill-mid{fill:currentColor;opacity:.18}
+    .teal{stroke:#0f766e;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .teal-fill{fill:#0f766e}
+    .amber{stroke:#d97706;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .amber-fill{fill:#d97706}
+    .red{stroke:#dc2626;fill:none;stroke-width:2.5;stroke-linecap:round}
+    text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:currentColor;font-size:15px}
+    .small{font-size:12px;opacity:.75}
+    .lbl{font-size:14px;font-weight:600}
+  </style>
+
+  <rect x="80" y="70" width="240" height="160" class="ink"/>
+  <rect x="68" y="128" width="24" height="44" fill="currentColor" opacity=".0"/>
+  <line x1="72" y1="118" x2="72" y2="182" class="ink"/><line x1="90" y1="134" x2="90" y2="166" stroke="currentColor" stroke-width="6"/>
+  <text x="42" y="112" class="lbl">+</text><text x="98" y="112" class="lbl">−</text>
+  <text x="52" y="210" class="small">cell 電池</text>
+  <line x1="168" y1="70" x2="196" y2="42" class="amber"/><circle cx="165" cy="70" r="4" class="amber-fill"/><circle cx="200" cy="70" r="4" class="amber-fill"/>
+  <text x="205" y="48" class="small">switch 開關</text>
+  <circle cx="320" cy="150" r="24" fill="currentColor" opacity=".06"/><circle cx="320" cy="150" r="24" class="teal"/>
+  <path d="M304 134 L336 166 M336 134 L304 166" class="teal"/>
+  <text x="292" y="205" class="small">lamp 燈泡</text>
+  <circle cx="200" cy="230" r="22" class="ink"/><text x="192" y="237" class="lbl">A</text>
+  <text x="232" y="260" class="small">ammeter 電流錶</text>
+  <path d="M120 70 h34" class="red"/><path d="M146 62 l12 8 -12 8" class="red"/>
+  <text x="112" y="56" class="lbl">I</text>
+</svg>

@@ -116,11 +116,18 @@ export function toPublicDrawing(spec: DrawingSpec): DrawingSpec {
   }
 }
 
+/** image src 只接受站內絕對路徑或 https；`//host` 係 protocol-relative 外站，唔算站內。 */
+export function isSafeStimulusImageSrc(src: unknown): src is string {
+  return (
+    typeof src === 'string' &&
+    !/[\s\\\u0000-\u001f\u007f]/.test(src) &&
+    ((src.startsWith('/') && !src.startsWith('//')) || src.startsWith('https://'))
+  )
+}
+
 function toPublicMaterial(material: StimulusMaterial): StimulusMaterial {
-  // image src 只接受站內路徑或 https，防 javascript:/data: 注入同追蹤像素。
   const safeSrc =
-    material.image &&
-    (material.image.src.startsWith('/') || material.image.src.startsWith('https://'))
+    material.image && isSafeStimulusImageSrc(material.image.src)
       ? material.image.src
       : undefined
   return {

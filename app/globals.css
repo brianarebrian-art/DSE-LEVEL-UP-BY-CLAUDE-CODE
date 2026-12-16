@@ -2697,3 +2697,28 @@ p, li { text-wrap: pretty; }
   background: var(--color-surface-sunken);
   padding: 20px; text-align: left;
 }
+
+/* P0 題目附圖（2026-12-17）：原創 SVG 經 <img> 載入墨線係黑色。
+   theme=auto 喺深色（cyber）主題反相，黑線變白、強調色以 hue-rotate 大致保留，
+   容器底色同步轉深；theme=light 同列印永遠淺底黑線。 */
+:root[data-theme='cyber'] .question-media:has(.question-media-img[data-theme-mode='auto']) > button {
+  background: #16211f;
+}
+:root[data-theme='cyber'] .question-media-img[data-theme-mode='auto'] {
+  filter: invert(1) hue-rotate(180deg);
+}
+@media print {
+  .question-media > button {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+  .question-media-img {
+    filter: none !important;
+    max-height: 110mm;
+  }
+  .question-media-dialog {
+    display: none !important;
+  }
+}
+
+.question-media-dialog::backdrop { background: rgb(0 0 0 / 0.85); }

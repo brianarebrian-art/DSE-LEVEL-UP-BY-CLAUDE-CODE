@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-labelledby="t d">
+  <title id="t">植物細胞構造 / Plant cell structure</title>
+  <desc id="d">Original diagram created for DSE LEVEL UP. Ink uses currentColor for light and dark themes.</desc>
+  <style>
+    .ink{stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .thin{stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+    .dash{stroke:currentColor;fill:none;stroke-width:1.4;stroke-dasharray:5 5;opacity:.6}
+    .fill-soft{fill:currentColor;opacity:.08}
+    .fill-mid{fill:currentColor;opacity:.18}
+    .teal{stroke:#0f766e;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .teal-fill{fill:#0f766e}
+    .amber{stroke:#d97706;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .amber-fill{fill:#d97706}
+    .red{stroke:#dc2626;fill:none;stroke-width:2.5;stroke-linecap:round}
+    text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:currentColor;font-size:15px}
+    .small{font-size:12px;opacity:.75}
+    .lbl{font-size:14px;font-weight:600}
+  </style>
+
+  <rect x="70" y="55" width="210" height="190" rx="34" class="ink"/>
+  <rect x="82" y="67" width="186" height="166" rx="26" class="teal"/>
+  <ellipse cx="175" cy="150" rx="58" ry="44" fill="#0f766e" opacity=".14"/><ellipse cx="175" cy="150" rx="58" ry="44" class="teal"/>
+  <circle cx="118" cy="105" r="24" class="amber-fill" opacity=".9"/><circle cx="118" cy="105" r="10" fill="#ffffff" opacity=".55"/>
+  <ellipse cx="228" cy="92" rx="20" ry="11" class="teal-fill" opacity=".8" transform="rotate(-25 228 92)"/>
+  <ellipse cx="102" cy="205" rx="20" ry="11" class="teal-fill" opacity=".8" transform="rotate(20 102 205)"/>
+  <ellipse cx="240" cy="208" rx="20" ry="11" class="teal-fill" opacity=".8" transform="rotate(-15 240 208)"/>
+  <path d="M280 70 L282 52" class="thin"/><text x="286" y="44" class="small">cell wall 細胞壁</text>
+  <path d="M262 112 L282 100" class="thin"/><text x="286" y="94" class="small">membrane 細胞膜</text>
+  <path d="M140 96 L282 140" class="thin"/><text x="286" y="134" class="small">nucleus 細胞核</text>
+  <path d="M230 92 L282 178" class="thin"/><text x="286" y="172" class="small">chloroplast 葉綠體</text>
+  <path d="M205 168 L282 216" class="thin"/><text x="286" y="210" class="small">vacuole 液泡</text>
+</svg>

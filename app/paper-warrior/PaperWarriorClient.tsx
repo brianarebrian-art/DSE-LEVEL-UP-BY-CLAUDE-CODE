@@ -9,6 +9,7 @@ import {
   isEnglishPaperSubject,
 } from '@/lib/localePreference'
 import MathText from '@/components/MathText'
+import QuestionMedia from '@/components/QuestionMedia'
 import { subjects } from '@/data/subjects'
 // Static metadata supplies names only; inventory comes from the live API.
 import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
@@ -1113,6 +1114,7 @@ export default function PaperWarriorClient() {
                       {ptr(`（${item.marks || 1} 分）`, `(${item.marks || 1} ${item.marks === 1 ? 'mark' : 'marks'})`)}
                     </span>
                   </div>
+                  <QuestionMedia image={item.image} en={pen} print />
                   <ul className="mt-2 space-y-1.5 pl-6">
                     {item.options.map((opt, oi) => (
                       <li key={oi} className="leading-relaxed">
@@ -1163,6 +1165,7 @@ export default function PaperWarriorClient() {
                           )}
                         </span>
                       </div>
+                      <QuestionMedia image={q.image} en={pen} print />
                       {q.format === 'table' && isRenderableTable(pen && q.tableEn ? q.tableEn : q.table) ? (
                         <div className="mt-3">
                           <PrintTable

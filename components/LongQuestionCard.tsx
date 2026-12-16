@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ChevronDown, Flag, Clock } from 'lucide-react'
 import MathText from '@/components/MathText'
+import QuestionMedia from '@/components/QuestionMedia'
 import ExplanationBody, { stripRedundantHeading } from '@/components/ExplanationBody'
 import { isGenericMarkingScale, isGenericWritingGuide } from '@/lib/genericWritingGuide'
 // 第 3 週 · 引擎五之三：分步提示（只俾方向，唔收學生嘅字，結構上做唔到自動評分）
@@ -174,6 +175,7 @@ export default function LongQuestionCard({
  <div className="text-sm sm:text-base text-ink leading-relaxed mb-4 whitespace-pre-line">
  <MathText>{practiceText(q.subject, q.content, q.contentEn, locale)}</MathText>
  </div>
+      <QuestionMedia image={q.image} en={en} />
 
       {isWrittenFormat && writtenFormat ? (
         <div className="mb-3">

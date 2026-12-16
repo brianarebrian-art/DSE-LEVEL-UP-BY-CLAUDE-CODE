@@ -53,6 +53,8 @@ import {
 } from './writtenFormatsGrading'
 import { evaluateTimingFlag, seededOptionOrder, type TimingFlag } from './antiCheat'
 import { safeFrameworkLabel } from './safeLabel'
+import { sanitizeQuestionImage } from './questionImage'
+import type { QuestionImage } from '@/data/questions/types'
 
 export type PublicMc = {
   id: string
@@ -70,6 +72,8 @@ export type PublicMc = {
   marks: number
   content: string
   contentEn?: string
+  /** 題目附圖（已過白名單；alt 唔載答案）。 */
+  image?: QuestionImage
   /** Already shuffled. Index 0 is not the stored correct option. */
   options: string[]
   optionsEn?: string[]
@@ -93,6 +97,8 @@ export type PublicWritten = {
   marks: number
   content: string
   contentEn?: string
+  /** 題目附圖（已過白名單；alt 唔載答案）。 */
+  image?: QuestionImage
   suggestedMinutes?: number
   /** 子格式（例如 'table'）。唔識嘅值前端 fallback 純文字自評。 */
   format?: string
@@ -194,6 +200,8 @@ export type PublicPaperMc = {
   marks: number
   content: string
   contentEn?: string
+  /** 題目附圖（已過白名單；alt 唔載答案）。 */
+  image?: QuestionImage
   options: string[]
   optionsEn: string[]
   answerIndex?: number
@@ -233,6 +241,7 @@ export function toPublicMc(q: MCQuestion, random: () => number = Math.random): P
     marks: q.marks,
     content: q.content,
     contentEn: q.contentEn,
+    image: sanitizeQuestionImage(q.image),
     options: order.map((i) => q.options[i]),
     optionsEn,
     optionIds: order,
@@ -266,6 +275,7 @@ export function toPublicMcSeeded(q: MCQuestion, studentSeed: string): PublicMc {
     marks: q.marks,
     content: q.content,
     contentEn: q.contentEn,
+    image: sanitizeQuestionImage(q.image),
     options: order.map((i) => q.options[i]),
     optionsEn,
     optionIds: order,
@@ -291,6 +301,7 @@ export function withheldWritten(q: PublicWritten): WrittenQuestion {
     marks: q.marks,
     content: q.content,
     contentEn: q.contentEn,
+    image: sanitizeQuestionImage(q.image),
     referenceAnswer: '',
     format: q.format,
     table: q.table,
@@ -333,6 +344,8 @@ export function toStem(q: {
   difficulty: string
   content: string
   contentEn?: string
+  /** 題目附圖（已過白名單；alt 唔載答案）。 */
+  image?: QuestionImage
 }) {
   return {
     id: q.id,
@@ -342,6 +355,7 @@ export function toStem(q: {
     difficulty: q.difficulty,
     content: q.content,
     contentEn: q.contentEn,
+    image: sanitizeQuestionImage(q.image),
   }
 }
 
@@ -364,6 +378,7 @@ export function toPublicWritten(q: WrittenQuestion): PublicWritten {
     marks: q.marks,
     content: q.content,
     contentEn: q.contentEn,
+    image: sanitizeQuestionImage(q.image),
     suggestedMinutes: q.type === 'long' ? q.suggestedMinutes : undefined,
     format: q.format,
     table: q.table ? toPublicTable(q.table) : undefined,
@@ -613,6 +628,7 @@ export function projectPaperMc(
     marks: item.question.marks,
     content: item.question.content,
     contentEn: item.question.contentEn,
+    image: sanitizeQuestionImage(item.question.image),
     options: item.options,
     optionsEn: item.optionsEn,
   }

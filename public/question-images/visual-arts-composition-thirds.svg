@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-labelledby="t d">
+  <title id="t">原創構圖：三分法與視覺焦點 / Original composition: rule of thirds and focal point</title>
+  <desc id="d">Original diagram created for DSE LEVEL UP. Ink uses currentColor for light and dark themes.</desc>
+  <style>
+    .ink{stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .thin{stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+    .dash{stroke:currentColor;fill:none;stroke-width:1.4;stroke-dasharray:5 5;opacity:.6}
+    .fill-soft{fill:currentColor;opacity:.08}
+    .fill-mid{fill:currentColor;opacity:.18}
+    .teal{stroke:#0f766e;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .teal-fill{fill:#0f766e}
+    .amber{stroke:#d97706;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .amber-fill{fill:#d97706}
+    .red{stroke:#dc2626;fill:none;stroke-width:2.5;stroke-linecap:round}
+    text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:currentColor;font-size:15px}
+    .small{font-size:12px;opacity:.75}
+    .lbl{font-size:14px;font-weight:600}
+  </style>
+
+  <rect x="45" y="35" width="310" height="230" class="ink"/>
+  <path d="M45 190 Q140 140 220 175 Q300 205 355 165 V265 H45 Z" fill="#0f766e" opacity=".18"/>
+  <path d="M45 190 Q140 140 220 175 Q300 205 355 165" class="teal"/>
+  <circle cx="252" cy="112" r="26" class="amber-fill" opacity=".9"/><circle cx="252" cy="112" r="38" class="amber" opacity=".45"/>
+  <path d="M120 265 Q175 225 235 150" class="amber"/>
+  <path d="M95 120 q14 -16 28 0 M125 105 q12 -14 24 0" class="thin"/>
+  <line x1="148" y1="35" x2="148" y2="265" class="dash"/><line x1="252" y1="35" x2="252" y2="265" class="dash"/>
+  <line x1="45" y1="112" x2="355" y2="112" class="dash"/><line x1="45" y1="188" x2="355" y2="188" class="dash"/>
+  <circle cx="252" cy="112" r="5" fill="#ffffff"/>
+  <text x="52" y="288" class="small">rule of thirds 三分法 · focal point 視覺焦點</text>
+</svg>

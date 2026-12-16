@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-labelledby="t d">
+  <title id="t">二次函數圖像與棒形圖 / Quadratic function graph and bar chart</title>
+  <desc id="d">Original diagram created for DSE LEVEL UP. Ink uses currentColor for light and dark themes.</desc>
+  <style>
+    .ink{stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .thin{stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+    .dash{stroke:currentColor;fill:none;stroke-width:1.4;stroke-dasharray:5 5;opacity:.6}
+    .fill-soft{fill:currentColor;opacity:.08}
+    .fill-mid{fill:currentColor;opacity:.18}
+    .teal{stroke:#0f766e;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .teal-fill{fill:#0f766e}
+    .amber{stroke:#d97706;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .amber-fill{fill:#d97706}
+    .red{stroke:#dc2626;fill:none;stroke-width:2.5;stroke-linecap:round}
+    text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:currentColor;font-size:15px}
+    .small{font-size:12px;opacity:.75}
+    .lbl{font-size:14px;font-weight:600}
+  </style>
+
+  <line x1="35" y1="250" x2="205" y2="250" class="ink"/><line x1="120" y1="35" x2="120" y2="265" class="ink"/>
+  <path d="M45 55 Q120 300 195 55" class="teal"/>
+  <circle cx="120" cy="205" r="5" class="amber-fill"/>
+  <line x1="120" y1="205" x2="120" y2="250" class="dash"/><line x1="35" y1="205" x2="120" y2="205" class="dash"/>
+  <text x="128" y="200" class="lbl">vertex 頂點</text><text x="188" y="268" class="lbl">x</text><text x="98" y="48" class="lbl">y</text>
+  <text x="52" y="292" class="small">y = a(x − h)² + k</text>
+  <line x1="240" y1="250" x2="385" y2="250" class="ink"/><line x1="240" y1="70" x2="240" y2="250" class="ink"/>
+  <rect x="255" y="190" width="22" height="60" class="fill-mid"/><rect x="285" y="160" width="22" height="90" class="teal-fill" opacity=".75"/>
+  <rect x="315" y="125" width="22" height="125" class="fill-mid"/><rect x="345" y="90" width="22" height="160" class="amber-fill" opacity=".85"/>
+  <text x="258" y="270" class="small">A</text><text x="288" y="270" class="small">B</text>
+  <text x="318" y="270" class="small">C</text><text x="348" y="270" class="small">D</text>
+  <text x="262" y="60" class="small">frequency 頻數</text>
+</svg>

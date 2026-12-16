@@ -22,6 +22,7 @@ import { playCorrectChime } from '@/lib/answerChime'
 // #83: 計數機貼士卡 — 解析底部折疊區（未經真機驗證嘅卡 production 唔 render）
 import CalcTipCard from '@/components/CalcTipCard'
 import QuestionProvenance from '@/components/QuestionProvenance'
+import QuestionMedia from '@/components/QuestionMedia'
 import BookmarkButton from '@/components/BookmarkButton'
 import StagedExplanation from '@/components/StagedExplanation'
 import OptionNotes from '@/components/OptionNotes'
@@ -121,6 +122,7 @@ function prepareQuestion(q: PublicMc): PreparedQuestion {
     year: q.year,
     content: q.content,
     contentEn: q.contentEn,
+    image: q.image,
     options: q.options,
     optionsEn: q.optionsEn,
     correctIndex: -1,
@@ -1236,6 +1238,7 @@ export default function PracticeSession({
             <MathText>{practiceText(subjectId, currentQ.content, currentQ.contentEn, locale)}</MathText>
 
  </p>
+          <QuestionMedia image={currentQ.image} en={locale === 'en'} />
 
           {answerState === null && (
             <div className="mb-5">

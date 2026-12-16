@@ -14,6 +14,7 @@ import type {
   StimulusSpec,
   StimulusSubQuestion,
 } from '@/data/questions/types'
+import { isSafeStimulusImageSrc } from '@/lib/practice/writtenFormatsGrading'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -119,10 +120,8 @@ export function isRenderableStimulus(spec: unknown): spec is StimulusSpec {
   }
   if (material.kind === 'image') {
     if (!isRecord(material.image) || typeof material.image.src !== 'string') return false
-    // 只接受站內路徑或 https（toPublicStimulus 已再過濾一次）。
-    if (!material.image.src.startsWith('/') && !material.image.src.startsWith('https://')) {
-      return false
-    }
+    // 只接受站內路徑或 https；//host 係外站（toPublicStimulus 已再過濾一次）。
+    if (!isSafeStimulusImageSrc(material.image.src)) return false
   }
   return validSubQuestions(spec.subQuestions)
 }
@@ -178,7 +177,7 @@ export function StimulusSvg({ material }: { material: StimulusMaterial }) {
       <img
         src={material.image.src}
         alt={material.alt}
-        className="w-full max-w-full h-auto rounded-lg"
+        className="mx-auto block h-auto max-h-[70vh] w-auto max-w-full rounded-lg bg-white object-contain print:max-h-[180mm]"
       />
     )
   }
@@ -212,7 +211,13 @@ export function StimulusSvg({ material }: { material: StimulusMaterial }) {
               ) : (
                 <circle cx={cx} cy={cy} r={6} fill="currentColor" />
               )}
-              <text x={cx + 10} y={cy + 4} fontSize={15} fill="currentColor">
+              <text
+                x={feature.x > 72 ? cx - 10 : cx + 10}
+                y={cy + 4}
+                fontSize={15}
+                fill="currentColor"
+                textAnchor={feature.x > 72 ? 'end' : 'start'}
+              >
                 {feature.label}
               </text>
             </g>
@@ -223,14 +228,18 @@ export function StimulusSvg({ material }: { material: StimulusMaterial }) {
   }
   const chart = material.chart
   if (!chart) return null
-  const max = Math.max(...chart.values, 1)
+  const max = Math.max(...chart.values, 0)
+  const min = Math.min(...chart.values, 0)
+  const range = max - min || 1
   const plotW = 540
+  const plotTop = 40
   const plotH = 260
-  const baseY = 320
+  const baseY = plotTop + plotH
+  const zeroY = baseY - ((0 - min) / range) * plotH
   const step = plotW / chart.labels.length
   const points = chart.values.map((value, i) => {
     const x = 70 + step * i + step / 2
-    const y = baseY - (value / max) * plotH
+    const y = baseY - ((value - min) / range) * plotH
     return { x, y, value, label: chart.labels[i] }
   })
   return (
@@ -240,8 +249,8 @@ export function StimulusSvg({ material }: { material: StimulusMaterial }) {
       aria-label={material.alt}
       className="w-full max-w-full h-auto"
     >
-      <line x1={60} y1={40} x2={60} y2={baseY} stroke="currentColor" strokeWidth={1.5} />
-      <line x1={60} y1={baseY} x2={620} y2={baseY} stroke="currentColor" strokeWidth={1.5} />
+      <line x1={60} y1={plotTop} x2={60} y2={baseY} stroke="currentColor" strokeWidth={1.5} />
+      <line x1={60} y1={zeroY} x2={620} y2={zeroY} stroke="currentColor" strokeWidth={1.5} />
       {chart.unit ? (
         <text x={60} y={28} fontSize={14} fill="currentColor">
           {chart.seriesLabel ? `${chart.seriesLabel}（${chart.unit}）` : chart.unit}
@@ -264,9 +273,9 @@ export function StimulusSvg({ material }: { material: StimulusMaterial }) {
           <rect
             key={pt.label}
             x={pt.x - step * 0.32}
-            y={pt.y}
+            y={Math.min(pt.y, zeroY)}
             width={step * 0.64}
-            height={baseY - pt.y}
+            height={Math.abs(zeroY - pt.y)}
             fill="currentColor"
             fillOpacity={0.55}
           />
@@ -274,7 +283,7 @@ export function StimulusSvg({ material }: { material: StimulusMaterial }) {
       )}
       {points.map((pt) => (
         <g key={`label-${pt.label}`}>
-          <text x={pt.x} y={pt.y - 8} fontSize={14} textAnchor="middle" fill="currentColor">
+          <text x={pt.x} y={pt.value < 0 ? pt.y + 18 : pt.y - 8} fontSize={14} textAnchor="middle" fill="currentColor">
             {pt.value}
           </text>
           <text x={pt.x} y={baseY + 22} fontSize={14} textAnchor="middle" fill="currentColor">

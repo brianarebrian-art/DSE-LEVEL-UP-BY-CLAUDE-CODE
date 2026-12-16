@@ -40,6 +40,7 @@ TrueFalseSpec,
 } from '@/data/questions/types'
 import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
 import { safeFrameworkLabel } from './safeLabel'
+import { sanitizeQuestionImage } from './questionImage'
 
 export interface RawBankRow {
 id: string
@@ -244,6 +245,7 @@ staffNotationEn?: StaffNotationSpec
 topicEn?: string
 frameworkEn?: string
 stepsEn?: string[]
+image?: import('@/data/questions/types').QuestionImage
 }
 }
 
@@ -275,7 +277,7 @@ const explanation = str(d.explanation)?? ''
 const referenceAnswer =
 str(d.referenceAnswer)?? str(d.reference_answer)?? str(d.answer)?? undefined
 const markingScheme =
-str(d.markingScheme)?? str(d.marking_criteria)?? str(d.marking_scheme)?? undefined
+str(d.markingScheme)?? str(d.markingCriteria)?? str(d.marking_criteria)?? str(d.marking_scheme)?? undefined
 const steps = strArray(d.steps)?? strArray(d.solutionSteps)?? strArray(d.required_steps)
 const table = (d.format === 'table' && d.table && typeof d.table === 'object'
 ? (d.table as TableSpec)
@@ -341,6 +343,7 @@ difficulty: difficultyOf(row, d),
 year: num(d.year)?? 2027,
 content,
 contentEn: str(d.contentEn),
+image: sanitizeQuestionImage(d.image),
 marks: num(d.marks)?? 1,
 }
 
@@ -409,7 +412,7 @@ const q: LongQuestion = {
 ...writtenShared,
 type: 'long',
 markingScheme,
-markingSchemeEn: str(d.markingSchemeEn),
+markingSchemeEn: str(d.markingSchemeEn)?? str(d.markingCriteriaEn),
 explanation: explanation || undefined,
 explanationEn: str(d.explanationEn),
 suggestedMinutes: num(d.suggestedMinutes)?? num(d.timeMinutes),
@@ -420,7 +423,7 @@ const q: TextQuestion = {
 ...writtenShared,
 type: 'text',
 markingScheme,
-markingSchemeEn: str(d.markingSchemeEn),
+markingSchemeEn: str(d.markingSchemeEn)?? str(d.markingCriteriaEn),
 explanation,
 explanationEn: str(d.explanationEn),
 }
@@ -452,6 +455,7 @@ staffNotationEn: staffNotation,
 topicEn: topicEn?? topicZh,
 frameworkEn: frameworkEn?? frameworkZh,
 stepsEn: steps,
+image: sanitizeQuestionImage(d.image),
 },
 }
 }
@@ -471,6 +475,7 @@ const MISSING_FIGURE_REF =
   /(下圖|右圖|左圖|上圖|附圖|見圖|如圖|(?<!意)圖中|圖[0-9一二三四五六七八九十])|\b(figure|diagram|graph|photograph|image)\s+(below|above)\b|shown in the (figure|diagram|graph|image)|in the (figure|diagram|graph) below|the (figure|diagram|graph) shows/i
 
 export function hasMissingFigureReference(q: AnyQuestion): boolean {
+  if (q.image) return false
   const hasRenderableMaterial =
     q.type !== 'mc' &&
     Boolean(
@@ -506,6 +511,7 @@ if (zh && en) {
 const q = zh.question
 const f = en.enFields
 q.contentEn??= f.contentEn
+q.image??= f.image
 q.topicEn??= f.topicEn
 q.frameworkEn??= f.frameworkEn
 if (q.type === 'mc') {
@@ -540,6 +546,7 @@ out.push(zh.question)
 const q = en.question
 const f = en.enFields
 q.contentEn??= f.contentEn
+q.image??= f.image
 q.topicEn??= f.topicEn
 q.frameworkEn??= f.frameworkEn
 if (q.type === 'mc') {

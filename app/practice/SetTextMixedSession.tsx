@@ -7,6 +7,7 @@ import MathText from '@/components/MathText'
 import TextQuestionCard from '@/components/TextQuestionCard'
 import LongQuestionCard from '@/components/LongQuestionCard'
 import QuestionProvenance from '@/components/QuestionProvenance'
+import QuestionMedia from '@/components/QuestionMedia'
 import { EnoughTodayButton } from '@/components/PracticeSupport'
 import { A11yButton } from '@/components/A11yPanel'
 import { useLocale } from '@/lib/i18n'
@@ -248,6 +249,7 @@ export default function SetTextMixedSession({
             <div className="mb-4 text-base leading-relaxed text-ink">
               <MathText>{current.q.content}</MathText>
             </div>
+            <QuestionMedia image={current.q.image} en={en} />
             <div className="grid gap-2" role="group" aria-label={tr('選項', 'Options')}>
               {current.q.options.map((option, i) => {
                 const isPicked = picked === option

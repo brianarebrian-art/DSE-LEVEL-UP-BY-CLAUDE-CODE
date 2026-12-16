@@ -50,3 +50,22 @@ test('無指圖字眼照出', () => {
   const rows = [mcRow('q_plain', '解方程 x² − 4x + 3 = 0。')]
   assert.equal(normalizeBankRows(rows, 'math').length, 1)
 })
+
+test('markingCriteria（體育等新批次欄名）正規化做 markingScheme，中英配對保留', () => {
+  const rows = [
+    {
+      id: 'pe_long_1', subject: 'physical_education', topic: 'human_body', type: 'long', difficulty: 'hard',
+      data: { content: '題目', referenceAnswer: '參考答案', markingCriteria: '評分準則', language: 'zh' },
+    },
+    {
+      id: 'pe_long_1_en', subject: 'physical_education', topic: 'human_body', type: 'long', difficulty: 'hard',
+      data: { content: 'Question', referenceAnswer: 'Model answer', markingCriteria: 'Marking criteria', language: 'en', pair_id: 'pe_long_1' },
+    },
+  ]
+  const q = normalizeBankRows(rows, 'pe')[0]
+  assert.equal(q.type, 'long')
+  if (q.type === 'long') {
+    assert.equal(q.markingScheme, '評分準則')
+    assert.equal(q.markingSchemeEn, 'Marking criteria')
+  }
+})

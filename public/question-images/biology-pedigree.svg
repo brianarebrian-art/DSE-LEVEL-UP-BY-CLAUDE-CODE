@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-labelledby="t d">
+  <title id="t">家族譜系圖（隱性遺傳示範） / Pedigree chart (recessive inheritance example)</title>
+  <desc id="d">Original diagram created for DSE LEVEL UP. Ink uses currentColor for light and dark themes.</desc>
+  <style>
+    .ink{stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .thin{stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+    .dash{stroke:currentColor;fill:none;stroke-width:1.4;stroke-dasharray:5 5;opacity:.6}
+    .fill-soft{fill:currentColor;opacity:.08}
+    .fill-mid{fill:currentColor;opacity:.18}
+    .teal{stroke:#0f766e;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .teal-fill{fill:#0f766e}
+    .amber{stroke:#d97706;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .amber-fill{fill:#d97706}
+    .red{stroke:#dc2626;fill:none;stroke-width:2.5;stroke-linecap:round}
+    text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:currentColor;font-size:15px}
+    .small{font-size:12px;opacity:.75}
+    .lbl{font-size:14px;font-weight:600}
+  </style>
+
+  <rect x="70" y="45" width="34" height="34" class="ink"/><circle cx="165" cy="62" r="17" class="ink"/>
+  <line x1="104" y1="62" x2="148" y2="62" class="ink"/><line x1="126" y1="62" x2="126" y2="95" class="ink"/>
+  <line x1="88" y1="95" x2="168" y2="95" class="ink"/><line x1="88" y1="95" x2="88" y2="118" class="ink"/><line x1="168" y1="95" x2="168" y2="118" class="ink"/>
+  <rect x="71" y="118" width="34" height="34" class="ink"/>
+  <circle cx="215" cy="135" r="17" class="ink"/><line x1="105" y1="135" x2="198" y2="135" class="ink"/>
+  <line x1="152" y1="135" x2="152" y2="168" class="ink"/><line x1="105" y1="168" x2="205" y2="168" class="ink"/>
+  <line x1="105" y1="168" x2="105" y2="191" class="ink"/><line x1="205" y1="168" x2="205" y2="191" class="ink"/>
+  <rect x="88" y="191" width="34" height="34" class="ink"/>
+  <circle cx="205" cy="208" r="17" class="amber-fill"/><circle cx="205" cy="208" r="17" class="ink"/>
+  <rect x="270" y="45" width="22" height="22" class="ink"/><text x="300" y="62" class="small">male 男性</text>
+  <circle cx="281" cy="92" r="11" class="ink"/><text x="300" y="98" class="small">female 女性</text>
+  <circle cx="281" cy="128" r="11" class="amber-fill"/><text x="286" y="134" class="small">affected 患病</text>
+  <text x="40" y="68" class="small">I</text><text x="36" y="140" class="small">II</text><text x="34" y="214" class="small">III</text>
+  <text x="80" y="262" class="small">unaffected parents, affected daughter</text>
+  <text x="80" y="282" class="small">父母未患病，女兒患病：提示隱性</text>
+</svg>

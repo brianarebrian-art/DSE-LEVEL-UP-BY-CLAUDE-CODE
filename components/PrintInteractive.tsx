@@ -164,7 +164,7 @@ export function LabellingDiagram({ spec, en }: { spec: LabellingSpec; en?: boole
       viewBox="0 0 100 72"
       role="img"
       aria-label={spec.alt}
-      className="w-full max-w-md rounded-xl border border-line bg-surface-sunken"
+      className="w-full max-w-md rounded-xl border border-line bg-surface-sunken print:border-neutral-400 print:bg-white"
     >
       {spec.shapes.map((shape, i) =>
         shape.kind === 'rect' ? (

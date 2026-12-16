@@ -8,6 +8,7 @@ import {
   gradeDrawing,
   gradeStaffNotation,
   gradeStimulus,
+  isSafeStimulusImageSrc,
   normalizeCodeInput,
   toPublicCode,
   toPublicDrawing,
@@ -54,6 +55,18 @@ describe('stimulus', () => {
     assert.ok(!json.includes('"answer_text"'))
     assert.deepEqual(pub.stimulus.chart?.values, [40, 65, 110, 180, 260, 320])
     assert.equal(pub.subQuestions[0].options?.length, 4)
+  })
+
+  it('image src：站內／https 先收，//host 外站唔當站內', () => {
+    assert.equal(isSafeStimulusImageSrc('/images/q1.png'), true)
+    assert.equal(isSafeStimulusImageSrc('https://example.com/q1.png'), true)
+    assert.equal(isSafeStimulusImageSrc('//example.com/q1.png'), false)
+    assert.equal(isSafeStimulusImageSrc('/\\example.com/q1.png'), false)
+    const pub = toPublicStimulus({
+      stimulus: { kind: 'image', alt: '示意圖', image: { src: '//example.com/q1.png' } },
+      subQuestions: [{ key: 'a', text: '判讀', kind: 'short' }],
+    })
+    assert.equal(pub.stimulus.image, undefined)
   })
 
   it('逐項判分：全啱滿分；MC 錯 0 分、短答唔中 accept 交自評', () => {

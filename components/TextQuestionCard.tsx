@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { CheckCircle2, Lightbulb, Flag } from 'lucide-react'
 import MathText from '@/components/MathText'
+import QuestionMedia from '@/components/QuestionMedia'
 import ExplanationBody, { stripRedundantHeading } from '@/components/ExplanationBody'
 import { useLocale } from '@/lib/i18n'
 import { practiceText } from '@/lib/localePreference'
@@ -144,6 +145,7 @@ export default function TextQuestionCard({
  <div className="text-sm sm:text-base text-ink leading-relaxed mb-4 whitespace-pre-line">
  <MathText>{practiceText(q.subject, q.content, q.contentEn, locale)}</MathText>
  </div>
+      <QuestionMedia image={q.image} en={en} />
 
       {isWrittenFormat && writtenFormat ? (
         <div className="mb-3">
