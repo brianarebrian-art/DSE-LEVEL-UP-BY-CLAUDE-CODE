@@ -13,7 +13,9 @@ import {
 import { useT, useLocale } from '@/lib/i18n'
 import { isImmersiveRoute } from '@/lib/immersiveRoutes'
 
-/** Morandi shell: narrow left rail — four primary tabs match BottomNav. */
+/** Morandi shell: narrow left rail — five primary tabs match BottomNav
+ * （練習、筆記、列印卷、我的、陪伴）。2026-12-16 P3：移除空白「更多」組
+ * （MORE=[] 仍渲染標題同分隔線，學生見到一格空白）。 */
 const PRIMARY = [
   { href: '/subjects', key: 'practice' as const, Icon: BookOpen, exact: false },
   { href: '/notes', key: 'notes' as const, Icon: NotebookPen, exact: false },
@@ -22,10 +24,8 @@ const PRIMARY = [
   { href: '/relax', key: 'companion' as const, Icon: Leaf, exact: false },
 ]
 
-const MORE: typeof PRIMARY = []
-
 const SIDEBAR_PREFETCH_OFF: ReadonlySet<string> = new Set(
-  [...PRIMARY, ...MORE].map((i) => i.href).filter((href) => href !== '/subjects'),
+  [...PRIMARY].map((i) => i.href).filter((href) => href !== '/subjects'),
 )
 
 function isActive(pathname: string, href: string, exact: boolean): boolean {
@@ -100,30 +100,6 @@ export default function Sidebar() {
           </ul>
         </div>
 
-        <div role="group" aria-label={t.sidebar.groupMore} className="border-t border-line pt-3">
-          <p className="mb-1 hidden px-2 text-[11px] font-medium uppercase tracking-wider text-ink-muted xl:block">
-            {t.sidebar.groupMore}
-          </p>
-          <ul className="flex flex-col gap-2">
-            {MORE.map(({ href, key, Icon, exact }) => {
-              const active = isActive(pathname, href, exact)
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    prefetch={SIDEBAR_PREFETCH_OFF.has(href) ? false : undefined}
-                    aria-current={active ? 'page' : undefined}
-                    title={t.sidebar[key]}
-                    className={linkClass(active)}
-                  >
-                    <Icon size={20} strokeWidth={active ? 2.2 : 1.75} aria-hidden className="shrink-0" />
-                    <span className="max-w-full text-center leading-[1.15] xl:truncate xl:text-left">{t.sidebar[key]}</span>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
       </div>
     </nav>
   )

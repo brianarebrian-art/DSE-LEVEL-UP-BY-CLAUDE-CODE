@@ -55,6 +55,7 @@ function clientIp(request: Request): string {
  * - Zero answer keys, explanations, or marking schemes in payload.
  */
 export async function GET(request: Request) {
+  const startedAt = Date.now()
   const url = new URL(request.url)
   const subjectId = url.searchParams.get('subject') ?? ''
   const kind = url.searchParams.get('kind') ?? 'mc'
@@ -82,6 +83,11 @@ export async function GET(request: Request) {
       if (clean && clean.length <= 120) excludeIds.add(clean)
     }
   }
+
+  // 題池載入同登入狀態解析並行：cold instance 載池最耐，唔好等 auth
+  // 返嚟先開始。限流擋咗都只係背景暖咗 server 快取，唔出任何題目。
+  const bankPromise = kind === 'written' ? loadWrittenBank(subjectId) : loadMcBank(subjectId)
+  bankPromise.catch(() => {})
 
   // Resolve deterministic per-student seed (authenticated userId or HttpOnly guest cookie)
   let authUserId: string | null = null
@@ -126,16 +132,16 @@ export async function GET(request: Request) {
     resolvedQuestions =
       kind === 'written'
         ? wantedIds.length > 0
-          ? pickByIds(await loadWrittenBank(subjectId), wantedIds).map(toPublicWritten)
-          : selectAntiCheatSlice(await loadWrittenBank(subjectId), {
+          ? pickByIds(await bankPromise as Awaited<ReturnType<typeof loadWrittenBank>>, wantedIds).map(toPublicWritten)
+          : selectAntiCheatSlice(await bankPromise as Awaited<ReturnType<typeof loadWrittenBank>>, {
               seed: poolSeed,
               limit,
               topicFilter,
               excludeIds,
             }).map(toPublicWritten)
         : wantedIds.length > 0
-          ? pickByIds(await loadMcBank(subjectId), wantedIds).map((q) => toPublicMcSeeded(q, studentSeed))
-          : selectAntiCheatSlice(await loadMcBank(subjectId), {
+          ? pickByIds(await bankPromise as Awaited<ReturnType<typeof loadMcBank>>, wantedIds).map((q) => toPublicMcSeeded(q, studentSeed))
+          : selectAntiCheatSlice(await bankPromise as Awaited<ReturnType<typeof loadMcBank>>, {
               seed: poolSeed,
               limit,
               topicFilter,
@@ -164,7 +170,10 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'answer_leak_guard' }, { status: 500 })
   }
   const response = NextResponse.json(body, {
-    headers: { 'cache-control': 'no-store' },
+    headers: {
+      'cache-control': 'no-store',
+      'server-timing': `catalog;dur=${Date.now() - startedAt}`,
+    },
   })
   if (newGuestSeed) {
     response.cookies.set(STUDENT_SEED_COOKIE, newGuestSeed, {

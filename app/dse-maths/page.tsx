@@ -7,7 +7,7 @@ import { createSeoMetadata } from '@/lib/seo'
 const h1 = 'DSE Maths 數學筆記與解題路線' // i18n-exempt: zh-Hant editorial content
 export const metadata: Metadata = createSeoMetadata({
   title: 'DSE Maths 數學筆記與解題路線：二次方程、判別式與練習 | DSE Level Up', // i18n-exempt: zh-Hant SEO metadata
-  description: '整理 DSE Maths 必修部分的數學學習路線，從因式分解、配方法與二次公式，到判別式及參數題的完整推導。提供原創例題、符號檢查和常見錯誤修正，連接現有數學課題筆記與練習題庫。先找出卡住的步驟，再按概念選擇下一項練習；題型解析並非考評局官方題目或評分參考，延伸部分 M1、M2 需另按課程要求準備，不作成績保證。', // i18n-exempt: zh-Hant SEO metadata
+  description: 'HKDSE 數學必修部分筆記與練習路線：由二次方程、判別式到參數題，附原創例題與常見錯誤修正，連到課題筆記和科目練習。不作成績保證。', // i18n-exempt: zh-Hant SEO metadata
   path: '/dse-maths', type: 'website',
 })
 

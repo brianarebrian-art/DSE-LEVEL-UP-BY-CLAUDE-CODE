@@ -1,23 +1,25 @@
 import { PageBreadcrumb } from '@/components/Seo/SeoNavigation'
 import { completeSeoMetadata } from '@/lib/seo'
+import { getServerLocale } from '@/lib/serverLocale'
 import ReadingClient from './ReadingClient'
 
-// 2026-08-21：本版原本淨係一個 client component，冇自己嘅 metadata，所以喺搜尋
-// 結果同社交預覽入面同全站其他頁共用同一個泛用標題。老師／家長好多時就係由
-// 搜尋結果撳入嚟，泛用標題等於冇講過呢版係咩。
-//
-// Next.js 只認 server component 嘅 `metadata`，所以呢度拆成「殼（server，帶
-// metadata）＋ 內容（client，帶 i18n）」—— 同 /privacy、/community-safety 一致。
-export const metadata = completeSeoMetadata({
-  title: '英文閱讀練習 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  description: '使用原創英文閱讀篇章與題目練習推論、語氣、修辭及從上下文找證據的能力；內容供香港 DSE 考生作額外練習，並非 HKEAA 官方試題、試卷或評分服務，頁面不聲稱取代課堂教學或考評局公布的歷屆試題，讓使用者清楚理解練習素材的來源與用途。學生可把篇章用作補充閱讀，不應據此推斷正式試卷題型、難度或出題安排。', // i18n-exempt: zh-Hant fixed search metadata
-}, '/reading')
+// 2026-12-16 P3 SEO：metadata 中英雙版同步，中文 description 65–80 字元、
+// HKDSE 關鍵字前置；介面口語不變。拆殼原因見 app/about/page.tsx。
+export async function generateMetadata() {
+  const locale = await getServerLocale()
+  const en = locale === 'en'
+  return completeSeoMetadata({
+    title: en ? 'HKDSE English reading practice | DSE Level Up' : 'HKDSE 英國語文閱讀練習 | DSE Level Up', // i18n-exempt: 中文 SEO title（英文版喺三元前半）
+    description: en ? 'HKDSE English reading practice: original passages training inference, tone, rhetoric and evidence location, with vocabulary learning. Not HKEAA papers.' : 'HKDSE 英國語文閱讀練習：原創英文篇章訓練推論、語氣、修辭與證據定位，配合詞彙學習，並非考評局官方試題或評分服務。學生可作補充閱讀練習。', // i18n-exempt: 中文 SEO description（英文版喺三元前半）
+  }, '/reading', locale)
+}
 
-export default function Page() {
+export default async function Page() {
+  const en = (await getServerLocale()) === 'en'
   return (
-    <>
-      <PageBreadcrumb path="/reading" title={String(metadata.title).replace(/\s*\|\s*DSE Level Up$/, '')} />
+    <div className="min-h-screen bg-surface text-ink">
+      <PageBreadcrumb path="/reading" title={en ? 'English reading practice' : '英文閱讀練習'} titleEn="English reading practice" />
       <ReadingClient />
-    </>
+    </div>
   )
 }

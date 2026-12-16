@@ -83,6 +83,12 @@ const ALLOWED_UPLOAD_KEYS = [
   // no answers, no feelings. It can hint at the school (same combination), which
   // the draft accepts because only the student can read it (§16.E constraints 1, 3).
   'dse_electives',
+
+  // 2026-12-16 加入。批准：何善恒 Brian 批准嚴格審計逐項修復（P2 錯題同步）。
+  // 只存指標（科目＋題 id＋課題標籤＋資料夾名）＋刪除墓碑，冇題目全文、
+  // 冇作答內容、冇學生寫嘅字（資料夾名係學生自訂短標籤，上限 20 字）。
+  // 私隱頁已同步講明；只限本人查閱（/api/progress 按 session user_id 綁定）。
+  'dse_bookmarks',
 ]
 
 // 呢張名單【冇縮水嘅意思】—— 下面每一個仍然係硬紅線。

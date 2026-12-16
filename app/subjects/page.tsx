@@ -12,8 +12,8 @@ export async function generateMetadata() {
   const locale = await getServerLocale()
   const en = locale === 'en'
   return completeSeoMetadata({
-    title: en ? 'Subjects | DSE Level Up' : '科目總覽 | DSE Level Up',
-    description: en ? 'Browse HKDSE subjects on DSE Level Up and open a subject to see its topics and question types. Original practice questions, not HKEAA papers.' : '瀏覽 DSE Level Up 的香港 DSE 學科練習入口，按科目查看課題範圍與可用題型；不同科目的內容和考核形式並不相同，開啟頁面後會確認即時公開題庫，不把未提供的卷別或技能宣稱為已涵蓋。材料均為原創改寫，並非 HKEAA 官方試題或評分安排，應配合課本、課堂與教師指引使用，學生可按自己的溫習需要選科後開始練習。',
+    title: en ? 'HKDSE subjects | Diploma subject practice | DSE Level Up' : 'HKDSE 科目總覽｜文憑試科目練習 | DSE Level Up',
+    description: en ? 'HKDSE subjects overview: choose original practice by subject and topic and see the question types available. Core features free, no ads; not HKEAA papers.' : 'HKDSE 文憑試科目總覽：按科目與課題選擇原創練習，查看可用題型與課題範圍。基本功能免費、無廣告，並非考評局官方試題，請配合課本與教師指引溫習。',
   }, '/subjects', locale)
 }
 

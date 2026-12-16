@@ -15,16 +15,14 @@ import type { Locale } from '@/lib/dictionary'
 // Next.js 只認 server component 嘅 `metadata`，所以呢度拆成「殼（server，帶
 // metadata）＋ 內容（client，帶 i18n）」—— 同 /privacy、/community-safety 一致。
 // 2026-12-12 雙語收尾：metadata 按伺服器語言出中／英版（lib/serverLocale.ts）。
-// 中文版逐字不變；英文 description 同樣 150–160 字元。頁面本身要用返同一份
+// 2026-12-16 P3：中文 description 65–80 字元、HKDSE 關鍵字前置；英文 140–160 字元，聲稱同步。頁面本身要用返同一份
 // metadata（breadcrumb／Article JSON-LD），所以抽成函數，generateMetadata
 // 同 Page 共用，唔抄兩份。
 function aboutMetadata(locale: Locale) {
   const en = locale === 'en'
   return completeSeoMetadata({
-    title: en ? 'About & method | DSE Level Up' : '關於＋方法 | DSE Level Up', // i18n-exempt: 中文 SEO title（英文版喺三元前半）
-    description: en
-      ? 'Why DSE Level Up offers original rewritten DSE practice: core features free, no ads, clear data handling and service limits, and no affiliation with the HKEAA.'
-      : '認識 DSE Level Up 為香港 DSE 考生提供原創改寫練習的原因、基本功能免費、冇廣告嘅原則、資料處理方式與服務界線；頁面同時說明平台並非考評局、認證機構或危機支援服務，讓學生、家長和教師可按公開資料判斷是否適合使用。內容會隨實際服務更新，並連結相關政策供進一步核對，不以搜尋文案取代實際頁面揭示。可先核對。', // i18n-exempt: 中文 SEO description（英文版喺上面三元）
+    title: en ? 'About DSE Level Up | HKDSE practice platform method' : '關於 DSE Level Up｜HKDSE 文憑試練習平台方法', // i18n-exempt: 中文 SEO title（英文版喺三元前半）
+    description: en ? 'About DSE Level Up: original HKDSE subject practice, notes and printable papers for Diploma candidates. Core features free, no ads; not the HKEAA.' : '認識 DSE Level Up：為 HKDSE 文憑試考生提供原創科目練習、學科筆記與列印卷，基本功能免費、無廣告，並非考評局或認證機構。', // i18n-exempt: 中文 SEO description（英文版喺上面三元）
   }, '/about', locale)
 }
 

@@ -18,7 +18,24 @@ export default function TermsClient() {
             ? 'This page states the limits of the site, plainly and with respect for you. It is not a contract reviewed by a lawyer, and it does not claim that any wording has been legally cleared. If anything here is unclear, ask us. Dialogue helps us do better.'
             : '呢版用平實嘅說話講清楚本站嘅限制，尊重每一位同學。佢唔係經律師審定嘅合約，亦唔聲稱任何字句已經通過法律審核。有唔清楚嘅地方，歡迎問我哋。對話令我哋做得更好。'}
         </p>
+        <p className="mt-2 text-xs text-ink-muted">
+          {en ? 'Last updated: 16 December 2026.' : '最後更新：2026 年 12 月 16 日。'}
+        </p>
       </header>
+
+
+      <section className="mb-8 space-y-3 text-sm leading-relaxed text-ink-soft">
+        <h2 className="text-lg font-medium text-ink">{en ? 'Who runs this site' : '邊個營運本站'}</h2>
+        <p>
+          {en
+            ? 'DSE Level Up is run under the name “DSE Level Up” by the people behind the project. It is not a school and not the HKEAA. We do not claim a company registration, office address or professional qualification we do not have. For anything about these terms, payments, refunds or disputes, contact us by email at '
+            : '本站以「DSE Level Up」名義，由專案背後嘅人營運。佢唔係學校，亦唔係考評局。我哋唔會聲稱擁有我哋冇嘅公司註冊、辦公地址或專業資格。關於呢啲條款、付款、退款或爭議，請電郵聯絡我哋：'}
+          <a href={`mailto:${CONTACT}`} className="font-medium text-accent-strong underline underline-offset-2">
+            {CONTACT}
+          </a>
+          {en ? '. That email is the contact point for the operator.' : '。呢個電郵就係營運者嘅聯絡點。'}
+        </p>
+      </section>
 
       <section className="mb-8 space-y-3 text-sm leading-relaxed text-ink-soft">
         <h2 className="text-lg font-medium text-ink">{en ? 'Not the exam board' : '唔係考評局'}</h2>
@@ -80,8 +97,8 @@ export default function TermsClient() {
         <h2 className="text-lg font-medium text-ink">{en ? 'Students and accounts' : '學生同帳戶'}</h2>
         <p>
           {en
-            ? 'You can do one free set of 10 practice questions without signing in; after that, you need to sign in with Google to keep practising. Signing in and core features are free with no ads; only printable practice papers are paid, as set out below. What is stored on the device, what is synced if you sign in, and how to delete it, is set out in the privacy policy. That page is the one to read for personal data. Most people using this site are under 18.'
-            : '唔登入可以免費做 1 節 10 題練習，之後要用 Google 登入先可以繼續做題。登入同基本功能免費，冇廣告；收費只限列印練習卷，見下面。邊啲資料留喺部機、登入之後邊啲會同步、點樣刪除，寫喺私隱政策。個人資料以嗰版為準。用本站嘅人大部分未夠 18 歲。'}
+            ? 'You can do one free set of 10 practice questions without signing in; after that, you need to sign in with Google to keep practising. Signing in and core features are free with no ads; the paid items are printable practice papers and, from 1 January 2027, paid notes, as set out below. What is stored on the device, what is synced if you sign in, and how to delete it, is set out in the privacy policy. That page is the one to read for personal data. Most people using this site are under 18.'
+            : '唔登入可以免費做 1 節 10 題練習，之後要用 Google 登入先可以繼續做題。登入同基本功能免費，冇廣告；收費項目係列印練習卷，同 2027 年 1 月 1 日開賣嘅付費筆記，見下面。邊啲資料留喺部機、登入之後邊啲會同步、點樣刪除，寫喺私隱政策。個人資料以嗰版為準。用本站嘅人大部分未夠 18 歲。'}
         </p>
         <p>
           <Link href="/privacy" className="font-medium text-accent-strong underline underline-offset-2">
@@ -91,11 +108,11 @@ export default function TermsClient() {
       </section>
 
       <section className="mb-8 space-y-3 text-sm leading-relaxed text-ink-soft">
-        <h2 className="text-lg font-medium text-ink">{en ? 'Printable practice papers and payment' : '列印練習卷同付款'}</h2>
+        <h2 className="text-lg font-medium text-ink">{en ? 'Printable practice papers, paid notes and payment' : '列印練習卷、付費筆記同付款'}</h2>
         <p>
           {en
-            ? 'Core features are free with no ads. Only printable practice papers are paid. Each account gets one free trial paper. After that, a single paper is HK$12 and a pack of 10 papers is HK$79. Charging starts on 15 December 2026. Printable papers are original mock practice, not HKEAA papers.'
-            : '基本功能免費，冇廣告。收費只限列印練習卷。每帳戶免費試 1 份；之後單份 HK$12、10 份套裝 HK$79。2026 年 12 月 15 日開始收費。列印卷係原創模擬練習，唔係考評局試卷。'}
+            ? 'Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10; from 21 to 28 December 2026 the Christmas pack is HK$59 (10 papers, limit 1 pack per account). Paid notes go on sale on 1 January 2027: HK$39 per subject, HK$99 for three subjects. Printable-paper charging started on 15 December 2026. Printable papers are original mock practice, not HKEAA papers.'
+            : '基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79；2026 年 12 月 21 至 28 日聖誕套裝 HK$59（10 份，每帳戶限 1 套）。付費筆記 2027 年 1 月 1 日開賣：HK$39／科、HK$99 三科。列印卷已於 2026 年 12 月 15 日開始收費。列印卷係原創模擬練習，唔係考評局試卷。'}
         </p>
         <p>
           {en
@@ -114,8 +131,43 @@ export default function TermsClient() {
         </p>
         <p>
           {en
-            ? 'If you are under 18, only pay with a parent or guardian’s permission and a payment method you are allowed to use. Card payment is handled by Stripe; see the privacy policy for payment records.'
-            : '未夠 18 歲，只可喺家長或監護人同意下，用你獲准使用嘅付款方式付款。信用卡付款由 Stripe 處理；付款紀錄見私隱政策。'}
+            ? 'If you are under 18, only pay with a parent or guardian’s permission and a payment method you are allowed to use. Before checkout, every buyer must tick a statement confirming they are 18 or over, or that a parent or guardian has agreed to the payment. The tick is a statement only: we do not ask for your date of birth or any extra personal data for it. The same rule applies to printable papers and to a notes print pack. Card payment is handled by Stripe; see the privacy policy for payment records.'
+            : '未夠 18 歲，只可喺家長或監護人同意下，用你獲准使用嘅付款方式付款。結帳前，每位買家都要勾選聲明，確認自己已滿 18 歲，或者家長／監護人已同意付款。勾選只係聲明：我哋唔會為此要求你嘅出生日期或任何額外個人資料。列印卷同筆記列印包都適用同一規則。信用卡付款由 Stripe 處理；付款紀錄見私隱政策。'}
+        </p>
+      </section>
+
+
+      <section className="mb-8 space-y-3 text-sm leading-relaxed text-ink-soft">
+        <h2 className="text-lg font-medium text-ink">{en ? 'Limits of our responsibility' : '我哋責任嘅邊界'}</h2>
+        <p>
+          {en
+            ? 'Practice questions, explanations and notes are study material provided as they are. They may contain errors, and they are not a substitute for your school, your teachers, or the official syllabus and papers. Decisions about your study, subject choices and exam entries are yours (with your school and family where that applies), not ours.'
+            : '練習題、解析同筆記係按現況提供嘅學習材料，可能有錯誤，亦唔可以取代你嘅學校、老師，或者官方課程同試卷。關於溫習、選科同報考嘅決定，係你自己（同適用時你嘅學校同家人）嘅決定，唔係我哋嘅。'}
+        </p>
+        <p>
+          {en
+            ? 'We do not promise that the site will always be available, that every question is correct, or that using it will improve any grade. If a paid item cannot be delivered as described, tell us by email: the remedy we aim for is to fix it, replace the credit or file, or refund that purchase. Nothing on this page removes any right or liability that Hong Kong law does not allow to be removed, including for fraud or for death or personal injury caused by negligence.'
+            : '我哋唔承諾網站永遠可用、每條題都正確，或者用咗就會提升任何成績。如果收費項目未能按說明交付，請電郵話我哋知：我哋會以修正、補回額度或檔案、或者退回該次購買款項為處理方向。呢版任何內容，都唔會移除香港法律唔容許移除嘅權利或責任，包括欺詐，或者疏忽引致死亡或人身傷害嘅責任。'}
+        </p>
+        <p>
+          {en
+            ? 'If you find an error, please report it from the question or by email. Confirmed errors are fixed or the question is withdrawn; dated withdrawal records are on the transparency page.'
+            : '發現錯誤，請用題目下面嘅報錯功能，或者電郵話我哋知。證實咗嘅錯誤會修正，或者收起該題；附日期嘅退回紀錄喺透明度頁。'}
+        </p>
+      </section>
+
+      <section className="mb-8 space-y-3 text-sm leading-relaxed text-ink-soft">
+        <h2 className="text-lg font-medium text-ink">{en ? 'Hong Kong law and disputes' : '香港法律同爭議處理'}</h2>
+        <p>
+          {en
+            ? 'These terms are intended to be governed by the laws of Hong Kong. If we disagree about the site, a payment or a refund, email '
+            : '呢啲條款擬受香港法律管轄。如果我哋對網站、付款或退款有分歧，請先電郵 '}
+          <a href={`mailto:${CONTACT}`} className="font-medium text-accent-strong underline underline-offset-2">
+            {CONTACT}
+          </a>
+          {en
+            ? ' first, with the payment date and amount if it is about money (never card numbers). We will reply and try to resolve it with you directly. If that does not resolve it, the dispute may be brought before the courts of Hong Kong. This section is written in plain words by us; as stated at the top, it has not been reviewed or cleared by a lawyer.'
+            : '，如涉及款項請附付款日期同金額（切勿電郵卡號）。我哋會回覆，同你直接傾、嘗試解決。如果仍然解決唔到，爭議可交由香港法院處理。呢一節係我哋用平實說話寫嘅；正如頁首所講，佢未經律師審定或通過法律審核。'}
         </p>
       </section>
 

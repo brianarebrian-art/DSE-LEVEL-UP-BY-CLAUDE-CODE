@@ -25,10 +25,11 @@ export interface ArticleDates {
 // 當日均有事實更正（關於頁改寫及刪誇張字眼、上線方式字眼、退回紀錄及教師句、選項長短段、
 // 「唔係有人決定上線」），modified 改為 2026-10-04。
 export const ARTICLE_DATES: Record<string, ArticleDates> = {
-  '/about': { published: '2026-06-18', modified: '2026-10-04' },
+  '/about': { published: '2026-06-18', modified: '2026-12-16' },
   '/methodology': { published: '2026-06-18', modified: '2026-10-04' },
-  '/transparency': { published: '2026-07-01', modified: '2026-10-04' },
+  '/transparency': { published: '2026-07-01', modified: '2026-12-16' },
   '/prediction-method': { published: '2026-08-21', modified: '2026-10-04' },
   '/trust': { published: '2026-08-21', modified: '2026-10-04' },
   '/community-safety': { published: '2026-08-20', modified: '2026-09-05' },
+  '/guardians': { published: '2026-12-16', modified: '2026-12-16' },
 }

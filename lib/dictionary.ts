@@ -179,7 +179,7 @@ const zh = {
     disclaimerLabel: '免責聲明：',
     disclaimerBody:
       '本平台提供之試題均為獨立改寫版本，旨在協助考生練習應試技巧，並非香港考試及評核局（HKEAA）官方試題。官方歷屆試題請前往 HKEAA 網站下載。練習表現估算僅供參考，最終成績以 HKEAA 公布為準。',
-    copyright: '© 2026 DSE Level Up · 非商業用途 · 保留所有權利',
+    copyright: '© 2026 DSE Level Up · 基本功能免費，冇廣告；列印卷同付費筆記收費 · 保留所有權利',
   },
   practice: {
     progress: '第 {n} / {total} 題',
@@ -599,7 +599,7 @@ const en: typeof zh = {
     disclaimerLabel: 'Disclaimer:',
     disclaimerBody:
       'All questions on this platform are independently rewritten versions intended to help candidates practise exam skills; they are not official HKEAA papers. Please download official past papers from the HKEAA website. Practice performance estimates are for reference only — final results are as published by the HKEAA.',
-    copyright: '© 2026 DSE Level Up · Non-commercial · All rights reserved',
+    copyright: '© 2026 DSE Level Up · Core features free, no ads; printable papers and paid notes are charged · All rights reserved',
   },
   practice: {
     progress: 'Question {n} / {total}',

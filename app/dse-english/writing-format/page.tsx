@@ -8,7 +8,7 @@ import ExternalLinkGate from '@/components/ExternalLinkGate'
 
 const h1 = 'DSE English Writing Format：Letter、Article、Report 與 Speech' // i18n-exempt: zh-Hant editorial content
 const title = 'DSE English Writing Format：四種文體、語氣與示例 | DSE Level Up' // i18n-exempt: zh-Hant SEO metadata
-const description = '這份 DSE English Writing Format 指南按題目指定的讀者、目的與情境，說明 Letter、Article、Report 與 Speech 的格式、語氣、段落功能、連接詞和句式。比較表配合原創大綱與短段示範，並列出錯誤及自評步驟；地址、日期、稱呼與標題須依題目處理，不能背成所有文體的必備規則。' // i18n-exempt: zh-Hant SEO metadata
+const description = 'HKDSE 英國語文寫作格式指南：按讀者、目的與情境比較 Letter、Article、Report 與 Speech 的語氣、段落功能和連接詞。' // i18n-exempt: zh-Hant SEO metadata
 
 export const metadata: Metadata = createSeoMetadata({ title, description, path: '/dse-english/writing-format' })
 

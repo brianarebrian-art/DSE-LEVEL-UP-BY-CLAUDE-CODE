@@ -26,8 +26,8 @@ test('必須由頁尾去到，喺 sitemap，並有獨立 metadata', () => {
   assert.match(fs.readFileSync('app/sitemap.ts', 'utf8'), /'\/transparency'/, 'sitemap 冇呢版')
   assert.match(fs.readFileSync(PAGE, 'utf8'), /id="student-safety"/, '學生安全段錨點唔見咗')
   const shell = fs.readFileSync(SHELL, 'utf8')
-  assert.match(shell, /export const metadata/, '欠獨立 metadata')
-  assert.match(shell, /title:\s*'信任與透明/, 'title 必須具體')
+  assert.match(shell, /export (const metadata|async function generateMetadata)/, '欠獨立 metadata')
+  assert.match(shell, /信任與透明｜HKDSE 文憑試練習平台/, 'title 必須具體')
   assert.match(shell, /description:/, '欠 description —— 家長／學校係由搜尋結果撳入嚟')
 })
 

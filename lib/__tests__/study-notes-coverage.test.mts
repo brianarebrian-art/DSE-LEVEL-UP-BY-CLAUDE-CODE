@@ -76,7 +76,7 @@ describe('topic notes structured data', () => {
       for (const params of await route.generateStaticParams()) {
         const metadata = await route.generateMetadata({ params: Promise.resolve(params) });
         const descriptionLength = Array.from(metadata.description).length;
-        assert.ok(descriptionLength >= 150 && descriptionLength <= 160, params.subject + '/' + params.topic + ': description length ' + descriptionLength);
+        assert.ok(descriptionLength >= 65 && descriptionLength <= 80, params.subject + '/' + params.topic + ': description length ' + descriptionLength);
         assert.equal(metadata.alternates.canonical, 'https://www.dselevelup.com/notes/' + params.subject + '/' + params.topic);
         const element = await page({ params: Promise.resolve(params) });
         const graph = element.props.children[0].props.data['@graph'];

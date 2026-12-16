@@ -53,7 +53,7 @@ const SITE_TITLE_EN = 'DSE Level Up | DSE revision platform | Master the logic, 
 // 2026-12-12 雙語收尾：metadata 改 generateMetadata，按伺服器語言出中／英版
 // （cookie 明確選擇 > Accept-Language > zh，見 lib/serverLocale.ts）。
 // 中文版同改版前逐字一樣（標題、description 長度、keywords 全部不變），
-// 英文版 description 同樣守 150–160 字元。限制：同一 URL 兩種 metadata，
+// 2026-12-16 P3：中文 65–80 字元、英文 140–160 字元。限制：同一 URL 兩種 metadata，
 // 搜尋引擎只索引一種；社交預覽抓取冇 cookie、Accept-Language 唔定，
 // 多數仍然攞中文版 —— 英文索引要等 /en 路由 + hreflang，唔好喺度扮做到。
 export async function generateMetadata(): Promise<Metadata> {
@@ -66,14 +66,14 @@ export async function generateMetadata(): Promise<Metadata> {
   metadataBase: new URL(SITE_URL),
   title,
   description: en
-    ? 'Free HKDSE practice with original rewritten questions. Multiple-choice trains judgement and traps, not whole-paper mastery. Not affiliated with the HKEAA.'
-    : '原創 DSE 練習題，選擇題即時批改。選擇題只練判斷同陷阱，唔等於掌握成張卷。HKDSE 甲類科目，免費，並非考評局官方網站。', // i18n-exempt: 中文 SEO meta description（英文版喺上面三元）
+    ? 'HKDSE subject practice platform: original rewritten questions, subject notes and printable papers by topic. Core features free, no ads; not the HKEAA.'
+    : 'HKDSE 文憑試科目練習平台：原創改寫題目、學科筆記與列印練習卷，按課題掌握解題邏輯。基本功能免費、無廣告，並非考評局官方網站。', // i18n-exempt: 中文 SEO meta description（英文版喺上面三元）
   // 刻意不設 `title.template` —— 各子頁（/subjects、/notes/[subject] 等）已自行
   // 於標題末尾附上「| DSE Level Up」，加 template 會變成重複兩次。
   applicationName: 'DSE Level Up',
   keywords: en
-    ? ['DSE', 'HKDSE', 'Hong Kong Diploma of Secondary Education', 'DSE practice questions', 'original practice questions', 'revision', 'free DSE revision']
-    : ['DSE', 'HKDSE', '文憑試', 'DSE 練習題', '原創練習題', '溫習', '免費補習', 'DSE 練習'], // i18n-exempt: 中文 SEO keywords（英文版喺上面三元）
+    ? ['DSE', 'HKDSE', 'Hong Kong Diploma of Secondary Education', 'DSE practice questions', 'original practice questions', 'revision', 'free DSE revision', 'HKDSE subject practice']
+    : ['DSE', 'HKDSE', '文憑試', 'DSE 練習題', '原創練習題', '溫習', '免費補習', 'DSE 練習', '文憑試科目練習'], // i18n-exempt: 中文 SEO keywords（英文版喺上面三元）
   authors: [{ name: 'DSE Level Up' }],
   creator: 'DSE Level Up',
   publisher: 'DSE Level Up',

@@ -88,7 +88,9 @@ test('頁面聲稱「心情記錄唔會上傳」—— 佢真係唔喺上雲清�
   // 移走佢唔等於呢條測試鬆咗：上面 `dse_emotion_log` 嗰句仍然係最硬嗰條，
   // 下面三個亦原封不動。條界線由「答題內容一律唔上」改成
   // 「你【揀】嘅可以上，你【寫】嘅永遠唔上」。
-  for (const k of ['dse_bookmarks', 'dse_writing_draft', 'dse_result']) {
+  // dse_bookmarks 2026-12-16 起會上傳（何善恒 Brian 批准審計修復 P2），
+  // 私隱頁已改為明文講明只存指標；下面兩個仍然永不上傳。
+  for (const k of ['dse_writing_draft', 'dse_result']) {
     assert.ok(!cloudKeys.includes(k), `/privacy 寫住 ${k} 唔上傳，但佢已經喺上雲清單`)
   }
 })

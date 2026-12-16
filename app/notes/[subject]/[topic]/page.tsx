@@ -25,7 +25,7 @@ export async function generateMetadata({
   const meta = getSubject(subject)
   const note = await getStudyNote(subject, topic)
   if (!meta || !note) notFound()
-  const title = `${note.titleZh}自學筆記 | ${meta.name} | DSE Level Up` // i18n-exempt: SEO title
+  const title = `HKDSE ${meta.name}「${note.titleZh}」自學筆記 | DSE Level Up` // i18n-exempt: SEO title
   const description = topicNotesSeoDescription({ name: meta.name, titleZh: note.titleZh })
   return completeSeoMetadata(
     { title, description },

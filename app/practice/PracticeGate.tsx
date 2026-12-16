@@ -351,6 +351,9 @@ export default function PracticeGate({
     }
     // 伺服器暫時性 5xx（例如題池 cold load 撞正 Supabase 500）自動重試一次，
     // 唔好一次失敗就彈錯誤畫面俾學生。404／429 係確定狀態，唔重試。
+    // Runner chunk 同題目並行預載：以前要等 catalog 返嚟先開始載
+    // PracticeSession，兩段等待串聯。預載失敗唔理，dynamic() 會再試。
+    void (long ? import('./LongPracticeSession') : import('./PracticeSession')).catch(() => {})
     const attempt = (retriesLeft: number) => {
     fetch(`/api/practice/catalog?${params.toString()}`)
       .then(async (res) => {

@@ -7,7 +7,7 @@ import { articleJsonLd, createSeoMetadata } from '@/lib/seo'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
 
 const h1 = 'DSE Maths 二次方程判別式題型解析（非官方題解）' // i18n-exempt: zh-Hant editorial content
-const description = '以原創參數題逐步拆解 DSE Maths 二次方程判別式：辨認係數、由 Δ 的正負判斷根的數目、解參數不等式並代入驗算；另附兩題相似原創練習、常見失分提醒、二次方程筆記與練習入口，說明本站不轉載考評局試題或建立年份／試卷／題號路由，方便按概念自學及核對下一步。亦同時說明重根、實根與二次項係數的檢查。' // i18n-exempt: zh-Hant SEO metadata
+const description = 'HKDSE 數學二次方程判別式題型解析：以原創參數題示範判斷根的數目、解參數不等式、代回驗算和檢查重根與實根。並非考評局官方題解。' // i18n-exempt: zh-Hant SEO metadata
 
 export const metadata: Metadata = createSeoMetadata({
   title: 'DSE Maths 二次方程判別式題型解析：原創參數題與驗算 | DSE Level Up', // i18n-exempt: zh-Hant SEO metadata

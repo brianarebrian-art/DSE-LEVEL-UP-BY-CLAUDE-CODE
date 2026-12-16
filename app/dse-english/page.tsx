@@ -6,7 +6,7 @@ import { createSeoMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createSeoMetadata({
   title: 'DSE English 英文學習路線：寫作格式、閱讀與自評 | DSE Level Up', // i18n-exempt: zh-Hant SEO metadata
-  description: 'DSE English 學習路線由目的、讀者和語氣開始，連到 Letter、Article、Report 與 Speech 的格式比較、大綱及寫作錯誤。配合英文筆記、閱讀材料與寫作自評，練習設計段落、核對連接詞和修改文法。文體慣例應服從題目指定要求；本站沒有 AI 作文評分或官方閱卷功能，學生需參照教師回饋自行訂正。', // i18n-exempt: zh-Hant SEO metadata
+  description: 'HKDSE 英國語文學習路線：由寫作格式、閱讀理解到寫作自評，配合英文課題筆記和原創練習，掌握讀者、目的與語氣的作答邏輯。本站不提供 AI 作文評分。', // i18n-exempt: zh-Hant SEO metadata
   path: '/dse-english', type: 'website',
 })
 

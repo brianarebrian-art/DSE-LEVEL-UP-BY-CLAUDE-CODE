@@ -35,7 +35,7 @@ test('permanent SEO shells are count-free and preserve complete subject-specific
     for (const description of [subjectDescription(subject.name), notesDescription(subject.name)]) {
       assert.ok(description.includes(subject.name))
       assert.doesNotMatch(description.replace(subject.name, ''), /\d/)
-      assert.ok(Array.from(description).length >= 150 && Array.from(description).length <= 160)
+      assert.ok(Array.from(description).length >= 65 && Array.from(description).length <= 80, description)
       assert.ok(description.endsWith('。'))
     }
   }

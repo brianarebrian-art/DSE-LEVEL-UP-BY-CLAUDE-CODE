@@ -75,11 +75,6 @@ const primaryLinks: {
   { href: '/relax', key: 'tabCompanion' },
 ]
 
-const moreLinks: {
-  href: string
-  key: 'notes'
-}[] = []
-
 export default function Navbar() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
@@ -201,21 +196,6 @@ export default function Navbar() {
                 {t.nav.more}
               </p>
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
-                {moreLinks.map((l) => (
- <Link
-                    key={l.href}
-                    href={l.href}
-                    prefetch={NAV_PREFETCH_OFF.has(l.href) ? false : undefined}
-                    onClick={() => setOpen(false)}
-                    className={`min-h-11 flex items-center border-b border-line text-sm ${
- pathname === l.href || pathname.startsWith(`${l.href}/`)
- ? 'text-accent font-medium'
- : 'text-ink-soft hover:text-accent'
- }`}
-                  >
-                    {t.nav[l.key]}
-                  </Link>
- ))}
  <Link
                   href="/about"
                   prefetch={false}

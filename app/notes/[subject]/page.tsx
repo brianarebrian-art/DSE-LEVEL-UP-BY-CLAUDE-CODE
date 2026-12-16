@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
   if (!meta) notFound()
   const override = NOTES_METADATA_OVERRIDES[subject]
   return completeSeoMetadata({
-    title: override?.title ?? `${meta.name}筆記 | DSE Level Up`, // i18n-exempt: 靜態 SEO <title>，Next.js metadata 唔跟 client locale
+    title: override?.title ?? `HKDSE ${meta.name}筆記 | DSE Level Up`, // i18n-exempt: 靜態 SEO <title>，Next.js metadata 唔跟 client locale
     description: override?.description ?? notesDescription(meta.name), // i18n-exempt: 靜態 SEO meta description
   }, `/notes/${subject}`)
 }

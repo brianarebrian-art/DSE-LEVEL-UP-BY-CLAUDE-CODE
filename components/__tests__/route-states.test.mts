@@ -125,20 +125,17 @@ test('練習頁必須自己有離開路徑 —— 全屏模式冇咗 Navbar', ()
   )
 })
 
-// ── 導覽 IA：四格跨裝置同名（2026-10-30）──────────────────────────────────
-test('漢堡主列四格同底欄；筆記喺更多，沒有不考之地', () => {
+// ── 導覽 IA：五入口跨裝置同名（練習、筆記、列印卷、我的、陪伴）──────────
+test('漢堡主列五格同底欄；更多只有關於同守護者，冇空白死碼', () => {
   const src = readFileSync(new URL('../Navbar.tsx', import.meta.url).pathname, 'utf8')
   const primaryStart = src.indexOf('}[] = [', src.indexOf('const primaryLinks'))
   const primaryBlock = src.slice(primaryStart, src.indexOf('\n]', primaryStart))
   const primary = [...primaryBlock.matchAll(/href: '([^']+)'/g)].map((m) => m[1])
-  assert.deepEqual(primary, ['/subjects', '/dashboard', '/bookmarks', '/account'])
-
-  const moreStart = src.indexOf('}[] = [', src.indexOf('const moreLinks'))
-  const moreBlock = src.slice(moreStart, src.indexOf('\n]', moreStart))
-  const more = [...moreBlock.matchAll(/href: '([^']+)'/g)].map((m) => m[1])
-  assert.deepEqual(more, ['/notes'])
+  assert.deepEqual(primary, ['/subjects', '/notes', '/paper-warrior', '/dashboard', '/relax'])
+  assert.doesNotMatch(src, /moreLinks/)
+  assert.match(src, /href="\/about"/)
+  assert.match(src, /href="\/about#guardians"/)
   assert.doesNotMatch(src, /off-syllabus|offSyllabus|不考之地/)
-  assert.ok(primary.includes('/bookmarks'), '/bookmarks 又冇咗導覽入口')
 })
 
 test('頂欄控制項喺 md(768px) 出，唔係 xl(1280px)', () => {

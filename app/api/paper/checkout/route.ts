@@ -13,7 +13,7 @@ export const runtime = 'nodejs'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
 /**
- * POST /api/paper/checkout { product: 'single' | 'pack' }
+ * POST /api/paper/checkout { product: 'single' | 'pack', guardianConsent: true }
  * 建立 Stripe Checkout session。
  * 預設用 inline price_data（金額由 PRINT_PRODUCTS 決定），唔依賴
  * 預建 price id：price id 綁死建立嗰個 Stripe 帳戶，沙盒帳戶同
@@ -27,8 +27,13 @@ export async function POST(request: Request) {
   if (!user) return NextResponse.json({ error: 'login_required' }, { status: 401 })
   if (!UUID.test(user.id)) return NextResponse.json({ error: 'invalid_account' }, { status: 403 })
 
-  const read = await readJsonLimited<{ product?: unknown }>(request, BODY_LIMIT.small)
+  const read = await readJsonLimited<{ product?: unknown; guardianConsent?: unknown }>(request, BODY_LIMIT.small)
   if (!read.ok) return NextResponse.json({ error: read.error }, { status: read.status })
+  // 未滿 18 歲家長付款確認：冇勾選聲明唔可以建立付款 session。
+  // 只驗 boolean，唔儲存、唔入 Stripe metadata、唔收集年齡資料。
+  if (read.value?.guardianConsent !== true) {
+    return NextResponse.json({ error: 'guardian_consent_required' }, { status: 400 })
+  }
   const baseProduct = getPrintProduct(read.value?.product)
   if (!baseProduct) return NextResponse.json({ error: 'invalid_product' }, { status: 400 })
   let christmasRedeemed = false

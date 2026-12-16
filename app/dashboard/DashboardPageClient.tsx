@@ -54,7 +54,6 @@ import TrailStrip from '@/components/TrailStrip'
 import ProgressMap from '@/components/ProgressMap'
 import { SESSION_SIZE } from '@/lib/entitlements'
 import { SignInBenefits, GuestStorageNote } from '@/components/SignInBenefits'
-import { IG_GROUP_ENTRY_NOTE } from '@/lib/site'
 
 function relativeTime(ts: number, d: Dictionary['dashboard']): string {
   const diff = Date.now() - ts
@@ -759,34 +758,6 @@ export default function DashboardPageClient() {
  )
  })}
  </div>
-
-        {/* 社群卡：IG Group 影子溫書室（學生自發管理，唔係官方 — /relax/group 有清楚聲明） */}
-        <Link
-          href="/relax/group"
-          className="group block bg-surface-raised hover:bg-surface-sunken border border-line rounded-2xl p-5 mb-10 transition-[colors,transform] duration-100"
-        >
- <div className="flex items-center justify-between gap-4">
- <div className="flex items-center gap-4">
- <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0"
-                style={{ background: 'var(--btn-primary)' }}
-                aria-hidden
-              >
- 
- </div>
- <div>
- <div className="text-sm font-medium text-ink">{en ? 'Shadow Study Room' : '影子溫書室'}</div>
- <div className="text-xs text-ink-muted mt-0.5">
-                  {en ? 'IG Group · run by fellow students' : 'IG Group · 同路人管理'}
-                </div>
- <div className="text-xs text-ink-muted mt-0.5">{en ? IG_GROUP_ENTRY_NOTE.en : IG_GROUP_ENTRY_NOTE.zh}</div>
- </div>
- </div>
- <span className="text-xs text-rose shrink-0 group-hover:translate-x-0.5 transition-transform">
-              {en ? 'Join the chat →' : '加入傾偈 →'}
-            </span>
- </div>
- </Link>
 
         {/* Reset */}
         <div className="text-center">

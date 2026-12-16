@@ -3,6 +3,8 @@ import { completeSeoMetadata } from '@/lib/seo'
 import ArticleJsonLd from '@/components/Seo/ArticleJsonLd'
 import TransparencyClient from './TransparencyClient'
 import { recentWithdrawals } from '@/data/questions/repair-stats'
+import { getServerLocale } from '@/lib/serverLocale'
+import type { Locale } from '@/lib/dictionary'
 
 // 2026-08-21：本版原本淨係一個 client component，冇自己嘅 metadata，所以喺搜尋
 // 結果同社交預覽入面同全站其他頁共用同一個泛用標題。老師／家長好多時就係由
@@ -10,19 +12,29 @@ import { recentWithdrawals } from '@/data/questions/repair-stats'
 //
 // Next.js 只認 server component 嘅 `metadata`，所以呢度拆成「殼（server，帶
 // metadata）＋ 內容（client，帶 i18n）」—— 同 /privacy、/community-safety 一致。
-export const metadata = completeSeoMetadata({
-  title: '信任與透明 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  description: '查閱 DSE Level Up 如何製作及更新題目、AI 在哪些環節參與、哪些內容經自動檢查或覆核，以及發現問題後如何收起或修正；頁面以實際題庫統計、修復紀錄和資料處理方式說明限制，不把系統檢查描述成真人或教師逐題認證，方便學生、家長和教師核對平台聲稱。讀者可由頁內連結回到各說明，查看技術流程、內容處理與學生資料政策。', // i18n-exempt: zh-Hant fixed search metadata
-}, '/transparency')
+// 2026-12-16 P3 SEO：metadata 中英雙版同步，中文 description 65–80 字元。
+function transparencyMetadata(locale: Locale) {
+  const en = locale === 'en'
+  return completeSeoMetadata({
+    title: en ? 'Trust and transparency | HKDSE practice platform | DSE Level Up' : '信任與透明｜HKDSE 文憑試練習平台 | DSE Level Up', // i18n-exempt: 中文 SEO title（英文版喺三元前半）
+    description: en ? 'How this HKDSE practice platform makes and updates questions, where AI is involved, and what was corrected. Automated checks are not teacher certification.' : '查閱 HKDSE 文憑試練習平台如何製作及更新題目、AI 參與範圍與修正紀錄，不把自動檢查說成真人教師逐題認證，方便核對平台聲稱。', // i18n-exempt: 中文 SEO description（英文版喺三元前半）
+  }, '/transparency', locale)
+}
 
-export default function Page() {
+export async function generateMetadata() {
+  return transparencyMetadata(await getServerLocale())
+}
+
+export default async function Page() {
+  const locale = await getServerLocale()
+  const en = locale === 'en'
   return (
     <>
-      <PageBreadcrumb path="/transparency" title={String(metadata.title).replace(/\s*\|\s*DSE Level Up$/, '')} />
+      <PageBreadcrumb path="/transparency" title={en ? 'Trust and transparency' : '信任與透明'} titleEn="Trust and transparency" />
       {/* Dated withdrawal records are not current inventory totals. */}
       <TransparencyClient withdrawals={recentWithdrawals()} />
       {/* Article 結構化資料 ＋ 頁底可見日期（日期由 lib/articleDates.ts 讀） */}
-      <ArticleJsonLd route="/transparency" meta={metadata} visibleHeadline="信任與透明" />{/* i18n-exempt: zh-Hant visible H1 parity */}
+      <ArticleJsonLd route="/transparency" meta={transparencyMetadata(locale)} locale={locale} visibleHeadline={en ? 'Trust and transparency' : '信任與透明'} />
     </>
   )
 }

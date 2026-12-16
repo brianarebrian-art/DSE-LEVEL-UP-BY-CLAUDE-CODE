@@ -150,6 +150,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/guardians" className={linkClass}>
+                  {en ? 'Parents and guardians' : '家長指南'}
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className={linkClass}>
                   {t.footer.privacy}
                 </Link>

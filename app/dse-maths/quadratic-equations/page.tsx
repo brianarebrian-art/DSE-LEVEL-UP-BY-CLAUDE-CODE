@@ -7,7 +7,7 @@ import { createSeoMetadata, articleJsonLd } from '@/lib/seo'
 
 const h1 = 'DSE Maths 一元二次方程完整筆記' // i18n-exempt: zh-Hant editorial content
 const title = 'DSE Maths 一元二次方程完整筆記：因式分解、配方法、公式與驗算 | DSE Level Up' // i18n-exempt: zh-Hant SEO metadata
-const description = '本頁以 DSE Maths 一元二次方程為主線，整理標準形式、因式分解、配方法、二次公式與判別式的角色；透過三條原創例題逐步代入、化簡及代回驗算，說明根的和積、常見失誤、參數條件和選法。內容用作概念溫習與自我核對，題型解析為本站原創教學，不是考評局官方歷屆試題、評分參考或必考保證；請按當年課程與題目條件作答。' // i18n-exempt: zh-Hant SEO metadata
+const description = 'HKDSE 數學一元二次方程筆記：整理因式分解、配方法、二次公式與判別式，附原創例題分步代入、化簡和代回驗算。並非考評局官方歷屆試題。' // i18n-exempt: zh-Hant SEO metadata
 
 export const metadata: Metadata = createSeoMetadata({
   title, // i18n-exempt: zh-Hant SEO metadata

@@ -427,6 +427,27 @@ stepsEn: steps,
 }
 
 /**
+ * 缺圖閘（P0 審計 2026-12-16）：題幹用指示語指住一幅圖（「下圖」「右圖」
+ * 「如圖」「圖中」「the graph shows」等），但題目冇可渲染附件，就唔出畀學生。
+ * 背景：全庫掃描 55,200 行，強指圖 170 行／161 題（配對計），其中 159 行／
+ * 151 題冇 stimulus 附件；data 亦冇 figure/image/diagram 欄位（0 行），
+ * MC 題型本身冇圖片欄位，前端無從渲染。呢啲題暫時收起，等補圖或經評分
+ * 流程改題幹後先恢復；唔直接改 DB 行。
+ * 「圖像／利用圖像」唔入閘：嗰類題幹通常已用文字畀齊方程、頂點同截距
+ * （例如 functions_graphs），「圖像」係概念唔係指向缺失附件。
+ * stimulus 材料題（地理 chart/map）有可渲染附件，照出。
+ */
+const MISSING_FIGURE_REF =
+  /(下圖|右圖|左圖|上圖|附圖|見圖|如圖|(?<!意)圖中|圖[0-9一二三四五六七八九十])|\b(figure|diagram|graph|photograph|image)\s+(below|above)\b|shown in the (figure|diagram|graph|image)|in the (figure|diagram|graph) below|the (figure|diagram|graph) shows/i
+
+export function hasMissingFigureReference(q: AnyQuestion): boolean {
+  const hasRenderableMaterial =
+    q.type !== 'mc' && Boolean(q.stimulus || q.stimulusEn)
+  if (hasRenderableMaterial) return false
+  return MISSING_FIGURE_REF.test(q.content) || MISSING_FIGURE_REF.test(q.contentEn ?? '')
+}
+
+/**
 * 將 DB 行正規化＋合併中英配對，回傳統一題池。
 * `frontendSubject` 係前端 id（題目物件 subject 欄同前端一致）。
 */
@@ -500,5 +521,5 @@ q.staffNotationEn??= f.staffNotationEn
 out.push(q)
 }
 }
-return out
+return out.filter((q) => !hasMissingFigureReference(q))
 }

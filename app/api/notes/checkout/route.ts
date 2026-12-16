@@ -74,6 +74,16 @@ export async function POST(request: Request): Promise<NextResponse> {
   if (!read.ok) return json({ error: "invalid_request" }, read.status);
   const body: unknown = read.value;
 
+  // 未滿 18 歲家長付款確認（同列印卷 checkout 一致）：冇勾選聲明
+  // 唔可以建立付款 session。只驗 boolean，唔儲存、唔入 metadata。
+  if (
+    !body ||
+    typeof body !== "object" ||
+    (body as Record<string, unknown>).guardianConsent !== true
+  ) {
+    return json({ error: "guardian_consent_required" }, 400);
+  }
+
   // Server-side pricing only: any amount in the body is ignored.
   const validated = validateSelection(body, paidNotesSubjects());
   if (!validated.ok) return json({ error: validated.error }, 400);

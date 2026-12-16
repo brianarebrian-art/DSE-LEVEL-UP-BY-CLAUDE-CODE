@@ -97,8 +97,8 @@ test('homepage meta description leads with the practice offer', async () => {
   assert.doesNotMatch(home, /全站雙語|一節20題|答錯鎖60秒/)
   const { homeSeoDescription } = await import('../dynamicSeoDescriptions.ts')
   const description = homeSeoDescription()
-  assert.match(description, /^免費、無廣告、毋須登入。一節約 10 題選擇題，大約 15 分鐘。題目為原創改寫，並非考評局試題，不作成績保證。/)
-  assert.ok([...description].length >= 150 && [...description].length <= 160, description)
+  assert.match(description, /^HKDSE 文憑試科目練習：原創改寫題目按課題溫習/)
+  assert.ok([...description].length >= 65 && [...description].length <= 80, description)
 })
 
 test('homepage tangent points lie on the circle and the lines are tangents', async () => {

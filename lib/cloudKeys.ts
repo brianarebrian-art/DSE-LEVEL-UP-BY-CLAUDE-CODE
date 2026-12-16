@@ -15,6 +15,7 @@ export const CLOUD_PROGRESS_KEYS = [
   'dse_active_session',
   'dse_reverse_log',
   'dse_electives', // 2026-09-26, Yuna: elective choices follow the student to another device
+  'dse_bookmarks', // 2026-12-16, 何善恒 Brian 批准嚴格審計修復：收藏跟帳戶同步（只存題目指標＋刪除墓碑）
 ] as const
 
 export const CLOUD_SETTINGS_KEYS = [

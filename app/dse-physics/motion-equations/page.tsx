@@ -8,7 +8,7 @@ import { SITE_ORIGIN } from '@/lib/site'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
 
 const pageHeading = 'DSE Physics 勻加速運動方程：公式與分步例題' // i18n-exempt: zh-Hant editorial content
-const description = 'DSE Physics 勻加速運動方程教學：掌握方向正負、五個運動變數與 SI 單位，理解公式只適用於恆定加速度；透過加速、煞車及鉛直拋擲例題，練習由題意選取公式、分步列式和代入，並逐步核對數值、單位與正負號、解讀速度—時間圖，整理常見失分位與修正方法，連結物理科筆記、練習及考評局官方樣本試卷資源。' // i18n-exempt: zh-Hant SEO metadata
+const description = 'HKDSE 物理勻加速運動方程筆記：掌握方向正負、公式選取與分步例題，核對單位、正負號和速度時間圖，整理常見失分位。公式只適用於恆定加速度。' // i18n-exempt: zh-Hant SEO metadata
 const path = '/dse-physics/motion-equations'
 
 export const metadata: Metadata = createSeoMetadata({

@@ -8,7 +8,7 @@ import { JsonLd } from '@/components/Seo/JsonLd'
 
 // 2026-12-12 雙語收尾：按伺服器語言出中／英 metadata（見 lib/serverLocale.ts）。
 // 中文標題係創辦人定版、測試鎖定，逐字不變；英文 description 同中文一樣
-// 守 150–160 字元（lib/dynamicSeoDescriptions.ts）。
+// 中文 65–80 字元、英文 140–160 字元（lib/dynamicSeoDescriptions.ts）。
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getServerLocale()
   const en = locale === 'en'

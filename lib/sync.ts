@@ -13,6 +13,13 @@ import {
   replaceAttempts,
   type AttemptRecord,
 } from '@/lib/progress'
+import {
+  BOOKMARK_TOMBSTONES_KEY,
+  getBookmarkTombstones,
+  getBookmarks,
+  type Bookmark,
+  type BookmarkTombstone,
+} from '@/lib/bookmarks'
 
 const KEYS = {
   progress: 'dse_progress',
@@ -21,6 +28,7 @@ const KEYS = {
   reverseLog: 'dse_reverse_log',
   // Elective choices (lib/electives.ts ELECTIVES_KEY). Yuna 2026-09-26, charter §16.E.
   electives: 'dse_electives',
+  bookmarks: 'dse_bookmarks',
 } as const
 // Same value as ELECTIVES_EVENT in lib/electives.ts (which imports this file, so it
 // cannot be imported here). Tells ElectiveSelector to re-read after a cloud merge.
@@ -83,6 +91,11 @@ export interface Snapshot {
    * Uploaded from 2026-09-26 (Yuna, charter §16.E). A choice, not something written.
    */
   dse_electives?: Record<string, unknown>
+  /**
+   * 收藏＋刪除墓碑（2026-12-16 批准審計修復）。只存指標（科目＋題 id＋課題
+   * 標籤＋資料夾），唔存題目全文。undefined＝舊快照／本機未收藏過，唔郁對方。
+   */
+  dse_bookmarks?: { items: Bookmark[]; deleted: BookmarkTombstone[] }
   updatedAt: number | null // last local change (device wall-clock ms)
   syncedAt: number | null // last cloud merge on THIS device
 }
@@ -171,6 +184,9 @@ export function snapshotLocal(): Snapshot {
  const reverseLog = readJSON<unknown[]>(KEYS.reverseLog, [])
  const electives = readJSON<Record<string, unknown>>(KEYS.electives, {})
   const hasElectives = electives && typeof electives === 'object' && Object.keys(electives).length > 0
+  const bookmarkItems = getBookmarks()
+  const bookmarkDeleted = getBookmarkTombstones()
+  const hasBookmarks = bookmarkItems.length > 0 || bookmarkDeleted.length > 0
   return {
     // C1: progress lives in memory (lib/progress.ts), not localStorage.
     dse_progress: loadAttempts() as unknown[],
@@ -182,6 +198,9 @@ export function snapshotLocal(): Snapshot {
     // Only when there is a choice: an empty object would not wipe the cloud copy
     // (mergeElectives keeps both sides), but there is no reason to send it.
     ...(hasElectives ? { dse_electives: electives } : {}),
+    // 空收藏唔上傳：一部未收藏過嘅新機唔可以洗走雲端收藏。刪到一條都冇嗰陣
+    // 墓碑非空，照上傳，刪除先傳得到去其他機。
+    ...(hasBookmarks ? { dse_bookmarks: { items: bookmarkItems, deleted: bookmarkDeleted } } : {}),
     updatedAt: readNum(UPDATED_AT),
     syncedAt: readNum(SYNCED_AT),
   }
@@ -410,11 +429,69 @@ export function mergeSnapshots(
   if (mergedTopics && Object.keys(mergedTopics).length > 0) out.dse_topic_stats = mergedTopics
   else if (winner.dse_topic_stats !== undefined) out.dse_topic_stats = winner.dse_topic_stats
 
+  const mergedBookmarks = mergeBookmarks(local.dse_bookmarks, cloudSnap.dse_bookmarks)
+  if (mergedBookmarks) out.dse_bookmarks = mergedBookmarks
+  else delete out.dse_bookmarks
+
   const mergedElectives = mergeElectives(local.dse_electives, cloudSnap.dse_electives)
   if (Object.keys(mergedElectives).length > 0) out.dse_electives = mergedElectives
   else delete out.dse_electives
 
   return out
+}
+
+/** 雲端收藏逐條驗形：server 只做 key 白名單，內容形狀由呢度把關。 */
+function cleanBookmarks(v: unknown): { items: Bookmark[]; deleted: BookmarkTombstone[] } | undefined {
+  if (!v || typeof v !== 'object') return undefined
+  const o = v as { items?: unknown; deleted?: unknown }
+  const str = (x: unknown, max: number) => typeof x === 'string' && x.length > 0 && x.length <= max
+  const items = (Array.isArray(o.items) ? o.items : []).filter((b): b is Bookmark => {
+    const x = b as Partial<Bookmark>
+    return str(x?.subjectId, 64) && str(x?.questionId, 100) && typeof x?.ts === 'number' && Number.isFinite(x.ts)
+  }).map((b) => ({
+    subjectId: b.subjectId, questionId: b.questionId,
+    topic: typeof b.topic === 'string' ? b.topic.slice(0, 128) : '',
+    folder: typeof b.folder === 'string' && b.folder ? b.folder.slice(0, 20) : '未分類',
+    ts: b.ts,
+  })).slice(0, 300)
+  const deleted = (Array.isArray(o.deleted) ? o.deleted : []).filter((t): t is BookmarkTombstone => {
+    const x = t as Partial<BookmarkTombstone>
+    return str(x?.subjectId, 64) && str(x?.questionId, 100) && typeof x?.ts === 'number' && Number.isFinite(x.ts)
+  }).slice(0, 300)
+  return { items, deleted }
+}
+
+/**
+ * 收藏合併：兩邊 union，同一題以 ts 較新者為準（改分類會更新 ts）；
+ * 墓碑 ts >= 收藏 ts 就刪走，之後重新收藏（ts 更新）會贏返墓碑。
+ */
+export function mergeBookmarks(
+  local: { items: Bookmark[]; deleted: BookmarkTombstone[] } | undefined,
+  cloud: { items: Bookmark[]; deleted: BookmarkTombstone[] } | undefined,
+): { items: Bookmark[]; deleted: BookmarkTombstone[] } | undefined {
+  const L = cleanBookmarks(local)
+  const C = cleanBookmarks(cloud)
+  if (!L && !C) return undefined
+  const key = (x: { subjectId: string; questionId: string }) => `${x.subjectId}|${x.questionId}`
+  const items = new Map<string, Bookmark>()
+  for (const b of [...(C?.items ?? []), ...(L?.items ?? [])]) {
+    const prev = items.get(key(b))
+    if (!prev || b.ts >= prev.ts) items.set(key(b), b)
+  }
+  const deleted = new Map<string, BookmarkTombstone>()
+  for (const t of [...(C?.deleted ?? []), ...(L?.deleted ?? [])]) {
+    const prev = deleted.get(key(t))
+    if (!prev || t.ts >= prev.ts) deleted.set(key(t), t)
+  }
+  for (const [k, t] of deleted) {
+    const b = items.get(k)
+    if (b && t.ts >= b.ts) items.delete(k)
+    else if (b) deleted.delete(k) // 重新收藏贏咗，墓碑冇存在意義
+  }
+  return {
+    items: [...items.values()].sort((a, b) => b.ts - a.ts).slice(0, 300),
+    deleted: [...deleted.values()].sort((a, b) => b.ts - a.ts).slice(0, 300),
+  }
 }
 
 /**
@@ -512,6 +589,14 @@ export function applyLocal(s: Snapshot): void {
     if (Array.isArray(s.dse_reverse_log)) {
       localStorage.setItem(KEYS.reverseLog, JSON.stringify(s.dse_reverse_log))
     }
+    // 收藏：有值先覆蓋（包括空 items＝另一部機刪晒／換用戶乾淨石板）；
+    // undefined＝舊快照冇呢欄，唔郁本機。普通事件通知 UI，唔觸發再上傳。
+    const cleanBm = cleanBookmarks(s.dse_bookmarks)
+    if (cleanBm) {
+      localStorage.setItem(KEYS.bookmarks, JSON.stringify(cleanBm.items))
+      localStorage.setItem(BOOKMARK_TOMBSTONES_KEY, JSON.stringify(cleanBm.deleted))
+      window.dispatchEvent(new Event('dse-bookmarks'))
+    }
     if (s.dse_electives && typeof s.dse_electives === 'object') {
       localStorage.setItem(KEYS.electives, JSON.stringify(s.dse_electives))
       window.dispatchEvent(new Event(ELECTIVES_EVENT))
@@ -532,6 +617,7 @@ export function emptySnapshot(): Snapshot {
     dse_topic_stats: {},
     dse_active_session: null,
     dse_electives: {},
+    dse_bookmarks: { items: [], deleted: [] },
     updatedAt: null,
     syncedAt: null,
   }

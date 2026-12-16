@@ -1,29 +1,36 @@
+import { subjectNotesDescription, subjectPracticeDescription } from '@/lib/dynamicSeoDescriptions'
+
+// 2026-12-16 P3 SEO：中文 description 65–80 字元、HKDSE 關鍵字前置、
+// 唔寫題數（cached metadata 數字會過時）。模板正本喺
+// lib/dynamicSeoDescriptions.ts，呢度只做科目頁入口。
 export function subjectDescription(name: string, comingSoon = false): string {
   if (comingSoon) {
-    return `DSE Level Up 的${name}頁說明本科課題範圍。${name}練習暫未開放，開放後會喺呢度公佈；現時唔好當本站有${name}練習題。材料並非香港考試及評核局官方試題或評分安排，只供溫習參考。`
+    const description = `HKDSE ${name}科目練習暫未開放：本頁先說明課題範圍，開放後會在此公佈。現時本站未有此科練習題，請勿當作已提供。`
+    return Array.from(description).length < 65
+      ? `${description}只供溫習參考。請配合課本溫習。`
+      : description
   }
-  const description = `DSE Level Up 的${name}頁提供按課題選擇原創改寫練習的入口，並說明選擇題與書寫題的不同作答方式。題目與解析只供溫習參考，並非香港考試及評核局官方試題或評分安排，應配合課本、課堂及教師指引使用。公開題庫會持續更新，實際題數及可用題型在開啟頁面後確認，不把未提供的卷別或技能宣稱為已涵蓋。`
-  return Array.from(description).length < 150 ? `${description}可隨時選讀。` : description
+  return subjectPracticeDescription(name)
 }
 
 export function notesDescription(name: string): string {
-  const description = `DSE Level Up 的${name}學科筆記按課題整理核心概念、必記要點、考試技巧與常見陷阱，可閱讀、列印或儲存為 PDF，再連到相關課題練習。筆記內容與即時公開題庫分開呈現，個人進度按裝置練習紀錄顯示。材料並非香港考試及評核局官方試題或評分安排，只供溫習參考，應配合課本、課堂及教師指引使用。`
-  return Array.from(description).length < 150 ? `${description}可隨時選讀。` : description
+  return subjectNotesDescription(name)
 }
 
 // 創辦人 2026-12-12 確認嘅指定頁 SEO override（增長組草稿，對準查詢詞）。
+// 2026-12-16 P3：description 同步精簡至 65–80 字元，聲稱不變。
 // 只影響列明嗰頁，其他科目照用上面 template。
 export const SUBJECT_METADATA_OVERRIDES: Record<string, { title: string; description: string }> = {
   'ethics-religious': {
-    title: '倫理與宗教 DSE 題目 | 按課題練習 | DSE Level Up',
-    description: '倫理與宗教 DSE 題目按課題練習，以書寫題為主，另設選擇題供溫習概念。2027 年此科考卷沒有選擇題。題目只供溫習參考，並非考評局官方試題。',
+    title: 'HKDSE 倫理與宗教科目練習 | 按課題練習 | DSE Level Up',
+    description: 'HKDSE 倫理與宗教科目練習：按課題做書寫題，並以選擇題溫習概念。2027 年此科考卷沒有選擇題，題目並非考評局官方試題，只供溫習參考。',
   },
 }
 
 export const NOTES_METADATA_OVERRIDES: Record<string, { title: string; description: string }> = {
   pe: {
-    title: 'DSE PE Notes | 體育筆記，可免費列印 PDF | DSE Level Up',
-    description: 'DSE PE notes 按課題整理體育核心概念、考試技巧與常見陷阱，可免費閱讀、列印或儲存為 PDF，再做相關練習。只供溫習參考，並非考評局官方試題。',
+    title: 'HKDSE 體育筆記 | DSE PE Notes，可列印 PDF | DSE Level Up',
+    description: 'HKDSE 體育科筆記：按課題整理核心概念、必記要點、考試技巧與常見陷阱，可免費閱讀、列印或儲存 PDF，再做相關科目練習。只供溫習參考。',
   },
 }
 

@@ -3,14 +3,16 @@
 import Link from 'next/link'
 import { Coffee, Footprints, Headphones, Wind} from 'lucide-react'
 import { useLocale} from '@/lib/i18n'
-import { IG_GROUP_ENTRY_NOTE} from '@/lib/site'
+import { OFFICIAL_SOCIAL} from '@/lib/site'
+import ExternalLinkGate from '@/components/ExternalLinkGate'
 import SpotIcon from '@/src/components/ui/SpotIcon'
 import type { SensoryPref} from './SensoryMenu'
 
 // 呼吸空間入口（階段 3 合併組）：一個入口、入面分區 ——
-// 呼吸／聲音／落地／放榜等待／時間囊／同戰友傾偈。
+// 呼吸／聲音／落地／放榜等待／時間囊／官方帳戶。
 // 子頁 URL 全部保留（/relax/breathing、/relax/solo、/relax/grounding、
-// /waiting、/capsule、/relax/group），唔做 redirect，深連結唔斷。
+// /waiting、/capsule），唔做 redirect，深連結唔斷。/relax/group 已移除
+// 站外群組連結（P0 審計 2026-12-16），只留官方帳戶同熱線說明。
 // 每區：標題＋一行說明＋一掣，用分隔線分區，唔用六張同款卡。
 // 熱線由 layout 嘅 EmergencyBanner 喺內容之前出，呢度唔重複、唔遮。
 //
@@ -164,18 +166,21 @@ className="flex size-28 shrink-0 flex-col items-center justify-center rounded-fu
 </Link>
 </section>
 
-{/* ── 同戰友傾偈 ── */}
-<section aria-labelledby="relax-group" className="border-t border-line py-6">
-<h2 id="relax-group" className="font-serif text-xl text-ink">
-{en? 'Talk with fellow students': '同同學傾偈'}
+{/* ── 官方帳戶（站外未受控群組連結已移除，P0 審計 2026-12-16） ── */}
+<section aria-labelledby="relax-official" className="border-t border-line py-6">
+<h2 id="relax-official" className="font-serif text-xl text-ink">
+{en? 'Official accounts': '官方帳戶'}
 </h2>
 <p className="mt-1 text-sm leading-relaxed text-ink-soft">
-{en? 'Chat, ask questions, or just watch others log their mood.': '傾偈、問問題、純粹睇人記錄心情都得。'}
+{en? 'Study tips and updates live on our official accounts. This site itself has no chat, comments or groups.': '溫書貼士同更新喺我哋官方帳戶。本站本身冇聊天、冇留言、冇群組。'}
 </p>
-<p className="mt-1 text-xs text-ink-muted">{en? IG_GROUP_ENTRY_NOTE.en: IG_GROUP_ENTRY_NOTE.zh}</p>
-<Link href="/relax/group" className={`${buttonClass} mt-3`}>
-{en? 'See how to join': '睇點樣加入'}
-</Link>
+<div className="mt-3 flex flex-wrap gap-2">
+{OFFICIAL_SOCIAL.map((s) => (
+<ExternalLinkGate key={s.platform} href={s.href} platform={s.platform} className={buttonClass}>
+{s.platform} {s.handle}
+</ExternalLinkGate>
+))}
+</div>
 </section>
 
 <p className="border-t border-line pt-4 text-center text-xs text-ink-soft">

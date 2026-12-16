@@ -37,7 +37,7 @@ import CantoneseView from './CantoneseView'
 // ⚠️ 2026-09-19 之前入口曾經在 /subjects/chinese 頂部，已刪 —— 這不屬於任何一科。
 
 // 2026-12-12 雙語收尾：metadata 按伺服器語言出中／英版（lib/serverLocale.ts）。
-// 中文版逐字不變；英文 description 同樣 150–160 字元。
+// 2026-12-16 P3：中文 description 65–80 字元、HKDSE 關鍵字前置；英文 140–160 字元，聲稱同步。
 export async function generateMetadata() {
   const locale = await getServerLocale()
   const en = locale === 'en'
@@ -45,9 +45,7 @@ export async function generateMetadata() {
     title: en
       ? 'Everyday Cantonese for newcomers | DSE Level Up'
       : '新來港・香港日常廣東話 | DSE Level Up', // i18n-exempt: 中文 SEO title（英文版喺上面三元）
-    description: en
-      ? 'Everyday Cantonese for students new to Hong Kong: sixteen scenes here with Jyutping, Putonghua and English, word lists and usage notes. Not a DSE subject.'
-      : '為新來港學生整理香港日常廣東話的生活情境，提供常用粵語、粵拼、普通話及英文對照、溝通目的與詞語表；這是獨立生活支援課程，不屬中國語文科或任何 DSE 考試科目，協助學生在校園與社區溝通時理解常用說法和文化提示。各場景均配有文化提示，讓學習者可按自己的日常需要選擇並反覆閱讀，再熟習實際用法。可隨時選讀。', // i18n-exempt: 中文 SEO description（英文版喺上面三元）
+    description: en ? 'Everyday Cantonese in Hong Kong for newcomers: practical scene expressions with Jyutping, Putonghua and English, word lists and usage notes for daily life.' : '香港日常廣東話學習：為新來港學生整理生活場景常用表達，附粵拼、普通話與英文對照、詞語表和用法提示，支援日常溝通。這是獨立生活支援，不屬 DSE 科目。', // i18n-exempt: 中文 SEO description（英文版喺上面三元）
   }, '/cantonese', locale)
 }
 

@@ -123,19 +123,19 @@ export default function HomePage() {
   const secondaryEntries = [
     {
       href: '/notes',
-      img: '/illustrations/subjects/chinese.svg',
+      img: '/illustrations/subjects/chinese.webp',
       title: en ? 'Subject notes and concept lookup' : '學科筆記同查概念',
       body: en ? 'Read one topic at a time, or look up a concept when a question raises it. We work through it with you, step by step.' : '一次睇一個課題，或者做題時查一個概念。我哋陪你一步一步拆清楚。',
     },
     {
       href: '/paper-warrior',
-      img: '/illustrations/empty-print.svg',
+      img: '/illustrations/empty-print.webp',
       title: en ? 'Printable practice papers' : '列印練習卷',
       body: en ? 'Print one set and work through it on paper, at your own pace. Today, just this small step is enough.' : '印一份出嚟，用紙筆慢慢做。今日先做好呢一小步，已經足夠。',
     },
     {
       href: '/relax',
-      img: '/illustrations/sound-lofi.svg',
+      img: '/illustrations/sound-lofi.webp',
       title: en ? 'Breathing space' : '呼吸空間',
       body: en ? 'Breathing, sounds, grounding and the time capsule. Resting is part of learning, not falling behind.' : '呼吸、聲音、落地練習同時間囊。休息係學習嘅一部分，唔係落後。',
     },
@@ -248,7 +248,7 @@ export default function HomePage() {
       <section aria-labelledby="homepage-demo" className="border-t border-line px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl">
           <h2 id="homepage-demo" className="heading-balance font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            {en ? 'See how one question feels' : '睇吓一題點做'}
+            {en ? 'See how one HKDSE practice question feels' : '睇吓一題 HKDSE 練習點做'}
           </h2>
           <p className="reading-pretty mb-6 mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
             {en
@@ -276,7 +276,7 @@ export default function HomePage() {
       <section aria-labelledby="homepage-more" className="border-t border-line px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl">
           <h2 id="homepage-more" className="heading-balance font-serif text-2xl font-bold tracking-tight text-ink">
-            {en ? 'More ways to learn, at your pace' : '其他學習方法，按你節奏'}
+            {en ? 'HKDSE notes and printable papers, at your pace' : 'HKDSE 學科筆記同列印練習卷，按你節奏'}
           </h2>
           <ul className="mt-4 divide-y divide-line border-y border-line">
             {secondaryEntries.map((entry) => (
@@ -286,8 +286,12 @@ export default function HomePage() {
                   prefetch={false}
                   className="group flex items-center gap-4 py-4 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
+                  {/* 直接用 WebP，唔經包住 base64 WebP 嘅 SVG wrapper：審計量到
+                      chinese.svg／sound-lofi.svg naturalWidth 0（lazy 未載入／wrapper
+                      解碼唔可靠）。三張共約 16KB、fetchPriority low，eager 載入唔搶
+                      首屏，捲到落嚟已經有圖。 */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={entry.img} alt="" aria-hidden width={640} height={427} loading="lazy" className="h-14 w-20 shrink-0 rounded-lg object-cover transition-transform duration-200 group-hover:-translate-y-0.5" />
+                  <img src={entry.img} alt="" aria-hidden width={320} height={214} loading="eager" fetchPriority="low" decoding="async" className="h-14 w-20 shrink-0 rounded-lg object-cover transition-transform duration-200 group-hover:-translate-y-0.5" />
                   <span className="min-w-0">
                     <span className="block text-base font-medium text-ink">{entry.title}</span>
                     <span className="reading-pretty mt-0.5 block text-sm leading-relaxed text-ink-muted">{entry.body}</span>

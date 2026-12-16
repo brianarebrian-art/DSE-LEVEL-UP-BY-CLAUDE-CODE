@@ -30,6 +30,8 @@ export const USER_SCOPED_TABLES = [
   'mock_exam_email_logs',
   'mock_exam_profiles',
   'notes_entitlements', // 收費筆記下載權；刪帳號即清走，唔保留下載資格
+  'print_paper_credits', // 列印卷額度；刪帳號即清走
+  'referral_codes', // 推薦碼；刪帳號即清走，唔保留推薦資格
 ] as const
 
 /**
@@ -41,6 +43,11 @@ export const NOT_USER_SCOPED = [
     table: 'notes_orders',
     why: '收費筆記訂單係付款紀錄。私隱政策已寫明付款紀錄只保留會計、退款或爭議所需時間；' +
       '刪帳號唔即時刪訂單，否則退款同爭議無從核對。下載權（notes_entitlements）則照刪。',
+  },
+  {
+    table: 'print_paper_ledger',
+    why: '列印卷額度帳本係付款同退款紀錄。私隱政策已寫明付款紀錄只保留會計、退款或爭議所需時間；' +
+      '刪帳號唔即時刪帳本，否則退款同爭議無從核對。額度（print_paper_credits）則照刪。',
   },
   {
     table: 'review_decisions',

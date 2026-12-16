@@ -13,6 +13,9 @@ export default function PracticeMoreMenu({
   qLeftLabel,
   qLeftUrgent,
   onCycleTimer,
+  sessionTimer,
+  sessionLeftLabel,
+  onCycleSessionTimer,
   onRest,
 }: {
   en: boolean
@@ -21,6 +24,10 @@ export default function PracticeMoreMenu({
   qLeftLabel: string | null
   qLeftUrgent: boolean
   onCycleTimer: () => void
+  /** 可選單節倒數秒數，0=關閉（預設）。 */
+  sessionTimer: number
+  sessionLeftLabel: string | null
+  onCycleSessionTimer: () => void
   onRest: () => void
 }) {
   const [open, setOpen] = useState(false)
@@ -55,6 +62,11 @@ export default function PracticeMoreMenu({
       >
         <MoreHorizontal size={16} aria-hidden />
         <span className="text-[11px]">{en ? 'More' : '更多'}</span>
+        {sessionLeftLabel && (
+          <span className="text-[11px] tabular-nums text-ink-muted" aria-hidden>
+            {sessionLeftLabel}
+          </span>
+        )}
         {!hideTimer && perQTimer !== 0 && qLeftLabel && (
           <span
             className={`text-[11px] tabular-nums ${qLeftUrgent ? 'text-gold' : 'text-ink-muted'}`}
@@ -102,6 +114,37 @@ export default function PracticeMoreMenu({
                 <span className={`ml-auto text-xs tabular-nums ${qLeftUrgent ? 'text-gold' : 'text-ink-muted'}`}>
                   {qLeftLabel}
                 </span>
+              )}
+            </button>
+          )}
+          {!hideTimer && (
+            <button
+              type="button"
+              onClick={onCycleSessionTimer}
+              aria-label={
+                sessionTimer === 0
+                  ? en
+                    ? 'Turn on the optional session countdown'
+                    : '開啟單節倒數（可選，模擬考試節奏）'
+                  : en
+                    ? `Session countdown ${sessionTimer / 60} minutes — tap to change`
+                    : `單節倒數 ${sessionTimer / 60} 分鐘，撳一下換設定`
+              }
+              title={
+                en
+                  ? 'Session countdown: off / 10 / 20 / 30 minutes. Default off; time-up never ends the set.'
+                  : '單節倒數：關 / 10 / 20 / 30 分鐘。預設關閉；時間到唔會強制結束。'
+              }
+              className={`flex w-full min-h-12 items-center gap-2 rounded-[10px] px-3 text-left text-sm transition-colors hover:bg-surface-sunken ${
+                sessionTimer === 0 ? 'text-ink-muted' : 'text-accent'
+              }`}
+            >
+              <Timer size={14} aria-hidden />
+              {sessionTimer === 0
+                ? en ? 'Session countdown (optional)' : '單節倒數（可選）'
+                : en ? `Session ${sessionTimer / 60} min` : `單節 ${sessionTimer / 60} 分鐘`}
+              {sessionLeftLabel && sessionTimer !== 0 && (
+                <span className="ml-auto text-xs tabular-nums text-ink-muted">{sessionLeftLabel}</span>
               )}
             </button>
           )}

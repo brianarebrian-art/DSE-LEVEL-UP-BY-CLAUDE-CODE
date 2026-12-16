@@ -79,6 +79,10 @@ import {
   getQuestionTimer, setQuestionTimer, remainingSeconds, isTimeUp,
   TIMER_OPTIONS, type TimerOption,
 } from '@/lib/questionTimer'
+import {
+  getSessionTimer, setSessionTimer, sessionRemainingSeconds, isSessionTimeUp,
+  SESSION_TIMER_OPTIONS, type SessionTimerOption,
+} from '@/lib/sessionTimer'
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr]
@@ -448,6 +452,15 @@ export default function PracticeSession({
   const timerVisible = perQTimer !== 0 && !hideTimer
   const qLeft = remainingSeconds(perQTimer, qSpent)
   const qTimeUp = timerVisible && answerState === null && isTimeUp(perQTimer, qSpent)
+
+  // ── 可選單節倒數（模擬節奏，預設關閉）──────────────────────────────────
+  // 以 elapsed（休息會順延 startTime）倒數；到零只提示一次，唔強制結束。
+  const [sessionTimer, setSessionTimerState] = useState<SessionTimerOption>(0)
+  const [sessionTimeUpDismissed, setSessionTimeUpDismissed] = useState(false)
+  useEffect(() => { setSessionTimerState(getSessionTimer()) }, [])
+  const sessionTimerVisible = sessionTimer !== 0 && !hideTimer && !quiet
+  const sessionLeft = sessionRemainingSeconds(sessionTimer, elapsed)
+  const sessionTimeUp = sessionTimerVisible && isSessionTimeUp(sessionTimer, elapsed)
 
   const currentQ = questions[current]
   const totalQ = questions.length
@@ -1136,6 +1149,15 @@ export default function PracticeSession({
                   setQStart(Date.now())
                   setQSpent(0)
                 }}
+                sessionTimer={sessionTimer}
+                sessionLeftLabel={sessionTimerVisible ? formatTime(sessionLeft) : null}
+                onCycleSessionTimer={() => {
+                  const i = SESSION_TIMER_OPTIONS.indexOf(sessionTimer)
+                  const nextOpt = SESSION_TIMER_OPTIONS[(i + 1) % SESSION_TIMER_OPTIONS.length]
+                  setSessionTimerState(nextOpt)
+                  setSessionTimer(nextOpt)
+                  setSessionTimeUpDismissed(false)
+                }}
                 onRest={() => setRestOpen(true)}
               />
               {/* 無障礙入口：練習沉浸時頂欄常駐（含桌面），一撳可達。 */}
@@ -1236,6 +1258,24 @@ export default function PracticeSession({
               {tr('時間到 —— 唞一唞都得，想繼續就繼續，冇嘢會因為咁而改變。',
                   'Time’s up — take a breather if you like. Carry on whenever; nothing changes because of it.')}
             </p>
+          )}
+
+          {/* 單節倒數到零：只提示，唔交卷、唔跳題、唔扣分；學生揀繼續或閂計時。 */}
+          {sessionTimeUp && !sessionTimeUpDismissed && (
+            <div className="blindspot-in mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gold" role="status">
+              <span>
+                {tr('呢節嘅倒數到咗。唔使趕 —— 可以慢慢做完，或者休息吓。',
+                    'Your session countdown has finished. No rush — finish at your own pace, or take a break.')}
+              </span>
+              <button type="button" onClick={() => setSessionTimeUpDismissed(true)}
+                className="inline-flex min-h-11 items-center text-accent underline underline-offset-2">
+                {tr('繼續做，唔再提', 'Keep going, no more reminders')}
+              </button>
+              <button type="button" onClick={() => { setSessionTimerState(0); setSessionTimer(0) }}
+                className="inline-flex min-h-11 items-center text-accent underline underline-offset-2">
+                {tr('閂咗倒數', 'Turn the countdown off')}
+              </button>
+            </div>
           )}
 
           {/* Options. Real buttons: aria-pressed is the choice, aria-disabled keeps

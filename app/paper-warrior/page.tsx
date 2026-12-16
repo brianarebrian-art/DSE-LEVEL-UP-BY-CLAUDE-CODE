@@ -9,8 +9,8 @@ export async function generateMetadata() {
   const locale = await getServerLocale()
   const en = locale === 'en'
   return completeSeoMetadata({
-    title: en ? 'Printable practice papers | DSE Level Up' : '列印練習卷 | DSE Level Up',
-    description: en ? 'Build a printable A4 practice paper from the question bank. Core features are free; printable papers: one free trial, then HK$12 single or HK$79 for 10.' : '從題庫建立可列印的 A4 練習卷，供你以紙筆完成後再回來自行對照答案。',
+    title: en ? 'HKDSE printable practice papers | DSE Level Up' : 'HKDSE 列印練習卷｜文憑試模擬練習卷 | DSE Level Up',
+    description: en ? 'HKDSE printable practice papers by subject and topic: write on paper, then check answers. One free trial, then HK$12 single or HK$79 for 10.' : 'HKDSE 文憑試列印練習卷：按科目與課題組卷，紙筆作答後自行對答案。免費試一份，之後單份 HK$12、十份套裝 HK$79。並非考評局試卷。',
   }, '/paper-warrior', locale)
 }
 

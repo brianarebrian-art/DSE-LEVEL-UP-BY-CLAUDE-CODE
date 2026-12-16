@@ -13,8 +13,8 @@ export async function generateMetadata() {
   const locale = await getServerLocale()
   const en = locale === 'en'
   return completeSeoMetadata({
-    title: en ? 'Subject notes | DSE Level Up' : '學科筆記 | DSE Level Up',
-    description: en ? 'Browse DSE subject notes by subject and topic, with bank explanations, common traps and your own practice records shown separately.' : '瀏覽按 DSE 學科與課題整理的學科筆記索引；每科頁面把題庫既有解析、常見陷阱和你的本機練習紀錄分開呈現，不在開啟時由模型即時改寫內容，讓你可回到原有題目脈絡溫習，並清楚分辨公開題庫資料與只屬於自己的練習紀錄。各項題數與課題會按現有資料顯示，學生可從索引進入相應科目繼續閱讀，方便作有脈絡的溫習。',
+    title: en ? 'HKDSE subject notes | Diploma topic notes | DSE Level Up' : 'HKDSE 學科筆記｜文憑試課題筆記 | DSE Level Up',
+    description: en ? 'HKDSE subject notes by subject and topic: core concepts, must-know points, exam technique and common traps, printable and linked to topic practice.' : 'HKDSE 文憑試學科筆記：按科目與課題整理核心概念、必記要點、考試技巧與常見陷阱，可列印或儲存 PDF，並連到同課題原創練習。先理解概念。',
   }, '/notes', locale)
 }
 

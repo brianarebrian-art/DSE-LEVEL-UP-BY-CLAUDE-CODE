@@ -159,3 +159,42 @@ test('supabaseBank fetches remaining pages when Content-Range total exceeds PAGE
     else process.env.QBANK_SOURCE = prevMode
   }
 })
+
+test('loadQuestionFromSupabase queries only the paired rows, not the whole bank', async () => {
+  const prevUrl = process.env.SUPABASE_URL
+  const prevSvc = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const prevMode = process.env.QBANK_SOURCE
+  const origFetch = globalThis.fetch
+  try {
+    supabaseBank.clearSupabaseBankCache()
+    delete process.env.QBANK_SOURCE
+    process.env.SUPABASE_URL = 'https://example.supabase.co'
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'sb_secret_test_only'
+    const seenUrls: string[] = []
+    globalThis.fetch = (async (input: string | URL | Request) => {
+      const url = String(input)
+      seenUrls.push(url)
+      return new Response(JSON.stringify([makeMcRow('math-q9', 'loci')]), { status: 200 })
+    }) as typeof fetch
+
+    const q = await supabaseBank.loadQuestionFromSupabase('math', 'math-q9_en')
+    assert.equal(q?.id, 'math-q9')
+    assert.equal(seenUrls.length, 1)
+    assert.match(seenUrls[0], /id=in\.\(/)
+    assert.match(seenUrls[0], /published=eq\.true/)
+    assert.match(seenUrls[0], /grade=eq\.A/)
+    // Second check of the same question is served from the single cache.
+    const again = await supabaseBank.loadQuestionFromSupabase('math', 'math-q9')
+    assert.equal(again?.id, 'math-q9')
+    assert.equal(seenUrls.length, 1)
+  } finally {
+    globalThis.fetch = origFetch
+    supabaseBank.clearSupabaseBankCache()
+    if (prevUrl === undefined) delete process.env.SUPABASE_URL
+    else process.env.SUPABASE_URL = prevUrl
+    if (prevSvc === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevSvc
+    if (prevMode === undefined) delete process.env.QBANK_SOURCE
+    else process.env.QBANK_SOURCE = prevMode
+  }
+})

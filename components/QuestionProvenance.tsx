@@ -81,12 +81,12 @@ export default function QuestionProvenance({ questionId, meta }: { questionId: s
         ) : (
           <>
             <span className="text-ink-soft font-medium">
-              {en ? 'Automated checks only' : '經自動檢查'}
+              {en ? 'AI-assisted draft, automated checks only' : 'AI 協作初稿，經自動檢查'}
             </span>
             {' — '}
             {en
-              ? 'terminology and register, structure and difficulty mix, format and completeness.'
-              : '術語與書面語、結構與難度比例、格式與材料齊備。'}
+              ? 'terminology and register, structure and difficulty mix, format and completeness. No registered-teacher review.'
+              : '術語與書面語、結構與難度比例、格式與材料齊備。未經註冊教師審定。'}
           </>
         )}
         {' '}

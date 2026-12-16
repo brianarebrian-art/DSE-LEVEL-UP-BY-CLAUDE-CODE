@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
   if (!meta) notFound()
   const override = SUBJECT_METADATA_OVERRIDES[subject]
   return completeSeoMetadata({
-    title: override?.title ?? `${meta.name} | DSE Level Up`,
+    title: override?.title ?? `HKDSE ${meta.name}科目練習 | DSE Level Up`,
     description: override?.description ?? subjectDescription(meta.name, meta.status === 'coming-soon'),
     openGraph: { type: 'article' },
   }, `/subjects/${subject}`)

@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import GoogleSignInButton from "../../components/auth/GoogleSignInButton";
+import GuardianConsent from "../../components/GuardianConsent";
 import { useAuthSession } from "../../lib/auth/session";
 import { useLocale } from "../../lib/i18n";
 import type { NotesPackCode } from "../../lib/notesPack/catalog";
@@ -61,6 +62,10 @@ const ERROR_TEXT: Record<string, { zh: string; en: string }> = {
     zh: "揀科數量唔啱，請檢查再試。",
     en: "The number of subjects does not match the pack. Please check and try again.",
   },
+  guardian_consent_required: {
+    zh: "付款前請先勾選年齡／監護人同意聲明。",
+    en: "Please tick the age / guardian-consent statement before paying.",
+  },
   checkout_not_live: {
     zh: "收費暫未開放，唔會收費。",
     en: "Paid checkout is not open yet. You have not been charged.",
@@ -92,6 +97,7 @@ export default function NotesPackClient({
   const [chosen, setChosen] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [guardianConsent, setGuardianConsent] = useState(false);
 
   const needed = pack === "single" ? 1 : 3;
   const price = pack === "single" ? 39 : 99;
@@ -171,6 +177,10 @@ export default function NotesPackClient({
 
   async function buy() {
     if (busy || chosen.length !== needed) return;
+    if (!guardianConsent) {
+      setError(errorText("guardian_consent_required", en));
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -178,6 +188,7 @@ export default function NotesPackClient({
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
+          guardianConsent: true,
           pack,
           locale: en ? "en" : "zh",
           selections: chosen.map((subject) => ({
@@ -330,11 +341,13 @@ export default function NotesPackClient({
           </p>
         ) : null}
 
+        <GuardianConsent en={en} checked={guardianConsent} onChange={setGuardianConsent} id="notes-guardian-consent" />
+
         <div className="mt-6">
           {status === "authenticated" ? (
             <button
               type="button"
-              disabled={busy || chosen.length !== needed || launchedSubjects.length === 0}
+              disabled={busy || !guardianConsent || chosen.length !== needed || launchedSubjects.length === 0}
               aria-busy={busy}
               onClick={() => void buy()}
               className="btn-primary min-h-11 w-full"

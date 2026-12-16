@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
-import { loadBank } from '@/lib/practice/bankCache'
+import { loadBankQuestion } from '@/lib/practice/bankCache'
 import { checkMc, writtenKey } from '@/lib/practice/publicQuestion'
 import { isMCQuestion, isWrittenQuestion } from '@/data/questions/types'
 import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
@@ -20,6 +20,7 @@ function validQuestionId(id: string): boolean {
  * Guests are allowed: charter §3.1 still forbids cloud progress for them.
  */
 export async function POST(request: Request) {
+  const startedAt = Date.now()
   const read = await readJsonLimited<{
     subjectId?: unknown
     questionId?: unknown
@@ -54,16 +55,26 @@ export async function POST(request: Request) {
     )
   }
 
-  const bank = await loadBank(subjectId)
-  // 舊書籤／紀錄可能帶 _en 後綴 id，合併後主 id 冇後綴，兩邊都認。
-  const question =
-    bank.find((q) => q.id === questionId) ??
-    bank.find((q) => q.id === questionId.replace(/_en$/, ''))
+  // 單題查詢，唔好為對一題答案載入成科題池（cold instance 要幾秒）。
+  // 舊書籤／紀錄可能帶 _en 後綴 id，loadBankQuestion 兩邊都認。
+  let question: Awaited<ReturnType<typeof loadBankQuestion>>
+  try {
+    question = await loadBankQuestion(subjectId, questionId)
+  } catch {
+    return NextResponse.json(
+      { error: 'bank_unavailable' },
+      { status: 503, headers: { 'cache-control': 'no-store', 'retry-after': '5' } },
+    )
+  }
   if (!question) {
     return NextResponse.json({ error: 'not_found' }, { status: 404 })
   }
 
-  const noStore = { 'cache-control': 'no-store' }
+  const noStore = {
+    'cache-control': 'no-store',
+    // 俾效能量測用：server 處理時間，唔含網絡。唔載任何題目資料。
+    'server-timing': `check;dur=${Date.now() - startedAt}`,
+  }
 
   if (isMCQuestion(question)) {
     const chosenText = read.value?.chosenText

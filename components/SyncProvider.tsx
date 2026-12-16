@@ -211,7 +211,15 @@ export default function SyncProvider({ children }: { children: React.ReactNode }
       if (maySync) schedulePush()
     }
     window.addEventListener(PROGRESS_EVENT, onChange)
-    return () => window.removeEventListener(PROGRESS_EVENT, onChange)
+    // 收藏本機改動（detail.local）同樣排程上傳；雲端合併寫入派普通事件，唔入呢度。
+    const onBookmarks = (e: Event) => {
+      if ((e as CustomEvent<{ local?: boolean }>).detail?.local) onChange()
+    }
+    window.addEventListener('dse-bookmarks', onBookmarks)
+    return () => {
+      window.removeEventListener(PROGRESS_EVENT, onChange)
+      window.removeEventListener('dse-bookmarks', onBookmarks)
+    }
   }, [maySync, schedulePush, bump])
 
   // Auto-recover when the network returns (防線 F): re-run a full pull+merge so we

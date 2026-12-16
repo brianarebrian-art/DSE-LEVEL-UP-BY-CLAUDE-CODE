@@ -25,8 +25,8 @@ export async function generateMetadata() {
   const locale = await getServerLocale()
   const en = locale === 'en'
   return completeSeoMetadata({
-    title: en ? 'Privacy policy | DSE Level Up' : '私隱政策 | DSE Level Up',
-    description: en ? 'How DSE Level Up handles on-device data, synced data, account data, printable-paper payment records and deletion.' : '閱讀 DSE Level Up 對本機資料、同步資料、帳戶資料與保留期限的實際處理方式，並了解你可如何查看、刪除或停止同步個人紀錄；政策按現有程式與資料庫行為說明，不以空泛承諾取代細節，亦交代啟用不同登入後端時電郵資料是否會儲存的差異。你可在使用前先比較政策所述處理方式與自己選用的功能，作出知情的使用決定。',
+    title: en ? 'Privacy policy | HKDSE practice platform | DSE Level Up' : '私隱政策｜HKDSE 文憑試練習平台 | DSE Level Up',
+    description: en ? 'DSE Level Up privacy policy: how HKDSE practice records, on-device and synced data, account data and printable-paper payments are handled and deleted.' : 'DSE Level Up 私隱政策：說明 HKDSE 練習紀錄、本機與同步資料、帳戶和列印卷付款資料的處理、保留期限與刪除方式。使用前請先閱讀。',
   }, '/privacy', locale)
 }
 

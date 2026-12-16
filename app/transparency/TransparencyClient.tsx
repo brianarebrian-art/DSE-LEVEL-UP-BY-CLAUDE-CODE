@@ -126,8 +126,8 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
         </h2>
         <p className="text-ink-soft leading-relaxed mb-5">
           {en
-            ? 'Every question passes automated gates before it goes live: terminology and written-register checks, structural and difficulty-mix validation, and a format gate that refuses anything with missing materials. These are machine checks, not a person signing off on each question, and we do not claim otherwise.'
-            : '每一條題目上線前都要通過自動閘：術語同書面語檢查、結構同難度比例驗證、以及一個材料唔齊就唔畀過嘅格式閘。呢啲係機器檢查，唔係有人逐題簽名 —— 我哋唔會扮有。'}
+            ? 'Every question starts as an AI-assisted draft co-authored with DSE alumni, then passes automated gates before it goes live: terminology and written-register checks, structural and difficulty-mix validation, and a format gate that refuses anything with missing materials. These are machine checks, not a person signing off on each question. Questions have not been reviewed by registered teachers, and we do not claim otherwise. There is no “teacher-approved” badge anywhere on this site.'
+            : '每一條題目都係由 DSE 舊生同 AI 協作嘅初稿，上線前要通過自動閘：術語同書面語檢查、結構同難度比例驗證、以及一個材料唔齊就唔畀過嘅格式閘。呢啲係機器檢查，唔係有人逐題簽名。題目未經註冊教師審定 —— 我哋唔會扮有，本站亦冇任何「教師已審定」徽章。'}
         </p>
         {/* 2026-09-30（UX 循環 LOOP 12）：講清楚每題有咩、冇咩資料，冇嘅就唔標示。 */}
         <p className="text-ink-soft leading-relaxed mb-5">
@@ -151,6 +151,16 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
             : '呢個數只取自即時已上線題庫統計。離線或服務未能提供數字時唔會顯示數字，唔會用本機或生成檔補上。服務未提供目前已收起、課題暫緩、待核同程式重算題數，所以唔展示呢啲總數。程式重算後未經逐題人手覆核嘅題目唔會放入練習。收起唔一定代表答案錯誤，亦包括替換純背誦題同重複題幹。'}
         </p>
         {/* 最近退回紀錄（審計 #7，創辦人 2026-10-04 回覆 A7-3 A）：只列日期、原因、科目及條數，不列題目。 */}
+        {withdrawals.length === 0 && (
+          <>
+            <h3 className="text-base font-medium text-ink mb-2">{en ? 'Dated withdrawal records' : '附日期退回紀錄'}</h3>
+            <p className="text-ink-muted text-sm leading-relaxed mb-6">
+              {en
+                ? 'No dated withdrawal records are available to show right now. That is not a claim that no question has ever been withdrawn; when records exist, they are listed here with date, reason, subject and count.'
+                : '而家冇附日期退回紀錄可以展示。呢句唔係聲稱從來冇題目被收起；有紀錄時，會喺呢度列出日期、原因、科目同條數。'}
+            </p>
+          </>
+        )}
         {withdrawals.length > 0 && (
           <>
             <h3 className="text-base font-medium text-ink mb-2">{en ? 'Dated withdrawal records' : '附日期退回紀錄'}</h3>
@@ -185,7 +195,7 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
         </h2>
         <ul className="space-y-2.5 text-sm text-ink-soft leading-relaxed list-disc pl-5">
           <li>{en ? 'Your practice records stay in your own browser (localStorage) by default — our server can’t read them.' : '你嘅練習記錄預設只存喺你部裝置嘅瀏覽器（localStorage），我哋伺服器讀唔到。'}</li>
-          <li>{en ? 'Signing in with Google is free. It syncs progress across devices, lets you keep practising after the free guest set, and gives you the free trial printable paper. It never charges you automatically; only printable papers are paid.' : '用 Google 登入免費。佢會跨裝置同步進度，等你做完訪客免費嗰節之後繼續練習，同埋用免費試列印卷。登入唔會自動收費；收費只限列印練習卷。'}</li>
+          <li>{en ? 'Signing in with Google is free. It syncs progress across devices, lets you keep practising after the free guest set, and gives you the free trial printable paper. It never charges you automatically. Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10; from 21 to 28 December 2026 the Christmas pack is HK$59 (10 papers, limit 1 pack per account). Paid notes go on sale on 1 January 2027: HK$39 per subject, HK$99 for three subjects.' : '用 Google 登入免費。佢會跨裝置同步進度，等你做完訪客免費嗰節之後繼續練習，同埋用免費試列印卷。登入唔會自動收費。基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79；2026 年 12 月 21 至 28 日聖誕套裝 HK$59（10 份，每帳戶限 1 套）。付費筆記 2027 年 1 月 1 日開賣：HK$39／科、HK$99 三科。'}</li>
           <li>{en ? 'We never sell user data to anyone.' : '我哋永遠唔會將用戶數據賣俾任何人。'}</li>
         </ul>
         <p className="text-sm text-ink-muted mt-3">
@@ -286,28 +296,13 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
  <SafetySection title={en ? 'Links that leave this site' : '離開本站嘅連結'}>
  <p>
           {en
-            ? 'A few pages link out — our official Instagram and Threads accounts, a student-run Instagram group, YouTube, GitHub. Before you go, we show you exactly where you are heading. Once you are there, everything above stops applying: that platform has accounts, direct messages and its own rules, and we can neither see nor moderate what happens.'
-            : '有幾個頁會連出去 —— 我哋嘅官方 Instagram 同 Threads 帳戶、一個學生自發嘅 Instagram 群組、YouTube、GitHub。你去之前，我哋會話你知你去緊邊。你一到咗嗰邊，以上全部唔再適用：對方平台有帳戶、有私訊、有自己嘅規則，我哋既睇唔到亦管唔到入面發生咩事。'}
+            ? 'A few pages link out — our official Instagram and Threads accounts, YouTube, GitHub. We do not link to any student-run chat group. Before you go, we show you exactly where you are heading. Once you are there, everything above stops applying: that platform has accounts, direct messages and its own rules, and we can neither see nor moderate what happens.'
+            : '有幾個頁會連出去 —— 我哋嘅官方 Instagram 同 Threads 帳戶、YouTube、GitHub。我哋唔會連結任何學生自發嘅聊天群組。你去之前，我哋會話你知你去緊邊。你一到咗嗰邊，以上全部唔再適用：對方平台有帳戶、有私訊、有自己嘅規則，我哋既睇唔到亦管唔到入面發生咩事。'}
         </p>
  <p>
           {en
             ? 'On any outside platform: never share your phone number, address, school or photos. If somebody asks to move to private chat, asks for photos, or makes you uncomfortable — leave, and tell an adult you trust.'
             : '喺任何站外平台：唔好分享電話、地址、就讀學校或者相片。如果有人要求私下傾、要相，或者令你唔舒服 —— 離開，並且話畀你信得過嘅大人知。'}
-        </p>
- </SafetySection>
-
-      {/* UX audit A1 (b), Yuna 2026-09-21: this page says plainly that the group is outside the site.
-          2026-10-03 (Q-T02): the link was removed from the share card; only Breathing Space carries it. */}
-      <SafetySection title={en ? 'The Instagram group is not part of this site' : 'IG 溫書群組唔屬於本站'}>
- <p>
-          {en
-            ? 'The Breathing Space page carries a link to an Instagram study group. That group lives on Instagram, not here. Accounts, direct messages, content rules and privacy there are Instagram’s, and nothing on this page describes it: “no user-to-user interaction” is a statement about this site only.'
-            : '「呼吸空間」有一條 Instagram 溫書群組連結。嗰個群組喺 Instagram 上面，唔喺本站。嗰邊嘅帳戶、私訊、內容規則同私隱，全部由 Instagram 管，本頁講嘅嘢一樣都唔包括佢：「冇用戶對用戶互動」講嘅只係本站。'}
-        </p>
- <p>
-          {en
-            ? 'Joining is up to you. If anything there makes you uncomfortable, you can leave the group, block and report on Instagram, and talk to someone you trust.'
-            : '入唔入係你自己決定。如果喺嗰邊有任何嘢令你唔舒服，可以退出群組、喺 Instagram 封鎖同舉報，亦可以同你信任嘅人講。'}
         </p>
  </SafetySection>
 
@@ -329,6 +324,10 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
             : '本站冇任何用戶產生嘅內容，所以呢度冇任何關於你學生嘅嘢畀人睇到。想了解我哋存咗咩，請睇'}
           <Link href="/privacy" className="font-medium text-accent-strong underline underline-offset-2">
             {en ? 'privacy policy' : '私隱政策'}
+          </Link>
+          {en ? '. Parents and guardians: see the ' : '。家長請睇'}
+          <Link href="/guardians" className="font-medium text-accent-strong underline underline-offset-2">
+            {en ? 'parents and guardians guide' : '家長指南'}
           </Link>
           {en ? '. Anything else: ' : '。其他事：'}
           <a href={`mailto:${CONTACT}`} className="font-medium text-accent-strong underline underline-offset-2">

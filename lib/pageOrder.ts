@@ -75,6 +75,7 @@ export const EXCLUDED: Record<string, string> = {
 
   // Footer 資訊／法務頁：由 Footer 直達，唔屬瀏覽循環
   '/about': 'Footer 資訊頁',
+  '/guardians': 'Footer 資訊頁（家長指南）',
   '/community-safety': 'Footer 資訊頁',
   '/methodology': 'Footer 資訊頁',
   '/prediction-method': 'Footer 資訊頁',

@@ -50,6 +50,10 @@ const memCache = new Map<string, CachedEntry>()
  * 之後每個請求都未處理拋錯變 catalog 500（Sentry JAVASCRIPT-NEXTJS-E）。
  */
 const inFlight = new Map<string, Promise<AnyQuestion[]>>()
+/** 單題核對快取（server-only，答案唔出街）：同一題 resume／重撳檢查唔使再查 DB。 */
+const singleCache = new Map<string, { at: number; question: AnyQuestion }>()
+const SINGLE_TTL_MS = 30_000
+const SINGLE_TIMEOUT_MS = 4_000
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -249,6 +253,12 @@ async function loadWithCrossInstanceCache(
 /**
  * Load all published Grade-A questions for a subject directly from locked Supabase.
  * Automatically invalidates the in-memory cache when `question_bank_versions` changes.
+ *
+ * Stale-while-revalidate（2026-12-16 P1 效能修復）：已有題池但過咗版本
+ * TTL 時，即刻回舊池、背景刷新，唔好俾學生嗰個請求等版本查詢（最長
+ * 3 秒 timeout）甚至全池重拉。之前 /practice 載入同核對答案卡頓數秒，
+ * 其中一個主因就係每 30 秒第一個請求要同步等版本查詢。版本變更最多
+ * 遲一個請求生效；刷新失敗照舊 stale-while-error。
  */
 export function loadSubjectQuestionsFromSupabase(
   subjectId: string,
@@ -256,6 +266,21 @@ export function loadSubjectQuestionsFromSupabase(
   const mapping = subjectDbMapping(subjectId)
   // 未上線科／未知 id：明確回空池，唔查 DB、唔扮有題。
   if (!mapping) return Promise.resolve([])
+  const existing = memCache.get(subjectId)
+  if (existing) {
+    if (Date.now() - existing.fetchedAt >= VERSION_TTL_MS) {
+      // 背景刷新（inFlight 去重）；失敗唔影響今次回應。
+      void startLoad(subjectId, mapping).catch(() => {})
+    }
+    return Promise.resolve(existing.questions)
+  }
+  return startLoad(subjectId, mapping)
+}
+
+function startLoad(
+  subjectId: string,
+  mapping: SubjectDbMapping,
+): Promise<AnyQuestion[]> {
   const pending = inFlight.get(subjectId)
   if (pending) return pending
   const load = loadSubjectQuestions(subjectId, mapping).finally(() => {
@@ -263,6 +288,76 @@ export function loadSubjectQuestionsFromSupabase(
   })
   inFlight.set(subjectId, load)
   return load
+}
+
+/**
+ * 單題查詢（核對答案用）：只查嗰題中英配對行，唔好為咗對一題答案
+ * 載入成科題池。Cold instance 以前要全池分頁拉取＋正規化，先至對到
+ * 答案，係「檢查答案等幾秒」嘅主因。過濾條件同全池完全一致
+ * （published、grade A、topic 前綴、withoutWithheld），唔會因為行
+ * 快路就出到已收起／未上線嘅題。查唔到回 null；DB 錯誤拋出，
+ * 由 caller 決定係咪退回全池。
+ */
+export async function loadQuestionFromSupabase(
+  subjectId: string,
+  questionId: string,
+): Promise<AnyQuestion | null> {
+  const mapping = subjectDbMapping(subjectId)
+  if (!mapping) return null
+  const baseId = questionId.replace(/_en$/, '')
+
+  // 同一 instance 啱啱出過題（catalog）就直接用池入面嗰題，零查詢。
+  const pool = memCache.get(subjectId)?.questions
+  const fromPool = pool?.find((q) => q.id === baseId || q.id === questionId)
+  if (fromPool) return fromPool
+
+  const cacheKey = `${subjectId}:${baseId}`
+  const cached = singleCache.get(cacheKey)
+  if (cached && Date.now() - cached.at < SINGLE_TTL_MS) return cached.question
+
+  const baseUrl = resolveSupabaseUrl()
+  if (!baseUrl) throw new Error('SUPABASE_URL is not configured')
+  const ids = [...new Set([questionId, baseId, `${baseId}_en`])]
+  const inList = ids.map((id) => encodeURIComponent(`"${id.replace(/"/g, '')}"`)).join(',')
+  const url = `${buildQuestionsQueryUrl(baseUrl, mapping)}&id=in.(${inList})`
+
+  let lastError: unknown = null
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await fetchWithTimeout(
+        url,
+        { headers: getHeaders(), cache: 'no-store' },
+        SINGLE_TIMEOUT_MS,
+      )
+      if (!res.ok) {
+        const transient = res.status === 429 || res.status >= 500
+        if (!transient || attempt === 2) {
+          throw new Error(`Supabase question fetch failed (${res.status})`)
+        }
+        lastError = new Error(`Supabase question fetch failed (${res.status})`)
+      } else {
+        const rows = (await res.json()) as RawBankRow[]
+        if (rows.length === 0) return null
+        const normalized = withoutWithheld(
+          subjectId,
+          normalizeBankRows(rows, subjectId).filter((q) =>
+            topicBelongsToFrontendSubject(subjectId, q.topic),
+          ),
+        )
+        const question =
+          normalized.find((q) => q.id === baseId) ??
+          normalized.find((q) => q.id === questionId) ??
+          null
+        if (question) singleCache.set(cacheKey, { at: Date.now(), question })
+        return question
+      }
+    } catch (err) {
+      lastError = err
+      if (attempt === 2) throw err
+    }
+    await sleep(200)
+  }
+  throw lastError instanceof Error ? lastError : new Error('Supabase question fetch failed')
 }
 
 async function loadSubjectQuestions(
@@ -315,4 +410,5 @@ async function loadSubjectQuestions(
 export function clearSupabaseBankCache(): void {
   memCache.clear()
   inFlight.clear()
+  singleCache.clear()
 }

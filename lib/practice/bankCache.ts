@@ -2,6 +2,7 @@ import 'server-only'
 import { loadSubjectQuestions } from '@/data/questions/load'
 import {
   isSupabaseQuestionSourceEnabled,
+  loadQuestionFromSupabase,
   loadSubjectQuestionsFromSupabase,
 } from '@/lib/practice/supabaseBank'
 import type { AnyQuestion, MCQuestion, WrittenQuestion } from '@/data/questions/types'
@@ -44,4 +45,26 @@ export async function loadMcBank(subjectId: string): Promise<MCQuestion[]> {
 export async function loadWrittenBank(subjectId: string): Promise<WrittenQuestion[]> {
   const all = await loadBank(subjectId)
   return all.filter(isWrittenQuestion)
+}
+
+/**
+ * 核對一題答案用：單題查詢，唔載入成科題池（見 supabaseBank
+ * loadQuestionFromSupabase）。單題查詢出錯先退回全池，正確性優先，
+ * 但正常路徑唔應該行到嗰度。
+ */
+export async function loadBankQuestion(
+  subjectId: string,
+  questionId: string,
+): Promise<AnyQuestion | null> {
+  if (!subjectHasBank(subjectId)) return null
+  const baseId = questionId.replace(/_en$/, '')
+  if (isSupabaseQuestionSourceEnabled()) {
+    try {
+      return await loadQuestionFromSupabase(subjectId, questionId)
+    } catch (err) {
+      console.error(`bankCache: single-question load failed for ${subjectId}, falling back to pool`, err)
+    }
+  }
+  const bank = await loadBank(subjectId)
+  return bank.find((q) => q.id === questionId) ?? bank.find((q) => q.id === baseId) ?? null
 }

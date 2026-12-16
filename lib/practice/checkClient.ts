@@ -19,6 +19,8 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body),
       signal: ctrl.signal,
+      // 核對答案係學生撳掣後等緊嘅請求，優先過背景預取。
+      priority: 'high',
     })
     if (!res.ok) throw new Error(`check_${res.status}`)
     return (await res.json()) as T

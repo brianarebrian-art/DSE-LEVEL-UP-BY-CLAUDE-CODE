@@ -21,8 +21,8 @@ export interface FaqItem { q: string; a: string }
 export const ABOUT_FAQS: FaqEntry[] = [
   {
     qZh: '呢個平台真係免費？', qEn: 'Is this platform really free?',
-    aZh: '基本功能免費，冇廣告。未登入可以先做 1 節 10 題練習，登入後繼續做。收費只限列印練習卷：免費試 1 份，之後單份 HK$12、10 份套裝 HK$79，2026 年 12 月 21 至 28 日聖誕優惠 10 份 HK$59（每帳戶限 1 套）。付費筆記 2027 年 1 月 1 日開賣，未開賣前唔收費。',
-    aEn: 'Core features are free, with no ads. Without signing in you can do one set of 10 questions; sign in to keep practising. Only printable practice papers are paid: one free trial paper, then HK$12 single or HK$79 for a pack of 10; Christmas offer HK$59 for 10 from 21 to 28 December 2026, one pack per account. Paid notes launch on 1 January 2027 and are not on sale before then.',
+    aZh: '基本功能免費，冇廣告。未登入可以先做 1 節 10 題練習，登入後繼續做。收費項目係列印練習卷，同 2027 年 1 月 1 日開賣嘅付費筆記。列印卷免費試 1 份，之後單份 HK$12、10 份套裝 HK$79，2026 年 12 月 21 至 28 日聖誕優惠 10 份 HK$59（每帳戶限 1 套）。付費筆記未開賣前唔收費。',
+    aEn: 'Core features are free, with no ads. Without signing in you can do one set of 10 questions; sign in to keep practising. The paid items are printable practice papers and, from 1 January 2027, paid notes. Printable papers: one free trial paper, then HK$12 single or HK$79 for a pack of 10; Christmas offer HK$59 for 10 from 21 to 28 December 2026, one pack per account. Paid notes are not on sale before then.',
   },
   {
     qZh: '題目係咪抄歷屆試題？', qEn: 'Are the questions copied from past papers?',
@@ -100,8 +100,8 @@ export function subjectFaq(
     {
       q: en ? 'Is it free? Do I need an account?' : '使唔使錢？要唔要登入？',
       a: en
-        ? 'Core features are free, with no ads. You can practise one set of 10 questions without signing in; sign in with Google to keep practising and sync your progress. Only printable practice papers are paid, after one free trial paper.'
-        : '基本功能免費，冇廣告。唔登入可以先做 1 節 10 題練習；用 Google 登入可以繼續做題，進度亦會同步去你其他裝置。收費只限列印練習卷，免費試 1 份之後先收費。',
+        ? 'Core features are free, with no ads. You can practise one set of 10 questions without signing in; sign in with Google to keep practising and sync your progress. The paid items are printable practice papers (after one free trial paper) and, from 1 January 2027, paid notes.'
+        : '基本功能免費，冇廣告。唔登入可以先做 1 節 10 題練習；用 Google 登入可以繼續做題，進度亦會同步去你其他裝置。收費項目係列印練習卷（免費試 1 份之後先收費），同 2027 年 1 月 1 日開賣嘅付費筆記。',
     },
   ]
 }
