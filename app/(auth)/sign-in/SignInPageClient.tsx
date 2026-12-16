@@ -5,7 +5,7 @@ import { useLocale } from '@/lib/i18n'
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton'
 import { SignInBenefits, GuestStorageNote } from '@/components/SignInBenefits'
 
-export default function SignInPageClient({ error }: { error?: string | null }) {
+export default function SignInPageClient({ error, next = '/dashboard?sync=ok' }: { error?: string | null; next?: string }) {
   const { locale } = useLocale()
   const en = locale === 'en'
   const err = error || null
@@ -47,11 +47,11 @@ export default function SignInPageClient({ error }: { error?: string | null }) {
           </p>
         )}
 
-        <GoogleSignInButton next="/dashboard?sync=ok" />
+        <GoogleSignInButton next={next} />
 
         <p className="text-sm text-ink-muted mt-4 text-center">
           {en ? 'New here? ' : '第一次嚟？'}
-          <Link href="/sign-up" className="btn-text">
+          <Link href={`/sign-up?next=${encodeURIComponent(next)}`} className="btn-text">
             {en ? 'Create account' : '建立帳戶'}
           </Link>
         </p>

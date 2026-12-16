@@ -15,6 +15,7 @@ import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 import type { PublicPaperMc, PublicWritten } from '@/lib/practice/publicQuestion'
 import QRCode from '@/components/QRCode'
+import GoogleSignInButton from '@/components/auth/GoogleSignInButton'
 import PrintTable from '@/components/PrintTable'
 import { isRenderableTable } from '@/components/TableQuestionInput'
 import PrintInteractive, {
@@ -577,9 +578,19 @@ export default function PaperWarriorClient() {
               )}
             </p>
             {referral && !referral.loggedIn && (
-              <p className="mt-2 text-sm text-ink-soft" role="status">
-                {tr('登入後會見到你嘅專屬推薦碼同分享連結。', 'Sign in to see your personal referral code and share link.')}
-              </p>
+              <div className="mt-3">
+                <p className="text-sm text-ink-soft" role="status">
+                  {/^[A-Z0-9]{8}$/.test(redeemCode)
+                    ? tr('朋友嘅推薦碼已經填好。登入後會自動返嚟呢頁，撳「兌換 +5 份」就完成，唔使再打一次。', "Your friend's referral code is ready. Sign in and you will return here automatically, then tap Redeem +5 papers. No need to type it again.")
+                    : tr('登入後會見到你嘅專屬推薦碼同分享連結。', 'Sign in to see your personal referral code and share link.')}
+                </p>
+                {/^[A-Z0-9]{8}$/.test(redeemCode) && (
+                  <GoogleSignInButton
+                    next={`/paper-warrior?ref=${redeemCode}`}
+                    className="btn-primary mt-3 min-h-12 w-full sm:w-auto"
+                  />
+                )}
+              </div>
             )}
             {referral?.loggedIn && referral.code && (
               <div className="mt-3 flex flex-wrap items-center gap-3">

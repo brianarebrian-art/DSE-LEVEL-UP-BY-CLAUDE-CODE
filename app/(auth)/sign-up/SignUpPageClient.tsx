@@ -5,7 +5,7 @@ import { useLocale } from '@/lib/i18n'
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton'
 
 /** Sign-up is Google-only after the Supabase Auth rebuild (no email/password). */
-export default function SignUpPageClient() {
+export default function SignUpPageClient({ next = '/dashboard?sync=ok' }: { next?: string }) {
   const { locale } = useLocale()
   const en = locale === 'en'
 
@@ -27,11 +27,11 @@ export default function SignUpPageClient() {
             : '若你喺 Instagram、Facebook、WeChat 或 LINE 內置瀏覽器打開，請改用系統瀏覽器（Safari／Chrome）登入。'}
         </p>
 
-        <GoogleSignInButton next="/dashboard?sync=ok" />
+        <GoogleSignInButton next={next} />
 
         <p className="text-sm text-ink-muted mt-4 text-center">
           {en ? 'Already have an account? ' : '已有帳戶？'}
-          <Link href="/sign-in" className="text-accent hover:underline">
+          <Link href={`/sign-in?next=${encodeURIComponent(next)}`} className="text-accent hover:underline">
             {en ? 'Sign in' : '登入'}
           </Link>
         </p>
