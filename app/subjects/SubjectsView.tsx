@@ -167,12 +167,12 @@ export default function SubjectsView() {
             載入前佔位係漸變底＋科目標記，唔係一撻米色空白；
             首屏幾張 eager/high，其餘 lazy/low，唔好 25 張圖爭頻寬
             令快速捲動時成排空白佔位。 */}
-        <div aria-hidden className="relative h-28 w-full shrink-0 overflow-hidden bg-surface-sunken">
+        <div aria-hidden className="relative aspect-[640/427] w-full shrink-0 overflow-hidden bg-surface-sunken">
           <span className="absolute inset-0 flex items-center justify-center opacity-40">
             <SubjectMark subject={s} size="lg" />
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/illustrations/subjects/${s.id}.svg`} alt="" width={640} height={427} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index < 3 ? 'high' : 'low'} decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]" />
+          <img src={`/illustrations/subjects/${s.id}.svg`} alt="" width={640} height={427} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index < 3 ? 'high' : 'low'} decoding="async" className="absolute inset-0 h-full w-full object-contain" />
         </div>
         <div className="flex flex-1 flex-col p-5">
  <h2 className="text-xl font-semibold mb-1 text-ink tracking-tight">
@@ -241,7 +241,7 @@ export default function SubjectsView() {
         </span>
  </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" fetchPriority="low" decoding="async" className="mb-4 h-24 w-full rounded-lg bg-surface-sunken object-cover opacity-60" />
+        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" fetchPriority="low" decoding="async" className="mb-4 aspect-[640/427] w-full rounded-lg bg-surface-sunken object-contain opacity-60" />
  <Link href={`/subjects/${s.id}`} className="inline-flex min-h-11 items-center font-medium mb-1 text-ink-muted hover:text-accent">{name(s)}</Link>
  <div className="text-xs text-ink-muted leading-relaxed">{desc(s)}</div>
  <p className="mt-3 text-xs text-ink-muted">
