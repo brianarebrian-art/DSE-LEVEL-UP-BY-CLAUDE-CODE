@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { ArrowLeft, ArrowRight, Bookmark, Lightbulb, Target, BookOpen, Printer, Download } from 'lucide-react'
 import SubjectMark from '@/components/marks/SubjectMark'
+import { NotesArticleSkeleton } from '@/components/Skeleton'
 import CauseMark from '@/components/marks/CauseMark'
 import QRCode from '@/components/QRCode'
 import { useLocale } from '@/lib/i18n'
@@ -570,14 +571,19 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
         </article>
       )}
 
-      {!study && !note && (
+      {!study && !note && (noteState === 'loading' || studyState === 'loading') && (
+        <div aria-busy="true">
+          <p role="status" className="sr-only">{tr('載入筆記中…', 'Loading notes…')}</p>
+          <NotesArticleSkeleton />
+        </div>
+      )}
+
+      {!study && !note && noteState !== 'loading' && studyState !== 'loading' && (
         <div className="rounded-2xl border border-line bg-surface-raised p-8 text-center text-sm text-ink-muted">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/illustrations/mascot-waiting.svg" alt="" aria-hidden="true" width={640} height={533} className="mascot mx-auto mb-4 w-32" />
           <p>
-          {noteState === 'loading' || studyState === 'loading'
-            ? tr('載入筆記中…', 'Loading notes…')
-            : noteState === 'error' || studyState === 'error'
+          {noteState === 'error' || studyState === 'error'
               ? tr('暫時未能載入筆記。這不代表筆記或題庫沒有內容。', 'Notes could not be loaded. This does not mean notes or the bank are empty.')
               : tr('呢個課題暫未有可閱讀筆記。', 'No readable notes for this topic yet.')}
           </p>

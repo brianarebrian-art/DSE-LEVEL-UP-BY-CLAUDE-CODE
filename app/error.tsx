@@ -105,11 +105,11 @@ export default function RouteError({
 
         {/* 錯誤編號 —— 貼得返畀我哋就對得返伺服器日誌。冇編號時唔留空位。 */}
         {error.digest && (
-          <p className="mt-6 font-mono text-[11px] text-ink-muted">
+          <p className="mt-6 font-mono text-xs text-ink-muted">
             {en ? 'Error ID' : '錯誤編號'}: {error.digest}
           </p>
         )}
-        <p className="mt-2 text-[11px] text-ink-muted">
+        <p className="mt-2 text-xs text-ink-muted">
           <a href={mailto} className="text-accent hover:underline">
             {en ? 'Tell us what happened' : '話我哋知發生咗咩事'}
           </a>

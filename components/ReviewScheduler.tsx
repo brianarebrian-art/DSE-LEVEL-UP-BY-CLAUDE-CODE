@@ -74,7 +74,7 @@ export default function ReviewScheduler() {
                     {subj ? (en ? subj.nameEn : subj.name) : d.subjectId} · {d.topic}
                   </div>
  <div className="flex items-center gap-2 mt-1 text-xs text-ink-muted">
-                    {tag && <span className={`px-2 py-0.5 rounded-full border text-[11px] ${tag.cls}`}>{en ? tag.en : tag.zh}</span>}
+                    {tag && <span className={`px-2 py-0.5 rounded-full border text-xs ${tag.cls}`}>{en ? tag.en : tag.zh}</span>}
                     {items.length > 1
                       ? en
                         ? `${items.length} questions due today · review this topic`

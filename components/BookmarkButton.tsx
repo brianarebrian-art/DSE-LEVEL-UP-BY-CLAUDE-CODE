@@ -7,6 +7,7 @@ import {
   DEFAULT_FOLDER,
   FOLDER_MAX_LEN,
   addBookmark,
+  getBookmarks,
   getFolders,
   isBookmarked,
   removeBookmark,
@@ -37,7 +38,8 @@ export default function BookmarkButton({
   const [pickerOpen, setPickerOpen] = useState(false)
   const [folders, setFolders] = useState<string[]>([])
   const [draft, setDraft] = useState('')
-  const [toast, setToast] = useState<string | null>(null)
+  // toast 連還原動作：還原係真操作（加返/移除返，連原本資料夾），唔係扮。
+  const [toast, setToast] = useState<{ id: number; message: string; undo: 'save' | 'remove'; folder?: string } | null>(null)
 
   // 只在 mount 後讀 localStorage（避免 SSR／CSR 落差）。題目一換就重讀。
   useEffect(() => {
@@ -47,24 +49,38 @@ export default function BookmarkButton({
 
   useEffect(() => {
     if (!toast) return
-    const timer = setTimeout(() => setToast(null), 3000)
+    const timer = setTimeout(() => setToast(null), 5000)
     return () => clearTimeout(timer)
   }, [toast])
 
   const toggle = () => {
     if (saved) {
+      const folder = getBookmarks().find((b) => b.subjectId === subjectId && b.questionId === questionId)?.folder
       removeBookmark(subjectId, questionId)
       setSaved(false)
       setPickerOpen(false)
-      setToast(en ? 'Removed from saved questions' : '已從收藏移除')
+      setToast({ id: Date.now(), message: en ? 'Removed from saved questions' : '已從收藏移除', undo: 'save', folder })
       return
     }
     // 一撳即收藏，唔即刻彈分類 —— 資料夾之後喺收藏頁整理，或者撳下面「分類」。
     addBookmark({ subjectId, questionId, topic })
     setSaved(true)
-    setToast(en ? 'Saved — organise folders later on the Saved page' : '已收藏，資料夾之後喺收藏頁整理')
+    setToast({ id: Date.now(), message: en ? 'Saved — organise folders later on the Saved page' : '已收藏，資料夾之後喺收藏頁整理', undo: 'remove' })
     setFolders(getFolders().filter((f) => f !== DEFAULT_FOLDER))
     setPickerOpen(false)
+  }
+
+  const undoToast = () => {
+    if (!toast) return
+    if (toast.undo === 'save') {
+      addBookmark({ subjectId, questionId, topic, folder: toast.folder })
+      setSaved(true)
+    } else {
+      removeBookmark(subjectId, questionId)
+      setSaved(false)
+      setPickerOpen(false)
+    }
+    setToast(null)
   }
 
   const assign = (folder: string) => {
@@ -103,11 +119,19 @@ export default function BookmarkButton({
 
       {toast && (
         <div
+          key={toast.id}
           role="status"
           aria-live="polite"
-          className="absolute left-0 -top-8 z-20 whitespace-nowrap rounded bg-surface-raised border border-line px-2 py-1 text-xs text-accent font-medium shadow-sm"
+          className="absolute bottom-full left-0 z-20 mb-2 flex w-max max-w-[min(20rem,calc(100vw-4rem))] items-center gap-1 rounded-lg border border-line bg-surface-raised py-1 pl-3 pr-1 text-xs font-medium text-accent shadow-sm"
         >
-          {toast}
+          <span className="min-w-0 break-words py-1.5">{toast.message}</span>
+          <button
+            type="button"
+            onClick={undoToast}
+            className="inline-flex min-h-11 shrink-0 touch-manipulation items-center rounded-md px-2.5 font-semibold underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent"
+          >
+            {en ? 'Undo' : '還原'}
+          </button>
         </div>
       )}
 

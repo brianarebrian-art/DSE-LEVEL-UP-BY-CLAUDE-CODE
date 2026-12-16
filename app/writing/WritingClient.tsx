@@ -142,7 +142,7 @@ export default function WritingClient() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-medium text-violet text-sm">{v.phrase}</span>
-                  <span className="text-[11px] text-ink-muted group-hover:text-violet shrink-0 inline-flex items-center gap-0.5">
+                  <span className="text-xs text-ink-muted group-hover:text-violet shrink-0 inline-flex items-center gap-0.5">
                     {tr('插入', 'Insert')} <ChevronRight size={12} />
                   </span>
                 </div>
@@ -229,7 +229,7 @@ export default function WritingClient() {
                     </button>
                   ))}
                 </div>
-                <ul className="text-[11px] text-ink-muted space-y-0.5">
+                <ul className="text-xs text-ink-muted space-y-0.5">
                   {d.anchors.map((a) => (
                     <li key={a.band}><span className="text-ink-muted font-medium">{a.band}:</span> {a.en}</li>
                   ))}

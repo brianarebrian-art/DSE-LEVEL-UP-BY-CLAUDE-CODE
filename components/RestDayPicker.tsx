@@ -69,14 +69,14 @@ export default function RestDayPicker() {
             >
               {en ? lbl.enLong.slice(0, 3) : lbl.zh}
               {today === d && (
-                <span className="block text-[10px] text-ink-muted font-normal">{en ? 'today' : '今日'}</span>
+                <span className="block text-xs text-ink-muted font-normal">{en ? 'today' : '今日'}</span>
  )}
  </button>
  )
  })}
  </div>
 
- <p className="text-[11px] text-ink-muted mt-3 leading-relaxed">
+ <p className="text-xs text-ink-muted mt-3 leading-relaxed">
         {/* 講明存喺邊 —— 同 /account 其餘部分（導出／導入、實際存咗乜、刪除）
             嘅取態一致：唔靠「我哋承諾」，直接講個機制。 */}
         {en

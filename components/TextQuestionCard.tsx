@@ -113,7 +113,7 @@ export default function TextQuestionCard({
     <div className="bg-surface-raised border border-line rounded-2xl p-4 sm:p-6">
       {/* 題型標籤 */}
       <div className="flex items-center gap-2 mb-3">
- <span className="text-[11px] font-bold tracking-wide text-gold bg-surface-sunken border border-gold/30 rounded-full px-2.5 py-1">
+ <span className="text-xs font-bold tracking-wide text-gold bg-surface-sunken border border-gold/30 rounded-full px-2.5 py-1">
           {en ? 'Text answer' : '文字題'}
         </span>
  <span className="text-xs text-ink-muted">{tr(q.frameworkZh, q.frameworkEn)}</span>

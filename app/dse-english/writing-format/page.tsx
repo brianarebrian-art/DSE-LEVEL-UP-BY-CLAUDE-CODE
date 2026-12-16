@@ -143,7 +143,7 @@ export default function WritingFormatPage() {
         <section className="mt-10 rounded-2xl border border-accent/30 p-6" aria-labelledby="ai-essay-feedback">
           <h2 id="ai-essay-feedback" className="text-xl font-medium text-ink">尋找 AI Essay Feedback？</h2> {/* i18n-exempt: zh-Hant editorial content */}
           <p className="mt-2 leading-7 text-ink-muted">本站目前不提供 AI 作文評分、機器作文評分、分數預測或官方閱卷。完成草稿後，請改用寫作自評清單，按題目要求、組織和語言逐項檢查，再配合教師回饋訂正。</p> {/* i18n-exempt: zh-Hant editorial content */}
-          <Link href="/writing" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-white">前往英文寫作自評清單</Link> {/* i18n-exempt: zh-Hant editorial content */}
+          <Link href="/writing" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-on-accent">前往英文寫作自評清單</Link> {/* i18n-exempt: zh-Hant editorial content */}
         </section>
       </article>
     </section>
@@ -273,7 +273,7 @@ export default function WritingFormatPage() {
         <section className="mt-10 rounded-2xl border border-accent/30 p-6" aria-labelledby="ai-essay-feedback">
           <h2 id="ai-essay-feedback" className="text-xl font-medium text-ink">Looking for AI essay feedback?</h2>
           <p className="mt-2 leading-7 text-ink-muted">This site does not currently provide AI essay marking, machine essay marking, score prediction or official marking. After finishing a draft, use the writing self-assessment checklist instead, check the question requirements, organisation and language item by item, and then revise with your teacher&apos;s feedback.</p>
-          <Link href="/writing" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-white">Go to the English writing self-assessment checklist</Link>
+          <Link href="/writing" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-on-accent">Go to the English writing self-assessment checklist</Link>
         </section>
       </article>
     </section>

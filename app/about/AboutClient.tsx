@@ -244,7 +244,7 @@ export default function AboutClient() {
             <Fragment key={i}>
               <div className="flex flex-col items-center gap-1.5 w-20 text-center">
                 <SpotIcon name={step.icon} size={22} className="text-accent" />
-                <span className="text-[11px] text-ink-muted leading-tight">{step.label}</span>
+                <span className="text-xs text-ink-muted leading-tight">{step.label}</span>
               </div>
               {i < arr.length - 1 && <ArrowRight className="text-ink-muted shrink-0" size={16} />}
             </Fragment>

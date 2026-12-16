@@ -64,7 +64,7 @@ export function NotesTopicDrawer({
       <div className="absolute inset-y-0 left-0 flex w-[86vw] max-w-sm flex-col border-r border-line bg-surface-raised">
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
           <p className="min-w-0">
-            <span className="block truncate font-serif text-lg font-bold text-ink">{subjectName}</span>
+            <span className="block line-clamp-2 break-words font-serif text-lg font-bold text-ink">{subjectName}</span>
             <span className="block text-xs text-ink-muted">
               {en ? `${topics.length} topics with notes` : `${topics.length} 個課題有筆記`}
             </span>

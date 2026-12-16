@@ -1111,6 +1111,21 @@ html.no-motion .mascot {
   to { opacity: 1; }
 }
 
+/* MC checking：被揀選項輕脈動邊框，慢網絡都知邊個答案對緊；唔拖慢結果。 */
+.option-checking {
+  animation: option-checking 900ms ease-in-out infinite;
+}
+@keyframes option-checking {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 35%, transparent); }
+}
+.option-checking-spin { animation: option-checking-spin 900ms linear infinite; }
+@keyframes option-checking-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .option-checking, .option-checking-spin { animation: none; }
+}
+html.font-easy .option-checking, html.font-easy .option-checking-spin { animation: none !important; }
+
 /* 舊衝擊波／脈衝已停用；保留選擇器以免殘餘 class 突然現形。 */
 .shockwave,
 .shockwave-gold,
@@ -1739,7 +1754,7 @@ body:has(.practice-session) [data-sos-fab] {
 }
 :root[data-theme='cyber'] {
   --color-surface: #1a1917;
-  --color-surface-raised: #252422;
+  --color-surface-raised: #2a2825; /* 卡對底 1.13→1.20:1，深色卡層次（2026-12-16） */
   --color-surface-sunken: #2f2e2c;
   --color-ink: #f0e8dc;
   --color-ink-soft: #c1bab0;
@@ -1772,7 +1787,7 @@ body:has(.practice-session) [data-sos-fab] {
   --color-rose: #c49a9a;
   --color-rose-strong: #b89191;
   --color-ml-canvas: #1a1917;
-  --color-ml-surface: #252422;
+  --color-ml-surface: #2a2825;
   --color-ml-muted: #2f2e2c;
   --color-ml-ink: #f0e8dc;
   --color-ml-ink-soft: #a8a095;

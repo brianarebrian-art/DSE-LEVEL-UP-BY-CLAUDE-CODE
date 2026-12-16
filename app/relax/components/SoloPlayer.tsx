@@ -261,7 +261,7 @@ export default function SoloPlayer() {
                       />
  ))}
  </div>
- <label className="block text-[11px] text-ink-muted mb-1">{en ? 'Volume' : '音量'} · {binauralVol}%</label>
+ <label className="block text-xs text-ink-muted mb-1">{en ? 'Volume' : '音量'} · {binauralVol}%</label>
  <input
                     type="range" min={0} max={12} step={1} value={binauralVol}
                     onChange={(e) => setVol(Number(e.target.value))}

@@ -145,7 +145,7 @@ export default function StoredDataInspector() {
                   <div className="text-sm text-ink-soft">
                     {label ? (en ? label.en : label.zh) : (en ? 'Unclassified' : '未分類')}
                   </div>
-                  <div className="text-[11px] text-ink-muted font-mono break-all">
+                  <div className="text-xs text-ink-muted font-mono break-all">
                     {r.key} · {fmtBytes(r.bytes)}
                   </div>
                 </div>
@@ -179,7 +179,7 @@ export default function StoredDataInspector() {
         </ul>
       )}
 
-      <p className="text-[11px] text-ink-muted leading-relaxed mt-5 pt-4 border-t border-line">
+      <p className="text-xs text-ink-muted leading-relaxed mt-5 pt-4 border-t border-line">
         <Cloud size={11} className="inline text-accent mr-1 -mt-0.5" aria-hidden />
         {en
           ? `${cloudCount} of these are uploaded — and only if you sign in, so your progress follows you to another device. Everything else, including your wrong-answer log and writing drafts, stays here.`

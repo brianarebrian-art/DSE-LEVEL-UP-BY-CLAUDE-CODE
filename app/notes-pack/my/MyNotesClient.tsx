@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 import GoogleSignInButton from "../../../components/auth/GoogleSignInButton";
+import { CardGridSkeleton } from "../../../components/Skeleton";
 import { useAuthSession } from "../../../lib/auth/session";
 import { useLocale } from "../../../lib/i18n";
 import { notesSubjectName } from "../../../lib/notesPack/subjects";
@@ -140,9 +141,12 @@ export default function MyNotesClient({
         ) : null}
 
         {state.kind === "loading" ? (
-          <p role="status" className="mt-6 text-sm text-ink-muted">
-            {en ? "Loading your notes…" : "正在載入你嘅筆記…"}
-          </p>
+          <div aria-busy="true" className="mt-6">
+            <p role="status" className="sr-only">
+              {en ? "Loading your notes…" : "正在載入你嘅筆記…"}
+            </p>
+            <CardGridSkeleton />
+          </div>
         ) : state.kind === "login" ? (
           <div className="mt-6">
             <p className="mb-3 text-sm text-ink-muted">

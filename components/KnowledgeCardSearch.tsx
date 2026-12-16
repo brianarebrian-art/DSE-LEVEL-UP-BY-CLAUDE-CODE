@@ -223,7 +223,7 @@ export default function KnowledgeCardSearch() {
 
       {showPrefs && (
         <div className="mb-6 rounded-xl border border-ink/15 bg-ink/[0.03] p-4">
-          <p className="text-[11px] text-ink-muted mb-3">
+          <p className="text-xs text-ink-muted mb-3">
             {en
               ? 'Your choice, changeable any time. Stored on this device only — nothing is uploaded, and nothing here records anything about you.'
               : '由你自己揀，隨時可以改。只存喺呢部機，唔會上載，亦唔會記錄任何關於你嘅嘢。'}
@@ -291,7 +291,7 @@ export default function KnowledgeCardSearch() {
                     {en ? SUBJECT_LABELS[card.subject]?.en : SUBJECT_LABELS[card.subject]?.zh}
                     {en && !card.conceptEn ? ' · This card is written in Chinese' : ''}
                   </p>
-                  <p className="text-[11px] text-ink-muted mt-1">
+                  <p className="text-xs text-ink-muted mt-1">
                     {en ? 'Matched: ' : '命中：'}{hits.join(en ? ', ' : '、')}
                     {' · '}
                     {en ? 'reviewed by ' : '審核人 '}{card.reviewer}（{card.reviewedAt}）

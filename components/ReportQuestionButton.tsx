@@ -244,7 +244,7 @@ export default function ReportQuestionButton({
                   ? 'Pick the kind of problem and press Send. If you are signed in with Google, we receive only the question ID and the kind of problem, not who you are. If you are not signed in, nothing is saved. Signing in is free. It is not a paywall and unlocks no paid content. A person reads every saved report; if we are wrong, the question gets fixed or withdrawn.'
                   : '揀問題類別，撳「送出」就得。已用 Google 登入，我哋只會收到題號同問題類別，唔會知道你係邊個。未登入唔會保存。登入免費，唔係付費牆，亦唔會解鎖任何收費內容。每一份保存咗嘅報告都有真人睇；如果證實係我哋錯，條題會改或者落架。'}
               </p>
-              <p className="mt-2 font-mono text-[11px] text-ink-muted">
+              <p className="mt-2 font-mono text-xs text-ink-muted">
                 {en ? 'Question ID' : '題號'}: {questionId}
               </p>
 
@@ -404,7 +404,7 @@ export default function ReportQuestionButton({
                 readOnly
                 value={body}
                 rows={5}
-                className="mt-1.5 w-full rounded-lg border border-line bg-surface-sunken px-3 py-2 font-mono text-[11px] leading-relaxed text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                className="mt-1.5 w-full rounded-lg border border-line bg-surface-sunken px-3 py-2 font-mono text-xs leading-relaxed text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
               />
 
               <div className="mt-4 flex flex-wrap gap-2">
@@ -425,7 +425,7 @@ export default function ReportQuestionButton({
               </div>
 
               {/* 「冇郵件程式」嘅出路要寫明 —— 唔可以假設每部裝置都撳得郵件連結。 */}
-              <p aria-live="polite" className="mt-2 text-[11px] leading-relaxed text-ink-muted">
+              <p aria-live="polite" className="mt-2 text-xs leading-relaxed text-ink-muted">
                 {prepared && !copied
                   ? en
                     ? `Report prepared. It is only sent when you press Send in your email app. If nothing opened, copy the text and send it to ${REPORT_EMAIL}.`

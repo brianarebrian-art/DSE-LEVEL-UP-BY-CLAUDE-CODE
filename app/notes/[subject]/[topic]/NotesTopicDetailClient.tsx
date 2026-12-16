@@ -12,6 +12,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   Bookmark,
   BookOpen,
   Check,
@@ -139,6 +140,7 @@ export default function NotesTopicDetailClient({
   const [fontScale, setFontScale] = useState<0 | 1 | 2>(1)
   const [bookmarked, setBookmarked] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [showBackTop, setShowBackTop] = useState(false)
   const [activeSection, setActiveSection] = useState<string>(SECTION_IDS[0])
   const [personal, setPersonal] = useState<TopicNote | null>(null)
   const articleRef = useRef<HTMLElement>(null)
@@ -227,6 +229,8 @@ export default function NotesTopicDetailClient({
         const total = rect.height - window.innerHeight
         const done = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 1
         setProgress(done)
+        // 捲過一屏先出返頂掣，唔喺開頭阻住閱讀。
+        setShowBackTop(window.scrollY > window.innerHeight)
       })
     }
     onScroll()
@@ -308,16 +312,16 @@ export default function NotesTopicDetailClient({
     <div className="mx-auto max-w-6xl px-4 pb-[calc(88px+env(safe-area-inset-bottom,0px))] pt-4 sm:pt-6 md:pb-12">
       {/* 麵包屑＋課題抽屜入口：一行搞掂，唔推正文落去 */}
       <div className="no-print flex items-center justify-between gap-3">
-        <nav aria-label={tr('麵包屑', 'Breadcrumb')} className="flex min-w-0 items-center gap-1 text-sm text-ink-muted">
+        <nav aria-label={tr('麵包屑', 'Breadcrumb')} className="flex min-w-0 flex-wrap items-center gap-1 text-sm text-ink-muted">
           <Link href="/notes" className="inline-flex min-h-11 shrink-0 items-center hover:text-brand hover:underline">
             {tr('學科筆記', 'Notes')}
           </Link>
           <ChevronRight size={14} aria-hidden="true" className="shrink-0" />
-          <Link href={`/notes/${subjectId}`} className="inline-flex min-h-11 min-w-0 items-center truncate hover:text-brand hover:underline">
+          <Link href={`/notes/${subjectId}`} className="inline-flex min-h-11 min-w-0 items-center break-words hover:text-brand hover:underline">
             {subjectName}
           </Link>
           <ChevronRight size={14} aria-hidden="true" className="shrink-0" />
-          <span aria-current="page" className="truncate font-medium text-ink">
+          <span aria-current="page" className="line-clamp-2 break-words font-medium text-ink">
             {title}
           </span>
         </nav>
@@ -704,6 +708,22 @@ export default function NotesTopicDetailClient({
           </nav>
         </div>
       </div>
+
+      {/* 長筆記返頂：捲過一屏先出現，坐喺底欄上方，唔遮底欄同熱線位。 */}
+      {showBackTop && (
+        <button
+          type="button"
+          onClick={() => {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+          }}
+          aria-label={tr('回到頂部', 'Back to top')}
+          className="no-print fixed bottom-[calc(72px+env(safe-area-inset-bottom,0px))] right-4 z-40 inline-flex min-h-11 min-w-11 touch-manipulation items-center justify-center gap-1 rounded-full border border-line-strong bg-surface-raised px-3 text-sm font-medium text-ink shadow-sm transition-transform duration-150 hover:border-brand/50 active:scale-[0.97] motion-reduce:transition-none md:bottom-6 md:right-6"
+        >
+          <ArrowUp size={16} aria-hidden="true" />
+          <span className="hidden sm:inline">{tr('返頂', 'Top')}</span>
+        </button>
+      )}
     </div>
   )
 }

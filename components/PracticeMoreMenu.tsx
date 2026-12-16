@@ -61,15 +61,15 @@ export default function PracticeMoreMenu({
         className="inline-flex items-center gap-1 min-h-12 px-2 -my-2 rounded-[10px] text-ink-muted hover:text-ink-soft transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent"
       >
         <MoreHorizontal size={16} aria-hidden />
-        <span className="text-[11px]">{en ? 'More' : '更多'}</span>
+        <span className="text-xs">{en ? 'More' : '更多'}</span>
         {sessionLeftLabel && (
-          <span className="text-[11px] tabular-nums text-ink-muted" aria-hidden>
+          <span className="text-xs tabular-nums text-ink-muted" aria-hidden>
             {sessionLeftLabel}
           </span>
         )}
         {!hideTimer && perQTimer !== 0 && qLeftLabel && (
           <span
-            className={`text-[11px] tabular-nums ${qLeftUrgent ? 'text-gold' : 'text-ink-muted'}`}
+            className={`text-xs tabular-nums ${qLeftUrgent ? 'text-gold' : 'text-ink-muted'}`}
             aria-hidden
           >
             {qLeftLabel}

@@ -589,7 +589,7 @@ export default function DashboardPageClient() {
  ))}
  </div>
               {/* 規格書 §4.3：唔出「未完成」標記，用「持續進步中」代替 */}
-              <p className="text-[11px] text-ink-muted mt-5 text-center leading-relaxed">
+              <p className="text-xs text-ink-muted mt-5 text-center leading-relaxed">
                 {en
                   ? 'Still growing — every attempt moves a ring.'
                   : '持續進步中 —— 每答一題，就有一個圓環會郁。'}

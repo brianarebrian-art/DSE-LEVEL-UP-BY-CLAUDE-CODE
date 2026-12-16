@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import GoogleSignInButton from "../../components/auth/GoogleSignInButton";
+import { ButtonSkeleton } from "../../components/Skeleton";
 import GuardianConsent from "../../components/GuardianConsent";
 import { useAuthSession } from "../../lib/auth/session";
 import { useLocale } from "../../lib/i18n";
@@ -361,9 +362,12 @@ export default function NotesPackClient({
                   : `以 HK$${price} 購買`}
             </button>
           ) : status === "loading" ? (
-            <p role="status" className="text-sm text-ink-muted">
-              {en ? "Checking your login…" : "正在確認登入狀態…"}
-            </p>
+            <div aria-busy="true">
+              <p role="status" className="sr-only">
+                {en ? "Checking your login…" : "正在確認登入狀態…"}
+              </p>
+              <ButtonSkeleton />
+            </div>
           ) : (
             <>
               <p className="mb-3 text-sm text-ink-muted">

@@ -165,7 +165,7 @@ export default function TableQuestionInput({
                 scope="col"
                 className={`border-b border-line-strong px-0.5 py-1.5 font-medium text-ink-muted sm:px-2 ${
                   isNumericColumn(column.kind, index)
-                    ? `text-right whitespace-nowrap ${table.columns.length >= 5 ? 'text-[11px]' : 'text-[12px]'} sm:text-sm`
+                    ? `text-right whitespace-nowrap ${table.columns.length >= 5 ? 'text-xs' : 'text-[12px]'} sm:text-sm`
                     : 'text-left break-words'
                 }`}
               >
@@ -207,7 +207,7 @@ export default function TableQuestionInput({
                     return (
                       <td key={column.key} className={`px-0.5 py-1.5 align-middle text-ink sm:px-2 ${numeric ? '' : 'break-words'} ${align}`}>
                         <span
-                          className={`inline-block max-w-full px-0.5 sm:px-1 ${numeric ? `whitespace-nowrap ${table.columns.length >= 5 ? 'text-[11px]' : 'text-[12px]'} sm:text-sm` : 'break-words'} ${
+                          className={`inline-block max-w-full px-0.5 sm:px-1 ${numeric ? `whitespace-nowrap ${table.columns.length >= 5 ? 'text-xs' : 'text-[12px]'} sm:text-sm` : 'break-words'} ${
                             cell.total
                               ? // 總數格：上方單線＋下方雙底線（會計慣例）。
                                 'border-t border-line-strong border-b-4 [border-bottom-style:double] font-semibold'
@@ -266,7 +266,7 @@ export default function TableQuestionInput({
                             const formatted = formatOnBlur(event.target.value)
                             if (formatted !== event.target.value) onChange(key, formatted)
                           }}
-                          className={`min-h-11 w-full min-w-0 rounded-lg border bg-surface-sunken px-1 py-2 ${table.columns.length >= 5 ? 'text-[11px]' : 'text-[12px]'} text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-2.5 sm:text-sm ${statusBorder} ${
+                          className={`min-h-11 w-full min-w-0 rounded-lg border bg-surface-sunken px-1 py-2 ${table.columns.length >= 5 ? 'text-xs' : 'text-[12px]'} text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-2.5 sm:text-sm ${statusBorder} ${
                             inputKind === 'number'
                               ? 'text-right tabular-nums'
                               : 'text-left'
@@ -278,7 +278,7 @@ export default function TableQuestionInput({
                           }`}
                         />
                         {marksLabel ? (
-                          <span className="shrink-0 text-[11px] text-ink-muted">{marksLabel}</span>
+                          <span className="shrink-0 text-xs text-ink-muted">{marksLabel}</span>
                         ) : null}
                       </div>
                       {result ? (

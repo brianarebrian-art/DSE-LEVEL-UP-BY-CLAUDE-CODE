@@ -94,7 +94,7 @@ export default function SensoryMenu({
         >
           {en ? 'Enter' : '入去先'}
         </button>
- <p className="text-[11px] text-ink-muted text-center mt-3">{en ? 'You can change this anytime from the main page.' : '之後隨時可以喺主頁改返。'}</p>
+ <p className="text-xs text-ink-muted text-center mt-3">{en ? 'You can change this anytime from the main page.' : '之後隨時可以喺主頁改返。'}</p>
  </div>
  </div>
   )

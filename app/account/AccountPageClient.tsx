@@ -137,14 +137,14 @@ export default function AccountPageClient() {
               </p>
             )}
             {report && report.queued.length > 0 && (
- <p className="text-[11px] text-ink-muted mb-3">
+ <p className="text-xs text-ink-muted mb-3">
                 {en
                   ? 'Some stored data finishes clearing when you leave this page.'
                   : '有部分儲存會喺你離開呢頁之後先清完。'}
               </p>
             )}
             {cloudCleared && (
-              <p className="text-[11px] text-ink-muted mb-5">
+              <p className="text-xs text-ink-muted mb-5">
                 {en
                   ? 'Exam reminders on your other devices are not linked to your account — turn them off on each device.'
                   : '其他裝置上嘅考試提醒冇同帳戶連結，要喺嗰部機逐部關。'}
@@ -189,7 +189,7 @@ export default function AccountPageClient() {
               </button>
  )}
  <div className="mt-4 space-y-2">
- <p className="text-[11px] text-ink-muted leading-relaxed">
+ <p className="text-xs text-ink-muted leading-relaxed">
                 {en ? 'Synced progress from another device?' : '喺其他裝置登入過同步？'}
               </p>
  <GoogleSignInButton next="/account" />

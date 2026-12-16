@@ -182,7 +182,7 @@ export default function MotionEquationsPage() {
           <section className="mt-10 rounded-2xl border border-accent/30 bg-surface-raised p-6" aria-labelledby="practice-cta">
             <h2 id="practice-cta" className="text-xl font-medium text-ink">整理步驟後，再用物理科題目練習</h2> {/* i18n-exempt: zh-Hant editorial content */}
             <p className="mt-3 leading-8 text-ink-muted">本站目前沒有把這一頁例題或你上載的題目交給 AI 自動生成解題的功能，也不提供機器作文評分。你可先到物理科練習頁，以自己的列式和單位檢查來鞏固概念。</p> {/* i18n-exempt: zh-Hant editorial content */}
-            <Link href="/subjects/physics" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-white no-underline">前往 DSE Physics 練習</Link> {/* i18n-exempt: zh-Hant editorial content */}
+            <Link href="/subjects/physics" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-on-accent no-underline">前往 DSE Physics 練習</Link> {/* i18n-exempt: zh-Hant editorial content */}
           </section>
         </article>
       </section>
@@ -324,7 +324,7 @@ export default function MotionEquationsPage() {
           <section className="mt-10 rounded-2xl border border-accent/30 bg-surface-raised p-6" aria-labelledby="practice-cta">
             <h2 id="practice-cta" className="text-xl font-medium text-ink">After organising the steps, practise with Physics questions</h2>
             <p className="mt-3 leading-8 text-ink-muted">This site does not currently offer a feature that sends this page&apos;s examples, or questions you upload, to AI to generate solutions automatically, nor does it provide machine essay marking. You can go to the Physics practice page first and consolidate the concepts with your own setting-out and unit checks.</p>
-            <Link href="/subjects/physics" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-white no-underline">Go to DSE Physics practice</Link>
+            <Link href="/subjects/physics" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-on-accent no-underline">Go to DSE Physics practice</Link>
           </section>
         </article>
       </section>

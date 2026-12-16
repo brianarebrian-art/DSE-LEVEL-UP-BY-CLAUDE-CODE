@@ -392,7 +392,7 @@ export default function A11yPanel() {
           >
  <span className="text-left">
  <span className="block text-sm font-bold">✨ {en ? 'Comfort mode (one tap)' : '一鍵舒適模式'}</span>
- <span className="block text-[11px] text-ink-muted">
+ <span className="block text-xs text-ink-muted">
                 {en ? 'Easy font + ruler + timer off + muted' : '易讀字體＋閱讀尺＋隱藏計時器＋靜音'}
               </span>
  </span>
@@ -489,7 +489,7 @@ export default function A11yPanel() {
 
           {/* B1 即時預覽：拖動滑桿時即刻見到疏密度，唔使閂 panel 去試 */}
           <div className="mb-4 rounded-xl border border-line-strong bg-surface-raised/60 p-3">
- <div className="text-[11px] text-ink-muted mb-1">{en ? 'Preview' : '即時預覽'}</div>
+ <div className="text-xs text-ink-muted mb-1">{en ? 'Preview' : '即時預覽'}</div>
  <p
               className="text-sm text-ink"
               style={{ lineHeight: lineH, letterSpacing: LETTER_SPACING_PREVIEW[letterSp] }}
@@ -512,7 +512,7 @@ export default function A11yPanel() {
           >
  <span className="text-left">
  <span className="block text-sm">{en ? 'Easy-read font' : '易讀字體'}</span>
- <span className="block text-[11px] text-ink-muted">{en ? 'Dyslexia-friendly' : '讀寫障礙友善'}</span>
+ <span className="block text-xs text-ink-muted">{en ? 'Dyslexia-friendly' : '讀寫障礙友善'}</span>
  </span>
  <span
               className={`text-xs font-bold px-2 py-1 rounded-full shrink-0 ${
@@ -537,7 +537,7 @@ export default function A11yPanel() {
  <Ruler size={14} className="shrink-0" aria-hidden />
  <span>
  <span className="block text-sm">{en ? 'Reading ruler' : '閱讀尺'}</span>
- <span className="block text-[11px] text-ink-muted">{en ? 'Keeps your place line by line' : '防跳行，逐行讀'}</span>
+ <span className="block text-xs text-ink-muted">{en ? 'Keeps your place line by line' : '防跳行，逐行讀'}</span>
  </span>
  </span>
  <span
@@ -563,7 +563,7 @@ export default function A11yPanel() {
  <Wind size={14} className="shrink-0" />
  <span>
  <span className="block text-sm">{en ? 'Reduce motion' : '減少動態效果'}</span>
- <span className="block text-[11px] text-ink-muted">
+ <span className="block text-xs text-ink-muted">
                   {en ? 'Stops animations without changing device settings' : '唔使改機身設定都停到動畫'}
                 </span>
  </span>
@@ -590,7 +590,7 @@ export default function A11yPanel() {
  <Clock size={14} className="shrink-0" />
  <span>
  <span className="block text-sm">{en ? 'Hide practice timer' : '隱藏練習計時器'}</span>
- <span className="block text-[11px] text-ink-muted">{en ? 'Less time pressure' : '減低時間壓力'}</span>
+ <span className="block text-xs text-ink-muted">{en ? 'Less time pressure' : '減低時間壓力'}</span>
  </span>
  </span>
  <span
@@ -616,7 +616,7 @@ export default function A11yPanel() {
  <Volume2 size={14} className="shrink-0" />
  <span>
  <span className="block text-sm">{en ? 'Gentle chime on correct' : '答對輕柔提示音'}</span>
- <span className="block text-[11px] text-ink-muted">
+ <span className="block text-xs text-ink-muted">
                   {en ? 'Off by default · never on wrong answers' : '預設關閉 · 答錯永遠無聲'}
                 </span>
  </span>
@@ -645,7 +645,7 @@ export default function A11yPanel() {
  <Cloud size={14} className="shrink-0" />
  <span>
  <span className="block text-sm">{en ? 'Sync these settings to my account' : '同步呢啲設定去我個帳戶'}</span>
- <span className="block text-[11px] text-ink-muted">
+ <span className="block text-xs text-ink-muted">
                     {en ? 'Signed in: no need to set them again on another device. Off deletes our copy.' : '登入後換部機唔使再調。閂咗會刪走伺服器上嗰份。'}
                   </span>
  </span>
@@ -674,7 +674,7 @@ export default function A11yPanel() {
  <Lightbulb size={14} className="shrink-0" />
  <span>
  <span className="block text-sm">{en ? 'Focus light' : 'Focus 專注燈'}</span>
- <span className="block text-[11px] text-ink-muted">
+ <span className="block text-xs text-ink-muted">
                   {en
                     ? 'Dims everything around the question. Shift + F while practising.'
                     : '做題時周邊淡落，題目卡維持全亮。練習頁可撳 Shift + F。'}
@@ -704,7 +704,7 @@ export default function A11yPanel() {
               <Contrast size={14} className="shrink-0" aria-hidden />
               <span>
                 <span className="block text-sm">{en ? 'Increase contrast' : '提高對比'}</span>
-                <span className="block text-[11px] text-ink-muted">
+                <span className="block text-xs text-ink-muted">
                   {en
                     ? 'Darker text and stronger accent · works with light or dark'
                     : '加深文字同主色 · 淺色／深色主題都適用'}

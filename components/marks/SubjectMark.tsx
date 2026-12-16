@@ -15,7 +15,7 @@ export default function SubjectMark({
 }) {
   const label = (subject.short || subject.shortEn || '?').slice(0, 2)
   const dim =
-    size === 'sm' ? 'h-7 w-7 text-[10px]' : size === 'lg' ? 'h-11 w-11 text-sm' : 'h-9 w-9 text-xs'
+    size === 'sm' ? 'h-7 w-7 text-xs' : size === 'lg' ? 'h-11 w-11 text-sm' : 'h-9 w-9 text-xs'
 
   return (
     <span

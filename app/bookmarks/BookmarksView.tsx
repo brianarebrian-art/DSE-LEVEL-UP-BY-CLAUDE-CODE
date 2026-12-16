@@ -6,6 +6,7 @@ import { ArrowLeft, BookmarkX, FolderPen, Check, X } from 'lucide-react'
 import Illustration from '@/src/components/ui/Illustration'
 import Icon from '@/src/components/ui/Icon'
 import MathText from '@/components/MathText'
+import { ListRowsSkeleton } from '@/components/Skeleton'
 import ReportQuestionButton from '@/components/ReportQuestionButton'
 import { useLocale } from '@/lib/i18n'
 import { useAuthSession } from '@/lib/auth/session'
@@ -181,7 +182,12 @@ export default function BookmarksView() {
           </p>
         )}
 
-        {rows === null && !loadError && <p className="ds-status ds-status-loading" role="status">{en ? 'Loading…' : '載入中⋯'}</p>}
+        {rows === null && !loadError && (
+          <div aria-busy="true">
+            <p className="sr-only" role="status">{en ? 'Loading…' : '載入中⋯'}</p>
+            <ListRowsSkeleton />
+          </div>
+        )}
 
         {rows?.length === 0 && (
           <div className="ds-empty rounded-2xl border border-line bg-surface-raised p-8 flex flex-col items-start">

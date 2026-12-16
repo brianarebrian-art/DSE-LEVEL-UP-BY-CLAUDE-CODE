@@ -2,6 +2,7 @@ import { completeSeoMetadata } from '@/lib/seo'
 import { getServerLocale } from '@/lib/serverLocale'
 import { Suspense } from 'react'
 import AnswerSheetClient from './AnswerSheetClient'
+import { QuestionSkeleton } from '@/components/Skeleton'
 
 // 紙筆對答案 —— 由卷號（或紙上 QR）重建同一份卷，開卷即出全部答案 → 自剔 →
 // 錯因自診入 reverseLog → 成績入 dse_progress / dse_topic_stats。
@@ -38,8 +39,11 @@ export default function AnswerSheetPage() {
 
       <Suspense
         fallback={
-          <div className="mx-auto max-w-2xl px-4 py-8 text-sm text-ink-muted">
-            載入中… · Loading…{/* i18n-exempt: 雙語已並列（Suspense fallback 喺 server component 內，冇 locale） */}
+          <div aria-busy="true" className="mx-auto max-w-2xl px-4 py-8">
+            <p role="status" className="sr-only">
+              載入中… · Loading…{/* i18n-exempt: 雙語已並列（Suspense fallback 喺 server component 內，冇 locale） */}
+            </p>
+            <QuestionSkeleton />
           </div>
         }
       >

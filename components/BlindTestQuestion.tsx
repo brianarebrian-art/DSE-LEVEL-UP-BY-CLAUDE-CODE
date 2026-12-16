@@ -134,7 +134,7 @@ export default function BlindTestQuestion() {
  ))}
  </div>
 
- <p className="text-[10px] text-paper-muted text-center mt-3">
+ <p className="text-xs text-paper-muted text-center mt-3">
         {tr('黑色方塊遮住數字，撳一下就可以睇。呢條係 DSE Level Up 原創示範，並非考評局試題。',
             'The black blocks hide the numbers; tap to reveal them. This is an original DSE Level Up demo, not an HKEAA paper.')}
       </p>

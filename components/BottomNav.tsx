@@ -49,7 +49,7 @@ export default function BottomNav() {
                 href={href}
                 prefetch={BOTTOM_PREFETCH_OFF.has(href) ? false : undefined}
                 aria-current={active ? 'page' : undefined}
-                className={`bottom-tab flex min-h-[56px] min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-center text-[11px] leading-tight [overflow-wrap:anywhere] ${
+                className={`bottom-tab flex min-h-[56px] min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-center text-xs leading-tight [overflow-wrap:anywhere] ${
                   active ? 'font-bold text-[var(--btn-primary)] shadow-[inset_0_3px_0_var(--btn-primary)]' : 'font-medium text-ink-muted'
                 }`}
               >

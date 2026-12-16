@@ -357,7 +357,7 @@ export default function ResultPageClient() {
             <ChevronLeft size={20} aria-hidden />
             {locale === 'en' ? 'Home' : '主頁'}
           </Link>
-          <p className="min-w-0 truncate text-sm font-semibold text-ink">{subjName}</p>
+          <p className="min-w-0 line-clamp-2 break-words text-right text-sm font-semibold text-ink">{subjName}</p>
         </div>
         <div
           className="grid gap-1"

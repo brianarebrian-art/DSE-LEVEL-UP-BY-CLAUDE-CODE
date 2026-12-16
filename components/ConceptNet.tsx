@@ -144,7 +144,7 @@ export default function ConceptNet({
       </svg>
 
       {/* 圖例。刻意唔出百分比，亦唔出「X / 12」—— 規格書 §4.4 明訂冇完成度。 */}
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-ink-muted">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-ink-muted">
         <span className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-accent/40 border border-accent" aria-hidden />
           {en ? `${state.exploredCount} explored` : `已探索 ${state.exploredCount} 篇`}
@@ -160,7 +160,7 @@ export default function ConceptNet({
         <span>{en ? `${state.connectionCount} connections formed` : `已建立 ${state.connectionCount} 個連接`}</span>
       </div>
 
-      <p className="mt-3 text-[11px] text-ink-muted text-center leading-relaxed">
+      <p className="mt-3 text-xs text-ink-muted text-center leading-relaxed">
         {en
           ? 'Grouping by genre is our own navigation aid, not an HKEAA classification. The twelve texts themselves are the official prescribed list.'
           : '文體分組係我哋為咗方便睇而做嘅導覽分類，唔係考評局嘅官方分類；十二篇本身先係官方指定篇目。'}

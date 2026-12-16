@@ -68,18 +68,41 @@ function renderMathText(text: string): string {
       (l.trim().startsWith('|') || l.trim().endsWith('|') || l.includes(' | ')) &&
       !isSep(l) && pipeCells(l).length >= 2 &&
       pipeCells(l).some((c) => c.length > 0)
+    // 表格 5 規則（2026-12-16）：輕分隔唔畫直格線、數字格靠右
+    // tabular-nums 唔斷行（金額斷行會睇錯位）、表頭低調。
+    // 純數字格先靠右：可帶 HK$/$ 前綴、千分位、小數、%、括號負數；
+    // 文字格保持左對齊可換行。欄內多數係數字，表頭跟住靠右。
+    const isNumericCell = (c: string) =>
+      /^\(?\s*(?:HK\$|\$)?\s*[-−]?\s*[\d,]+(?:\.\d+)?\s*%?\s*\)?$/.test(c.trim()) &&
+      /\d/.test(c)
     const tableHtml = (rows: string[][]) => {
       const [head, ...body] = rows
+      const numericCol = head.map(
+        (_, ci) =>
+          body.length > 0 &&
+          body.filter((r) => isNumericCell(r[ci] ?? '')).length > body.length / 2,
+      )
       return (
-        '<span class="my-2 block max-w-full overflow-x-auto"><table class="w-full border-collapse text-[13px] sm:text-sm">' +
-        '<thead><tr>' +
-        head.map((c) => `<th scope="col" class="border border-line px-1.5 py-1 text-left font-medium break-words sm:px-2">${renderMathText(c)}</th>`).join('') +
+        '<span class="my-2 block max-w-full overflow-x-auto" tabindex="0" role="region" aria-label="表格，可橫向捲動 / Table, scroll horizontally"><table class="w-full border-collapse text-[13px] sm:text-sm">' +
+        '<thead><tr class="border-b border-line">' +
+        head
+          .map(
+            (c, ci) =>
+              `<th scope="col" class="px-1.5 py-1 font-medium break-words text-ink-muted sm:px-2 ${numericCol[ci] ? 'text-right' : 'text-left'}">${renderMathText(c)}</th>`,
+          )
+          .join('') +
         '</tr></thead><tbody>' +
         body
           .map(
             (r) =>
-              '<tr>' +
-              r.map((c) => `<td class="border border-line px-1.5 py-1 break-words sm:px-2">${renderMathText(c)}</td>`).join('') +
+              '<tr class="border-b border-line/60 last:border-b-0">' +
+              r
+                .map((c) =>
+                  isNumericCell(c)
+                    ? `<td class="px-1.5 py-1 text-right tabular-nums whitespace-nowrap sm:px-2">${renderMathText(c)}</td>`
+                    : `<td class="px-1.5 py-1 break-words sm:px-2">${renderMathText(c)}</td>`,
+                )
+                .join('') +
               '</tr>',
           )
           .join('') +

@@ -50,7 +50,7 @@ export default function Sidebar() {
   if (hidden) return null
 
   const linkClass = (active: boolean) =>
-    `pressable flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 text-[10px] font-medium transition-colors xl:flex-row xl:justify-start xl:gap-3 xl:px-3 xl:text-[15px] ${
+    `pressable flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 text-xs font-medium transition-colors xl:flex-row xl:justify-start xl:gap-3 xl:px-3 xl:text-[15px] ${
       active
         ? 'bg-accent/12 text-accent'
         : 'text-ink-muted hover:bg-surface-sunken hover:text-ink'
@@ -76,7 +76,7 @@ export default function Sidebar() {
 
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-2 py-4 xl:px-3">
         <div role="group" aria-label={en ? 'Main' : '主要'}>
-          <p className="mb-1 hidden px-2 text-[11px] font-medium uppercase tracking-wider text-ink-muted xl:block">
+          <p className="mb-1 hidden px-2 text-xs font-medium uppercase tracking-wider text-ink-muted xl:block">
             {t.sidebar.groupMain}
           </p>
           <ul className="flex flex-col gap-2">

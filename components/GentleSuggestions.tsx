@@ -43,8 +43,8 @@ export default function GentleSuggestions() {
       </div>
       <p className="text-xs text-ink-muted mb-4 leading-relaxed">
         {en
-          ? 'Suggestions, not tasks. You choose. Swipe any of them away and nothing is deducted. Today, just one small step is enough.'
-          : '係建議，唔係任務，由你揀。唔啱就撳走佢，唔會扣任何嘢。今日先做好這一小步就可以。'}
+          ? 'Suggestions, not tasks. You choose. Tap the × to dismiss any of them and nothing is deducted. Today, just one small step is enough.'
+          : '係建議，唔係任務，由你揀。唔啱就撳 × 關閉佢，唔會扣任何嘢。今日先做好這一小步就可以。'}
       </p>
 
       <ul className="space-y-2.5">

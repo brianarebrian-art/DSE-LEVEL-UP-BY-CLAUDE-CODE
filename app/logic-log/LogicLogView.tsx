@@ -181,7 +181,7 @@ export default function LogicLogView() {
                             placeholder={en ? 'e.g. finally got independent events' : '例如：終於搞懂咗獨立事件'}
                             className="flex-1 text-sm rounded-xl border border-line bg-surface-sunken px-3 py-2 text-ink"
                           />
- <button onClick={() => saveNote(e.date)} aria-label={en ? 'Save note' : '儲存備註'} className="min-h-11 min-w-11 grid place-items-center rounded-xl bg-accent-strong text-white">
+ <button onClick={() => saveNote(e.date)} aria-label={en ? 'Save note' : '儲存備註'} className="min-h-11 min-w-11 grid place-items-center rounded-xl bg-accent-strong text-on-accent">
  <Check className="w-4 h-4" />
  </button>
  <button onClick={() => setEditing(null)} aria-label={en ? 'Cancel' : '取消'} className="min-h-11 min-w-11 grid place-items-center rounded-xl border border-line text-ink-muted">

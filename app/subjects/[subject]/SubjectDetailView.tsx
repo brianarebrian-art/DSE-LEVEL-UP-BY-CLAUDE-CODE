@@ -5,6 +5,7 @@ import { ChevronDown, PenLine, BookOpenCheck, FileText, Search, Sparkles } from 
 import { getActiveSubjects, type SubjectMeta } from '@/data/subjects'
 import { useMemo } from 'react'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import { formatCount } from '@/lib/formatCount'
 import { inventoryTopics, subjectInventory, type TopicLabel } from '../liveInventory'
 import { useLocale } from '@/lib/i18n'
 import { SESSION_SIZE, sessionMinutes } from '@/lib/entitlements'
@@ -199,7 +200,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             ? <p className="mt-2 text-sm text-ink-muted">{en ? 'Practice for this subject is not open yet. Opening will be announced here.' : '呢科練習暫未開放，開放後會喺呢度公佈。'}</p>
             : inventory === null
             ? <p className="mt-2 text-sm text-ink-muted" role="status">{en ? 'Loading question counts…' : '正在載入題數…'}</p>
-            : <p className="mt-2 text-sm text-ink-muted">{en ? `Live published bank: ${inventory.total} questions · ${inventory.mc} MC · ${inventory.written} written` : `即時公開題庫：${inventory.total} 題 · MC ${inventory.mc} · 書寫 ${inventory.written}`}</p>}
+            : <p className="mt-2 text-sm text-ink-muted">{en ? `Live published bank: ${formatCount(inventory.total)} questions · ${formatCount(inventory.mc)} MC · ${formatCount(inventory.written)} written` : `即時公開題庫：${formatCount(inventory.total)} 題 · MC ${formatCount(inventory.mc)} · 書寫 ${formatCount(inventory.written)}`}</p>}
           {notPractised && (
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">{notPractised}</p>
  )}
@@ -406,11 +407,11 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
                       </span>
  )}
  </div>
- <div className="text-xs text-ink-muted">
+ <div className="text-xs text-ink-muted tabular-nums">
                     {(en ? (topic.frameworkEn ?? topic.framework) : topic.framework)
                       ? <>{sd.topicFwPrefix}{en ? (topic.frameworkEn ?? topic.framework) : topic.framework}{sd.topicCountA}</>
                       : null}
-                    {comingSoon ? (en ? 'Not open yet' : '暫未開放') : topic.count < 0 ? (en ? 'Question count loading…' : '題數載入中…') : en ? `${topic.count} questions (MC ${mc} · written ${written})` : `共 ${topic.count} 題（MC ${mc} · 書寫 ${written}）`}
+                    {comingSoon ? (en ? 'Not open yet' : '暫未開放') : topic.count < 0 ? (en ? 'Question count loading…' : '題數載入中…') : en ? `${formatCount(topic.count)} questions (MC ${formatCount(mc)} · written ${formatCount(written)})` : `共 ${formatCount(topic.count)} 題（MC ${formatCount(mc)} · 書寫 ${formatCount(written)}）`}
                   </div>
                   {/* 本機答對率及題數（LOOP 32）。題數未夠只講題數，永不寫「已掌握」。 */}
                   {tally && tally[topic.id]?.total > 0 && (

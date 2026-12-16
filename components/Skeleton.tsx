@@ -74,3 +74,63 @@ export function DashboardSkeleton() {
     </div>
   )
 }
+
+/** 筆記正文輪廓：標題行 + 段落行，內容到達時唔跳版。 */
+export function NotesArticleSkeleton() {
+  return (
+    <div role="presentation" aria-hidden className="rounded-2xl border border-line bg-surface-raised p-6 sm:p-8">
+      <Bar className="mb-3 h-7 w-2/3" />
+      <Bar className="mb-8 h-4 w-1/3" />
+      {[0, 1, 2].map((block) => (
+        <div key={block} className="mb-7 space-y-2.5">
+          <Bar className="h-5 w-40" />
+          <Bar className="h-4 w-full" />
+          <Bar className="h-4 w-11/12" />
+          <Bar className="h-4 w-4/5" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** 列表行輪廓（收藏頁）：幾行卡，唔好得一句載入文字。 */
+export function ListRowsSkeleton({ rows = 4 }: { rows?: number }) {
+  return (
+    <div role="presentation" aria-hidden className="space-y-3">
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="rounded-2xl border border-line bg-surface-raised p-5">
+          <div className="mb-3 flex items-center gap-2">
+            <Bar className="h-5 w-16 rounded-full" />
+            <Bar className="h-4 w-24" />
+          </div>
+          <Bar className="mb-2 h-4 w-full" />
+          <Bar className="h-4 w-3/5" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** 卡片格輪廓（我的筆記）：同真卡同闊高，唔跳版。 */
+export function CardGridSkeleton({ cards = 4 }: { cards?: number }) {
+  return (
+    <div role="presentation" aria-hidden className="grid gap-3 sm:grid-cols-2">
+      {Array.from({ length: cards }, (_, i) => (
+        <div key={i} className="rounded-2xl border border-line bg-surface-raised p-5">
+          <Bar className="mb-3 h-6 w-1/2" />
+          <Bar className="mb-2 h-4 w-2/3" />
+          <Bar className="h-4 w-1/3" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** 按鈕位輪廓（確認登入狀態）：預留掣嘅高度，唔好文字跳換。 */
+export function ButtonSkeleton() {
+  return (
+    <div role="presentation" aria-hidden>
+      <Bar className="h-11 w-full max-w-sm rounded-xl" />
+    </div>
+  )
+}

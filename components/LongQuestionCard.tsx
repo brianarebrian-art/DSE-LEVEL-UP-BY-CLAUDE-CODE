@@ -139,7 +139,7 @@ export default function LongQuestionCard({
     <div className="bg-surface-raised border border-line rounded-2xl p-4 sm:p-6">
       {/* 題型標籤 + 建議用時 */}
       <div className="flex items-center gap-2 mb-3 flex-wrap">
- <span className="text-[11px] font-bold tracking-wide text-gold bg-surface-sunken border border-gold/30 rounded-full px-2.5 py-1">
+ <span className="text-xs font-bold tracking-wide text-gold bg-surface-sunken border border-gold/30 rounded-full px-2.5 py-1">
           {en ? 'Long response' : '長題目'}
         </span>
         {q.suggestedMinutes ? (
@@ -230,7 +230,7 @@ export default function LongQuestionCard({
           {/* Live KaTeX preview */}
           {value.includes('$') && (
             <div className="mt-2 rounded-lg border border-line bg-surface-sunken px-3 py-2">
- <div className="text-[10px] uppercase tracking-wide text-ink-muted mb-1">{en ? 'Preview' : '預覽'}</div>
+ <div className="text-xs uppercase tracking-wide text-ink-muted mb-1">{en ? 'Preview' : '預覽'}</div>
  <div className="text-sm text-ink-soft leading-relaxed whitespace-pre-wrap">
  <MathText>{value}</MathText>
  </div>

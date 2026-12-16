@@ -68,7 +68,7 @@ export default function TrailStrip({ className = '' }: { className?: string }) {
                   {en ? `${e.questionsCount} questions · ${e.timeMinutes} min` : `${e.questionsCount} 題 · ${e.timeMinutes} 分鐘`}
                 </span>
                 {e.subjects.length > 0 && (
- <span className="block text-xs text-ink-muted mt-1 truncate">
+ <span className="block text-xs text-ink-muted mt-1 line-clamp-2 break-words">
                     {e.subjects.slice(0, 2).map((s) => subjectLabel(s, en)).join(en ? ', ' : '、')}
  </span>
                 )}

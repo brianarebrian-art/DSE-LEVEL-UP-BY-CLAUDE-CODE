@@ -51,7 +51,7 @@ export function EnoughTodayButton() {
       title={en ? 'Stop here for now — no guilt, pick it up next time.' : '先做到呢度 —— 收工冇罪疚，下次再嚟。'}
       className="inline-flex items-center gap-1 min-h-12 px-2 -my-2 rounded-lg text-ink-muted hover:text-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
     >
- <Moon size={13} aria-hidden /> <span className="text-[11px]">{en ? 'Stop here for now' : '先做到呢度'}</span>
+ <Moon size={13} aria-hidden /> <span className="text-xs">{en ? 'Stop here for now' : '先做到呢度'}</span>
  </button>
   )
 }

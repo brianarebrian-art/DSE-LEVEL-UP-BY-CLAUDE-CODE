@@ -172,7 +172,7 @@ export default function QuadraticDiscriminantQuestionTypePage() {
           <section className="mt-12 rounded-2xl border border-accent/30 p-6" aria-labelledby="sensei-cta">
             <h2 id="sensei-cta" className="text-2xl font-medium text-ink">用 SENSEI 先查核概念，再自己完成計算</h2> {/* i18n-exempt: zh-Hant editorial content */}
             <p className="mt-3 leading-8 text-ink-soft">SENSEI 是本站的 AI 學習助手，只會檢索已由真人審核的知識卡，不會自行生成答案，也不會為長答或作文評分。若你想先重溫概念用語，可查找已有的數學知識卡；本題的推導與驗算仍應由你自行完成。</p> {/* i18n-exempt: zh-Hant editorial content */}
-            <Link href="/sensei" className="mt-5 inline-flex rounded-xl bg-accent-strong px-5 py-3 font-medium text-white">開啟 SENSEI，檢索已審核的數學知識卡</Link> {/* i18n-exempt: zh-Hant editorial content */}
+            <Link href="/sensei" className="mt-5 inline-flex rounded-xl bg-accent-strong px-5 py-3 font-medium text-on-accent">開啟 SENSEI，檢索已審核的數學知識卡</Link> {/* i18n-exempt: zh-Hant editorial content */}
           </section>
 
           <section className="mt-12 rounded-2xl border border-line p-6" aria-labelledby="copyright-note">
@@ -336,7 +336,7 @@ export default function QuadraticDiscriminantQuestionTypePage() {
           <section className="mt-12 rounded-2xl border border-accent/30 p-6" aria-labelledby="sensei-cta">
             <h2 id="sensei-cta" className="text-2xl font-medium text-ink">Use SENSEI to check the concept first, then do the calculation yourself</h2>
             <p className="mt-3 leading-8 text-ink-soft">SENSEI is this site&apos;s AI study assistant. It only retrieves knowledge cards that have been reviewed by people; it does not generate answers by itself, and it does not mark long answers or essays. If you want to revisit the terminology first, look up the existing Maths knowledge cards; the derivation and checking for this question should still be done by you.</p>
-            <Link href="/sensei" className="mt-5 inline-flex rounded-xl bg-accent-strong px-5 py-3 font-medium text-white">Open SENSEI and retrieve reviewed Maths knowledge cards</Link>
+            <Link href="/sensei" className="mt-5 inline-flex rounded-xl bg-accent-strong px-5 py-3 font-medium text-on-accent">Open SENSEI and retrieve reviewed Maths knowledge cards</Link>
           </section>
 
           <section className="mt-12 rounded-2xl border border-line p-6" aria-labelledby="copyright-note">

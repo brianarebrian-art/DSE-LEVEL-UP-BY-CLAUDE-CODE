@@ -224,7 +224,7 @@ function WeeklyChart({ weeks, p }: { weeks: WeekBucket[]; p: P }) {
       {[0, 0.5, 1].map((v) => (
         <g key={v}>
           <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="stroke-line-strong" strokeDasharray="3 4" />
-          <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-ink-muted text-[10px] tabular-nums">
+          <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-ink-muted text-xs tabular-nums">
             {Math.round(v * 100)}%
           </text>
         </g>
@@ -242,7 +242,7 @@ function WeeklyChart({ weeks, p }: { weeks: WeekBucket[]; p: P }) {
           x={x(lastIdx)}
           y={y(weeks[lastIdx].accuracy!) - 9}
           textAnchor={lastIdx === n - 1 ? 'end' : 'middle'}
-          className="fill-ink text-[11px] font-medium tabular-nums"
+          className="fill-ink text-xs font-medium tabular-nums"
         >
           {Math.round(weeks[lastIdx].accuracy! * 100)}%
         </text>
@@ -254,7 +254,7 @@ function WeeklyChart({ weeks, p }: { weeks: WeekBucket[]; p: P }) {
           x={x(i)}
           y={H - 6}
           textAnchor={i === 0 ? 'start' : 'end'}
-          className="fill-ink-muted text-[10px]"
+          className="fill-ink-muted text-xs"
         >
           {label(weeks[i])}
         </text>

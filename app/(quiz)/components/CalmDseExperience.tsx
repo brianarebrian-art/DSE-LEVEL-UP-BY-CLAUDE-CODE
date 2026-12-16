@@ -124,7 +124,7 @@ export default function CalmDseExperience() {
           </section>
           <a
             href="#practice"
-            className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[var(--btn-primary)] px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-[var(--btn-primary)] active:bg-[var(--btn-primary)] ${focusClasses}`}
+            className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[var(--btn-primary)] px-7 py-3 text-base font-semibold text-on-accent transition-colors hover:bg-[var(--btn-primary)] active:bg-[var(--btn-primary)] ${focusClasses}`}
           >
             {tr('即刻鬆綁，開始 15 分鐘', 'Start 15 calm minutes')}
             <ArrowRight aria-hidden="true" size={20} strokeWidth={1.5} />
@@ -267,7 +267,7 @@ export default function CalmDseExperience() {
                 type="button"
                 aria-pressed={capsuleSealed}
                 onClick={() => setCapsuleSealed((sealed) => !sealed)}
-                className={`inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 font-semibold transition-colors motion-reduce:transition-none sm:w-auto ${focusClasses} ${capsuleSealed ? 'bg-[#E8DDD0] text-[#514E48]' : 'bg-[var(--btn-primary)] text-white hover:bg-[var(--btn-primary)]'}`}
+                className={`inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 font-semibold transition-colors motion-reduce:transition-none sm:w-auto ${focusClasses} ${capsuleSealed ? 'bg-[#E8DDD0] text-[#514E48]' : 'bg-[var(--btn-primary)] text-on-accent hover:bg-[var(--btn-primary)]'}`}
               >
                 {capsuleSealed ? tr('已封存', 'Sealed') : tr('封存', 'Seal')}
               </button>

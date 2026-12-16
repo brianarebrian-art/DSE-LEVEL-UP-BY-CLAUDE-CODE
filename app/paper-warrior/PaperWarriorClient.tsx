@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Printer, FileText, RefreshCw, ArrowRight } from 'lucide-react'
+import { Printer, FileText, RefreshCw, ArrowRight, CheckCircle, AlertCircle, AlertTriangle, Info } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import {
   isChineseOnlyPaperSubject,
@@ -123,7 +123,8 @@ export default function PaperWarriorClient() {
     credits: number
     christmas?: { active: boolean; redeemed: boolean }
   } | null>(null)
-  const [checkoutMsg, setCheckoutMsg] = useState<string | null>(null)
+  type MsgTone = 'success' | 'warning' | 'error' | 'neutral'
+  const [checkoutMsg, setCheckoutMsg] = useState<{ text: string; tone: MsgTone } | null>(null)
   const [buying, setBuying] = useState<'single' | 'pack' | null>(null)
   const [guardianConsent, setGuardianConsent] = useState(false)
   const [referral, setReferral] = useState<{
@@ -135,7 +136,7 @@ export default function PaperWarriorClient() {
     canRedeem?: boolean
   } | null>(null)
   const [redeemCode, setRedeemCode] = useState('')
-  const [referralMsg, setReferralMsg] = useState<string | null>(null)
+  const [referralMsg, setReferralMsg] = useState<{ text: string; tone: MsgTone } | null>(null)
   const [redeeming, setRedeeming] = useState(false)
   const [busy, setBusy] = useState(false)
   const requestSeq = useRef(0)
@@ -198,9 +199,9 @@ export default function PaperWarriorClient() {
     const link = `${window.location.origin}/paper-warrior?ref=${referral.code}`
     try {
       await navigator.clipboard.writeText(link)
-      setReferralMsg(tr('分享連結已複製，send 俾朋友啦。', 'Share link copied — send it to a friend.'))
+      setReferralMsg({ text: tr('分享連結已複製，send 俾朋友啦。', 'Share link copied — send it to a friend.'), tone: 'success' })
     } catch {
-      setReferralMsg(link)
+      setReferralMsg({ text: link, tone: 'neutral' })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [referral?.code, en])
@@ -220,12 +221,14 @@ export default function PaperWarriorClient() {
         error?: string
       } | null
       if (res.ok) {
-        setReferralMsg(
-          tr(
+        setReferralMsg({
+          text: tr(
             `兌換成功，你同邀請你嘅朋友各加 ${body?.reward ?? 5} 份列印卷額度。`,
             `Redeemed — you and your friend each get ${body?.reward ?? 5} printable paper credits.`,
           ),
-        )
+          tone: 'success',
+        })
+        setRedeemCode('')
         void loadPaywall()
         void loadReferral()
       } else {
@@ -239,10 +242,10 @@ export default function PaperWarriorClient() {
           code_cap_reached: ['呢組推薦碼已經用滿，請朋友俾另一組碼你。', 'That referral code has reached its limit — ask a friend for another code.'],
         }
         const [zh, e] = messages[body?.error ?? ''] ?? ['暫時未能兌換，請稍後再試。', 'Redemption could not be completed just now. Please try again later.']
-        setReferralMsg(tr(zh, e))
+        setReferralMsg({ text: tr(zh, e), tone: 'error' })
       }
     } catch {
-      setReferralMsg(tr('暫時未能兌換，請稍後再試。', 'Redemption could not be completed just now. Please try again later.'))
+      setReferralMsg({ text: tr('暫時未能兌換，請稍後再試。', 'Redemption could not be completed just now. Please try again later.'), tone: 'error' })
     } finally {
       setRedeeming(false)
     }
@@ -316,7 +319,7 @@ export default function PaperWarriorClient() {
     const sessionId = params.get('session_id')
     window.history.replaceState(null, '', window.location.pathname)
     if (checkout === 'cancelled') {
-      setCheckoutMsg(tr('已取消付款，冇扣任何錢。', 'Payment cancelled — nothing was charged.'))
+      setCheckoutMsg({ text: tr('已取消付款，冇扣任何錢。', 'Payment cancelled — nothing was charged.'), tone: 'neutral' })
       return
     }
     if (checkout === 'success' && sessionId) {
@@ -330,22 +333,23 @@ export default function PaperWarriorClient() {
           const body = (await res.json().catch(() => null)) as { papers?: number } | null
           setCheckoutMsg(
             res.ok
-              ? tr(
+              ? { text: tr(
                   `付款完成，已加 ${body?.papers ?? ''} 份列印卷額度。`,
                   `Payment complete — ${body?.papers ?? ''} printable paper credit(s) added.`,
-                )
-              : tr(
+                ), tone: 'success' }
+              : { text: tr(
                   '付款核實未完成，額度可能稍後先入帳；如一直未到，請聯絡我們。',
                   'Payment verification is still pending; credits may arrive shortly. Contact us if they do not.',
-                ),
+                ), tone: 'warning' },
           )
         } catch {
-          setCheckoutMsg(
-            tr(
+          setCheckoutMsg({
+            text: tr(
               '付款核實未完成，額度可能稍後先入帳；如一直未到，請聯絡我們。',
               'Payment verification is still pending; credits may arrive shortly. Contact us if they do not.',
             ),
-          )
+            tone: 'warning',
+          })
         }
         void loadPaywall()
       })()
@@ -358,7 +362,7 @@ export default function PaperWarriorClient() {
     async (product: 'single' | 'pack') => {
       if (buying) return
       if (!guardianConsent) {
-        setCheckoutMsg(tr('付款前請先勾選年齡／監護人同意聲明。', 'Please tick the age / guardian-consent statement before paying.'))
+        setCheckoutMsg({ text: tr('付款前請先勾選年齡／監護人同意聲明。', 'Please tick the age / guardian-consent statement before paying.'), tone: 'warning' })
         return
       }
       setBuying(product)
@@ -379,15 +383,15 @@ export default function PaperWarriorClient() {
         }
         setCheckoutMsg(
           body?.error === 'guardian_consent_required'
-            ? tr('付款前請先勾選年齡／監護人同意聲明。', 'Please tick the age / guardian-consent statement before paying.')
+            ? { text: tr('付款前請先勾選年齡／監護人同意聲明。', 'Please tick the age / guardian-consent statement before paying.'), tone: 'warning' }
             : body?.error === 'login_required'
-            ? tr('請先登入，先至買到列印卷額度。', 'Please sign in first to buy printable paper credits.')
+            ? { text: tr('請先登入，先至買到列印卷額度。', 'Please sign in first to buy printable paper credits.'), tone: 'warning' }
             : body?.error === 'stripe_not_configured'
-              ? tr('列印卷收費 2026 年 12 月 15 日開始，現時列印維持免費。', 'Charging for printable papers starts on 15 December 2026; printing stays free for now.')
-              : tr('暫時未能開始付款，請稍後再試。', 'Checkout could not start just now. Please try again later.'),
+              ? { text: tr('列印卷收費 2026 年 12 月 15 日開始，現時列印維持免費。', 'Charging for printable papers starts on 15 December 2026; printing stays free for now.'), tone: 'neutral' }
+              : { text: tr('暫時未能開始付款，請稍後再試。', 'Checkout could not start just now. Please try again later.'), tone: 'error' },
         )
       } catch {
-        setCheckoutMsg(tr('暫時未能開始付款，請稍後再試。', 'Checkout could not start just now. Please try again later.'))
+        setCheckoutMsg({ text: tr('暫時未能開始付款，請稍後再試。', 'Checkout could not start just now. Please try again later.'), tone: 'error' })
       } finally {
         setBuying(null)
       }
@@ -504,11 +508,17 @@ export default function PaperWarriorClient() {
           {paywall?.christmas?.active && !paywall.christmas.redeemed && (
             <div className="mt-4 rounded-xl bg-surface-sunken p-4">
               <p className="text-xl font-semibold text-ink">{tr('聖誕假期，印 10 份卷慢慢做', 'This Christmas, print 10 papers and work at your pace')}</p>
-              <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="py-1">{tr('比較','Compare')}</th><th>{tr('免費試','Free trial')}</th><th>{tr('聖誕套裝','Christmas pack')}</th></tr></thead><tbody><tr><td className="py-1">{tr('份數','Papers')}</td><td>1</td><td>10</td></tr><tr><td className="py-1">{tr('價錢','Price')}</td><td>HK$0</td><td>HK$59</td></tr><tr><td className="py-1">{tr('每份','Each')}</td><td>—</td><td>HK$5.9</td></tr></tbody></table></div>
+              <div className="mt-3 overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b border-line text-xs text-ink-muted"><th scope="col" className="py-1 text-left font-medium">{tr('比較','Compare')}</th><th scope="col" className="py-1 text-right font-medium">{tr('免費試','Free trial')}</th><th scope="col" className="py-1 text-right font-medium">{tr('聖誕套裝','Christmas pack')}</th></tr></thead><tbody className="tabular-nums"><tr className="border-b border-line/60"><td className="py-1 text-left">{tr('份數','Papers')}</td><td className="py-1 text-right">1</td><td className="py-1 text-right">10</td></tr><tr className="border-b border-line/60"><td className="py-1 text-left">{tr('價錢','Price')}</td><td className="py-1 text-right">HK$0</td><td className="py-1 text-right">HK$59</td></tr><tr><td className="py-1 text-left">{tr('每份','Each')}</td><td className="py-1 text-right">—</td><td className="py-1 text-right">HK$5.9</td></tr></tbody></table></div>
             </div>
           )}
           <GuardianConsent en={en} checked={guardianConsent} onChange={setGuardianConsent} id="paper-guardian-consent" />
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-6 grid gap-6 sm:grid-cols-3">
+            <div className="rounded-xl border border-line p-4">
+              <p className="text-sm font-medium text-ink">{tr('免費試', 'Free trial')}</p>
+              <p className="mt-2 text-2xl font-medium text-ink">HK$0</p>
+              <p className="mt-2 text-sm text-ink-muted">{tr('每個帳戶免費試 1 份，生成成功先扣試用。', '1 free trial paper per account; only used when generation succeeds.')}</p>
+              <a href="#paper-generate" className="btn-secondary mt-4 w-full text-sm">{tr('用免費試生成', 'Generate with free trial')}</a>
+            </div>
             <div className="rounded-xl border border-line p-4">
               <p className="text-sm font-medium text-ink">{tr('單份', 'Single paper')}</p>
               <p className="mt-1 text-2xl font-medium text-ink">HK$12</p>
@@ -518,7 +528,7 @@ export default function PaperWarriorClient() {
                 onClick={() => void buy('single')}
                 aria-describedby="paper-buy-trust"
                 disabled={buying !== null || !guardianConsent || (paywall !== null && !paywall.configured)}
-                className="btn-secondary mt-3 w-full text-sm"
+                className="btn-secondary mt-4 w-full text-sm"
               >
                 {buying === 'single' ? tr('前往付款…', 'Going to checkout…') : tr('買單份 HK$12', 'Buy single — HK$12')}
               </button>
@@ -528,29 +538,24 @@ export default function PaperWarriorClient() {
                 {tr('套裝（較抵）', 'Pack (better value)')}
               </p>
               {paywall?.christmas?.active && !paywall.christmas.redeemed ? (
-                <p className="mt-1 text-2xl font-medium text-ink">HK$59 <span className="text-base text-ink-muted line-through">HK$79</span> <span className="rounded-full bg-accent px-2 py-0.5 text-xs text-white">-25%</span></p>
+                <p className="mt-1 text-2xl font-medium text-ink">HK$59 <span className="text-base text-ink-muted line-through">HK$79</span> <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-on-accent">-25%</span></p>
               ) : <p className="mt-1 text-2xl font-medium text-ink">HK$79</p>}
               <p className="mt-1 text-sm text-ink-muted">
-                {paywall?.christmas?.active && !paywall.christmas.redeemed ? tr('聖誕優惠至 12 月 28 日，每帳戶限 1 套。10 份額度，每份 $5.9。', 'Christmas offer until 28 December, limit 1 pack per account. 10 credits, $5.9 each.') : tr('10 份列印卷額度，每份 $7.9，較單份抵。', '10 printable paper credits — $7.9 each, cheaper than single.')}
+                {paywall?.christmas?.active && !paywall.christmas.redeemed ? tr('聖誕優惠至 12 月 28 日，每帳戶限 1 套。10 份額度，每份 HK$5.9。', 'Christmas offer until 28 December, limit 1 pack per account. 10 credits, HK$5.9 each.') : tr('10 份列印卷額度，每份 HK$7.9，較單份抵。', '10 printable paper credits — HK$7.9 each, cheaper than single.')}
               </p>
               <button
                 type="button"
                 onClick={() => void buy('pack')}
                 aria-describedby="paper-buy-trust"
                 disabled={buying !== null || !guardianConsent || (paywall !== null && !paywall.configured)}
-                className="btn-secondary mt-3 w-full text-sm"
+                className="btn-primary mt-4 w-full text-sm"
               >
                 {buying === 'pack' ? tr('前往付款…', 'Going to checkout…') : paywall?.christmas?.active && !paywall.christmas.redeemed ? tr('買聖誕套裝 HK$59', 'Buy Christmas pack — HK$59') : tr('買套裝 HK$79', 'Buy pack — HK$79')}
               </button>
             </div>
           </div>
-          {paywall?.christmas?.active && !paywall.christmas.redeemed && (
-            <button type="button" onClick={() => void buy('pack')} disabled={buying !== null || !guardianConsent || (paywall !== null && !paywall.configured)} className="btn-primary mt-4 w-full py-4 text-base font-semibold">
-              {tr('買 10 份聖誕套裝 HK$59', 'Buy the 10-paper Christmas pack — HK$59')}
-            </button>
-          )}
           {/* P1 購買信任位：總價已放付款掣；免費試、額度、退款、下一步貼近購買位。 */}
-          <div id="paper-buy-trust" className="ds-status mt-4">
+          <div id="paper-buy-trust" className="ds-status mt-6">
             <p className="font-semibold text-ink">{tr('買之前，講清楚', 'Before you buy, clearly')}</p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>
@@ -580,7 +585,13 @@ export default function PaperWarriorClient() {
             )}
           </div>
           {checkoutMsg && (
-            <p className="ds-status ds-status-success mt-3" role="status">{checkoutMsg}</p>
+            <p
+              className={`ds-status mt-3 flex items-start gap-2 ${checkoutMsg.tone === 'success' ? 'ds-status-success' : checkoutMsg.tone === 'warning' ? 'ds-status-warning' : checkoutMsg.tone === 'error' ? 'ds-status-error' : ''}`}
+              role={checkoutMsg.tone === 'error' ? 'alert' : 'status'}
+            >
+              {checkoutMsg.tone === 'success' ? <CheckCircle size={18} aria-hidden className="mt-0.5 shrink-0 text-success" /> : checkoutMsg.tone === 'warning' ? <AlertTriangle size={18} aria-hidden className="mt-0.5 shrink-0 text-warning" /> : checkoutMsg.tone === 'error' ? <AlertCircle size={18} aria-hidden className="mt-0.5 shrink-0 text-error" /> : <Info size={18} aria-hidden className="mt-0.5 shrink-0 text-info" />}
+              <span>{checkoutMsg.text}</span>
+            </p>
           )}
           <p className="mt-3 text-xs text-ink-muted">
             {tr(
@@ -647,6 +658,8 @@ export default function PaperWarriorClient() {
                   placeholder={tr('輸入朋友嘅推薦碼', "Enter a friend's code")}
                   autoCapitalize="characters"
                   autoComplete="off"
+                  aria-invalid={referralMsg?.tone === 'error'}
+                  aria-describedby={referralMsg ? 'referral-msg' : undefined}
                   className="min-h-12 w-52 rounded-lg border border-line-strong bg-surface px-3 font-mono text-base tracking-widest text-ink focus:border-accent focus:outline-none"
                 />
                 <button
@@ -675,12 +688,19 @@ export default function PaperWarriorClient() {
               </p>
             )}
             {referralMsg && (
-              <p className="mt-2 text-sm text-ink-soft" role="status">{referralMsg}</p>
+              <p
+                id="referral-msg"
+                className={`ds-status mt-3 flex items-start gap-2 ${referralMsg.tone === 'success' ? 'ds-status-success' : referralMsg.tone === 'warning' ? 'ds-status-warning' : referralMsg.tone === 'error' ? 'ds-status-error' : ''}`}
+                role={referralMsg.tone === 'error' ? 'alert' : 'status'}
+              >
+                {referralMsg.tone === 'success' ? <CheckCircle size={18} aria-hidden className="mt-0.5 shrink-0 text-success" /> : referralMsg.tone === 'warning' ? <AlertTriangle size={18} aria-hidden className="mt-0.5 shrink-0 text-warning" /> : referralMsg.tone === 'error' ? <AlertCircle size={18} aria-hidden className="mt-0.5 shrink-0 text-error" /> : <Info size={18} aria-hidden className="mt-0.5 shrink-0 text-info" />}
+                <span className="break-all">{referralMsg.text}</span>
+              </p>
             )}
           </div>
         </section>
 
-        <div className="rounded-2xl border border-line bg-surface-raised p-5">
+        <div id="paper-generate" className="scroll-mt-24 rounded-2xl border border-line bg-surface-raised p-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1.5 block text-sm font-medium text-ink-soft">{tr('科目', 'Subject')}</span>

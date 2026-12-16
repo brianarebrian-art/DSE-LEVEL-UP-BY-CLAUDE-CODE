@@ -271,7 +271,7 @@ export default function BreathingExercise() {
  )}
  </div>
           {!speechOk && (
-            <p className="text-[11px] text-ink-muted mt-3">
+            <p className="text-xs text-ink-muted mt-3">
               {en ? 'This browser doesn’t support speech; text guidance is used.' : '此瀏覽器不支援語音，已用純文字引導。'}
             </p>
  )}

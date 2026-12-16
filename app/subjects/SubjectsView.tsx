@@ -11,6 +11,7 @@ import {
   type SubjectMeta,
 } from '@/data/subjects'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import { formatCount } from '@/lib/formatCount'
 import BankCountScope from '@/components/BankCountScope'
 import { subjectGapSentence } from '@/lib/notPractisedHere'
 import { subjectInventory, livePracticePath } from './liveInventory'
@@ -193,10 +194,10 @@ export default function SubjectsView() {
         )}
         {/* 2026-09-30（改進循環 2）：唔逐項口試／實作；數字跟即時公開題庫。 */}
         {inventory !== null ? (
-        <div className="text-[11px] text-ink-muted mb-3 tabular-nums">
+        <div className="text-xs text-ink-muted mb-3 tabular-nums">
           {en
-            ? `${inventory!.total} questions · ${mc} MC · ${written} written (self-marked). ${gapSentence}`
-            : `共 ${inventory!.total} 題 · MC ${mc} 條 · 書寫（自評）${written} 條。${gapSentence}`}
+            ? `${formatCount(inventory!.total)} questions · ${formatCount(inventory!.mc)} MC · ${formatCount(inventory!.written)} written (self-marked). ${gapSentence}`
+            : `共 ${formatCount(inventory!.total)} 題 · MC ${formatCount(inventory!.mc)} 條 · 書寫（自評）${formatCount(inventory!.written)} 條。${gapSentence}`}
         </div>
         ) : (
         <div className="mb-3">
@@ -204,7 +205,7 @@ export default function SubjectsView() {
             <div className="h-3 w-3/4 animate-pulse rounded bg-surface-sunken" />
             <div className="h-3 w-1/2 animate-pulse rounded bg-surface-sunken" />
           </div>
-          <p className="text-[11px] text-ink-muted leading-relaxed">{gapSentence}</p>
+          <p className="text-xs text-ink-muted leading-relaxed">{gapSentence}</p>
         </div>
         )}
  <div className="mt-auto flex items-center justify-between gap-3">
@@ -236,7 +237,7 @@ export default function SubjectsView() {
       className="relative bg-surface border border-dashed border-line rounded-xl p-5 opacity-90"
     >
  <div className="absolute top-4 right-4">
- <span className="inline-flex items-center gap-1 text-[10px] text-ink-muted bg-surface-sunken px-2 py-0.5 rounded-md">
+ <span className="inline-flex items-center gap-1 text-xs text-ink-muted bg-surface-sunken px-2 py-0.5 rounded-md">
  <Lock size={10} aria-hidden /> {en ? 'No published questions yet' : '暫未有已公開題目'}
         </span>
  </div>
@@ -255,7 +256,7 @@ export default function SubjectsView() {
       </p>
       {/* 0 題／未開放都係 25 卡之一，缺口句照出（卷別＋本站唔包乜），
           唔可以因為冇題就冇句。題數未知時傳 null，唔講 MC／書寫數。 */}
-      <p className="mt-2 text-[11px] text-ink-muted leading-relaxed">
+      <p className="mt-2 text-xs text-ink-muted leading-relaxed">
         {subjectGapSentence(s.id, en, subjectInventory(counts, s.id))}
       </p>
  </div>

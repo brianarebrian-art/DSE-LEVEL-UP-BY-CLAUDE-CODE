@@ -1172,8 +1172,8 @@ export default function PracticeSession({
             aria-valuemax={totalQ}
             aria-valuenow={progressValue}
             aria-valuetext={locale === 'en'
-              ? `${progressChosen} chosen, ${progressMissed} not chosen, question ${current + 1} of ${totalQ}`
-              : `揀中 ${progressChosen}，未揀中 ${progressMissed}，第 ${current + 1} / ${totalQ} 題`}
+              ? `${progressChosen} correct, ${progressMissed} not yet, question ${current + 1} of ${totalQ}`
+              : `答啱 ${progressChosen}，未啱 ${progressMissed}，第 ${current + 1} / ${totalQ} 題`}
             aria-label={locale === 'en' ? 'Progress' : '進度'}
           >
             <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progressPct}%` }} />
@@ -1286,6 +1286,7 @@ export default function PracticeSession({
             className="space-y-3 practice-options-stack"
             role="group"
             aria-labelledby="practice-question"
+            aria-busy={checking}
             data-practice-options
           >
             {currentQ.shuffledOptions.map((opt, idx) => {
@@ -1311,6 +1312,7 @@ export default function PracticeSession({
                 }
               }
 
+              const checkingCls = checking && isPending ? ' option-checking' : ''
               const flash =
                 flashIdx === idx
                   ? answerState !== null && !answerState.isCorrect
@@ -1329,7 +1331,7 @@ export default function PracticeSession({
                     if (answerState !== null || checking) return
                     setPendingZh(opt.zh)
                   }}
-                  className={`practice-option ml-press relative w-full min-h-14 sm:min-h-12 text-left flex items-center gap-3 border rounded-[var(--radius-control)] px-4 py-3 transition-[colors,transform,opacity,box-shadow] duration-100 ${style}${flash}`}
+                  className={`practice-option ml-press relative w-full min-h-14 sm:min-h-12 text-left flex items-center gap-3 border rounded-[var(--radius-control)] px-4 py-3 transition-[colors,transform,opacity,box-shadow] duration-100 ${style}${flash}${checkingCls}`}
                 >
  <span className={`shrink-0 flex h-7 w-7 items-center justify-center rounded-lg text-sm font-bold ${isPending ? 'bg-accent text-on-accent' : 'border border-line bg-surface-sunken text-ink-muted'}`}>
                     {optionLetters[idx]}
@@ -1343,10 +1345,16 @@ export default function PracticeSession({
                       {tr('答案', 'Answer')}
                     </span>
                   )}
+                  {checking && isPending && (
+                    <span className="ml-auto inline-flex items-center gap-1 shrink-0 text-xs font-medium text-ink">
+                      <Loader2 size={16} aria-hidden className="option-checking-spin text-accent" />
+                      {tr('對緊', 'Checking')}
+                    </span>
+                  )}
                   {isSelectedWrong && (
                     <span className="ml-auto inline-flex items-center gap-1 shrink-0 text-xs font-medium text-ink">
  <Lightbulb size={18} aria-hidden className="text-warning" />
-                      {tr('未揀中', 'Not chosen')}
+                      {tr('你揀嘅', 'Your pick')}
                     </span>
  )}
  </button>
@@ -1382,7 +1390,7 @@ export default function PracticeSession({
             ? ''
             : answerState.isCorrect
               ? tr('答啱。解析喺右邊；窄螢幕就喺下面。', 'Correct. The explanation is on the right; on a narrow screen it is below.')
-              : tr('未揀中。正確答案同解析已經標示。可以記低原因，亦可以略過。', 'Not the one chosen. The answer and explanation are shown. You can note a reason, or skip.')}
+              : tr('未啱。正確答案同解析已經標示。可以記低原因，亦可以略過。', 'Not quite. The answer and explanation are shown. You can note a reason, or skip.')}
         </p>
 
         {/* Feedback + Next */}
@@ -1434,7 +1442,7 @@ export default function PracticeSession({
  <img src="/illustrations/mascot-companion.svg" alt="" aria-hidden width={640} height={679} loading="lazy" className="mascot w-14 shrink-0 rounded-lg object-cover" />
  <div className="flex items-center gap-2">
  <Brain size={18} aria-hidden className="text-warning" />
- <span className="text-warning font-medium">{tr('未揀中，慢慢睇', 'Not the one chosen — take your time')}</span>
+ <span className="text-warning font-medium">{tr('未啱，慢慢睇', 'Not quite — take your time')}</span>
  </div>
  </div>
  <div className="border-t border-warning/15 pt-3">

@@ -8,6 +8,7 @@ import { useLocale } from '@/lib/i18n'
 import { subjects, getSubject } from '@/data/subjects'
 // Public inventory uses the shared live snapshot; readable notes have independent coverage.
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import { formatCount } from '@/lib/formatCount'
 import { subjectInventory } from '@/app/subjects/liveInventory'
 import { getSubjectStudyNotes, STUDY_NOTE_SUBJECT_IDS } from '@/lib/notes/studyNotes'
 import { getTopicStats, type TopicStatEntry } from '@/lib/topicStats'
@@ -175,7 +176,7 @@ export default function NotesOverview() {
               >
                 {sub ? <SubjectMark subject={sub} size="sm" /> : null}
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-base font-semibold text-ink group-hover:text-brand">
+                  <span className="block line-clamp-2 break-words text-base font-semibold text-ink group-hover:text-brand">
                     {en ? r.nameEn : r.name}
                   </span>
                   <span className="mt-0.5 block text-sm text-ink-muted">
@@ -191,7 +192,7 @@ export default function NotesOverview() {
                   <span className="mt-0.5 block text-xs text-ink-muted">
                     {r.questions === null
                       ? tr('即時題數載入中／暫時未能確認', 'Live question count loading or unavailable')
-                      : tr(`題庫 ${r.questions} 題 · ${r.topics} 個有題課題`, `Bank: ${r.questions} questions · ${r.topics} topics`)}
+                      : tr(`題庫 ${formatCount(r.questions)} 題 · ${r.topics} 個有題課題`, `Bank: ${formatCount(r.questions)} questions · ${r.topics} topics`)}
                     {r.attempted > 0 && tr(` · 你做過 ${r.attempted} 題，錯 ${r.wrong} 題`, ` · You did ${r.attempted}, missed ${r.wrong}`)}
                   </span>
                 </span>
@@ -223,7 +224,7 @@ export default function NotesOverview() {
               return (
                 <li key={`${s.subjectId}/${s.topicId}`}>
                   <Link href={`/notes/${s.subjectId}/${s.topicId}`} className="flex min-h-11 items-center justify-between gap-2 py-2 text-sm text-ink transition-colors duration-150 hover:text-brand motion-reduce:transition-none">
-                    <span className="min-w-0 truncate">{label}</span>
+                    <span className="min-w-0 line-clamp-2 break-words" title={label}>{label}</span>
                     {!en && <span className="shrink-0 text-xs text-ink-muted">{sub?.name ?? s.subjectId}</span>}
                   </Link>
                 </li>

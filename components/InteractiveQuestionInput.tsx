@@ -7,6 +7,7 @@
 // 判分喺 server；呢度只收輸入同顯示提交後逐項結果（accent／gold，
 // 唔用大紅交叉／emoji）。
 
+import { Check, Minus, Circle, Lightbulb } from 'lucide-react'
 import type { ClozeSpec, MatchingSpec, TrueFalseSpec } from '@/data/questions/types'
 import type { InteractiveGrade, InteractiveInputs } from '@/lib/practice/interactiveGrading'
 
@@ -52,7 +53,27 @@ function statusText(
 function StatusBadge({ status, en }: { status?: string; en?: boolean }) {
   const s = statusText(status, en)
   if (!s) return null
-  return <span className={`text-xs font-semibold ${s.cls}`}>{s.label}</span>
+  const Icon = status === 'correct' ? Check : status === 'wrong' ? Minus : status === 'blank' ? Circle : Lightbulb
+  return (
+    <span className={`inline-flex shrink-0 items-center gap-1 text-xs font-semibold ${s.cls}`}>
+      <Icon size={14} aria-hidden />
+      {s.label}
+    </span>
+  )
+}
+
+function ResultSummary({ result, en }: { result?: InteractiveGrade | null; en?: boolean }) {
+  if (!result) return null
+  const selfNote = result.selfMarkMarks > 0
+    ? en ? `, plus ${result.selfMarkMarks} mark(s) to self-check below` : `，另有 ${result.selfMarkMarks} 分同下面改正對照自評`
+    : ''
+  return (
+    <p className="sr-only" aria-live="polite">
+      {en
+        ? `Item by item: ${result.awardedMarks} of ${result.totalMarks} marks${selfNote}.`
+        : `逐項結果：${result.awardedMarks}／${result.totalMarks} 分${selfNote}。`}
+    </p>
+  )
 }
 
 export default function InteractiveQuestionInput({
@@ -71,6 +92,7 @@ export default function InteractiveQuestionInput({
   if (format === 'matching' && matching) {
     return (
       <div className="w-full min-w-0">
+        <ResultSummary result={result} en={en} />
         {matching.title && <p className="mb-2 text-sm font-medium text-ink">{matching.title}</p>}
         <ol className="space-y-3">
           {matching.items.map((item, i) => {
@@ -124,6 +146,7 @@ export default function InteractiveQuestionInput({
     const parts = cloze.text.split(/(\{\{[^}]+\}\})/g)
     return (
       <div className="w-full min-w-0">
+        <ResultSummary result={result} en={en} />
         {cloze.title && <p className="mb-2 text-sm font-medium text-ink">{cloze.title}</p>}
         <p className="text-sm leading-loose text-ink sm:text-base">
           {parts.map((part, i) => {
@@ -156,6 +179,7 @@ export default function InteractiveQuestionInput({
   if (format === 'true_false' && trueFalse) {
     return (
       <div className="w-full min-w-0">
+        <ResultSummary result={result} en={en} />
         {trueFalse.title && <p className="mb-2 text-sm font-medium text-ink">{trueFalse.title}</p>}
         <ol className="space-y-4">
           {trueFalse.statements.map((statement, i) => {

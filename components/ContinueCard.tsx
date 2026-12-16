@@ -58,7 +58,7 @@ export default function ContinueCard() {
               ? 'Last time you practised'
               : '上次練緊'}
         </p>
- <p className="flex items-center gap-2 truncate text-sm font-medium text-ink">
+ <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 break-words text-sm font-medium text-ink">
           <SubjectMark subject={subject} size="sm" />
           {name}
           {target.kind === 'resume' && (

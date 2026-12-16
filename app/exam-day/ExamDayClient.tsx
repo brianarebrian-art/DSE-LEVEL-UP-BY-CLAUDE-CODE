@@ -390,7 +390,7 @@ export default function ExamDayClient() {
                 onChange={(e) => set('doorToDoor', Math.max(0, Math.min(240, Number(e.target.value) || 0)))}
                 className={field}
               />
- <span className="block mt-1.5 text-[11px] text-ink-muted leading-relaxed">
+ <span className="block mt-1.5 text-xs text-ink-muted leading-relaxed">
                 {prefs.mode === 'bus'
                   ? tr('巴士冇免費嘅行程時間 API，所以呢格要你自己填 —— 你平時搭嗰程車幾耐，你自己最清楚。填一個唔趕嘅日子嘅時間，落雨嗰陣我會再幫你加返緩衝。',
                       'There is no free journey-time API for buses, so this one is yours to fill in — you know your usual trip best. Use a relaxed, non-rushed day; the rain buffer is added on top.')
@@ -425,16 +425,16 @@ export default function ExamDayClient() {
                   ? tr('考試前會提你（撳一下關閉）', 'Reminders on (tap to turn off)')
                   : tr('考試前提我一聲', 'Remind me before my exam')}
               </button>
- <p className="text-[11px] text-ink-muted mt-2 leading-relaxed">
+ <p className="text-xs text-ink-muted mt-2 leading-relaxed">
                 {tr('前一晚提你執嘢，考試朝早提你睇出門時間 —— 兩個時段，冇第三個。天氣突變唔會即時通知你，我哋做唔到，唔想扮做到。',
                     'One reminder the night before, one on the exam morning — that is all. We cannot send you instant alerts when the weather turns, so we will not pretend otherwise.')}
               </p>
- <p className="text-[11px] text-ink-muted mt-1 leading-relaxed">
+ <p className="text-xs text-ink-muted mt-1 leading-relaxed">
                 {tr('伺服器唔會知你幾時考、喺邊考 —— 佢send嘅通知係空白嘅，「今日關唔關你事」係你部機自己判斷。',
                     'The server never learns your exam date or venue — the push it sends is empty, and your own device decides whether today concerns you.')}
               </p>
               {pushMsg && (
-                <p className="text-[11px] text-ink mt-2 bg-surface-sunken border-l-[3px] border-accent rounded-lg px-3 py-2 leading-relaxed">
+                <p className="text-xs text-ink mt-2 bg-surface-sunken border-l-[3px] border-accent rounded-lg px-3 py-2 leading-relaxed">
                   {pushMessage(pushMsg)}
                 </p>
  )}
@@ -443,7 +443,7 @@ export default function ExamDayClient() {
 
           {/* 呢句要跟模式變。巴士模式根本乜都唔傳，照出「傳去伺服器嘅淨係一個 */}
           {/* 上車站」就係喺私隱聲明度講咗一句唔啱嘅嘢 —— 講少咗都係講錯。 */}
-          <p className="text-[11px] text-ink-muted mt-3 leading-relaxed">
+          <p className="text-xs text-ink-muted mt-3 leading-relaxed">
             {prefs.mode === 'mtr'
               ? tr('呢啲設定只存喺你部機。傳去伺服器嘅淨係一個上車站（要攞嗰個站嘅實時班次）—— 試場係邊、幾時考，伺服器一律唔知。',
                    'These settings stay on your device. Only your boarding station is sent, to fetch live train times — the server never learns your exam centre or exam time.')
@@ -498,7 +498,7 @@ export default function ExamDayClient() {
  ))}
  </ul>
                   {journey && journey.legs.length > 0 && (
- <p className="text-[11px] text-ink-muted mt-3 leading-relaxed">
+ <p className="text-xs text-ink-muted mt-3 leading-relaxed">
                       {tr('路線：', 'Route: ')}
                       {journey.legs.map((l) =>
                         l.line === 'WALK'
@@ -579,7 +579,7 @@ export default function ExamDayClient() {
  </li>
  ))}
  </ul>
- <p className="text-[11px] text-ink-muted mt-2 leading-relaxed">
+ <p className="text-xs text-ink-muted mt-2 leading-relaxed">
                       {tr('呢幾班係而家嗰幾班，唔係你出門嗰陣嗰幾班 —— 擺喺度係俾你睇下條線而家順唔順。',
                           'These are the trains right now, not the ones you will catch — they are here so you can see whether the line is running smoothly.')}
                     </p>
@@ -591,7 +591,7 @@ export default function ExamDayClient() {
             )}
 
             {/* ── 資料來源 + 免責聲明 ── */}
-            <div className="text-[11px] text-ink-muted leading-relaxed space-y-2">
+            <div className="text-xs text-ink-muted leading-relaxed space-y-2">
  <p>
                 {tr('資料來源：', 'Source: ')}{brief.source}。
                 {tr('取得時間 — 警告 ', 'Fetched — warnings ')}{hhmm(brief.fetchedAt.warnings)}
@@ -626,7 +626,7 @@ function PlaceHint({ raw, r, en, tr }: {
   if (!raw.trim()) return null
   if (!r) {
     return (
-      <span className="block mt-1.5 text-[11px] text-ink-muted leading-relaxed">
+      <span className="block mt-1.5 text-xs text-ink-muted leading-relaxed">
         {tr('搵唔到呢個地方 —— 佢可能冇港鐵去到。揀返上面「巴士、小巴」，自己填成程車幾耐就得。',
             'No match — there may be no MTR there. Switch to “Bus / minibus” above and enter your own trip time.')}
       </span>
@@ -634,14 +634,14 @@ function PlaceHint({ raw, r, en, tr }: {
   }
   if (r.viaAlias) {
     return (
-      <span className="block mt-1.5 text-[11px] text-ink-muted leading-relaxed">
+      <span className="block mt-1.5 text-xs text-ink-muted leading-relaxed">
         {tr(`${raw.trim()}冇港鐵站，最近係${r.station.zh}站 —— 記得下面嗰格要計埋去${r.station.zh}站嗰段時間。`,
             `No station at ${raw.trim()}; the nearest is ${r.station.en}. Remember to count the time to get there below.`)}
       </span>
  )
  }
  return (
- <span className="block mt-1.5 text-[11px] text-ink-muted">
+ <span className="block mt-1.5 text-xs text-ink-muted">
       {tr(`${r.station.zh}站`, `${r.station.en} Station`)}
     </span>
   )
