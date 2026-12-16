@@ -102,7 +102,10 @@ test('the exempt list only shrinks', () => {
   // Pinned by hand so that any growth shows up in a diff. Lower it after fixing
   // questions; never raise it. 5,267 on 2026-10-04 (published and unpublished);
   // 5,219 after the Chinese History pilot rewrite of the same day (reply 17B, 48 questions).
-  const CEILING = 5219
+  // 4,825 after WP-R2 package 1 (352 rewritten Chinese History items) plus 42
+  // Chinese zh_cmp items that were already under the margin and dropped when the
+  // exempt list was regenerated.
+  const CEILING = 4825
   assert.ok(BASELINE.ids.length <= CEILING, `exempt list grew from ${CEILING} to ${BASELINE.ids.length}: ${FIX}`)
 })
 

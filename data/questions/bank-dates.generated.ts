@@ -55,8 +55,8 @@ export const BANK_UPDATED_AT: Record<string, { version: string; date: string }> 
     "date": "2026-12-04"
   },
   "chinese-history": {
-    "version": "0bf4bd4a84037fa1",
-    "date": "2026-10-09"
+    "version": "c0e22d470ce43eba",
+    "date": "2026-12-04"
   },
   "history": {
     "version": "dfe38ffb516f1e37",
