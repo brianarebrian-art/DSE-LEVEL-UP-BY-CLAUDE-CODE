@@ -138,10 +138,12 @@ test('practice-bank stems stay on the original one-step items', () => {
   }
 })
 
-test('a subject or topic mismatch keeps the bank text', () => {
+test('a subject or topic mismatch keeps the bank text but strips the answer', () => {
   const sample = publicExplanationFor('math_quad_1')
   assert.ok(sample)
-  const shown = explanationDisplay('math_quad_1', {
+  // A full bank row, as the page route passes it: correctIndex/explanation
+  // must never survive into a public display object for a non-sample.
+  const bankRow = {
     subject: 'physics',
     topic: 'mechanics',
     topicZh: '力學',
@@ -150,9 +152,32 @@ test('a subject or topic mismatch keeps the bank text', () => {
     correctIndex: 0,
     explanation: 'bank note',
     difficulty: 'easy',
-  })
+  }
+  const shown = explanationDisplay('math_quad_1', bankRow)
   assert.equal(shown.source, 'bank')
   assert.equal(shown.content, 'bank stem')
+  assert.equal(shown.correctIndex, undefined)
+  assert.equal(shown.explanation, '')
+})
+
+test('a non-sample bank question never exposes its correct answer or explanation', () => {
+  const bankRow = {
+    subject: 'math',
+    topic: 'quadratic_equations',
+    topicZh: '二次方程',
+    content: 'bank stem',
+    options: ['a', 'b'],
+    correctIndex: 1,
+    explanation: 'secret worked answer',
+    difficulty: 'easy',
+  }
+  const shown = explanationDisplay('math_quad_10', bankRow)
+  assert.equal(shown.source, 'bank')
+  assert.equal(shown.correctIndex, undefined)
+  assert.equal(shown.explanation, '')
+  // The detail page must 404 non-samples rather than render them at all.
+  const page = read('app/subject/[subject]/[topic]/[id]/page.tsx')
+  assert.equal((page.match(/display\.source !== 'public-sample'/g) ?? []).length, 2)
 })
 
 test('rewrites are not parameter twins, and the correct index is not always 0', () => {

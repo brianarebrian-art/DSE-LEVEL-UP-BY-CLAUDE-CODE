@@ -94,7 +94,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.4,
     })),
-    // 完整逐題 SEO 精解頁面由 /sitemap-questions.xml 專責輸出，避免主 sitemap
-    // 同專用 sitemap 重複；專用 route 只讀取 getSubjectQuestions() 的 published 出口。
+    // 逐題 SEO 精解頁面由 /sitemap-questions.xml 專責輸出，避免主 sitemap
+    // 同專用 sitemap 重複；專用 sitemap 只列 12 題公開樣本，唔列全題庫，
+    // 以免爬蟲索引到非樣本題嘅正解同解析。
   ]
 }

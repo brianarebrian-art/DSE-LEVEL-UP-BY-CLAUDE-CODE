@@ -1,40 +1,24 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { getActiveSubjects } from '../../data/subjects.ts'
-import { getSubjectQuestions, getSubjectQuestionsRaw } from '../../data/questions/index.ts'
-import { contentStatus } from '../../data/questions/hidden-topics.ts'
 import { SITE_ORIGIN } from '../../lib/site.ts'
+import { publicSamplePages, PUBLIC_SAMPLE_IDS } from '../../data/public-samples/batch-1.ts'
 import { GET } from '../../app/sitemap-questions.xml/route.ts'
 import { buildQuestionSitemapXml, getPublicQuestionSitemapEntries } from '../../lib/questionSitemap.ts'
 
-test('question sitemap matches the published question detail pool', () => {
+test('question sitemap lists only the 12 public samples, never the whole bank', () => {
   const entries = getPublicQuestionSitemapEntries()
-  const publishedCount = getActiveSubjects().reduce(
-    (total, subject) => total + getSubjectQuestions(subject.id).length,
-    0,
+  const expected = publicSamplePages().map(
+    ({ id, subject, topic }) => `${SITE_ORIGIN}/subject/${subject}/${topic}/${id}`,
   )
 
-  assert.equal(entries.length, publishedCount)
+  assert.equal(PUBLIC_SAMPLE_IDS.length, 12)
+  assert.deepEqual(entries, expected)
   assert.equal(new Set(entries).size, entries.length)
   assert.ok(entries.every((url) => url.startsWith(`${SITE_ORIGIN}/subject/`)))
   assert.ok(entries.every((url) => !url.includes('undefined')))
-})
-
-test('question sitemap excludes every non-published raw record', () => {
-  const entries = new Set(getPublicQuestionSitemapEntries())
-  const nonPublished: string[] = []
-
-  for (const subject of getActiveSubjects()) {
-    for (const question of getSubjectQuestionsRaw(subject.id)) {
-      if (contentStatus(subject.id, question) !== 'published') {
-        const encoded = `${SITE_ORIGIN}/subject/${encodeURIComponent(subject.id)}/${encodeURIComponent(question.topic)}/${encodeURIComponent(question.id)}`
-        nonPublished.push(encoded)
-      }
-    }
-  }
-
-  assert.ok(nonPublished.length > 0, 'status fixture is unexpectedly empty; this guard must exercise the boundary')
-  assert.ok(nonPublished.every((url) => !entries.has(url)))
+  // A known non-sample bank question must not be advertised to crawlers:
+  // its detail page 404s and must never render a correct answer.
+  assert.ok(!entries.some((url) => url.endsWith('/math_quad_10')))
 })
 
 test('question sitemap emits parseable XML response metadata', async () => {
@@ -47,7 +31,7 @@ test('question sitemap emits parseable XML response metadata', async () => {
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/)
   assert.match(xml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/)
   assert.match(xml, /<\/urlset>\n$/)
-  assert.equal((xml.match(/<loc>/g) ?? []).length, getPublicQuestionSitemapEntries().length)
+  assert.equal((xml.match(/<loc>/g) ?? []).length, 12)
   assert.doesNotMatch(xml, /<loc>[^<]*&[^a][^m][^p]/)
 
   const sample = getPublicQuestionSitemapEntries()[0]

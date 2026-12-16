@@ -261,6 +261,11 @@ export function publicExplanationFor(id: string): PublicExplanation | undefined 
   return BY_ID.get(id as PublicSampleId)
 }
 
+/** The only question pages allowed in the public sitemap: the 12 samples. */
+export function publicSamplePages(): readonly { id: PublicSampleId; subject: string; topic: string }[] {
+  return ITEMS.map(({ id, subject, topic }) => ({ id, subject, topic }))
+}
+
 export interface ExplanationDisplay {
   content: string
   options: readonly unknown[] | undefined
@@ -272,7 +277,14 @@ export interface ExplanationDisplay {
   source: 'public-sample' | 'bank'
 }
 
-/** Use the overlay only when it is the same bank item. Otherwise keep the bank text. */
+/**
+ * Use the overlay only when it is the same bank item.
+ *
+ * Security: a non-sample bank item must never expose its correct answer or
+ * explanation on a public SEO page. The fallback therefore strips both,
+ * even if the caller passes a full bank row. The page route additionally
+ * returns 404 for non-samples, so this is defence in depth.
+ */
 export function explanationDisplay(
   id: string,
   bank: {
@@ -281,8 +293,6 @@ export function explanationDisplay(
     topicZh?: string
     content: string
     options?: readonly unknown[]
-    correctIndex?: number
-    explanation?: string
     difficulty?: string
   },
 ): ExplanationDisplay {
@@ -290,8 +300,8 @@ export function explanationDisplay(
   const bankView: ExplanationDisplay = {
     content: bank.content,
     options: bank.options,
-    correctIndex: bank.correctIndex,
-    explanation: bank.explanation ?? '',
+    correctIndex: undefined,
+    explanation: '',
     difficulty: bank.difficulty,
     topicZh: bank.topicZh ?? '',
     source: 'bank',

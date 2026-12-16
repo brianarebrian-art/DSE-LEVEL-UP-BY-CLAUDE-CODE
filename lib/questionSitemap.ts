@@ -1,11 +1,5 @@
-import { getActiveSubjects } from '@/data/subjects'
-import { getSubjectQuestions } from '@/data/questions'
+import { publicSamplePages } from '@/data/public-samples/batch-1'
 import { SITE_ORIGIN } from '@/lib/site'
-
-type PublicQuestion = {
-  id: string
-  topic: string
-}
 
 function xmlEscape(value: string): string {
   return value
@@ -24,24 +18,17 @@ function encodeSegment(value: string, field: string): string {
   return encodeURIComponent(trimmed)
 }
 
+/**
+ * Only the 12 public sample explanation pages are indexable.
+ * Listing every static bank question here invited crawlers to pages that
+ * rendered each question's correct answer and explanation, so the sitemap
+ * must never enumerate the bank again.
+ */
 export function getPublicQuestionSitemapEntries(): string[] {
-  const urls: string[] = []
-
-  for (const { id: subject } of getActiveSubjects()) {
-    const seen = new Set<string>()
-    for (const question of getSubjectQuestions(subject) as PublicQuestion[]) {
-      const id = encodeSegment(question.id, 'id')
-      const topic = encodeSegment(question.topic, 'topic')
-      const key = `${subject}/${topic}/${id}`
-      if (seen.has(key)) continue
-      seen.add(key)
-      urls.push(
-        `${SITE_ORIGIN}/subject/${encodeSegment(subject, 'subject')}/${topic}/${id}`,
-      )
-    }
-  }
-
-  return urls
+  return publicSamplePages().map(
+    ({ id, subject, topic }) =>
+      `${SITE_ORIGIN}/subject/${encodeSegment(subject, 'subject')}/${encodeSegment(topic, 'topic')}/${encodeSegment(id, 'id')}`,
+  )
 }
 
 export function buildQuestionSitemapXml(urls: readonly string[] = getPublicQuestionSitemapEntries()): string {
