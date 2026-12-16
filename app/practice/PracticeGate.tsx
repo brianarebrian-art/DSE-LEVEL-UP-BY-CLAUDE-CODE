@@ -74,7 +74,7 @@ const LOADING_TIPS = {
   ],
 } as const
 /** 超過呢個時間仲未載入完，就俾提示＋重試掣，唔好俾學生對住骨架屏乾等。 */
-const LOADING_SLOW_MS = 12_000
+const LOADING_SLOW_MS = 10_000
 
 function Loading({ kind }: { kind?: 'mc' }) {
   const { locale } = useLocale()

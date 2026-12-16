@@ -18,7 +18,8 @@ import { SUBJECT_TOPICS } from '@/data/questions/summary.generated'
 // ④ `/admin`、`/sign-in`、`/sign-up`：權限／登入頁。搜尋可見性由 metadata
 //    robots noindex 控制（lib/seoPolicy.ts），不是 robots.txt Disallow ——
 //    Disallow ≠ 登入閘，亦唔代替授權。robots.ts 只 Disallow `/api/`。
-// ⑤ 任務外殼（`/practice`、`/relax`、`/paper-warrior`、`/answer-sheet`、`/waiting`、
+// ⑤ 任務外殼（`/practice` 等）刻意 noindex；`/trust`、`/community-safety` 已永久轉去 `/transparency`，故只列 `/transparency`，唔列 redirect。
+// 任務外殼（`/practice`、`/relax`、`/paper-warrior`、`/answer-sheet`、`/waiting`、
 //    `/capsule`、`/sensei`、`/ai/*`）同編輯草稿：`shouldNoIndex` —— **唔寫入**
 //    STATIC_ROUTES，避免清單同政策打架（過濾 alone 唔夠做文件）。
 //

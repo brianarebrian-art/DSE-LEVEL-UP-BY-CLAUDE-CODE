@@ -188,6 +188,16 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
 
       </section>
 
+      <section aria-labelledby="quality-kpi" className="border-t border-line pt-8 mt-12">
+        <h2 id="quality-kpi" className="text-xl font-medium text-ink mb-3">{en ? 'Quality measures and report handling' : '質素指標同報錯處理'}</h2>
+        <ul className="space-y-2.5 text-sm text-ink-soft leading-relaxed list-disc pl-5">
+          <li>{en ? 'Registered-teacher review coverage is currently 0%. Spot checks or automated checks are never counted as teacher review.' : '註冊教師逐題審定覆蓋率目前係 0%。人手抽查同自動檢查永遠唔會當教師審定。'}</li>
+          <li>{en ? 'A confirmed error rate is not published yet because reports have not been classified against a complete denominator. We will not invent a rate.' : '已確認題目錯誤率未公布，因為報錯未按完整分母分類。我哋唔會作一個數字出嚟。'}</li>
+          <li>{en ? 'Report target: every report is read, with a reply or status update within 7 days. A question with a confirmed answer or safety problem is withdrawn as soon as it is confirmed, before the next release.' : '報錯目標：每宗都會睇，7 日內回覆或者更新狀態。已確認答案或安全有問題嘅題，會即時收起，唔等下一次更新。'}</li>
+          <li>{en ? 'Difficulty has not been calibrated with a candidate sample, so practice results must not be read as an HKEAA grade prediction.' : '難度未經考生樣本校準，練習結果唔可以當考評局成績預測。'}</li>
+        </ul>
+      </section>
+
       {/* 數據處理（原 transparency 卡 2，刪「100% 免費」句） */}
       <section aria-labelledby="data-handling" className="border-t border-line pt-8 mt-12">
         <h2 id="data-handling" className="text-xl font-medium text-ink mb-3">

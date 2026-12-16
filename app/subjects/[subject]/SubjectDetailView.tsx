@@ -16,6 +16,7 @@ import { isMCExamFormat, PAPER_STRUCTURE, QUESTION_KIND_LABELS } from '@/data/ds
 import { notPractisedSentence } from '@/lib/notPractisedHere'
 import { subjectGeneralFaq } from '../seoCopy'
 import { isChineseOnlyPaperSubject, isEnglishPaperSubject } from '@/lib/localePreference'
+import { BANK_UPDATED_AT } from '@/data/questions/bank-dates.generated'
 
 export default function SubjectDetailView({ meta, topicLabels }: { meta: SubjectMeta; topicLabels: TopicLabel[] }) {
   const counts = useLiveBankCounts()
@@ -315,6 +316,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
                     : `選擇題 ${typeCounts.mc} · 短答題 ${typeCounts.text} · 長題 ${typeCounts.long}${!examHasMC && typeCounts.mc > 0 ? '（選擇題僅供溫習）' : ''}`}
                 </p>}
  {inventory !== null && <p className="mt-3 text-sm text-ink-muted">{en ? `Foundation ${inventory.easy} · standard ${inventory.medium} · stretch ${inventory.hard}` : `補底 ${inventory.easy} · 普通 ${inventory.medium} · 拔尖 ${inventory.hard}`}</p>}
+ <p className="mt-3 text-sm leading-relaxed text-ink-muted">{en ? `Coverage check: topics are mapped to the 2027 syllabus at topic level, not verified question by question. Last bank update recorded for this subject: ${BANK_UPDATED_AT[meta.id]?.date ?? 'unknown'}. Empty or missing parts are shown as gaps, not filled with totals.` : `覆蓋核對：課題按 2027 課綱作課題層面對照，未逐題驗證。本科最後題庫更新紀錄：${BANK_UPDATED_AT[meta.id]?.date ?? '未知'}。未涵蓋部分會如實顯示，唔會用總題數遮住。`}</p>
  <ul className="mt-4 divide-y divide-line text-sm">
               {structure.sections.map((sec, i) => {
                 const strandName = sec.strand
