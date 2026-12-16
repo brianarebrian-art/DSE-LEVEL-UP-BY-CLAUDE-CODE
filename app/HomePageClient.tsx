@@ -128,7 +128,7 @@ export default function HomePage() {
   const secondaryEntries = [
     {
       href: '/notes',
-      img: '/illustrations/subjects/chinese.svg',
+      img: '/illustrations/notes-entry-crop.svg',
       title: en ? 'Subject notes and concept lookup' : '學科筆記同查概念',
       body: en ? 'Read one topic at a time, or look up a concept when a question raises it. We work through it with you, step by step.' : '一次睇一個課題，或者做題時查一個概念。我哋陪你一步一步拆清楚。',
     },
