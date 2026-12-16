@@ -169,18 +169,18 @@ export default function SubjectsView() {
     //   ② 「開始 10 題」—— 疊在最上層，直接開始一節（與首頁快速開始同一條 URL）。
     // 不可把 ② 放在 ① 之內：連結不能巢狀，讀屏亦會讀成一條。
     return (
-      <div className={`group relative flex flex-row overflow-hidden sm:flex-col bg-surface-raised border border-line rounded-2xl transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-float)] ${accentRing[s.accent] ?? ''}`}>
+      <div className={`group relative flex flex-row overflow-hidden bg-surface-raised border border-line rounded-2xl transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-float)] ${accentRing[s.accent] ?? ''}`}>
         {/* 插圖滿寬：卡本身唔加 padding，圖 wrapper 直接 w-full 貼邊，
             唔再用 -mx-5 + calc(100%+2.5rem) 抵銷 padding（真機右邊留白邊）。
             載入前佔位係漸變底＋科目標記，唔係一撻米色空白；
             首屏幾張 eager/high，其餘 lazy/low，唔好 25 張圖爭頻寬
             令快速捲動時成排空白佔位。 */}
-        <div aria-hidden className="relative aspect-[640/427] w-28 shrink-0 self-start overflow-hidden bg-surface-sunken min-[420px]:w-36 sm:w-full sm:self-auto">
-          <span className="absolute inset-0 hidden items-center justify-center opacity-40 sm:flex">
+        <div aria-hidden className="relative aspect-[343/920] w-[32%] shrink-0 self-start overflow-hidden bg-surface-sunken">
+          <span className="absolute inset-0 flex items-center justify-center opacity-40">
             <SubjectMark subject={s} size="lg" />
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/illustrations/subjects/${s.id}.svg`} alt="" width={640} height={427} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index < 3 ? 'high' : 'low'} decoding="async" className="absolute inset-0 h-full w-full object-contain" />
+          <img src={`/illustrations/subjects/${s.id}.svg`} alt="" width={343} height={920} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index < 3 ? 'high' : 'low'} decoding="async" className="absolute inset-0 h-full w-full object-contain" />
         </div>
         <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
  <h2 className="text-lg font-semibold mb-1 text-ink tracking-tight sm:text-xl">
@@ -246,7 +246,7 @@ export default function SubjectsView() {
   // Nielsen H1／H5／H9：未上線科唔似可撳卡片——清楚標「未開放」、無連結、無 CTA。
   const ComingSoonCard = ({ s }: { s: SubjectMeta }) => (
  <div
-      className="relative bg-surface border border-dashed border-line rounded-xl p-5 opacity-90"
+      className="relative flex flex-row gap-4 bg-surface border border-dashed border-line rounded-xl p-4 opacity-90 sm:p-5"
     >
  <div className="absolute top-4 right-4">
  <span className="inline-flex items-center gap-1 text-xs text-ink-muted bg-surface-sunken px-2 py-0.5 rounded-md">
@@ -254,7 +254,8 @@ export default function SubjectsView() {
         </span>
  </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" fetchPriority="low" decoding="async" className="mb-4 aspect-[640/427] w-full rounded-lg bg-surface-sunken object-contain opacity-60" />
+        <img src={`/illustrations/subjects/${s.id}.svg`} alt="" aria-hidden width={343} height={920} loading="lazy" fetchPriority="low" decoding="async" className="aspect-[343/920] w-[32%] shrink-0 self-start rounded-lg bg-surface-sunken object-contain opacity-60" />
+        <div className="min-w-0 flex-1">
  <Link href={`/subjects/${s.id}`} className="inline-flex min-h-11 items-center font-medium mb-1 text-ink-muted hover:text-accent">{name(s)}</Link>
  <div className="text-xs text-ink-muted leading-relaxed">{desc(s)}</div>
  <p className="mt-3 text-xs text-ink-muted">
@@ -271,6 +272,7 @@ export default function SubjectsView() {
       <p className="mt-2 text-xs text-ink-muted leading-relaxed">
         {subjectGapSentence(s.id, en, subjectInventory(counts, s.id))}
       </p>
+        </div>
  </div>
  )
 

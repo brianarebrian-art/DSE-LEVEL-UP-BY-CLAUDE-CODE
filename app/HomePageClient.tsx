@@ -308,7 +308,7 @@ export default function HomePage() {
                       解碼唔可靠）。三張共約 16KB、fetchPriority low，eager 載入唔搶
                       首屏，捲到落嚟已經有圖。 */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={entry.img} alt="" aria-hidden width={320} height={214} loading="eager" fetchPriority="low" decoding="async" className="h-14 w-20 shrink-0 rounded-lg object-cover transition-transform duration-200 group-hover:-translate-y-0.5" />
+                  <img src={entry.img} alt="" aria-hidden width={320} height={214} loading="eager" fetchPriority="low" decoding="async" className="h-14 w-20 shrink-0 rounded-lg bg-surface-sunken object-contain transition-transform duration-200 group-hover:-translate-y-0.5" />
                   <span className="min-w-0">
                     <span className="block text-base font-medium text-ink">{entry.title}</span>
                     <span className="reading-pretty mt-0.5 block text-sm leading-relaxed text-ink-muted">{entry.body}</span>
