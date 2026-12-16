@@ -78,7 +78,7 @@ export type ApiRouteClass = 'auth' | 'report' | 'count' | 'sync' | 'general'
 
 export function apiRouteClass(pathname: string): ApiRouteClass {
   if (isAuthSensitivePath(pathname)) return 'auth'
-  if (pathname === '/api/report' || pathname === '/api/feedback' || pathname === '/api/feedback-general') return 'report'
+  if (pathname === '/api/report' || pathname === '/api/feedback' || pathname === '/api/feedback-general' || pathname === '/api/dev/research/responses' || pathname.startsWith('/api/dev/research/responses/')) return 'report'
   if (pathname === '/api/practice-count') return 'count'
   // Per-answer grading and paper build sit with sync: a shared school IP
   // must be able to check a class set without falling into the 60/min general bucket.

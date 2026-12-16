@@ -55,6 +55,11 @@ export const EXCLUDED: Record<string, string> = {
   '/dev/loop-disclosure': '披露文案預覽，正式環境回 404，不屬學生導航',
   '/dev/loop-week58': '第 5–8 星期升級草稿預覽，正式環境回 404，學生練習不經此頁',
   '/dev/first-pass-grades': '首輪分級預覽，正式環境回 404，不屬學生導航',
+  '/dev/research': '匿名問卷預覽，正式環境回 404，不屬學生導航，不收集個人資料',
+  '/dev/research/review': '創辦人檢視預覽回應，正式環境回 404，不屬學生導航',
+  '/dev/research/review/[id]': '單份預覽回應，正式環境回 404，不屬學生導航',
+  '/dev/research/s/[surveyId]': '匿名問卷連結，正式環境回 404，不屬學生導航',
+  '/dev/research/s/[surveyId]/thanks': '預覽問卷收到頁，正式環境回 404，不屬學生導航',
   '/sentry-example-page': '開發時確認 Sentry。production 回 404，不屬於學生導航',
 
   // 流程中途，有自己嘅去向

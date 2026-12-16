@@ -26,6 +26,10 @@ function isFounderOsPage(route: string): boolean {
   return route === 'app/founder/page.tsx' || route.startsWith('app/founder/')
 }
 
+function isPreviewResearchPage(route: string): boolean {
+  return route === 'app/dev/research/page.tsx' || route.startsWith('app/dev/research/')
+}
+
 function pages(dir: string, out: string[] = []): string[] {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name)
@@ -44,11 +48,14 @@ test('每一版都有獨立 metadata（或者喺豁免名單並寫明理由）',
   const founderLayout = fs.readFileSync('app/founder/layout.tsx', 'utf8')
   assert.match(founderLayout, /robots:\s*\{[^}]*index:\s*false/, 'founder layout 必須 noindex')
   assert.match(founderLayout, /completeSeoMetadata|export const metadata/, 'founder layout 必須有 metadata')
+  const previewLayout = fs.readFileSync('app/dev/research/layout.tsx', 'utf8')
+  assert.match(previewLayout, /robots:\s*\{[^}]*index:\s*false/, 'preview research layout 必須 noindex')
+  assert.match(previewLayout, /export const metadata/, 'preview research layout 必須有 metadata')
 
   const missing: string[] = []
   for (const f of all) {
     if (EXEMPT.some((e) => e.route === f)) continue
-    if (isFounderOsPage(f)) continue
+    if (isFounderOsPage(f) || isPreviewResearchPage(f)) continue
     const src = fs.readFileSync(f, 'utf8')
     // 動態路由由 generateMetadata 提供，一樣算數。
     if (/export const metadata|export async function generateMetadata|export function generateMetadata/.test(src)) continue
