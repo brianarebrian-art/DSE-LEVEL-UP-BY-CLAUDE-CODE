@@ -11,6 +11,7 @@ import {
   listEntitledFiles,
 } from "../../../../lib/notesPack/entitlements";
 import { paidNotesEnabled } from "../../../../lib/notesPack/flags";
+import { paidNotesAccessAllowed } from "../../../../lib/notesPack/testerGate";
 import { notesSubject } from "../../../../lib/notesPack/subjects";
 import { watermarkDownload } from "../../../../lib/notesPack/watermark";
 
@@ -30,7 +31,7 @@ function json(body: Record<string, unknown>, status: number): NextResponse {
 // no signed URL is minted, so there is no unstamped copy to forward.
 // object_key is never returned in either mode.
 export async function GET(request: Request): Promise<NextResponse> {
-  if (!paidNotesEnabled()) {
+  if (!paidNotesEnabled() || !(await paidNotesAccessAllowed())) {
     return new NextResponse(null, { status: 404, headers: NO_STORE });
   }
 

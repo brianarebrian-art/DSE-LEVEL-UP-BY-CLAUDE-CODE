@@ -20,6 +20,13 @@ export function paidNotesIndexable(): boolean {
   return flagOn("PAID_NOTES_INDEXABLE");
 }
 
+// Pre-launch live-payment test: when on, only verified tester emails
+// in PAID_NOTES_TESTER_EMAILS can see or use paid notes (see
+// testerGate.ts). Turn this off only for public launch.
+export function paidNotesTesterOnly(): boolean {
+  return flagOn("PAID_NOTES_TESTER_ONLY");
+}
+
 // Live charging is a separate gate from the print-paper live switch:
 // turning print papers live must never silently start notes charging.
 export function paidNotesCheckoutLive(): boolean {

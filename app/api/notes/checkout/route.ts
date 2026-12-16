@@ -21,6 +21,7 @@ import {
   paidNotesSubjects,
   paidNotesVersion,
 } from "../../../../lib/notesPack/flags";
+import { paidNotesAccessAllowed } from "../../../../lib/notesPack/testerGate";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -52,7 +53,7 @@ function assertSameOrigin(request: Request): boolean {
 
 export async function POST(request: Request): Promise<NextResponse> {
   // Flag off: pretend the feature does not exist.
-  if (!paidNotesEnabled()) {
+  if (!paidNotesEnabled() || !(await paidNotesAccessAllowed())) {
     return new NextResponse(null, { status: 404, headers: NO_STORE });
   }
   if (!assertSameOrigin(request)) {
