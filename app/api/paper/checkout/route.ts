@@ -2,8 +2,8 @@ import { NextResponse } from 'next/server'
 import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { getAuthUser } from '@/lib/auth/server'
 import { assertSameOrigin } from '@/lib/founder/origin'
-import { getPrintProduct } from '@/lib/paper/printAccess'
-import { getPrintStripe } from '@/lib/paper/printCredits'
+import { effectivePrintProduct, getPrintProduct } from '@/lib/paper/printAccess'
+import { getPrintStripe, hasChristmasPackGrant } from '@/lib/paper/printCredits'
 import { safeLog } from '@/lib/safeLog'
 import { SITE_ORIGIN } from '@/lib/site'
 
@@ -29,15 +29,18 @@ export async function POST(request: Request) {
 
   const read = await readJsonLimited<{ product?: unknown }>(request, BODY_LIMIT.small)
   if (!read.ok) return NextResponse.json({ error: read.error }, { status: read.status })
-  const product = getPrintProduct(read.value?.product)
-  if (!product) return NextResponse.json({ error: 'invalid_product' }, { status: 400 })
+  const baseProduct = getPrintProduct(read.value?.product)
+  if (!baseProduct) return NextResponse.json({ error: 'invalid_product' }, { status: 400 })
+  let christmasRedeemed = false
+  if (baseProduct.code === 'pack') { try { christmasRedeemed = await hasChristmasPackGrant(user.id) } catch { return NextResponse.json({ error: 'checkout_unavailable' }, { status: 503 }) } }
+  const product = effectivePrintProduct(baseProduct.code, Date.now(), christmasRedeemed)
 
   const stripeConfig = getPrintStripe()
   if (!stripeConfig.ok) {
     return NextResponse.json({ error: 'stripe_not_configured' }, { status: 503 })
   }
 
-  const envPriceId = process.env[product.priceEnvVar]
+  const envPriceId = product.christmas ? process.env.STRIPE_PRICE_PRINT_PACK_CHRISTMAS : process.env[product.priceEnvVar]
   if (envPriceId) {
     // env price 金額／幣種唔啱會「收咗錢、唔加額」：建 session 前先核對，
     // 唔啱回 503 唔俾人俾錢。金額只認 PRINT_PRODUCTS（1200／7900）。
@@ -88,6 +91,7 @@ export async function POST(request: Request) {
         kind: 'print_paper',
         product_code: product.code,
         papers: String(product.papers),
+        ...(product.christmas ? { offer: 'christmas_2026' } : {}),
         user_id: user.id,
       },
       success_url: `${SITE_ORIGIN}/paper-warrior?checkout=success&session_id={CHECKOUT_SESSION_ID}`,

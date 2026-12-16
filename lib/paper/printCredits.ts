@@ -169,7 +169,7 @@ export async function refundFromCharge(
     // 金額同幣種吻合列印卷產品時當 pending，webhook 回 500 等 Stripe
     // 重送，grant 入帳後再對銷；唔好 ack 吞掉。其他 charge 先忽略。
     const looksLikePrint =
-      charge.currency === 'hkd' && (charge.amount === 1200 || charge.amount === 7900)
+      charge.currency === 'hkd' && (charge.amount === 1200 || charge.amount === 7900 || charge.amount === 5900)
     return looksLikePrint ? 'pending' : null
   }
 
@@ -189,4 +189,10 @@ export async function refundFromCharge(
   const result = data as { ok: boolean; deducted?: number; duplicate?: boolean }
   if (!result.ok) return null
   return { deducted: result.deducted ?? 0, duplicate: result.duplicate === true }
+}
+
+export async function hasChristmasPackGrant(userId: string): Promise<boolean> {
+  const { data, error } = await getServiceSupabase().from('print_paper_ledger').select('id').eq('user_id', userId).eq('kind','grant').eq('amount_hkd_cents',5900).limit(1)
+  if (error) throw new Error(`print_christmas_read:${error.code ?? 'unknown'}`)
+  return (data?.length ?? 0) > 0
 }

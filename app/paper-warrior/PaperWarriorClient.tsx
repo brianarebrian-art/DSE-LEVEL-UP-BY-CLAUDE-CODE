@@ -120,6 +120,7 @@ export default function PaperWarriorClient() {
     loggedIn: boolean
     trialUsed: boolean
     credits: number
+    christmas?: { active: boolean; redeemed: boolean }
   } | null>(null)
   const [checkoutMsg, setCheckoutMsg] = useState<string | null>(null)
   const [buying, setBuying] = useState<'single' | 'pack' | null>(null)
@@ -492,6 +493,12 @@ export default function PaperWarriorClient() {
                   : tr(`免費試用已用，付費額度剩 ${paywall.credits} 份。`, `Free trial used; paid credits remaining: ${paywall.credits}.`)}
             </p>
           )}
+          {paywall?.christmas?.active && !paywall.christmas.redeemed && (
+            <div className="mt-4 rounded-xl bg-surface-sunken p-4">
+              <p className="text-xl font-semibold text-ink">{tr('聖誕假期，印 10 份卷慢慢做', 'This Christmas, print 10 papers and work at your pace')}</p>
+              <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="py-1">{tr('比較','Compare')}</th><th>{tr('免費試','Free trial')}</th><th>{tr('聖誕套裝','Christmas pack')}</th></tr></thead><tbody><tr><td className="py-1">{tr('份數','Papers')}</td><td>1</td><td>10</td></tr><tr><td className="py-1">{tr('價錢','Price')}</td><td>HK$0</td><td>HK$59</td></tr><tr><td className="py-1">{tr('每份','Each')}</td><td>—</td><td>HK$5.9</td></tr></tbody></table></div>
+            </div>
+          )}
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-line p-4">
               <p className="text-sm font-medium text-ink">{tr('單份', 'Single paper')}</p>
@@ -507,13 +514,15 @@ export default function PaperWarriorClient() {
                 {buying === 'single' ? tr('前往付款…', 'Going to checkout…') : tr('買單份 HK$12', 'Buy single — HK$12')}
               </button>
             </div>
-            <div className="rounded-xl border border-accent/40 p-4">
+            <div className="rounded-xl border-2 border-accent p-4 ring-1 ring-accent/30">
               <p className="text-sm font-medium text-ink">
                 {tr('套裝（較抵）', 'Pack (better value)')}
               </p>
-              <p className="mt-1 text-2xl font-medium text-ink">HK$79</p>
+              {paywall?.christmas?.active && !paywall.christmas.redeemed ? (
+                <p className="mt-1 text-2xl font-medium text-ink">HK$59 <span className="text-base text-ink-muted line-through">HK$79</span> <span className="rounded-full bg-accent px-2 py-0.5 text-xs text-white">-25%</span></p>
+              ) : <p className="mt-1 text-2xl font-medium text-ink">HK$79</p>}
               <p className="mt-1 text-sm text-ink-muted">
-                {tr('10 份列印卷額度，每份 $7.9，較單份抵。', '10 printable paper credits — $7.9 each, cheaper than single.')}
+                {paywall?.christmas?.active && !paywall.christmas.redeemed ? tr('聖誕優惠至 12 月 28 日，每帳戶限 1 套。10 份額度，每份 $5.9。', 'Christmas offer until 28 December, limit 1 pack per account. 10 credits, $5.9 each.') : tr('10 份列印卷額度，每份 $7.9，較單份抵。', '10 printable paper credits — $7.9 each, cheaper than single.')}
               </p>
               <button
                 type="button"
@@ -522,10 +531,15 @@ export default function PaperWarriorClient() {
                 disabled={buying !== null || (paywall !== null && !paywall.configured)}
                 className="btn-secondary mt-3 w-full text-sm"
               >
-                {buying === 'pack' ? tr('前往付款…', 'Going to checkout…') : tr('買套裝 HK$79', 'Buy pack — HK$79')}
+                {buying === 'pack' ? tr('前往付款…', 'Going to checkout…') : paywall?.christmas?.active && !paywall.christmas.redeemed ? tr('買聖誕套裝 HK$59', 'Buy Christmas pack — HK$59') : tr('買套裝 HK$79', 'Buy pack — HK$79')}
               </button>
             </div>
           </div>
+          {paywall?.christmas?.active && !paywall.christmas.redeemed && (
+            <button type="button" onClick={() => void buy('pack')} disabled={buying !== null || (paywall !== null && !paywall.configured)} className="btn-primary mt-4 w-full py-4 text-base font-semibold">
+              {tr('買 10 份聖誕套裝 HK$59', 'Buy the 10-paper Christmas pack — HK$59')}
+            </button>
+          )}
           {/* P1 購買信任位：總價已放付款掣；免費試、額度、退款、下一步貼近購買位。 */}
           <div id="paper-buy-trust" className="ds-status mt-4">
             <p className="font-semibold text-ink">{tr('買之前，講清楚', 'Before you buy, clearly')}</p>

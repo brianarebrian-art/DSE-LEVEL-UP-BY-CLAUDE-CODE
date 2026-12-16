@@ -60,6 +60,15 @@ export async function generatePaperBeforeCharge<TPaper, TAccess>(deps: {
   return { paper, access }
 }
 
+export const CHRISTMAS_PACK_CENTS = 5900
+export const CHRISTMAS_START = Date.parse('2026-12-21T00:00:00+08:00')
+export const CHRISTMAS_END = Date.parse('2026-12-28T23:59:59+08:00')
+export function isChristmasOfferActive(now = Date.now()) { return now >= CHRISTMAS_START && now <= CHRISTMAS_END }
+export function effectivePrintProduct(code: PrintProductCode, now = Date.now(), christmasRedeemed = false): PrintProduct & { christmas: boolean } {
+  const base = PRINT_PRODUCTS[code]
+  const christmas = code === 'pack' && isChristmasOfferActive(now) && !christmasRedeemed
+  return { ...base, amountHkdCents: christmas ? CHRISTMAS_PACK_CENTS : base.amountHkdCents, christmas }
+}
 export function isPrintProductCode(value: unknown): value is PrintProductCode {
   return value === 'single' || value === 'pack'
 }
@@ -116,8 +125,10 @@ export function validatePrintCheckout(session: {
   if (session.mode !== 'payment') return null
   if (session.payment_status !== 'paid') return null
   if (session.currency !== 'hkd') return null
-  if (session.amount_total !== product.amountHkdCents) return null
-  return { product, userId }
+  const christmas = product.code === 'pack' && session.metadata?.offer === 'christmas_2026'
+  const expected = christmas ? CHRISTMAS_PACK_CENTS : product.amountHkdCents
+  if (session.amount_total !== expected) return null
+  return { product: { ...product, amountHkdCents: expected }, userId }
 }
 
 /**

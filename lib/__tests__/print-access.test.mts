@@ -118,3 +118,16 @@ test('fault injection: leak-guard style failure after build still never charges'
   )
   assert.equal(chargeCalls, 0)
 })
+
+test('christmas pack HK$59 date gate, limit, webhook validation', () => {
+  const { effectivePrintProduct, isChristmasOfferActive } = mod.default ?? mod
+  assert.equal(isChristmasOfferActive(Date.parse('2026-12-20T23:59:59+08:00')), false)
+  assert.equal(isChristmasOfferActive(Date.parse('2026-12-21T00:00:00+08:00')), true)
+  assert.equal(isChristmasOfferActive(Date.parse('2026-12-28T23:59:59+08:00')), true)
+  assert.equal(isChristmasOfferActive(Date.parse('2026-12-29T00:00:00+08:00')), false)
+  assert.equal(effectivePrintProduct('pack', Date.parse('2026-12-25T12:00:00+08:00'), false).amountHkdCents, 5900)
+  assert.equal(effectivePrintProduct('pack', Date.parse('2026-12-25T12:00:00+08:00'), true).amountHkdCents, 7900)
+  const xmas = { ...paidPack, amount_total: 5900, metadata: { ...paidPack.metadata, offer: 'christmas_2026' } }
+  assert.equal(validatePrintCheckout(xmas)?.product.amountHkdCents, 5900)
+  assert.equal(validatePrintCheckout({ ...paidPack, amount_total: 5900 }), null)
+})
