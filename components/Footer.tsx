@@ -155,6 +155,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/accessibility" className={linkClass}>
+                  {en ? 'Accessibility statement' : '無障礙說明'}
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className={linkClass}>
                   {t.footer.privacy}
                 </Link>

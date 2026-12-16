@@ -14,7 +14,8 @@ import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 import { formatCount } from '@/lib/formatCount'
 import BankCountScope from '@/components/BankCountScope'
 import { subjectGapSentence } from '@/lib/notPractisedHere'
-import { subjectInventory, livePracticePath } from './liveInventory'
+import { subjectInventory, livePracticePath, topicInventory } from './liveInventory'
+import { searchTopics } from './topicSearch'
 import { useLocale } from '@/lib/i18n'
 import { searchSubjects } from '@/lib/subjectSearch'
 import { recentSubjectIds } from '@/lib/quickStart'
@@ -122,6 +123,8 @@ export default function SubjectsView() {
     return group
   }
   const totalMatched = matched.length
+  // 真課題搜尋：打課題名（二次函數、圓方程…）直接出課題結果，唔使先入科目頁再搵。
+  const topicHits = q ? searchTopics(q) : []
 
   const SubjectCard = ({ s, index }: { s: SubjectMeta; index: number }) => {
     // All availability, count labels and session sizes follow the shared live snapshot.
@@ -196,8 +199,8 @@ export default function SubjectsView() {
         {inventory !== null ? (
         <div className="text-xs text-ink-muted mb-3 tabular-nums">
           {en
-            ? `${formatCount(inventory!.total)} questions · ${formatCount(inventory!.mc)} MC · ${formatCount(inventory!.written)} written (self-marked). ${gapSentence}`
-            : `共 ${formatCount(inventory!.total)} 題 · MC ${formatCount(inventory!.mc)} 條 · 書寫（自評）${formatCount(inventory!.written)} 條。${gapSentence}`}
+            ? `${formatCount(inventory!.total)} questions · ${formatCount(inventory!.mc)} MC marked instantly · ${formatCount(inventory!.written)} written self-assessed. ${gapSentence}`
+            : `共 ${formatCount(inventory!.total)} 題 · 即時批改 MC ${formatCount(inventory!.mc)} 條 · 自評書寫 ${formatCount(inventory!.written)} 條。${gapSentence}`}
         </div>
         ) : (
         <div className="mb-3">
@@ -301,12 +304,12 @@ export default function SubjectsView() {
         {isAuthUiEnabled() && authStatus === 'unauthenticated' && guestUsed && (
           <div className="mb-5 rounded-2xl border border-gold/30 bg-surface-raised p-4 text-sm leading-relaxed text-ink-muted" role="status">
             <p className="font-medium text-ink">
-              {en ? 'Trial set used up — sign in to keep practising for free' : '試用額度已用完，登入免費繼續'}
+              {en ? 'Today’s free set is done — sign in to keep practising, or come back tomorrow' : '今日免費嗰節做完喇，登入免費繼續，或者明日再嚟'}
             </p>
             <p className="mt-1">
               {en
-                ? 'Signing in never starts a charge. You can still read subject notes and see this session’s result without signing in.'
-                : '登入唔會自動收費。唔登入都可以睇學科筆記同今節結果。'}
+                ? 'Visitors get one free set every day (resets 4am Hong Kong time). Signing in never starts a charge. You can still read subject notes and see this session’s result without signing in.'
+                : '訪客每日有一節免費練習（香港時間凌晨 4 點重置）。登入唔會自動收費。唔登入都可以睇學科筆記同今節結果。'}
             </p>
             <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
               <Link href="/sign-in" className="inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-4">
@@ -360,9 +363,10 @@ export default function SubjectsView() {
  <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Escape') setQuery('') }}
               type="search"
-              aria-label={en ? 'Search subjects, e.g. Chem, ICT, 通識' : '搜尋科目，例如：數學、Chem、通識'}
-              placeholder={en ? 'Search subjects…' : '搜尋科目…'}
+              aria-label={en ? 'Search subjects or topics, e.g. Chem, quadratic equations' : '搜尋科目或課題，例如：數學、二次函數、Chem'}
+              placeholder={en ? 'Search subjects or topics…' : '搜尋科目或課題…'}
               className="w-full min-h-12 bg-surface-raised border border-line-strong rounded-xl pl-9 pr-12 py-2.5 text-base text-ink-soft placeholder-ink-muted focus:border-accent/50 focus:outline-none"
             />
             {query && (
@@ -395,7 +399,7 @@ export default function SubjectsView() {
  </select>
  </div>
 
-        <p role="status" aria-live="polite" className="mb-3 text-sm text-ink-muted">{en ? `${totalMatched} subjects shown` : `顯示 ${totalMatched} 科`}</p>
+        <p role="status" aria-live="polite" className="mb-3 text-sm text-ink-muted">{en ? `${totalMatched} subjects shown${q ? ` · ${topicHits.length} topics matched` : ''}` : `顯示 ${totalMatched} 科${q ? ` · 搵到 ${topicHits.length} 個課題` : ''}`}</p>
         {/* Category chips */}
         <div className="mb-6 hidden flex-wrap gap-2 sm:flex">
           {([
@@ -476,13 +480,56 @@ export default function SubjectsView() {
           </div>
         </BottomSheet>
 
+        {/* 課題結果：題數跟即時 counts，分即時批改／自評；未有題就講明去科目頁。 */}
+        {q && topicHits.length > 0 && (
+          <section aria-labelledby="topic-results" className="mb-6">
+            <h2 id="topic-results" className="mb-2 text-base font-semibold text-ink">
+              {en ? 'Topics' : '課題'}
+            </h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {topicHits.map((hit, hitIndex) => {
+                const inv = topicInventory(counts, hit.subjectId, hit.topic.id)
+                const has = inv !== null && inv.total > 0
+                return (
+                  <li key={`${hit.subjectId}:${hit.topic.id}`}>
+                    <Link
+                      href={has ? livePracticePath(hit.subjectId, hit.topic.id, counts) : `/subjects/${hit.subjectId}`}
+                      className={`flex min-h-14 flex-col justify-center rounded-xl border bg-surface-raised px-4 py-2 transition-colors hover:border-accent/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${hitIndex === 0 ? 'border-accent/60' : 'border-line'}`}
+                    >
+                      <span className="text-sm font-medium text-ink">
+                        {en ? hit.topic.en : hit.topic.zh}
+                        {/* Von Restorff：最吻合嗰個先有標記，掃一眼知撳邊個。 */}
+                        {hitIndex === 0 && (
+                          <span className="ml-2 rounded-full bg-accent-strong px-2 py-0.5 text-[11px] font-semibold text-on-accent">
+                            {en ? 'Best match' : '最吻合'}
+                          </span>
+                        )}
+                        <span className="ml-2 text-xs font-normal text-ink-muted">{en ? hit.subjectEn : hit.subjectZh}</span>
+                      </span>
+                      <span className="text-xs tabular-nums text-ink-muted">
+                        {inv === null
+                          ? en ? 'Loading question counts…' : '正在載入題數…'
+                          : has
+                            ? en
+                              ? `${formatCount(inv.total)} questions · ${formatCount(inv.mc)} marked instantly · ${formatCount(inv.written)} self-assessed`
+                              : `${formatCount(inv.total)} 題 · 即時批改 ${formatCount(inv.mc)} · 自評書寫 ${formatCount(inv.written)}`
+                            : en ? 'No published questions yet — view subject' : '暫未有已公開題目，去科目頁睇'}
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        )}
+
         {/* No results */}
-        {totalMatched === 0 && (
+        {totalMatched === 0 && topicHits.length === 0 && (
           <div className="text-center py-16 text-ink-muted">
             <div className="mb-3 flex justify-center text-accent">
               <Illustration name="empty-state" width={144} height={112} className="text-accent" />
             </div>
-            <p className="mb-4">{en ? 'No subjects match your search. No problem. Clear the search and choose one subject to begin together.' : '搵唔到符合嘅科目。冇問題，清走搜尋，揀一科，我哋一齊開始。'}</p>
+            <p className="mb-4">{en ? 'No subjects or topics match your search. No problem. Clear the search and choose one subject to begin together.' : '搵唔到符合嘅科目或課題。冇問題，清走搜尋，揀一科，我哋一齊開始。'}</p>
  <button
               type="button"
               onClick={() => { setQuery(''); setCategory('all') }}

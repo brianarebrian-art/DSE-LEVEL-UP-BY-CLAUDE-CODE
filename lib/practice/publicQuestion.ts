@@ -578,6 +578,8 @@ export function writtenKey(
   return {
     referenceAnswer: q.referenceAnswer,
     referenceAnswerEn: q.referenceAnswerEn,
+    markingScheme: q.markingScheme,
+    markingSchemeEn: q.markingSchemeEn,
     explanation: q.explanation,
     explanationEn: q.explanationEn,
     ...tablePart,

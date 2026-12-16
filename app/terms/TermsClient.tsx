@@ -97,8 +97,8 @@ export default function TermsClient() {
         <h2 className="text-lg font-medium text-ink">{en ? 'Students and accounts' : '學生同帳戶'}</h2>
         <p>
           {en
-            ? 'You can do one free set of 10 practice questions without signing in; after that, you need to sign in with Google to keep practising. Signing in and core features are free with no ads; the paid items are printable practice papers and, from 1 January 2027, paid notes, as set out below. What is stored on the device, what is synced if you sign in, and how to delete it, is set out in the privacy policy. That page is the one to read for personal data. Most people using this site are under 18.'
-            : '唔登入可以免費做 1 節 10 題練習，之後要用 Google 登入先可以繼續做題。登入同基本功能免費，冇廣告；收費項目係列印練習卷，同 2027 年 1 月 1 日開賣嘅付費筆記，見下面。邊啲資料留喺部機、登入之後邊啲會同步、點樣刪除，寫喺私隱政策。個人資料以嗰版為準。用本站嘅人大部分未夠 18 歲。'}
+            ? 'You can do one free set of 10 practice questions every day without signing in; to do more today, sign in with Google. Signing in and core features are free with no ads; the paid items are printable practice papers and, from 1 January 2027, paid notes, as set out below. What is stored on the device, what is synced if you sign in, and how to delete it, is set out in the privacy policy. That page is the one to read for personal data. Most people using this site are under 18.'
+            : '唔登入每日可以免費做 1 節 10 題練習；今日想再做，要用 Google 登入。登入同基本功能免費，冇廣告；收費項目係列印練習卷，同 2027 年 1 月 1 日開賣嘅付費筆記，見下面。邊啲資料留喺部機、登入之後邊啲會同步、點樣刪除，寫喺私隱政策。個人資料以嗰版為準。用本站嘅人大部分未夠 18 歲。'}
         </p>
         <p>
           <Link href="/privacy" className="font-medium text-accent-strong underline underline-offset-2">
@@ -121,8 +121,8 @@ export default function TermsClient() {
         </p>
         <p>
           {en
-            ? 'Refunds: if a payment is refunded through Stripe, unused credits from that purchase are deducted in proportion to the refund; papers already generated are not taken back. For a mistaken purchase or a payment that did not add credits, email us with the payment date and amount. Do not email card numbers.'
-            : '退款：如付款經 Stripe 退款，該次購買未用嘅額度會按退款比例扣回；已生成嘅卷唔會收回。買錯或付款後冇加額，電郵我哋並提供付款日期同金額。唔好電郵卡號。'}
+            ? 'Refund window: ask within 14 calendar days of payment for a mistaken purchase, a payment that did not add credits, or unused credits / an undownloaded notes pack. Email us with the payment date and amount; do not email card numbers. If a payment is refunded through Stripe, unused credits from that purchase are deducted in proportion to the refund; papers already generated and notes already downloaded are not taken back, so used value may reduce the refund. If a paid item cannot be delivered as described, or a parent or guardian says a payment was made without permission, contact us promptly even after 14 days and we will review it. Our target is to decide and start an approved refund within 7 days; when money reaches the card depends on Stripe and the bank. This window does not remove rights Hong Kong law does not allow us to remove.'
+            : '退款窗口：買錯、付款後冇加額、未用額度或未下載筆記包，請喺付款後 14 個曆日內電郵我哋，並提供付款日期同金額；唔好電郵卡號。如付款經 Stripe 退款，該次購買未用嘅額度會按退款比例扣回；已生成嘅卷同已下載筆記唔會收回，已用價值可能扣減退款。如果收費項目未能按說明交付，或者家長／監護人表示付款未經同意，即使過咗 14 日都請盡快聯絡，我哋會覆核。我哋目標係 7 日內決定並開始已批准退款；款項幾時入返卡戶口，要視乎 Stripe 同銀行。呢個窗口唔會移除香港法律唔容許移除嘅權利。'}
         </p>
         <p>
           {en
@@ -131,8 +131,8 @@ export default function TermsClient() {
         </p>
         <p>
           {en
-            ? 'If you are under 18, only pay with a parent or guardian’s permission and a payment method you are allowed to use. Before checkout, every buyer must tick a statement confirming they are 18 or over, or that a parent or guardian has agreed to the payment. The tick is a statement only: we do not ask for your date of birth or any extra personal data for it. The same rule applies to printable papers and to a notes print pack. Card payment is handled by Stripe; see the privacy policy for payment records.'
-            : '未夠 18 歲，只可喺家長或監護人同意下，用你獲准使用嘅付款方式付款。結帳前，每位買家都要勾選聲明，確認自己已滿 18 歲，或者家長／監護人已同意付款。勾選只係聲明：我哋唔會為此要求你嘅出生日期或任何額外個人資料。列印卷同筆記列印包都適用同一規則。信用卡付款由 Stripe 處理；付款紀錄見私隱政策。'}
+            ? 'If you are under 18, only pay with a parent or guardian’s permission and a payment method you are allowed to use. Before checkout, every buyer must tick a statement confirming they are 18 or over, or that a parent or guardian has agreed to the payment. We record only the statement version and confirmation time with the Stripe payment, as a consent record for refund or dispute checks; we do not ask for your date of birth or age. The same rule applies to printable papers and to a notes print pack. Card payment is handled by Stripe; see the privacy policy for payment records.'
+            : '未夠 18 歲，只可喺家長或監護人同意下，用你獲准使用嘅付款方式付款。結帳前，每位買家都要勾選聲明，確認自己已滿 18 歲，或者家長／監護人已同意付款。我哋只會將聲明版本同確認時間隨 Stripe 付款紀錄保存，作為退款或爭議核對用嘅同意紀錄；唔會要求出生日期或年齡。列印卷同筆記列印包都適用同一規則。信用卡付款由 Stripe 處理；付款紀錄見私隱政策。'}
         </p>
       </section>
 

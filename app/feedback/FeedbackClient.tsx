@@ -17,6 +17,7 @@ import {
 import GuestProductWriteNote from '@/components/GuestProductWriteNote'
 import ReportStatusLookup from '@/components/ReportStatusLookup'
 import { useLocale } from '@/lib/i18n'
+import { supportSlaText } from '@/lib/supportSla'
 
 const FEATURE_HINT: Record<FeatureId, { zh: string; en: string }> = {
   just_one_card: { zh: '一撳就做一題', en: 'One press, one question' },
@@ -182,7 +183,8 @@ export default function FeedbackClient() {
               {copyNote}
             </p>
           )}
-          <p className="mt-4 text-sm text-ink-muted">{tr('可以關閉呢頁。', 'You can close this page.')}</p>
+          <p className="mt-4 text-sm text-ink-muted">{supportSlaText(en)}</p>
+          <p className="mt-2 text-sm text-ink-muted">{tr('可以關閉呢頁。', 'You can close this page.')}</p>
         </article>
         <div className="mt-6">
           <ReportStatusLookup />
@@ -204,6 +206,7 @@ export default function FeedbackClient() {
         <p className="mt-2 text-sm leading-6 text-ink-muted">
           {tr('慢慢揀就得，冇快慢之分。', 'Take your time. There is no pace to keep.')}
         </p>
+        <p className="mt-3 rounded-xl border border-line bg-surface-sunken px-4 py-3 text-sm leading-6 text-ink-soft">{supportSlaText(en)} {tr('呢張匿名意見表唔會逐一回覆；我哋目標係 7 日內睇完並分類。懷疑題目答案錯，請用題目下面嘅回報掣，先有回條編號。', 'This anonymous feedback form does not get individual replies; our target is to read and classify it within 7 days. For a possible wrong answer, use the report button under the question so you get a reference number.')}</p>
       </header>
 
       {/* 報錯回條查詢放喺表格之前：查狀態嘅學生唔使填意見先搵到入口。

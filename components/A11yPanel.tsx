@@ -7,6 +7,7 @@ import Image from 'next/image'
 import { AlignJustify, Clock, Cloud, Contrast, Lightbulb, Minus, MoveHorizontal, Plus, Ruler, Type, Volume2, Wind, X } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import OfflineBadge from '@/components/OfflineBadge'
+import { OPEN_A11Y_EVENT } from '@/components/A11yButton'
 // 第 1 週 · 引擎一：答對輕柔提示音開關（預設關閉）
 import { ANSWER_SOUND_KEY, isAnswerSoundOn, playCorrectChime } from '@/lib/answerChime'
 import { QUIET_KEY } from '@/lib/quietMode'
@@ -29,34 +30,10 @@ const LETTER_SPACING_PREVIEW: Record<LetterSpacing, string> = {
   'extra-wide': '0.1em',
 }
 
-/** 開啟本面板的 window event。頁尾連結及頁頂按鈕都用它。 */
-export const OPEN_A11Y_EVENT = 'dse-open-a11y'
-
-// 手機頁頂的無障礙入口（2026-09-30 Yuna 決定 1，docs/ux-loop-progress.md）。
-//
-// 左下角浮動掣會蓋住內容。頁頂一放這個按鈕（全闊度常駐，連可見文字
-// 「閱讀設定／Reading settings」），globals.css 就收起浮動掣
-// （`body:has([data-a11y-trigger]) .a11y-fab`）。
-// 用「有沒有這個按鈕」判斷，而不是列出路由：沒有頁頂入口的頁面（例如呼吸空間）
-// 浮動掣照舊顯示（同樣連文字），任何頁面都不會失去閱讀設定入口。
-export function A11yButton({ className = '' }: { className?: string }) {
-  const { locale } = useLocale()
-  const en = locale === 'en'
-  return (
-    <button
-      type="button"
-      data-a11y-trigger
-      onClick={() => window.dispatchEvent(new Event(OPEN_A11Y_EVENT))}
-      aria-haspopup="dialog"
-      aria-label={en ? 'Open reading settings' : '開啟閱讀設定'}
-      title={en ? 'Reading settings · text size, easy-read font, reading ruler' : '閱讀設定 · 字級、易讀字體、閱讀尺'}
-      className={`btn-secondary !min-h-[44px] shrink-0 whitespace-nowrap text-xs sm:text-sm ${className}`}
-    >
- <Image src="/icons/accessibility.svg" alt="" aria-hidden width={20} height={20} className="shrink-0 object-contain" unoptimized />
-      <span className="whitespace-nowrap">{en ? 'Reading settings' : '閱讀設定'}</span>
-    </button>
-  )
-}
+// D14（2026-12-16）：A11yButton 同 OPEN_A11Y_EVENT 拆去輕模組
+// components/A11yButton.tsx，Navbar 唔再拖成個面板入初始 JS。
+// 呢度 re-export 保持練習頁舊 import 唔使改。
+export { A11yButton, OPEN_A11Y_EVENT } from '@/components/A11yButton'
 
 // 全站無障礙控制面板（Leo/前端 + Emma/UDL — SEN 支援）。
 // 補回一直缺失嘅「可見開關」：GlobalA11y 只喺開機時套用已存嘅字級／易讀字體，

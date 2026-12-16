@@ -58,7 +58,7 @@ test('malformed cloud bookmark rows are dropped, not trusted', () => {
 
 test('session countdown is off by default and never negative', () => {
   assert.equal(st.DEFAULT_SESSION_TIMER, 0)
-  assert.deepEqual([...st.SESSION_TIMER_OPTIONS], [0, 600, 1200, 1800])
+  assert.deepEqual([...st.SESSION_TIMER_OPTIONS], [0, 600, 1200, 1800, 2400])
   assert.equal(st.sessionRemainingSeconds(0, 9999), 0)
   assert.equal(st.isSessionTimeUp(0, 9999), false)
   assert.equal(st.sessionRemainingSeconds(600, 700), 0)

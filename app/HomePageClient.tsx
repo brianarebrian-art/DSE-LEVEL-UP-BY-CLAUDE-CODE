@@ -181,10 +181,16 @@ export default function HomePage() {
               <p className="mb-2 text-sm leading-relaxed text-ink-muted">
                 {en ? 'No questionnaire. Tap one subject and begin. You can stop whenever you need. Your practice is not a test of your worth.' : '唔使填問卷，撳一科就開始。需要時隨時可以停。練習唔代表你嘅能力或價值。'}
               </p>
+              {/* Miller＋Hick：三步講清流程，學生唔使估下一步去邊。 */}
+              <ol className="ux-steps" aria-label={en ? 'How it works: three steps' : '點開始：三步'}>
+                <li><b aria-hidden>1</b>{en ? 'Pick one subject' : '揀一科'}</li>
+                <li><b aria-hidden>2</b>{en ? `Do ${SESSION_SIZE} questions` : `做 ${SESSION_SIZE} 題`}</li>
+                <li><b aria-hidden>3</b>{en ? 'See why, choose next' : '睇解析，揀下一步'}</li>
+              </ol>
               <p className="mb-4 text-sm font-medium leading-relaxed text-ink">
                 {en
-                  ? `Visitors: one free set of ${SESSION_SIZE}. Then sign in to keep practising free.`
-                  : `訪客免費試 1 節 ${SESSION_SIZE} 題，之後登入免費繼續。`}
+                  ? `Visitors: one free set of ${SESSION_SIZE} every day. Sign in to keep practising free today.`
+                  : `訪客每日免費試 1 節 ${SESSION_SIZE} 題；登入今日免費繼續。`}
               </p>
               <Link href="/subjects" className="btn-primary mb-3 flex min-h-14 w-full text-lg font-bold">{en ? 'Start practising' : '開始練習'}</Link>
               <QuickStartGrid labelledBy="quick-start-label" en={en} />
@@ -327,6 +333,12 @@ export default function HomePage() {
             <p className="reading-pretty mt-3 text-sm leading-relaxed text-ink-muted">
               {counts.total.toLocaleString()}
               {en ? ' published rewritten questions' : ' 條已上線改寫題目'}
+              <span aria-hidden> · </span>
+              {counts.mc.toLocaleString()}
+              {en ? ' marked instantly' : ' 條即時批改'}
+              <span aria-hidden> · </span>
+              {counts.written.toLocaleString()}
+              {en ? ' self-assessed' : ' 條自評'}
               <span aria-hidden> · </span>
               {activeSubjects.filter((s) => (counts.subjects[s.id]?.total ?? 0) > 0).length}
               {en ? ' subjects with practice' : ' 科有練習'}

@@ -132,8 +132,8 @@ export default function PracticeMoreMenu({
               }
               title={
                 en
-                  ? 'Session countdown: off / 10 / 20 / 30 minutes. Default off; time-up never ends the set.'
-                  : '單節倒數：關 / 10 / 20 / 30 分鐘。預設關閉；時間到唔會強制結束。'
+                  ? 'Session countdown: off / 10 / 20 / 30 / 40 minutes. Default off; time-up never ends the set.'
+                  : '單節倒數：關 / 10 / 20 / 30 / 40 分鐘。預設關閉；時間到唔會強制結束。'
               }
               className={`flex w-full min-h-12 items-center gap-2 rounded-[10px] px-3 text-left text-sm transition-colors hover:bg-surface-sunken ${
                 sessionTimer === 0 ? 'text-ink-muted' : 'text-accent'

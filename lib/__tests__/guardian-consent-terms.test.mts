@@ -14,7 +14,7 @@ test('guardian consent statement is bilingual and collects no extra data', () =>
   const src = read('components/GuardianConsent.tsx')
   assert.match(src, /我確認我已滿 18 歲；或者我未滿 18 歲，而家長／監護人已同意呢次付款/)
   assert.match(src, /I confirm I am 18 or over, or I am under 18 and my parent or guardian has agreed/)
-  assert.match(src, /唔會要求你嘅出生日期/)
+  assert.match(src, /唔會要求出生日期或年齡/)
   assert.match(src, /do not ask for your date of birth/)
   assert.doesNotMatch(src, /type="date"|dateOfBirth|localStorage/)
 })
@@ -27,8 +27,8 @@ test('paper checkout: button gated and server refuses without consent', () => {
   const route = read('app/api/paper/checkout/route.ts')
   assert.match(route, /guardianConsent !== true/)
   assert.match(route, /guardian_consent_required/)
-  // Consent is a gate only: never stored in Stripe metadata.
-  assert.doesNotMatch(route, /metadata: \{[\s\S]*?guardianConsent/)
+  // D12 consent record: version + time only in Stripe metadata, no age data.
+  assert.match(route, /guardianConsentMetadata\(\)/)
 })
 
 test('notes checkout: button gated and server refuses without consent', () => {

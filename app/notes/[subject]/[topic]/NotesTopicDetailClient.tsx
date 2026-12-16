@@ -613,8 +613,8 @@ export default function NotesTopicDetailClient({
                 ? inventoryStatus(en)
                 : canPractice
                   ? tr(
-                      `本課題即時題庫 ${inventory.total} 題（選擇 ${inventory.mc} · 短答 ${inventory.text} · 長題 ${inventory.long}），同上面筆記分開計。`,
-                      `Live bank for this topic: ${inventory.total} questions (MC ${inventory.mc} · short answer ${inventory.text} · long ${inventory.long}), counted separately from the notes above.`,
+                      `本課題即時題庫 ${inventory.total} 題（即時批改選擇 ${inventory.mc} · 自評短答 ${inventory.text} · 自評長題 ${inventory.long}），同上面筆記分開計。`,
+                      `Live bank for this topic: ${inventory.total} questions (MC marked instantly ${inventory.mc} · short answer self-assessed ${inventory.text} · long self-assessed ${inventory.long}), counted separately from the notes above.`,
                     )
                   : tr('本課題題庫暫時未有題，筆記照樣可以讀。', 'No bank questions for this topic yet. The notes are still here to read.')}
               {acc !== null && personal

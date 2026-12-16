@@ -436,8 +436,8 @@ export default function ResultPageClient() {
           <p>
             {guestMustSignIn
               ? locale === 'en'
-                ? 'Trial set used up — sign in to keep practising for free.'
-                : '試用額度已用完，登入免費繼續。'
+                ? 'Today’s free set is done — sign in to keep practising, or come back tomorrow.'
+                : '今日免費嗰節做完喇，登入免費繼續，或者明日再嚟。'
               : locale === 'en'
                 ? 'To keep this progress, sync with Google. Skipping is fine — you can start another set whenever you want.'
                 : '想記住進度，可用 Google 同步。唔同步都得，隨時可以再開另一份。'}
@@ -519,8 +519,8 @@ export default function ResultPageClient() {
               <nav aria-label={en ? 'Next steps' : '下一步'} className="no-print space-y-3">
                 <p className="text-sm leading-relaxed text-ink-muted">
                   {en
-                    ? 'Trial set used up — sign in to keep practising for free. Basic features are free with no ads, and signing in never starts a charge.'
-                    : '試用額度已用完，登入免費繼續。基本功能免費，冇廣告，登入唔會自動收費。'}
+                    ? 'Today’s free set is done — sign in to keep practising today, or come back tomorrow for another free set. Basic features are free with no ads, and signing in never starts a charge.'
+                    : '今日免費嗰節做完喇，登入今日免費繼續，或者明日再嚟做多一節。基本功能免費，冇廣告，登入唔會自動收費。'}
                 </p>
                 <button
                   type="button"
@@ -734,6 +734,22 @@ export default function ResultPageClient() {
 
         {/* 過來人打氣牆（Sarah — 完成練習嘅情緒時刻） */}
         {!quiet && <EncouragementWall />}
+
+        {/* Peak-End：最後印象係「今日行咗一步，休息都得」，
+            唔係催再做一節、唔係推銷。下一步上面已經俾咗，呢度只收尾。 */}
+        <section className="ux-peak-end" aria-label={locale === 'en' ? 'A gentle close' : '溫柔收尾'}>
+          <p className="text-base font-semibold text-ink">
+            {locale === 'en' ? 'You showed up and finished this set. That counts.' : '你嚟咗，仲做完咗呢節。呢一步算數。'}
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+            {locale === 'en'
+              ? 'Stopping here is a complete choice. Rest is part of learning, not falling behind.'
+              : '喺呢度停，係一個完整嘅選擇。休息係學習嘅一部分，唔係落後。'}
+          </p>
+          <Link href="/relax" prefetch={false} className="btn-text mt-2 !px-0 text-sm font-semibold">
+            {locale === 'en' ? 'Take a breathing break' : '去呼吸空間抖一抖'}
+          </Link>
+        </section>
 
         {/* Disclaimer */}
         <p className="text-xs text-ink-muted text-center">

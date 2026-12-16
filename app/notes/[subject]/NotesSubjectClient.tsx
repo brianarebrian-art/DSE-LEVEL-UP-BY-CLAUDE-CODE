@@ -188,7 +188,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
           {en ? meta?.nameEn : meta?.name}
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
-          {inventory === null ? inventoryStatus(en) : tr(`即時題庫：${inventory.total} 題 · ${Object.values(inventory.topics).filter((t) => t.total > 0).length} 個有題課題`, `Live bank: ${inventory.total} questions · ${Object.values(inventory.topics).filter((t) => t.total > 0).length} topics with questions`)}
+          {inventory === null ? inventoryStatus(en) : tr(`即時題庫：${inventory.total} 題（即時批改 ${inventory.mc} · 自評書寫 ${inventory.written}）· ${Object.values(inventory.topics).filter((t) => t.total > 0).length} 個有題課題`, `Live bank: ${inventory.total} questions (${inventory.mc} marked instantly · ${inventory.written} written self-assessed) · ${Object.values(inventory.topics).filter((t) => t.total > 0).length} topics with questions`)}
         </p>
         <p className="mt-1 text-sm text-ink-muted">
           {studyState === 'ready' ? tr(`${Object.keys(studyByTopic).length} 份可閱讀筆記（與題庫數量分開）`, `${Object.keys(studyByTopic).length} readable notes (separate from bank coverage)`) : tr('筆記內容可獨立閱讀', 'Notes can be read independently')}

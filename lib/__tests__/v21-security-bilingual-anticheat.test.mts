@@ -226,7 +226,7 @@ test('Locked Supabase loader requires SUPABASE_SERVICE_ROLE_KEY and never querie
         return new Response(JSON.stringify([{ version: 'v2.1-math-abc' }]), { status: 200 })
       }
       assert.match(url, /published=eq\.true&grade=eq\.A/)
-      return new Response(JSON.stringify([{ data: SAMPLE_MC }]), { status: 200 })
+      return new Response(JSON.stringify([{ id: SAMPLE_MC.id, subject: 'math', topic: SAMPLE_MC.topic, type: 'mc', difficulty: SAMPLE_MC.difficulty, data: SAMPLE_MC }]), { status: 200 })
     }) as typeof fetch
 
     const rows = await loadSubjectQuestionsFromSupabase('math')

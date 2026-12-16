@@ -275,6 +275,7 @@ interface SessionProps {
   mode?: PracticeMode
   /** With mode='cause': which self-diagnosed cause to practise. */
   cause?: ReverseCause | null
+  initialSessionTimerSeconds?: number
 }
 
 // A single practice run. This component is loaded client-only (via next/dynamic
@@ -288,6 +289,7 @@ export default function PracticeSession({
   sessionSize,
   mode = 'normal',
   cause = null,
+  initialSessionTimerSeconds,
 }: SessionProps) {
   const router = useRouter()
   const { locale, t } = useLocale()
@@ -457,7 +459,7 @@ export default function PracticeSession({
   // 以 elapsed（休息會順延 startTime）倒數；到零只提示一次，唔強制結束。
   const [sessionTimer, setSessionTimerState] = useState<SessionTimerOption>(0)
   const [sessionTimeUpDismissed, setSessionTimeUpDismissed] = useState(false)
-  useEffect(() => { setSessionTimerState(getSessionTimer()) }, [])
+  useEffect(() => { setSessionTimerState((initialSessionTimerSeconds as SessionTimerOption | undefined) ?? getSessionTimer()) }, [initialSessionTimerSeconds])
   const sessionTimerVisible = sessionTimer !== 0 && !hideTimer && !quiet
   const sessionLeft = sessionRemainingSeconds(sessionTimer, elapsed)
   const sessionTimeUp = sessionTimerVisible && isSessionTimeUp(sessionTimer, elapsed)
@@ -1067,7 +1069,7 @@ export default function PracticeSession({
  <Loader2 size={20} aria-hidden className="animate-spin text-accent motion-reduce:animate-none" />
  <span className="max-w-sm text-center text-sm leading-relaxed">
           {authStatus === 'unauthenticated'
-            ? tr('準備緊你嘅 1 節 10 題 — 訪客免費試做 1 節，之後登入免費繼續。', 'Preparing your set of 10 — visitors try one free set, then sign in to keep practising for free.')
+            ? tr('準備緊你嘅 1 節 10 題 — 訪客每日免費試做 1 節，登入今日免費繼續。', 'Preparing your set of 10 — visitors get one free set every day; sign in to keep practising for free today.')
             : tr('準備緊你嘅 1 節 10 題…', 'Preparing your set of 10…')}
         </span>
  </div>
@@ -1179,16 +1181,23 @@ export default function PracticeSession({
             <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progressPct}%` }} />
           </div>
           {/* P1 進度安心：永遠講清第幾題、完成後下一步；唔用 streak、假進度、倒數催迫。 */}
-          <p className="ds-progress-note">
+          {/* Goal-Gradient：剩 3 題內先講真剩餘數，幫學生睇到終點；
+              唔用假進度、唔倒數催迫，隨時停仍然成立。 */}
+          <p className={`ds-progress-note${totalQ - current - 1 <= 3 && totalQ > 1 ? ' ds-progress-note-near' : ''}`}>
             {current + 1 === totalQ && totalQ > 1
               ? tr(
                   `最後一題（第 ${current + 1} / ${totalQ} 題），慢慢睇。做完會去結果頁，再揀下一步。`,
                   `Last one (question ${current + 1} of ${totalQ}) — take your time. Then you see the result and choose one next step.`,
                 )
-              : tr(
-                  `第 ${current + 1} / ${totalQ} 題。做完呢節會去結果頁，再揀下一步。可以隨時停，唔使趕。`,
-                  `Question ${current + 1} of ${totalQ}. After this set you see the result and choose one next step. Stop whenever you need; no rush.`,
-                )}
+              : totalQ - current - 1 <= 3 && totalQ > 1
+                ? tr(
+                    `第 ${current + 1} / ${totalQ} 題，仲有 ${totalQ - current - 1} 題就完成呢節。慢慢做，可以隨時停。`,
+                    `Question ${current + 1} of ${totalQ} — ${totalQ - current - 1} to go in this set. Take your time; stop whenever you need.`,
+                  )
+                : tr(
+                    `第 ${current + 1} / ${totalQ} 題。做完呢節會去結果頁，再揀下一步。可以隨時停，唔使趕。`,
+                    `Question ${current + 1} of ${totalQ}. After this set you see the result and choose one next step. Stop whenever you need; no rush.`,
+                  )}
           </p>
         </div>
  </div>
@@ -1429,7 +1438,7 @@ export default function PracticeSession({
                         />
                         {/* 答啱一樣要出來源披露 —— 兩條分支都要，否則答啱嘅學生
                             永遠見唔到，個披露就變成「淨係錯先話你知」。 */}
-                        <QuestionProvenance questionId={currentQ.id} />
+                        <QuestionProvenance questionId={currentQ.id} subjectId={subjectId} year={currentQ.year} />
  </div>
  </div>
  </div>
@@ -1502,7 +1511,7 @@ export default function PracticeSession({
  </div>
  </div>
 
- <QuestionProvenance questionId={currentQ.id} />
+ <QuestionProvenance questionId={currentQ.id} subjectId={subjectId} year={currentQ.year} />
  </div>
                 )}
 

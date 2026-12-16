@@ -22,6 +22,7 @@ import {
   paidNotesVersion,
 } from "../../../../lib/notesPack/flags";
 import { paidNotesAccessAllowed } from "../../../../lib/notesPack/testerGate";
+import { guardianConsentMetadata } from "../../../../lib/guardianConsent";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -75,7 +76,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   const body: unknown = read.value;
 
   // 未滿 18 歲家長付款確認（同列印卷 checkout 一致）：冇勾選聲明
-  // 唔可以建立付款 session。只驗 boolean，唔儲存、唔入 metadata。
+  // 唔可以建立付款 session。同意紀錄只存版本＋時間入 metadata。
   if (
     !body ||
     typeof body !== "object" ||
@@ -163,6 +164,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   const metadata: Record<string, string> = {
+    ...guardianConsentMetadata(),
     kind: "notes_pack",
     pack: product.code,
     user_id: userId,

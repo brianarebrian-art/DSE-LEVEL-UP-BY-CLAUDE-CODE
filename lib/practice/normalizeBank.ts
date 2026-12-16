@@ -419,6 +419,8 @@ question = q
 const q: TextQuestion = {
 ...writtenShared,
 type: 'text',
+markingScheme,
+markingSchemeEn: str(d.markingSchemeEn),
 explanation,
 explanationEn: str(d.explanationEn),
 }

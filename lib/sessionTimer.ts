@@ -12,7 +12,7 @@
 export const SESSION_TIMER_KEY = 'dse_session_timer'
 
 /** 0 = 關閉。其餘係一節秒數（10／20／30 分鐘）。 */
-export const SESSION_TIMER_OPTIONS = [0, 600, 1200, 1800] as const
+export const SESSION_TIMER_OPTIONS = [0, 600, 1200, 1800, 2400] as const
 export type SessionTimerOption = (typeof SESSION_TIMER_OPTIONS)[number]
 
 export const DEFAULT_SESSION_TIMER: SessionTimerOption = 0

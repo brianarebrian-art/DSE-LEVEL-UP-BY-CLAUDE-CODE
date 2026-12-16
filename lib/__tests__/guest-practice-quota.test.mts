@@ -25,7 +25,7 @@ test('mayStartGuestPractice: signed-in always allowed; unsigned blocked after fl
   assert.equal(mayStartGuestPractice({ authStatus: 'unauthenticated', authUiEnabled: false }), true)
 })
 
-test('mark / clear round-trip uses only the boolean localStorage key', () => {
+test('mark / clear round-trip stores only today’s HK day; yesterday does not block', async () => {
   const store = new Map<string, string>()
   const fake = {
     localStorage: {
@@ -43,10 +43,16 @@ test('mark / clear round-trip uses only the boolean localStorage key', () => {
   try {
     assert.equal(hasUsedGuestFreeSession(), false)
     assert.equal(mayStartGuestPractice({ authStatus: 'unauthenticated', authUiEnabled: true }), true)
+    const { hkDayString } = await import('../hkTime.ts')
     markGuestFreeSessionUsed()
-    assert.equal(store.get(GUEST_FREE_SESSION_KEY), '1')
+    assert.equal(store.get(GUEST_FREE_SESSION_KEY), hkDayString())
     assert.equal(hasUsedGuestFreeSession(), true)
     assert.equal(mayStartGuestPractice({ authStatus: 'unauthenticated', authUiEnabled: true }), false)
+    // 每日一節：昨日用咗，今日唔再擋；舊版 '1'（一生一次）亦唔再擋。
+    store.set(GUEST_FREE_SESSION_KEY, hkDayString(Date.now() - 24 * 3600 * 1000))
+    assert.equal(hasUsedGuestFreeSession(), false)
+    store.set(GUEST_FREE_SESSION_KEY, '1')
+    assert.equal(hasUsedGuestFreeSession(), false)
     clearGuestFreeSessionUsed()
     assert.equal(hasUsedGuestFreeSession(), false)
     assert.equal(mayStartGuestPractice({ authStatus: 'unauthenticated', authUiEnabled: true }), true)
@@ -86,7 +92,7 @@ test('practice gate and APIs enforce the cost boundary', () => {
 
 test('charter documents the guest trial as cost control, not a paywall', () => {
   const charter = readFileSync('docs/charter.md', 'utf8')
-  assert.match(charter, /未登入一節試用/)
+  assert.match(charter, /未登入每日一節試用/)
   assert.match(charter, /Fluid Active CPU/)
   assert.match(charter, /唔係付費牆/)
 })

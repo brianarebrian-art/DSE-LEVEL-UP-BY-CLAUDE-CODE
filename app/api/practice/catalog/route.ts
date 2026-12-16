@@ -60,7 +60,7 @@ function clientIp(request: Request): string {
  *
  * Anti-scraping & Anti-cheating design (v2.1):
  * - Reads strictly from locked Supabase `public.questions` (service_role only).
- * - Never returns the full subject bank: returns at most `MAX_CATALOG_SLICE` (25)
+ * - Never returns the full subject bank: returns at most `MAX_CATALOG_SLICE` (40)
  *   stratified questions per request (DOCX Layer 4 + anti-competitor defense).
  * - Shuffles MC options deterministically per student via `hash(studentSeed + ":" + questionId)`
  *   (DOCX Layer 1 + Layer 5).
@@ -172,7 +172,7 @@ export async function GET(request: Request) {
   }
 
   // 續做上一節：學生已見過嗰節題目，按 id 原序攞返（仍行 allowlist 投影、
-  // 限流照舊）。冇 ids 就照舊隨機抽池，唔俾用 ids 掃全庫（上限 25）。
+  // 限流照舊）。冇 ids 就照舊隨機抽池，唔俾用 ids 掃全庫（上限 40）。
   const wantedIds = idsParam
     ? idsParam.split(',').map((x) => x.trim()).filter((x) => x && x.length <= 120).slice(0, MAX_CATALOG_SLICE)
     : []

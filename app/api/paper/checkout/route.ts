@@ -6,6 +6,7 @@ import { effectivePrintProduct, getPrintProduct } from '@/lib/paper/printAccess'
 import { getPrintStripe, hasChristmasPackGrant } from '@/lib/paper/printCredits'
 import { safeLog } from '@/lib/safeLog'
 import { SITE_ORIGIN } from '@/lib/site'
+import { guardianConsentMetadata } from '@/lib/guardianConsent'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
   const read = await readJsonLimited<{ product?: unknown; guardianConsent?: unknown }>(request, BODY_LIMIT.small)
   if (!read.ok) return NextResponse.json({ error: read.error }, { status: read.status })
   // 未滿 18 歲家長付款確認：冇勾選聲明唔可以建立付款 session。
-  // 只驗 boolean，唔儲存、唔入 Stripe metadata、唔收集年齡資料。
+  // 只驗 boolean；同意紀錄只存版本＋時間入 Stripe metadata，唔收集年齡。
   if (read.value?.guardianConsent !== true) {
     return NextResponse.json({ error: 'guardian_consent_required' }, { status: 400 })
   }
@@ -93,12 +94,14 @@ export async function POST(request: Request) {
       customer_email: user.email ?? undefined,
       line_items: [lineItem],
       metadata: {
+        ...guardianConsentMetadata(),
         kind: 'print_paper',
         product_code: product.code,
         papers: String(product.papers),
         ...(product.christmas ? { offer: 'christmas_2026' } : {}),
         user_id: user.id,
       },
+      payment_intent_data: { metadata: { ...guardianConsentMetadata(), kind: 'print_paper', product_code: product.code, user_id: user.id } },
       success_url: `${SITE_ORIGIN}/paper-warrior?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${SITE_ORIGIN}/paper-warrior?checkout=cancelled`,
       locale: 'zh-HK',

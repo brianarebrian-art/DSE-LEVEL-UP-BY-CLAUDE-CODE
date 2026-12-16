@@ -66,8 +66,8 @@ export function PracticePageIntro() {
       </p>
       <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-soft">
         {en
-          ? 'Basic features are free, with no ads. Without signing in you can do one set of 10 questions first; after that, sign in with Google to keep practising and sync your progress.'
-          : '基本功能免費，冇廣告。唔登入可以先做 1 節 10 題練習；做完之後用 Google 登入，就可以繼續做，進度亦會同步。'}
+          ? 'Basic features are free, with no ads. Without signing in you can do one set of 10 questions every day; sign in with Google to keep practising today and sync your progress.'
+          : '基本功能免費，冇廣告。唔登入每日可以做 1 節 10 題練習；用 Google 登入就可以今日繼續做，進度亦會同步。'}
       </p>
       <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-soft">
         {en

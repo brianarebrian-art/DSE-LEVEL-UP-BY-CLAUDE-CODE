@@ -7,6 +7,7 @@ import ExplanationBody, { stripRedundantHeading } from '@/components/Explanation
 import { isGenericMarkingScale, isGenericWritingGuide } from '@/lib/genericWritingGuide'
 // 第 3 週 · 引擎五之三：分步提示（只俾方向，唔收學生嘅字，結構上做唔到自動評分）
 import StepHints from '@/components/StepHints'
+import WrittenMarkingChecklist from '@/components/WrittenMarkingChecklist'
 import { useLocale } from '@/lib/i18n'
 import { practiceText } from '@/lib/localePreference'
 import type { LongQuestion, SelfAssessment } from '@/data/questions/types'
@@ -408,10 +409,11 @@ export default function LongQuestionCard({
  </>
           )}
 
-          {/* 自我檢查清單（第二份 loop prompt §26，LOOP 33）。憲章 §16.A：本站不批改書寫題。 */}
+          <WrittenMarkingChecklist scheme={practiceText(q.subject, key?.markingScheme ?? q.markingScheme, key?.markingSchemeEn ?? q.markingSchemeEn, locale)} en={en} />
+          {/* 通用自我檢查（LOOP 33）：同上面逐題得分點分開，唔扮逐題準則。 */}
           <fieldset className="mt-4 rounded-xl border border-line p-4">
  <legend className="px-1 text-sm font-medium text-ink">
-              {en ? 'Check your answer yourself' : '自己對一對'}
+              {en ? 'Shared self-check (not this question’s marking points)' : '通用自評方向（唔係呢題得分點）'}
             </legend>
  <p className="mb-2 text-xs text-ink-muted">
               {en

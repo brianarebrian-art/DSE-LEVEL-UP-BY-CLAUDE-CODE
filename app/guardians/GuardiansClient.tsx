@@ -95,7 +95,7 @@ export default function GuardiansClient() {
           <Link href="/privacy" className="font-medium text-accent-strong underline underline-offset-2">
             {en ? 'privacy policy' : '私隱政策'}
           </Link>
-          {en ? '. Safety detail: ' : '。安全講法：'}
+          {en ? '. Data is processed outside Hong Kong (synced data in Tokyo; hosting, sign-in and payment providers may process data overseas). Before payment, the buyer must confirm they are 18 or over or have parent/guardian permission; only the statement version and time are recorded with the payment. Refund window: ask within 14 calendar days for mistaken or unused purchases; undelivered items or payments without permission should be raised promptly even after that. Safety detail: ' : '。資料會喺香港以外處理（同步資料喺東京；寄存、登入同付款供應商可能喺海外處理）。付款前，買家要確認已滿 18 歲或已獲家長／監護人同意；付款紀錄只保存聲明版本同時間。退款窗口：買錯或未用購買請喺 14 個曆日內提出；未能交付或未經同意付款，即使過咗窗口都請盡快提出。安全講法：'}
           <Link href="/transparency#student-safety" className="font-medium text-accent-strong underline underline-offset-2">
             {en ? 'student safety' : '學生安全'}
           </Link>
@@ -112,6 +112,22 @@ export default function GuardiansClient() {
         <HotlineCard emphasis />
       </Section>
 
+      <Section title={en ? 'Seeing progress, and accessibility' : '睇進度，同無障礙'}>
+        <p>
+          {en
+            ? 'Your child can open a printable monthly report on their own device: practice days, questions done, and topics that are steady or worth revisiting. It never compares them with other students and is not a grade prediction: '
+            : '子女可以喺自己裝置開一份可列印嘅月度報告：練習日數、完成題數，同埋較穩或者值得再練嘅課題。報告永遠唔會同其他學生比較，亦唔係成績預測：'}
+          <Link href="/guardians/report" className="font-medium text-accent-strong underline underline-offset-2">
+            {en ? 'monthly report for parents' : '家長月度報告'}
+          </Link>
+          {en ? '. Reading settings and our accessibility limits are set out in the ' : '。閱讀設定同我哋嘅無障礙限制寫喺'}
+          <Link href="/accessibility" className="font-medium text-accent-strong underline underline-offset-2">
+            {en ? 'accessibility statement' : '無障礙說明'}
+          </Link>
+          {en ? '.' : '。'}
+        </p>
+      </Section>
+
       <Section title={en ? 'Contact us' : '聯絡我哋'}>
         <p>
           {en
@@ -120,7 +136,7 @@ export default function GuardiansClient() {
           <a href={`mailto:${CONTACT}`} className="font-medium text-accent-strong underline underline-offset-2">
             {CONTACT}
           </a>
-          {en ? '. A real person reads it.' : '。會有真人睇。'}
+          {en ? '. A real person reads it. Contact target: a reply within 7 days (a target, not a guarantee). For urgent safety matters, use the hotlines above.' : '。會有真人睇。聯絡目標：7 日內回覆（係目標，唔係保證）。緊急安全事項請用上面熱線。'}
         </p>
       </Section>
     </div>

@@ -8,7 +8,6 @@ import {
   inclusiveWarningZh,
   scanInclusiveText,
 } from '@/lib/inclusiveFilter'
-import GuestProductWriteNote from '@/components/GuestProductWriteNote'
 import ReportStatusLookup from '@/components/ReportStatusLookup'
 import { CATEGORIES, type CategoryKey } from '@/lib/questionReport'
 
@@ -34,8 +33,8 @@ import { CATEGORIES, type CategoryKey } from '@/lib/questionReport'
 // ══ 2026-10-04：可以直接送出（審計 #7，創辦人回覆「a」）══
 // 「送出」只傳學生【揀】的內容：題號、問題類別、介面語言（lib/questionReport.ts，
 // 表 question_reports）。學生自己寫的描述不會傳到本站，只會經學生自己的電郵寄出
-// （憲章 §16.E 約束 5）。不記帳戶、IP 或裝置。2026-11-20：未登入回 401，唔寫入；
-// 畫面會請學生用 Google 登入先保存。登入後寫入嘅列仍然冇身份欄。
+// （憲章 §16.E 約束 5）。不記帳戶、IP 或裝置。2026-12-16：匿名工單，唔使登入
+// 都送得出，寫入嘅列冇身份欄；濫用靠 proxy 限流（只喺記憶體，唔寫低）。
 // 送出失敗（包括資料表未建立）一定會顯示，並指向電郵；只有伺服器回覆 { ok: true }
 // 才顯示「收到」，避免重犯「有個掣但寫入唔到」的錯。
 const REPORT_EMAIL = 'dselevelup@gmail.com'
@@ -96,7 +95,7 @@ export default function ReportQuestionButton({
   const [copied, setCopied] = useState(false)
   // 撳咗「用電郵寄出」：只代表郵件程式已開啟（或者冇反應），唔代表已寄出。
   const [prepared, setPrepared] = useState(false)
-  const [send, setSend] = useState<'idle' | 'sending' | 'sent' | 'failed' | 'guest'>('idle')
+  const [send, setSend] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
   const [reference, setReference] = useState<string | null>(null)
   const [referenceCopied, setReferenceCopied] = useState<'idle' | 'copied' | 'failed'>('idle')
   const [showLookup, setShowLookup] = useState(false)
@@ -171,10 +170,6 @@ export default function ReportQuestionButton({
       if (res.ok && data?.ok === true && data.reference != null && String(data.reference) !== '') {
         setReference(String(data.reference))
       }
-      if (res.status === 401 || data?.error === 'unauthenticated') {
-        setSend('guest')
-        return
-      }
       setSend(res.ok && data?.ok === true ? 'sent' : 'failed')
     } catch {
       setSend('failed')
@@ -241,8 +236,8 @@ export default function ReportQuestionButton({
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted">
                 {en
-                  ? 'Pick the kind of problem and press Send. If you are signed in with Google, we receive only the question ID and the kind of problem, not who you are. If you are not signed in, nothing is saved. Signing in is free. It is not a paywall and unlocks no paid content. A person reads every saved report; if we are wrong, the question gets fixed or withdrawn.'
-                  : '揀問題類別，撳「送出」就得。已用 Google 登入，我哋只會收到題號同問題類別，唔會知道你係邊個。未登入唔會保存。登入免費，唔係付費牆，亦唔會解鎖任何收費內容。每一份保存咗嘅報告都有真人睇；如果證實係我哋錯，條題會改或者落架。'}
+                  ? 'Pick the kind of problem and press Send. No sign-in needed: this is an anonymous ticket. We receive only the question ID and the kind of problem, not who you are. A person reads every report; if we are wrong, the question gets fixed or withdrawn.'
+                  : '揀問題類別，撳「送出」就得。唔使登入，呢個係匿名工單。我哋只會收到題號同問題類別，唔會知道你係邊個。每一份報告都有真人睇；如果證實係我哋錯，條題會改或者落架。'}
               </p>
               <p className="mt-2 font-mono text-xs text-ink-muted">
                 {en ? 'Question ID' : '題號'}: {questionId}
@@ -296,15 +291,17 @@ export default function ReportQuestionButton({
                   電郵路徑冇編號，亦要講明，唔好令學生以為寄電郵都有得查。 */}
               <p className="mt-4 rounded-lg border border-line bg-surface-sunken px-3 py-2 text-xs leading-relaxed text-ink-soft">
                 {en
-                  ? 'If you are signed in, after you send, you will get a reference number. Save it: reports are anonymous, so the reference is the only way to check the status (received, being checked, fixed, or checked with no change) here or on the Feedback page. Reports sent by email do not get a reference.'
-                  : '已登入送出之後，你會收到一個回條編號。請留低佢：報告係匿名，編號係查狀態（已收到、核查中、已修正、查證後不作修改）嘅唯一方法，可以喺呢度或者「意見回饋」頁查詢。用電郵寄出嘅報告冇回條編號。'}
+                  ? 'After you send, you will get a reference number. Save it: reports are anonymous, so the reference is the only way to check the status (received, being checked, fixed, or checked with no change) here or on the Feedback page. Reports sent by email do not get a reference.'
+                  : '送出之後，你會收到一個回條編號。請留低佢：報告係匿名，編號係查狀態（已收到、核查中、已修正、查證後不作修改）嘅唯一方法，可以喺呢度或者「意見回饋」頁查詢。用電郵寄出嘅報告冇回條編號。'}
               </p>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted">{en ? 'Support target (not a guarantee): possible wrong answers checked within 2 working days; other reports within 7 days.' : '支援目標（唔係保證）：懷疑答案錯誤 2 個工作天內核查；其他報告 7 日內處理。'}</p>
 
               <button
                 type="button"
                 onClick={submit}
                 disabled={send === 'sending' || send === 'sent'}
-                className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent-strong px-4 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
+                aria-busy={send === 'sending'}
+                className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-accent-strong px-4 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
               >
                 {send === 'sending' ? (en ? 'Sending…' : '傳送緊…') : send === 'sent' ? (en ? 'Sent' : '已送出') : en ? 'Send' : '送出'}
               </button>
@@ -363,7 +360,6 @@ export default function ReportQuestionButton({
                     ? 'It did not go through. Please send it by email below instead.'
                     : '傳送唔到。請用下面嘅電郵寄出。'
                 ) : null}
-                {send === 'guest' ? <GuestProductWriteNote en={en} /> : null}
               </div>
 
               {/* 學生自己寫的描述只經學生自己的電郵寄出，本站不儲存（憲章 §16.E 約束 5）。 */}

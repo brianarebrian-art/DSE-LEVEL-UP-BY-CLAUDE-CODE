@@ -10,14 +10,14 @@ import type { Difficulty } from '../../data/questions/types'
  *   Same student sees stable option positions across page refreshes; different students
  *   always see independent answer positions.
  * - Layer 4 (P1) + P3 + Anti-Scraping: Stratified topic × difficulty pool sampling with
- *   cooldown exclusion (`excludeIds`) and hard session slice cap (`MAX_CATALOG_SLICE = 25`),
+ *   cooldown exclusion (`excludeIds`) and hard session slice cap (`MAX_CATALOG_SLICE = 40`, timed-set maximum),
  *   keeping classmate overlap < 30% while blocking bulk bank scraping.
  * - Auxiliary P1: Non-punitive response-time anomaly flagging for teacher review only
  *   (hard question answered correctly in < 10s).
  */
 
 export const DEFAULT_CATALOG_SLICE = 20
-export const MAX_CATALOG_SLICE = 25
+export const MAX_CATALOG_SLICE = 40
 export const FAST_HARD_ANSWER_MS = 10_000
 export const STUDENT_SEED_COOKIE = 'dse_pseed'
 

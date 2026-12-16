@@ -18,8 +18,8 @@ export default function SignInPageClient({ error, next = '/dashboard?sync=ok' }:
         </h1>
         <p className="text-sm text-ink-muted mb-5">
           {en
-            ? 'Visitors can try one free set of 10 questions; after that, sign in to keep practising for free. Basic features are free with no ads, and signing in never starts a charge.'
-            : '訪客免費試 1 節 10 題；之後登入免費繼續。基本功能免費，冇廣告，登入唔會自動收費。'}
+            ? 'Visitors get one free set of 10 questions every day; sign in to keep practising for free today. Basic features are free with no ads, and signing in never starts a charge.'
+            : '訪客每日免費試 1 節 10 題；登入今日免費繼續。基本功能免費，冇廣告，登入唔會自動收費。'}
         </p>
 
         <SignInBenefits en={en} className="mb-4" />

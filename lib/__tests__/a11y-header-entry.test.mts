@@ -57,7 +57,7 @@ test('every header students see carries the button', () => {
   }
   for (const [file, re] of Object.entries(sites)) {
     const src = read(file)
-    assert.match(src, /import \{ A11yButton \} from '@\/components\/A11yPanel'/, file)
+    assert.match(src, /import \{ A11yButton \} from '@\/components\/(A11yPanel|A11yButton)'/, file)
     assert.match(src, re, file)
   }
   // In the practice session it sits in the sticky top row, so it stays reachable mid-question.

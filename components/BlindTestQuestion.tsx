@@ -72,7 +72,10 @@ function Black({
  + ' focus-visible:outline-paper-warn'
  }`}
     >
-      {children}
+      {/* 未揭開時唔好將真數字放喺 DOM 文字入面：讀屏會讀到、axe 亦會當
+          可見標籤唔符（label-content-name-mismatch，2026-12-16 axe 實測
+          aria-hidden 都唔夠）。遮住時只出空白佔位，揭開先出真數字。 */}
+      {interactive ? <span aria-hidden>{'  '}</span> : children}
     </span>
   )
 }

@@ -468,6 +468,8 @@ export interface TextQuestion {
   contentEn?: string
   referenceAnswer: string // revealed after submit; student self-marks against it
   referenceAnswerEn?: string
+  markingScheme?: string
+  markingSchemeEn?: string
   explanation: string
   explanationEn?: string
   marks: number

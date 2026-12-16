@@ -10,6 +10,7 @@ import { getSeen } from '@/lib/seen'
 import { isResumable, loadActiveSession } from '@/lib/sessionResume'
 import { getSubject } from '@/data/subjects'
 import { SESSION_SIZE } from '@/lib/entitlements'
+import { timedSetSeconds, type TimedSetSize } from '@/lib/timedSet'
 import { isAuthUiEnabled, mayStartGuestPractice } from '@/lib/guestPracticeQuota'
 import { withheldWritten, type PublicMc, type PublicWritten } from '@/lib/practice/publicQuestion'
 import { PracticeSkeleton } from '@/components/Skeleton'
@@ -29,7 +30,7 @@ import {
 import type { MixedItem } from './SetTextMixedSession'
 
 // Client-only quiz runner. Signed-in practice is unlimited and free.
-// Unsigned visitors get one free set, then Google sign-in (Fluid CPU / §5).
+// Unsigned visitors get one free set per day, then Google sign-in or tomorrow (Fluid CPU / §5).
 const PracticeSession = dynamic(() => import('./PracticeSession'), {
   ssr: false,
   loading: () => <Loading kind="mc" />,
@@ -67,8 +68,8 @@ const SetTextMixedSession = dynamic(() => import('./SetTextMixedSession'), {
 // （opacity 唔由 0 起，之前兩次空白事故嘅教訓），prefers-reduced-motion 全停。
 //
 // 步驟文案／小貼士輪換全部 aria-hidden：讀屏只聽上面嗰句 role="status"，
-// 唔會每幾秒俾輪換文案騷擾。進度條係「感覺進度」唔係真進度 —— 封頂 90%，
-// 永遠唔假裝去到 100%，所以亦唔掛 progressbar role 呃讀屏。
+// 唔會每幾秒俾輪換文案騷擾。唔做假進度（Ho 2026-12-16）：載入指示係
+// 不定式脈衝，唔用寬度扮完成百分比，亦唔掛 progressbar role。
 const LOADING_STEPS = {
   zh: ['揀緊題目…', '排緊次序，唔好俾你估到答案…', '就快好，貓頭鷹翻緊最後一頁…'],
   en: ['Picking your questions…', 'Shuffling the order so answers stay a surprise…', 'Almost there — the owl is on the last page…'],
@@ -110,9 +111,6 @@ function Loading({ kind }: { kind?: 'mc' }) {
   const tips = en ? LOADING_TIPS.en : LOADING_TIPS.zh
   const step = steps[Math.min(steps.length - 1, Math.floor(elapsedMs / 2_400))]
   const tipIndex = Math.floor(elapsedMs / 4_800) % tips.length
-  // 感覺進度：起步即見到郁，之後愈行愈慢，封頂 90% —— 真完成嗰陣成版換走，
-  // 唔需要行到 100% 先至「兌現」。
-  const progress = Math.min(90, 6 + 84 * (1 - Math.exp(-elapsedMs / 4_000)))
   const slow = elapsedMs >= LOADING_SLOW_MS
   return (
     <div aria-busy="true" className="practice-session relative min-h-[100svh] overflow-x-clip">
@@ -147,18 +145,16 @@ function Loading({ kind }: { kind?: 'mc' }) {
         {kind === 'mc' && authStatus === 'unauthenticated' && (
           <p className="mt-1.5 text-center text-sm text-ink-muted">
             {en
-              ? `Visitors try one free set of ${SESSION_SIZE} questions, then sign in to keep practising for free.`
-              : `訪客免費試做 1 節 ${SESSION_SIZE} 題，之後登入免費繼續。`}
+              ? `Visitors get one free set of ${SESSION_SIZE} questions every day; sign in to keep practising for free today.`
+              : `訪客每日免費試做 1 節 ${SESSION_SIZE} 題；登入今日免費繼續。`}
           </p>
         )}
         <p aria-hidden className="mt-1.5 min-h-5 text-sm text-ink-muted">
           {step}
         </p>
+        {/* Doherty 即時回饋＋唔做假進度：脈衝只表示「處理緊」，唔表示完成咗幾多。 */}
         <div aria-hidden className="mx-auto mt-4 h-2 w-full max-w-xs overflow-hidden rounded-full bg-line">
-          <div
-            className="loading-progress-fill h-full rounded-full bg-accent-strong"
-            style={{ width: `${progress}%` }}
-          />
+          <div className="loading-progress-fill h-full w-1/3 rounded-full bg-accent-strong" />
         </div>
         <div aria-hidden className="mt-3 flex items-center justify-center gap-1.5">
           {[0, 1, 2].map((i) => (
@@ -348,6 +344,7 @@ export default function PracticeGate({
   mode = 'normal',
   cause = null,
   sessionSize,
+  timedSet = null,
   setText = null,
   qtype = null,
 }: {
@@ -358,6 +355,7 @@ export default function PracticeGate({
   cause?: ReverseCause | null
   /** C6「只做 1 題」會傳 1；其餘一律用標準卷長。 */
   sessionSize?: number
+  timedSet?: TimedSetSize | null
   /** 指定文言篇章按篇練習的篇 id（中文科）；null = 一般練習。 */
   setText?: string | null
   /** 按篇練習題型；setText 有值時必有值。 */
@@ -376,6 +374,7 @@ export default function PracticeGate({
     mode,
     cause,
     sessionSize,
+    timedSet,
     setText,
     qtype,
   })
@@ -392,7 +391,7 @@ export default function PracticeGate({
     !comingSoon &&
     isAuthUiEnabled() &&
     authStatus === 'unauthenticated' &&
-    !mayStartGuestPractice({ authStatus, authUiEnabled: true })
+    (timedSet !== null || !mayStartGuestPractice({ authStatus, authUiEnabled: true }))
 
   useEffect(() => {
     if (guestBlocked || comingSoon) return
@@ -407,7 +406,7 @@ export default function PracticeGate({
       params.set('text', setText)
       params.set('qtype', qtype)
     }
-    const reqSize = Math.min(25, Math.max(1, effectiveSessionSize ?? SESSION_SIZE))
+    const reqSize = Math.min(40, Math.max(1, effectiveSessionSize ?? SESSION_SIZE))
     params.set('size', String(reqSize))
     // 續做上一節：有未做完嘅節就按 id 攞返嗰節題，唔好隨機抽新池令
     // PracticeSession 因題目唔喺池而放棄接續、扮重新開始。
@@ -415,7 +414,7 @@ export default function PracticeGate({
     const saved = !long && !setText ? loadActiveSession() : null
     const resumeIds =
       saved && (mode === 'normal' || mode === 'weakness') && isResumable(saved, subjectId, topicFilter, mode)
-        ? saved.questionIds.slice(0, 25)
+        ? saved.questionIds.slice(0, 40)
         : []
     if (resumeIds.length > 0) {
       params.set('ids', resumeIds.join(','))
@@ -581,11 +580,12 @@ export default function PracticeGate({
 
   return (
     <PracticeSession
-      key={subjectId + '|' + (topicFilter ?? '') + '|' + mode + '|' + (cause ?? '') + '|' + (effectiveSessionSize ?? '') + '|' + (setText ?? '')}
+      key={subjectId + '|' + (topicFilter ?? '') + '|' + mode + '|' + (cause ?? '') + '|' + (effectiveSessionSize ?? '') + '|' + (timedSet ?? '') + '|' + (setText ?? '')}
       bank={scopedMc}
       subjectId={subjectId}
       topicFilter={topicFilter}
       sessionSize={effectiveSessionSize ?? SESSION_SIZE}
+      initialSessionTimerSeconds={timedSet ? timedSetSeconds(timedSet) : undefined}
       mode={mode === 'weakness' || mode === 'cause' ? mode : 'normal'}
       cause={cause}
     />
@@ -605,6 +605,7 @@ function guestPracticeReturnPath(opts: {
   mode: 'normal' | 'weakness' | 'long' | 'cause'
   cause: ReverseCause | null | undefined
   sessionSize?: number
+  timedSet?: TimedSetSize | null
   setText?: string | null
   qtype?: SetTextQType | null
 }): string {
@@ -617,6 +618,7 @@ function guestPracticeReturnPath(opts: {
     q.set('mode', 'cause')
     q.set('cause', opts.cause)
   }
-  if (opts.sessionSize === 1) q.set('size', '1')
+  if (opts.timedSet) { q.set('size', String(opts.timedSet)); q.set('timed', '1') }
+  else if (opts.sessionSize === 1) q.set('size', '1')
   return `/practice?${q.toString()}`
 }

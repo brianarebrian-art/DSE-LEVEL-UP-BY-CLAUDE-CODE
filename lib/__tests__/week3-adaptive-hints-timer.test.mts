@@ -259,7 +259,7 @@ test('數字跌咗唔可以用紅色 —— 平台冇資格幫呢件事定性', 
   // （「not a worse you」呢句係反過嚟安慰，所以唔可以純粹掃 worse 呢個字。）
   const delta = code.match(/function Delta\([\s\S]*?\n\}/)?.[0] ?? ''
   assert.ok(delta.length > 0, '搵唔到 Delta 組件')
-  const colourClasses = [...delta.matchAll(/text-[a-z-]+/g)].map((m) => m[0])
+  const colourClasses = [...delta.matchAll(/text-[a-z-]+/g)].map((m) => m[0]).filter((c) => !/^text-(xs|sm|base|lg|xl)$/.test(c))
   assert.equal(new Set(colourClasses).size, 1, `差額用咗多過一隻字色：${colourClasses.join(' / ')}`)
   assert.ok(!/d > 0 \?[^\n]*text-/.test(delta), '差額顏色跟正負變')
 })

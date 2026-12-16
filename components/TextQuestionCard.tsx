@@ -24,6 +24,7 @@ import WrittenFormatInput, {
   isRenderableStimulus,
 } from '@/components/WrittenFormatInput'
 import type { WrittenKeyResult } from '@/lib/practice/publicQuestion'
+import WrittenMarkingChecklist from '@/components/WrittenMarkingChecklist'
 
 // 文字題 — a short free-text answer. HONESTY RULE: we never claim to auto-grade. After
 // the student submits, we reveal the reference answer and they self-mark. The result is
@@ -116,7 +117,7 @@ export default function TextQuestionCard({
  const [openError, setOpenError] = useState<string | null>(null)
  const [key, setKey] = useState<WrittenKeyResult | null>(
    q.referenceAnswer
-     ? { referenceAnswer: q.referenceAnswer, referenceAnswerEn: q.referenceAnswerEn, explanation: q.explanation, explanationEn: q.explanationEn }
+     ? { referenceAnswer: q.referenceAnswer, referenceAnswerEn: q.referenceAnswerEn, markingScheme: q.markingScheme, markingSchemeEn: q.markingSchemeEn, explanation: q.explanation, explanationEn: q.explanationEn }
      : null,
  )
 
@@ -321,6 +322,7 @@ export default function TextQuestionCard({
  </div>
           )}
 
+          <WrittenMarkingChecklist scheme={practiceText(q.subject, key?.markingScheme ?? q.markingScheme, key?.markingSchemeEn ?? q.markingSchemeEn, locale)} en={en} />
           {/* 自評 —— 機器【永不】批改，由學生對照參考答案自己判斷 */}
           {marked === null ? (
             <div>

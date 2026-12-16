@@ -54,7 +54,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
   const examHasMC = isMCExamFormat(meta.id)
   // Founders' reply 22a (audit #10): say which exam parts this site cannot practise.
   const notPractised = notPractisedSentence(meta.id, en)
-  const faq = comingSoon || inventory === null ? subjectGeneralFaq(en) : [{ q: en ? `How many ${name} practice questions are there?` : `${name}有幾多條練習題？`, a: en ? `The live published bank has ${inventory.total} questions: ${inventory.mc} multiple-choice and ${inventory.written} written. Written answers are self-assessed. Session size is limited by the available questions.` : `即時公開題庫現有 ${inventory.total} 題：${inventory.mc} 條選擇題同 ${inventory.written} 條書寫題。書寫題由你自己評分；每節題數不會超過可用題目。` }, ...subjectGeneralFaq(en)]
+  const faq = comingSoon || inventory === null ? subjectGeneralFaq(en) : [{ q: en ? `How many ${name} practice questions are there?` : `${name}有幾多條練習題？`, a: en ? `The live published bank has ${inventory.total} questions: ${inventory.mc} multiple-choice marked instantly and ${inventory.written} written self-assessed against a reference answer (never machine-marked). Session size is limited by the available questions.` : `即時公開題庫現有 ${inventory.total} 題：即時批改選擇題 ${inventory.mc} 條同自評書寫題 ${inventory.written} 條（對照參考答案自評，機器永不批改）。每節題數不會超過可用題目。` }, ...subjectGeneralFaq(en)]
   const structure = PAPER_STRUCTURE[meta.id]
   // 2026-09-29：此卡開始的是選擇題練習，所以只計選擇題。原本用全科總數（連書寫題），
   // 令數學科頁寫 1,624 題而科目總覽寫 1,594 條 MC，兩頁數字對不上。
@@ -103,6 +103,16 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  <span>{sd.fullMarksA}{totalMarks}{sd.fullMarksB}</span>
  </div>}
  </div>
+      {typeCounts !== null && typeCounts.mc >= 20 && (
+        <div className="flex flex-wrap gap-2">
+          {[20, 40].filter((n) => typeCounts.mc >= n).map((n) => (
+            <Link key={n} href={`/practice?subject=${meta.id}&size=${n}&timed=1`} className="inline-flex min-h-12 items-center rounded-xl border border-line-strong px-4 text-sm font-medium text-ink-soft hover:bg-surface-sunken">
+              {en ? `Timed set: ${n} questions · ${n} minutes` : `計時卷：${n} 題 · ${n} 分鐘`}
+            </Link>
+          ))}
+          <p className="w-full text-xs text-ink-muted">{en ? 'Optional countdown. Time-up only reminds you; it never submits or ends the set. Sign-in required for timed sets; core practice stays free.' : '可選倒數。時間到只會提醒，唔會自動交卷或結束。計時卷要登入；基本練習維持免費。'}</p>
+        </div>
+      )}
       {typeCounts !== null && typeCounts.mc > 0 && (
         <Link
           href={`/practice?subject=${meta.id}`}
@@ -201,7 +211,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             ? <p className="mt-2 text-sm text-ink-muted">{en ? 'Practice for this subject is not open yet. Opening will be announced here.' : '呢科練習暫未開放，開放後會喺呢度公佈。'}</p>
             : inventory === null
             ? <p className="mt-2 text-sm text-ink-muted" role="status">{en ? 'Loading question counts…' : '正在載入題數…'}</p>
-            : <p className="mt-2 text-sm text-ink-muted">{en ? `Live published bank: ${formatCount(inventory.total)} questions · ${formatCount(inventory.mc)} MC · ${formatCount(inventory.written)} written` : `即時公開題庫：${formatCount(inventory.total)} 題 · MC ${formatCount(inventory.mc)} · 書寫 ${formatCount(inventory.written)}`}</p>}
+            : <p className="mt-2 text-sm text-ink-muted">{en ? `Live published bank: ${formatCount(inventory.total)} questions · ${formatCount(inventory.mc)} MC marked instantly · ${formatCount(inventory.written)} written self-assessed` : `即時公開題庫：${formatCount(inventory.total)} 題 · 即時批改 MC ${formatCount(inventory.mc)} · 自評書寫 ${formatCount(inventory.written)}`}</p>}
           {notPractised && (
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">{notPractised}</p>
  )}

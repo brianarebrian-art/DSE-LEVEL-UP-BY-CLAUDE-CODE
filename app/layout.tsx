@@ -12,8 +12,8 @@ import Providers from '@/components/Providers'
 import BottomNav from '@/components/BottomNav'
 import GlobalA11y from '@/components/GlobalA11y'
 import PrivacyConsentGate from '@/components/PrivacyConsentGate'
-import A11yPanel from '@/components/A11yPanel'
-import ReadingRuler from '@/components/ReadingRuler'
+// D14（2026-12-16）：閱讀設定面板＋閱讀尺延遲載入，唔入初始 JS（LazyA11yChrome）。
+import LazyA11yChrome from '@/components/LazyA11yChrome'
 import { serializeJsonLd } from '@/lib/structuredData'
 import { getServerLocale } from '@/lib/serverLocale'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -236,8 +236,7 @@ export default async function RootLayout({
           {/* 私隱同意閘。唔同意唔會擋住任何嘢 —— 只係唔開雲端同步（Phase 2 選項 B）。 */}
           <PrivacyConsentGate />
           {/* SEN 無障礙工具（全站常駐）：字級／易讀字體面板 + 防跳行閱讀尺 */}
-          <A11yPanel />
- <ReadingRuler />
+          <LazyA11yChrome />
           {/* 手機底部導航（桌面 md:hidden）。放最後：佢會喺 <html> 掛
               data-bottomnav，上面幾個浮動掣靠嗰個變數讓位。 */}
           <BottomNav />

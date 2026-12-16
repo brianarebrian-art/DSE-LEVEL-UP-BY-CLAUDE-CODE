@@ -2047,8 +2047,13 @@ html[data-contrast='more'][data-theme='cyber'] {
 .loading-tip {
   animation: loading-tip-in 0.45s ease-out;
 }
+/* 唔做假進度：不定式滑動只表示處理緊，寬度唔代表完成百分比。 */
 .loading-progress-fill {
-  transition: width 0.3s ease-out;
+  animation: loading-indeterminate 1.2s ease-in-out infinite;
+}
+@keyframes loading-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .loading-mascot-bob,
@@ -2058,7 +2063,7 @@ html[data-contrast='more'][data-theme='cyber'] {
     animation: none;
   }
   .loading-progress-fill {
-    transition: none;
+    animation: none;
   }
 }
 
@@ -2621,3 +2626,74 @@ button:disabled { cursor: not-allowed; }
 }
 html.no-motion .ds-bottom-sheet,
 html.no-motion .practice-q-card.ml-q-enter { animation: none !important; }
+
+/* ══ UX 九定律層（Ho 批准，2026-12-16，本地未 push）══════════════
+   Jakob 熟悉慣例／Hick 減選擇／Fitts 大目標近拇指／Von Restorff
+   一個主行動最突出／Doherty 即時回饋／Miller 分組／Goal-Gradient
+   真進度／Aesthetic 精緻／Peak-End 好收尾。唔做假進度、唔做個人化計劃。 */
+
+/* Jakob：內文連結一眼認到係連結；輸入框 16px 防 iOS 自動放大。 */
+main p a:not(.btn-primary):not(.btn-secondary):not(.btn-text) {
+  text-decoration: underline; text-underline-offset: 3px;
+}
+input, select, textarea { font-size: max(16px, 1em); }
+button:not(:disabled), [role="button"] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/* Fitts：手機文字掣同表單控件一律至少 48px 高，唔使瞄準。 */
+@media (max-width: 767px) {
+  .btn-text { min-height: 48px; }
+  input:not([type="checkbox"]):not([type="radio"]), select { min-height: 48px; }
+  .bottom-tab { min-height: 60px; }
+}
+
+/* Von Restorff：全頁只有主行動用實色品牌綠；次要掣退做中性描邊，
+   學生掃一眼就知撳邊個。危險掣維持紅，唔同主行動爭。 */
+.btn-primary { font-weight: 700; box-shadow: 0 2px 10px rgb(14 79 74 / 0.22); }
+.btn-secondary {
+  border-color: var(--color-line-strong);
+  color: var(--color-ink);
+}
+.btn-secondary:hover { border-color: var(--btn-primary); color: var(--btn-primary); }
+@media (hover: none) { .btn-secondary:hover { border-color: var(--color-line-strong); color: var(--color-ink); } }
+
+/* Doherty：撳落即刻有反應（60ms 內），唔等網絡先知撳中咗；
+   處理中狀態講明忙緊，唔俾人重複撳。 */
+* { -webkit-tap-highlight-color: transparent; }
+.btn-primary:active, .btn-secondary:active, .btn-text:active,
+.pressable:active, .bottom-tab:active { transition-duration: 60ms; }
+[aria-busy="true"] { cursor: progress; }
+button[aria-busy="true"]:disabled { opacity: 0.75; }
+
+/* Miller＋Hick：首頁三步分組，一行講清成個流程，唔使記、唔使估。 */
+.ux-steps {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  list-style: none; margin: 0 0 12px; padding: 0;
+}
+.ux-steps li {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 4px 10px 4px 4px;
+  border: 1px solid var(--color-line); border-radius: 999px;
+  background: var(--color-surface-raised);
+  color: var(--color-ink-soft); font-size: 0.8125rem; font-weight: 600;
+}
+.ux-steps b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 999px;
+  background: var(--btn-primary); color: #fff; font-size: 0.75rem;
+}
+
+/* Goal-Gradient：接近完成先加權顯示，數字係真剩餘題數，唔催迫。 */
+.ds-progress-note-near { color: var(--color-ink); font-weight: 600; }
+
+/* Aesthetic-Usability：標題唔留孤字、內文唔留孤行，選取色跟品牌。 */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: rgb(14 79 74 / 0.18); }
+
+/* Peak-End：結果頁最後一格係溫暖收尾，唔係推銷、唔係催再做。 */
+.ux-peak-end {
+  border: 1px solid var(--color-line); border-radius: var(--radius-card, 16px);
+  background: var(--color-surface-sunken);
+  padding: 20px; text-align: left;
+}

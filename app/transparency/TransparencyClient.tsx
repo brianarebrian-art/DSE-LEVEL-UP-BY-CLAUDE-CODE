@@ -6,6 +6,7 @@ import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 import BankCountScope from '@/components/BankCountScope'
 import type { WithdrawalBatch } from '@/data/questions/repair-stats'
 import HotlineCard from '@/components/HotlineCard'
+import PerfP75Section from '@/components/PerfP75Section'
 import { useHashScrollFocus } from '@/lib/useHashScrollFocus'
 
 const CONTACT = 'dselevelup@gmail.com'
@@ -132,8 +133,8 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
         {/* 2026-09-30（UX 循環 LOOP 12）：講清楚每題有咩、冇咩資料，冇嘅就唔標示。 */}
         <p className="text-ink-soft leading-relaxed mb-5">
           {en
-            ? 'Every question has an ID, shown under the explanation after you answer; quote it when you report a problem. Each question label shows the syllabus version, last revised date and review status honestly: where there is no per-question record it says unknown, and it always says the question was not reviewed question by question by a registered teacher.'
-            : '每條題目都有題號，答完之後喺解析底部見到；報錯時引用題號就得。每題標籤會照實顯示考綱版本、最後修訂日期同審核狀態：未有逐題紀錄就顯示「未知」，而且會寫明未經註冊教師逐題審定，唔會用課題層面初步對照扮逐題紀錄。'}
+            ? 'Every question has an ID, shown under the explanation after you answer; quote it when you report a problem. Each question label backfills the syllabus version from the question record and the subject bank’s last-update date, and labels both scopes plainly: topic-level mapping, not verified question by question, and not a per-question revision date. It always says the question was not reviewed question by question by a registered teacher.'
+            : '每條題目都有題號，答完之後喺解析底部見到；報錯時引用題號就得。每題標籤會回填考綱版本（題目紀錄年份）同本科題庫最後更新日期，並標明範圍：課題層面對照、未逐題驗證，更新日期唔係逐題修訂日期。標籤會寫明未經註冊教師逐題審定，唔會用課題層面對照扮逐題紀錄。'}
         </p>
         <h3 className="text-base font-medium text-ink mb-2">{en ? 'Live published inventory' : '即時已上線題數'}</h3>
         {counts !== null && (
@@ -141,6 +142,16 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
             <div>
               <dt className="text-xs text-ink-muted">{en ? 'Published practice questions' : '已上線練習題'}</dt>
               <dd className="text-2xl font-medium tabular-nums text-ink">{counts.total.toLocaleString()}</dd>
+            </div>
+            <div className="mt-2 flex flex-wrap gap-x-8 gap-y-2">
+              <div>
+                <dt className="text-xs text-ink-muted">{en ? 'Multiple-choice, marked instantly' : '選擇題，即時批改'}</dt>
+                <dd className="text-lg font-medium tabular-nums text-ink">{counts.mc.toLocaleString()}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-ink-muted">{en ? 'Written, self-assessed (never machine-marked)' : '書寫題，自評（機器永不批改）'}</dt>
+                <dd className="text-lg font-medium tabular-nums text-ink">{counts.written.toLocaleString()}</dd>
+              </div>
             </div>
           </dl>
         )}
@@ -199,6 +210,8 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
         </ul>
       </section>
 
+      <PerfP75Section />
+
       {/* 數據處理（原 transparency 卡 2，刪「100% 免費」句） */}
       <section aria-labelledby="data-handling" className="border-t border-line pt-8 mt-12">
         <h2 id="data-handling" className="text-xl font-medium text-ink mb-3">
@@ -206,7 +219,7 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
         </h2>
         <ul className="space-y-2.5 text-sm text-ink-soft leading-relaxed list-disc pl-5">
           <li>{en ? 'Your practice records stay in your own browser (localStorage) by default — our server can’t read them.' : '你嘅練習記錄預設只存喺你部裝置嘅瀏覽器（localStorage），我哋伺服器讀唔到。'}</li>
-          <li>{en ? 'Signing in with Google is free. It syncs progress across devices, lets you keep practising after the free guest set, and gives you the free trial printable paper. It never charges you automatically. Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10; from 21 to 28 December 2026 the Christmas pack is HK$59 (10 papers, limit 1 pack per account). Paid notes go on sale on 1 January 2027: HK$39 per subject, HK$99 for three subjects.' : '用 Google 登入免費。佢會跨裝置同步進度，等你做完訪客免費嗰節之後繼續練習，同埋用免費試列印卷。登入唔會自動收費。基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79；2026 年 12 月 21 至 28 日聖誕套裝 HK$59（10 份，每帳戶限 1 套）。付費筆記 2027 年 1 月 1 日開賣：HK$39／科、HK$99 三科。'}</li>
+          <li>{en ? 'Signing in with Google is free. It syncs progress across devices, lets you keep practising after today’s free guest set, and gives you the free trial printable paper. It never charges you automatically. Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10; from 21 to 28 December 2026 the Christmas pack is HK$59 (10 papers, limit 1 pack per account). Paid notes go on sale on 1 January 2027: HK$39 per subject, HK$99 for three subjects.' : '用 Google 登入免費。佢會跨裝置同步進度，等你做完今日訪客免費嗰節之後繼續練習，同埋用免費試列印卷。登入唔會自動收費。基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79；2026 年 12 月 21 至 28 日聖誕套裝 HK$59（10 份，每帳戶限 1 套）。付費筆記 2027 年 1 月 1 日開賣：HK$39／科、HK$99 三科。'}</li>
           <li>{en ? 'We never sell user data to anyone.' : '我哋永遠唔會將用戶數據賣俾任何人。'}</li>
         </ul>
         <p className="text-sm text-ink-muted mt-3">

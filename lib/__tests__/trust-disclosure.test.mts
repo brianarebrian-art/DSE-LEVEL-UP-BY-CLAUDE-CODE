@@ -97,11 +97,12 @@ test('同步數量由兩條實際同步清單計出，唔可以硬編 12', () =>
 
 test('/subjects 科目卡明確標示題型拆分（/practice 清單已刪）', () => {
   const view = fs.readFileSync('app/subjects/SubjectsView.tsx', 'utf8')
-  assert.match(view, /\$\{mc\} 條 MC · 書寫（自評）\$\{written\} 條/)
-  assert.match(view, /\$\{mc\} MC · \$\{written\} written \(self-marked\)/)
+  assert.match(view, /即時批改 MC \$\{formatCount\(inventory!\.mc\)\} 條 · 自評書寫 \$\{formatCount\(inventory!\.written\)\} 條/)
+  assert.match(view, /\$\{formatCount\(inventory!\.mc\)\} MC marked instantly · \$\{formatCount\(inventory!\.written\)\} written self-assessed/)
   const liveCount = fs.readFileSync('components/LiveBankCount.tsx', 'utf8')
   assert.match(liveCount, /useLiveBankCounts\(\)/)
-  assert.match(liveCount, /value === null \? '—'/)
+  assert.match(liveCount, /value === null \? \(/)
+  assert.match(liveCount, /role="status" aria-label="題數載入中/)
 })
 
 test('情緒記錄永不喺上雲清單', () => {

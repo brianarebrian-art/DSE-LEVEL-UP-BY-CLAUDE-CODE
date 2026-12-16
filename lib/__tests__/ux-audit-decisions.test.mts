@@ -87,7 +87,7 @@ test('B1: the dashboard shows a full rest page on a rest day, before any task or
   assert.match(src, /addEventListener\('dse-rest-day', read\)/)
   const branch = src.indexOf('if (restDay) {')
   assert.ok(branch > 0, 'rest-day branch missing')
-  assert.ok(branch < src.indexOf('const accuracyPct'), 'the rest page must return before stats are rendered')
+  assert.ok(branch < src.indexOf('const deviceDone'), 'the rest page must return before stats are rendered')
   const page = src.slice(branch, branch + 2500)
   assert.match(page, /今日想做少少都得/, 'keep the small "do one anyway" link')
   assert.match(page, /href="\/relax"/)
@@ -133,10 +133,10 @@ test('B5: the dashboard score line and stat cards are hidden in quiet mode, afte
   const src = read('app/dashboard/DashboardPageClient.tsx')
   assert.match(src, /const quiet = useQuiet\(\)/)
   assert.match(src, /\{!quiet && \(\s*<p className="text-ink-muted text-sm">\s*\{d\.subtitleA\}/, 'score line must depend on quiet')
-  assert.match(src, /\{!quiet && \(\s*<div className="grid grid-cols-2 lg:grid-cols-4[^"]*">\s*\{statCards\.map/, 'stat cards must depend on quiet')
+  assert.match(src, /\{!quiet && \(\s*<section aria-labelledby="dashboard-summary"/, 'summary numbers must depend on quiet')
   const toggle = src.indexOf('<QuietModeToggle />')
-  const cards = src.indexOf('{statCards.map')
-  assert.ok(toggle > 0 && toggle < cards, 'the toggle must come before the stat cards')
+  const detailed = src.indexOf('<PracticePerformance')
+  assert.ok(toggle > 0 && toggle < detailed, 'the toggle must come before the detailed records')
 })
 
 test('B5: quiet mode also hides the practice clock and the encouragement wall', () => {

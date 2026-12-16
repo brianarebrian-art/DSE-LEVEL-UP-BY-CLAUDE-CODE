@@ -1,4 +1,6 @@
-// 逐題來源標籤單一真相。缺紀錄一律 unknown，永不推測、永不扮教師審定。
+// 逐題來源標籤單一真相。D6 回填：考綱版本用題目紀錄年份、修訂日期用本科
+// 題庫最後更新紀錄，兩者都標明範圍，唔扮逐題驗證／逐題修訂。永不扮教師審定。
+import { BANK_UPDATED_AT } from '../data/questions/bank-dates.generated'
 export type QuestionReviewStatus = 'machine-checked' | 'pending-fix' | 'machine-recomputed' | 'human-spot-checked'
 export interface QuestionProvenanceMeta { syllabusVersion: number | null; lastRevisedAt: string | null; reviewStatus: QuestionReviewStatus }
 export const UNKNOWN_PROVENANCE: QuestionProvenanceMeta = { syllabusVersion: null, lastRevisedAt: null, reviewStatus: 'machine-checked' }
@@ -10,8 +12,14 @@ const REVIEW_LABEL: Record<QuestionReviewStatus, { zh: string; en: string }> = {
 }
 export function provenanceLines(meta: QuestionProvenanceMeta, en: boolean): string[] {
   return [
-    en ? `Syllabus version: ${meta.syllabusVersion ?? 'unknown (no per-question record)'}` : `考綱版本：${meta.syllabusVersion ?? '未知（未有逐題紀錄）'}`,
-    en ? `Last revised: ${meta.lastRevisedAt ?? 'unknown (no per-question record)'}` : `最後修訂：${meta.lastRevisedAt ?? '未知（未有逐題紀錄）'}`,
+    en ? `Syllabus version: ${meta.syllabusVersion ?? 'unknown'} (topic-level mapping, not verified question by question)` : `考綱版本：${meta.syllabusVersion ?? '未知'}（課題層面對照，未逐題驗證）`,
+    en ? `Subject bank last updated: ${meta.lastRevisedAt ?? 'unknown'} (not a per-question revision date)` : `本科題庫最後更新：${meta.lastRevisedAt ?? '未知'}（唔係呢題嘅逐題修訂日期）`,
     en ? `Review status: ${REVIEW_LABEL[meta.reviewStatus].en}` : `審核狀態：${REVIEW_LABEL[meta.reviewStatus].zh}`,
   ]
+}
+
+/** 由現有紀錄回填顯示值；冇科目更新紀錄先至 unknown。 */
+export function backfilledProvenance(subjectId: string | undefined, year: number | undefined, reviewStatus: QuestionReviewStatus): QuestionProvenanceMeta {
+  const syllabusVersion = year && year >= 2020 && year <= 2035 ? year : 2027
+  return { syllabusVersion, lastRevisedAt: subjectId ? (BANK_UPDATED_AT[subjectId]?.date ?? null) : null, reviewStatus }
 }

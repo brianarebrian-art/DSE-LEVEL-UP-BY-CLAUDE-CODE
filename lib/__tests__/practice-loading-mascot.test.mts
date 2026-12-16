@@ -23,13 +23,14 @@ test('rotating step and tip copy stays out of the live region', () => {
   assert.match(gate, /<p role="status" aria-live="polite"/)
 })
 
-test('felt progress is capped at 90 and never fakes a progressbar', () => {
-  assert.match(gate, /Math\.min\(90,/)
+test('loading indicator is indeterminate and never fakes progress', () => {
+  assert.doesNotMatch(gate, /Math\.min\(90,/)
+  assert.match(gate, /loading-progress-fill h-full w-1\/3/)
   assert.doesNotMatch(gate, /role="progressbar"/)
 })
 
-test('slow loading offers a tappable retry after about 12 seconds', () => {
-  assert.match(gate, /LOADING_SLOW_MS = 12_000/)
+test('slow loading offers a tappable retry after about 10 seconds', () => {
+  assert.match(gate, /LOADING_SLOW_MS = 10_000/)
   assert.match(gate, /min-h-11 touch-manipulation/)
   assert.match(gate, /window\.location\.reload\(\)/)
 })

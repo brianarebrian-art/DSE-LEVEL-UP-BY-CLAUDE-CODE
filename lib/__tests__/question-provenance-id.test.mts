@@ -34,8 +34,8 @@ test('the question type has no per-question syllabus or revision field to show',
 test('the transparency page says both are not recorded', () => {
   const page = read('app/transparency/TransparencyClient.tsx')
   // Wording updated with the per-question label: unknown where no record exists.
-  assert.match(page, /未有逐題紀錄就顯示「未知」/)
-  assert.match(page, /where there is no per-question record it says unknown/)
+  assert.match(page, /課題層面對照、未逐題驗證，更新日期唔係逐題修訂日期/)
+  assert.match(page, /topic-level mapping, not verified question by question, and not a per-question revision date/)
 })
 
 test('AI draft and no registered-teacher review are stated, bilingually', () => {

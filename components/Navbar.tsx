@@ -11,7 +11,7 @@ import Greeting from '@/components/Greeting'
 import ThemeToggle from '@/components/ThemeToggle'
 import { showsStudentLanguageControl } from '@/lib/localePreference'
 import LanguageToggle from '@/components/LanguageToggle'
-import { A11yButton } from '@/components/A11yPanel'
+import { A11yButton } from '@/components/A11yButton'
 import { useT, useLocale } from '@/lib/i18n'
 
 // Phase 2 Task 1（Kate/Leo 2026-07-18）：light-first 清晨圖書館。純白底 + #1A1A1A 文字

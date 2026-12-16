@@ -47,8 +47,8 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
         title={cur.hint}
         aria-label={
           en
-            ? `Colour theme: ${cur.label} (${cur.hint}). Activate for ${next.label}.`
-            : `色彩主題：${cur.label}（${cur.hint}）。撳一下轉做${next.label}。`
+            ? `Current theme: ${theme}. Colour theme: ${cur.label} (${cur.hint}). Activate for ${next.label}.`
+            : `目前主題：${theme === 'light' ? '淺色' : '深色'}。色彩主題：${cur.label}（${cur.hint}）。撳一下轉做${next.label}。`
         }
         className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg text-ink-muted hover:text-accent hover:bg-line transition-colors"
       >

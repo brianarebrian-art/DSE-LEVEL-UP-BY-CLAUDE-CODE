@@ -75,8 +75,11 @@
  *
  * 2026-12-14.v2 —— 列印卷收費日期改為 2026 年 12 月 15 日開始。
  * 指紋閘要求 bump，登入學生會再見一次同意視窗。
+ *
+ * 2026-12-16.v1 —— D12：跨境處理明示（東京／海外供應商）＋家長同意
+ * 紀錄（只存聲明版本同確認時間）。屬披露範圍修訂，指紋閘要求 bump。
  */
-export const POLICY_VERSION = '2026-12-14.v2'
+export const POLICY_VERSION = '2026-12-16.v1'
 
 /** 同意狀態。`unknown` = 未問過或者查緊。 */
 export type ConsentState = 'unknown' | 'granted' | 'declined'

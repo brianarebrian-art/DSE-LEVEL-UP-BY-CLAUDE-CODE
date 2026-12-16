@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation'
 import { useLocale, useT } from '@/lib/i18n'
 import PracticeGate from './PracticeGate'
 import { parseCause } from '@/lib/causeMode'
+import { parseTimedSet } from '@/lib/timedSet'
 import { isSetTextId, parseSetTextQType, SET_TEXT_TOPIC } from '@/lib/setTexts'
 import PracticeSupport from '@/components/PracticeSupport'
 // NTM 溫柔二次確認：開咗「今晚唔溫得」入嚟會先問一次（零強制，確認即放行）
@@ -76,7 +77,8 @@ function PracticeRouter() {
     rawMode === 'weakness' ? 'weakness' : rawMode === 'long' ? 'long' : rawMode === 'cause' && cause ? 'cause' : 'normal'
   // C6「只做 1 題」：唯一支援嘅細卷尺寸。刻意唔開放任意數字 ——
   // 呢個入口存在嘅意義係「門檻低到冇得再低」，唔係一個自訂長度功能。
-  const size = params.get('size') === '1' ? 1 : undefined
+  const timedSet = mode === 'long' ? null : parseTimedSet(params.get('size'), params.get('timed'))
+  const size = timedSet ?? (params.get('size') === '1' ? 1 : undefined)
   // 指定文言篇章按篇練習：?subject=chinese&topic=reading_classical&text=<篇 id>
   // &qtype=mixed|mc|text|long。text 唔啱（唔係十二篇之一／唔係中文科）就當
   // 冇呢個參數，行返一般課題練習，唔好俾學生入到一個空池。
@@ -90,12 +92,13 @@ function PracticeRouter() {
   // Re-mount the gate (and the session beneath it) whenever subject/topic/mode changes.
   return (
     <PracticeGate
-      key={`${subjectId}|${topicFilter ?? ''}|${mode}|${cause ?? ''}|${size ?? ''}|${setText ?? ''}|${qtype ?? ''}`}
+      key={`${subjectId}|${topicFilter ?? ''}|${mode}|${cause ?? ''}|${size ?? ''}|${timedSet ? 'timed' : ''}|${setText ?? ''}|${qtype ?? ''}`}
       subjectId={subjectId}
       topicFilter={setText ? SET_TEXT_TOPIC : topicFilter}
       mode={mode}
       cause={mode === 'cause' ? cause : null}
       sessionSize={size}
+      timedSet={timedSet}
       setText={setText}
       qtype={qtype}
     />

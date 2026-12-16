@@ -5,7 +5,7 @@ import { FLAGGED, type QualityFlag } from '@/data/qualityFlags'
 import { isMachineRestored } from '@/data/questions/machine-restored-ids'
 import { useLocale } from '@/lib/i18n'
 import ReportQuestionButton from './ReportQuestionButton'
-import { provenanceLines, UNKNOWN_PROVENANCE, type QuestionProvenanceMeta } from '@/lib/questionProvenance'
+import { backfilledProvenance, provenanceLines, type QuestionProvenanceMeta } from '@/lib/questionProvenance'
 
 // 題目來源披露 —— 答完之後喺解析區底部出現。
 //
@@ -43,7 +43,7 @@ import { provenanceLines, UNKNOWN_PROVENANCE, type QuestionProvenanceMeta } from
 const ZH_FLAGS: QualityFlag[] = ['posref']
 const EN_FLAGS: QualityFlag[] = ['posref-en']
 
-export default function QuestionProvenance({ questionId, meta }: { questionId: string; meta?: QuestionProvenanceMeta }) {
+export default function QuestionProvenance({ questionId, subjectId, year, meta }: { questionId: string; subjectId?: string; year?: number; meta?: QuestionProvenanceMeta }) {
   const { locale } = useLocale()
   const en = locale === 'en'
   const pending = (FLAGGED[questionId] ?? []).filter((f) => (en ? EN_FLAGS : ZH_FLAGS).includes(f))
@@ -52,12 +52,12 @@ export default function QuestionProvenance({ questionId, meta }: { questionId: s
   return (
     <div className="mt-3 border-t border-gold/15 pt-3">
       {/* 2026-09-30（UX 循環 LOOP 12，P1-G）：顯示題號，學生向老師或我哋提問時可以直接引用。
-          課綱年份及修訂日期沒有逐題記錄，所以不顯示；/transparency#provenance 有說明。 */}
+          D6：考綱版本同本科題庫更新日期回填顯示並標明範圍；/transparency#provenance 有說明。 */}
       <p className="mb-1 text-xs text-ink-muted">
         {en ? 'Question ID ' : '題號 '}
         <span className="font-mono select-all text-ink-soft">{questionId}</span>
       </p>
-      {provenanceLines(meta ?? { ...UNKNOWN_PROVENANCE, reviewStatus: pending.length ? 'pending-fix' : machineRestored ? 'machine-recomputed' : 'machine-checked' }, en).map((line) => (
+      {provenanceLines(meta ?? backfilledProvenance(subjectId, year, pending.length ? 'pending-fix' : machineRestored ? 'machine-recomputed' : 'machine-checked'), en).map((line) => (
         <p key={line} className="mb-0.5 text-xs leading-relaxed text-ink-muted">{line}</p>
       ))}
       <p className="text-xs text-ink-muted leading-relaxed">
