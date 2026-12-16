@@ -158,6 +158,8 @@ const jsonLd = {
         { '@type': 'Offer', name: 'Core practice features', price: '0', priceCurrency: 'HKD' },
         { '@type': 'Offer', name: 'Printable practice paper (single)', price: '12', priceCurrency: 'HKD' },
         { '@type': 'Offer', name: 'Printable practice papers (pack of 10)', price: '79', priceCurrency: 'HKD' },
+        { '@type': 'Offer', name: 'Christmas 2026 printable pack of 10 (one per account)', price: '59', priceCurrency: 'HKD', priceValidUntil: '2026-12-28', availability: 'https://schema.org/InStock' },
+        { '@type': 'Offer', name: 'Printable practice paper free trial (one per account)', price: '0', priceCurrency: 'HKD' },
       ],
       audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
       description:

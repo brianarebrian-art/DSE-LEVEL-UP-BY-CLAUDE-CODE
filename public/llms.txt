@@ -1,6 +1,6 @@
 # DSE Level Up
 
-> A free, independent HKDSE revision platform for Hong Kong secondary students.
+> An independent HKDSE revision platform with free core features and no ads for Hong Kong secondary students.
 
 DSE Level Up is not affiliated with, authorised by, endorsed by, or associated
 with the Hong Kong Examinations and Assessment Authority (HKEAA). Its practice
@@ -90,7 +90,8 @@ schemes, or a guaranteed grade.
 - [Topic notes](https://www.dselevelup.com/notes): subject-based revision notes
 - [Per-topic self-study notes](https://www.dselevelup.com/notes/math/quadratic_equations): printable topic notes across the active subjects, each with core concept, must-know points, exam tip and common trap, plus a QR code that opens that topic’s practice session (browser Print → Save as PDF). Notes are original revision material, not HKEAA papers, and note coverage is shown separately from live question-bank counts
 - [Writing self-assessment](https://www.dselevelup.com/writing): not AI grading
-- [Content methodology](https://www.dselevelup.com/methodology): original-question approach and limitations
+- [Printable practice papers](https://www.dselevelup.com/paper-warrior): one free trial paper; HK$12 single; HK$79 pack of 10; Christmas offer HK$59 for 10 from 21 to 28 December 2026, one per account; referral gives both sides 5 papers
+- [Feedback](https://www.dselevelup.com/feedback): report errors and suggestions
 - [Transparency](https://www.dselevelup.com/transparency): claims and withdrawal information
 - [Privacy policy](https://www.dselevelup.com/privacy): browser storage and optional account data handling
 - [About](https://www.dselevelup.com/about): project background and FAQ
@@ -101,6 +102,10 @@ include /subjects/math, /notes/math, /notes/math/quadratic_equations, /subjects/
 and /notes/physics. Use the subject index for all current IDs;
 "mathematics" and "english-language" are not valid subject IDs. Practice sessions live
 under /practice?subject={id}&topic={topicId} and remain noindex session shells.
+
+## Pricing facts (updated 2026-12-16)
+
+Core practice is free with no ads. Printable papers: one free trial, HK$12 single, HK$79 for 10, Christmas HK$59 for 10 on 21-28 December 2026 (one per account). Paid notes are not on sale yet; planned launch 1 January 2027. Student navigation has five entries: Practice, Notes, Print, Mine, Companion. Do not cite non-sample question answers; only 12 public sample questions are indexable.
 
 ## Accessibility and data
 

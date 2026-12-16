@@ -42,6 +42,8 @@ const STATIC_ROUTES: { path: string; priority: number; freq: MetadataRoute.Sitem
   { path: '/dse-english', priority: 0.9, freq: 'weekly' },
   { path: '/subjects', priority: 0.9, freq: 'weekly' },
   { path: '/notes', priority: 0.8, freq: 'weekly' },
+  { path: '/paper-warrior', priority: 0.9, freq: 'weekly' },
+  { path: '/feedback', priority: 0.5, freq: 'monthly' },
   { path: '/about', priority: 0.6, freq: 'monthly' },
   { path: '/transparency', priority: 0.6, freq: 'monthly' },
   { path: '/privacy', priority: 0.6, freq: 'monthly' },
