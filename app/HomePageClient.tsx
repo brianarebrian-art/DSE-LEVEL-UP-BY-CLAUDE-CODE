@@ -123,19 +123,19 @@ export default function HomePage() {
   const secondaryEntries = [
     {
       href: '/notes',
-      img: '/illustrations/subjects/chinese.webp',
+      img: '/illustrations/subjects/chinese.svg',
       title: en ? 'Subject notes and concept lookup' : '學科筆記同查概念',
       body: en ? 'Read one topic at a time, or look up a concept when a question raises it. We work through it with you, step by step.' : '一次睇一個課題，或者做題時查一個概念。我哋陪你一步一步拆清楚。',
     },
     {
       href: '/paper-warrior',
-      img: '/illustrations/empty-print.webp',
+      img: '/illustrations/empty-print.svg',
       title: en ? 'Printable practice papers' : '列印練習卷',
       body: en ? 'Print one set and work through it on paper, at your own pace. Today, just this small step is enough.' : '印一份出嚟，用紙筆慢慢做。今日先做好呢一小步，已經足夠。',
     },
     {
       href: '/relax',
-      img: '/illustrations/sound-lofi.webp',
+      img: '/illustrations/sound-lofi.svg',
       title: en ? 'Breathing space' : '呼吸空間',
       body: en ? 'Breathing, sounds, grounding and the time capsule. Resting is part of learning, not falling behind.' : '呼吸、聲音、落地練習同時間囊。休息係學習嘅一部分，唔係落後。',
     },
@@ -286,7 +286,7 @@ export default function HomePage() {
                   prefetch={false}
                   className="group flex items-center gap-4 py-4 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  {/* 直接用 WebP，唔經包住 base64 WebP 嘅 SVG wrapper：審計量到
+                  {/* eager 載入修正審計量到嘅 naturalWidth 0：
                       chinese.svg／sound-lofi.svg naturalWidth 0（lazy 未載入／wrapper
                       解碼唔可靠）。三張共約 16KB、fetchPriority low，eager 載入唔搶
                       首屏，捲到落嚟已經有圖。 */}
