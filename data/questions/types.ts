@@ -2,9 +2,8 @@ export type Difficulty = 'easy' | 'medium' | 'hard'
 
 /**
  * 題目附圖（data.image，P0 圖片 2026-12-17）。MC／書寫共用，題幹之下、
- * 選項／作答框之前渲染，列印同樣印出。src 只接受站內
- * `/question-images/<slug>.<ext>`（白名單見 lib/practice/questionImage.ts），
- * 拒絕外部／偽站內路徑。alt 中英必填，但只描述圖種，唔寫答案結論。
+ * 選項／作答框之前渲染，列印同樣印出。src 只接受 Supabase Storage `question-images` bucket 嘅生成圖 WebP
+ * 公開 URL（白名單見 lib/practice/questionImage.ts），唔用 SVG。alt 中英必填，但只描述圖種，唔寫答案結論。
  * theme：'auto' 深色主題反相墨線；'light' 固定淺底黑線。
  */
 export interface QuestionImage {

@@ -9,7 +9,7 @@ import { sanitizeQuestionImage } from '@/lib/practice/questionImage'
  * 題目附圖（P0 圖片 2026-12-17）：MC／書寫練習同列印共用。
  *
  * - src 再過白名單先渲染，壞圖唔靜默消失：載入失敗顯示 alt 文字。
- * - 深淺色：原創 SVG 墨線係 currentColor，經 <img> 載入時係黑線；
+ * - 深淺色：生成圖片固定淺底（theme='light'）唔反相；
  *   theme='auto' 喺深色（cyber）主題用 CSS invert+hue-rotate 反相，
  *   黑線變白線、強調色大致保留（見 globals.css .question-media-img）。
  *   theme='light' 固定淺底，唔反相。列印永遠白底黑線、唔反相。
