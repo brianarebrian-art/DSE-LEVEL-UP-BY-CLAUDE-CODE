@@ -55,8 +55,8 @@ export default function GuardiansClient() {
           </li>
           <li>
             {en
-              ? 'Paid notes go on sale on 1 January 2027: HK$39 per subject, HK$99 for three subjects. Until then they cannot be bought.'
-              : '付費筆記 2027 年 1 月 1 日開賣：HK$39／科、HK$99 三科。開賣之前買唔到。'}
+              ? 'Paid notes go on sale on 1 January 2027: HK$39 per topic, HK$99 for three topics. Until then they cannot be bought.'
+              : '付費筆記 2027 年 1 月 1 日開賣：HK$39／課題、HK$99 三個課題。開賣之前買唔到。'}
           </li>
           <li>
             {en

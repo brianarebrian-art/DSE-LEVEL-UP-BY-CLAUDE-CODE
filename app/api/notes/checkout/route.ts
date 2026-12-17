@@ -92,16 +92,21 @@ export async function POST(request: Request): Promise<NextResponse> {
   const version = paidNotesVersion();
 
   try {
-    // Never sell a subject with no uploaded files in any included
-    // edition, and never
-    // silently charge twice for a subject the student already owns.
+    // Never sell a topic with no uploaded files in any included
+    // edition, and never silently charge twice for a topic the
+    // student already owns.
     if (!(await selectionsHaveFiles(expandGrantSelections(selections), version))) {
-      return json({ error: "subject_unavailable" }, 400);
+      return json({ error: "topic_unavailable" }, 400);
     }
-    // Entitlement is per subject: owning a subject in any edition blocks
-    // buying it again, in a single or inside a three-pack.
+    // Entitlement is per topic: owning a topic in any edition (or a
+    // legacy whole-subject row) blocks buying it again, in a single
+    // or inside a three-pack. Other topics of the subject stay buyable.
     for (const selection of selections) {
-      const owned = await getActiveEntitlement(userId, selection.subject);
+      const owned = await getActiveEntitlement(
+        userId,
+        selection.subject,
+        selection.topic,
+      );
       if (owned) return json({ error: "already_owned" }, 409);
     }
   } catch {

@@ -128,19 +128,19 @@ async function handleChargeRefunded(
       : (charge.payment_intent?.id ?? null);
   if (!paymentIntentId) return ack({ received: true, ignored: "no_payment_intent" });
 
-  // Refunds revoke per subject (see revokeByPaymentIntent): a partial
-  // refund of a three-pack revokes the refunded subjects only, the rest
+  // Refunds revoke per topic (see revokeByPaymentIntent): a partial
+  // refund of a three-pack revokes the refunded topics only, the rest
   // of the pack stays downloadable.
   const result = await revokeByPaymentIntent(
     paymentIntentId,
     charge.amount_refunded,
     charge.amount,
   );
-  if (result.status !== "order_not_found" && result.revokedSubjects.length > 0) {
-    safeLog("subjects_revoked", {
+  if (result.status !== "order_not_found" && result.revokedTopics.length > 0) {
+    safeLog("topics_revoked", {
       eventId: event.id,
       chargeId: charge.id,
-      subjects: result.revokedSubjects.join(","),
+      topics: result.revokedTopics.join(","),
     });
   }
   if (result.status !== "order_not_found") {

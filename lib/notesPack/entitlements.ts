@@ -3,7 +3,13 @@ import "server-only";
 import Stripe from "stripe";
 
 import { getServiceSupabase } from "../../utils/supabase/server";
-import type { CheckoutValidation, NotesSelection } from "./catalog";
+import {
+  entitlementCoversTopic,
+  refundRevocationTarget,
+  topicKey,
+  type CheckoutValidation,
+  type NotesSelection,
+} from "./catalog";
 import { paidNotesBucket } from "./flags";
 import { notesSubject } from "./subjects";
 
@@ -49,32 +55,35 @@ export function getNotesStripe(): NotesStripeConfig {
 export interface NotesEntitlement {
   id: string;
   subject: string;
+  /** Topic slug; null only on legacy whole-subject rows. */
+  topic: string | null;
   language: string;
   version: string;
   expires_at: string;
   download_count: number;
 }
 
-// Entitlement is counted per subject: one row covers every edition of
-// that subject (both languages for bilingual subjects, the answering
+// Entitlement is counted per topic: one row covers every edition of
+// that topic (both languages for bilingual subjects, the answering
 // language for single-language subjects). The language column records
-// "both" or the single edition for display; access checks use subject.
+// "both" or the single edition for display; access checks use
+// subject+topic. A legacy topic=null row covers the whole subject.
 export async function getActiveEntitlement(
   userId: string,
   subject: string,
+  topic: string,
 ): Promise<NotesEntitlement | null> {
   const { data, error } = await service()
     .from("notes_entitlements")
-    .select("id, subject, language, version, expires_at, download_count")
+    .select("id, subject, topic, language, version, expires_at, download_count")
     .eq("user_id", userId)
     .eq("subject", subject)
     .is("revoked_at", null)
     .gt("expires_at", new Date().toISOString())
-    .order("expires_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+    .order("expires_at", { ascending: false });
   if (error) throw new Error("entitlement_lookup_failed");
-  return (data as NotesEntitlement | null) ?? null;
+  const rows = (data ?? []) as NotesEntitlement[];
+  return rows.find((row) => entitlementCoversTopic(row, subject, topic)) ?? null;
 }
 
 export async function listActiveEntitlements(
@@ -82,16 +91,17 @@ export async function listActiveEntitlements(
 ): Promise<NotesEntitlement[]> {
   const { data, error } = await service()
     .from("notes_entitlements")
-    .select("id, subject, language, version, expires_at, download_count")
+    .select("id, subject, topic, language, version, expires_at, download_count")
     .eq("user_id", userId)
     .is("revoked_at", null)
     .gt("expires_at", new Date().toISOString())
-    .order("subject", { ascending: true });
+    .order("subject", { ascending: true })
+    .order("topic", { ascending: true });
   if (error) throw new Error("entitlement_lookup_failed");
   return (data ?? []) as NotesEntitlement[];
 }
 
-// A subject/language is sellable only when at least one non-preview file
+// A topic/language is sellable only when at least one non-preview file
 // of the current version is registered. This stops checkout selling a
 // language edition that was never uploaded (single-language subjects).
 export async function selectionsHaveFiles(
@@ -103,6 +113,7 @@ export async function selectionsHaveFiles(
       .from("notes_files")
       .select("id", { count: "exact", head: true })
       .eq("subject", selection.subject)
+      .eq("topic", selection.topic)
       .eq("language", selection.language)
       .eq("version", version)
       .eq("is_preview", false);
@@ -120,6 +131,66 @@ export interface NotesFileMeta {
   version: string;
 }
 
+export interface SellableTopic {
+  subject: string;
+  topic: string;
+  languages: string[];
+  /** Present only when notes_files.page_count is registered. */
+  pageCount: number | null;
+}
+
+// Topics actually on sale for the launched subjects: a topic is listed
+// only when every edition its subject includes has a registered file,
+// so the sales page never offers a topic checkout would refuse.
+// page_count is optional in the schema; before that migration lands the
+// first query errors and we retry without it (page count just hidden).
+export async function listSellableTopics(
+  subjects: readonly string[],
+  version: string,
+): Promise<SellableTopic[]> {
+  if (subjects.length === 0) return [];
+  const query = (columns: string) =>
+    service()
+      .from("notes_files")
+      .select(columns)
+      .in("subject", [...subjects])
+      .eq("version", version)
+      .eq("is_preview", false)
+      .order("subject", { ascending: true })
+      .order("topic", { ascending: true });
+  let { data, error } = await query("subject, topic, language, page_count");
+  if (error) {
+    ({ data, error } = await query("subject, topic, language"));
+  }
+  if (error) throw new Error("notes_files_lookup_failed");
+  const byTopic = new Map<string, SellableTopic>();
+  for (const row of (data ?? []) as {
+    subject: string;
+    topic: string;
+    language: string;
+    page_count?: number | null;
+  }[]) {
+    const key = topicKey(row.subject, row.topic);
+    const entry = byTopic.get(key) ?? {
+      subject: row.subject,
+      topic: row.topic,
+      languages: [],
+      pageCount: null,
+    };
+    if (!entry.languages.includes(row.language)) {
+      entry.languages.push(row.language);
+    }
+    if (typeof row.page_count === "number" && row.page_count > 0) {
+      entry.pageCount = Math.max(entry.pageCount ?? 0, row.page_count);
+    }
+    byTopic.set(key, entry);
+  }
+  return [...byTopic.values()].filter((entry) => {
+    const required = notesSubject(entry.subject)?.languages ?? [];
+    return required.every((language) => entry.languages.includes(language));
+  });
+}
+
 // File metadata a buyer may see. object_key is deliberately excluded.
 export async function listEntitledFiles(
   entitlements: readonly NotesEntitlement[],
@@ -129,14 +200,21 @@ export async function listEntitledFiles(
     const languages = notesSubject(entitlement.subject)?.languages ?? [
       entitlement.language,
     ];
-    const { data, error } = await service()
+    let query = service()
       .from("notes_files")
       .select("note_id, subject, topic, language, version")
       .eq("subject", entitlement.subject)
       .in("language", [...languages])
       .eq("version", entitlement.version)
-      .eq("is_preview", false)
-      .order("note_id", { ascending: true });
+      .eq("is_preview", false);
+    // Per-topic entitlement lists only that topic's files; a legacy
+    // topic=null row still lists the whole subject.
+    if (entitlement.topic !== null) {
+      query = query.eq("topic", entitlement.topic);
+    }
+    const { data, error } = await query.order("note_id", {
+      ascending: true,
+    });
     if (error) throw new Error("notes_files_lookup_failed");
     files.push(...((data ?? []) as NotesFileMeta[]));
   }
@@ -249,7 +327,8 @@ export async function grantFromCheckout(input: GrantInput): Promise<GrantResult>
     user_id: validation.userId,
     order_id: order.id,
     subject: selection.subject,
-    // One entitlement per subject; "both" marks a bilingual subject whose
+    topic: selection.topic,
+    // One entitlement per topic; "both" marks a bilingual subject whose
     // Chinese and English editions are both included.
     language:
       (notesSubject(selection.subject)?.languages.length ?? 1) > 1
@@ -261,7 +340,7 @@ export async function grantFromCheckout(input: GrantInput): Promise<GrantResult>
   const { error: entitlementError } = await db
     .from("notes_entitlements")
     .upsert(rows, {
-      onConflict: "order_id,subject",
+      onConflict: "order_id,subject,topic",
       ignoreDuplicates: true,
     });
   if (entitlementError) throw new Error("entitlement_insert_failed");
@@ -271,16 +350,16 @@ export async function grantFromCheckout(input: GrantInput): Promise<GrantResult>
 export type RevokeResult =
   | {
       status: "revoked" | "partially_revoked" | "already_refunded";
-      revokedSubjects: string[];
+      revokedTopics: string[];
     }
   | { status: "order_not_found" };
 
-// Refunds revoke per subject. A full refund revokes every subject in the
-// order. A partial refund revokes one subject per per-subject share
+// Refunds revoke per topic. A full refund revokes every topic in the
+// order. A partial refund revokes one topic per per-topic share
 // refunded (HK$39 of a single, HK$33 of a three-pack), counted
 // cumulatively because charge.amount_refunded is cumulative: redelivery
 // or a second partial refund converges instead of double-revoking.
-// Subjects are revoked in subject-id order so the outcome is
+// Topics are revoked in subject/topic order so the outcome is
 // deterministic; a refund amount that is not a whole number of shares
 // revokes the whole shares only and leaves the remainder for manual
 // handling (logged by the webhook).
@@ -301,28 +380,31 @@ export async function revokeByPaymentIntent(
   if (error) throw new Error("order_lookup_failed");
   if (!order) return { status: "order_not_found" };
   if (order.status === "refunded") {
-    return { status: "already_refunded", revokedSubjects: [] };
+    return { status: "already_refunded", revokedTopics: [] };
   }
 
   const { data: rows, error: rowsError } = await db
     .from("notes_entitlements")
-    .select("id, subject, revoked_at")
+    .select("id, subject, topic, revoked_at")
     .eq("order_id", order.id)
-    .order("subject", { ascending: true });
+    .order("subject", { ascending: true })
+    .order("topic", { ascending: true });
   if (rowsError) throw new Error("entitlement_lookup_failed");
   const entitlements = (rows ?? []) as {
     id: string;
     subject: string;
+    topic: string | null;
     revoked_at: string | null;
   }[];
-  const subjectCount = entitlements.length;
-  if (subjectCount === 0) throw new Error("entitlement_lookup_failed");
+  const topicCount = entitlements.length;
+  if (topicCount === 0) throw new Error("entitlement_lookup_failed");
 
-  const perSubjectCents = Math.round(order.amount_cents / subjectCount);
-  const fullRefund = refundedCents >= chargeCents;
-  const targetRevoked = fullRefund
-    ? subjectCount
-    : Math.min(subjectCount, Math.floor(refundedCents / perSubjectCents));
+  const targetRevoked = refundRevocationTarget(
+    refundedCents,
+    chargeCents,
+    order.amount_cents,
+    topicCount,
+  );
   const alreadyRevoked = entitlements.filter((e) => e.revoked_at).length;
   const toRevoke = entitlements
     .filter((e) => !e.revoked_at)
@@ -343,7 +425,7 @@ export async function revokeByPaymentIntent(
 
   const totalRevoked = alreadyRevoked + toRevoke.length;
   const nextStatus =
-    totalRevoked >= subjectCount ? "refunded" : "partially_refunded";
+    totalRevoked >= topicCount ? "refunded" : "partially_refunded";
   const { error: orderError } = await db
     .from("notes_orders")
     .update({ status: nextStatus, updated_at: now })
@@ -352,6 +434,8 @@ export async function revokeByPaymentIntent(
 
   return {
     status: nextStatus === "refunded" ? "revoked" : "partially_revoked",
-    revokedSubjects: toRevoke.map((e) => e.subject),
+    revokedTopics: toRevoke.map((e) =>
+      e.topic ? topicKey(e.subject, e.topic) : e.subject,
+    ),
   };
 }

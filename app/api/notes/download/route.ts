@@ -50,7 +50,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     if (!noteId) {
       const entitlements = await listActiveEntitlements(userId);
       const files = await listEntitledFiles(entitlements);
-      // Entitlement summary for the "my notes" page: one row per subject,
+      // Entitlement summary for the "my notes" page: one row per topic,
       // with the editions it includes and the re-download expiry.
       // No order ids, no object keys.
       return json(
@@ -58,6 +58,7 @@ export async function GET(request: Request): Promise<NextResponse> {
           files,
           entitlements: entitlements.map((e) => ({
             subject: e.subject,
+            topic: e.topic,
             languages: notesSubject(e.subject)?.languages ?? [e.language],
             version: e.version,
             expires_at: e.expires_at,
@@ -73,11 +74,15 @@ export async function GET(request: Request): Promise<NextResponse> {
     const file = await findFileByNoteId(noteId);
     if (!file) return json({ error: "not_found" }, 404);
 
-    // Entitlement is per subject and checked against the file's own
-    // subject, so owning one subject never unlocks another, and a
+    // Entitlement is per topic and checked against the file's own
+    // subject+topic, so owning one topic never unlocks another, and a
     // refund (revoked_at) or expiry blocks the next download at once.
-    // The file's edition must be one the subject pack includes.
-    const entitlement = await getActiveEntitlement(userId, file.subject);
+    // The file's edition must be one the topic pack includes.
+    const entitlement = await getActiveEntitlement(
+      userId,
+      file.subject,
+      file.topic,
+    );
     const editions = notesSubject(file.subject)?.languages ?? [];
     if (
       !entitlement ||

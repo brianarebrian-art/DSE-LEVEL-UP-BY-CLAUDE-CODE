@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getAuthUser } from "../../lib/auth/server";
-import { isUuid } from "../../lib/notesPack/catalog";
-import { listActiveEntitlements } from "../../lib/notesPack/entitlements";
+import { isUuid, topicKey } from "../../lib/notesPack/catalog";
+import {
+  listActiveEntitlements,
+  listSellableTopics,
+} from "../../lib/notesPack/entitlements";
 import { getServerLocale } from "../../lib/serverLocale";
 import {
   paidNotesEnabled,
   paidNotesIndexable,
   paidNotesSubjects,
+  paidNotesVersion,
 } from "../../lib/notesPack/flags";
 import { notesSubject } from "../../lib/notesPack/subjects";
 import { paidNotesAccessAllowed } from "../../lib/notesPack/testerGate";
@@ -34,8 +38,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ? "Notes Print Pack | DSE Level Up"
       : "筆記整理列印包 | DSE Level Up",
     description: en
-      ? "Online notes stay free. The paid pack organises them into printable files by topic: HK$39 for 1 subject, HK$99 for 3 subjects."
-      : "線上筆記繼續免費。付費列印包將筆記按課題整理成可列印檔案：單科 HK$39、三科 HK$99。",
+      ? "Online notes stay free. The paid pack organises them into printable files by topic: HK$39 for 1 topic, HK$99 for 3 topics."
+      : "線上筆記繼續免費。付費列印包將筆記按課題整理成可列印檔案：1 個課題 HK$39、3 個課題 HK$99。",
     robots: indexable
       ? { index: true, follow: true }
       : { index: false, follow: false },
@@ -57,9 +61,17 @@ export default async function NotesPackPage({
     (id) => notesSubject(id) !== null,
   );
 
-  // Subjects this account already owns cannot be chosen or bought again.
-  // The checkout API re-checks (409) in case this page is stale.
-  let ownedSubjects: string[] = [];
+  // Sellable topics come from notes_files, so only topics with every
+  // included edition uploaded are offered.
+  const topics = await listSellableTopics(
+    launchedSubjects,
+    paidNotesVersion(),
+  ).catch(() => []);
+
+  // Topics this account already owns cannot be chosen or bought again.
+  // A legacy topic=null row owns every topic of its subject. The
+  // checkout API re-checks (409) in case this page is stale.
+  let ownedTopics: string[] = [];
   const auth = (await getAuthUser().catch(() => null)) as
     | { id?: unknown; user?: { id?: unknown } }
     | null;
@@ -68,13 +80,22 @@ export default async function NotesPackPage({
     const entitlements = await listActiveEntitlements(user.id).catch(
       () => [],
     );
-    ownedSubjects = entitlements.map((e) => e.subject);
+    ownedTopics = topics
+      .filter((t) =>
+        entitlements.some(
+          (e) =>
+            e.subject === t.subject &&
+            (e.topic === null || e.topic === t.topic),
+        ),
+      )
+      .map((t) => topicKey(t.subject, t.topic));
   }
 
   return (
     <NotesPackClient
       launchedSubjects={launchedSubjects}
-      ownedSubjects={ownedSubjects}
+      topics={topics}
+      ownedTopics={ownedTopics}
       checkoutStatus={checkout ?? null}
     />
   );

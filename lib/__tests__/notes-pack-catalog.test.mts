@@ -1,12 +1,18 @@
-// Paid notes catalogue rules (stage D, 2026-12-16):
-// HK$39 single / HK$99 three different subjects, single-language
-// subjects only sell their answering-language edition, bilingual
-// subjects include both editions, webhook validation re-checks amount.
+// Paid notes catalogue rules (topic pricing, 2026-12-17):
+// HK$39 for 1 topic / HK$99 for 3 topics (topics may mix subjects or
+// share one), single-language subjects only sell their
+// answering-language edition, bilingual subjects include both
+// editions, webhook validation re-checks amount, refunds revoke per
+// topic, entitlement covers only the bought topic.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
+  decodeSelections,
+  encodeSelections,
+  entitlementCoversTopic,
   expandGrantSelections,
+  refundRevocationTarget,
   validateNotesCheckout,
   validateSelection,
 } from '../notesPack/catalog.ts'
@@ -19,53 +25,95 @@ test('catalogue has 25 subjects with unique ids', () => {
   assert.equal(new Set(ALL).size, 25)
 })
 
-test('single pack HK$39 accepts one launched subject', () => {
+test('single pack HK$39 accepts one topic', () => {
   const result = validateSelection(
-    { pack: 'single', selections: [{ subject: 'biology', language: 'zh' }] },
-    ALL,
-  )
-  assert.equal(result.ok, true)
-  if (result.ok) assert.equal(result.product.amountCents, 3900)
-})
-
-test('three pack HK$99 requires three different subjects', () => {
-  const ok = validateSelection(
     {
-      pack: 'three',
+      pack: 'single',
       selections: [
-        { subject: 'biology', language: 'zh' },
-        { subject: 'chemistry', language: 'en' },
-        { subject: 'physics', language: 'zh' },
+        { subject: 'math', topic: 'quadratic_equations', language: 'zh' },
       ],
     },
     ALL,
   )
-  assert.equal(ok.ok, true)
-  if (ok.ok) assert.equal(ok.product.amountCents, 9900)
+  assert.equal(result.ok, true)
+  if (result.ok) {
+    assert.equal(result.product.amountCents, 3900)
+    assert.equal(result.product.topicCount, 1)
+  }
+})
 
+test('three pack HK$99 accepts three topics, same subject allowed', () => {
+  const mixed = validateSelection(
+    {
+      pack: 'three',
+      selections: [
+        { subject: 'biology', topic: 'cells_and_molecules_of_life', language: 'zh' },
+        { subject: 'chemistry', topic: 'acids_and_bases', language: 'en' },
+        { subject: 'physics', topic: 'force_and_motion', language: 'zh' },
+      ],
+    },
+    ALL,
+  )
+  assert.equal(mixed.ok, true)
+  if (mixed.ok) assert.equal(mixed.product.amountCents, 9900)
+
+  const sameSubject = validateSelection(
+    {
+      pack: 'three',
+      selections: [
+        { subject: 'math', topic: 'quadratic_equations', language: 'zh' },
+        { subject: 'math', topic: 'probability', language: 'zh' },
+        { subject: 'math', topic: 'functions', language: 'en' },
+      ],
+    },
+    ALL,
+  )
+  assert.equal(sameSubject.ok, true)
+})
+
+test('duplicate topic is refused, even across languages', () => {
   const duplicate = validateSelection(
     {
       pack: 'three',
       selections: [
-        { subject: 'biology', language: 'zh' },
-        { subject: 'biology', language: 'en' },
-        { subject: 'physics', language: 'zh' },
+        { subject: 'math', topic: 'probability', language: 'zh' },
+        { subject: 'math', topic: 'probability', language: 'en' },
+        { subject: 'physics', topic: 'force_and_motion', language: 'zh' },
       ],
     },
     ALL,
   )
-  assert.deepEqual(duplicate, { ok: false, error: 'duplicate_subject' })
+  assert.deepEqual(duplicate, { ok: false, error: 'duplicate_topic' })
 
   const tooFew = validateSelection(
-    { pack: 'three', selections: [{ subject: 'biology', language: 'zh' }] },
+    {
+      pack: 'three',
+      selections: [
+        { subject: 'math', topic: 'probability', language: 'zh' },
+      ],
+    },
     ALL,
   )
   assert.deepEqual(tooFew, { ok: false, error: 'invalid_selection_count' })
+
+  const badTopic = validateSelection(
+    {
+      pack: 'single',
+      selections: [{ subject: 'math', topic: '../etc', language: 'zh' }],
+    },
+    ALL,
+  )
+  assert.deepEqual(badTopic, { ok: false, error: 'invalid_topic' })
 })
 
 test('nothing is on sale with an empty whitelist', () => {
   const result = validateSelection(
-    { pack: 'single', selections: [{ subject: 'biology', language: 'zh' }] },
+    {
+      pack: 'single',
+      selections: [
+        { subject: 'biology', topic: 'genetics_and_evolution', language: 'zh' },
+      ],
+    },
     [],
   )
   assert.deepEqual(result, { ok: false, error: 'subject_not_on_sale' })
@@ -73,31 +121,50 @@ test('nothing is on sale with an empty whitelist', () => {
 
 test('single-language subjects only sell their answering-language edition', () => {
   const wrong = validateSelection(
-    { pack: 'single', selections: [{ subject: 'chinese', language: 'en' }] },
+    {
+      pack: 'single',
+      selections: [{ subject: 'chinese', topic: 'reading', language: 'en' }],
+    },
     ALL,
   )
   assert.deepEqual(wrong, { ok: false, error: 'language_not_available' })
   const right = validateSelection(
     {
       pack: 'single',
-      selections: [{ subject: 'english-literature', language: 'en' }],
+      selections: [
+        { subject: 'english-literature', topic: 'poetry', language: 'en' },
+      ],
     },
     ALL,
   )
   assert.equal(right.ok, true)
 })
 
-test('bilingual subjects expand to both editions, single-language to one', () => {
+test('bilingual topics expand to both editions, single-language to one', () => {
   assert.deepEqual(
     expandGrantSelections([
-      { subject: 'biology', language: 'en' },
-      { subject: 'chinese-history', language: 'zh' },
+      { subject: 'biology', topic: 'genetics_and_evolution', language: 'en' },
+      { subject: 'chinese-history', topic: 'qinhan', language: 'zh' },
     ]),
     [
-      { subject: 'biology', language: 'zh' },
-      { subject: 'biology', language: 'en' },
-      { subject: 'chinese-history', language: 'zh' },
+      { subject: 'biology', topic: 'genetics_and_evolution', language: 'zh' },
+      { subject: 'biology', topic: 'genetics_and_evolution', language: 'en' },
+      { subject: 'chinese-history', topic: 'qinhan', language: 'zh' },
     ],
+  )
+})
+
+test('selections metadata round-trips subject, topic and language', () => {
+  const selections = [
+    { subject: 'math', topic: 'quadratic_equations', language: 'zh' as const },
+    { subject: 'biology', topic: 'genetics_and_evolution', language: 'en' as const },
+  ]
+  assert.deepEqual(decodeSelections(encodeSelections(selections)), selections)
+  // Old per-subject encoding no longer decodes.
+  assert.equal(decodeSelections('math:zh'), null)
+  assert.equal(
+    decodeSelections('math:probability:zh,math:probability:en'),
+    null,
   )
 })
 
@@ -113,11 +180,14 @@ test('webhook validation re-checks kind, amount and user binding', () => {
       kind: 'notes_pack',
       pack: 'three',
       user_id: userId,
-      selections: 'biology:zh,chemistry:en,physics:zh',
+      selections:
+        'math:quadratic_equations:zh,math:probability:zh,biology:genetics_and_evolution:en',
       version: '2026-12-14',
     },
   }
-  assert.equal(validateNotesCheckout(session).ok, true)
+  const ok = validateNotesCheckout(session)
+  assert.equal(ok.ok, true)
+  if (ok.ok) assert.equal(ok.selections.length, 3)
   assert.equal(
     validateNotesCheckout({ ...session, amount_total: 3900 }).ok,
     false,
@@ -129,4 +199,34 @@ test('webhook validation re-checks kind, amount and user binding', () => {
     }).ok,
     false,
   )
+})
+
+test('entitlement covers only the bought topic', () => {
+  const bought = { subject: 'math', topic: 'probability' }
+  assert.equal(entitlementCoversTopic(bought, 'math', 'probability'), true)
+  assert.equal(
+    entitlementCoversTopic(bought, 'math', 'quadratic_equations'),
+    false,
+  )
+  assert.equal(entitlementCoversTopic(bought, 'biology', 'probability'), false)
+  // Legacy whole-subject row still covers every topic of that subject.
+  const legacy = { subject: 'math', topic: null }
+  assert.equal(
+    entitlementCoversTopic(legacy, 'math', 'quadratic_equations'),
+    true,
+  )
+  assert.equal(entitlementCoversTopic(legacy, 'biology', 'cells'), false)
+})
+
+test('refunds revoke per topic share', () => {
+  // Single topic HK$39: full refund revokes it, partial share does not.
+  assert.equal(refundRevocationTarget(3900, 3900, 3900, 1), 1)
+  assert.equal(refundRevocationTarget(1000, 3900, 3900, 1), 0)
+  // Three topics HK$99: HK$33 revokes one, HK$66 two, full all three.
+  assert.equal(refundRevocationTarget(3300, 9900, 9900, 3), 1)
+  assert.equal(refundRevocationTarget(6600, 9900, 9900, 3), 2)
+  assert.equal(refundRevocationTarget(9900, 9900, 9900, 3), 3)
+  // Non-share remainder revokes whole shares only.
+  assert.equal(refundRevocationTarget(4000, 9900, 9900, 3), 1)
+  assert.equal(refundRevocationTarget(0, 9900, 9900, 3), 0)
 })

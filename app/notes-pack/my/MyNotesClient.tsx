@@ -1,6 +1,6 @@
 "use client";
 
-// "My notes": lists the buyer's entitled subjects and topic files.
+// "My notes": lists the buyer's entitled topics and their files.
 // Downloads are streamed by the server with a buyer watermark applied
 // at download time; object keys never reach this page, and the server
 // checks entitlement again on every download request.
@@ -13,9 +13,11 @@ import { CardGridSkeleton } from "../../../components/Skeleton";
 import { useAuthSession } from "../../../lib/auth/session";
 import { useLocale } from "../../../lib/i18n";
 import { notesSubjectName } from "../../../lib/notesPack/subjects";
+import { notesTopicName } from "../NotesPackClient";
 
 interface EntitlementSummary {
   subject: string;
+  topic: string | null;
   languages: string[];
   version: string;
   expires_at: string;
@@ -135,8 +137,8 @@ export default function MyNotesClient({
         {checkoutStatus === "success" ? (
           <p role="status" className="mt-4 rounded-lg border border-gold bg-surface-sunken px-3 py-2 text-sm text-ink">
             {en
-              ? "Payment received. If your subjects do not appear yet, wait a moment and refresh: access is granted by the payment confirmation, not by this page."
-              : "已收到付款。如果科目未出現，請等一陣再重新整理：開通由付款確認處理，唔係由呢頁開通。"}
+              ? "Payment received. If your topics do not appear yet, wait a moment and refresh: access is granted by the payment confirmation, not by this page."
+              : "已收到付款。如果課題未出現，請等一陣再重新整理：開通由付款確認處理，唔係由呢頁開通。"}
           </p>
         ) : null}
 
@@ -195,21 +197,27 @@ export default function MyNotesClient({
               const files = state.files.filter(
                 (f) =>
                   f.subject === entitlement.subject &&
+                  (entitlement.topic === null ||
+                    f.topic === entitlement.topic) &&
                   entitlement.languages.includes(f.language) &&
                   f.version === entitlement.version,
               );
+              const heading =
+                entitlement.topic === null
+                  ? notesSubjectName(entitlement.subject, en ? "en" : "zh")
+                  : `${notesSubjectName(entitlement.subject, en ? "en" : "zh")} · ${notesTopicName(entitlement.subject, entitlement.topic, en)}`;
               const expiry = new Date(entitlement.expires_at).toLocaleDateString(
                 en ? "en-HK" : "zh-HK",
                 { year: "numeric", month: "long", day: "numeric" },
               );
               return (
                 <section
-                  key={`${entitlement.subject}-${entitlement.version}`}
-                  aria-label={notesSubjectName(entitlement.subject, en ? "en" : "zh")}
+                  key={`${entitlement.subject}-${entitlement.topic ?? "all"}-${entitlement.version}`}
+                  aria-label={heading}
                   className="mt-8"
                 >
                   <h2 className="text-base font-bold text-ink">
-                    {notesSubjectName(entitlement.subject, en ? "en" : "zh")}
+                    {heading}
                     <span className="ml-2 text-sm font-normal text-ink-muted">
                       {entitlement.languages.length > 1
                         ? en
@@ -232,8 +240,8 @@ export default function MyNotesClient({
                   {files.length === 0 ? (
                     <p className="mt-3 text-sm text-ink-muted">
                       {en
-                        ? "Files for this subject are being prepared. They will appear here."
-                        : "呢科檔案準備中，齊咗會出現喺呢度。"}
+                        ? "Files for this topic are being prepared. They will appear here."
+                        : "呢個課題檔案準備中，齊咗會出現喺呢度。"}
                     </p>
                   ) : (
                     <ul className="mt-3 space-y-2">
@@ -243,7 +251,7 @@ export default function MyNotesClient({
                           className="flex min-h-11 flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface-raised px-3 py-2"
                         >
                           <span className="text-sm text-ink">
-                            {file.topic}
+                            {notesTopicName(file.subject, file.topic, en)}
                             <span className="ml-2 text-[11px] text-ink-muted">
                               {file.language === "en"
                                 ? en

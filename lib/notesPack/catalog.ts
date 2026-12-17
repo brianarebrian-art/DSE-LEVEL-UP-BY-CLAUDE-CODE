@@ -1,6 +1,8 @@
 // Paid notes pack catalogue: pure logic only, no env, no I/O.
 // Mirrors lib/paper/printAccess.ts: the server decides price and shape,
-// the client only names a pack and subjects. Amounts are never trusted
+// the client only names a pack and topics. Amounts are never trusted
+// Pricing (2026-12-17): HK$39 for 1 topic, HK$99 for 3 topics.
+// Topics may come from one subject or mix subjects.
 // from the client.
 
 import { notesSubject } from "./subjects";
@@ -10,12 +12,18 @@ export type NotesLanguage = "zh" | "en";
 
 export interface NotesSelection {
   subject: string;
+  topic: string;
   language: NotesLanguage;
+}
+
+/** Stable key for one sellable topic, e.g. "math/quadratic_equations". */
+export function topicKey(subject: string, topic: string): string {
+  return `${subject}/${topic}`;
 }
 
 export interface NotesProduct {
   code: NotesPackCode;
-  subjectCount: number;
+  topicCount: number;
   amountCents: number;
   currency: "hkd";
   priceEnv: string;
@@ -26,27 +34,33 @@ export interface NotesProduct {
 export const NOTES_PRODUCTS: Record<NotesPackCode, NotesProduct> = {
   single: {
     code: "single",
-    subjectCount: 1,
+    topicCount: 1,
     amountCents: 3900,
     currency: "hkd",
     priceEnv: "STRIPE_NOTES_PRICE_SINGLE",
-    nameZh: "DSE Level Up 筆記整理列印包（單科）",
-    nameEn: "DSE Level Up Notes Print Pack (1 subject)",
+    nameZh: "DSE Level Up 筆記整理列印包（1 個課題）",
+    nameEn: "DSE Level Up Notes Print Pack (1 topic)",
   },
   three: {
     code: "three",
-    subjectCount: 3,
+    topicCount: 3,
     amountCents: 9900,
     currency: "hkd",
     priceEnv: "STRIPE_NOTES_PRICE_THREE",
-    nameZh: "DSE Level Up 筆記整理列印包（三科）",
-    nameEn: "DSE Level Up Notes Print Pack (3 subjects)",
+    nameZh: "DSE Level Up 筆記整理列印包（3 個課題）",
+    nameEn: "DSE Level Up Notes Print Pack (3 topics)",
   },
 };
 
 // Subject ids are lowercase slugs (e.g. "biology", "chinese-history").
 // The slug shape also keeps Stripe metadata encoding unambiguous.
 const SUBJECT_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+// Topic ids match notes_files.topic slugs (e.g. "quadratic_equations").
+const TOPIC_RE = /^[a-z0-9][a-z0-9_-]{0,79}$/;
+
+export function isTopicSlug(value: unknown): value is string {
+  return typeof value === "string" && TOPIC_RE.test(value);
+}
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -75,7 +89,7 @@ export function validateSelection(
   }
   const product = NOTES_PRODUCTS[pack];
   const raw = body.selections;
-  if (!Array.isArray(raw) || raw.length !== product.subjectCount) {
+  if (!Array.isArray(raw) || raw.length !== product.topicCount) {
     return { ok: false, error: "invalid_selection_count" };
   }
   const allowed = new Set(allowedSubjects);
@@ -85,9 +99,12 @@ export function validateSelection(
     if (!item || typeof item !== "object") {
       return { ok: false, error: "invalid_selection" };
     }
-    const { subject, language } = item as Record<string, unknown>;
+    const { subject, topic, language } = item as Record<string, unknown>;
     if (typeof subject !== "string" || !SUBJECT_RE.test(subject)) {
       return { ok: false, error: "invalid_subject" };
+    }
+    if (!isTopicSlug(topic)) {
+      return { ok: false, error: "invalid_topic" };
     }
     if (language !== "zh" && language !== "en") {
       return { ok: false, error: "invalid_language" };
@@ -105,20 +122,23 @@ export function validateSelection(
     if (!meta.languages.includes(language)) {
       return { ok: false, error: "language_not_available" };
     }
-    if (seen.has(subject)) {
-      return { ok: false, error: "duplicate_subject" };
+    const key = topicKey(subject, topic);
+    if (seen.has(key)) {
+      return { ok: false, error: "duplicate_topic" };
     }
-    seen.add(subject);
-    selections.push({ subject, language });
+    seen.add(key);
+    selections.push({ subject, topic, language });
   }
   return { ok: true, product, selections };
 }
 
 // Stripe metadata is flat strings (max 500 chars per value). Selections
-// encode as "biology:zh,chemistry:en"; subject slugs contain no ":" or
-// "," so decoding is exact.
+// encode as "biology:cells:zh,math:probability:en"; slugs contain no
+// ":" or "," so decoding is exact.
 export function encodeSelections(selections: readonly NotesSelection[]): string {
-  return selections.map((s) => `${s.subject}:${s.language}`).join(",");
+  return selections
+    .map((s) => `${s.subject}:${s.topic}:${s.language}`)
+    .join(",");
 }
 
 export function decodeSelections(value: unknown): NotesSelection[] | null {
@@ -128,18 +148,19 @@ export function decodeSelections(value: unknown): NotesSelection[] | null {
   const selections: NotesSelection[] = [];
   const seen = new Set<string>();
   for (const part of value.split(",")) {
-    const [subject, language, extra] = part.split(":");
+    const [subject, topic, language, extra] = part.split(":");
     if (
       extra !== undefined ||
       !subject ||
       !SUBJECT_RE.test(subject) ||
+      !isTopicSlug(topic) ||
       (language !== "zh" && language !== "en") ||
-      seen.has(subject)
+      seen.has(topicKey(subject, topic))
     ) {
       return null;
     }
-    seen.add(subject);
-    selections.push({ subject, language });
+    seen.add(topicKey(subject, topic));
+    selections.push({ subject, topic, language });
   }
   return selections;
 }
@@ -198,7 +219,7 @@ export function validateNotesCheckout(
     return { ok: false, error: "user_mismatch" };
   }
   const selections = decodeSelections(metadata.selections);
-  if (!selections || selections.length !== product.subjectCount) {
+  if (!selections || selections.length !== product.topicCount) {
     return { ok: false, error: "invalid_selections" };
   }
   const version = metadata.version;
@@ -221,8 +242,45 @@ export function expandGrantSelections(
     const meta = notesSubject(selection.subject);
     const languages = meta ? meta.languages : [selection.language];
     for (const language of languages) {
-      expanded.push({ subject: selection.subject, language });
+      expanded.push({
+        subject: selection.subject,
+        topic: selection.topic,
+        language,
+      });
     }
   }
   return expanded;
+}
+
+// One entitlement row covers one topic (both editions for bilingual
+// subjects). A legacy row with topic=null covered a whole subject under
+// the old per-subject pricing; it still covers every topic of that
+// subject so an old purchase is never narrowed by this change.
+export function entitlementCoversTopic(
+  entitlement: { subject: string; topic: string | null },
+  subject: string,
+  topic: string,
+): boolean {
+  return (
+    entitlement.subject === subject &&
+    (entitlement.topic === null || entitlement.topic === topic)
+  );
+}
+
+// How many topics of an order a cumulative refund should have revoked.
+// Full refund revokes all; a partial refund revokes one topic per
+// per-topic share refunded (HK$39 of a single, HK$33 of a three-pack).
+// A remainder that is not a whole share revokes nothing extra and is
+// left for manual handling.
+export function refundRevocationTarget(
+  refundedCents: number,
+  chargeCents: number,
+  amountCents: number,
+  topicCount: number,
+): number {
+  if (topicCount <= 0) return 0;
+  if (refundedCents >= chargeCents) return topicCount;
+  const perTopicCents = Math.round(amountCents / topicCount);
+  if (perTopicCents <= 0) return 0;
+  return Math.min(topicCount, Math.floor(refundedCents / perTopicCents));
 }
