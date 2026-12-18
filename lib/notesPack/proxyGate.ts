@@ -18,7 +18,22 @@ import { NextResponse } from "next/server";
 
 const GATED_PREFIXES = ["/notes-pack/", "/api/notes"] as const;
 
-export function paidNotesProxyBlock(pathname: string): NextResponse | null {
+export function paidNotesProxyBlock(
+  pathname: string,
+  requestUrl?: string,
+): NextResponse | null {
+  // Merged into /notes: redirect before streaming so old links land
+  // straight on the paid section anchor, query preserved.
+  if (pathname === "/notes-pack" && requestUrl) {
+    const url = new URL(requestUrl);
+    const target = new URL("/notes", url.origin);
+    for (const key of ["checkout", "pack", "topics"]) {
+      const value = url.searchParams.get(key);
+      if (value) target.searchParams.set(key, value);
+    }
+    target.hash = "paid-notes";
+    return NextResponse.redirect(target, 307);
+  }
   if (process.env.PAID_NOTES_ENABLED === "true") return null;
   const gated = GATED_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),

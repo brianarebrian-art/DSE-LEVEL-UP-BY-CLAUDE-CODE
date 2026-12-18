@@ -77,7 +77,7 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // 收費筆記 flag 關時，喺 streaming 前回真 404，唔洩漏功能存在。
-  const notesBlocked = paidNotesProxyBlock(pathname)
+  const notesBlocked = paidNotesProxyBlock(pathname, request.url)
   if (notesBlocked) return notesBlocked
 
   // Hardening for CVE-2026-114139 tunnelRoute bypass:
