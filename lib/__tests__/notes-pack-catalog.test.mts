@@ -243,3 +243,16 @@ test('only the 8 whitelisted math topics are on sale', () => {
   )
   assert.deepEqual(otherSubject, { ok: false, error: 'topic_not_on_sale' })
 })
+
+test('paid notes merged into /notes, old page redirects', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const notesPage = await readFile(new URL('../../app/notes/page.tsx', import.meta.url), 'utf8')
+  const section = await readFile(new URL('../../app/notes/PaidNotesSection.tsx', import.meta.url), 'utf8')
+  const oldPage = await readFile(new URL('../../app/notes-pack/page.tsx', import.meta.url), 'utf8')
+  assert.match(notesPage, /PaidNotesSection/)
+  // Tester-only: server renders nothing for the public.
+  assert.match(section, /paidNotesAccessAllowed\(\)\)\) return null/)
+  assert.match(section, /isWhitelistedTopic/)
+  assert.match(oldPage, /redirect\(`\/notes/)
+  assert.doesNotMatch(oldPage, /HK\$39/)
+})

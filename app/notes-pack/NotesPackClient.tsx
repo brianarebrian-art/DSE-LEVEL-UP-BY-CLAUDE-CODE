@@ -118,11 +118,13 @@ export default function NotesPackClient({
   topics,
   ownedTopics,
   checkoutStatus,
+  embedded = false,
 }: {
   launchedSubjects: string[];
   topics: SellableTopicOption[];
   ownedTopics: string[];
   checkoutStatus: string | null;
+  embedded?: boolean;
 }) {
   const { locale } = useLocale();
   const en = locale === "en";
@@ -204,7 +206,7 @@ export default function NotesPackClient({
 
   const returnPath = useMemo(() => {
     const chosenTopics = chosen.join(",");
-    return `/notes-pack?pack=${pack}${chosenTopics ? `&topics=${chosenTopics}` : ""}`;
+    return `/notes?pack=${pack}${chosenTopics ? `&topics=${chosenTopics}` : ""}#paid-notes`;
   }, [pack, chosen]);
 
   function toggleTopic(id: string) {
@@ -272,12 +274,14 @@ export default function NotesPackClient({
     setBusy(false);
   }
 
+  const Wrapper = embedded ? "section" : "main";
+  const Heading = embedded ? "h2" : "h1";
   return (
-    <main className="min-h-screen px-4 py-10">
+    <Wrapper id={embedded ? "paid-notes" : undefined} className={embedded ? "no-print scroll-mt-24 border-y border-line bg-surface-raised px-4 py-10" : "min-h-screen px-4 py-10"}>
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-2xl font-medium text-ink">
-          {en ? "Notes Print Pack" : "筆記整理列印包"}
-        </h1>
+        <Heading className="text-2xl font-medium text-ink">
+          {en ? "Paid topic notes: Mathematics" : "付費課題筆記：數學"}
+        </Heading>
         <p className="mt-3 text-sm leading-relaxed text-ink-muted">
           {en
             ? "Online notes stay free. This pack organises the notes into one printable PDF per topic, with zero-base preview, scoring points, common mistakes and a QR code to the matching online practice."
@@ -481,10 +485,6 @@ export default function NotesPackClient({
               {en ? "My notes" : "我嘅筆記"}
             </Link>
             {" · "}
-            <Link href="/notes" className="underline">
-              {en ? "Free notes" : "免費筆記"}
-            </Link>
-            {" · "}
             <Link href="/terms" className="underline">
               {en ? "Terms" : "條款"}
             </Link>
@@ -502,6 +502,6 @@ export default function NotesPackClient({
           </ul>
         </section>
       </div>
-    </main>
+    </Wrapper>
   );
 }

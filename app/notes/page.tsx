@@ -2,6 +2,7 @@ import { PageBreadcrumb } from '@/components/Seo/SeoNavigation'
 import { completeSeoMetadata } from '@/lib/seo'
 import { getServerLocale } from '@/lib/serverLocale'
 import NotesOverview from './NotesOverview'
+import PaidNotesSection from './PaidNotesSection'
 import NotesPageHeader from './NotesPageHeader'
 import KnowledgeCardSearch from '@/components/KnowledgeCardSearch'
 import { STUDY_NOTE_SUBJECT_IDS, getSubjectStudyNotes } from '@/lib/notes/studyNotes'
@@ -18,7 +19,14 @@ export async function generateMetadata() {
   }, '/notes', locale)
 }
 
-export default async function NotesPage() {
+export const dynamic = 'force-dynamic'
+
+export default async function NotesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ checkout?: string }>
+}) {
+  const { checkout } = await searchParams
   // 覆蓋數字即時由筆記資料計，唔寫死；計唔到就唔顯示，唔扮有。
   let coverage: { subjects: number; notes: number } | null = null
   try {
@@ -35,6 +43,7 @@ export default async function NotesPage() {
       {/* 科目行先（2026-12-14 大改）：手機第一版即見科目同分類篩選。
           查概念移到科目之後，錨點 #concept-search 不變，舊連結照跳到；
           scroll-mt 俾頂欄留位，錨點唔好俾頂欄遮住標題。 */}
+      <PaidNotesSection checkoutStatus={checkout ?? null} />
       <NotesOverview />
       <section id="concept-search" className="no-print mx-auto max-w-4xl scroll-mt-24 px-4 pb-14 pt-10">
         <KnowledgeCardSearch />

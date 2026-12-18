@@ -16,7 +16,7 @@
 
 import { NextResponse } from "next/server";
 
-const GATED_PREFIXES = ["/notes-pack", "/api/notes"] as const;
+const GATED_PREFIXES = ["/notes-pack/", "/api/notes"] as const;
 
 export function paidNotesProxyBlock(pathname: string): NextResponse | null {
   if (process.env.PAID_NOTES_ENABLED === "true") return null;

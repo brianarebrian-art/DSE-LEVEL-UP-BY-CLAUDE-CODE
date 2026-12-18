@@ -177,7 +177,7 @@ export default function MyNotesClient({
                 : "呢個帳戶暫時未有付費筆記。線上筆記照舊免費。"}
             </p>
             <p className="mt-3 text-sm">
-              <Link href="/notes-pack" className="underline">
+              <Link href="/notes#paid-notes" className="underline">
                 {en ? "See the notes print pack" : "睇筆記整理列印包"}
               </Link>
               {" · "}

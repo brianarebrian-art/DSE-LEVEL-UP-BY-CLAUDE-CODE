@@ -193,7 +193,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       metadata,
       payment_intent_data: { metadata },
       success_url: `${origin}/notes-pack/my?checkout=success`,
-      cancel_url: `${origin}/notes-pack?checkout=cancelled`,
+      cancel_url: `${origin}/notes?checkout=cancelled#paid-notes`,
       locale,
     } as Stripe.Checkout.SessionCreateParams;
     const session = await config.stripe.checkout.sessions.create(params);
