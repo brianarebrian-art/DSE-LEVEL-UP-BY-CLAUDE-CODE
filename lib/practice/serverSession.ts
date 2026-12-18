@@ -76,6 +76,32 @@ export function encodeSession(payload: SessionPayload): string {
   return `${body}.${sign(body)}`
 }
 
+export type CheckTokenPayload = { v: 3; purpose: 'check'; subjectId: string; itemIds: string[]; exp: number }
+
+export function encodeCheckToken(subjectId: string, itemIds: string[]): string {
+  const payload: CheckTokenPayload = { v: 3, purpose: 'check', subjectId, itemIds, exp: Date.now() + 7 * 24 * 3600_000 }
+  const body = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url')
+  return `${body}.${sign(body)}`
+}
+
+export function verifyCheckToken(token: unknown, subjectId: string, questionId: string): boolean {
+  if (typeof token !== 'string' || token.length > 8192) return false
+  const [body, sig] = token.split('.')
+  if (!body || !sig) return false
+  let expect: string
+  try { expect = sign(body) } catch { return false }
+  const a = Buffer.from(sig); const b = Buffer.from(expect)
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return false
+  try {
+    const p = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as CheckTokenPayload
+    if (p.v !== 3 || p.purpose !== 'check' || p.subjectId !== subjectId) return false
+    if (!Array.isArray(p.itemIds) || p.itemIds.length === 0 || p.itemIds.length > 40) return false
+    if (typeof p.exp !== 'number' || Date.now() > p.exp) return false
+    const bare = questionId.replace(/_en$/, '')
+    return p.itemIds.some((id) => id === questionId || id.replace(/_en$/, '') === bare)
+  } catch { return false }
+}
+
 export function decodeSession(token: string): SessionPayload | null {
   const [body, sig] = token.split('.')
   if (!body || !sig) return null

@@ -4,6 +4,7 @@ import { loadBankQuestion } from '@/lib/practice/bankCache'
 import { checkMc, writtenKey } from '@/lib/practice/publicQuestion'
 import { isMCQuestion, isWrittenQuestion } from '@/data/questions/types'
 import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
+import { verifyCheckToken } from '@/lib/practice/serverSession'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -30,6 +31,7 @@ export async function POST(request: Request) {
     interactiveInputs?: unknown
     writtenInputs?: unknown
     durationMs?: unknown
+    checkToken?: unknown
   }>(request, BODY_LIMIT.small)
   if (!read.ok) {
     return NextResponse.json({ error: 'invalid_body' }, { status: read.status })
@@ -42,6 +44,10 @@ export async function POST(request: Request) {
   }
   if (typeof questionId !== 'string' || !validQuestionId(questionId)) {
     return NextResponse.json({ error: 'invalid_question' }, { status: 400 })
+  }
+
+  if (!verifyCheckToken(read.value?.checkToken, subjectId, questionId)) {
+    return NextResponse.json({ error: 'invalid_check_token' }, { status: 403, headers: { 'cache-control': 'no-store' } })
   }
 
   // 限流：check 係提交後揭曉答案，唔好俾人逐題枚舉全庫答案。

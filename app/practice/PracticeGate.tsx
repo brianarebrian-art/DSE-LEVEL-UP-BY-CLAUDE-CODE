@@ -13,6 +13,7 @@ import { SESSION_SIZE } from '@/lib/entitlements'
 import { timedSetSeconds, type TimedSetSize } from '@/lib/timedSet'
 import { isAuthUiEnabled, mayStartGuestPractice } from '@/lib/guestPracticeQuota'
 import { withheldWritten, type PublicMc, type PublicWritten } from '@/lib/practice/publicQuestion'
+import { rememberCheckToken } from '@/lib/practice/checkClient'
 import { PracticeSkeleton } from '@/components/Skeleton'
 import { A11yButton } from '@/components/A11yPanel'
 import ElectiveSelector, { useElectiveSelection } from '@/components/ElectiveSelector'
@@ -470,7 +471,8 @@ export default function PracticeGate({
           return
         }
         if (!res.ok) throw new Error('catalog')
-        const body = (await res.json()) as { questions?: (PublicMc | PublicWritten)[] }
+        const body = (await res.json()) as { questions?: (PublicMc | PublicWritten)[]; checkToken?: string }
+        if (body.checkToken && body.questions) rememberCheckToken(subjectId, body.questions.map((q) => q.id), body.checkToken)
         if (!alive) return
         if (mixed) setMixedBank(body.questions ?? [])
         else if (long) setWrittenBank((body.questions ?? []) as PublicWritten[])

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { randomBytes } from 'node:crypto'
-import { assertNoAnswerLeak } from '@/lib/practice/serverSession'
+import { assertNoAnswerLeak, encodeCheckToken } from '@/lib/practice/serverSession'
 import { loadBankByIds, loadSampledBank } from '@/lib/practice/bankCache'
 import { toPublicMcSeeded, toPublicWritten } from '@/lib/practice/publicQuestion'
 import {
@@ -208,7 +208,13 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'empty_bank' }, { status: 404 })
   }
 
-  const body = { subjectId, kind, text: setText, qtype, questions: resolvedQuestions }
+  let checkToken: string
+  try {
+    checkToken = encodeCheckToken(subjectId, resolvedQuestions.map((q) => q.id))
+  } catch {
+    return NextResponse.json({ error: 'check_token_unavailable' }, { status: 503, headers: { 'cache-control': 'no-store' } })
+  }
+  const body = { subjectId, kind, text: setText, qtype, questions: resolvedQuestions, checkToken }
   const leaks = assertNoAnswerLeak(body)
   if (leaks.length) {
     // Leak guard 照舊硬擋，唔出題；細節只入 server log，唔回俾 client。

@@ -1,6 +1,14 @@
 import type { McCheckResult, WrittenKeyResult } from '@/lib/practice/publicQuestion'
 
 const snippets = new Map<string, string>()
+const checkTokens = new Map<string, string>()
+export function rememberCheckToken(subjectId: string, ids: string[], token: string): void {
+  if (!token) return
+  for (const id of ids) checkTokens.set(`${subjectId}|${id}`, token)
+}
+function tokenFor(subjectId: string, questionId: string): string | undefined {
+  return checkTokens.get(`${subjectId}|${questionId}`) ?? checkTokens.get(`${subjectId}|${questionId.replace(/_en$/, '')}`)
+}
 
 export function rememberWrittenSnippet(id: string, text: string): void {
   if (text) snippets.set(id, text.slice(0, 120))
@@ -38,6 +46,7 @@ export function fetchMcCheck(
   return postJson<McCheckResult>('/api/practice/check', {
     subjectId,
     questionId,
+    checkToken: tokenFor(subjectId, questionId),
     chosenText,
     ...(typeof durationMs === 'number' && Number.isFinite(durationMs) ? { durationMs: Math.round(durationMs) } : {}),
   })
@@ -54,6 +63,7 @@ export async function fetchWrittenKey(
   const key = await postJson<WrittenKeyResult>('/api/practice/check', {
     subjectId,
     questionId,
+    checkToken: tokenFor(subjectId, questionId),
     submittedText,
     ...(tableInputs ? { tableInputs } : {}),
     ...(interactiveInputs ? { interactiveInputs } : {}),
