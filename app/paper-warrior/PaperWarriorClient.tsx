@@ -128,7 +128,6 @@ export default function PaperWarriorClient() {
     loggedIn: boolean
     trialUsed: boolean
     credits: number
-    christmas?: { active: boolean; redeemed: boolean }
   } | null>(null)
   type MsgTone = 'success' | 'warning' | 'error' | 'neutral'
   const [checkoutMsg, setCheckoutMsg] = useState<{ text: string; tone: MsgTone } | null>(null)
@@ -512,12 +511,6 @@ export default function PaperWarriorClient() {
                   : tr(`免費試用已用，付費額度剩 ${paywall.credits} 份。`, `Free trial used; paid credits remaining: ${paywall.credits}.`)}
             </p>
           )}
-          {paywall?.christmas?.active && !paywall.christmas.redeemed && (
-            <div className="mt-4 rounded-xl bg-surface-sunken p-4">
-              <p className="text-xl font-semibold text-ink">{tr('聖誕假期，印 10 份卷慢慢做', 'This Christmas, print 10 papers and work at your pace')}</p>
-              <div className="mt-3 overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b border-line text-xs text-ink-muted"><th scope="col" className="py-1 text-left font-medium">{tr('比較','Compare')}</th><th scope="col" className="py-1 text-right font-medium">{tr('免費試','Free trial')}</th><th scope="col" className="py-1 text-right font-medium">{tr('聖誕套裝','Christmas pack')}</th></tr></thead><tbody className="tabular-nums"><tr className="border-b border-line/60"><td className="py-1 text-left">{tr('份數','Papers')}</td><td className="py-1 text-right">1</td><td className="py-1 text-right">10</td></tr><tr className="border-b border-line/60"><td className="py-1 text-left">{tr('價錢','Price')}</td><td className="py-1 text-right">HK$0</td><td className="py-1 text-right">HK$59</td></tr><tr><td className="py-1 text-left">{tr('每份','Each')}</td><td className="py-1 text-right">—</td><td className="py-1 text-right">HK$5.9</td></tr></tbody></table></div>
-            </div>
-          )}
           <GuardianConsent en={en} checked={guardianConsent} onChange={setGuardianConsent} id="paper-guardian-consent" />
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
             <div className="rounded-xl border border-line p-4">
@@ -544,11 +537,9 @@ export default function PaperWarriorClient() {
               <p className="text-sm font-medium text-ink">
                 {tr('套裝（較抵）', 'Pack (better value)')}
               </p>
-              {paywall?.christmas?.active && !paywall.christmas.redeemed ? (
-                <p className="mt-1 text-2xl font-medium text-ink">HK$59 <span className="text-base text-ink-muted line-through">HK$79</span> <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-on-accent">-25%</span></p>
-              ) : <p className="mt-1 text-2xl font-medium text-ink">HK$79</p>}
+              <p className="mt-1 text-2xl font-medium text-ink">HK$79</p>
               <p className="mt-1 text-sm text-ink-muted">
-                {paywall?.christmas?.active && !paywall.christmas.redeemed ? tr('聖誕優惠至 12 月 28 日，每帳戶限 1 套。10 份額度，每份 HK$5.9。', 'Christmas offer until 28 December, limit 1 pack per account. 10 credits, HK$5.9 each.') : tr('10 份列印卷額度，每份 HK$7.9，較單份抵。', '10 printable paper credits — HK$7.9 each, cheaper than single.')}
+                {tr('10 份列印卷額度，每份 HK$7.9，較單份抵。', '10 printable paper credits — HK$7.9 each, cheaper than single.')}
               </p>
               <button
                 type="button"
@@ -557,7 +548,7 @@ export default function PaperWarriorClient() {
                 disabled={buying !== null || !guardianConsent || (paywall !== null && !paywall.configured)}
                 className="btn-primary mt-4 w-full text-sm"
               >
-                {buying === 'pack' ? tr('前往付款…', 'Going to checkout…') : paywall?.christmas?.active && !paywall.christmas.redeemed ? tr('買聖誕套裝 HK$59', 'Buy Christmas pack — HK$59') : tr('買套裝 HK$79', 'Buy pack — HK$79')}
+                {buying === 'pack' ? tr('前往付款…', 'Going to checkout…') : tr('買套裝 HK$79', 'Buy pack — HK$79')}
               </button>
             </div>
           </div>

@@ -21,8 +21,8 @@ export interface FaqItem { q: string; a: string }
 export const ABOUT_FAQS: FaqEntry[] = [
   {
     qZh: '呢個平台真係免費？', qEn: 'Is this platform really free?',
-    aZh: '基本功能免費，冇廣告。未登入每日可以做 1 節 10 題練習，登入今日繼續做。收費項目係列印練習卷，同 2027 年 1 月 1 日開賣嘅付費筆記。列印卷免費試 1 份，之後單份 HK$12、10 份套裝 HK$79，2026 年 12 月 21 至 28 日聖誕優惠 10 份 HK$59（每帳戶限 1 套）。付費筆記未開賣前唔收費。',
-    aEn: 'Core features are free, with no ads. Without signing in you can do one set of 10 questions; sign in to keep practising. The paid items are printable practice papers and, from 1 January 2027, paid notes. Printable papers: one free trial paper, then HK$12 single or HK$79 for a pack of 10; Christmas offer HK$59 for 10 from 21 to 28 December 2026, one pack per account. Paid notes are not on sale before then.',
+    aZh: '基本功能免費，冇廣告。未登入每日可以做 1 節 10 題練習，登入今日繼續做。收費項目係列印練習卷，同 2027 年 1 月 1 日開賣嘅付費筆記。列印卷免費試 1 份，之後單份 HK$12、10 份套裝 HK$79。付費筆記未開賣前唔收費。',
+    aEn: 'Core features are free, with no ads. Without signing in you can do one set of 10 questions; sign in to keep practising. The paid items are printable practice papers and, from 1 January 2027, paid notes. Printable papers: one free trial paper, then HK$12 single or HK$79 for a pack of 10. Paid notes are not on sale before then.',
   },
   {
     qZh: '題目係咪抄歷屆試題？', qEn: 'Are the questions copied from past papers?',

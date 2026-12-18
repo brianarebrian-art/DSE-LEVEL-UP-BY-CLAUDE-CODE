@@ -258,8 +258,8 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
       <Section title={en ? 'Printable papers, payment and referral records' : '列印卷、付款同推薦紀錄'}>
         <p>
           {en
-            ? 'Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10; from 21 to 28 December 2026 the Christmas pack is HK$59 (10 papers, limit 1 pack per account). Paid notes go on sale on 1 January 2027: HK$39 per topic, HK$99 for three topics. Printable-paper charging started on 15 December 2026.'
-            : '基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79；2026 年 12 月 21 至 28 日聖誕套裝 HK$59（10 份，每帳戶限 1 套）。付費筆記 2027 年 1 月 1 日開賣：HK$39／課題、HK$99 三個課題。列印卷已於 2026 年 12 月 15 日開始收費。'}
+            ? 'Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. Paid notes go on sale on 1 January 2027: HK$39 per topic, HK$99 for three topics. Printable-paper charging started on 15 December 2026.'
+            : '基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79。付費筆記 2027 年 1 月 1 日開賣：HK$39／課題、HK$99 三個課題。列印卷已於 2026 年 12 月 15 日開始收費。'}
         </p>
         <p>
           {en

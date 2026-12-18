@@ -50,8 +50,8 @@ export default function GuardiansClient() {
           </li>
           <li>
             {en
-              ? 'Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. From 21 to 28 December 2026 the Christmas pack is HK$59 (10 papers, limit 1 pack per account).'
-              : '列印練習卷收費：每帳戶免費試 1 份，之後單份 HK$12、10 份套裝 HK$79。2026 年 12 月 21 至 28 日聖誕套裝 HK$59（10 份，每帳戶限 1 套）。'}
+              ? 'Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10.'
+              : '列印練習卷收費：每帳戶免費試 1 份，之後單份 HK$12、10 份套裝 HK$79。'}
           </li>
           <li>
             {en

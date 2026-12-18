@@ -119,15 +119,15 @@ test('fault injection: leak-guard style failure after build still never charges'
   assert.equal(chargeCalls, 0)
 })
 
-test('christmas pack HK$59 date gate, limit, webhook validation', () => {
-  const { effectivePrintProduct, isChristmasOfferActive } = mod.default ?? mod
-  assert.equal(isChristmasOfferActive(Date.parse('2026-12-20T23:59:59+08:00')), false)
-  assert.equal(isChristmasOfferActive(Date.parse('2026-12-21T00:00:00+08:00')), true)
-  assert.equal(isChristmasOfferActive(Date.parse('2026-12-28T23:59:59+08:00')), true)
-  assert.equal(isChristmasOfferActive(Date.parse('2026-12-29T00:00:00+08:00')), false)
-  assert.equal(effectivePrintProduct('pack', Date.parse('2026-12-25T12:00:00+08:00'), false).amountHkdCents, 5900)
-  assert.equal(effectivePrintProduct('pack', Date.parse('2026-12-25T12:00:00+08:00'), true).amountHkdCents, 7900)
+test('christmas HK$59 pack cancelled: pack is HK$79 all year, historical sessions still validate', () => {
+  // 定價邏輯唔再有聖誕日期優惠入口，新購買一律 PRINT_PRODUCTS 價。
+  assert.equal(mod.isChristmasOfferActive, undefined)
+  assert.equal(mod.effectivePrintProduct, undefined)
+  assert.equal(PRINT_PRODUCTS.pack.amountHkdCents, 7900)
+  // 取消前已建立嘅聖誕 checkout session 仍可入帳／退款對銷。
   const xmas = { ...paidPack, amount_total: 5900, metadata: { ...paidPack.metadata, offer: 'christmas_2026' } }
   assert.equal(validatePrintCheckout(xmas)?.product.amountHkdCents, 5900)
+  assert.equal(refundTargetPapers(10, 5900, 5900), 10)
+  // 冇歷史 offer 標記嘅 5900 唔接受，唔可以扮優惠價買套裝。
   assert.equal(validatePrintCheckout({ ...paidPack, amount_total: 5900 }), null)
 })

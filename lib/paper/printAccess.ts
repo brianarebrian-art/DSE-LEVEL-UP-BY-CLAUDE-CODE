@@ -60,15 +60,11 @@ export async function generatePaperBeforeCharge<TPaper, TAccess>(deps: {
   return { paper, access }
 }
 
-export const CHRISTMAS_PACK_CENTS = 5900
-export const CHRISTMAS_START = Date.parse('2026-12-21T00:00:00+08:00')
-export const CHRISTMAS_END = Date.parse('2026-12-28T23:59:59+08:00')
-export function isChristmasOfferActive(now = Date.now()) { return now >= CHRISTMAS_START && now <= CHRISTMAS_END }
-export function effectivePrintProduct(code: PrintProductCode, now = Date.now(), christmasRedeemed = false): PrintProduct & { christmas: boolean } {
-  const base = PRINT_PRODUCTS[code]
-  const christmas = code === 'pack' && isChristmasOfferActive(now) && !christmasRedeemed
-  return { ...base, amountHkdCents: christmas ? CHRISTMAS_PACK_CENTS : base.amountHkdCents, christmas }
-}
+// 聖誕 HK$59 套裝已於 2026-12-18 取消：10 份套裝全年 HK$79，
+// 唔再有日期優惠定價。以下常數只供 webhook 核實取消前已建立嘅
+// checkout session（metadata.offer='christmas_2026'）同歷史退款對銷，
+// 唔可以用嚟建立新購買。
+export const HISTORICAL_CHRISTMAS_PACK_CENTS = 5900
 export function isPrintProductCode(value: unknown): value is PrintProductCode {
   return value === 'single' || value === 'pack'
 }
@@ -125,8 +121,8 @@ export function validatePrintCheckout(session: {
   if (session.mode !== 'payment') return null
   if (session.payment_status !== 'paid') return null
   if (session.currency !== 'hkd') return null
-  const christmas = product.code === 'pack' && session.metadata?.offer === 'christmas_2026'
-  const expected = christmas ? CHRISTMAS_PACK_CENTS : product.amountHkdCents
+  const historicalChristmas = product.code === 'pack' && session.metadata?.offer === 'christmas_2026'
+  const expected = historicalChristmas ? HISTORICAL_CHRISTMAS_PACK_CENTS : product.amountHkdCents
   if (session.amount_total !== expected) return null
   return { product: { ...product, amountHkdCents: expected }, userId }
 }
