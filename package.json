@@ -6,11 +6,11 @@
     "node": "26.x"
   },
   "scripts": {
-    "dev": "next dev -p 3001 --webpack",
+    "dev": "node scripts/generate-icons.mjs && next dev -p 3001 --webpack",
     "clean": "rm -rf .next",
     "dev:clean": "npm run clean && npm run dev",
     "dev:fresh": "rm -rf .next/dev/cache && npm run dev",
-    "build": "node -v && next build --webpack",
+    "build": "node scripts/generate-icons.mjs && node -v && next build --webpack",
     "start": "next start",
     "postinstall": "node scripts/link-typescript7-bin.mjs",
     "lint": "eslint",

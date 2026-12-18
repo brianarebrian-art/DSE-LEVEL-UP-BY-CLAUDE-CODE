@@ -1036,7 +1036,7 @@ export default function PaperWarriorClient() {
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/icons/logo-owl.svg" alt="" aria-hidden width={52} height={52} className="h-[52px] w-[52px] rounded-lg" />
+                <img src="/icons/logo-owl.png" alt="" aria-hidden width={52} height={52} className="h-[52px] w-[52px] rounded-lg" />
                 <div>
                   <p className="exam-sans text-lg font-bold tracking-wide">DSE Level Up</p>
                   <p className="exam-sans text-sm">{ptr('模擬練習卷', 'Mock Practice Paper')}</p>
@@ -1277,7 +1277,7 @@ export default function PaperWarriorClient() {
             <section className="answer-booklet exam-page-break">
               <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/icons/logo-owl.svg" alt="" aria-hidden width={40} height={40} className="h-10 w-10 rounded-md" />
+                <img src="/icons/logo-owl.png" alt="" aria-hidden width={40} height={40} className="h-10 w-10 rounded-md" />
                 <div>
                   <h3 className="exam-sans text-xl font-bold">
                     {ptr('答案卷', 'Answer Booklet')} — {subjectName}

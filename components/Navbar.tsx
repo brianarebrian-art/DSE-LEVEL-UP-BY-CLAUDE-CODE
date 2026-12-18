@@ -113,7 +113,7 @@ export default function Navbar() {
  <Greeting />
  </div>
  <Link href="/" aria-label="DSE Level Up" className="btn-text !no-underline flex min-h-11 min-w-11 items-center gap-2 text-sm font-semibold leading-tight text-ink sm:text-lg md:hidden">
- <img src="/icons/logo-owl.svg" alt="" aria-hidden width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
+ <img src="/icons/logo-owl.png" alt="" aria-hidden width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
  <span className="hidden min-w-0 whitespace-nowrap min-[480px]:inline">
             DSE <span className="text-accent">Level{'\u00A0'}Up</span>
  </span>

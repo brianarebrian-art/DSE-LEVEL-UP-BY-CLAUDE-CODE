@@ -1,0 +1,37 @@
+{
+  "app/icon.png": {
+    "asset": "app__icon.png.b64",
+    "sha256": "c3eafb492fba771358d2b2e869b0af8568590a64f26fe09140315d76924330cc",
+    "bytes": 76967
+  },
+  "app/apple-icon.png": {
+    "asset": "app__apple-icon.png.b64",
+    "sha256": "fd47ee80eaabe76d8167687bdb3c4c69939ccf1328e80adfb7dc641826a076bc",
+    "bytes": 19983
+  },
+  "app/favicon.ico": {
+    "asset": "app__favicon.ico.b64",
+    "sha256": "c5a435c1567f38caf8e05f58ba25bb8c0e230d94089fa67f98a906d3e0f9870f",
+    "bytes": 5896
+  },
+  "public/icons/owl-192.png": {
+    "asset": "public__icons__owl-192.png.b64",
+    "sha256": "34b7811ac6069b0ccce85e930f5f6ccd33d7c4e345ae43676358317b75320fc1",
+    "bytes": 21727
+  },
+  "public/icons/owl-512.png": {
+    "asset": "public__icons__owl-512.png.b64",
+    "sha256": "c3eafb492fba771358d2b2e869b0af8568590a64f26fe09140315d76924330cc",
+    "bytes": 76967
+  },
+  "public/icons/owl-maskable-512.png": {
+    "asset": "public__icons__owl-maskable-512.png.b64",
+    "sha256": "9255a3fb6b705f973a1f71ef7e9b4d9bff1267840b764c21d46b39626ad4a50c",
+    "bytes": 58191
+  },
+  "public/icons/logo-owl.png": {
+    "asset": "public__icons__logo-owl.png.b64",
+    "sha256": "630beccdcf65555c9e1d9000bfffcf80a67ac9be376a36d93ad20fe336bbdd02",
+    "bytes": 31076
+  }
+}

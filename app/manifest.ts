@@ -12,7 +12,8 @@ import type { MetadataRoute } from 'next'
 // 快取只喺真係斷網先用。詳細見 sw.js 檔頭。
 //
 // 色值：必須係字面值（manifest 由瀏覽器讀，唔會解析 CSS 變數）。
-// Morandi canvas #F4F0EA（app/tokens-clear.css）。改主題色時記得一併改此處。
+// 品牌奶油 #f6f1e7。改主題色時記得一併改此處。
+// 2026-12-18 統一 icon 圖片：全部由黑底白線手繪貓頭鷹母圖產生，唔再混用扁平版。
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'DSE Level Up',
@@ -20,8 +21,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: '基本功能免費、冇廣告嘅 DSE 練習平台，提供科目目錄同原創改寫練習。Basic features are free, with no ads. Original DSE practice questions by subject and topic.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#F4F0EA',
-    theme_color: '#F4F0EA',
+    background_color: '#f6f1e7',
+    theme_color: '#f6f1e7',
     lang: 'zh-HK',
     categories: ['education'],
     icons: [
@@ -33,13 +34,11 @@ export default function manifest(): MetadataRoute.Manifest {
       // maskable：底色滿版、貓頭鷹縮到 76%，好等 Android 切圓形／水滴形都唔會切到隻鳥
       //（安全區係中央 80%）。冇呢張嘅話，系統會自己加白邊或者切走隻鳥對角。
       { src: '/icons/owl-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-      // SVG 'any'：Chrome／Edge 接受作為可安裝圖示，一個檔頂晒 192 同 512。
-      { src: '/icons/logo-owl.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
-      { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
     ],
     // iOS 唔讀 manifest 嘅 icons，佢讀 <link rel="apple-touch-icon">。
     // 嗰張圖由 app/apple-icon.png 提供（Next 檔案慣例，會自動出 <link>）——
     // 底色一樣要滿版，因為 iOS 會將透明位填黑。
-    // 三張 PNG 全部由 public/icons/owl.svg 產生；改 SVG 記得重新產生（見 docs）。
+    // 三張 PNG 同 app/icon.png、app/apple-icon.png、app/favicon.ico、public/icons/logo-owl.png
+    // 全部由同一張黑底白線手繪貓頭鷹母圖產生；換母圖要全部重新產生。
   }
 }

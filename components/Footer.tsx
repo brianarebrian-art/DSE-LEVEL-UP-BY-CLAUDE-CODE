@@ -32,7 +32,7 @@ export default function Footer() {
         {/* Brand */}
         <div className="mb-10">
           <div className="flex items-center gap-2 font-medium text-lg mb-3 text-ink">
-            <img src="/icons/logo-owl.svg" alt="" aria-hidden width={28} height={28} className="h-7 w-7 shrink-0 rounded-md" />
+            <img src="/icons/logo-owl.png" alt="" aria-hidden width={28} height={28} className="h-7 w-7 shrink-0 rounded-md" />
             <span>
               DSE <span className="text-accent">Level Up</span>
             </span>
