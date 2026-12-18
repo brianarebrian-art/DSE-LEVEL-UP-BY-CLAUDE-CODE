@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getAuthUser } from "../../lib/auth/server";
-import { isUuid, topicKey } from "../../lib/notesPack/catalog";
+import {
+  isUuid,
+  isWhitelistedTopic,
+  topicKey,
+} from "../../lib/notesPack/catalog";
 import {
   listActiveEntitlements,
   listSellableTopics,
@@ -58,15 +62,16 @@ export default async function NotesPackPage({
   // Only known subjects can be shown or sold, even if the env whitelist
   // contains a typo: unknown slugs are dropped, never rendered.
   const launchedSubjects = paidNotesSubjects().filter(
-    (id) => notesSubject(id) !== null,
+    (id) => id === "math" && notesSubject(id) !== null,
   );
 
   // Sellable topics come from notes_files, so only topics with every
   // included edition uploaded are offered.
-  const topics = await listSellableTopics(
-    launchedSubjects,
-    paidNotesVersion(),
-  ).catch(() => []);
+  const topics = (
+    await listSellableTopics(launchedSubjects, paidNotesVersion()).catch(
+      () => [],
+    )
+  ).filter((t) => isWhitelistedTopic(t.subject, t.topic));
 
   // Topics this account already owns cannot be chosen or bought again.
   // A legacy topic=null row owns every topic of its subject. The

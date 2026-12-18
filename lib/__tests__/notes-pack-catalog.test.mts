@@ -30,7 +30,7 @@ test('single pack HK$39 accepts one topic', () => {
     {
       pack: 'single',
       selections: [
-        { subject: 'math', topic: 'quadratic_equations', language: 'zh' },
+        { subject: 'math', topic: 'basic_properties_of_circles', language: 'zh' },
       ],
     },
     ALL,
@@ -47,9 +47,9 @@ test('three pack HK$99 accepts three topics, same subject allowed', () => {
     {
       pack: 'three',
       selections: [
-        { subject: 'biology', topic: 'cells_and_molecules_of_life', language: 'zh' },
-        { subject: 'chemistry', topic: 'acids_and_bases', language: 'en' },
-        { subject: 'physics', topic: 'force_and_motion', language: 'zh' },
+        { subject: 'math', topic: 'equations_straight_lines', language: 'zh' },
+        { subject: 'math', topic: 'exp_log_functions', language: 'en' },
+        { subject: 'math', topic: 'functions_graphs', language: 'zh' },
       ],
     },
     ALL,
@@ -61,9 +61,9 @@ test('three pack HK$99 accepts three topics, same subject allowed', () => {
     {
       pack: 'three',
       selections: [
-        { subject: 'math', topic: 'quadratic_equations', language: 'zh' },
-        { subject: 'math', topic: 'probability', language: 'zh' },
-        { subject: 'math', topic: 'functions', language: 'en' },
+        { subject: 'math', topic: 'basic_properties_of_circles', language: 'zh' },
+        { subject: 'math', topic: 'more_about_probability', language: 'zh' },
+        { subject: 'math', topic: 'more_about_trigonometry', language: 'en' },
       ],
     },
     ALL,
@@ -76,9 +76,9 @@ test('duplicate topic is refused, even across languages', () => {
     {
       pack: 'three',
       selections: [
-        { subject: 'math', topic: 'probability', language: 'zh' },
-        { subject: 'math', topic: 'probability', language: 'en' },
-        { subject: 'physics', topic: 'force_and_motion', language: 'zh' },
+        { subject: 'math', topic: 'more_about_probability', language: 'zh' },
+        { subject: 'math', topic: 'more_about_probability', language: 'en' },
+        { subject: 'math', topic: 'functions_graphs', language: 'zh' },
       ],
     },
     ALL,
@@ -89,7 +89,7 @@ test('duplicate topic is refused, even across languages', () => {
     {
       pack: 'three',
       selections: [
-        { subject: 'math', topic: 'probability', language: 'zh' },
+        { subject: 'math', topic: 'more_about_probability', language: 'zh' },
       ],
     },
     ALL,
@@ -127,12 +127,12 @@ test('single-language subjects only sell their answering-language edition', () =
     },
     ALL,
   )
-  assert.deepEqual(wrong, { ok: false, error: 'language_not_available' })
+  assert.deepEqual(wrong, { ok: false, error: 'topic_not_on_sale' })
   const right = validateSelection(
     {
       pack: 'single',
       selections: [
-        { subject: 'english-literature', topic: 'poetry', language: 'en' },
+        { subject: 'math', topic: 'uses_and_abuses_of_statistics', language: 'en' },
       ],
     },
     ALL,
@@ -156,7 +156,7 @@ test('bilingual topics expand to both editions, single-language to one', () => {
 
 test('selections metadata round-trips subject, topic and language', () => {
   const selections = [
-    { subject: 'math', topic: 'quadratic_equations', language: 'zh' as const },
+    { subject: 'math', topic: 'basic_properties_of_circles', language: 'zh' as const },
     { subject: 'biology', topic: 'genetics_and_evolution', language: 'en' as const },
   ]
   assert.deepEqual(decodeSelections(encodeSelections(selections)), selections)
@@ -202,8 +202,8 @@ test('webhook validation re-checks kind, amount and user binding', () => {
 })
 
 test('entitlement covers only the bought topic', () => {
-  const bought = { subject: 'math', topic: 'probability' }
-  assert.equal(entitlementCoversTopic(bought, 'math', 'probability'), true)
+  const bought = { subject: 'math', topic: 'more_about_probability' }
+  assert.equal(entitlementCoversTopic(bought, 'math', 'more_about_probability'), true)
   assert.equal(
     entitlementCoversTopic(bought, 'math', 'quadratic_equations'),
     false,
@@ -229,4 +229,17 @@ test('refunds revoke per topic share', () => {
   // Non-share remainder revokes whole shares only.
   assert.equal(refundRevocationTarget(4000, 9900, 9900, 3), 1)
   assert.equal(refundRevocationTarget(0, 9900, 9900, 3), 0)
+})
+
+test('only the 8 whitelisted math topics are on sale', () => {
+  const outside = validateSelection(
+    { pack: 'single', selections: [{ subject: 'math', topic: 'quadratic_equations', language: 'zh' }] },
+    ALL,
+  )
+  assert.deepEqual(outside, { ok: false, error: 'topic_not_on_sale' })
+  const otherSubject = validateSelection(
+    { pack: 'single', selections: [{ subject: 'physics', topic: 'force_and_motion', language: 'zh' }] },
+    ALL,
+  )
+  assert.deepEqual(otherSubject, { ok: false, error: 'topic_not_on_sale' })
 })

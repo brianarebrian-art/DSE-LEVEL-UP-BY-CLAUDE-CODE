@@ -21,6 +21,24 @@ export function topicKey(subject: string, topic: string): string {
   return `${subject}/${topic}`;
 }
 
+// First paid-notes batch (2026-12-18): only these 8 mathematics topics
+// passed the full blind audit. Everything else stays off sale until it
+// passes; tester-only gate still applies on top of this whitelist.
+export const PAID_NOTES_TOPIC_WHITELIST: readonly string[] = [
+  "math/basic_properties_of_circles",
+  "math/equations_straight_lines",
+  "math/exp_log_functions",
+  "math/functions_graphs",
+  "math/inequalities_linear_programming",
+  "math/more_about_probability",
+  "math/more_about_trigonometry",
+  "math/uses_and_abuses_of_statistics",
+];
+
+export function isWhitelistedTopic(subject: string, topic: string): boolean {
+  return PAID_NOTES_TOPIC_WHITELIST.includes(topicKey(subject, topic));
+}
+
 export interface NotesProduct {
   code: NotesPackCode;
   topicCount: number;
@@ -111,6 +129,9 @@ export function validateSelection(
     }
     if (!allowed.has(subject)) {
       return { ok: false, error: "subject_not_on_sale" };
+    }
+    if (!isWhitelistedTopic(subject, topic)) {
+      return { ok: false, error: "topic_not_on_sale" };
     }
     const meta = notesSubject(subject);
     if (!meta) {
