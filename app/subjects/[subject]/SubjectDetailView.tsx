@@ -292,6 +292,13 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  </Link>
         )}
 
+        <nav aria-label={en ? 'Subject resources' : '本科資源'} className="mb-10 flex flex-wrap gap-3">
+          <Link href={`/notes/${meta.id}`} className="rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-medium text-ink">{en ? 'Free notes for this subject' : '本科免費筆記'}</Link>
+          <Link href={`/paper-warrior?subject=${meta.id}`} className="rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-medium text-ink">{en ? 'Printable practice paper' : '列印練習卷'}</Link>
+          {meta.id === 'math' && <Link href="/dse-maths" className="rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-medium text-ink">{en ? 'Maths topic guide' : '數學課題指南'}</Link>}
+          {meta.id === 'english' && <Link href="/dse-english" className="rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-medium text-ink">{en ? 'English paper guide' : '英文卷別指南'}</Link>}
+        </nav>
+
         {/* History-only: 史料判讀室（卷一資料題訓練）。中史科目前未有條目，故只掛歷史科。 */}
         {meta.id === 'history' && (
           <Link

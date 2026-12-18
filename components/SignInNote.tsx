@@ -59,8 +59,8 @@ function Note({ className, withButton }: { className?: string; withButton?: bool
   const text = (
     <p className="text-xs leading-relaxed text-ink-muted">
       {en
-        ? 'Signing in is free and never charges you automatically. Core features are free with no ads; the paid items are printable papers and, from 1 January 2027, paid notes. It syncs practice progress, wrong-question records, saved questions, unfinished paper and elective choices. Time capsule and writing drafts stay on this device. Without signing in, records stay in this browser and are lost if you clear browser data. Delete synced data any time at /account. '
-        : '登入免費，唔會自動收費。基本功能免費，冇廣告；收費項目係列印練習卷，同 2027 年 1 月 1 日開賣嘅付費筆記。登入會同步練習進度、錯題紀錄、收藏、未做完嘅卷同選修單元選擇。時間囊同寫作草稿只留喺呢部機。唔登入嘅紀錄只留喺瀏覽器，清除瀏覽器資料就會冇咗。同步資料隨時去 /account 刪除。'}
+        ? 'Signing in is free and never charges you automatically. Core features are free with no ads; the paid items are printable papers and paid notes, which are not on public sale yet. It syncs practice progress, wrong-question records, saved questions, unfinished paper and elective choices. Time capsule and writing drafts stay on this device. Without signing in, records stay in this browser and are lost if you clear browser data. Delete synced data any time at /account. '
+        : '登入免費，唔會自動收費。基本功能免費，冇廣告；收費項目係列印練習卷，同未公開開賣嘅付費筆記。登入會同步練習進度、錯題紀錄、收藏、未做完嘅卷同選修單元選擇。時間囊同寫作草稿只留喺呢部機。唔登入嘅紀錄只留喺瀏覽器，清除瀏覽器資料就會冇咗。同步資料隨時去 /account 刪除。'}
       {en ? 'What is synced and how to delete it: ' : '會同步咩、點樣刪除：'}
       <Link href="/privacy" className="text-accent underline underline-offset-2">
         {en ? 'privacy policy' : '私隱政策'}

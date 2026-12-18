@@ -97,8 +97,8 @@ export default function TermsClient() {
         <h2 className="text-lg font-medium text-ink">{en ? 'Students and accounts' : '學生同帳戶'}</h2>
         <p>
           {en
-            ? 'You can do one free set of 10 practice questions every day without signing in; to do more today, sign in with Google. Signing in and core features are free with no ads; the paid items are printable practice papers and, from 1 January 2027, paid notes, as set out below. What is stored on the device, what is synced if you sign in, and how to delete it, is set out in the privacy policy. That page is the one to read for personal data. Most people using this site are under 18.'
-            : '唔登入每日可以免費做 1 節 10 題練習；今日想再做，要用 Google 登入。登入同基本功能免費，冇廣告；收費項目係列印練習卷，同 2027 年 1 月 1 日開賣嘅付費筆記，見下面。邊啲資料留喺部機、登入之後邊啲會同步、點樣刪除，寫喺私隱政策。個人資料以嗰版為準。用本站嘅人大部分未夠 18 歲。'}
+            ? 'You can do one free set of 10 practice questions every day without signing in; to do more today, sign in with Google. Signing in and core features are free with no ads; the paid items are printable practice papers and paid notes, which are not on public sale yet, as set out below. What is stored on the device, what is synced if you sign in, and how to delete it, is set out in the privacy policy. That page is the one to read for personal data. Most people using this site are under 18.'
+            : '唔登入每日可以免費做 1 節 10 題練習；今日想再做，要用 Google 登入。登入同基本功能免費，冇廣告；收費項目係列印練習卷，同未公開開賣嘅付費筆記，見下面。邊啲資料留喺部機、登入之後邊啲會同步、點樣刪除，寫喺私隱政策。個人資料以嗰版為準。用本站嘅人大部分未夠 18 歲。'}
         </p>
         <p>
           <Link href="/privacy" className="font-medium text-accent-strong underline underline-offset-2">
@@ -111,8 +111,8 @@ export default function TermsClient() {
         <h2 className="text-lg font-medium text-ink">{en ? 'Printable practice papers, paid notes and payment' : '列印練習卷、付費筆記同付款'}</h2>
         <p>
           {en
-            ? 'Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. Paid notes go on sale on 1 January 2027: HK$39 per topic, HK$99 for three topics. Printable-paper charging started on 15 December 2026. Printable papers are original mock practice, not HKEAA papers.'
-            : '基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79。付費筆記 2027 年 1 月 1 日開賣：HK$39／課題、HK$99 三個課題。列印卷已於 2026 年 12 月 15 日開始收費。列印卷係原創模擬練習，唔係考評局試卷。'}
+            ? 'Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. Paid notes are not on public sale yet. Printable-paper charging started on 15 December 2026. Printable papers are original mock practice, not HKEAA papers.'
+            : '基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79。付費筆記未公開開賣。列印卷已於 2026 年 12 月 15 日開始收費。列印卷係原創模擬練習，唔係考評局試卷。'}
         </p>
         <p>
           {en

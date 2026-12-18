@@ -477,13 +477,13 @@ export default function PaperWarriorClient() {
           </p>
         </header>
 
-        {/* ── 列印卷收費（基本功能免費冇廣告；收費項目係列印卷同 2027-01-01 開賣付費筆記）────────── */}
+        {/* ── 列印卷收費（基本功能免費冇廣告；收費項目係列印卷同 未公開開賣付費筆記）────────── */}
         <section aria-label={tr('列印練習卷收費', 'Printable paper pricing')} className="mb-6 rounded-2xl border border-line bg-surface-raised p-5">
           <h2 className="text-base font-medium text-ink">{tr('列印練習卷收費', 'Printable practice papers')}</h2>
           <p className="mt-1 text-sm text-ink-muted">
             {tr(
-              '基本功能免費、冇廣告；收費項目係列印練習卷，同 2027 年 1 月 1 日開賣嘅付費筆記。每個帳戶可以免費試 1 份，之後按需要買額度。試卷成功生成先至扣試用／額度，出唔到卷唔扣額。',
-              'Core features are free with no ads; the paid items are printable practice papers and, from 1 January 2027, paid notes. Every account gets 1 free trial paper, then buys credits as needed. Your trial or credit is only used once the paper is generated successfully — if generation fails, nothing is charged.',
+              '基本功能免費、冇廣告；收費項目係列印練習卷，同未公開開賣嘅付費筆記。每個帳戶可以免費試 1 份，之後按需要買額度。試卷成功生成先至扣試用／額度，出唔到卷唔扣額。',
+              'Core features are free with no ads; the paid items are printable practice papers and paid notes, which are not on public sale yet. Every account gets 1 free trial paper, then buys credits as needed. Your trial or credit is only used once the paper is generated successfully — if generation fails, nothing is charged.',
             )}
           </p>
           {paywall && !paywall.configured && (
@@ -870,7 +870,7 @@ export default function PaperWarriorClient() {
               : !paywall.trialUsed
                 ? tr(`今次用免費試用 1 份。現有付費額度 ${paywall.credits} 份；生成後付費額度不變。生成失敗唔扣額。`, `This paper uses your free trial. Paid credits now: ${paywall.credits}; unchanged after generating. If generation fails, nothing is deducted.`)
                 : tr(`今次扣 1 份額度。現有餘額 ${paywall.credits} 份；生成後剩 ${Math.max(paywall.credits - 1, 0)} 份。生成失敗唔扣額。`, `This paper costs 1 credit. Balance now: ${paywall.credits}; after generating: ${Math.max(paywall.credits - 1, 0)}. If generation fails, nothing is deducted.`)}</p>
-            <p className="mt-2 text-ink-soft">{tr('每次成功生成一份新卷扣 1 份額度，包括同一規格再生成（題目會重新抽），同改科目、課題、難度、語言，或者生成後先加答案卷。生成失敗或中斷後重試唔重扣。重印同一份已生成嘅卷唔扣額。基本功能免費，冇廣告；收費項目係列印練習卷，同 2027 年 1 月 1 日開賣嘅付費筆記。', 'Each successfully generated new paper costs 1 credit, including generating again with the same specification (questions are newly drawn), and changing subject, topics, difficulty or language, or adding the answer booklet afterwards. Retrying after a failed or interrupted generation does not deduct again. Reprinting the same generated paper costs nothing. Core features are free with no ads; the paid items are printable papers and, from 1 January 2027, paid notes.')}</p>
+            <p className="mt-2 text-ink-soft">{tr('每次成功生成一份新卷扣 1 份額度，包括同一規格再生成（題目會重新抽），同改科目、課題、難度、語言，或者生成後先加答案卷。生成失敗或中斷後重試唔重扣。重印同一份已生成嘅卷唔扣額。基本功能免費，冇廣告；收費項目係列印練習卷，同未公開開賣嘅付費筆記。', 'Each successfully generated new paper costs 1 credit, including generating again with the same specification (questions are newly drawn), and changing subject, topics, difficulty or language, or adding the answer booklet afterwards. Retrying after a failed or interrupted generation does not deduct again. Reprinting the same generated paper costs nothing. Core features are free with no ads; the paid items are printable papers and paid notes, which are not on public sale yet.')}</p>
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
             <button

@@ -219,7 +219,7 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
         </h2>
         <ul className="space-y-2.5 text-sm text-ink-soft leading-relaxed list-disc pl-5">
           <li>{en ? 'Your practice records stay in your own browser (localStorage) by default — our server can’t read them.' : '你嘅練習記錄預設只存喺你部裝置嘅瀏覽器（localStorage），我哋伺服器讀唔到。'}</li>
-          <li>{en ? 'Signing in with Google is free. It syncs progress across devices, lets you keep practising after today’s free guest set, and gives you the free trial printable paper. It never charges you automatically. Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. Paid notes go on sale on 1 January 2027: HK$39 per topic, HK$99 for three topics.' : '用 Google 登入免費。佢會跨裝置同步進度，等你做完今日訪客免費嗰節之後繼續練習，同埋用免費試列印卷。登入唔會自動收費。基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79。付費筆記 2027 年 1 月 1 日開賣：HK$39／課題、HK$99 三個課題。'}</li>
+          <li>{en ? 'Signing in with Google is free. It syncs progress across devices, lets you keep practising after today’s free guest set, and gives you the free trial printable paper. It never charges you automatically. Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. Paid notes are not on public sale yet.' : '用 Google 登入免費。佢會跨裝置同步進度，等你做完今日訪客免費嗰節之後繼續練習，同埋用免費試列印卷。登入唔會自動收費。基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79。付費筆記未公開開賣。'}</li>
           <li>{en ? 'We never sell user data to anyone.' : '我哋永遠唔會將用戶數據賣俾任何人。'}</li>
         </ul>
         <p className="text-sm text-ink-muted mt-3">

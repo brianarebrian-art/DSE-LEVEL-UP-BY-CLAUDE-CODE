@@ -115,8 +115,8 @@ export default function AboutClient() {
           </h1>
           <p className="text-ink-muted text-lg leading-relaxed">
             {en
-              ? 'A DSE practice platform for every Hong Kong student. Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. Paid notes go on sale on 1 January 2027: HK$39 per topic, HK$99 for three topics. You choose your own subjects and topics; there is no personalised study plan.'
-              : '一個畀全港 DSE 考生用嘅練習平台。基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79。付費筆記 2027 年 1 月 1 日開賣：HK$39／課題、HK$99 三個課題。你自己揀科目同課題；我哋冇個人化溫習計劃。'}
+              ? 'A DSE practice platform for every Hong Kong student. Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. Paid notes are not on public sale yet. You choose your own subjects and topics; there is no personalised study plan.'
+              : '一個畀全港 DSE 考生用嘅練習平台。基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79。付費筆記未公開開賣。你自己揀科目同課題；我哋冇個人化溫習計劃。'}
           </p>
           <p className="text-ink-muted text-sm mt-4 leading-relaxed">
             {en
@@ -202,7 +202,7 @@ export default function AboutClient() {
           <ul className="space-y-2.5 text-sm text-ink-soft list-disc pl-5">
             <li>{en ? 'Original rewrites only — no reproduction of HKEAA past-paper content.' : '全部題目獨立改寫，絕對唔會抄考評局試題。'}</li>
             <li>{en ? 'No ads, no selling your data, no fabricated statistics or score guarantees.' : '冇廣告、唔賣你嘅資料、唔會作假成績統計或者保證分數。'}</li>
-            <li>{en ? 'Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. Paid notes go on sale on 1 January 2027: HK$39 per topic, HK$99 for three topics.' : '基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79。付費筆記 2027 年 1 月 1 日開賣：HK$39／課題、HK$99 三個課題。'}</li>
+            <li>{en ? 'Core features are free, with no ads. Printable practice papers are paid: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10. Paid notes are not on public sale yet.' : '基本功能免費，冇廣告。列印練習卷收費：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79。付費筆記未公開開賣。'}</li>
           </ul>
           <p className="text-sm text-ink-muted mt-3">
             {en ? 'How questions are checked, and the dated withdrawal records, are on the ' : '題目點樣檢查、同附日期退回紀錄，喺'}

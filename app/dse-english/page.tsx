@@ -15,12 +15,14 @@ export default function DseEnglishPage() {
     { href: '/dse-english/writing-format', title: 'Letter、Article、Report 與 Speech 格式指南', description: '比較讀者、語氣、段落目的及原創寫作大綱。' }, // i18n-exempt: zh-Hant editorial content
     { href: '/writing', title: '英文寫作自評工具', description: '按內容、組織及語言表達自行檢查；不是 AI 作文評分。' }, // i18n-exempt: zh-Hant editorial content
     { href: '/notes/english', title: 'English 課題筆記', description: '整理現有字詞、文法及閱讀課題，配合練習核對理解。' }, // i18n-exempt: zh-Hant editorial content
+    { href: '/subjects/english', title: '英文按課題練習', description: '揀課題做原創練習，錯題可以收藏再練。' }, // i18n-exempt: zh-Hant editorial content
     { href: '/reading', title: '閱讀材料與詞彙學習', description: '閱讀時核對句子語境，而不是只背單字中文解釋。' }, // i18n-exempt: zh-Hant editorial content
   ]
   const topicsEn = [
     { href: '/dse-english/writing-format', title: 'Letter, Article, Report and Speech format guide', description: 'Compare readers, tone and paragraph purposes, with an original writing outline.' },
     { href: '/writing', title: 'English writing self-assessment tool', description: 'Check content, organisation and language yourself; this is not AI essay marking.' },
     { href: '/notes/english', title: 'English topic notes', description: 'Existing vocabulary, grammar and reading topics, with practice to check understanding.' },
+    { href: '/subjects/english', title: 'English topic practice', description: 'Choose a topic, practise original questions, and revisit saved mistakes.' },
     { href: '/reading', title: 'Reading material and vocabulary learning', description: 'Check sentence context while reading, rather than only memorising Chinese meanings of words.' },
   ]
   return <>

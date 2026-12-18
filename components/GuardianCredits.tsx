@@ -64,8 +64,8 @@ export default function GuardianCredits() {
 
  <p className="text-sm text-ink-muted mb-6 leading-relaxed">
         {en
-          ? 'DSE Level Up is built to make revision easier for every Hong Kong DSE candidate. Core features are free with no ads; printable papers are paid, and paid notes go on sale on 1 January 2027. Below are the technical fellow travellers who chose to give their time to students —'
-          : 'DSE Level Up 係為咗幫全港 DSE 考生輕鬆溫書而做。基本功能免費，冇廣告；列印練習卷收費，付費筆記 2027 年 1 月 1 日開賣。以下係願意為學生付出嘅技術同路人——'}
+          ? 'DSE Level Up is built to make revision easier for every Hong Kong DSE candidate. Core features are free with no ads; printable papers are paid, and paid notes are not on public sale yet. Below are the technical fellow travellers who chose to give their time to students —'
+          : 'DSE Level Up 係為咗幫全港 DSE 考生輕鬆溫書而做。基本功能免費，冇廣告；列印練習卷收費，付費筆記未公開開賣。以下係願意為學生付出嘅技術同路人——'}
       </p>
 
       {guardians.map((g) => (

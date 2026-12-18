@@ -21,6 +21,22 @@ export function notesDescription(name: string): string {
 // 2026-12-16 P3：description 同步精簡至 65–80 字元，聲稱不變。
 // 只影響列明嗰頁，其他科目照用上面 template。
 export const SUBJECT_METADATA_OVERRIDES: Record<string, { title: string; description: string }> = {
+  math: {
+    title: 'HKDSE 數學科目練習 | 按課題練習 | DSE Level Up',
+    description: 'HKDSE 數學必修部分按課題練習：揀課題做原創題，睇解析學方法，錯題可以收藏再練。基本功能免費，冇廣告，非考評局試題。',
+  },
+  english: {
+    title: 'HKDSE 英國語文科目練習 | 按課題練習 | DSE Level Up',
+    description: 'HKDSE 英國語文按課題練習：閱讀、寫作同文法原創題，作答語言係英文。基本功能免費，冇廣告，非考評局試題，只供溫習參考。',
+  },
+  chinese: {
+    title: 'HKDSE 中國語文科目練習 | 指定文言按篇練習 | DSE Level Up',
+    description: 'HKDSE 中國語文按課題練習，十二篇指定文言可以逐篇練。原創題目，基本功能免費，冇廣告，非考評局試題，只供溫習參考。',
+  },
+  chemistry: {
+    title: 'HKDSE 化學科目練習 | 按課題練習 | DSE Level Up',
+    description: 'HKDSE 化學按課題練習：中英兩版原創題，睇解析掌握概念同計算邏輯。基本功能免費，冇廣告，非考評局試題，只供溫習參考。',
+  },
   'ethics-religious': {
     title: 'HKDSE 倫理與宗教科目練習 | 按課題練習 | DSE Level Up',
     description: 'HKDSE 倫理與宗教科目練習：按課題做書寫題，並以選擇題溫習概念。2027 年此科考卷沒有選擇題，題目並非考評局官方試題，只供溫習參考。',

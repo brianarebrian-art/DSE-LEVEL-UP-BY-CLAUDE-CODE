@@ -56,6 +56,11 @@ const STATIC_ROUTES: { path: string; priority: number; freq: MetadataRoute.Sitem
   { path: '/writing', priority: 0.6, freq: 'monthly' },
   { path: '/cantonese', priority: 0.4, freq: 'monthly' },
   { path: '/cantonese/learn', priority: 0.4, freq: 'monthly' },
+  { path: '/relax', priority: 0.6, freq: 'monthly' },
+  { path: '/relax/breathing', priority: 0.6, freq: 'monthly' },
+  { path: '/relax/grounding', priority: 0.6, freq: 'monthly' },
+  { path: '/relax/solo', priority: 0.5, freq: 'monthly' },
+  { path: '/relax/group', priority: 0.5, freq: 'monthly' },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
