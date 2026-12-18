@@ -2,13 +2,13 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
-import { aggregateCountGroups } from '../../lib/counts/model.ts'
+import { aggregateTopicCounts } from '../../lib/counts/model.ts'
 import { subjectInventory, topicInventory, inventoryTopics, livePracticePath } from '../../app/subjects/liveInventory.ts'
 import { subjectDescription, notesDescription } from '../../app/subjects/seoCopy.ts'
 import { subjects } from '../../data/subjects.ts'
 
 const labels = [{ id: 'algebra', zh: '代數', en: 'Algebra', framework: '概念' }]
-const bank = aggregateCountGroups([['math', 'algebra', 'mc', 'easy', 3], ['math', 'essay', 'long', 'hard', 2]])
+const bank = aggregateTopicCounts([['math', 'algebra', 3, 3, 0, 0, 3, 0, 0], ['math', 'essay', 2, 0, 0, 2, 0, 0, 2]])
 
 test('unknown counts remain unknown; absent subject/topic becomes zero only after successful read', () => {
   assert.equal(subjectInventory(null, 'math'), null)
@@ -24,10 +24,10 @@ test('inventory updates, new IDs, MC and written-only topics all follow the snap
   assert.equal(topics.find((t) => t.id === 'essay')?.writtenCount, 2)
   assert.equal(livePracticePath('math', 'essay', bank), '/practice?subject=math&topic=essay&mode=long')
   assert.equal(livePracticePath('math', 'algebra', bank), '/practice?subject=math&topic=algebra')
-  const changed = aggregateCountGroups([['math', 'algebra', 'mc', 'medium', 1]])
+  const changed = aggregateTopicCounts([['math', 'algebra', 1, 1, 0, 0, 0, 1, 0]])
   assert.equal(inventoryTopics(labels, changed, 'math')![0].count, 1)
   assert.equal(topicInventory(changed, 'math', 'essay')?.total, 0)
-  assert.equal(livePracticePath('math', null, aggregateCountGroups([['math', 'essay', 'text', 'easy', 4]])), '/practice?subject=math&mode=long')
+  assert.equal(livePracticePath('math', null, aggregateTopicCounts([['math', 'essay', 4, 0, 4, 0, 4, 0, 0]])), '/practice?subject=math&mode=long')
 })
 
 test('permanent SEO shells are count-free and preserve complete subject-specific descriptions', () => {
@@ -82,7 +82,7 @@ test('subject cards and detail render changing live counts, capped starts, and h
     const Detail = pick(await import('./app/subjects/[subject]/SubjectDetailView.tsx')).default;
     const { LanguageProvider } = pick(await import('./lib/i18n.tsx'));
     const { getSubject } = pick(await import('./data/subjects.ts'));
-    const { aggregateCountGroups } = pick(await import('./lib/counts/model.ts'));
+    const { aggregateTopicCounts } = pick(await import('./lib/counts/model.ts'));
     const render = (View, props = {}) => renderToStaticMarkup(React.createElement(LanguageProvider, null, React.createElement(View, props)));
     globalThis.__bank = null;
     const unknown = render(Subjects);
@@ -92,16 +92,16 @@ test('subject cards and detail render changing live counts, capped starts, and h
     const unknownDetail = render(Detail, {meta:getSubject('math'),topicLabels:[]});
     assert.match(unknownDetail, /正在載入題數…/);
     assert.doesNotMatch(unknownDetail, /暫時未有長題目/);
-    globalThis.__bank = aggregateCountGroups([['math','fresh','mc','easy',3],['math','essay','long','hard',2]]);
+    globalThis.__bank = aggregateTopicCounts([['math','fresh',3,3,0,0,3,0,0],['math','essay',2,0,0,2,0,0,2]]);
     const known = render(Subjects);
     assert.match(known, /開始 3 題/);
     const detail = render(Detail, {meta:getSubject('math'),topicLabels:[]});
     assert.match(detail, /5 題/);
     assert.match(detail, /topic=essay&amp;mode=long/);
     assert.match(detail, /topic=fresh/);
-    globalThis.__bank = aggregateCountGroups([['math','fresh','mc','easy',1]]);
+    globalThis.__bank = aggregateTopicCounts([['math','fresh',1,1,0,0,0,1,0]]);
     assert.match(render(Subjects), /開始 1 題/);
-    globalThis.__bank = aggregateCountGroups([]);
+    globalThis.__bank = aggregateTopicCounts([]);
     assert.match(render(Subjects), /暫未有已公開題目/);
     assert.doesNotMatch(render(Subjects), /開始 0 題/);
   `], { encoding: 'utf8', env: { ...process.env, NODE_ENV: 'test' } })

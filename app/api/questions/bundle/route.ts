@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { assertNoAnswerLeak } from '@/lib/practice/serverSession'
-import { loadBank } from '@/lib/practice/bankCache'
+import { loadBankByIds } from '@/lib/practice/bankCache'
 import { toStem } from '@/lib/practice/publicQuestion'
 
 export const dynamic = 'force-dynamic'
@@ -37,7 +37,8 @@ export async function POST(request: Request) {
     wanted.add(id)
   }
 
-  const bank = await loadBank(subjectId)
+  // 按 id 批量攞（≤80），唔載入成科題池（egress 減量 2026-12-18）。
+  const bank = await loadBankByIds(subjectId, [...wanted])
   const questions = bank.filter((q) => wanted.has(q.id) || wanted.has(`${q.id}_en`)).map(toStem)
   const body = { subjectId, questions }
   const leaks = assertNoAnswerLeak(body)

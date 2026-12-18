@@ -154,7 +154,9 @@ test('科目頁、練習路由、catalog 三邊參數一致', () => {
   assert.match(gate, /params\.set\('qtype', qtype\)/)
   const catalog = read('app/api/practice/catalog/route.ts')
   assert.match(catalog, /questionBelongsToSetText/)
-  assert.match(catalog, /selectMixedSlice/)
+  // 混合抽題喺 DB RPC 做（egress 減量 2026-12-18），catalog 傳 mixed 旗
+  assert.match(catalog, /loadSampledBank/)
+  assert.match(catalog, /mixed: kind === 'mixed'/)
   // 概念網唔可以再連去已不存在的 fanwen_content 課題
   const conceptNet = read('app/concept-net/ConceptNetView.tsx')
   assert.doesNotMatch(conceptNet, /fanwen_content/)

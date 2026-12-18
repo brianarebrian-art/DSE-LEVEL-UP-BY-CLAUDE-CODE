@@ -4,6 +4,7 @@ import type { LiveBankCounts } from './model'
 
 // All count labels on the page share one fetch and one metadata-only subscription.
 let current: LiveBankCounts | null = null
+let lastSuccessAt = 0
 const listeners = new Set<() => void>()
 let stop: (() => void) | undefined
 function publish(next: LiveBankCounts | null) {
@@ -14,16 +15,25 @@ function publish(next: LiveBankCounts | null) {
 const snapshot = () => current
 const unknown = () => null
 
+// Egress 減量（2026-12-18）：成功攞到題數之後，5 分鐘內唔再重攞——
+// focus／visibility／realtime 觸發都只係排隊等夠鐘，唔即刻打接口。
+// 首次載入同未成功過嘅重試唔受影響（重試最短間隔 30 秒，唔好狂打）。
+const MIN_REFETCH_MS = 300_000
+const RETRY_MIN_MS = 30_000
+
 function start() {
-  let active = true, generation = 0, fetching = false, connected = false
+  let active = true, generation = 0, fetching = false
   let lastReadAt = 0
   let request: AbortController | undefined
   let removeChannel: (() => void) | undefined
   const visible = () => document.visibilityState !== 'hidden' && navigator.onLine !== false
   async function read() {
     if (!active || fetching || !visible()) return
+    const now = Date.now()
+    if (current !== null && now - lastSuccessAt < MIN_REFETCH_MS) return
+    if (current === null && lastReadAt !== 0 && now - lastReadAt < RETRY_MIN_MS) return
     fetching = true
-    lastReadAt = Date.now()
+    lastReadAt = now
     const ticket = generation, ctrl = new AbortController()
     request = ctrl
     // 冷啟動題量聚合可達 ~12 秒；9 秒逾時會令課題列成段空白（中文科實測症狀）。
@@ -33,7 +43,10 @@ function start() {
       if (!r.ok) throw new Error('unavailable')
       const data: LiveBankCounts = await r.json()
       if (!Number.isSafeInteger(data.total) || data.total < 0 || !data.subjects || Array.isArray(data.subjects) || typeof data.subjects !== 'object' || typeof data.fetchedAt !== 'string') throw new Error('invalid')
-      if (active && ticket === generation && visible()) publish(data)
+      if (active && ticket === generation && visible()) {
+        lastSuccessAt = Date.now()
+        publish(data)
+      }
     } catch {
       // 重攞失敗唔清走已有題數：清走會令全頁即刻變「題數未知」，
       // 同另一頁啱啱顯示嘅數對唔上。保留上次成功快照，定時器會再試；
@@ -41,7 +54,11 @@ function start() {
     } finally {
       window.clearTimeout(timeout)
       fetching = false
-      if (active && ticket !== generation) void read()
+      if (active && ticket !== generation) {
+        // 呢次結果俾新觸發作廢咗，唔好俾重試間隔擋住即刻重攞。
+        lastReadAt = 0
+        void read()
+      }
     }
   }
   function invalidate() {
@@ -56,11 +73,9 @@ function start() {
   document.addEventListener('visibilitychange', invalidate)
   const events = ['focus', 'pageshow', 'online', 'offline'] as const
   for (const name of events) window.addEventListener(name, invalidate)
-  // Lost notifications need not disconnect the socket. Recheck even when subscribed;
-  // unavailable readings and disconnected clients retry at the faster cadence.
-  const timer = window.setInterval(() => {
-    if (!connected || current === null || Date.now() - lastReadAt >= 60_000) void read()
-  }, 10_000)
+  // 定時檢查夠唔夠 5 分鐘重攞；未成功過就按重試間隔再試。
+  // read() 入面有最短間隔守衛，呢度密啲檢查都唔會狂打接口。
+  const timer = window.setInterval(() => { void read() }, 30_000)
   // Reconcile on subscribe (closes the initial read/subscribe race) and on rejoin.
   void import('@/lib/auth/supabase-browser').then(({ getSupabaseBrowser }) => {
     if (!active) return
@@ -70,7 +85,7 @@ function start() {
     removeChannel = () => { void db.removeChannel(ch) }
     ch.subscribe(status => {
       if (!active) return
-      connected = status === 'SUBSCRIBED'
+      void status
       invalidate()
     })
   }).catch(() => { /* Anonymous realtime unavailable: read on foreground + fallback timer. */ })

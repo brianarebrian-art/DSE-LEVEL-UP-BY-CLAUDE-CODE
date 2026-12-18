@@ -77,7 +77,7 @@ test('practice, "just one question", recommendations and printable papers all us
   // from PracticeGate; printable papers come from Paper Warrior.
   assert.match(read('app/practice/PracticeGate.tsx'), /\/api\/practice\/catalog/)
   assert.match(read('app/paper-warrior/PaperWarriorClient.tsx'), /\/api\/paper\/build/)
-  assert.match(read('app/api/practice/catalog/route.ts'), /loadMcBank|loadWrittenBank/)
+  assert.match(read('app/api/practice/catalog/route.ts'), /loadSampledBank/)
   assert.match(read('lib/practice/bankCache.ts'), /loadSubjectQuestions\(subjectId\)/)
   // …and each of those helpers is built on the filtered loadSubjectQuestions.
   const load = read('data/questions/load.ts')

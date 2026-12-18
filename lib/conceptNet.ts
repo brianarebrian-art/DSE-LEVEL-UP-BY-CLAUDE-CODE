@@ -77,6 +77,11 @@ const TITLE_PATTERNS: Record<string, RegExp> = {
   songci: /念奴嬌|赤壁懷古|聲聲慢|青玉案|元夕/,
 }
 
+/** 篇名 pattern 原文（DB 抽題 RPC 用，同上面辨認式單一來源）。 */
+export const TITLE_PATTERN_SOURCES: Record<string, string> = Object.fromEntries(
+  Object.entries(TITLE_PATTERNS).map(([id, re]) => [id, re.source]),
+)
+
 /** 一條題目觸及邊幾篇範文。回傳已排序嘅篇 id，冇命中就係空陣列。 */
 export function textsInQuestion(...blobs: (string | null | undefined)[]): string[] {
   const blob = blobs.filter((b): b is string => typeof b === 'string' && b.length > 0).join('\n')

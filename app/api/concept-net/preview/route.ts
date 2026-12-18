@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
-import { CONCEPT_TEXTS } from '@/lib/conceptNet'
+import { CONCEPT_TEXTS, TITLE_PATTERN_SOURCES, textsInQuestion } from '@/lib/conceptNet'
 import { conceptPreview } from '@/lib/practice/conceptPreview'
-import { loadMcBank } from '@/lib/practice/bankCache'
+import { loadSampledBank } from '@/lib/practice/bankCache'
+import type { MCQuestion } from '@/data/questions/types'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -18,7 +19,15 @@ export async function GET(request: Request) {
   if (!TEXT_ID.test(text) || !CONCEPT_TEXTS.some((t) => t.id === text)) {
     return NextResponse.json({ error: 'invalid_text' }, { status: 400 })
   }
-  const bank = await loadMcBank('chinese')
+  // DB 內按篇名 pattern 抽 4 題，唔載入成科中文池（egress 減量 2026-12-18）。
+  // seed 固定，同一篇每次預覽同一組題；conceptPreview 再確認篇名命中。
+  const bank = (await loadSampledBank('chinese', {
+    types: ['mc'],
+    limit: 4,
+    seed: `concept-preview:${text}`,
+    contentPattern: TITLE_PATTERN_SOURCES[text] ?? null,
+    accept: (q) => q.type === 'mc' && textsInQuestion(q.content, q.topicZh).includes(text),
+  })) as MCQuestion[]
   const items = conceptPreview(bank, text)
   for (const item of items) {
     if ('correctIndex' in item || 'options' in item || 'referenceAnswer' in item) {

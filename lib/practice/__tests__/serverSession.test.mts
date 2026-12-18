@@ -4,6 +4,7 @@ import type { MCQuestion } from '../../../data/questions/types.ts'
 import {
   assertNoAnswerLeak,
   buildSession,
+  buildSessionV3,
   decodeSession,
   gradeSession,
 } from '../serverSession.ts'
@@ -103,6 +104,26 @@ describe('serverSession', () => {
       const answered = g.details.find((d) => d.answered)
       assert.ok(answered && typeof answered.correctIndex === 'number')
     }
+  })
+
+  it('v3 session grades from session questions only, no pool replay', () => {
+    const bank = [sample, sample2]
+    const { token, publicItems } = buildSessionV3('math', bank, 2)
+    assert.equal(decodeSession(token)?.v, 3)
+    const answers = publicItems.map((item) => {
+      const bankQ = bank.find((q) => q.id === item.id)!
+      const correctText = bankQ.options[bankQ.correctIndex]
+      return { id: item.id, chosenIndex: item.options.indexOf(correctText) }
+    })
+    // 判分只需要 session 嗰幾題（按 id 攞返嚟），次序唔同都得
+    const g = gradeSession(token, answers, [...bank].reverse())
+    assert.equal(g.ok, true)
+    if (g.ok) {
+      assert.equal(g.score, 2)
+      assert.equal(g.total, 2)
+    }
+    const leaks = assertNoAnswerLeak({ token, items: publicItems })
+    assert.deepEqual(leaks, [])
   })
 
   it('rejects empty answers and does not leak keys', () => {

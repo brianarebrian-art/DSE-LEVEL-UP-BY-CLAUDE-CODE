@@ -50,7 +50,10 @@ export type PublicSessionItem = {
 
 /** v2 token payload — never includes answer keys or shuffled option text. */
 export type SessionPayload = {
-  v: 2
+  // v3（2026-12-18 egress 減量）：選項洗牌逐題由 seed+id 決定，
+  // 判分按 id 攞題就夠，唔使 replay 成科池洗牌。v2 token 保留判分
+  // 兼容（2 小時過期），新 session 一律出 v3。
+  v: 2 | 3
   sessionId: string
   subjectId: string
   seed: string
@@ -93,7 +96,7 @@ export function decodeSession(token: string): SessionPayload | null {
     const parsed = JSON.parse(
       Buffer.from(body, 'base64url').toString('utf8'),
     ) as SessionPayload
-    if (parsed.v !== 2 || !parsed.sessionId || !Array.isArray(parsed.itemIds)) return null
+    if ((parsed.v !== 2 && parsed.v !== 3) || !parsed.sessionId || !Array.isArray(parsed.itemIds)) return null
     if (parsed.itemIds.length === 0 || parsed.itemIds.length > 40) return null
     if (Date.now() > parsed.exp) return null
     return parsed
@@ -206,6 +209,48 @@ export function buildSession(
   }
 }
 
+/** v3 逐題選項洗牌：rng 只由 seed+題 id 決定，判分唔使知成池次序。 */
+function shuffleOptionsV3(q: MCQuestion, seed: string) {
+  return shuffleOptions(q, mulberry32(hashSeed(`${seed}:${q.id}`)))
+}
+
+/**
+ * v3 session：題目已經由 DB 分層抽好（≤40），呢度只洗選項次序同簽 token。
+ * itemIds 次序即出題次序。
+ */
+export function buildSessionV3(
+  subjectId: string,
+  questions: MCQuestion[],
+  size: number,
+): { token: string; publicItems: PublicSessionItem[]; sessionId: string } {
+  const seed = randomBytes(16).toString('hex')
+  const picked = questions.slice(0, Math.min(size, questions.length))
+  const publicItems = picked.map((q) => {
+    const sh = shuffleOptionsV3(q, seed)
+    return {
+      id: q.id,
+      content: q.content,
+      contentEn: q.contentEn,
+      options: sh.options,
+      optionsEn: sh.optionsEn,
+      marks: q.marks,
+      topic: q.topic,
+      topicZh: q.topicZh,
+      difficulty: q.difficulty,
+    }
+  })
+  const sessionId = randomBytes(12).toString('hex')
+  const payload: SessionPayload = {
+    v: 3,
+    sessionId,
+    subjectId,
+    seed,
+    exp: Date.now() + 2 * 60 * 60 * 1000,
+    itemIds: picked.map((q) => q.id),
+  }
+  return { token: encodeSession(payload), publicItems, sessionId }
+}
+
 export type GradeDetail = {
   id: string
   correct: boolean
@@ -233,7 +278,34 @@ export function gradeSession(
   if (session.subjectId && bank.length === 0) {
     return { ok: false, error: 'empty_bank' }
   }
-  const replayed = replaySessionItems(session.seed, session.itemIds, bank)
+  // v3：bank 只需含 session 嗰幾題（按 id 攞），逐題重算洗牌。
+  // v2：舊 token 要成池 replay，先至對得返當時嘅抽題次序。
+  const replayed =
+    session.v === 3
+      ? (() => {
+          const byId = new Map(bank.map((q) => [q.id, q]))
+          const rows = session.itemIds.map((id) => byId.get(id))
+          if (rows.some((q) => !q)) return null
+          return (rows as MCQuestion[]).map((q) => {
+            const sh = shuffleOptionsV3(q, session.seed)
+            return {
+              q,
+              correctShuffledIndex: sh.correctShuffledIndex,
+              public: {
+                id: q.id,
+                content: q.content,
+                contentEn: q.contentEn,
+                options: sh.options,
+                optionsEn: sh.optionsEn,
+                marks: q.marks,
+                topic: q.topic,
+                topicZh: q.topicZh,
+                difficulty: q.difficulty,
+              },
+            }
+          })
+        })()
+      : replaySessionItems(session.seed, session.itemIds, bank)
   if (!replayed) return { ok: false, error: 'session_bank_mismatch' }
 
   // One answer per id (first wins); ignore unknowns / duplicates after first

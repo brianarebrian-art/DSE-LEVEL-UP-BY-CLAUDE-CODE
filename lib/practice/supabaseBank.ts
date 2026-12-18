@@ -9,6 +9,7 @@ import {
   type SubjectDbMapping,
 } from './subjectMap'
 import { normalizeBankRows, type RawBankRow } from './normalizeBank'
+import { hiddenTopicsForSubject, withheldIdsForSubject } from './withheld'
 
 /**
  * Server-side read-only Supabase question bank loader (v2.1 — Competitor-Protected).
@@ -358,6 +359,154 @@ export async function loadQuestionFromSupabase(
     await sleep(200)
   }
   throw lastError instanceof Error ? lastError : new Error('Supabase question fetch failed')
+}
+
+const RPC_TIMEOUT_MS = 10_000
+
+type RpcRow = RawBankRow & { sel?: number }
+
+/** PostgREST RPC（service_role）：抽題／按 id 攞題都經呢度，唔拉成科池。 */
+async function postRpc<T>(name: string, body: Record<string, unknown>): Promise<T> {
+  const baseUrl = resolveSupabaseUrl()
+  if (!baseUrl) throw new Error('SUPABASE_URL is not configured')
+  let lastError: unknown = null
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await fetchWithTimeout(
+        `${baseUrl}/rest/v1/rpc/${name}`,
+        {
+          method: 'POST',
+          headers: { ...getHeaders(), 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          cache: 'no-store',
+        },
+        RPC_TIMEOUT_MS,
+      )
+      if (!res.ok) {
+        const transient = res.status === 429 || res.status >= 500
+        if (!transient || attempt === 2) {
+          throw new Error(`Supabase RPC ${name} failed (${res.status})`)
+        }
+        lastError = new Error(`Supabase RPC ${name} failed (${res.status})`)
+      } else {
+        return (await res.json()) as T
+      }
+    } catch (err) {
+      lastError = err
+      if (attempt === 2) throw err
+    }
+    await sleep(200)
+  }
+  throw lastError instanceof Error ? lastError : new Error(`Supabase RPC ${name} failed`)
+}
+
+/** RPC 回嘅行（base＋英文配對）正規化，順序跟 RPC 嘅 sel（抽題次序）。 */
+function normalizeRpcRows(
+  subjectId: string,
+  rows: RpcRow[],
+): AnyQuestion[] {
+  const selByBase = new Map<string, number>()
+  for (const row of rows) {
+    const baseId = row.id.replace(/_en$/, '')
+    if (typeof row.sel === 'number' && !selByBase.has(baseId)) {
+      selByBase.set(baseId, row.sel)
+    }
+  }
+  const normalized = withoutWithheld(
+    subjectId,
+    normalizeBankRows(rows, subjectId).filter((q) =>
+      topicBelongsToFrontendSubject(subjectId, q.topic),
+    ),
+  )
+  return normalized.sort(
+    (a, b) => (selByBase.get(a.id) ?? 0) - (selByBase.get(b.id) ?? 0),
+  )
+}
+
+export interface SampleQuestionsOptions {
+  /** 題型；mixed 模式傳 ['mc','text','long']。 */
+  types: readonly string[]
+  /** 1..40（SQL 再夾一次）。 */
+  limit: number
+  seed: string
+  topic?: string | null
+  /** 已見過題 id：優先避開，池唔夠先至用返（cooldown）。 */
+  cooldownIds?: readonly string[]
+  /** 題幹／課題名 pattern（指定文言篇章、概念網預覽）。 */
+  contentPattern?: string | null
+  /** 題型輪替（混合練習），唔做課題×難度分層。 */
+  mixed?: boolean
+  /** 正規化後再篩（例如按篇辨認）：唔合格唔計入 limit，會補抽。 */
+  accept?: (q: AnyQuestion) => boolean
+}
+
+/**
+ * DB 內分層隨機抽題（egress 減量 2026-12-18）：RPC
+ * `sample_practice_questions` 喺 DB 內分層（課題輪替×難度交錯、
+ * cooldown 優先），只回抽中嘅 ≤40 題連英文配對行，唔再成科題池
+ * 拉返 server 先抽。正規化跌走（例如 MC 推導唔到答案）或者 accept
+ * 篩走嘅題，會用 hard-exclude 補抽，最多補兩輪；池本身唔夠就如實回少啲。
+ */
+export async function sampleQuestionsFromSupabase(
+  subjectId: string,
+  opts: SampleQuestionsOptions,
+): Promise<AnyQuestion[]> {
+  const mapping = subjectDbMapping(subjectId)
+  if (!mapping) return []
+  const limit = Math.max(1, Math.min(40, Math.floor(opts.limit) || 1))
+  const withheld = withheldIdsForSubject(subjectId)
+  const seen = new Set<string>()
+  const accepted: AnyQuestion[] = []
+
+  for (let round = 0; round < 3 && accepted.length < limit; round++) {
+    const requested = limit - accepted.length
+    const rows = await postRpc<RpcRow[]>('sample_practice_questions', {
+      p_db_subject: mapping.db,
+      p_topic_prefix: mapping.topicPrefix ?? null,
+      p_exclude_topic_prefixes: mapping.excludeTopicPrefixes ?? [],
+      p_topic: opts.topic ?? null,
+      p_types: [...opts.types],
+      p_limit: requested,
+      p_seed: round === 0 ? opts.seed : `${opts.seed}:topup${round}`,
+      p_cooldown_ids: [...(opts.cooldownIds ?? [])],
+      p_hard_exclude_ids: [...withheld, ...seen],
+      p_hidden_topics: hiddenTopicsForSubject(subjectId),
+      p_content_pattern: opts.contentPattern ?? null,
+      p_mixed: opts.mixed ?? false,
+    })
+    if (!Array.isArray(rows) || rows.length === 0) break
+    const baseCount = rows.filter((r) => !r.id.endsWith('_en')).length
+    for (const row of rows) seen.add(row.id.replace(/_en$/, ''))
+    for (const q of normalizeRpcRows(subjectId, rows)) {
+      if (accepted.length >= limit) break
+      if (opts.accept && !opts.accept(q)) continue
+      if (!accepted.some((a) => a.id === q.id)) accepted.push(q)
+    }
+    // RPC 回唔足要求數 = 合資格池已經抽晒，唔好再補抽空轉。
+    if (baseCount < requested) break
+  }
+  return accepted
+}
+
+/**
+ * 按 id 批量攞題（續做上一節、收藏 bundle、判分）：RPC 只回指定 id
+ * 連英文配對行（≤80），唔載入成科題池。回傳次序跟傳入 id 次序。
+ */
+export async function loadQuestionsByIdsFromSupabase(
+  subjectId: string,
+  ids: readonly string[],
+): Promise<AnyQuestion[]> {
+  const mapping = subjectDbMapping(subjectId)
+  if (!mapping || ids.length === 0) return []
+  const wanted = [...new Set(ids.map((id) => id.replace(/_en$/, '')))].slice(0, 80)
+  const rows = await postRpc<RpcRow[]>('practice_questions_by_ids', {
+    p_db_subject: mapping.db,
+    p_ids: wanted,
+    p_topic_prefix: mapping.topicPrefix ?? null,
+    p_exclude_topic_prefixes: mapping.excludeTopicPrefixes ?? [],
+  })
+  if (!Array.isArray(rows)) return []
+  return normalizeRpcRows(subjectId, rows)
 }
 
 async function loadSubjectQuestions(

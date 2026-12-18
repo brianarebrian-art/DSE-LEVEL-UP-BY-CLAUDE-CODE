@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
-import { loadBank } from '@/lib/practice/bankCache'
+import { loadBankByIds, loadSampledBank } from '@/lib/practice/bankCache'
 import { buildTopicNote } from '@/lib/notes/notes'
 import { noteCount } from '@/lib/practice/noteCount'
 import { SUBJECT_TOPICS } from '@/data/questions/summary.generated'
@@ -65,7 +65,23 @@ export async function POST(request: Request) {
       ? undefined
       : ({ subjectId, topic: topicId, total: attempted, wrong: wrong ?? 0 } as TopicStatEntry)
 
-  const bank = await loadBank(subjectId)
+  // Egress 減量（2026-12-18）：唔載入成科池。課題內固定 seed 抽 40 題
+  // 攞陷阱段（同一課題每次同一組，穩定），學生錯題另外按 id 攞齊，
+  // 唔會因為抽唔中就冇咗「你錯過嘅題」。總數／難度分佈下面用題數
+  // RPC 真數覆蓋，唔受抽樣影響。
+  const [sampled, mistakeQuestions] = await Promise.all([
+    loadSampledBank(subjectId, {
+      types: ['mc'],
+      limit: 40,
+      seed: `notes-topic:${subjectId}:${topicId}`,
+      topic: topicId,
+    }),
+    loadBankByIds(subjectId, mistakes.map((m) => m.questionId)),
+  ])
+  const bank = [...sampled]
+  for (const q of mistakeQuestions) {
+    if (!bank.some((b) => b.id === q.id)) bank.push(q)
+  }
   const note = buildTopicNote(topicId, topic?.zh ?? topicId, topic?.emoji ?? '', bank, mistakes, stat)
   note.total = topicCounts.total
   note.difficulty = { easy: topicCounts.easy, medium: topicCounts.medium, hard: topicCounts.hard }

@@ -1,20 +1,19 @@
 import { NextResponse } from 'next/server'
 import { randomBytes } from 'node:crypto'
 import { assertNoAnswerLeak } from '@/lib/practice/serverSession'
-import { loadBank, loadMcBank, loadWrittenBank } from '@/lib/practice/bankCache'
+import { loadBankByIds, loadSampledBank } from '@/lib/practice/bankCache'
 import { toPublicMcSeeded, toPublicWritten } from '@/lib/practice/publicQuestion'
 import {
   checkCatalogRateLimit,
   DEFAULT_CATALOG_SLICE,
   MAX_CATALOG_SLICE,
-  selectAntiCheatSlice,
-  selectMixedSlice,
   STUDENT_SEED_COOKIE,
 } from '@/lib/practice/antiCheat'
 import {
   isSetTextId,
   parseSetTextQType,
   questionBelongsToSetText,
+  setTextPatternSource,
   SET_TEXT_TOPIC,
 } from '@/lib/setTexts'
 import type { AnyQuestion } from '@/data/questions/types'
@@ -25,8 +24,8 @@ import { safeLog } from '@/lib/safeLog'
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 /**
- * Cold instance 第一次載入成科題池實測可達 ~17 秒（2026-12-12 math），
- * 明確俾足時間，唔好俾平台預設上限斬斷變 500。
+ * 抽題行 DB RPC（egress 減量 2026-12-18），唔再載入成科題池；
+ * 保留 maxDuration 係俾 Supabase 暫時性慢回應有退避重試空間。
  */
 export const maxDuration = 60
 
@@ -116,16 +115,6 @@ export async function GET(request: Request) {
     }
   }
 
-  // 題池載入同登入狀態解析並行：cold instance 載池最耐，唔好等 auth
-  // 返嚟先開始。限流擋咗都只係背景暖咗 server 快取，唔出任何題目。
-  const bankPromise =
-    kind === 'written'
-      ? loadWrittenBank(subjectId)
-      : kind === 'mixed'
-        ? loadBank(subjectId)
-        : loadMcBank(subjectId)
-  bankPromise.catch(() => {})
-
   // Resolve deterministic per-student seed (authenticated userId or HttpOnly guest cookie)
   let authUserId: string | null = null
   try {
@@ -156,63 +145,54 @@ export async function GET(request: Request) {
   // Rotate pool salt per request batch while keeping option shuffle stable per (studentSeed, questionId)
   const poolSeed = `${studentSeed}:${subjectId}:${kind}:${topicFilter ?? '*'}:${setText ?? '*'}:${qtype ?? '*'}:${Math.floor(Date.now() / 60_000)}`
 
-  // 按篇／純題型篩選喺抽題之前做，抽題器只見到合資格的池。
-  // 篇章辨認只套用喺 reading_classical 課題（見 lib/setTexts.ts）。
-  const scopedBank = <T extends AnyQuestion>(bank: T[]): T[] => {
-    let pool = bank
-    if (setText !== null) {
-      pool = pool.filter(
-        (q) => q.topic === SET_TEXT_TOPIC && questionBelongsToSetText(q, setText),
-      )
-    }
-    if (qtype === 'text' || qtype === 'long') {
-      pool = pool.filter((q) => q.type === qtype)
-    }
-    return pool
-  }
-
   // 續做上一節：學生已見過嗰節題目，按 id 原序攞返（仍行 allowlist 投影、
-  // 限流照舊）。冇 ids 就照舊隨機抽池，唔俾用 ids 掃全庫（上限 40）。
+  // 限流照舊）。冇 ids 就 DB 內分層隨機抽題，只回抽中嘅 ≤40 題，
+  // 唔再成科題池拉返 server 先抽（egress 減量 2026-12-18）。
   const wantedIds = idsParam
     ? idsParam.split(',').map((x) => x.trim()).filter((x) => x && x.length <= 120).slice(0, MAX_CATALOG_SLICE)
     : []
+  const types =
+    kind === 'mixed'
+      ? ['mc', 'text', 'long']
+      : kind === 'written'
+        ? qtype === 'text' || qtype === 'long'
+          ? [qtype]
+          : ['text', 'long']
+        : ['mc']
+  // 按篇辨認：DB 用篇名 pattern 預篩，正規化後再用同一辨認式確認，
+  // 唔合格嘅補抽，唔會出錯篇嘅題。
+  const acceptSetText =
+    setText !== null
+      ? (q: AnyQuestion) => q.topic === SET_TEXT_TOPIC && questionBelongsToSetText(q, setText)
+      : undefined
   // 載入／投影任何一步出錯（Supabase 5xx、逾時、正規化異常）都要回
   // 結構化 503，唔好未處理拋錯變 HTML 500 —— 前端先至可以自動重試，
   // 學生亦唔會俾誤導去以為自己部機冇網。錯誤細節只入 server log。
   let resolvedQuestions: (ReturnType<typeof toPublicWritten> | ReturnType<typeof toPublicMcSeeded>)[]
   try {
-    if (kind === 'mixed') {
-      const pool = scopedBank(await bankPromise as Awaited<ReturnType<typeof loadBank>>)
-      const picked =
-        wantedIds.length > 0
-          ? pickByIds(pool, wantedIds)
-          : selectMixedSlice(pool, { seed: poolSeed, limit, topicFilter, excludeIds })
-      resolvedQuestions = picked.map((q) =>
-        q.type === 'mc' ? toPublicMcSeeded(q, studentSeed) : toPublicWritten(q),
-      )
-    } else if (kind === 'written') {
-      const pool = scopedBank(await bankPromise as Awaited<ReturnType<typeof loadWrittenBank>>)
-      resolvedQuestions =
-        wantedIds.length > 0
-          ? pickByIds(pool, wantedIds).map(toPublicWritten)
-          : selectAntiCheatSlice(pool, {
-              seed: poolSeed,
-              limit,
-              topicFilter,
-              excludeIds,
-            }).map(toPublicWritten)
-    } else {
-      const pool = scopedBank(await bankPromise as Awaited<ReturnType<typeof loadMcBank>>)
-      resolvedQuestions =
-        wantedIds.length > 0
-          ? pickByIds(pool, wantedIds).map((q) => toPublicMcSeeded(q, studentSeed))
-          : selectAntiCheatSlice(pool, {
-              seed: poolSeed,
-              limit,
-              topicFilter,
-              excludeIds,
-            }).map((q) => toPublicMcSeeded(q, studentSeed))
-    }
+    const picked =
+      setText !== null && topicFilter !== null && topicFilter !== SET_TEXT_TOPIC
+        ? []
+        : wantedIds.length > 0
+        ? pickByIds(
+            (await loadBankByIds(subjectId, wantedIds)).filter(
+              (q) => types.includes(q.type) && (!acceptSetText || acceptSetText(q)),
+            ),
+            wantedIds,
+          )
+        : await loadSampledBank(subjectId, {
+            types,
+            limit,
+            seed: poolSeed,
+            topic: setText !== null ? SET_TEXT_TOPIC : topicFilter,
+            cooldownIds: [...excludeIds],
+            contentPattern: setText !== null ? setTextPatternSource(setText) : null,
+            mixed: kind === 'mixed',
+            accept: acceptSetText,
+          })
+    resolvedQuestions = picked.map((q) =>
+      q.type === 'mc' ? toPublicMcSeeded(q, studentSeed) : toPublicWritten(q),
+    )
   } catch (err) {
     safeLog('error', 'catalog bank load failed', err)
     return NextResponse.json(

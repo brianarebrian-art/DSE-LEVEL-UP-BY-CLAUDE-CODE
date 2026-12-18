@@ -8,7 +8,7 @@ import {
   serverGradeEnabled,
   serverGradeReady,
 } from '@/lib/practice/serverSession'
-import { loadBank } from '@/lib/practice/bankCache'
+import { loadBank, loadBankByIds } from '@/lib/practice/bankCache'
 import { PREDICTION_DISCLOSURE_ZH } from '@/lib/loop-engineering/disclosure'
 import type { MCQuestion } from '@/data/questions/types'
 
@@ -75,7 +75,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'empty_answers' }, { status: 400 })
   }
 
-  const bank = await loadBank(subjectId)
+  // v3 token 按 id 攞 session 嗰幾題判分；v2 舊 token（2 小時內）
+  // 先至要成池 replay。唔再日常拉成科池（egress 減量 2026-12-18）。
+  const bank =
+    session.v === 3 ? await loadBankByIds(subjectId, session.itemIds) : await loadBank(subjectId)
   const mc = bank.filter((q): q is MCQuestion => q.type === 'mc')
   const graded = gradeSession(token, normalized, mc)
   if (!graded.ok) {

@@ -75,6 +75,15 @@ const SET_TEXT_PATTERNS: Record<string, RegExp> = {
   songci: /念奴嬌|赤壁懷古|聲聲慢|青玉案|詞三首/,
 }
 
+/** 篇名 pattern 原文（DB 抽題／數題 RPC 用，同上面辨認式單一來源）。 */
+export const SET_TEXT_PATTERN_SOURCES: Record<string, string> = Object.fromEntries(
+  Object.entries(SET_TEXT_PATTERNS).map(([id, re]) => [id, re.source]),
+)
+
+export function setTextPatternSource(textId: string): string | null {
+  return SET_TEXT_PATTERN_SOURCES[textId] ?? null
+}
+
 /** 一條題觸及邊幾篇。回傳按十二篇次序排列的篇 id，冇命中就係空陣列。 */
 export function setTextsInQuestion(
   ...blobs: (string | null | undefined)[]
