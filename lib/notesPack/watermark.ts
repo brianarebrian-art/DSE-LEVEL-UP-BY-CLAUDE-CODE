@@ -35,10 +35,11 @@ async function watermarkPdf(
   const pdf = await PDFDocument.load(bytes);
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   for (const page of pdf.getPages()) {
-    const { width } = page.getSize();
+    const { width, height } = page.getSize();
     page.drawText(label, {
       x: 24,
-      y: 18,
+      // Top margin: the bottom stamp overlapped the notes footer.
+      y: height - 20,
       size: 7,
       font,
       color: rgb(0.45, 0.45, 0.45),
