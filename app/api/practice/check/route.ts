@@ -3,7 +3,8 @@ import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { loadBankQuestion } from '@/lib/practice/bankCache'
 import { checkMc, writtenKey } from '@/lib/practice/publicQuestion'
 import { isMCQuestion, isWrittenQuestion } from '@/data/questions/types'
-import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
+import { checkCatalogRateLimit, STUDENT_SEED_COOKIE } from '@/lib/practice/antiCheat'
+import { getSyncUserId } from '@/lib/auth/server'
 import { verifyCheckToken } from '@/lib/practice/serverSession'
 
 export const dynamic = 'force-dynamic'
@@ -51,9 +52,18 @@ export async function POST(request: Request) {
   }
 
   // 限流：check 係提交後揭曉答案，唔好俾人逐題枚舉全庫答案。
+  // 雙桶：學生桶（登入 id 或 guest seed cookie）120 次／10 分鐘，
+  // IP 桶 600 次／10 分鐘兜底輪換 cookie，同時唔好誤傷學校共用 NAT。
   const fwd = request.headers.get('x-forwarded-for')
-  const rateKey = `check:${fwd ? fwd.split(',')[0]?.trim() : request.headers.get('x-real-ip')?.trim() || 'unknown'}`
-  const rate = checkCatalogRateLimit(rateKey, Date.now(), 120)
+  const ip = fwd ? fwd.split(',')[0]?.trim() : request.headers.get('x-real-ip')?.trim() || 'unknown'
+  let authUserId: string | null = null
+  try { authUserId = await getSyncUserId() } catch { authUserId = null }
+  const seedCookie = (request.headers.get('cookie') ?? '')
+    .split(';').map((x) => x.trim()).find((x) => x.startsWith(`${STUDENT_SEED_COOKIE}=`))
+    ?.slice(STUDENT_SEED_COOKIE.length + 1)
+  const studentKey = authUserId ? `u:${authUserId}` : seedCookie && /^[a-f0-9]{16,64}$/i.test(seedCookie) ? `g:${seedCookie}` : `ip:${ip}`
+  const studentRate = checkCatalogRateLimit(`check-student:${studentKey}`, Date.now(), 120)
+  const rate = studentRate.allowed ? checkCatalogRateLimit(`check-ip:${ip}`, Date.now(), 600) : studentRate
   if (!rate.allowed) {
     return NextResponse.json(
       { error: 'rate_limited', retryAfterSeconds: rate.retryAfterSeconds },

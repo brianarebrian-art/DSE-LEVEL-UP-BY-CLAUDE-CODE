@@ -148,9 +148,27 @@ export async function GET(request: Request) {
   // 續做上一節：學生已見過嗰節題目，按 id 原序攞返（仍行 allowlist 投影、
   // 限流照舊）。冇 ids 就 DB 內分層隨機抽題，只回抽中嘅 ≤40 題，
   // 唔再成科題池拉返 server 先抽（egress 減量 2026-12-18）。
-  const wantedIds = idsParam
-    ? idsParam.split(',').map((x) => x.trim()).filter((x) => x && x.length <= 120).slice(0, MAX_CATALOG_SLICE)
-    : []
+  // ids 只俾續做上一節：數量唔准超一節上限、唔准重複灌水、格式要合格。
+  // 超量直接拒絕，唔靜靜截斷，免得變成批量枚舉入口。
+  const rawIds = idsParam ? idsParam.split(',').map((x) => x.trim()) : []
+  if (
+    rawIds.length > MAX_CATALOG_SLICE ||
+    rawIds.some((x) => !x || x.length > 120 || /[\s<>"'\\]/.test(x)) ||
+    new Set(rawIds).size !== rawIds.length
+  ) {
+    return NextResponse.json({ error: 'invalid_ids' }, { status: 400, headers: { 'cache-control': 'no-store' } })
+  }
+  const wantedIds = rawIds
+  if (wantedIds.length > 0) {
+    // 續做係偶發動作，ids 路徑限流嚴過一般抽題（10 次／10 分鐘／學生或 IP）。
+    const idsRate = checkCatalogRateLimit(`ids:${rateKey}`, Date.now(), 10)
+    if (!idsRate.allowed) {
+      return NextResponse.json(
+        { error: 'rate_limited', retryAfterSeconds: idsRate.retryAfterSeconds },
+        { status: 429, headers: { 'cache-control': 'no-store', 'retry-after': String(idsRate.retryAfterSeconds) } },
+      )
+    }
+  }
   const types =
     kind === 'mixed'
       ? ['mc', 'text', 'long']
@@ -176,7 +194,10 @@ export async function GET(request: Request) {
         : wantedIds.length > 0
         ? pickByIds(
             (await loadBankByIds(subjectId, wantedIds)).filter(
-              (q) => types.includes(q.type) && (!acceptSetText || acceptSetText(q)),
+              (q) =>
+                types.includes(q.type) &&
+                (!topicFilter || q.topic === topicFilter) &&
+                (!acceptSetText || acceptSetText(q)),
             ),
             wantedIds,
           )
