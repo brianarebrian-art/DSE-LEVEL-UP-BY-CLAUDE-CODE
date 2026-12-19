@@ -188,6 +188,14 @@ export async function POST(request: Request): Promise<NextResponse> {
       managed_payments: { enabled: false },
       allowed_payment_method_types: ["card"],
       line_items: [lineItem],
+      // Catalogue products carry no description, so keep the honesty
+      // copy visible on the checkout page either way.
+      custom_text: {
+        submit: {
+          message:
+            "線上筆記繼續免費；收費為整理列印包，唔係獨家內容，無教師逐頁審定，唔會保證成績，非考評局教材。Online notes stay free; this pays for the organised print pack, not exclusive content. Not teacher-reviewed page by page, no grade guarantee, not HKEAA material.",
+        },
+      },
       client_reference_id: userId,
       ...(email ? { customer_email: email } : {}),
       metadata,
