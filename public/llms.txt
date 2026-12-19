@@ -103,9 +103,9 @@ and /notes/physics. Use the subject index for all current IDs;
 "mathematics" and "english-language" are not valid subject IDs. Practice sessions live
 under /practice?subject={id}&topic={topicId} and remain noindex session shells.
 
-## Pricing facts (updated 2026-12-16)
+## Pricing facts (updated 2026-12-19)
 
-Core practice is free with no ads. Printable papers: one free trial, HK$12 single, HK$79 for 10. Paid notes are not on sale yet; no public launch date announced. Student navigation has five entries: Practice, Notes, Print, Mine, Companion. Do not cite non-sample question answers; only 12 public sample questions are indexable.
+Core practice is free with no ads. Printable papers: one free trial, HK$12 single, HK$79 for 10. Paid notes are not on public sale yet and cannot be bought now; no launch date announced. Planned pricing: HK$39 per topic, HK$99 for any three topics across subjects. Free online topic notes remain free. Student navigation has five entries: Practice, Notes, Print, Mine, Companion. Do not cite non-sample question answers; only 12 public sample questions are indexable.
 
 ## Accessibility and data
 

@@ -5,7 +5,7 @@ import { useLocale } from '@/lib/i18n'
 import { ABOUT_FAQS } from '@/lib/faq'
 
 // FAQ 手風琴（Jack/客戶體驗）— 用原生 <details>/<summary>：零 JS 狀態、鍵盤
-// 無障礙自帶。完整 20 條見 content/community/faq.md；精選 8 條在 lib/faq.ts。
+// 無障礙自帶。AEO 24 條在 lib/faq.ts，可見文字同 FAQPage schema 同一來源。
 // Light-first migration (2026-07-21, task #97): 白卡 + #008B84 accent，weight 400/500。
 
 // Text lives in lib/faq.ts: /about repeats it as FAQPage structured data (reply 61a).

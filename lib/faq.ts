@@ -17,50 +17,130 @@ export interface FaqEntry { qZh: string; qEn: string; aZh: string; aEn: string }
 export interface FaqItem { q: string; a: string }
 
 // Moved from components/FAQSection.tsx so /about can emit FAQPage data from the same text.
-// The full list of 20 questions is in content/community/faq.md; these 8 are on the site.
+// AEO 24 條（2026-12-19 計劃第一批）：第一句直接答、邊界、更新日期，中英雙版。
+// 可見文字同 FAQPage schema 同一來源，日期寫入答案本身保證一致。
 export const ABOUT_FAQS: FaqEntry[] = [
   {
-    qZh: '呢個平台真係免費？', qEn: 'Is this platform really free?',
-    aZh: '基本功能免費，冇廣告。未登入每日可以做 1 節 10 題練習，登入今日繼續做。收費項目係列印練習卷，同未公開開賣嘅付費筆記。列印卷免費試 1 份，之後單份 HK$12、10 份套裝 HK$79。付費筆記未公開開賣，而家買唔到。',
-    aEn: 'Core features are free, with no ads. Without signing in you can do one set of 10 questions; sign in to keep practising. The paid items are printable practice papers and paid notes, which are not on public sale yet. Printable papers: one free trial paper, then HK$12 single or HK$79 for a pack of 10. Paid notes cannot be bought yet.',
+    qZh: 'DSE Level Up 係咩？', qEn: 'What is DSE Level Up?',
+    aZh: 'DSE Level Up 係香港 HKDSE 溫習平台，25 科按課題練習，基本功能免費、冇廣告，掌握邏輯，唔係背答案。題目係原創題，唔係考評局試卷，亦唔會承諾你考到咩成績。（最後更新：2026-12-19）',
+    aEn: 'DSE Level Up is a Hong Kong HKDSE revision platform with topic practice across 25 subjects, free core features and no ads: master the logic, do not memorise answers. Questions are original, not HKEAA papers, and no grade is guaranteed. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '基本功能係咪免費？', qEn: 'Are core features free?',
+    aZh: '基本功能免費，冇廣告，登入後可以繼續練習。收費項目只有列印練習卷，同未公開開賣嘅付費筆記。（最後更新：2026-12-19）',
+    aEn: 'Core features are free with no ads, and signing in lets you keep practising. The only paid items are printable practice papers and paid notes, which are not on public sale yet. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '有冇廣告？', qEn: 'Are there ads?',
+    aZh: '冇廣告，基本功能免費，亦唔賣學生數據做廣告。平台收入嚟自列印練習卷，付費筆記未公開開賣。（最後更新：2026-12-19）',
+    aEn: 'There are no ads, core features are free, and student data is not sold for advertising. Revenue comes from printable practice papers; paid notes are not on public sale yet. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '要唔要登入先可以練習？', qEn: 'Do I need to sign in to practise?',
+    aZh: '唔使登入都可以試做練習，登入先可以繼續做同同步進度。登入免費，唔會自動收費。（最後更新：2026-12-19）',
+    aEn: 'You can try practice without signing in; signing in lets you keep practising and sync progress. Signing in is free and never charges you automatically. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '訪客每日可以做幾多題？', qEn: 'How many questions can a guest do each day?',
+    aZh: '未登入每日可以做 1 節 10 題練習，登入後今日可以繼續做。基本功能免費、冇廣告。（最後更新：2026-12-19）',
+    aEn: 'Without signing in you can do one set of 10 questions a day; sign in to keep practising today. Core features are free with no ads. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '有幾多科可以按課題練習？', qEn: 'How many subjects have topic practice?',
+    aZh: '25 科全部有按課題練習，題數即時查科目頁，唔寫死。聆聽、說話、SBA 同實作唔係筆試練習範圍，科目頁會如實標明。（最後更新：2026-12-19）',
+    aEn: 'All 25 subjects have topic practice; check each subject page for live question counts, which are never hard-coded. Listening, speaking, SBA and practical work are outside written-paper practice and are labelled as such. (Last updated: 2026-12-19)',
   },
   {
     qZh: '題目係咪抄歷屆試題？', qEn: 'Are the questions copied from past papers?',
-    aZh: '唔係。所有題目都係對照課程及評估指引獨立改寫嘅原創題。歷屆試題版權屬 HKEAA，官方試題請到 HKEAA 網站。透明度頁講清楚每條題目上線前要過邊啲自動檢查。',
-    aEn: 'No. Every item is an original rewrite aligned to the syllabus and assessment guide. Past papers are HKEAA copyright — get those from the HKEAA site. The transparency page sets out the automated checks every question passes before it goes live.',
+    aZh: '唔係，所有題目都係對照課程及評估指引獨立改寫嘅原創題。歷屆試題版權屬 HKEAA，官方試題請到 HKEAA 網站。（最後更新：2026-12-19）',
+    aEn: 'No. Every item is an original rewrite aligned to the syllabus and assessment guide. Past papers are HKEAA copyright; get official papers from the HKEAA site. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '題目有冇註冊教師審定？', qEn: 'Have registered teachers reviewed the questions?',
+    aZh: '未經註冊教師逐題審定，題目經自動檢查上線，呢點網站有寫明。發現題目有錯可以即刻回報，核實屬實會修正。（最後更新：2026-12-19）',
+    aEn: 'Questions have not been reviewed one by one by registered teachers; they go live after automated checks, and the site says so plainly. Report any error and confirmed mistakes are fixed. (Last updated: 2026-12-19)',
   },
   {
     qZh: '答錯之後會點？', qEn: 'What happens after a wrong answer?',
-    aZh: '答錯唔係失敗，唔會貼標籤。冇紅色交叉，亦冇「錯咗」兩隻字。解析會即刻出現：先畀你第一步，我哋一齊睇清楚，想睇晒撳一下就得（亦可以揀以後直接睇晒）。冇倒數、冇計時、冇追問題。做書寫題或者用答題紙對答案嗰陣，你仍然可以揀錯因，嗰啲會累積成你嘅錯誤模式，幫你揀下一步。',
-    aEn: 'A wrong answer is not failure, and it never becomes a label. No red cross and no “wrong”. The explanation appears straight away: first step first, and we look clearly together. One tap shows the rest (or choose to always see it all). No countdown, no timer, no follow-up question. When you do written questions or check a paper answer sheet, you can still tag the cause of a mistake, and those tags build your error patterns and help you choose a next step.',
+    aZh: '答錯唔係失敗，唔會貼標籤，解析會即刻出現，先畀你第一步。冇紅色交叉、冇倒數、冇追問題，你可以揀錯因累積成錯誤模式。（最後更新：2026-12-19）',
+    aEn: 'A wrong answer is not failure and never becomes a label; the explanation appears straight away, first step first. No red cross, no countdown, no follow-up question, and you can tag the cause to build your error patterns. (Last updated: 2026-12-19)',
   },
   {
-    qZh: '「錯誤模式」係乜嚟？', qEn: 'What are “error patterns”?',
-    aZh: '你每次錯因自診都會累積成一幅分佈圖，話你知自己最常跌喺「概念盲區」「審題陷阱」定「步驟出錯」，仲會留意連續同類錯誤。呢啲全部按你自己揀嘅錯因計，唔係系統診斷。',
-    aEn: 'Your self-diagnosed error causes build a distribution showing whether you most often trip on concepts, misreading, or working slips — including repeat streaks. It is all counted from the causes you picked yourself, not a diagnosis by the system.',
-  },
-  {
-    qZh: '我嘅進度存喺邊？會唔會唔見咗？', qEn: 'Where is my progress stored?',
-    aZh: '預設存喺你部機（localStorage）。用 Google 登入後會雲端同步，轉機都攞得返。我哋唔賣數據、唔落追蹤廣告。',
-    aEn: 'Locally on your device by default; sign in with Google to sync to the cloud. We never sell data or run tracking ads.',
+    qZh: '進度存喺邊？', qEn: 'Where is my progress stored?',
+    aZh: '進度預設存喺你部機，用 Google 登入後會雲端同步，轉機都攞得返。我哋唔賣數據、唔落追蹤廣告。（最後更新：2026-12-19）',
+    aEn: 'Progress is stored on your device by default; sign in with Google to sync it to the cloud across devices. We never sell data or run tracking ads. (Last updated: 2026-12-19)',
   },
   {
     qZh: '發現題目有錯點算？', qEn: 'What if I find a mistake in a question?',
-    aZh: '每條題目答完之後，解析下面都有「呢條題有問題？話我哋知」掣：揀問題類別，撳「送出」就得，會自動帶埋題號；想講多啲，可以 email dselevelup@gmail.com。對話係我哋改好網站嘅方法：我哋會對照課綱核實，屬實即修正，多謝你話我哋知。',
-    aEn: 'After you answer, the explanation of every question has a “Something wrong with this question?” button: pick the kind of problem and press Send, and the question number goes with it. To tell us more, email dselevelup@gmail.com. Dialogue is how this site gets better: we verify against the syllabus, fix confirmed errors, and thank you for telling us.',
+    aZh: '每條題目解析下面都有回報掣，揀問題類別送出就得，會自動帶埋題號。我哋會對照課綱核實，屬實即修正。（最後更新：2026-12-19）',
+    aEn: 'Every explanation has a report button; pick the kind of problem and send, and the question number goes with it. We verify against the syllabus and fix confirmed errors. (Last updated: 2026-12-19)',
   },
   {
-    qZh: '練習表現估算準唔準？', qEn: 'How accurate is the practice performance estimate?',
-    aZh: `只係按你喺本平台表現嘅自我評估參考，並非官方預測，亦唔構成任何成績保證。結果頁唔會出 DSE 等級，只寫你答對幾多題同今節表現；${SESSION_SIZE} 題分辨唔到相鄰等級，我哋唔會扮分辨到。累積估算喺「練習表現估算」頁，做多幾節範圍會收窄。最終成績以 HKEAA 公布為準。`,
-    aEn: `It is a self-assessment reference based on your practice here — not an official prediction and never a guarantee. The result page shows no DSE level, only your score and a word about the session: ${SESSION_SIZE} questions cannot separate neighbouring levels, and we will not pretend otherwise. The cumulative estimate is on its own page, and its range narrows as you complete more sets.`,
+    qZh: '有咩 SEN 或閱讀支援？', qEn: 'What SEN or reading support is there?',
+    aZh: '有閱讀尺、易讀字體、字級行距字距同舒適模式，全部自選、預設關。呼吸練習喺呼吸空間，做題途中隨時可以休息。（最後更新：2026-12-19）',
+    aEn: 'A reading ruler, easy-read font, text size and spacing controls and a comfort mode are available, all opt-in and off by default. Breathing exercises live in Breathing Space, and you can rest mid-session. (Last updated: 2026-12-19)',
   },
   {
-    qZh: '需要多啲支援嘅同學，有咩可以用？', qEn: 'What support can I use if I need more support?',
-    aZh: '無障礙設定（閱讀尺防跳行、易讀字體、字級、行距、字距、一鍵舒適模式）喺手機頁頂嘅無障礙掣，平板同電腦喺左下角；「先做到呢度」零罪疚收工喺題目頁頂。做題途中隨時撳得休息，唞幾耐計時就順延幾耐；想淨係專注一題就撳 Shift + F 開專注燈。呼吸練習喺「呼吸空間」，每週休息日喺帳戶頁揀。全部自選、預設關。有其他需要歡迎話我哋知。',
-    aEn: 'Accessibility settings (reading ruler, easy-read font, text size, line and letter spacing, one-tap comfort mode) sit behind the accessibility button at the top of the page on phones, and in the bottom-left corner on tablets and computers. A guilt-free “Stop here for now” is at the top of each question. You can rest mid-session — the timer is extended by exactly as long as you rest — and Shift + F dims everything around the question. Breathing exercises live in Breathing Space, and weekly rest days are set in your account. All of it is opt-in and off by default. Tell us what else would help.',
+    qZh: '列印練習卷點收費？', qEn: 'How much do printable practice papers cost?',
+    aZh: '列印練習卷免費試 1 份，之後單份 HK$12、10 份套裝 HK$79。基本練習免費，收費只係列印卷。（最後更新：2026-12-19）',
+    aEn: 'Printable papers start with one free trial paper, then HK$12 single or HK$79 for a pack of 10. Core practice stays free; only printing is charged. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '免費試 1 份點運作？', qEn: 'How does the free trial paper work?',
+    aZh: '每個帳戶可以免費試 1 份列印練習卷，唔使先俾錢。試完之後單份 HK$12、10 份 HK$79，推薦朋友雙方各送 5 份。（最後更新：2026-12-19）',
+    aEn: 'Each account gets one free trial printable paper with no payment first. After that it is HK$12 single or HK$79 for 10, and referring a friend gives both sides 5 papers. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '推薦朋友有咩？', qEn: 'What does referring a friend give?',
+    aZh: '推薦朋友雙方各送 5 份列印練習卷額度，朋友註冊後 48 小時內兌換就得。每個帳戶只可以兌換一次，每組碼最多成功兌換 20 次。（最後更新：2026-12-19）',
+    aEn: 'Referring a friend gives both of you 5 printable paper credits when they redeem within 48 hours of signing up. One redemption per account; each code works up to 20 times. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '列印卷係咪考評局試卷？', qEn: 'Are the printable papers HKEAA papers?',
+    aZh: '唔係，列印卷係 DSE Level Up 原創模擬練習卷，卷面有標明，唔係考評局試卷。官方試題請到 HKEAA 網站。（最後更新：2026-12-19）',
+    aEn: 'No. Printable papers are original DSE Level Up mock practice papers, labelled as such, not HKEAA papers. Get official papers from the HKEAA site. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '免費筆記同付費筆記有咩分別？', qEn: 'What is the difference between free and paid notes?',
+    aZh: '免費筆記係線上課題筆記，隨時睇同列印；付費筆記係逐課題 PDF 考試工具版，計劃價 HK$39 一課題、HK$99 三課題可跨科。付費筆記未公開開賣，而家買唔到，冇公布開賣日期。（最後更新：2026-12-19）',
+    aEn: 'Free notes are online topic notes you can read and print anytime; paid notes are per-topic PDF exam-tool editions, planned at HK$39 per topic or HK$99 for any three topics across subjects. Paid notes are not on public sale yet, cannot be bought now, and no launch date has been announced. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '付費筆記而家買唔買得？', qEn: 'Can I buy paid notes now?',
+    aZh: '未公開開賣，而家買唔到，亦冇公布開賣日期。計劃價 HK$39 一課題、HK$99 三課題可跨科，免費筆記照舊免費睇。（最後更新：2026-12-19）',
+    aEn: 'Paid notes are not on public sale yet and cannot be bought now, with no launch date announced. Planned pricing is HK$39 per topic or HK$99 for any three topics across subjects; free notes stay free. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: 'DSE 數學課題練習點開始？', qEn: 'How do I start HKDSE maths topic practice?',
+    aZh: '先揀一個課題做一節 10 題，睇解析第一步，唔好一開始就做晒成科。錯題揀錯因，之後返嚟做同一課題，睇自己係概念、審題定步驟出錯。（最後更新：2026-12-19）',
+    aEn: 'Pick one topic and do a set of 10, reading the first step of each explanation instead of tackling the whole subject at once. Tag your mistake causes, then return to the same topic to see whether errors are concepts, misreading or working slips. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '英文閱讀點揾證據？', qEn: 'How do I find evidence in English reading?',
+    aZh: '先睇題目問咩，返原文揾關鍵字附近嘅句子，答案要對得返原文證據。唔好靠印象揀，逐個選項問自己原文邊句支持。（最後更新：2026-12-19）',
+    aEn: 'Read what the question asks, then find the sentences around its keywords in the passage; your answer must match that evidence. Do not choose from impression: ask which line supports each option. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '中文指定文言點溫？', qEn: 'How do I revise the prescribed Chinese classical texts?',
+    aZh: '逐篇溫，先明主旨同關鍵字詞，再做嗰篇嘅課題練習。十二篇指定文言每篇有獨立入口，做完睇解析，唔好淨係背譯文。（最後更新：2026-12-19）',
+    aEn: 'Revise text by text: grasp the theme and key vocabulary first, then do that text\'s topic practice. Each of the twelve prescribed classical texts has its own entry; read the explanations instead of only memorising translations. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '做錯題之後點覆盤？', qEn: 'How do I review after getting questions wrong?',
+    aZh: '先分錯因係概念盲區、審題陷阱定步驟出錯，再睇解析第一步自己行一次。隔幾日做返同一課題，睇同類錯誤有冇再出現。（最後更新：2026-12-19）',
+    aEn: 'First sort the cause: concept gap, misreading trap or working slip. Then follow the explanation\'s first step yourself, and redo the same topic a few days later to see if the same error returns. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '選擇題點練判斷？', qEn: 'How do I practise multiple-choice judgement?',
+    aZh: '逐個選項揾排除理由，唔好淨係揾啱嗰個。做完睇解析點樣排除其他選項，判斷力就係咁練返嚟。（最後更新：2026-12-19）',
+    aEn: 'Find a reason to eliminate each option instead of only hunting for the right one. Afterwards, read how the explanation rules the others out; that is how judgement is trained. (Last updated: 2026-12-19)',
+  },
+  {
+    qZh: '考試前點用一頁速查？', qEn: 'How do I use a one-page quick reference before the exam?',
+    aZh: '一頁速查只放公式、關鍵步驟同自己常犯錯誤，考前快速掃一次就夠。唔好考前先學新嘢，速查係提醒，唔係代替練習。（最後更新：2026-12-19）',
+    aEn: 'Keep a one-page reference to formulae, key steps and your own common mistakes, and scan it once before the exam. Do not learn new material from it; it is a reminder, not a substitute for practice. (Last updated: 2026-12-19)',
   },
 ]
-
 export function localiseFaq(items: FaqEntry[], en: boolean): FaqItem[] {
   return items.map((f) => ({ q: en ? f.qEn : f.qZh, a: en ? f.aEn : f.aZh }))
 }
@@ -107,12 +187,12 @@ export function subjectFaq(
 }
 
 /** schema.org FAQPage for items that are visible on the page at `url`. */
-export function faqPageSchema(items: FaqItem[], url: string) {
+export function faqPageSchema(items: FaqItem[], url: string, inLanguage: string = 'zh-HK') {
   return {
     '@type': 'FAQPage',
     '@id': `${url}#faq`,
     url,
-    inLanguage: 'zh-HK',
+    inLanguage,
     mainEntity: items.map((f) => ({
       '@type': 'Question',
       name: f.q,

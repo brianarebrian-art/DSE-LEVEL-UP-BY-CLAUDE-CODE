@@ -15,13 +15,13 @@
 
 DSE Level Up 是一個為香港中學文憑試（DSE）考生而設的免費溫習平台，協助中四至中六學生以短題練習判斷及常見陷阱、檢視學習進度，並透過解析備試。平台不是整卷模擬考。毋須登入即可開始練習；可選 Google 登入只用於跨裝置同步，不會解鎖付費內容。平台不隸屬香港考試及評核局（HKEAA），亦不保證考試成績。
 
-平台永久免費、無廣告、無付費層或付費牆。已登入用戶可無限練習。未登入用戶目前每部裝置可完成一節試用練習，之後需登入才可繼續。此限制與 Source of Truth（2026-11-10 核實）所載「無限題數／不需登入」有差異；較新的專案憲章（2026-11-20）記錄了訪客試用限制。本 README 保留此差異，不將「免費」誤述為訪客無限制；請以最新官網介面及憲章為準。
+基本功能免費、無廣告。已登入用戶可無限練習；未登入每日可做 1 節 10 題，登入後今日可繼續。收費項目：列印練習卷免費試 1 份，之後單份 HK$12、10 份套裝 HK$79，推薦朋友雙方各送 5 份；付費筆記計劃價 HK$39 一課題、HK$99 三課題可跨科，未公開開賣、冇公布開賣日期。價錢以官網為準（2026-12-19 核實）。
 
 ## 主要功能
 
 以下為 Source of Truth 截至 2026-11-10 所記錄的公開功能；題庫數字為 2026-11-06 核實的快照，會隨題庫變更。詳情參閱[首頁](https://www.dselevelup.com/)、[網站介紹](https://www.dselevelup.com/about)、[科目頁](https://www.dselevelup.com/subjects)、[透明度頁](https://www.dselevelup.com/transparency)、[方法論](https://www.dselevelup.com/methodology)、[信任中心](https://www.dselevelup.com/trust)及[llms.txt](https://www.dselevelup.com/llms.txt)。最新題數請查看[透明度頁](https://www.dselevelup.com/transparency)。
 
-- 25 個 HKDSE 甲類科目（M1、M2 分開計）；當時有 26,419 道練習中題目：25,358 道選擇題及 1,061 道書寫題。
+- 25 科按課題練習；題數即時查科目頁，唔寫死。
 - 短題選擇題練習及解析；一節約 10 題、約 15 分鐘。答錯後先提供第一步提示。
 - 書寫題參考答案自評；不由機器批改，亦不計入準確率或練習表現估算。
 - 練習結果及進度；可選 Google 登入同步進度。部分本機資料（包括收藏、寫作草稿等）不會同步。
@@ -129,13 +129,13 @@ npm run build
 
 DSE Level Up 是一个面向香港中学文凭考试（DSE）考生的免费学习平台，帮助中四至中六学生通过短题练习判断力和常见陷阱、查看学习进度，并通过解析备考。平台不是整卷模拟考试。无需登录即可开始练习；可选 Google 登录仅用于跨设备同步，不会解锁付费内容。平台不隶属于香港考试及评核局（HKEAA），也不保证考试成绩。
 
-平台永久免费、无广告、无付费层或付费墙。已登录用户可无限练习。未登录用户目前每台设备可完成一节试用练习，之后需登录才能继续。这与 Source of Truth（2026-11-10 核实）所载“题数无限／无需登录”有差异；较新的项目宪章（2026-11-20）记录了访客试用限制。本 README 保留该差异，不将“免费”误述为访客无限制；请以最新官网界面和宪章为准。
+基本功能免费、无广告。已登录用户可无限练习；未登录每日可做 1 节 10 题，登录后今日可继续。收费项目：打印练习卷免费试 1 份，之后单份 HK$12、10 份套装 HK$79，推荐朋友双方各送 5 份；付费笔记计划价 HK$39 一课题、HK$99 三课题可跨科，未公开开卖、没有公布开卖日期。价格以官网为准（2026-12-19 核实）。
 
 ## 主要功能
 
 以下为 Source of Truth 截至 2026-11-10 记录的公开功能；题库数字是 2026-11-06 核实的快照，会随题库变更。详情请参阅[首页](https://www.dselevelup.com/)、[网站介绍](https://www.dselevelup.com/about)、[科目页](https://www.dselevelup.com/subjects)、[透明度页](https://www.dselevelup.com/transparency)、[方法论](https://www.dselevelup.com/methodology)、[信任中心](https://www.dselevelup.com/trust)及[llms.txt](https://www.dselevelup.com/llms.txt)。最新题数请查看[透明度页](https://www.dselevelup.com/transparency)。
 
-- 25 个 HKDSE 甲类科目（M1、M2 分开计算）；当时有 26,419 道练习中题目：25,358 道选择题及 1,061 道书写题。
+- 25 科按课题练习；题数即时查科目页，不写死。
 - 短题选择题练习及解析；一节约 10 题、约 15 分钟。答错后先提供第一步提示。
 - 书写题按参考答案自评；不会由机器批改，也不计入准确率或练习表现估算。
 - 练习结果与进度；可选 Google 登录同步进度。部分本地数据（包括收藏、写作草稿等）不会同步。
@@ -234,13 +234,13 @@ npm run build
 
 DSE Level Up is a free study platform for Hong Kong Diploma of Secondary Education (DSE) candidates. It helps secondary students practise reasoning and common traps through short questions, review progress, and study with explanations. It is not a full-length mock-exam platform. Practice can be started without signing in; optional Google sign-in is only for cross-device progress sync and does not unlock paid content. The platform is not affiliated with the Hong Kong Examinations and Assessment Authority (HKEAA) and does not guarantee exam results.
 
-The platform is permanently free, ad-free, and has no paid tier or paywall. Signed-in users can practise without a question or session cap. Guests can currently complete one trial practice session per device and must sign in to continue. This differs from the Source of Truth verified on 2026-11-10, which says practice is unlimited and does not require sign-in; the newer project charter (2026-11-20) records the guest trial limit. This README preserves the discrepancy rather than implying that free access means unlimited guest access. Refer to the current website and charter.
+Core features are free and ad-free. Signed-in users can practise without a cap; guests can do one set of 10 questions a day and sign in to continue today. Paid items: printable practice papers (one free trial, then HK$12 single or HK$79 for 10; referring a friend gives both sides 5 papers) and paid notes (planned HK$39 per topic or HK$99 for any three topics across subjects, not on public sale yet, no launch date announced). Prices verified 2026-12-19; the website prevails.
 
 ## Features
 
 The following public facts are recorded in the Source of Truth as of 2026-11-10. The question-bank figures are a snapshot verified on 2026-11-06 and may change. See the [homepage](https://www.dselevelup.com/), [About](https://www.dselevelup.com/about), [subjects](https://www.dselevelup.com/subjects), [transparency](https://www.dselevelup.com/transparency), [methodology](https://www.dselevelup.com/methodology), [trust](https://www.dselevelup.com/trust), and [llms.txt](https://www.dselevelup.com/llms.txt) for supporting details; use the [transparency page](https://www.dselevelup.com/transparency) for the latest counts.
 
-- 25 HKDSE Category A subjects (M1 and M2 counted separately); the snapshot listed 26,419 active practice questions: 25,358 multiple-choice and 1,061 written-response questions.
+- Topic practice across 25 subjects; check subject pages for live question counts, never hard-coded.
 - Short multiple-choice practice with explanations; a session is about 10 questions and 15 minutes. After an incorrect answer, the first-step hint is shown first.
 - Written-response questions are self-assessed against reference answers, never machine-graded, and excluded from accuracy and practice-performance estimates.
 - Practice results and progress; optional Google sign-in syncs supported progress. Some device-only data, including bookmarks and writing drafts, is not synced.

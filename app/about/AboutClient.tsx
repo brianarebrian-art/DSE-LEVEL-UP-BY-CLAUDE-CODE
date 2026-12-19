@@ -633,7 +633,7 @@ export default function AboutClient() {
       </FiguresSection>
         </section>
 
-        {/* FAQ（精選 8 條；完整 20 條見 content/community/faq.md） */}
+        {/* FAQ（AEO 24 條，lib/faq.ts） */}
         <FAQSection />
 
         {/* Contact */}

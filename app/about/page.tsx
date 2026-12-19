@@ -38,7 +38,7 @@ export async function generateMetadata() {
 function faqJsonLd(en: boolean) {
   return {
     '@context': 'https://schema.org',
-    ...faqPageSchema(localiseFaq(ABOUT_FAQS, en), `${SITE_ORIGIN}/about`),
+    ...faqPageSchema(localiseFaq(ABOUT_FAQS, en), `${SITE_ORIGIN}/about`, en ? 'en' : 'zh-HK'),
   }
 }
 
