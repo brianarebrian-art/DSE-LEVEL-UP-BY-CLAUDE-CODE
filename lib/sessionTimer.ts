@@ -7,7 +7,9 @@
 // 3. —— 開咗「隱藏練習計時器」就連倒數同提示都唔出。
 // 4. 唔加排行榜、streak、同齡比較 —— 倒數只係畀自己感受節奏。
 //
-// 純 localStorage 偏好，唔上雲（同逐題計時一致）。
+// 2026-12-20 起登入＋同意後同步（同逐題計時一致，lib/syncExtra.ts）。
+
+import { markSyncExtraChanged } from '@/lib/syncMark'
 
 export const SESSION_TIMER_KEY = 'dse_session_timer'
 
@@ -36,6 +38,7 @@ export function setSessionTimer(v: SessionTimerOption): void {
 if (typeof window === 'undefined') return
 try {
 localStorage.setItem(SESSION_TIMER_KEY, String(v))
+markSyncExtraChanged(SESSION_TIMER_KEY)
 } catch {
 /* ignore */
 }

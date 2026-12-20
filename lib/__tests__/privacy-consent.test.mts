@@ -32,10 +32,11 @@ const { POLICY_VERSION, CONSENT_POINTS, DECLINE_NOTE } = await import('../privac
 //   2. 跑 npm test，由 fail 訊息抄返新 hash 入下面 EXPECTED
 //   3. 兩步都做完先 commit —— 只做第 2 步就係喺閘度作弊
 const EXPECTED = {
-  version: '2026-12-16.v1',
-  // 2026-12-16 (2026-12-16.v1): D12 cross-border disclosure + guardian
-  // consent record. Previous: 4bea369ba774357e (2026-12-14.v2).
-  hash: '646f83ab8df72ee8',
+  version: '2026-12-20.v1',
+  // 2026-12-20 (2026-12-20.v1): cloud-sync three batches incl. writing
+  // draft + logic-log text (何善恒 Brian approved B). Previous baseline
+  // hash was already stale on main (646f83ab8df72ee8 vs actual 6947e6d60342a692).
+  hash: 'cfcf66fe7e009efc',
 }
 
 function policyFingerprint(): string {

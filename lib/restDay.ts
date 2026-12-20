@@ -23,6 +23,7 @@
 // 檔頭嗰句「休息習慣唔上 server」係同一條線。跨機同步要另外開題。
 
 import { hkDayString } from '@/lib/hkTime'
+import { markSyncExtraChanged } from '@/lib/syncMark'
 
 const KEY = 'dse_rest_days'
 
@@ -71,6 +72,7 @@ export function setRestDays(days: Weekday[]): Weekday[] {
   } catch {
     /* ignore */
   }
+  markSyncExtraChanged(KEY)
   // 同頁其他組件即時響應（JustOneCard 聽緊）
   window.dispatchEvent(new Event('dse-rest-day'))
   return clean

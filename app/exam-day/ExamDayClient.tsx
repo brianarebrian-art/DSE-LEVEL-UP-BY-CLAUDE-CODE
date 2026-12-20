@@ -8,6 +8,7 @@ import ExternalLinkGate from '@/components/ExternalLinkGate'
 import ExamPlanner, { PLANNER_KEY, PLANNER_EVENT } from './ExamPlanner'
 import { TIMETABLE_2027 } from '@/lib/examDay/timetable2027'
 import { writePushConfig, examDateOf } from '@/lib/push/client'
+import { markSyncExtraChanged, CLOUD_EXTRA_EVENT } from '@/lib/syncMark'
 import PushSettings, { readSlots, type SlotPrefs } from './PushSettings'
 import {
   resolvePlace, planJourney, suggestNames, stationLabel, lineLabel,
@@ -130,7 +131,12 @@ export default function ExamDayClient() {
   const seq = useRef(0)
 
   const [slots, setSlots] = useState<SlotPrefs>({ night: true, morning: true })
-  useEffect(() => { setPrefs(readPrefs()) }, [])
+  useEffect(() => {
+    setPrefs(readPrefs())
+    const onCloud = () => setPrefs(readPrefs())
+    window.addEventListener(CLOUD_EXTRA_EVENT, onCloud)
+    return () => window.removeEventListener(CLOUD_EXTRA_EVENT, onCloud)
+  }, [])
 
   useEffect(() => { setSlots(readSlots()) }, [])
 
@@ -166,7 +172,7 @@ export default function ExamDayClient() {
 
   const save = (p: Prefs) => {
     setPrefs(p)
-    try { localStorage.setItem(KEY, JSON.stringify(p)) } catch { /* 私隱模式寫唔入，唔阻功能 */ }
+    try { localStorage.setItem(KEY, JSON.stringify(p)); markSyncExtraChanged(KEY) } catch { /* 私隱模式寫唔入，唔阻功能 */ }
   }
   const set = <K extends keyof Prefs>(k: K, v: Prefs[K]) => save({ ...prefs, [k]: v })
 
@@ -404,10 +410,10 @@ export default function ExamDayClient() {
           {/* 上車站」就係喺私隱聲明度講咗一句唔啱嘅嘢 —— 講少咗都係講錯。 */}
           <p className="text-xs text-ink-muted mt-3 leading-relaxed">
             {prefs.mode === 'mtr'
-              ? tr('呢啲設定只存喺你部機。傳去伺服器嘅淨係一個上車站（要攞嗰個站嘅實時班次）—— 試場係邊、幾時考，伺服器一律唔知。',
-                   'These settings stay on your device. Only your boarding station is sent, to fetch live train times — the server never learns your exam centre or exam time.')
-              : tr('呢啲設定只存喺你部機，一個字都唔會傳出去 —— 呢個模式淨係攞天氣，唔使話俾伺服器聽你喺邊。',
-                   'These settings stay on your device and nothing is sent — this mode only fetches the weather, so the server is never told where you are.')}
+              ? tr('未登入時呢啲設定只存喺你部機；登入並同意同步後，會跟帳戶同步到你其他裝置（包括出發同目的地名）。攞實時班次嗰陣，傳去伺服器嘅淨係一個上車站。',
+                   'Signed out, these settings stay on your device. Signed in with sync consent, they follow your account to your other devices, including the place names. Live train times send only your boarding station.')
+              : tr('未登入時呢啲設定只存喺你部機；登入並同意同步後，會跟帳戶同步到你其他裝置（包括出發同目的地名）。呢個模式攞天氣唔使話俾伺服器聽你喺邊。',
+                   'Signed out, these settings stay on your device. Signed in with sync consent, they follow your account to your other devices, including the place names. Weather fetching never tells the server where you are.')}
           </p>
  </div>
 

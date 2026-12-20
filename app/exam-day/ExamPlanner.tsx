@@ -8,9 +8,10 @@ import {
   TIMETABLE_2027, WRITTEN_START, RESULTS_DATE,
   OFFICIAL_SOURCE_ZH, OFFICIAL_SOURCE_EN, daysUntil,
 } from '@/lib/examDay/timetable2027'
+import { markSyncExtraChanged, CLOUD_EXTRA_EVENT } from '@/lib/syncMark'
 
 // 考試日管家升級（2026-12-16）：官方時間表、自選科目、清單、備忘、
-// 家長版、放榜清單。全部只存本機，唔上雲。科目由用戶自己揀，
+// 家長版、放榜清單。2026-12-20 起登入＋同意後同步（含備忘文字）。科目由用戶自己揀，
 // 唔係個人化溫習計劃。倒數只喺呢頁顯示，唔催迫、唔排名。
 
 export const PLANNER_KEY = 'dse_exam_planner_v1'
@@ -46,11 +47,14 @@ export default function ExamPlanner({ en }: { en: boolean }) {
   useEffect(() => {
     setState(readState())
     setMounted(true)
+    const onCloud = () => setState(readState())
+    window.addEventListener(CLOUD_EXTRA_EVENT, onCloud)
+    return () => window.removeEventListener(CLOUD_EXTRA_EVENT, onCloud)
   }, [])
 
   const save = (s: PlannerState) => {
     setState(s)
-    try { localStorage.setItem(PLANNER_KEY, JSON.stringify(s)) } catch { /* private mode */ }
+    try { localStorage.setItem(PLANNER_KEY, JSON.stringify(s)); markSyncExtraChanged(PLANNER_KEY) } catch { /* private mode */ }
     window.dispatchEvent(new Event(PLANNER_EVENT))
   }
 
@@ -186,7 +190,7 @@ export default function ExamPlanner({ en }: { en: boolean }) {
       <div className="bg-surface-raised border border-line rounded-2xl p-5 mb-4">
         <p className="text-sm font-medium text-ink mb-1">{tr('揀你報考嘅科目', 'Choose the subjects you entered')}</p>
         <p className="text-xs text-ink-muted mb-3">
-          {tr('你自己揀，我哋只係幫你排好日期。選擇只存喺你部機。', 'You choose; we only line up the dates. Your choices stay on this device.')}
+          {tr('你自己揀，我哋只係幫你排好日期。未登入只存喺你部機；登入並同意同步後跟帳戶去其他裝置。', 'You choose; we only line up the dates. Signed out they stay on this device; signed in with sync consent they follow your account.') }
         </p>
         <div className="flex flex-wrap gap-2">
           {TIMETABLE_2027.map((e) => (
@@ -242,7 +246,7 @@ export default function ExamPlanner({ en }: { en: boolean }) {
           {tr('考場同交通備忘', 'Venue and transport memo')}
         </label>
         <p className="text-xs text-ink-muted mb-2">
-          {tr('寫低試場、座位、後備路線。只存喺你部機，唔會傳出去。', 'Note your venue, seat and backup route. Stored only on this device.')}
+          {tr('寫低試場、座位、後備路線。未登入只存喺你部機；登入並同意同步後，備忘文字會存喺伺服器跟帳戶同步。', 'Note your venue, seat and backup route. Signed out it stays on this device; signed in with sync consent, the memo text is stored on the server to sync with your account.') }
         </p>
         <textarea
           id="exam-memo"

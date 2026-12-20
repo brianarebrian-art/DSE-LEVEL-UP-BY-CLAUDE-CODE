@@ -59,8 +59,8 @@ function Note({ className, withButton }: { className?: string; withButton?: bool
   const text = (
     <p className="text-xs leading-relaxed text-ink-muted">
       {en
-        ? 'Signing in is free and never charges you automatically. Core features are free with no ads; the paid items are printable papers and paid notes, which are not on public sale yet. It syncs practice progress, wrong-question records, saved questions, unfinished paper and elective choices. Time capsule and writing drafts stay on this device. Without signing in, records stay in this browser and are lost if you clear browser data. Delete synced data any time at /account. '
-        : '登入免費，唔會自動收費。基本功能免費，冇廣告；收費項目係列印練習卷，同未公開開賣嘅付費筆記。登入會同步練習進度、錯題紀錄、收藏、未做完嘅卷同選修單元選擇。時間囊同寫作草稿只留喺呢部機。唔登入嘅紀錄只留喺瀏覽器，清除瀏覽器資料就會冇咗。同步資料隨時去 /account 刪除。'}
+        ? 'Optional sync: sign in and pick up on another device; without signing in everything still works. Signing in is free and never charges you automatically. Core features are free with no ads; the paid items are printable papers and paid notes, which are not on public sale yet. After you agree to the current privacy policy, it syncs practice progress, wrong-question records, saved questions and notes, unfinished paper, elective and exam-day choices, preferences, and the text of writing drafts and logic-log notes, stored on the server for your account only. Time capsules and your latest result stay on this device. Without signing in, records stay in this browser and are lost if you clear browser data. Delete synced data any time at /account. '
+        : '可選同步進度：登入之後，換部機都接得返；唔登入一樣用得。登入免費，唔會自動收費。基本功能免費，冇廣告；收費項目係列印練習卷，同未公開開賣嘅付費筆記。你同意現行私隱政策之後，會同步練習進度、錯題紀錄、題目同筆記收藏、未做完嘅卷、選修同考試日選擇、偏好，同埋寫作草稿同邏輯日誌備註嘅文字，存喺伺服器只畀你帳戶用。時間囊同最近一次結果只留喺呢部機。唔登入嘅紀錄只留喺瀏覽器，清除瀏覽器資料就會冇咗。同步資料隨時去 /account 刪除。'}
       {en ? 'What is synced and how to delete it: ' : '會同步咩、點樣刪除：'}
       <Link href="/privacy" className="text-accent underline underline-offset-2">
         {en ? 'privacy policy' : '私隱政策'}

@@ -43,8 +43,10 @@ export default function LogicLogView() {
   const [draft, setDraft] = useState('')
 
   useEffect(() => {
-    setEntries(buildLogEntries())
-    setDays(buildActiveDays())
+    const read = () => { setEntries(buildLogEntries()); setDays(buildActiveDays()) }
+    read()
+    window.addEventListener('dse:cloud-extra', read)
+    return () => window.removeEventListener('dse:cloud-extra', read)
   }, [])
 
   const saveNote = (date: string) => {

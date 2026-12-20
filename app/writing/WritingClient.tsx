@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { PenLine, Sparkles, Printer, RotateCcw, ChevronRight } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
+import { markSyncExtraChanged, CLOUD_EXTRA_EVENT } from '@/lib/syncMark'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // English Paper 2 — Writing Studio.
@@ -76,13 +77,22 @@ export default function WritingClient() {
   const [draft, setDraft] = useState('')
   const [scores, setScores] = useState<Record<DomainKey, number>>({ content: 0, language: 0, organisation: 0 })
 
-  // Persist the draft locally so it survives reloads (never sent anywhere).
+  // 草稿存本機；登入並同意同步後，草稿文字會存伺服器跟帳戶去其他裝置
+  // （私隱政策 2026-12-20.v1 明文）。刪除會同步刪除，唔會復活。
   useEffect(() => {
-    const saved = localStorage.getItem(DRAFT_KEY)
-    if (saved) setDraft(saved)
+    const read = () => setDraft(localStorage.getItem(DRAFT_KEY) ?? '')
+    read()
+    window.addEventListener(CLOUD_EXTRA_EVENT, read)
+    return () => window.removeEventListener(CLOUD_EXTRA_EVENT, read)
   }, [])
   useEffect(() => {
-    const id = setTimeout(() => localStorage.setItem(DRAFT_KEY, draft), 400)
+    const id = setTimeout(() => {
+      const prev = localStorage.getItem(DRAFT_KEY) ?? ''
+      if (prev === draft) return
+      if (draft) localStorage.setItem(DRAFT_KEY, draft)
+      else localStorage.removeItem(DRAFT_KEY)
+      markSyncExtraChanged(DRAFT_KEY)
+    }, 400)
     return () => clearTimeout(id)
   }, [draft])
 
@@ -169,6 +179,10 @@ export default function WritingClient() {
             aria-label={tr('文章草稿', 'Article draft')}
             className="w-full bg-surface border border-line-strong rounded-xl p-4 text-sm text-ink leading-relaxed resize-y focus:outline-none focus:border-violet/60"
           />
+          <p className="mt-2 text-xs text-ink-muted leading-relaxed">
+            {tr('未登入時草稿只留喺呢部機。登入並同意同步後，草稿文字會存喺伺服器跟帳戶去其他裝置；清空會同步刪除。',
+                'Signed out, your draft stays on this device. Signed in with sync consent, the draft text is stored on the server to follow your account; clearing it deletes the synced copy too.')}
+          </p>
           <div className="no-print flex flex-wrap gap-3 mt-3">
             <button
               onClick={() => window.print()}
@@ -177,7 +191,7 @@ export default function WritingClient() {
               <Printer size={15} /> {tr('列印 / 匯出 A4', 'Print / Export A4')}
             </button>
             <button
-              onClick={() => { if (draft) { setDraft(''); localStorage.removeItem(DRAFT_KEY) } }}
+              onClick={() => { if (draft) { setDraft(''); localStorage.removeItem(DRAFT_KEY); markSyncExtraChanged(DRAFT_KEY) } }}
               className="inline-flex min-h-11 items-center gap-2 text-ink-muted hover:text-ink-soft text-sm px-3 py-2.5 transition-all"
             >
               <RotateCcw size={14} /> {tr('清空', 'Clear')}

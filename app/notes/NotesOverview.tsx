@@ -89,7 +89,10 @@ export default function NotesOverview() {
   // localStorage 只可以喺 mount 之後讀（避免 hydration 唔一致）
   useEffect(() => {
     setStats(getTopicStats())
-    try { setSaved(JSON.parse(localStorage.getItem('dse-bookmarked-notes') ?? '[]')) } catch { setSaved([]) }
+    const read = () => { try { setSaved(JSON.parse(localStorage.getItem('dse-bookmarked-notes') ?? '[]')) } catch { setSaved([]) } }
+    read()
+    window.addEventListener('dse:cloud-extra', read)
+    return () => window.removeEventListener('dse:cloud-extra', read)
   }, [])
 
   const rows = useMemo<Row[]>(() => {

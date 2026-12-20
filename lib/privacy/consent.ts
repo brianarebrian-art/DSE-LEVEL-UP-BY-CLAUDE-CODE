@@ -78,8 +78,14 @@
  *
  * 2026-12-16.v1 —— D12：跨境處理明示（東京／海外供應商）＋家長同意
  * 紀錄（只存聲明版本同確認時間）。屬披露範圍修訂，指紋閘要求 bump。
+ *
+ * 2026-12-20.v1 —— 雲端同步三批（何善恒 Brian 批准 B）：新增考試日選擇
+ * （含出發／目的地名同備忘文字）、筆記收藏、主題／語言／計時／音效／
+ * 安靜模式／休息日／複習完成等偏好，同埋學生文字：寫作草稿、邏輯日誌
+ * 備註，會存 server 作跨裝置同步。屬新增採集類別，一定要 bump：
+ * 未同意新版之前，SyncProvider 唔會上傳任何舊草稿／日誌。
  */
-export const POLICY_VERSION = '2026-12-16.v1'
+export const POLICY_VERSION = '2026-12-20.v1'
 
 /** 同意狀態。`unknown` = 未問過或者查緊。 */
 export type ConsentState = 'unknown' | 'granted' | 'declined'
@@ -99,8 +105,8 @@ export const CONSENT_POINTS: { q: ConsentPoint; a: ConsentPoint }[] = [
   {
     q: { zh: '我哋會攞你啲咩？', en: 'What do we take?' },
     a: {
-      zh: '你嘅練習進度、逐個課題嘅答對率、未做完嗰份卷（連你每題揀咗邊個選項）、你答錯嘅題（連你揀嘅選項同正解），同埋你揀嘅錯因。',
-      en: 'Your practice progress, your accuracy per topic, any unfinished set (including which option you picked on each question), the questions you got wrong (with your option and the correct one), and any cause you picked.',
+      zh: '你嘅練習進度、逐個課題嘅答對率、未做完嗰份卷（連你每題揀咗邊個選項）、你答錯嘅題（連你揀嘅選項同正解）、你揀嘅錯因、收藏、考試日選擇（包括出發同目的地名、備忘文字）、主題語言等偏好，同埋你寫嘅寫作草稿同邏輯日誌備註文字。時間囊同最近一次結果唔會上傳。',
+      en: 'Your practice progress, accuracy per topic, any unfinished set (including which option you picked), wrong answers (your option and the correct one), causes you picked, saved items, exam-day choices (including place names and memo text), theme and language preferences, and the text of your writing drafts and logic-log notes. Time capsules and your latest result are not uploaded.',
     },
   },
   {

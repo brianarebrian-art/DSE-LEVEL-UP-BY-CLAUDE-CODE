@@ -9,10 +9,12 @@
 //             the per-question timer button stays, so a student can still pick a
 //             timed session on purpose.
 //
-// dse_hide_timer is synced to the cloud (lib/settingsSync.ts). dse_timer_choice
-// is local only and records that the student chose to show the clock on this
+// dse_hide_timer is synced via lib/settingsSync.ts; dse_timer_choice syncs
+// via lib/syncExtra.ts (2026-12-20) and records that the student chose to show the clock on this
 // device, so an old '0' (the previous default, or a synced value) no longer
 // shows the clock by itself.
+
+import { markSyncExtraChanged } from '@/lib/syncMark'
 
 export const HIDE_TIMER_KEY = 'dse_hide_timer'
 export const TIMER_CHOICE_KEY = 'dse_timer_choice'
@@ -33,6 +35,7 @@ export function writeTimerHidden(hidden: boolean): void {
   try {
     localStorage.setItem(HIDE_TIMER_KEY, hidden ? '1' : '0')
     localStorage.setItem(TIMER_CHOICE_KEY, '1')
+    markSyncExtraChanged(TIMER_CHOICE_KEY)
   } catch {
     /* storage blocked: the choice lasts for this page only */
   }

@@ -16,6 +16,33 @@ export const CLOUD_PROGRESS_KEYS = [
   'dse_reverse_log',
   'dse_electives', // 2026-09-26, Yuna: elective choices follow the student to another device
   'dse_bookmarks', // 2026-12-16, 何善恒 Brian 批准嚴格審計修復：收藏跟帳戶同步（只存題目指標＋刪除墓碑）
+  // ── 2026-12-20 何善恒 Brian 批准 B（三批全做）──────────────────────────
+  // 第一批（低風險）：考試日、筆記收藏、介面偏好、休息日、複習完成。
+  // 考試日 prefs 含出發／目的地名、planner 含學生寫嘅備忘，私隱頁有明文。
+  'dse_exam_day_prefs',
+  'dse_exam_planner_v1',
+  'dse_exam_countdown',
+  'dse-bookmarked-notes', // 筆記收藏（union＋刪除墓碑，同題目收藏一致）
+  'dse-theme',
+  'dse_locale',
+  'dse_timer_choice',
+  'dse_question_timer',
+  'dse_session_timer',
+  'dse_answer_sound',
+  'dse_quiet_mode',
+  'dse_rest_days',
+  'dse_review_done',
+  // 計劃漏列嘅同類介面偏好（2026-12-20 審計 localStorage 實名後加入）：
+  'dse-notes-font-scale',
+  'dse_no_motion',
+  'dse_focus_light',
+  'dse_contrast_more',
+  'dse_explain_always_full',
+  'dse_sensei_prefs',
+  // 第二批（學生文字，何善恒 Brian 批准 B）：同意閘版本已 bump，
+  // 未同意新版之前唔會上傳舊草稿／日誌。刪除有墓碑，唔會復活。
+  'dse_writing_draft',
+  'dse_logic_log',
 ] as const
 
 export const CLOUD_SETTINGS_KEYS = [

@@ -41,7 +41,9 @@ export const DEFAULT_PREFS: TonePrefs = {
   greeting: true,
 }
 
-/** localStorage key。⚠️ 唔可以加入 lib/sync.ts 嘅上載名單 —— 呢個係本機偏好。 */
+import { markSyncExtraChanged } from '@/lib/syncMark'
+
+/** localStorage key。2026-12-20 起登入＋同意後同步（lib/syncExtra.ts）。 */
 export const TONE_PREFS_KEY = 'dse_sensei_prefs'
 
 /**
@@ -83,5 +85,5 @@ export function loadPrefs(): TonePrefs {
 
 export function savePrefs(prefs: TonePrefs): void {
   if (typeof window === 'undefined') return
-  try { window.localStorage.setItem(TONE_PREFS_KEY, JSON.stringify(prefs)) } catch { /* 私隱模式下寫唔到，唔應該爆 */ }
+  try { window.localStorage.setItem(TONE_PREFS_KEY, JSON.stringify(prefs)); markSyncExtraChanged(TONE_PREFS_KEY) } catch { /* 私隱模式下寫唔到，唔應該爆 */ }
 }

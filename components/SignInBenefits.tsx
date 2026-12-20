@@ -8,19 +8,19 @@
 //  · 登入同步包：進度紀錄（分頁記憶體）、課題統計、錯因紀錄、進行中一節。
 //    同一分頁登入，今節成績會一齊同步；刷新／關閉分頁後，完整進度紀錄
 //    唔再喺度，只剩裝置上嘅今節結果同課題統計。
-//  · 收藏純 localStorage，登入都未會同步 —— 唔可以承諾跨裝置保留收藏。
+//  · 收藏、考試日、偏好、草稿同日誌：同意現行私隱政策後先同步（2026-12-20）。
 
 export function SignInBenefits({ en, className = '' }: { en: boolean; className?: string }) {
   const items = en
     ? [
         'Keep practising for free — signing in never starts a charge (basic features are free, with no ads)',
         'Sync your progress across devices',
-        'Keep this session’s result: sign in in this same tab and it syncs with you. Saved questions stay on this device for now — signing in does not sync them yet',
+        'Keep this session’s result: sign in in this same tab and it syncs with you. After you agree to the current privacy policy, saved items, exam-day choices, preferences, writing drafts and logic-log notes sync too',
       ]
     : [
         '繼續免費做練習，唔會自動收費（基本功能免費，冇廣告）',
         '進度跨裝置同步',
-        '保留今節成績：喺同一分頁登入，今節成績會一齊同步。收藏暫時只留喺呢部裝置，登入都未會同步',
+        '保留今節成績：喺同一分頁登入，今節成績會一齊同步。你同意現行私隱政策之後，收藏、考試日選擇、偏好、寫作草稿同邏輯日誌備註都會同步',
       ]
   return (
     <ul className={`space-y-1.5 text-left text-sm leading-relaxed text-ink-muted ${className}`}>

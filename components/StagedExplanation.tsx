@@ -40,11 +40,13 @@ export default function StagedExplanation({
   const [full, setFull] = useState(false)
 
   useEffect(() => {
-    try {
-      setAlwaysFull(localStorage.getItem(KEY_ALWAYS_FULL) === '1')
-    } catch {
-      setAlwaysFull(false)
+    const read = () => {
+      try { setAlwaysFull(localStorage.getItem(KEY_ALWAYS_FULL) === '1') }
+      catch { setAlwaysFull(false) }
     }
+    read()
+    window.addEventListener('dse:cloud-extra', read)
+    return () => window.removeEventListener('dse:cloud-extra', read)
   }, [])
 
   useEffect(() => {

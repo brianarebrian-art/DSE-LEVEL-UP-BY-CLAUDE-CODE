@@ -113,6 +113,10 @@ export function authSignOut(): void {
     if (hasUnsyncedLocalProgress()) {
       let synced = false
       try {
+        // 同意閘：未同意現行私隱政策唔可以為咗登出而靜默上傳（包括草稿／日誌）。
+        const consentRes = await fetch('/api/privacy/consent')
+        const consent = consentRes.ok ? await consentRes.json() as { consented?: boolean } : null
+        if (!consent?.consented) throw new Error('no consent')
         const progress = snapshotLocal()
         const res = await fetch('/api/progress', {
           method: 'POST',

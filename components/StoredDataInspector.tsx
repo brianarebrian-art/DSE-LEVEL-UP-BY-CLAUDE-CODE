@@ -22,6 +22,8 @@ import { useLocale } from '@/lib/i18n'
 // 上雲 key 清單的正本在 lib/cloudKeys.ts（2026-09-30 移出：/api/progress 在 server 端亦要用同一份，
 // 而本檔是 client 組件）。此處再匯出，信任中心、私隱頁的 import 不變。
 import { CLOUD_KEYS } from '@/lib/cloudKeys'
+import { markSyncExtraChanged } from '@/lib/syncMark'
+import { tombstoneLocalDelete } from '@/lib/syncExtra'
 export { CLOUD_PROGRESS_KEYS, CLOUD_SETTINGS_KEYS, CLOUD_KEYS } from '@/lib/cloudKeys'
 
 /** 已知 key 嘅人話說明。未列嘅會顯示為「未分類」，唔會隱藏。 */
@@ -39,7 +41,24 @@ const LABELS: Record<string, { zh: string; en: string }> = {
   dse_daily_spectrum: { zh: '每日難度分佈', en: 'Daily difficulty spread' },
   // 2026-10-02 起已停止記錄（練習頁心情小卡已刪）；保留標籤，令舊資料仍然認得出、刪得走。
   dse_emotion_log: { zh: '舊情緒記錄（已停止記錄，永不上雲）', en: 'Old mood records (no longer recorded, never uploaded)' },
-  dse_writing_draft: { zh: '寫作草稿', en: 'Writing drafts' },
+  dse_writing_draft: { zh: '寫作草稿（登入並同意後同步文字）', en: 'Writing draft (text syncs after sign-in and consent)' },
+  dse_logic_log: { zh: '邏輯日誌備註（登入並同意後同步文字）', en: 'Logic-log notes (text syncs after sign-in and consent)' },
+  dse_logic_log_ts: { zh: '邏輯日誌每日本機時間記號', en: 'Logic-log per-day local time markers' },
+  dse_logic_log_deleted: { zh: '已刪除日誌備註嘅記號（令刪除同步）', en: 'Markers for deleted log notes, so deletions sync' },
+  'dse-bookmarked-notes': { zh: '你收藏嘅筆記（登入並同意後同步）', en: 'Notes you saved (synced after sign-in and consent)' },
+  'dse-bookmarked-notes-deleted': { zh: '已刪除筆記收藏嘅記號（令刪除同步）', en: 'Markers for deleted saved notes, so deletions sync' },
+  dse_exam_day_prefs: { zh: '考試日出發設定（包括地名）', en: 'Exam-day travel settings (including place names)' },
+  dse_exam_planner_v1: { zh: '考試日科目、清單同備忘', en: 'Exam-day subjects, checklists and memo' },
+  'dse-theme': { zh: '主題（深淺色）', en: 'Theme (light or dark)' },
+  'dse-notes-font-scale': { zh: '筆記字級', en: 'Notes text size' },
+  dse_answer_sound: { zh: '答題音效開關', en: 'Answer sound toggle' },
+  dse_quiet_mode: { zh: '安靜模式', en: 'Quiet mode' },
+  dse_rest_days: { zh: '休息日', en: 'Rest days' },
+  dse_no_motion: { zh: '減少動態', en: 'Reduced motion' },
+  dse_focus_light: { zh: '專注燈光', en: 'Focus light' },
+  dse_contrast_more: { zh: '加強對比', en: 'Stronger contrast' },
+  dse_sensei_prefs: { zh: '閱讀語氣偏好', en: 'Reading-tone preferences' },
+  dse_sync_extra_ts: { zh: '同步項目本機改動時間記號', en: 'Local change-time markers for synced items' },
   dse_own_cheers: { zh: '你寫過嘅打氣說話', en: 'Encouragement notes you wrote' },
   dse_good_today: { zh: '今日做得好嘅嘢', en: 'What went well today' },
   dse_focus_today: { zh: '今日想專注嘅嘢', en: "Today's focus" },
@@ -81,7 +100,7 @@ export default function StoredDataInspector() {
     const out: Row[] = []
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i)
-      if (!key || !key.startsWith('dse_')) continue
+      if (!key || !(key.startsWith('dse_') || key.startsWith('dse-'))) continue
       const val = localStorage.getItem(key) ?? ''
       out.push({
         key,
@@ -96,7 +115,10 @@ export default function StoredDataInspector() {
   useEffect(scan, [scan])
 
   const remove = (key: string) => {
+    // 刪除要同步：草稿／日誌／筆記收藏留墓碑，唔可以俾雲端舊副本復活。
+    tombstoneLocalDelete(key)
     localStorage.removeItem(key)
+    if ((CLOUD_KEYS as readonly string[]).includes(key)) markSyncExtraChanged(key)
     setConfirming(null)
     scan()
   }
@@ -182,8 +204,8 @@ export default function StoredDataInspector() {
       <p className="text-xs text-ink-muted leading-relaxed mt-5 pt-4 border-t border-line">
         <Cloud size={11} className="inline text-accent mr-1 -mt-0.5" aria-hidden />
         {en
-          ? `${cloudCount} of these are uploaded — and only if you sign in, so your progress follows you to another device. Everything else, including your wrong-answer log and writing drafts, stays here.`
-          : `以上有 ${cloudCount} 項會上傳 —— 而且只喺你登入之後，目的係令你嘅進度跟得到去另一部機。其餘全部，包括錯題日誌同寫作草稿，一世都留喺呢部機。`}
+          ? `${cloudCount} of these sync — only after you sign in and agree to the current privacy policy, so your work follows you to another device. That includes writing-draft and logic-log text. Everything else, including time capsules, stays here.`
+          : `以上有 ${cloudCount} 項會同步 —— 只喺你登入並同意現行私隱政策之後，目的係令你嘅嘢跟得到去另一部機，包括寫作草稿同邏輯日誌文字。其餘全部，包括時間囊，留喺呢部機。`}
       </p>
     </section>
   )

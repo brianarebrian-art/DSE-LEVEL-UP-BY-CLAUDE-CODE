@@ -20,6 +20,14 @@ import {
   type Bookmark,
   type BookmarkTombstone,
 } from '@/lib/bookmarks'
+import {
+  collectExtra,
+  mergeExtra,
+  applyExtra,
+  emptyExtra,
+  EXTRA_KEYS,
+  type ExtraSnapshot,
+} from '@/lib/syncExtra'
 
 const KEYS = {
   progress: 'dse_progress',
@@ -71,7 +79,7 @@ function readNum(key: string): number | null {
   }
 }
 
-export interface Snapshot {
+export type Snapshot = ExtraSnapshot & {
   dse_progress: unknown[]
   dse_free_attempts_total: number
   /** 逐課題累計（做過／錯咗）。2026-09-07 起重新上傳（憲章 §16.E，2026-09-04 雙簽）。 */
@@ -98,6 +106,8 @@ export interface Snapshot {
   dse_bookmarks?: { items: Bookmark[]; deleted: BookmarkTombstone[] }
   updatedAt: number | null // last local change (device wall-clock ms)
   syncedAt: number | null // last cloud merge on THIS device
+  // 2026-12-20 三批 extra key（考試日／筆記收藏／偏好／草稿／日誌等）
+  // 形狀同合併規則見 lib/syncExtra.ts；欄名就係 localStorage key 本身。
 }
 
 export interface CloudData {
@@ -201,6 +211,9 @@ export function snapshotLocal(): Snapshot {
     // 空收藏唔上傳：一部未收藏過嘅新機唔可以洗走雲端收藏。刪到一條都冇嗰陣
     // 墓碑非空，照上傳，刪除先傳得到去其他機。
     ...(hasBookmarks ? { dse_bookmarks: { items: bookmarkItems, deleted: bookmarkDeleted } } : {}),
+    // 2026-12-20 三批：考試日、筆記收藏、偏好、休息日、複習完成、草稿、日誌。
+    // collectExtra 有空值保護：本機冇又未改過嘅 key 唔帶，新機唔洗雲端。
+    ...collectExtra(),
     updatedAt: readNum(UPDATED_AT),
     syncedAt: readNum(SYNCED_AT),
   }
@@ -437,6 +450,11 @@ export function mergeSnapshots(
   if (Object.keys(mergedElectives).length > 0) out.dse_electives = mergedElectives
   else delete out.dse_electives
 
+  // 2026-12-20 三批 extra：逐類合併（跟較新／union＋墓碑，見 lib/syncExtra.ts）。
+  // 先清走 winner 帶入嚟嘅 extra 原值，再放合併結果，避免輸嗰邊殘留。
+  for (const k of EXTRA_KEYS) delete out[k]
+  Object.assign(out, mergeExtra(local, cloudSnap, winner === local))
+
   return out
 }
 
@@ -601,6 +619,8 @@ export function applyLocal(s: Snapshot): void {
       localStorage.setItem(KEYS.electives, JSON.stringify(s.dse_electives))
       window.dispatchEvent(new Event(ELECTIVES_EVENT))
     }
+    // 2026-12-20 三批 extra 寫返本機（有欄先郁，舊快照冇欄唔郁）。
+    applyExtra(s)
     const now = Date.now()
     localStorage.setItem(UPDATED_AT, String(now))
     localStorage.setItem(SYNCED_AT, String(now))
@@ -618,6 +638,8 @@ export function emptySnapshot(): Snapshot {
     dse_active_session: null,
     dse_electives: {},
     dse_bookmarks: { items: [], deleted: [] },
+    // 換用戶乾淨石板：extra 全部清走，唔漏上一個用戶嘅草稿／日誌／偏好。
+    ...emptyExtra(),
     updatedAt: null,
     syncedAt: null,
   }

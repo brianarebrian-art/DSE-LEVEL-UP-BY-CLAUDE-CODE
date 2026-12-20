@@ -18,7 +18,7 @@ export default function SyncStatus() {
   const { t, locale } = useLocale()
   const en = locale === 'en'
   const { user, status: authStatus } = useAuthSession()
-  const { status: syncStatus, version, retry } = useSync()
+  const { status: syncStatus, version, retry, lastSyncedAt: ctxLastSyncedAt, consentPending } = useSync()
   const [mounted, setMounted] = useState(false)
   const [binding, setBinding] = useState(false)
   const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null)
@@ -31,9 +31,10 @@ export default function SyncStatus() {
   // Re-read the last successful cloud-merge time on every sync version bump / status
   // change. `dse_synced_at` is stamped by applyLocal() in lib/sync. Client-only.
   useEffect(() => {
+    if (ctxLastSyncedAt) { setLastSyncedAt(ctxLastSyncedAt); return }
     const raw = Number(localStorage.getItem('dse_synced_at'))
     setLastSyncedAt(Number.isFinite(raw) && raw > 0 ? raw : null)
-  }, [version, syncStatus])
+  }, [version, syncStatus, ctxLastSyncedAt])
 
   // Auth disabled, or pre-hydration → keep the original on-device teaser.
   if (!AUTH_ENABLED || !mounted || authStatus === 'loading') {
@@ -92,6 +93,10 @@ export default function SyncStatus() {
         ? en
           ? 'Syncing to cloud…'
           : '雲端同步中…'
+        : consentPending
+        ? en
+          ? 'Sync is off until you agree to the current privacy policy'
+          : '未同意現行私隱政策，同步未開'
         : synced
           ? en
             ? 'Progress synced'
@@ -101,13 +106,12 @@ export default function SyncStatus() {
             : '已登入，等待首次同步'
 
   // Localised "last synced HH:MM" (防線: 顯示最後同步時間要本地化) via Intl.DateTimeFormat.
-  const lastSyncedLabel =
-    synced && lastSyncedAt
-      ? new Intl.DateTimeFormat(en ? 'en-HK' : 'zh-HK', {
-          hour: '2-digit',
-          minute: '2-digit',
-        }).format(new Date(lastSyncedAt))
-      : null
+  const lastSyncedLabel = lastSyncedAt
+    ? new Intl.DateTimeFormat(en ? 'en-HK' : 'zh-HK', {
+        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
+        timeZone: 'Asia/Hong_Kong',
+      }).format(new Date(lastSyncedAt))
+    : null
 
   return (
     <div
@@ -118,6 +122,7 @@ export default function SyncStatus() {
       aria-live="polite"
     >
       <div className="min-w-0">
+        <p className="text-xs font-medium text-ink-muted mb-1">{en ? 'Cloud sync' : '雲端同步'}</p>
         <span className="flex items-center gap-2 text-sm">
           {error ? (
             <CloudOff size={18} className="text-rose shrink-0" aria-hidden />
@@ -133,29 +138,44 @@ export default function SyncStatus() {
         {/* Identity — the signed-in account whose progress is being synced. */}
         <div className="flex items-center gap-2 mt-1.5 flex-wrap">
           <span className="text-xs text-ink-muted break-all">{user.email}</span>
-          {lastSyncedLabel && (
-            <span className="text-xs text-ink-muted">
-              · {en ? `Last synced ${lastSyncedLabel}` : `最後同步 ${lastSyncedLabel}`}
-            </span>
-          )}
+          <span className="text-xs text-ink-muted">
+            · {lastSyncedLabel
+              ? (en ? `Last synced ${lastSyncedLabel}` : `上次同步 ${lastSyncedLabel}`)
+              : (en ? 'Not synced yet' : '未同步過')}
+          </span>
         </div>
         {error && (
           <p className="mt-1.5 text-xs text-ink-muted">
             {en
-              ? 'You can keep practising. Tap Retry when you’re back online.'
-              : '可以繼續練習。網絡恢復後撳「再試」即可。'}
+              ? 'Sync failed for now. You can keep practising; your work stays on this device. Tap Retry when you are back online.'
+              : '今次同步失敗。可以繼續練習，紀錄留喺呢部裝置。網絡恢復後撳「再試同步」即可。'}
+          </p>
+        )}
+        {consentPending && (
+          <p className="mt-1.5 text-xs text-ink-muted">
+            {en
+              ? 'Nothing is uploaded until you agree. The current policy covers exam-day choices, preferences, writing drafts and logic-log notes syncing to your account. '
+              : '你同意之前，乜都唔會上傳。現行政策包括考試日選擇、偏好、寫作草稿同邏輯日誌備註跟帳戶同步。'}
+            <Link href="/privacy" className="text-accent underline underline-offset-2">
+              {en ? 'Privacy policy' : '私隱政策'}
+            </Link>
           </p>
         )}
       </div>
       <div className="flex items-center gap-2 shrink-0 flex-wrap">
-        {error && (
+        {!consentPending && (
           <button
             type="button"
             onClick={() => retry()}
             disabled={syncing}
             className="inline-flex min-h-11 items-center gap-1.5 text-sm text-ink border border-line-strong hover:border-accent hover:text-accent rounded-lg px-3 py-1.5 transition-colors disabled:opacity-50"
           >
-            <RefreshCw size={14} aria-hidden /> {en ? 'Retry sync' : '再試同步'}
+            <RefreshCw size={14} aria-hidden className={syncing ? 'animate-spin' : ''} />
+            {syncing
+              ? (en ? 'Syncing…' : '同步中…')
+              : error
+                ? (en ? 'Retry sync' : '再試同步')
+                : (en ? 'Sync now' : '立即同步')}
           </button>
         )}
         <button

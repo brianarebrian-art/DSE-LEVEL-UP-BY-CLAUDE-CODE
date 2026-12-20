@@ -10,6 +10,8 @@ import { NotesArticleSkeleton } from '@/components/Skeleton'
 import CauseMark from '@/components/marks/CauseMark'
 import QRCode from '@/components/QRCode'
 import { useLocale } from '@/lib/i18n'
+import { toggleNoteBookmark } from '@/lib/noteBookmarks'
+import { markSyncExtraChanged, CLOUD_EXTRA_EVENT } from '@/lib/syncMark'
 import MathText from '@/components/MathText'
 import { getSubject } from '@/data/subjects'
 import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
@@ -69,6 +71,16 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
       const saved = JSON.parse(localStorage.getItem('dse-bookmarked-notes') ?? '[]') as { subjectId: string; topicId: string }[]
       setBookmarked(saved.some((s) => s.subjectId === subjectId && s.topicId === selected))
     } catch { setBookmarked(false) }
+    const onCloud = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('dse-bookmarked-notes') ?? '[]') as { subjectId: string; topicId: string }[]
+        setBookmarked(saved.some((x) => x.subjectId === subjectId && x.topicId === selected))
+        const sc = Number(localStorage.getItem('dse-notes-font-scale'))
+        if (sc === 0 || sc === 1 || sc === 2) setFontScale(sc)
+      } catch { /* ignore */ }
+    }
+    window.addEventListener(CLOUD_EXTRA_EVENT, onCloud)
+    return () => window.removeEventListener(CLOUD_EXTRA_EVENT, onCloud)
   }, [subjectId, selected])
 
   useEffect(() => {
@@ -84,13 +96,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
 
   const toggleBookmark = () => {
     try {
-      const saved = JSON.parse(localStorage.getItem('dse-bookmarked-notes') ?? '[]') as { subjectId: string; topicId: string; title: string }[]
-      const exists = saved.some((s) => s.subjectId === subjectId && s.topicId === selected)
-      const next = exists
-        ? saved.filter((s) => !(s.subjectId === subjectId && s.topicId === selected))
-        : [...saved, { subjectId, topicId: selected, title: study?.titleZh ?? selected }]
-      localStorage.setItem('dse-bookmarked-notes', JSON.stringify(next))
-      setBookmarked(!exists)
+      setBookmarked(toggleNoteBookmark({ subjectId, topicId: selected, title: study?.titleZh ?? selected }))
     } catch { /* 本機儲存唔可用時唔扮收藏成功 */ }
   }
 
@@ -238,7 +244,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
                   key={s}
                   type="button"
                   aria-pressed={fontScale === s}
-                  onClick={() => { setFontScale(s); try { localStorage.setItem('dse-notes-font-scale', String(s)) } catch { /* ignore */ } }}
+                  onClick={() => { setFontScale(s); try { localStorage.setItem('dse-notes-font-scale', String(s)); markSyncExtraChanged('dse-notes-font-scale') } catch { /* ignore */ } }}
                   className={`min-h-11 px-3 ${['text-xs', 'text-sm', 'text-base'][s]} ${fontScale === s ? 'bg-brand-soft font-semibold text-brand' : 'bg-surface-raised text-ink-muted'}`}
                 >
                   {tr('字', 'A')}
@@ -608,7 +614,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
                   key={s}
                   type="button"
                   aria-pressed={fontScale === s}
-                  onClick={() => { setFontScale(s); try { localStorage.setItem('dse-notes-font-scale', String(s)) } catch { /* ignore */ } }}
+                  onClick={() => { setFontScale(s); try { localStorage.setItem('dse-notes-font-scale', String(s)); markSyncExtraChanged('dse-notes-font-scale') } catch { /* ignore */ } }}
                   className={`min-h-11 px-3 ${['text-xs', 'text-sm', 'text-base'][s]} ${fontScale === s ? 'bg-brand-soft font-semibold text-brand' : 'bg-surface-raised text-ink-muted'}`}
                 >
                   {tr('字', 'A')}

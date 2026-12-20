@@ -81,8 +81,8 @@ export default function AccountPageClient() {
  <p className="text-sm text-ink-muted mb-6 leading-relaxed">
           {status === 'authenticated'
             ? en
-              ? 'You are signed in. Your progress syncs to the cloud across devices.'
-              : '你已登入。進度會存雲端、跨裝置同步。'
+              ? 'You are signed in. After you agree to the current privacy policy, your progress, exam-day choices, preferences, writing draft and logic-log notes sync across devices. See the sync card on My progress for the last sync time.'
+              : '你已登入。你同意現行私隱政策之後，進度、考試日選擇、偏好、寫作草稿同邏輯日誌備註會跨裝置同步。上次同步時間喺「我的進度」同步卡睇到。'
             : status === 'unauthenticated'
               ? en
                 ? 'Without signing in: this session’s result and topic tallies stay on this device; the full progress log lives in this browser tab only, and saved questions stay on this device. Sign in with Google to keep practising for free and sync progress and saved questions across devices — signing in never starts a charge.'

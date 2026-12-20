@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { dictionary, type Dictionary, type Locale } from './dictionary'
+import { markSyncExtraChanged, CLOUD_EXTRA_EVENT } from './syncMark'
 import {
   interfaceLanguageAnnouncement,
   LOCALE_COOKIE_NAME,
@@ -63,6 +64,7 @@ function readStoredRaw(): string | null {
 function writeStored(next: Locale) {
   try {
     localStorage.setItem(LOCALE_STORAGE_KEY, next)
+    markSyncExtraChanged(LOCALE_STORAGE_KEY)
   } catch {
     // 私密模式寫不入。這次瀏覽仍然切換，不假裝已經記住。
   }
@@ -86,6 +88,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Do not persist a default. Only a student's explicit language choice is saved.
     setLocaleState(resolveLocale(readStoredRaw()))
+    // 雲端合併寫入新語言（另一部機改咗）即時跟，唔使 reload。
+    const onCloud = () => {
+      const next = resolveLocale(readStoredRaw())
+      setLocaleState(next)
+      try { document.cookie = localeCookieString(next) } catch { /* ignore */ }
+    }
+    window.addEventListener(CLOUD_EXTRA_EVENT, onCloud)
+    return () => window.removeEventListener(CLOUD_EXTRA_EVENT, onCloud)
   }, [])
 
   // <html lang> 一定要跟住介面語言轉（WCAG 3.1.1，A 級）。

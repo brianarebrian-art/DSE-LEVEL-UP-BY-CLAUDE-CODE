@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { markSyncExtraChanged } from '@/lib/syncMark'
 
 // 安靜模式 —— dashboard 收埋段位／EXP 同溫習時數（2026-09-15）。
 //
@@ -22,7 +23,7 @@ import { useEffect, useState } from 'react'
 //
 // ══ 同步 ══
 // 用現有嘅 `dse-a11y` 事件：A11yPanel 嘅一鍵舒適模式開嘅時候會一齊寫呢個 key，
-// dashboard 唔使 reload 就跟到。⚠️ 刻意唔入 lib/sync.ts（§16.E）。
+// dashboard 唔使 reload 就跟到。2026-12-20 起登入＋同意後同步（lib/syncExtra.ts）。
 
 export const QUIET_KEY = 'dse_quiet_mode'
 
@@ -41,6 +42,7 @@ export function setQuiet(on: boolean): void {
   } catch {
     /* ignore */
   }
+  markSyncExtraChanged(QUIET_KEY)
   window.dispatchEvent(new Event('dse-a11y'))
 }
 

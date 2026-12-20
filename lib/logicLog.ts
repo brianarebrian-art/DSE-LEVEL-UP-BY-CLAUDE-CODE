@@ -34,6 +34,7 @@ import { loadAttempts, type AttemptRecord } from '@/lib/progress'
 import { getReverseLog, type ReverseLogEntry } from '@/lib/reverseLog'
 import { hkDayString } from '@/lib/hkTime'
 import { getSubject } from '@/data/subjects'
+import { markSyncExtraChanged } from '@/lib/syncMark'
 
 /** 備註上限（規格書 §模組一：50 字）。 */
 export const MOOD_NOTE_MAX = 50
@@ -90,9 +91,18 @@ export function setMoodNote(date: string, note: string): void {
   try {
     const notes = readNotes()
     const trimmed = note.trim().slice(0, MOOD_NOTE_MAX)
-    if (trimmed) notes[date] = trimmed
-    else delete notes[date]
+    // 2026-12-20 同步記帳：逐日時間戳＋刪除墓碑，刪咗唔會俾舊副本復活。
+    const readMap = (k: string): Record<string, number> => {
+      try { return JSON.parse(localStorage.getItem(k) ?? '{}') as Record<string, number> } catch { return {} }
+    }
+    const tsMap = readMap('dse_logic_log_ts')
+    const delMap = readMap('dse_logic_log_deleted')
+    if (trimmed) { notes[date] = trimmed; tsMap[date] = Date.now(); delete delMap[date] }
+    else { delete notes[date]; delete tsMap[date]; delMap[date] = Date.now() }
     localStorage.setItem(NOTE_KEY, JSON.stringify(notes))
+    localStorage.setItem('dse_logic_log_ts', JSON.stringify(tsMap))
+    localStorage.setItem('dse_logic_log_deleted', JSON.stringify(delMap))
+    markSyncExtraChanged(NOTE_KEY)
   } catch {
     /* 配額爆滿時靜默失敗——備註是附加物，不可以令整頁報錯 */
   }

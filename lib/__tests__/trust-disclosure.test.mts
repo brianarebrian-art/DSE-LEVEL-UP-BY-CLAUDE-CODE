@@ -60,7 +60,7 @@ test('上雲清單同兩條同步通道完全對應', () => {
   // 實際踩過嘅坑：初版只對 lib/sync.ts，漏咗 lib/settingsSync.ts 條通道，
   // 真實上傳數目由 4 變 12。所以呢條測試同時掃兩個檔。
   const grab = (file: string) =>
-    [...fs.readFileSync(file, 'utf8').matchAll(/\bdse_[a-z_]+\b/g)].map((m) => m[0])
+    [...fs.readFileSync(file, 'utf8').matchAll(/\bdse[-_][a-z0-9_-]+\b/g)].map((m) => m[0])
 
   // 同步機制自身嘅簿記 key —— 唔係學生數據，唔算「上傳你嘅嘢」。
   // ⚠️ 加入呢個 set＝聲稱「呢個 key 唔會上傳」。唔可以憑感覺加 ——
@@ -69,12 +69,20 @@ test('上雲清單同兩條同步通道完全對應', () => {
   const BOOKKEEPING = new Set([
     'dse_updated_at', 'dse_synced_at', 'dse_sync_owner',
     'dse_topic_stats_base', // 三方合併嘅本機基準（2026-09-11），純本機記帳
+    // 2026-12-20 三批本機記帳：時間戳／墓碑隨對應欄位 wrapper 上雲，
+    // 唔係獨立 cloud key（lib/syncExtra.ts 檔頭有講）。
+    'dse_sync_extra_ts', 'dse-bookmarked-notes-deleted',
+    'dse_logic_log_ts', 'dse_logic_log_deleted',
+    'dse_bookmarks_deleted', // 題目收藏墓碑，隨 dse_bookmarks 上雲
+    // 事件名，唔係 storage key
+    'dse-a11y', 'dse-rest-day', 'dse-exam-countdown', 'dse-exam-planner',
+    'dse-bookmarks', 'dse-electives',
   ])
   // settingsSync 檔頭有一段「唔存在／改咗名」嘅反面例子註解，唔可以當真 key。
   const NOT_REAL = new Set(['dse_dark_mode', 'dse_dyslexic_font', 'dse_focus_mode', 'dse_focus_today'])
 
   const found = new Set(
-    [...grab('lib/sync.ts'), ...grab('lib/settingsSync.ts')]
+    [...grab('lib/sync.ts'), ...grab('lib/settingsSync.ts'), ...grab('lib/syncExtra.ts')]
       .filter((k) => !BOOKKEEPING.has(k) && !NOT_REAL.has(k)),
   )
   // sessionResume / GlobalA11y 嘅 key 經 import 常數帶入，字面上唔會出現喺上面兩個檔。

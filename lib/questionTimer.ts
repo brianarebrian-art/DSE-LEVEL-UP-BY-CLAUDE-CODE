@@ -11,6 +11,8 @@
 //
 // 純 localStorage，零成本。
 
+import { markSyncExtraChanged } from '@/lib/syncMark'
+
 export const QUESTION_TIMER_KEY = 'dse_question_timer'
 
 /** 0 = 關閉。其餘係每題秒數。 */
@@ -38,6 +40,7 @@ export function setQuestionTimer(v: TimerOption): void {
   if (typeof window === 'undefined') return
   try {
     localStorage.setItem(QUESTION_TIMER_KEY, String(v))
+    markSyncExtraChanged(QUESTION_TIMER_KEY)
   } catch {
     /* ignore */
   }

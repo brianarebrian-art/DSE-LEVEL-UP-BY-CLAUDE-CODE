@@ -29,12 +29,18 @@ interface SyncContextValue {
   version: number
   /** Nielsen H1／H3／H9：同步失敗或離線時，畀用戶主動再試（唔使等 online 事件）。 */
   retry: () => void
+  /** 上次成功同步時間（epoch ms）；未同步過係 null。「我的」同步卡顯示。 */
+  lastSyncedAt: number | null
+  /** 已登入但未同意現行私隱政策版本：同步未開，卡上要講明唔係失敗。 */
+  consentPending: boolean
 }
 
 const SyncContext = createContext<SyncContextValue>({
   status: 'idle',
   version: 0,
   retry: () => {},
+  lastSyncedAt: null,
+  consentPending: false,
 })
 
 export function useSync(): SyncContextValue {
@@ -54,6 +60,13 @@ export default function SyncProvider({ children }: { children: React.ReactNode }
   const { user, status: authStatus } = useAuthSession()
   const userId = user?.id ?? null
   const [status, setStatus] = useState<SyncStatus>('idle')
+  const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null)
+  useEffect(() => {
+    try {
+      const raw = Number(localStorage.getItem('dse_synced_at'))
+      if (Number.isFinite(raw) && raw > 0) setLastSyncedAt(raw)
+    } catch { /* ignore */ }
+  }, [])
 
   // ── 私隱同意閘（2026-09-09，Phase 2 選項 B）────────────────────────────
   //
@@ -116,6 +129,9 @@ export default function SyncProvider({ children }: { children: React.ReactNode }
       // push 成功＝雲端而家等於 `sent`。基準必須跟住郁，否則下次合併算出嚟嘅
       // 增量會包含雲端【已經有】嘅部分，即係雙計（見 lib/sync.ts markTopicBase）。
       markTopicBase(sent.dse_topic_stats)
+      const now = Date.now()
+      try { localStorage.setItem('dse_synced_at', String(now)) } catch { /* ignore */ }
+      setLastSyncedAt(now)
       setStatus('synced')
     } catch {
       // 防線 F: keep working on local; retry fires on the next 'online' event.
@@ -277,6 +293,9 @@ export default function SyncProvider({ children }: { children: React.ReactNode }
   }, [maySync, pullMerge])
 
   return (
-    <SyncContext.Provider value={{ status, version, retry }}>{children}</SyncContext.Provider>
+    <SyncContext.Provider value={{
+      status, version, retry, lastSyncedAt,
+      consentPending: authStatus === 'authenticated' && !consentOk,
+    }}>{children}</SyncContext.Provider>
   )
 }

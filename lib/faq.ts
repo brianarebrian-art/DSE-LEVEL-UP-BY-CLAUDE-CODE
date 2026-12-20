@@ -67,8 +67,8 @@ export const ABOUT_FAQS: FaqEntry[] = [
   },
   {
     qZh: '進度存喺邊？', qEn: 'Where is my progress stored?',
-    aZh: '進度預設存喺你部機，用 Google 登入後會雲端同步，轉機都攞得返。我哋唔賣數據、唔落追蹤廣告。（最後更新：2026-12-19）',
-    aEn: 'Progress is stored on your device by default; sign in with Google to sync it to the cloud across devices. We never sell data or run tracking ads. (Last updated: 2026-12-19)',
+    aZh: '進度預設存喺你部機。用 Google 登入並同意私隱政策後，進度、收藏、考試日選擇、偏好、寫作草稿同邏輯日誌備註會雲端同步，轉機都攞得返；時間囊唔上傳。我哋唔賣數據、唔落追蹤廣告。（最後更新：2026-12-20）',
+    aEn: 'Progress is stored on your device by default. Sign in with Google and agree to the privacy policy to sync progress, saved items, exam-day choices, preferences, writing drafts and logic-log notes across devices; time capsules are not uploaded. We never sell data or run tracking ads. (Last updated: 2026-12-20)',
   },
   {
     qZh: '發現題目有錯點算？', qEn: 'What if I find a mistake in a question?',

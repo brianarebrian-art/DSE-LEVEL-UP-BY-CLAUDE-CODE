@@ -89,6 +89,19 @@ const ALLOWED_UPLOAD_KEYS = [
   // 冇作答內容、冇學生寫嘅字（資料夾名係學生自訂短標籤，上限 20 字）。
   // 私隱頁已同步講明；只限本人查閱（/api/progress 按 session user_id 綁定）。
   'dse_bookmarks',
+
+  // 2026-12-20 加入。批准：何善恒 Brian 批准 B（三批全做）。
+  // 第一批低風險：考試日（含地名／備忘文字，私隱頁明文）、筆記收藏、
+  // 主題／語言／計時／音效／安靜／休息日／複習完成＋同類介面偏好。
+  // 第二批學生文字：寫作草稿、邏輯日誌備註。同意閘版本 bump 到
+  // 2026-12-20.v1，未同意新版唔上傳；刪除有墓碑。合併見 lib/syncExtra.ts。
+  'dse_exam_day_prefs', 'dse_exam_planner_v1', 'dse_exam_countdown',
+  'dse-bookmarked-notes', 'dse-theme', 'dse_locale', 'dse_timer_choice',
+  'dse_question_timer', 'dse_session_timer', 'dse_answer_sound',
+  'dse_quiet_mode', 'dse_rest_days', 'dse_review_done',
+  'dse-notes-font-scale', 'dse_no_motion', 'dse_focus_light',
+  'dse_contrast_more', 'dse_explain_always_full', 'dse_sensei_prefs',
+  'dse_writing_draft', 'dse_logic_log',
 ]
 
 // 呢張名單【冇縮水嘅意思】—— 下面每一個仍然係硬紅線。
@@ -96,15 +109,18 @@ const ALLOWED_UPLOAD_KEYS = [
 // 唔係佢答題揀嘅選項。兩者性質唔同，唔可以攞 2026-09-08 個決定做先例。
 const FORBIDDEN_UPLOAD_KEYS = [
   'dse_emotion_log', // 情緒
-  'dse_capsule', // 學生寫畀自己嘅信
-  'dse_writing_draft', // 作文原文
-  'dse_logic_log', // 心情備註
-  'dse_own_cheers', 'dse_sensei_prefs', // 學生自己寫嘅鼓勵語
+  'dse_capsule', // 學生寫畀自己嘅信（2026-12-20 三批冇批准，仍然唔上雲）
+  'dse_own_cheers', 'dse_good_today', // 學生寫畀自己嘅打氣／今日做得好
+  'dse_push_slots', // 推送訂閱每部機獨立
+  'dse_guest_free_session_used', // 訪客額度
+  'dse_consent_asked', // 同意紀錄本機記帳
 ]
 
 test('上傳 payload 只可以含白名單入面嘅鍵', () => {
-  const body = snapshotBody()
-  const keys = [...body.matchAll(/\bdse_[a-z_]+\b/g)].map((m) => m[0])
+  // payload 來源：snapshotLocal 本體＋collectExtra（lib/syncExtra.ts）
+  const body = snapshotBody() + stripComments(read('lib/syncExtra.ts'))
+  const keys = [...body.matchAll(/\bdse[-_][a-z0-9_-]+\b/g)].map((m) => m[0])
+    .filter((k) => !['dse_sync_extra_ts', 'dse-bookmarked-notes-deleted', 'dse_logic_log_ts', 'dse_logic_log_deleted', 'dse_bookmarks_deleted', 'dse_topic_stats_base', 'dse_updated_at', 'dse_synced_at', 'dse_sync_owner', 'dse-a11y', 'dse-rest-day', 'dse-exam-countdown', 'dse-exam-planner'].includes(k))
   const unexpected = [...new Set(keys)].filter((k) => !ALLOWED_UPLOAD_KEYS.includes(k))
   assert.deepEqual(
     unexpected,
@@ -118,19 +134,20 @@ test('上傳 payload 只可以含白名單入面嘅鍵', () => {
 // 個方向反轉咗，所以佢改為鎖住【新界線】而唔係刪走 ——
 // 一條刪走咗嘅測試，等於一條冇人守嘅界線。
 //
-// 新界線：學生【揀】嘅嘢（選項）可以上雲；學生【寫】嘅嘢永遠唔可以。
-test('學生自己寫嘅字，一個字都唔可以出現喺上傳 payload', () => {
-  const body = snapshotBody()
-  // 呢四個 key 分別係：情緒記錄、寫畀自己嘅時間囊、作文草稿、心情備註。
-  // 佢哋同「揀邊個選項」性質完全唔同 —— 2026-09-08 個決定唔涵蓋佢哋，
-  // 亦唔可以攞嚟做先例。
-  for (const k of ['dse_emotion_log', 'dse_capsule', 'dse_writing_draft', 'dse_logic_log']) {
-    assert.ok(!body.includes(k), `snapshotLocal() 掂到 ${k} —— 學生寫畀自己嘅字，唔可以離開部機`)
+// 新界線（2026-12-20 何善恒 Brian 批准 B 之後）：草稿同日誌備註同意後
+// 可以上雲；時間囊、情緒、打氣說話仍然永遠唔可以。
+test('未批准嘅學生文字，一個字都唔可以出現喺上傳 payload', () => {
+  const body = snapshotBody() + stripComments(read('lib/syncExtra.ts'))
+  for (const k of ['dse_emotion_log', 'dse_capsule', 'dse_own_cheers', 'dse_good_today']) {
+    assert.ok(!body.includes(k), `上傳 payload 掂到 ${k} —— 未批准上雲`)
   }
+  // 草稿／日誌上雲嘅前提：同意閘版本同私隱頁明文（consent 測試另守指紋）
+  assert.match(read('lib/privacy/consent.ts'), /2026-12-20\.v1/)
+  assert.match(read('components/SyncProvider.tsx'), /const maySync = authStatus === 'authenticated' && consentOk/)
 })
 
 test('明文禁止名單入面嘅鍵，一個都唔准喺上傳 payload 出現', () => {
-  const body = snapshotBody()
+  const body = snapshotBody() + stripComments(read('lib/syncExtra.ts'))
   const leaked = FORBIDDEN_UPLOAD_KEYS.filter((k) => body.includes(k))
   assert.deepEqual(leaked, [], `呢啲鍵唔可以上雲：${leaked.join(', ')}`)
 })

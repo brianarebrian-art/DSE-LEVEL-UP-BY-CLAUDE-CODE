@@ -33,8 +33,8 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
         <h1 className="text-2xl font-medium text-ink">{en ? 'Privacy policy' : '私隱政策'}</h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           {en
-            ? 'Written against Hong Kong’s Personal Data (Privacy) Ordinance. Every statement below was last checked against the actual code and the actual database on 13 December 2026 — not against a specification.'
-            : '對照香港《個人資料（私隱）條例》寫。以下每一句最近一次喺 2026 年 12 月 13 日對住實際代碼同實際資料庫核實過 —— 唔係對住一份文件。'}
+            ? 'Written against Hong Kong’s Personal Data (Privacy) Ordinance. Every statement below was last checked against the actual code and the actual database on 20 December 2026 — not against a specification.'
+            : '對照香港《個人資料（私隱）條例》寫。以下每一句最近一次喺 2026 年 12 月 20 日對住實際代碼同實際資料庫核實過 —— 唔係對住一份文件。'}
         </p>
       </header>
       <section id="student-summary" aria-labelledby="student-summary-title" className="mb-10 rounded-2xl border border-line bg-surface-raised p-5">
@@ -42,7 +42,7 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">{en ? 'Core features are free with no ads. The paid items are printable practice papers and paid notes, which are not on public sale yet. This summary does not replace the full policy below.' : '基本功能免費，冇廣告；收費項目係列印練習卷，同未公開開賣嘅付費筆記。呢段摘要唔代替下面完整版。'}</p>
         <dl className="mt-4 space-y-3 text-sm leading-relaxed">
           <div><dt className="font-medium text-ink">{en ? 'Without signing in' : '唔登入'}</dt><dd className="text-ink-soft">{en ? 'You can do one free set of 10 questions every day and read all notes. Scores, mistakes, saved questions and drafts stay in your browser; we cannot see them. Clearing browser data deletes them.' : '每日可以免費做 1 節 10 題，筆記照睇。分數、錯題、收藏同草稿只存喺你瀏覽器，我哋睇唔到。清除瀏覽器資料就會刪走。'}</dd></div>
-          <div><dt className="font-medium text-ink">{en ? 'If you sign in' : '登入之後'}</dt><dd className="text-ink-soft">{en ? 'Signing in is free and never charges you automatically. It syncs only the items listed below. Saved questions sync with your account (only the question reference and folder, not the question text). Time capsule, writing drafts and your latest result are never uploaded.' : '登入免費，唔會自動收費。只同步下面清單寫明嘅嘢。收藏會跟帳戶同步（只存題目指標同資料夾，唔存題目全文）。時間囊、寫作草稿同最近一次結果永遠唔上傳。'}</dd></div>
+          <div><dt className="font-medium text-ink">{en ? 'If you sign in' : '登入之後'}</dt><dd className="text-ink-soft">{en ? 'Signing in is free and never charges you automatically. Sync starts only after you agree to the current policy, and covers only the items listed below, including writing-draft and logic-log text stored on the server for your account. Time capsules and your latest result are never uploaded.' : '登入免費，唔會自動收費。你同意現行政策之後先開始同步，只同步下面清單寫明嘅嘢，包括寫作草稿同邏輯日誌文字，會存喺伺服器只畀你帳戶用。時間囊同最近一次結果永遠唔上傳。'}</dd></div>
           <div><dt className="font-medium text-ink">{en ? 'Who else handles data' : '資料去咗邊'}</dt><dd className="text-ink-soft">{en ? 'Data is processed outside Hong Kong: Supabase in Tokyo stores synced progress, Vercel hosts the site, Sentry reports errors, Google handles sign-in, and Stripe handles card payment. We do not sell data and run no ads or tracking pixels.' : '資料會喺香港以外處理：Supabase 喺東京存同步進度，Vercel 寄存網站，Sentry 報告錯誤，Google 處理登入，Stripe 處理付款。我哋唔賣數據，冇廣告，冇追蹤像素。'}</dd></div>
           <div><dt className="font-medium text-ink">{en ? 'Reporting a question' : '報告題目問題'}</dt><dd className="text-ink-soft">{en ? 'No sign-in needed. The report stores only the question ID, category, interface language and time, plus a reference number for checking status. It does not store your account, email or IP.' : '唔使登入。報告只存題號、類別、介面語言、時間，同一個查狀態用嘅回條編號。唔存帳戶、電郵或 IP。'}</dd></div>
           <div><dt className="font-medium text-ink">{en ? 'Delete' : '點刪除'}</dt><dd className="text-ink-soft">{en ? 'Sign in, go to /account, and use the delete option there. Payment records may be kept only as long as accounting, refunds or disputes require. Help: dselevelup@gmail.com.' : '登入，去 /account，用嗰度嘅刪除功能。付款紀錄只保留會計、退款或爭議所需時間。求助：dselevelup@gmail.com。'}</dd></div>
@@ -95,8 +95,8 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
       <Section title={en ? `What is synced when you sign in (${CLOUD_COUNT} items)` : `登入之後會同步嘅嘢（${CLOUD_COUNT} 項）`}>
         <p>
           {en
-            ? `Signing in uploads exactly these ${CLOUD_COUNT} synced items, grouped below into six categories, and nothing else. The app-open dates listed separately are not part of that count:`
-            : `登入之後上傳嘅【只有】以下 ${CLOUD_COUNT} 項同步項目，下面分六類列出，冇其他。另外列出嘅開 app 日期唔計入呢個數：`}
+            ? `Signing in uploads exactly these ${CLOUD_COUNT} synced items, grouped below into categories, and nothing else. The app-open dates listed separately are not part of that count:`
+            : `登入之後上傳嘅【只有】以下 ${CLOUD_COUNT} 項同步項目，下面分類列出，冇其他。另外列出嘅開 app 日期唔計入呢個數：`}
         </p>
         <ul className="ml-4 list-disc space-y-1">
           <li>
@@ -140,6 +140,30 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
             </span>
           </li>
           <li>
+            {en ? 'Exam-day choices and saved notes (4 items): ' : '考試日選擇同筆記收藏（4 項）：'}
+            <span className="text-ink-muted">
+              {en
+                ? 'the subjects you picked, your checklists and memo text, your exam time, travel mode, start and destination place names and travel minutes, whether the home-page countdown is on, and which notes you saved (with a marker for ones you deleted). Push subscriptions stay per device and are not part of this.'
+                : '你揀嘅科目、清單同備忘文字、考試時間、交通模式、出發同目的地名、車程分鐘、首頁倒數開關，同你收藏嘅筆記（加已刪除收藏嘅記號）。推送訂閱每部機獨立，唔喺呢度。'}
+            </span>
+          </li>
+          <li>
+            {en ? 'Interface preferences and review records: ' : '介面偏好同複習紀錄：'}
+            <span className="text-ink-muted">
+              {en
+                ? 'theme, language, timer choices, answer sound, quiet mode, rest days, notes text size, reduced motion, focus light, stronger contrast, always-expanded explanations, reading-tone preferences, and which review questions you finished on which date.'
+                : '主題、語言、計時選擇、答題音效、安靜模式、休息日、筆記字級、減少動態、專注燈光、加強對比、解析攤開、閱讀語氣偏好，同你邊日完成咗邊啲複習題。'}
+            </span>
+          </li>
+          <li>
+            {en ? 'Your writing draft and logic-log notes (2 items): ' : '你嘅寫作草稿同邏輯日誌備註（2 項）：'}
+            <span className="text-ink-muted">
+              {en
+                ? 'the actual text you wrote, stored on the server so it follows your account to another device. Only you can read it through your account; it is never shown to other students, schools, teachers or parents, and never used to compare or rank you. Clearing the draft, or deleting a day note, syncs the deletion to your other devices. Deleting your account data at /account deletes the server copy.'
+                : '你寫嘅實際文字，會存喺伺服器，等佢跟帳戶去另一部機。只有你自己經帳戶睇到；唔會畀其他學生、學校、老師或者家長睇，亦唔會攞嚟比較或者排名。清空草稿、或者刪走某日備註，刪除會同步到你其他裝置。喺 /account 刪除帳戶資料，會刪走伺服器嗰份。'}
+            </span>
+          </li>
+          <li>
             {en ? 'The dates you opened the app (separate record, not counted in the synced items above): ' : '你開過 app 嘅日期（另一項紀錄，唔計入上面同步項目數）：'}
             <span className="text-ink-muted">
               {en
@@ -158,8 +182,8 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
         </ul>
         <p className="rounded-xl border border-gold/25 bg-gold/[0.06] p-3">
           {en
-            ? 'If you are not signed in, we keep no record that is about you — no tracking cookie, no account, no row in our database that is about you. The one cookie we do set is your interface language (zh or en), only after you switch language yourself, so page titles come back in the language you picked; it holds nothing else, is never sent anywhere except back to this site, and “delete my data” on this device clears it. (A question report is an anonymous ticket: it is kept without sign-in, with no account, email or IP, so we cannot tell who sent it. The two questions after practice and anonymous feedback are kept only after you sign in with Google; if you are not signed in, sending those writes nothing. See “Reporting a problem with a question”, “Two questions after practice” and “Anonymous feedback” below. Signing in itself is free; core features are free with no ads, and the paid items are printable practice papers and paid notes, which are not on public sale yet.) (When you are signed in, we count how many practice sets start and finish each day, as totals only; see “Counting practice sets” below.) (Vercel Web Analytics counts page views in total, without cookies; see “Where it goes” below.) Deliberately NOT synced, even when you are signed in: your time capsules, your writing drafts, and your most recent result. Those stay on your device. The line we drew is this — what you PICKED (an option in a multiple-choice question) can go to the cloud so your progress follows you between devices. Words you wrote for yourself (time capsules, writing drafts, your latest result) stay on your device. The only exception is a few sentences you choose to send on the anonymous feedback page after you sign in: we keep those with the options you picked, without your account, email or IP, so we cannot tell who sent them. If you are not signed in, that page writes nothing.'
-            : '未登入嘅話，我哋唔會留低任何關於你嘅紀錄 —— 冇 cookie 追蹤、冇帳戶，資料庫冇任何一行係關於你嘅。我哋唯一會寫嘅 cookie 係你嘅介面語言（zh 或 en），要你自己切換過語言先會寫，令頁面標題跟返你揀嘅語言；入面冇其他嘢，唔會送去本站以外任何地方，喺呢部機「刪除我的資料」會一齊清走。（題目問題報告係匿名工單，唔使登入都會保存，唔記帳戶、電郵或 IP，認唔出係邊個。做完練習嗰兩條問題同匿名意見，要先用 Google 登入先會保存；未登入送出嗰啲唔會寫入資料庫。見下面「報告題目問題」、「做完練習嘅兩條問題」同「匿名意見」。登入本身免費；基本功能免費，冇廣告，收費項目係列印練習卷，同未公開開賣嘅付費筆記。）（你登入咗之後，我哋會數每日有幾多節練習開始同做完，只存總數，見下面「數練習次數」。）（Vercel Web Analytics 會計網站整體瀏覽量，唔用 cookie，見下面「啲資料去咗邊」。）就算你登入咗，以下都【刻意唔會】上傳：你嘅時間囊、你嘅寫作草稿，同你最近一次練習結果。呢啲留喺你部機。我哋條界線係咁劃嘅 —— 你【揀】嘅嘢（選擇題嗰個選項）會上雲，等你嘅進度可以跟你去另一部機；你寫畀自己嘅字（時間囊、寫作草稿、最近一次練習結果）永遠留喺你部機。唯一例外：你登入之後喺匿名意見頁自己撳送出嗰幾句，會同你揀嘅選項一齊收低，但唔記帳戶、電郵或 IP，認唔出係邊個。未登入送出唔會寫入。'}
+            ? 'If you are not signed in, we keep no record that is about you — no tracking cookie, no account, no row in our database that is about you. The one cookie we do set is your interface language (zh or en), only after you switch language yourself, so page titles come back in the language you picked; it holds nothing else, is never sent anywhere except back to this site, and “delete my data” on this device clears it. (A question report is an anonymous ticket: it is kept without sign-in, with no account, email or IP, so we cannot tell who sent it. The two questions after practice and anonymous feedback are kept only after you sign in with Google; if you are not signed in, sending those writes nothing. See “Reporting a problem with a question”, “Two questions after practice” and “Anonymous feedback” below. Signing in itself is free; core features are free with no ads, and the paid items are printable practice papers and paid notes, which are not on public sale yet.) (When you are signed in, we count how many practice sets start and finish each day, as totals only; see “Counting practice sets” below.) (Vercel Web Analytics counts page views in total, without cookies; see “Where it goes” below.) Deliberately NOT synced, even when you are signed in: your time capsules, encouragement notes you wrote for yourself, your most recent result, push subscriptions, guest allowance and consent records. Those stay on your device. Writing drafts and logic-log notes are the stated exception above: they sync only after you agree to the current policy, so you can continue on another device. The only exception is a few sentences you choose to send on the anonymous feedback page after you sign in: we keep those with the options you picked, without your account, email or IP, so we cannot tell who sent them. If you are not signed in, that page writes nothing.'
+            : '未登入嘅話，我哋唔會留低任何關於你嘅紀錄 —— 冇 cookie 追蹤、冇帳戶，資料庫冇任何一行係關於你嘅。我哋唯一會寫嘅 cookie 係你嘅介面語言（zh 或 en），要你自己切換過語言先會寫，令頁面標題跟返你揀嘅語言；入面冇其他嘢，唔會送去本站以外任何地方，喺呢部機「刪除我的資料」會一齊清走。（題目問題報告係匿名工單，唔使登入都會保存，唔記帳戶、電郵或 IP，認唔出係邊個。做完練習嗰兩條問題同匿名意見，要先用 Google 登入先會保存；未登入送出嗰啲唔會寫入資料庫。見下面「報告題目問題」、「做完練習嘅兩條問題」同「匿名意見」。登入本身免費；基本功能免費，冇廣告，收費項目係列印練習卷，同未公開開賣嘅付費筆記。）（你登入咗之後，我哋會數每日有幾多節練習開始同做完，只存總數，見下面「數練習次數」。）（Vercel Web Analytics 會計網站整體瀏覽量，唔用 cookie，見下面「啲資料去咗邊」。）就算你登入咗，以下都【刻意唔會】上傳：你嘅時間囊、你寫畀自己嘅打氣說話、最近一次練習結果、推送訂閱、訪客額度同同意紀錄。呢啲留喺你部機。寫作草稿同邏輯日誌備註係上面寫明嘅例外：你同意現行政策之後先同步，等你可以換機接住寫。唯一例外：你登入之後喺匿名意見頁自己撳送出嗰幾句，會同你揀嘅選項一齊收低，但唔記帳戶、電郵或 IP，認唔出係邊個。未登入送出唔會寫入。'}
         </p>
       </Section>
 

@@ -10,6 +10,7 @@ import OfflineBadge from '@/components/OfflineBadge'
 import { OPEN_A11Y_EVENT } from '@/components/A11yButton'
 // 第 1 週 · 引擎一：答對輕柔提示音開關（預設關閉）
 import { ANSWER_SOUND_KEY, isAnswerSoundOn, playCorrectChime } from '@/lib/answerChime'
+import { markSyncExtraChanged } from '@/lib/syncMark'
 import { QUIET_KEY } from '@/lib/quietMode'
 import {
   applyContrastMore,
@@ -224,6 +225,8 @@ export default function A11yPanel() {
       document.documentElement.classList.toggle('no-motion', next)
       try {
         localStorage.setItem(NO_MOTION_KEY, next ? '1' : '0')
+      markSyncExtraChanged(NO_MOTION_KEY)
+        markSyncExtraChanged(NO_MOTION_KEY)
       } catch {
         /* ignore */
       }
@@ -239,6 +242,7 @@ export default function A11yPanel() {
       const next = !prev
       try {
         localStorage.setItem(ANSWER_SOUND_KEY, next ? '1' : '0')
+        markSyncExtraChanged(ANSWER_SOUND_KEY)
       } catch {
         /* ignore */
       }
@@ -265,6 +269,7 @@ export default function A11yPanel() {
     document.documentElement.classList.toggle('focus-light', next)
     try {
       localStorage.setItem(FOCUS_LIGHT_KEY, next ? '1' : '0')
+      markSyncExtraChanged(FOCUS_LIGHT_KEY)
     } catch {
       /* ignore */
     }
@@ -278,6 +283,7 @@ export default function A11yPanel() {
     const next = !contrastMore
     setContrastMore(next)
     applyContrastMore(next)
+    markSyncExtraChanged(CONTRAST_MORE_KEY)
     window.dispatchEvent(new Event('dse-a11y'))
   }, [contrastMore])
 
@@ -301,8 +307,9 @@ export default function A11yPanel() {
       // 遊戲化層要整層關掉。⚠️ 刻意【唔】納入上面 comfortOn 嘅推導：
       // 納入嘅話，今日已經開住舒適模式嘅學生會因為呢個 key 仲係 0 而見到總掣變「關」。
       localStorage.setItem(QUIET_KEY, next ? '1' : '0')
+      markSyncExtraChanged(QUIET_KEY)
       // 開舒適模式 = 靜音；關舒適模式【唔會】自動開聲（聲音一律要主動開啟）
-      if (next) localStorage.setItem(ANSWER_SOUND_KEY, '0')
+      if (next) { localStorage.setItem(ANSWER_SOUND_KEY, '0'); markSyncExtraChanged(ANSWER_SOUND_KEY) }
       const saved = JSON.parse(localStorage.getItem(RULER_KEY) ?? 'null')
       // 保留學生揀開嘅尺帶高度，只改 on/off
       localStorage.setItem(RULER_KEY, JSON.stringify({ on: next, hIdx: Number(saved?.hIdx) || 0 }))

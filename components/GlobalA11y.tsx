@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { CLOUD_EXTRA_EVENT } from '@/lib/syncMark'
 
 // 全站無障礙開機層（root layout 掛載）：
 // 開機套用：將 localStorage `dse_font_size`（12–24px）套落 <html> font-size，
@@ -14,11 +15,9 @@ import { useEffect } from 'react'
 export const FONT_KEY = 'dse_font_size'
 export const LINE_HEIGHT_KEY = 'dse_line_height'
 export const LETTER_SPACING_KEY = 'dse_letter_spacing'
-/** Focus 專注燈光模式。⚠️ 刻意唔入 lib/settingsSync.ts —— 入咗就變成上雲設定，
- *  而憲章 §16.E 執行第 1 點寫明每個上雲 key 要創辦人書面批准。主題（dse-theme）
- *  本身都係純本機，呢個跟返佢。 */
+/** Focus 專注燈光模式。2026-12-20 起登入＋同意後經 lib/syncExtra.ts 同步。 */
 export const FOCUS_LIGHT_KEY = 'dse_focus_light'
-/** Increase Contrast（data-contrast=more）。同主題一樣純本機，唔上雲。 */
+/** Increase Contrast（data-contrast=more）。2026-12-20 起同步（lib/syncExtra.ts）。 */
 export const CONTRAST_MORE_KEY = 'dse_contrast_more'
 
 export function applyContrastMore(on: boolean) {
@@ -91,6 +90,17 @@ export default function GlobalA11y() {
         applyTextSpacing(lh >= 1.2 && lh <= 2 ? lh : DEFAULT_LINE_HEIGHT, ls ?? 'normal')
       }
     } catch { /* ignore */ }
+    // 雲端合併寫入新偏好（另一部機改咗）即時套用，唔使 reload。
+    const onCloud = () => {
+      try {
+        document.documentElement.classList.toggle('no-motion', localStorage.getItem('dse_no_motion') === '1')
+        document.documentElement.classList.toggle('focus-light', localStorage.getItem(FOCUS_LIGHT_KEY) === '1')
+        if (localStorage.getItem(CONTRAST_MORE_KEY) === '1') document.documentElement.setAttribute('data-contrast', 'more')
+        else document.documentElement.removeAttribute('data-contrast')
+      } catch { /* ignore */ }
+    }
+    window.addEventListener(CLOUD_EXTRA_EVENT, onCloud)
+    return () => window.removeEventListener(CLOUD_EXTRA_EVENT, onCloud)
   }, [])
 
   // 純開機套用，唔 render 任何浮掣／浮層。

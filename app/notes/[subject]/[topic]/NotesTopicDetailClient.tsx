@@ -26,6 +26,8 @@ import {
 import QRCode from '@/components/QRCode'
 import MathText from '@/components/MathText'
 import { useLocale } from '@/lib/i18n'
+import { toggleNoteBookmark } from '@/lib/noteBookmarks'
+import { markSyncExtraChanged, CLOUD_EXTRA_EVENT } from '@/lib/syncMark'
 import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 import { topicInventory, livePracticePath, inventoryStatus } from '@/app/subjects/liveInventory'
 import { SITE_ORIGIN } from '@/lib/site'
@@ -215,6 +217,16 @@ export default function NotesTopicDetailClient({
     } catch {
       setBookmarked(false)
     }
+    const onCloud = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('dse-bookmarked-notes') ?? '[]') as { subjectId: string; topicId: string }[]
+        setBookmarked(saved.some((x) => x.subjectId === subjectId && x.topicId === note.topicId))
+        const sc = Number(localStorage.getItem('dse-notes-font-scale'))
+        if (sc === 0 || sc === 1 || sc === 2) setFontScale(sc)
+      } catch { /* ignore */ }
+    }
+    window.addEventListener(CLOUD_EXTRA_EVENT, onCloud)
+    return () => window.removeEventListener(CLOUD_EXTRA_EVENT, onCloud)
   }, [subjectId, note.topicId])
 
   // 閱讀進度：以正文範圍計，唔係成頁（頁尾唔拉低進度）。
@@ -288,17 +300,7 @@ export default function NotesTopicDetailClient({
 
   const toggleBookmark = () => {
     try {
-      const saved = JSON.parse(localStorage.getItem('dse-bookmarked-notes') ?? '[]') as {
-        subjectId: string
-        topicId: string
-        title: string
-      }[]
-      const exists = saved.some((s) => s.subjectId === subjectId && s.topicId === note.topicId)
-      const next = exists
-        ? saved.filter((s) => !(s.subjectId === subjectId && s.topicId === note.topicId))
-        : [...saved, { subjectId, topicId: note.topicId, title: note.titleZh }]
-      localStorage.setItem('dse-bookmarked-notes', JSON.stringify(next))
-      setBookmarked(!exists)
+      setBookmarked(toggleNoteBookmark({ subjectId, topicId: note.topicId, title: note.titleZh }))
     } catch {
       /* 本機儲存唔可用時唔扮收藏成功 */
     }
@@ -394,7 +396,7 @@ export default function NotesTopicDetailClient({
                   onClick={() => {
                     setFontScale(s)
                     try {
-                      localStorage.setItem('dse-notes-font-scale', String(s))
+                      localStorage.setItem('dse-notes-font-scale', String(s)); markSyncExtraChanged('dse-notes-font-scale')
                     } catch {
                       /* ignore */
                     }
