@@ -4,6 +4,7 @@ import { CLOUD_PROGRESS_KEYS } from '@/lib/cloudKeys'
 import { getSyncUserId } from '@/lib/auth/server'
 import { getServiceSupabase } from '@/utils/supabase/server'
 import { safeLog } from '@/lib/safeLog'
+import { hasCurrentPolicyConsent } from '@/lib/privacy/consentServer'
 
 // Per-user, request-time only — never cached or prerendered.
 export const dynamic = 'force-dynamic'
@@ -17,10 +18,26 @@ async function currentUserId(): Promise<string | null> {
   return getSyncUserId()
 }
 
+// Server 端同意閘：讀寫進度之前，核實已同意現行 POLICY_VERSION。
+// Client 同意閘 fail-closed 只係唔主動同步；改過嘅 client 可以直接打呢度，
+// 所以 server 要自己查（lib/privacy/consentServer，沿用 privacy_consents）。
+// 未同意／版本舊／查詢出錯一律 403，唔回傳、唔寫入 —— fail-closed。
+// 回傳 null = 已同意，可以繼續；回傳 NextResponse = 拒絕，直接 return。
+async function requireCurrentConsent(userId: string): Promise<NextResponse | null> {
+  try {
+    if (await hasCurrentPolicyConsent(getServiceSupabase(), userId)) return null
+  } catch (e) {
+    safeLog('error', 'api/progress consent check', e)
+  }
+  return NextResponse.json({ error: 'privacy consent required' }, { status: 403 })
+}
+
 // GET — pull this user's cloud progress (null if they have none yet).
 export async function GET() {
   const userId = await currentUserId()
   if (!userId) return NextResponse.json({ error: 'unauthenticated' }, { status: 401 })
+  const denied = await requireCurrentConsent(userId)
+  if (denied) return denied
 
   try {
     const supabase = getServiceSupabase()
@@ -46,6 +63,9 @@ export async function GET() {
 export async function POST(request: Request) {
   const userId = await currentUserId()
   if (!userId) return NextResponse.json({ error: 'unauthenticated' }, { status: 401 })
+  // 同意閘喺讀 body 之前：未同意連 payload 都唔處理，更加唔會寫入。
+  const denied = await requireCurrentConsent(userId)
+  if (denied) return denied
 
   const read = await readJsonLimited<{ progress?: unknown }>(request, BODY_LIMIT.progress)
   if (!read.ok) return NextResponse.json({ error: read.error }, { status: read.status })
