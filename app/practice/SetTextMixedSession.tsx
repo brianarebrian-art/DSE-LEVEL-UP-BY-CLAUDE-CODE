@@ -12,6 +12,7 @@ import { EnoughTodayButton } from '@/components/PracticeSupport'
 import { A11yButton } from '@/components/A11yPanel'
 import { useLocale } from '@/lib/i18n'
 import { useAuthSession } from '@/lib/auth/session'
+import { answeredBucket, trackAggregateEvent } from '@/lib/attribution'
 import { markGuestFreeSessionUsed } from '@/lib/guestPracticeQuota'
 import { fetchMcCheck } from '@/lib/practice/checkClient'
 import type { McCheckResult, PublicMc } from '@/lib/practice/publicQuestion'
@@ -90,6 +91,22 @@ export default function SetTextMixedSession({
     markGuestFreeSessionUsed()
   }, [done, authStatus])
 
+  // 聚合量度（2026-12-21）：訪客同登入都計，只送類別。
+  const aggregateStartCounted = useRef(false)
+  const aggregateCompleteCounted = useRef(false)
+  useEffect(() => {
+    if (aggregateStartCounted.current || items.length === 0 || authStatus === 'loading') return
+    aggregateStartCounted.current = true
+    trackAggregateEvent('practice_start', { subject: 'chinese', format: 'mixed' })
+  }, [items.length, authStatus])
+  useEffect(() => {
+    if (!done || aggregateCompleteCounted.current) return
+    aggregateCompleteCounted.current = true
+    trackAggregateEvent('practice_complete', {
+      subject: 'chinese', format: 'mixed', answered_bucket: answeredBucket(items.length),
+    })
+  }, [done, items.length])
+
   const current = items[idx]
 
   const advance = () => {
@@ -109,6 +126,9 @@ export default function SetTextMixedSession({
       setReveal(result)
       if (!recordedRef.current.has(q.id)) {
         recordedRef.current.add(q.id)
+        trackAggregateEvent('practice_question_answered', {
+          subject: 'chinese', format: 'mixed', question_index: String(idx + 1),
+        })
         setMcAnswered((n) => n + 1)
         if (result.correct) setMcCorrect((n) => n + 1)
         recordTopicOutcomes('chinese', [
@@ -134,6 +154,9 @@ export default function SetTextMixedSession({
   const handleWritten = (q: WrittenQuestion, level: SelfAssessment) => {
     if (!recordedRef.current.has(q.id)) {
       recordedRef.current.add(q.id)
+      trackAggregateEvent('practice_question_answered', {
+        subject: 'chinese', format: 'mixed', question_index: String(idx + 1),
+      })
       setWrittenDone((n) => n + 1)
       recordTopicOutcomes('chinese', [
         {

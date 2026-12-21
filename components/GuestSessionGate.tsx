@@ -1,10 +1,12 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useLocale } from '@/lib/i18n'
 import { signInWithGoogle } from '@/lib/auth/google-auth'
 import { GUEST_FREE_SESSION_QUESTIONS } from '@/lib/guestPracticeQuota'
 import { SignInBenefits, GuestStorageNote } from '@/components/SignInBenefits'
+import { trackAggregateEvent } from '@/lib/attribution'
 
 /**
  * Shown when an unsigned visitor has used today's free practice set (one per day).
@@ -12,6 +14,14 @@ import { SignInBenefits, GuestStorageNote } from '@/components/SignInBenefits'
  * 文案同全站統一：試用額度已用完，登入免費繼續；三點好處講實際機制。
  */
 export default function GuestSessionGate({ returnPath }: { returnPath: string }) {
+  const viewedRef = useRef(false)
+  useEffect(() => {
+    if (viewedRef.current) return
+    viewedRef.current = true
+    trackAggregateEvent('signup_prompt_view', { placement: 'guest_gate' })
+  }, [])
+  const dismiss = (secondary_action: string) => () =>
+    trackAggregateEvent('signup_prompt_dismiss', { placement: 'guest_gate', secondary_action })
   const { locale } = useLocale()
   const en = locale === 'en'
 
@@ -36,12 +46,14 @@ export default function GuestSessionGate({ returnPath }: { returnPath: string })
         </button>
         <Link
           href="/result"
+          onClick={dismiss('result')}
           className="inline-flex min-h-12 items-center px-3 text-sm text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {en ? 'See this session’s result' : '睇返今節結果'}
         </Link>
         <Link
           href="/notes"
+          onClick={dismiss('notes')}
           className="inline-flex min-h-12 items-center px-3 text-sm text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {en ? 'Read subject notes' : '睇學科筆記'}

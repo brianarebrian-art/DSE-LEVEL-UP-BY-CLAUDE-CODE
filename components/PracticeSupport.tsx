@@ -6,6 +6,7 @@ import { Moon } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import { getWrongAnswerLog } from '@/lib/reverseLog'
 import SpotIcon from '@/src/components/ui/SpotIcon'
+import { trackAggregateEvent } from '@/lib/attribution'
 
 // 練習頁支援小隊（Yuna/Sarah/Emma/Leo）：
 // 1. 「易讀字體」—— BDA 風格指引推薦嘅系統無襯線堆疊（零下載）
@@ -110,6 +111,7 @@ export default function PracticeSupport() {
  <div className="space-y-2">
  <Link
                 href="/dashboard"
+                onClick={() => trackAggregateEvent('practice_exit', { placement: 'enough_today' })}
                 className="block min-h-12 rounded-[10px] bg-accent-strong hover:bg-accent-hover text-on-accent text-sm px-4 py-3 transition-colors"
               >
                 {en ? 'Back to dashboard' : '返回我的進度'}

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Brain } from 'lucide-react'
 import CauseMark from '@/components/marks/CauseMark'
@@ -13,6 +13,7 @@ import { A11yButton } from '@/components/A11yPanel'
 import { useLocale } from '@/lib/i18n'
 import { getSubject } from '@/data/subjects'
 import { useAuthSession } from '@/lib/auth/session'
+import { answeredBucket, trackAggregateEvent } from '@/lib/attribution'
 import { markGuestFreeSessionUsed } from '@/lib/guestPracticeQuota'
 import { getSeen, orderUnseenFirst, recordSeen } from '@/lib/seen'
 import { recordTopicOutcomes } from '@/lib/topicStats'
@@ -125,6 +126,22 @@ export default function LongPracticeSession({
     markGuestFreeSessionUsed()
   }, [done, authStatus])
 
+  // 聚合量度（2026-12-21）：訪客同登入都計，只送類別。
+  const aggregateStartCounted = useRef(false)
+  const aggregateCompleteCounted = useRef(false)
+  useEffect(() => {
+    if (aggregateStartCounted.current || questions.length === 0 || authStatus === 'loading') return
+    aggregateStartCounted.current = true
+    trackAggregateEvent('practice_start', { subject: subjectId, format: 'written' })
+  }, [questions.length, authStatus, subjectId])
+  useEffect(() => {
+    if (!done || aggregateCompleteCounted.current) return
+    aggregateCompleteCounted.current = true
+    trackAggregateEvent('practice_complete', {
+      subject: subjectId, format: 'written', answered_bucket: answeredBucket(questions.length),
+    })
+  }, [done, questions.length, subjectId])
+
   const current = questions[idx]
 
   const advance = () => {
@@ -134,6 +151,9 @@ export default function LongPracticeSession({
   }
 
   const handleResult = (q: WrittenQuestion, level: SelfAssessment) => {
+    trackAggregateEvent('practice_question_answered', {
+      subject: subjectId, format: 'written', question_index: String(idx + 1),
+    })
     const credit = CREDIT[level] ?? 0
     // ① 課題掌握度 —— 唯一兩個寫入點之一
     recordTopicOutcomes(subjectId, [

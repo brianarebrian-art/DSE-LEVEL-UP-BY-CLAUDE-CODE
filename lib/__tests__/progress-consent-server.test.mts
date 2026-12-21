@@ -2,7 +2,7 @@
 //
 // Client 同意閘 fail-closed 只係唔主動同步；改過嘅 client 可以繞過佢
 // 直接 GET/POST /api/progress。所以 server 讀寫進度之前要自己查
-// privacy_consents，確認同意咗現行 POLICY_VERSION（2026-12-20.v1）。
+// privacy_consents，確認同意咗現行 POLICY_VERSION（2026-12-21.v1）。
 // 未同意／版本舊／查詢出錯一律 403，唔回傳、唔寫入。
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -41,8 +41,8 @@ function fakeClient(result: { data: Row; error: unknown }) {
   return { client: client as never, calls }
 }
 
-test('現行版本係 2026-12-20.v1', () => {
-  assert.equal(POLICY_VERSION, '2026-12-20.v1')
+test('現行版本係 2026-12-21.v1', () => {
+  assert.equal(POLICY_VERSION, '2026-12-21.v1')
 })
 
 test('未同意（冇紀錄）→ false', async () => {

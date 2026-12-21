@@ -39,6 +39,7 @@ import { recordAttempt } from '@/lib/progress'
 import { cameFromResult, sendPracticeCount } from '@/lib/practiceCount'
 import { markGuestFreeSessionUsed, hasUsedGuestFreeSession } from '@/lib/guestPracticeQuota'
 import { useAuthSession } from '@/lib/auth/session'
+import { answeredBucket, trackAggregateEvent } from '@/lib/attribution'
 import { getSeen, recordSeen } from '@/lib/seen'
 import { weakestTopics, recordTopicOutcomes, getTopicStats } from '@/lib/topicStats'
 // 第 2 週 · 引擎三：知識概念網（中文指定文言範文）
@@ -339,6 +340,9 @@ export default function PracticeSession({
   // Anonymous counts (founders' reply 40a): set when a resume is accepted; one start per set.
   const resumedRef = useRef(false)
   const startCounted = useRef(false)
+  // 聚合量度（2026-12-21）：訪客同登入都計開始／完成，只送類別。
+  const aggregateStartCounted = useRef(false)
+  const aggregateCompleteCounted = useRef(false)
   const [answerState, setAnswerState] = useState<AnswerState>(null)
   /** Server grade for the question on screen. Empty until Check succeeds. */
   const [reveal, setReveal] = useState<McCheckResult | null>(null)
@@ -541,6 +545,9 @@ export default function PracticeSession({
           const alreadyLogged = loggedIdsRef.current.has(currentQ.id)
           if (alreadyLogged) return
           loggedIdsRef.current.add(currentQ.id)
+          trackAggregateEvent('practice_question_answered', {
+            subject: subjectId, format: 'mc', question_index: String(current + 1),
+          })
           setFirstAnswer({ selectedZh: zh, isCorrect })
           setStreak((prev) => advanceStreak(prev, isCorrect))
           if (isCorrect) playCorrectChime()
@@ -567,7 +574,7 @@ export default function PracticeSession({
         })
         .finally(() => setChecking(false))
     },
-    [answerState, currentQ, subjectId, checking, locale],
+    [answerState, currentQ, subjectId, checking, locale, current],
   )
 
   const confirmPending = useCallback(() => {
@@ -588,6 +595,12 @@ export default function PracticeSession({
     setCheckNote(null)
 
     if (current + 1 >= totalQ) {
+      if (!aggregateCompleteCounted.current) {
+        aggregateCompleteCounted.current = true
+        trackAggregateEvent('practice_complete', {
+          subject: subjectId, format: 'mc', answered_bucket: answeredBucket(totalQ),
+        })
+      }
       const score = newAnswers.filter((a) => a?.isCorrect).length
       const subjectName = subjectMeta ? tr(subjectMeta.name, subjectMeta.nameEn) : tr('練習', 'Practice')
       const topicResults = buildTopicResults(questions, newAnswers)
@@ -949,6 +962,16 @@ export default function PracticeSession({
     sendPracticeCount({ subject: subjectId, event: 'started', fromResult: cameFromResult(window.location.search), answered: 0 })
   }, [authStatus, resumeOffer, questions.length, current, answers.length, subjectId])
 
+  // 聚合開始：第一題上畫面先計，訪客同登入都計；續做嗰節唔重計，
+  // 重新開始（declineResume 後 resumeOffer 清走）先計新一節。
+  useEffect(() => {
+    if (aggregateStartCounted.current || resumedRef.current || resumeOffer) return
+    if (questions.length === 0 || current !== 0 || answers.length !== 0) return
+    if (authStatus === 'loading') return
+    aggregateStartCounted.current = true
+    trackAggregateEvent('practice_start', { subject: subjectId, format: 'mc' })
+  }, [authStatus, resumeOffer, questions.length, current, answers.length, subjectId])
+
   const declineResume = useCallback(() => {
     clearActiveSession()
     notifyProgressChanged()
@@ -1105,6 +1128,10 @@ export default function PracticeSession({
  <div className="flex items-center gap-2 text-sm">
  <Link
               href="/subjects"
+              onClick={() => trackAggregateEvent('practice_exit', {
+                placement: 'practice_back', subject: subjectId, format: 'mc',
+                answered_bucket: answeredBucket(answers.length + (answerState ? 1 : 0)),
+              })}
               aria-label={tr('返回科目選擇', 'Back to subject list')}
               className="btn-text -ml-2 shrink-0 !no-underline"
             >

@@ -84,8 +84,14 @@
  * 安靜模式／休息日／複習完成等偏好，同埋學生文字：寫作草稿、邏輯日誌
  * 備註，會存 server 作跨裝置同步。屬新增採集類別，一定要 bump：
  * 未同意新版之前，SyncProvider 唔會上傳任何舊草稿／日誌。
+ *
+ * 2026-12-21.v1 —— 聚合量度擴充（何善恒 Brian 批准 A 量度優先）：
+ * Vercel Web Analytics 新增固定清單事件（練習開始／答題序／完成／
+ * 明確離開、登入提示出現／明確次要行動擱置），只帶入口位置、科目、
+ * 形式、登入狀態類別同即時 referrer 來源類別，唔儲存 referrer，
+ * 唔記答案或付款；分享連結停用 UTM。屬新增採集類別，所以 bump。
  */
-export const POLICY_VERSION = '2026-12-20.v1'
+export const POLICY_VERSION = '2026-12-21.v1'
 
 /** 同意狀態。`unknown` = 未問過或者查緊。 */
 export type ConsentState = 'unknown' | 'granted' | 'declined'

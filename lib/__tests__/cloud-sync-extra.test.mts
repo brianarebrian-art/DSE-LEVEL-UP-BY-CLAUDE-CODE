@@ -117,7 +117,7 @@ test('applyExtra 有欄先郁：舊快照冇欄唔洗本機', () => {
 
 test('同意閘：未同意新版唔同步，版本已 bump', () => {
   const consent = readFileSync('lib/privacy/consent.ts', 'utf8')
-  assert.match(consent, /POLICY_VERSION = '2026-12-20\.v1'/)
+  assert.match(consent, /POLICY_VERSION = '2026-12-21\.v1'/)
   assert.match(consent, /寫作草稿同邏輯日誌備註文字/)
   const provider = readFileSync('components/SyncProvider.tsx', 'utf8')
   assert.match(provider, /const maySync = authStatus === 'authenticated' && consentOk/)

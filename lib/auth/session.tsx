@@ -6,6 +6,7 @@ import { getSupabaseBrowser } from '@/lib/auth/supabase-browser'
 import { signInWithGoogle, signOutSupabase } from '@/lib/auth/google-auth'
 import { wipeThisDevice } from '@/lib/privacy/wipeDevice'
 import { clearGuestFreeSessionUsed } from '@/lib/guestPracticeQuota'
+import { setAggregateAuthState } from '@/lib/attribution'
 import { hasUnsyncedLocalProgress, snapshotLocal } from '@/lib/sync'
 
 // Supabase Auth session seam for the whole app. Components use `useAuthSession()`
@@ -42,6 +43,9 @@ function mapUser(u: User | null | undefined): UnifiedUser | null {
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [value, setValue] = useState<UnifiedSession>({ user: null, status: 'loading' })
+
+  // 聚合量度共用屬性：登入狀態類別只放記憶體（lib/attribution.ts），唔儲存。
+  useEffect(() => { setAggregateAuthState(value.status) }, [value.status])
 
   useEffect(() => {
     let alive = true

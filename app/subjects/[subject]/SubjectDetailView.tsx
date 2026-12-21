@@ -19,6 +19,7 @@ import { subjectGeneralFaq } from '../seoCopy'
 import { isChineseOnlyPaperSubject, isEnglishPaperSubject } from '@/lib/localePreference'
 import { BANK_UPDATED_AT } from '@/data/questions/bank-dates.generated'
 import SetTextPracticeSection from './SetTextPracticeSection'
+import { trackAggregateEvent } from '@/lib/attribution'
 
 export default function SubjectDetailView({ meta, topicLabels }: { meta: SubjectMeta; topicLabels: TopicLabel[] }) {
   const counts = useLiveBankCounts()
@@ -106,7 +107,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
       {typeCounts !== null && typeCounts.mc >= 20 && (
         <div className="flex flex-wrap gap-2">
           {[20, 40].filter((n) => typeCounts.mc >= n).map((n) => (
-            <Link key={n} href={`/practice?subject=${meta.id}&size=${n}&timed=1`} className="inline-flex min-h-12 items-center rounded-xl border border-line-strong px-4 text-sm font-medium text-ink-soft hover:bg-surface-sunken">
+            <Link key={n} href={`/practice?subject=${meta.id}&size=${n}&timed=1`} onClick={() => trackAggregateEvent('practice_start_click', { placement: 'subject_timed', subject: meta.id })} className="inline-flex min-h-12 items-center rounded-xl border border-line-strong px-4 text-sm font-medium text-ink-soft hover:bg-surface-sunken">
               {en ? `Timed set: ${n} questions · ${n} minutes` : `計時卷：${n} 題 · ${n} 分鐘`}
             </Link>
           ))}
@@ -116,6 +117,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
       {typeCounts !== null && typeCounts.mc > 0 && (
         <Link
           href={`/practice?subject=${meta.id}`}
+          onClick={() => trackAggregateEvent('practice_start_click', { placement: 'subject_combined', subject: meta.id })}
           className={`shrink-0 inline-flex min-h-12 items-center gap-2 font-medium px-6 py-3 rounded-xl transition-[colors,transform] duration-100 active:scale-[0.97] ${examHasMC ? 'bg-accent-strong hover:bg-accent-hover text-on-accent' : 'bg-surface-raised hover:bg-surface-sunken border border-line-strong text-ink-soft'}`}
         >
           {examHasMC ? sd.startNow : (en ? 'Start concept warm-up' : '開始概念溫習')}
@@ -134,6 +136,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
         比隱藏入口更好 —— 學生至少知道呢個題型存在、亦知道點解未有。 */}
     <Link
       href={`/practice?subject=${meta.id}&mode=long`}
+      onClick={() => trackAggregateEvent('practice_start_click', { placement: 'subject_written', subject: meta.id })}
       className={`group border rounded-2xl p-5 mb-4 flex items-center justify-between gap-4 transition-colors ${
  (writtenCount !== null && writtenCount > 0)
  ? 'bg-accent/[0.06] hover:bg-accent/[0.10] border-accent/25 hover:border-accent/40'
@@ -418,6 +421,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  <div key={topic.id} className="group flex min-h-12 items-center justify-between gap-3 px-1 py-3 transition-colors hover:bg-surface-sunken">
  <Link
               href={comingSoon ? `/subjects/${meta.id}` : `/practice?subject=${meta.id}&topic=${topic.id}${writtenOnly ? '&mode=long' : ''}`}
+              onClick={() => { if (!comingSoon) trackAggregateEvent('practice_start_click', { placement: 'subject_topic', subject: meta.id }) }}
               className="flex min-w-0 flex-1 items-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
  <div>
@@ -444,6 +448,7 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
  {!comingSoon && !writtenOnly && written > 0 && (
  <Link
  href={`/practice?subject=${meta.id}&topic=${topic.id}&mode=long`}
+ onClick={() => trackAggregateEvent('practice_start_click', { placement: 'subject_topic_written', subject: meta.id })}
  aria-label={en ? `${topic.en ?? topic.zh}: written questions for this topic` : `${topic.zh}：本課題書寫題`}
  className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-line-strong px-3 text-xs font-medium text-ink-soft hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
  >

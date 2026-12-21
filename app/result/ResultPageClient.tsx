@@ -1,7 +1,7 @@
 'use client'
 
 import PracticeEstimateWarning from '@/components/PracticeEstimateWarning'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronLeft, Share2, RotateCcw, ClipboardCopy, ClipboardCheck } from 'lucide-react'
 import { getPracticePerformanceBand, PRACTICE_BAND_LABEL } from '@/lib/practiceBand'
@@ -31,6 +31,7 @@ import { isAuthUiEnabled, mayStartGuestPractice } from '@/lib/guestPracticeQuota
 import { getReverseLog } from '@/lib/reverseLog'
 import { formatStudyDay, hkDayString } from '@/lib/hkTime'
 import SpotIcon from '@/src/components/ui/SpotIcon'
+import { trackAggregateEvent } from '@/lib/attribution'
 
 interface TopicResult {
   topic: string
@@ -203,6 +204,15 @@ export default function ResultPageClient() {
     isAuthUiEnabled() &&
     status === 'unauthenticated' &&
     !mayStartGuestPractice({ authStatus: status, authUiEnabled: true })
+
+  // 聚合量度：未登入結果頁登入／同步提示出現一次；dismiss 只計明確次要行動。
+  const signupPromptViewedRef = useRef(false)
+  useEffect(() => {
+    if (signupPromptViewedRef.current) return
+    if (!checked || !result || status !== 'unauthenticated') return
+    signupPromptViewedRef.current = true
+    trackAggregateEvent('signup_prompt_view', { placement: 'result_signup_prompt' })
+  }, [checked, result, status])
 
   if (!checked) {
     return (
@@ -531,6 +541,7 @@ export default function ResultPageClient() {
                 </button>
                 <Link
                   href="/notes"
+                  onClick={() => trackAggregateEvent('signup_prompt_dismiss', { placement: 'result_signup_prompt', secondary_action: 'notes' })}
                   className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface-raised py-3 text-ink-soft transition-[colors,transform] duration-100 hover:bg-surface-sunken"
                 >
                   {en ? 'Read subject notes (no sign-in needed)' : '睇學科筆記（唔使登入）'} <ArrowRight size={16} aria-hidden />

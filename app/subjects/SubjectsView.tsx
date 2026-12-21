@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Lock, Search, Printer, SlidersHorizontal } from 'lucide-react'
 import BottomSheet from '@/components/BottomSheet'
@@ -62,6 +62,14 @@ export default function SubjectsView() {
   const [search, setSearch] = useState('')
   useEffect(() => { setSearch(currentSearch()) }, [])
   useEffect(() => { setGuestUsed(hasUsedGuestFreeSession()) }, [])
+  // 聚合量度：訪客用完免費節橫額出現／揀次要連結，只計類別。
+  const guestBannerViewedRef = useRef(false)
+  useEffect(() => {
+    if (guestBannerViewedRef.current) return
+    if (!(isAuthUiEnabled() && authStatus === 'unauthenticated' && guestUsed)) return
+    guestBannerViewedRef.current = true
+    trackAggregateEvent('signup_prompt_view', { placement: 'subjects_guest_banner' })
+  }, [authStatus, guestUsed])
   // 題數載入中同載入失敗喺 useLiveBankCounts 都係 counts === null（失敗會
   // 自動重試，唔清走舊數）。等太耐就講明未能確認，唔好扮仲載入緊；
   // 期間卡上入口只去科目頁，唔出「開始 N 題」假入口（見 SubjectCard）。
@@ -335,10 +343,10 @@ export default function SubjectsView() {
               <Link href="/sign-in" className="inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-4">
                 {en ? 'Sign in for free' : '免費登入'}
               </Link>
-              <Link href="/result" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+              <Link href="/result" onClick={() => trackAggregateEvent('signup_prompt_dismiss', { placement: 'subjects_guest_banner', secondary_action: 'result' })} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
                 {en ? 'See this session’s result' : '睇返今節結果'}
               </Link>
-              <Link href="/notes" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+              <Link href="/notes" onClick={() => trackAggregateEvent('signup_prompt_dismiss', { placement: 'subjects_guest_banner', secondary_action: 'notes' })} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
                 {en ? 'Read subject notes' : '睇學科筆記'}
               </Link>
             </div>
@@ -359,6 +367,7 @@ export default function SubjectsView() {
  <li key={s.id}>
  <Link
                     href={counts === null || (subjectInventory(counts, s.id)?.total ?? 0) === 0 ? `/subjects/${s.id}` : livePracticePath(s.id, null, counts)}
+                    onClick={() => { if (counts !== null && (subjectInventory(counts, s.id)?.total ?? 0) > 0) trackAggregateEvent('practice_start_click', { placement: 'subjects_recent', subject: s.id }) }}
                     aria-label={(() => {
                       const inv = subjectInventory(counts, s.id)
                       if (inv === null) return en ? `${s.nameEn}: view subject` : `${s.name}：查看科目`
