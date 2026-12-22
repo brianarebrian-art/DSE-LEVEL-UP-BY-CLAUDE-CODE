@@ -3,7 +3,8 @@ import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { getSyncUserId } from '@/lib/auth/server'
 import { getServiceSupabase } from '@/utils/supabase/server'
 import { safeLog } from '@/lib/safeLog'
-import { USER_SCOPED_TABLES, userScopeKey } from '@/lib/privacy/userData'
+import { HASHED_USER_TABLES, USER_SCOPED_TABLES, userScopeKey } from '@/lib/privacy/userData'
+import { cohortKey } from '@/lib/cohort'
 import {
   makeInternalErasureFailure,
   makePartialErasureFailure,
@@ -40,6 +41,17 @@ export async function POST(req: Request) {
     for (const table of USER_SCOPED_TABLES) {
       const { error } = await supabase.from(table).delete().eq(userScopeKey(table), userId)
       // 42P01 = undefined_table（表已 drop）→ 當作已清走，唔算失敗。
+      if (error && error.code !== '42P01') failed.push(table)
+    }
+
+    // Cohort 表用雜湊鍵：重算鍵先刪得到。secret 未設就當刪除未完成。
+    for (const table of HASHED_USER_TABLES) {
+      const key = cohortKey(userId, process.env.COHORT_HASH_SECRET)
+      if (!key) {
+        failed.push(table)
+        continue
+      }
+      const { error } = await supabase.from(table).delete().eq('cohort_key', key)
       if (error && error.code !== '42P01') failed.push(table)
     }
 

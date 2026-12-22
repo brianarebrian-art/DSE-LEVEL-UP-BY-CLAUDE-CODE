@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useLocale } from '@/lib/i18n'
 import { CLOUD_PROGRESS_KEYS, CLOUD_SETTINGS_KEYS } from '@/components/StoredDataInspector'
-import { USER_SCOPED_TABLES } from '@/lib/privacy/userData'
+import { HASHED_USER_TABLES, USER_SCOPED_TABLES } from '@/lib/privacy/userData'
 
 // 見 page.tsx 檔頭：呢版每一句都對過實物。數量由 import 嚟嘅常數即時算，
 // 唔硬編 —— 硬編一個「12」落去，同步代碼改嗰日呢版就會靜靜哋講錯。
@@ -33,8 +33,8 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
         <h1 className="text-2xl font-medium text-ink">{en ? 'Privacy policy' : '私隱政策'}</h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           {en
-            ? 'Written against Hong Kong’s Personal Data (Privacy) Ordinance. Every statement below was last checked against the actual code and the actual database on 20 December 2026 — not against a specification.'
-            : '對照香港《個人資料（私隱）條例》寫。以下每一句最近一次喺 2026 年 12 月 20 日對住實際代碼同實際資料庫核實過 —— 唔係對住一份文件。'}
+            ? 'Written against Hong Kong’s Personal Data (Privacy) Ordinance. Every statement below was last checked against the actual code on 22 December 2026 — not against a specification.'
+            : '對照香港《個人資料（私隱）條例》寫。以下每一句最近一次喺 2026 年 12 月 22 日對住實際代碼核實過 —— 唔係對住一份文件。'}
         </p>
       </header>
       <section id="student-summary" aria-labelledby="student-summary-title" className="mb-10 rounded-2xl border border-line bg-surface-raised p-5">
@@ -274,8 +274,8 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
       <Section title={en ? 'Counting practice sets' : '數練習次數'}>
         <p>
           {en
-            ? 'When you are signed in, we count how many practice sets start and how many finish each day in each subject, to see whether students finish a set and whether they practise again. When a signed-in set starts or finishes, the site sends: the subject, whether it is a start or a finish, whether you started it from the “practise again” links on the result page, and how many questions a finished set had. We do not record your account, IP address, device, the time, the questions or your answers. The database keeps only each day’s totals per subject, not one record per set, so it cannot show what any one person did. These numbers are never shown to students anywhere on the site. Only signed-in practice sets are counted (unsigned practice does not send a count, to keep hosting costs down). The daily totals still cannot show what any one person did. This section was added on 8 October 2026 and updated on 20 November 2026.'
-            : '你登入咗之後，我哋會數每日每科有幾多節練習開始、幾多節做完，用嚟睇吓學生有冇做完一節、有冇再練。已登入嘅一節開始或者做完時，網站會送出：科目、係開始定做完、係咪由結果頁嘅「再練」連結開始，同埋做完嗰節有幾多題。唔會記低你嘅帳戶、IP 位址、裝置、時間、題目或者答案。資料庫只存每日每科嘅總數，唔係每節一條紀錄，所以睇唔出任何一個人做過咩。呢啲數字唔會喺網站任何地方顯示畀學生睇。只會計已登入嘅練習（未登入唔會送出計數，用嚟控制伺服器用量）。每日總數仍然睇唔出任何一個人做過咩。本節於 2026 年 10 月 8 日加入，2026 年 11 月 20 日更新。'}
+            ? 'After you sign in and agree to the current privacy policy, we count practice in two ways. First, daily totals per subject: full sets and one-question sets are counted separately, a start counts when you submit your first answer, and a finish counts when you complete a set. The totals record no account, IP address, device, exact time, questions or answers. Second, cohort measurement: to count how many people finish a set and whether they practise again within 7 days of first finishing, the server uses a secret kept only on the server to hash your account identifier into a code, and stores only that code, the date you first started a full set, the date you first finished a full set, and whether you started or finished a full set again within 7 days. It stores no subject, answers, score, email, IP address, device or exact time. Because our server can recompute the code, we treat it as your personal data: nothing is written before you agree to the current policy, founder and admin testing is not counted, the record is kept for at most 30 days, and deleting your account deletes it too. Reports show totals only, are never shown to students, and are never used to compare or rank you. Nothing is written to the cohort record while you are signed out. This section was updated on 22 December 2026.'
+            : '你登入並同意現行私隱政策之後，我哋會用兩種方法數練習。第一，每日每科總數：完整練習同只做 1 題分開數，開始以提交第一題答案為準，完成以做完一組為準。總數唔記帳戶、IP 位址、裝置、精確時間、題目或者答案。第二，cohort 量度：為咗計有幾多人完成練習、同首次完成後 7 日內有冇再練習，伺服器會用一把只存喺伺服器嘅密鑰，將你嘅帳戶識別碼雜湊成一串代碼，只存呢串代碼、你首次開始完整練習嘅日期、首次完成完整練習嘅日期，同 7 日內有冇再開始或完成完整練習。唔存科目、答案、成績、電郵、IP 位址、裝置或者精確時間。呢串代碼仍然可以由我哋伺服器重算，所以我哋當佢係你嘅個人資料處理：未同意現行政策唔會寫入，創辦人同管理員測試唔計入，紀錄最多保留 30 日，刪帳戶時一併刪除。報告只睇總數，唔會顯示畀學生，唔會用嚟比較或者排名。未登入唔會寫入 cohort 紀錄。本節於 2026 年 12 月 22 日更新。'}
         </p>
       </Section>
 
@@ -337,8 +337,8 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
             /account
           </Link>
           {en
-            ? `. That deletes your rows from every table that holds anything keyed to you (${USER_SCOPED_TABLES.length} tables). If any part of the deletion fails, we tell you rather than reporting success.`
-            : `。呢個動作會刪走你喺每一張帶住你識別碼嘅表入面嘅資料（共 ${USER_SCOPED_TABLES.length} 張表）。如果有任何一部分刪唔到，我哋會話你知，唔會扮成功。`}
+            ? `. That deletes your rows from every table that holds anything keyed to you (${USER_SCOPED_TABLES.length + HASHED_USER_TABLES.length} tables). If any part of the deletion fails, we tell you rather than reporting success.`
+            : `。呢個動作會刪走你喺每一張帶住你識別碼嘅表入面嘅資料（共 ${USER_SCOPED_TABLES.length + HASHED_USER_TABLES.length} 張表）。如果有任何一部分刪唔到，我哋會話你知，唔會扮成功。`}
         </p>
         <p>
           {en

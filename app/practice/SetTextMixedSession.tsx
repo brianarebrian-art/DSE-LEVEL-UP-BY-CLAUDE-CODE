@@ -13,6 +13,7 @@ import { A11yButton } from '@/components/A11yPanel'
 import { useLocale } from '@/lib/i18n'
 import { useAuthSession } from '@/lib/auth/session'
 import { answeredBucket, trackAggregateEvent } from '@/lib/attribution'
+import { sendPracticeCount } from '@/lib/practiceCount'
 import { markGuestFreeSessionUsed } from '@/lib/guestPracticeQuota'
 import { fetchMcCheck } from '@/lib/practice/checkClient'
 import type { McCheckResult, PublicMc } from '@/lib/practice/publicQuestion'
@@ -94,11 +95,23 @@ export default function SetTextMixedSession({
   // 聚合量度（2026-12-21）：訪客同登入都計，只送類別。
   const aggregateStartCounted = useRef(false)
   const aggregateCompleteCounted = useRef(false)
+  const countStartedRef = useRef(false)
+  const countCompletedRef = useRef(false)
+  const countStartOnce = () => {
+    if (countStartedRef.current || idx !== 0 || authStatus !== 'authenticated') return
+    countStartedRef.current = true
+    sendPracticeCount({ subject: 'chinese', event: 'started', fromResult: false, answered: 0, mode: 'full' })
+  }
   useEffect(() => {
     if (aggregateStartCounted.current || items.length === 0 || authStatus === 'loading') return
     aggregateStartCounted.current = true
     trackAggregateEvent('practice_start', { subject: 'chinese', format: 'mixed' })
   }, [items.length, authStatus])
+  useEffect(() => {
+    if (!done || countCompletedRef.current || authStatus !== 'authenticated') return
+    countCompletedRef.current = true
+    sendPracticeCount({ subject: 'chinese', event: 'completed', fromResult: false, answered: items.length, mode: 'full' })
+  }, [done, items.length, authStatus])
   useEffect(() => {
     if (!done || aggregateCompleteCounted.current) return
     aggregateCompleteCounted.current = true
@@ -126,6 +139,7 @@ export default function SetTextMixedSession({
       setReveal(result)
       if (!recordedRef.current.has(q.id)) {
         recordedRef.current.add(q.id)
+        countStartOnce()
         trackAggregateEvent('practice_question_answered', {
           subject: 'chinese', format: 'mixed', question_index: String(idx + 1),
         })
@@ -154,6 +168,7 @@ export default function SetTextMixedSession({
   const handleWritten = (q: WrittenQuestion, level: SelfAssessment) => {
     if (!recordedRef.current.has(q.id)) {
       recordedRef.current.add(q.id)
+      countStartOnce()
       trackAggregateEvent('practice_question_answered', {
         subject: 'chinese', format: 'mixed', question_index: String(idx + 1),
       })

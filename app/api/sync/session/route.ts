@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getSyncUserId } from '@/lib/auth/server'
 import { getServiceSupabase } from '@/utils/supabase/server'
 import { safeLog } from '@/lib/safeLog'
+import { hongKongDay } from '@/lib/cohort'
 
 // ════════════════════════════════════════════════════════════════════════════
 // 「今日開過 app」—— 每個用戶每日最多一行。
@@ -30,9 +31,9 @@ export const dynamic = 'force-dynamic'
 
 const TABLE = 'user_sessions'
 
-/** server 時鐘嘅 UTC 日界。同 scripts/analytics/retention.mts 嘅 dayKey 一致。 */
-function todayUtc(): string {
-  return new Date().toISOString().slice(0, 10)
+/** server 時鐘嘅香港日界（Asia/Hong_Kong）。舊 UTC 日界會令凌晨使用入錯日。 */
+function todayHongKong(): string {
+  return hongKongDay(new Date())
 }
 
 export async function POST() {
@@ -47,7 +48,7 @@ export async function POST() {
     // 所以就算學生一日開十次 app，都只會有一行，而且時間係當日第一次。
     const { error } = await supabase
       .from(TABLE)
-      .upsert({ user_id: userId, day: todayUtc() }, { onConflict: 'user_id,day', ignoreDuplicates: true })
+      .upsert({ user_id: userId, day: todayHongKong() }, { onConflict: 'user_id,day', ignoreDuplicates: true })
     if (error) throw error
     return new NextResponse(null, { status: 204 })
   } catch (e) {

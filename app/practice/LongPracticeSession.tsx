@@ -14,6 +14,7 @@ import { useLocale } from '@/lib/i18n'
 import { getSubject } from '@/data/subjects'
 import { useAuthSession } from '@/lib/auth/session'
 import { answeredBucket, trackAggregateEvent } from '@/lib/attribution'
+import { sendPracticeCount } from '@/lib/practiceCount'
 import { markGuestFreeSessionUsed } from '@/lib/guestPracticeQuota'
 import { getSeen, orderUnseenFirst, recordSeen } from '@/lib/seen'
 import { recordTopicOutcomes } from '@/lib/topicStats'
@@ -129,11 +130,18 @@ export default function LongPracticeSession({
   // 聚合量度（2026-12-21）：訪客同登入都計，只送類別。
   const aggregateStartCounted = useRef(false)
   const aggregateCompleteCounted = useRef(false)
+  const countStartedRef = useRef(false)
+  const countCompletedRef = useRef(false)
   useEffect(() => {
     if (aggregateStartCounted.current || questions.length === 0 || authStatus === 'loading') return
     aggregateStartCounted.current = true
     trackAggregateEvent('practice_start', { subject: subjectId, format: 'written' })
   }, [questions.length, authStatus, subjectId])
+  useEffect(() => {
+    if (!done || countCompletedRef.current || authStatus !== 'authenticated') return
+    countCompletedRef.current = true
+    sendPracticeCount({ subject: subjectId, event: 'completed', fromResult: false, answered: questions.length, mode: 'full' })
+  }, [done, questions.length, subjectId, authStatus])
   useEffect(() => {
     if (!done || aggregateCompleteCounted.current) return
     aggregateCompleteCounted.current = true
@@ -151,6 +159,10 @@ export default function LongPracticeSession({
   }
 
   const handleResult = (q: WrittenQuestion, level: SelfAssessment) => {
+    if (!countStartedRef.current && idx === 0 && authStatus === 'authenticated') {
+      countStartedRef.current = true
+      sendPracticeCount({ subject: subjectId, event: 'started', fromResult: false, answered: 0, mode: 'full' })
+    }
     trackAggregateEvent('practice_question_answered', {
       subject: subjectId, format: 'written', question_index: String(idx + 1),
     })

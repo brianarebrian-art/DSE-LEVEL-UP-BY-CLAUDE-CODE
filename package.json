@@ -60,7 +60,8 @@
     "error:bot-scan": "tsx scripts/error-system/bot-scan.mts",
     "error:agent-b": "tsx scripts/error-system/agent-b.mts",
     "error:cursor-handoff": "tsx scripts/error-system/cursor-handoff.mts",
-    "test:ci": "mkdir -p artifacts && tsx --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=artifacts/tests.xml data/questions/__tests__/*.test.mts lib/__tests__/*.test.mts components/__tests__/*.test.mts"
+    "test:ci": "mkdir -p artifacts && tsx --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=artifacts/tests.xml data/questions/__tests__/*.test.mts lib/__tests__/*.test.mts components/__tests__/*.test.mts",
+    "analytics:cohort": "tsx scripts/analytics/cohort-weekly.mts"
   },
   "dependencies": {
     "@sentry/nextjs": "11.27.0",

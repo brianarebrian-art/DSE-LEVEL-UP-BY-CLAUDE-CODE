@@ -47,5 +47,5 @@ test('account deletion lists only tables that exist', () => {
 
 test('the wall data deletion date and the check date are the real ones', () => {
   assert.match(page, /2026 年 9 月 9 日由資料庫刪走/)
-  assert.match(page, /最近一次喺 2026 年 12 月 20 日對住實際代碼同實際資料庫核實過/)
+  assert.match(page, /最近一次喺 2026 年 12 月 22 日對住實際代碼核實過/)
 })

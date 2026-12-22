@@ -64,6 +64,14 @@ export const NOT_USER_SCOPED = [
   },
 ] as const
 
+/**
+ * 用加鹽雜湊鍵儲存嘅用戶表。刪帳號時 server 用同一 secret 重算鍵刪除，
+ * 唔可以用 user_id 直接刪。secret 未設時刪除必須報失敗，唔可以扮成功。
+ */
+export const HASHED_USER_TABLES = [
+  'practice_cohort', // cohort 量度；cohort_key = HMAC(user_id)，保留 30 日
+] as const
+
 export type UserScopedTable = (typeof USER_SCOPED_TABLES)[number]
 
 /** Column used to scope a user-owned row. New `profiles` uses `id` = auth.uid(). */

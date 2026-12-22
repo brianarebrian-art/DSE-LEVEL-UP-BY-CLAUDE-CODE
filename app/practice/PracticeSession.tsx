@@ -542,6 +542,17 @@ export default function PracticeSession({
           if (flashTimer.current) clearTimeout(flashTimer.current)
           flashTimer.current = setTimeout(() => setFlashIdx(null), 200)
 
+          // 量度 started：提交第一題答案先計，打開頁面唔計。
+          if (!startCounted.current && current === 0 && answers.length === 0) {
+            startCounted.current = true
+            countIfSignedIn({
+              subject: subjectId,
+              event: 'started',
+              fromResult: cameFromResult(window.location.search),
+              answered: 0,
+              mode: totalQ === 1 ? 'just_one' : 'full',
+            })
+          }
           const alreadyLogged = loggedIdsRef.current.has(currentQ.id)
           if (alreadyLogged) return
           loggedIdsRef.current.add(currentQ.id)
@@ -574,7 +585,7 @@ export default function PracticeSession({
         })
         .finally(() => setChecking(false))
     },
-    [answerState, currentQ, subjectId, checking, locale, current],
+    [answerState, currentQ, subjectId, checking, locale, current, answers.length, totalQ, countIfSignedIn],
   )
 
   const confirmPending = useCallback(() => {
@@ -619,7 +630,7 @@ export default function PracticeSession({
           score, total: 1, grade: '—', topicResults, elapsed, timestamp: Date.now(),
         })
         if (authStatus !== 'authenticated') markGuestFreeSessionUsed()
-        countIfSignedIn({ subject: subjectId, event: 'completed', fromResult: false, answered: 1 })
+        countIfSignedIn({ subject: subjectId, event: 'completed', fromResult: false, answered: 1, mode: 'just_one' })
         recordTopicOutcomes(subjectId, buildTopicOutcomes(questions, newAnswers))
         if (subjectId === 'chinese') recordConceptHits(buildConceptRows(questions, newAnswers))
         clearActiveSession()
@@ -677,7 +688,7 @@ export default function PracticeSession({
       })
       // Signed-in count only (Fluid CPU): guests never hit /api/practice-count.
       if (authStatus !== 'authenticated') markGuestFreeSessionUsed()
-      countIfSignedIn({ subject: subjectId, event: 'completed', fromResult: false, answered: totalQ })
+      countIfSignedIn({ subject: subjectId, event: 'completed', fromResult: false, answered: totalQ, mode: 'full' })
       // Update the weakness tally (powers the dashboard radar / repair worksheet).
       recordTopicOutcomes(subjectId, buildTopicOutcomes(questions, newAnswers))
       if (subjectId === 'chinese') recordConceptHits(buildConceptRows(questions, newAnswers))
@@ -952,15 +963,6 @@ export default function PracticeSession({
     acceptResume()
   }, [resumeOffer, acceptResume])
 
-  // Signed-in count only: one "started" per new set once the first question is on
-  // screen. Guests skip this (Fluid CPU). Not while a resume card is waiting.
-  useEffect(() => {
-    if (authStatus !== 'authenticated') return
-    if (startCounted.current || resumedRef.current || resumeOffer || questions.length === 0) return
-    if (current !== 0 || answers.length !== 0) return
-    startCounted.current = true
-    sendPracticeCount({ subject: subjectId, event: 'started', fromResult: cameFromResult(window.location.search), answered: 0 })
-  }, [authStatus, resumeOffer, questions.length, current, answers.length, subjectId])
 
   // 聚合開始：第一題上畫面先計，訪客同登入都計；續做嗰節唔重計，
   // 重新開始（declineResume 後 resumeOffer 清走）先計新一節。

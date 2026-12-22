@@ -20,14 +20,14 @@ const MIGRATION = 'supabase/migrations/0023_practice_counts.sql'
 test('a start keeps only subject, event and where it came from', () => {
   const r = parsePracticeCount({ subject: 'm2', event: 'started', fromResult: true, userId: 'x', email: 'a@b.c' })
   assert.ok(r.ok)
-  assert.deepEqual(r.value, { subject: 'm2', event: 'started', fromResult: true, answered: 0 })
-  assert.deepEqual(toRpcArgs(r.value), { p_subject: 'm2', p_event: 'started', p_from_result: true, p_answered: 0 })
+  assert.deepEqual(r.value, { subject: 'm2', event: 'started', fromResult: true, answered: 0, mode: 'full' })
+  assert.deepEqual(toRpcArgs(r.value), { p_subject: 'm2', p_event: 'started', p_from_result: true, p_answered: 0, p_mode: 'full' })
 })
 
 test('a finish keeps only subject, event and the number of questions', () => {
   const r = parsePracticeCount({ subject: 'physics', event: 'completed', answered: 10 })
   assert.ok(r.ok)
-  assert.deepEqual(r.value, { subject: 'physics', event: 'completed', fromResult: false, answered: 10 })
+  assert.deepEqual(r.value, { subject: 'physics', event: 'completed', fromResult: false, answered: 10, mode: 'full' })
 })
 
 test('bad input is rejected', () => {
@@ -62,7 +62,9 @@ test('the migration matches the events and holds nothing that identifies a stude
 test('the route requires a signed-in user, stores no IP or device, and stores nothing unless enabled on production', async () => {
   const route = strip(read('app/api/practice-count/route.ts'))
   // 2026-11-20: signed-in only (Fluid CPU). Still no IP / UA / device in the count row.
-  assert.match(route, /getSyncUserId/)
+  assert.match(route, /getAuthUser/)
+  assert.match(route, /reason: 'internal'/, 'founder/admin testing must not count')
+  assert.match(route, /hasCurrentPolicyConsent/, 'cohort needs current consent')
   assert.match(route, /sign_in_required|counted: false/)
   assert.doesNotMatch(route, /x-forwarded-for|x-real-ip|user-agent/)
   assert.match(route, /if \(!PRACTICE_COUNTS_ENABLED \|\| process\.env\.VERCEL_ENV !== 'production'\) \{/)
@@ -79,8 +81,10 @@ test('the practice page counts one start per new set and a finish on both ways t
   const src = read('app/practice/PracticeSession.tsx')
   assert.equal((src.match(/event: 'started'/g) ?? []).length, 1)
   assert.equal((src.match(/event: 'completed'/g) ?? []).length, 2, 'the one-question finish and the normal finish')
-  assert.match(src, /if \(authStatus !== 'authenticated'\) return/)
-  assert.match(src, /if \(startCounted\.current \|\| resumedRef\.current \|\| resumeOffer \|\| questions\.length === 0\) return/)
+  assert.match(src, /authStatus === 'authenticated'\) sendPracticeCount/, 'guests never send practice counts')
+  assert.match(src, /!startCounted\.current && current === 0 && answers\.length === 0/, 'started only on first submitted answer')
+  assert.match(src, /mode: 'just_one'/, 'one-question finish is separate')
+  assert.doesNotMatch(src, /first question is on/, 'opening the page must not count as started')
   assert.match(src, /resumedRef\.current = true/)
   assert.match(src, /countIfSignedIn|authStatus === 'authenticated'/)
 })
@@ -122,7 +126,8 @@ test('the counts are on only while the privacy page describes them', () => {
   const privacy = read('app/privacy/PrivacyClient.tsx')
   if (PRACTICE_COUNTS_ENABLED) {
     assert.match(privacy, /title=\{en \? 'Counting practice sets' : '數練習次數'\}/, 'the privacy page must describe the counts while they are on')
-    assert.match(privacy, /Only signed-in practice sets are counted|只會計已登入嘅練習/)
+    assert.match(privacy, /Nothing is written to the cohort record while you are signed out|未登入唔會寫入 cohort/)
+    assert.match(privacy, /at most 30 days|最多保留 30 日/)
     // 43a: opening an explanation is not counted, so nothing about explanations is sent.
     assert.doesNotMatch(strip(read('lib/practiceCount.ts')), /explanation/i)
   } else {
