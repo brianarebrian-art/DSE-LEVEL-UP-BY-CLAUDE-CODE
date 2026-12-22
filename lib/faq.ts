@@ -77,8 +77,8 @@ export const ABOUT_FAQS: FaqEntry[] = [
   },
   {
     qZh: '有咩 SEN 或閱讀支援？', qEn: 'What SEN or reading support is there?',
-    aZh: '有閱讀尺、易讀字體、字級行距字距同舒適模式，全部自選、預設關。呼吸練習喺呼吸空間，做題途中隨時可以休息。（最後更新：2026-12-19）',
-    aEn: 'A reading ruler, easy-read font, text size and spacing controls and a comfort mode are available, all opt-in and off by default. Breathing exercises live in Breathing Space, and you can rest mid-session. (Last updated: 2026-12-19)',
+    aZh: '有閱讀尺、易讀字體、字級行距字距同舒適模式，全部自選、預設關。手機頁頂嘅無障礙掣（閱讀設定）可以開關。呼吸練習喺呼吸空間，做題途中隨時可以休息。（最後更新：2026-12-19）',
+    aEn: 'A reading ruler, easy-read font, text size and spacing controls and a comfort mode are available, all opt-in and off by default. Use the accessibility button at the top of the page on phones (Reading settings) to turn them on or off. Breathing exercises live in Breathing Space, and you can rest mid-session. (Last updated: 2026-12-19)',
   },
   {
     qZh: '列印練習卷點收費？', qEn: 'How much do printable practice papers cost?',

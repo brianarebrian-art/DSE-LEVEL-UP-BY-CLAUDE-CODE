@@ -43,14 +43,15 @@ test('subject pages use the fuller search description', async () => {
   const d = S.subjectMetaDescription(math)
   assert.ok(d.startsWith(math.name), 'starts with the subject name')
   assert.ok(d.includes(math.description), 'keeps the topic list')
-  const routeMod = await import('../../app/subjects/[subject]/page.tsx')
-  const route = typeof routeMod.generateMetadata === 'function'
+  const routeMod = await import('../../app/subjects/seoCopy.ts')
+  const route = typeof routeMod.subjectPageMetadata === 'function'
     ? routeMod
     : (routeMod as unknown as { default?: typeof routeMod }).default ?? routeMod
   const descriptions = new Set<string>()
   const titles = new Set<string>()
   for (const subject of S.getActiveSubjects()) {
-    const metadata = await route.generateMetadata({ params: Promise.resolve({ subject: subject.id }) })
+    // generateMetadata 讀伺服器語言（cookies），request scope 之外驗純函數中英兩版。
+    const metadata = route.subjectPageMetadata(subject, 'zh')
     const description = metadata.description
     assert.ok(typeof description === 'string', `${subject.id}: description is present`)
     const length = Array.from(description).length
@@ -78,6 +79,32 @@ test('every live question has an explanation, as the search description says', (
   for (const s of S.getActiveSubjects()) {
     const missing = Q.getSubjectQuestions(s.id).filter((q) => !String(q.explanation ?? '').trim())
     assert.equal(missing.length, 0, `${s.id}: ${missing.slice(0, 5).map((q) => q.id).join(', ')}`)
+  }
+})
+
+test('subject page metadata has an English version for every subject', async () => {
+  const routeMod = await import('../../app/subjects/seoCopy.ts')
+  const route = typeof routeMod.subjectPageMetadata === 'function'
+    ? routeMod
+    : (routeMod as unknown as { default?: typeof routeMod }).default ?? routeMod
+  const descriptions = new Set<string>()
+  const titles = new Set<string>()
+  for (const subject of S.getActiveSubjects()) {
+    const metadata = route.subjectPageMetadata(subject, 'en')
+    const description = metadata.description
+    assert.ok(typeof description === 'string', `${subject.id}: English description is present`)
+    const length = Array.from(description).length
+    assert.ok(length >= 140 && length <= 160, `${subject.id}: English description 140-160 code points, got ${length}`)
+    assert.ok(description.includes(subject.nameEn), `${subject.id}: English description names the subject`)
+    assert.doesNotMatch(description, /[\u3400-\u9fff]/, `${subject.id}: English description has no Chinese`)
+    assert.doesNotMatch(String(metadata.title), /[\u3400-\u9fff]/, `${subject.id}: English title has no Chinese`)
+    assert.ok(String(metadata.title).includes('DSE Level Up'), `${subject.id}: English title branded`)
+    assert.doesNotMatch(description, INTERNAL_NOTES, `${subject.id}: no internal planning claims`)
+    assert.equal(String(metadata.alternates?.canonical), `https://www.dselevelup.com/subjects/${subject.id}`)
+    assert.ok(!descriptions.has(description), `${subject.id}: English description is unique`)
+    assert.ok(!titles.has(String(metadata.title)), `${subject.id}: English title is unique`)
+    descriptions.add(description)
+    titles.add(String(metadata.title))
   }
 })
 

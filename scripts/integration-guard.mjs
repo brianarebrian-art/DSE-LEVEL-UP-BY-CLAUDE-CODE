@@ -25,14 +25,28 @@ const ROOT = process.cwd()
 /** 明示豁免：唔應該有站內連結嘅路由，逐條寫低理由。 */
 const ALLOW_UNLINKED = {
   '/admin': '題目審批後台，只俾管理員直接輸入網址入',
-  '/calm-demo': '僅 development 可用的 UI 示範，production／preview 回 404，不應加入學生入口',
-  '/dev/answer-cards': '開發用預覽頁，唔屬於學生流程',
-  '/dev/long-session': '開發用預覽頁，唔屬於學生流程',
-  '/dev/loop-disclosure': '披露文案預覽，正式環境回 404，唔屬於學生流程',
-  '/dev/loop-week58': '第 5–8 星期升級草稿預覽，正式環境回 404，學生練習不經此頁',
-  '/dev/first-pass-grades': '首輪分級預覽，正式環境回 404，唔屬於學生流程',
   '/sign-in-error': '登入失敗時由 OAuth／callback 重新導向入嚟，唔應該有站內連結',
-  '/sentry-example-page': '開發時確認 Sentry 收到錯誤。production 直接 notFound，不應出現在學生導覽',
+  '/relax/group': '官方帳戶同專業熱線深連結落腳頁。站外未受控 IG 群組連結已於 2026-12-16 移除，刻意冇站內連結，唔加返',
+}
+
+/**
+ * 明示豁免：刻意未接線嘅組件／模組，逐個寫低理由（2026-12-22 QA 閘修復）。
+ * 同 ALLOW_UNLINKED 同一原則：知道佢未接線，同唔覺意漏咗接線，喺掃描器
+ * 眼中一模一樣，分別只喺有冇人講過。豁免咗嘅檔如果之後真係接咗線、
+ * 或者個檔唔存在，個閘會出聲叫人清走豁免，唔俾名單腐爛。
+ * 真死碼唔入名單，直接刪（同日已刪 EditorialEnglishSummary、OwlMark）。
+ */
+const ALLOW_UNWIRED = {
+  'components/Mascot.tsx': '舊貼紙吉祥物系統，學生頁已改用 public/illustrations 圖資產；lib/__tests__/mascot.test.mts 釘住 .mascot／aria-hidden／空 alt，.design-sync 目錄亦引用，刪要連測試同目錄一齊改',
+  'components/loop/FirstPassGradePreview.tsx': '首輪分級內部預覽，dev 預覽頁已於 2026-12-11 刪除；first-pass-abc 測試 import 渲染核對，刻意唔入學生頁',
+  'components/loop/LoopDisclosurePreview.tsx': '披露文案內部預覽，dev 預覽頁已刪；loop-engineering-week12 測試讀檔核對文案，刻意唔入練習／成績頁',
+  'components/loop/LoopWeek58Preview.tsx': '第 5–8 星期草稿內部預覽，dev 預覽頁已刪；loop-engineering-week58 測試讀檔核對，刻意唔入學生頁',
+  'components/practice/StudentBankDisclosure.tsx': '題庫披露雙語組件；week12 測試釘住文案並明文禁止入練習／成績頁，上邊個學生頁要另行決定，唔擅自接線',
+  'lib/mockExam/assembly.ts': '模擬卷組卷引擎，未有產品頁接線；mock-exam-assembly 測試覆蓋，刪會失已驗證邏輯，待產品接線',
+  'lib/notes/practiceLink.ts': '筆記 QR 練習連結規格，study-notes-coverage 測試釘住 URL 形狀；站內 QR 用 livePracticePath（多 mode=long），換用會改行為，保留作規格對照',
+  'lib/practice/interactiveFixture.ts': '配對／填空／真假格式示範 fixture，檔頭明示只供 tests 同日後批次跟形狀，唔俾學生',
+  'lib/practice/tableFixture.ts': '表格題格式示範 fixture，檔頭明示原創假設、唔可以當真題俾學生，只供 tests 同批次跟形狀',
+  'lib/practice/writtenFormatsFixture.ts': '繪圖／材料／程式碼／五線譜格式示範 fixture，檔頭明示只供 tests 同格式樣本，唔入正式題庫',
 }
 
 const files = []
@@ -109,6 +123,10 @@ if (importSelfCheck.some(([got, want]) => got !== want)) {
   process.exit(1)
 }
 const findings = []
+const exempted = []
+for (const rel of Object.keys(ALLOW_UNWIRED)) {
+  if (!files.includes(rel)) findings.push([rel, 'ALLOW_UNWIRED 豁免指向唔存在嘅檔 —— 清走豁免'])
+}
 
 // ── ① components/ ──────────────────────────────────────────────────────────
 for (const rel of files.filter((f) => f.startsWith('components/'))) {
@@ -120,7 +138,9 @@ for (const rel of files.filter((f) => f.startsWith('components/'))) {
     if (new RegExp(`@/components/${base}(['"\`])`).test(code)) used++
     else if (new RegExp(`from '\\./${leaf}'`).test(code)) used++
   }
-  if (used === 0) findings.push([rel, '組件冇被任何地方 import —— 學生永遠見唔到'])
+  if (used === 0 && !(rel in ALLOW_UNWIRED)) findings.push([rel, '組件冇被任何地方 import —— 學生永遠見唔到'])
+  else if (used > 0 && rel in ALLOW_UNWIRED) findings.push([rel, '已接線但仲喺 ALLOW_UNWIRED 豁免名單 —— 清走豁免'])
+  else if (used === 0) exempted.push(rel)
 }
 
 // ── ② lib/ ─────────────────────────────────────────────────────────────────
@@ -137,7 +157,9 @@ for (const rel of files.filter((f) => f.startsWith('lib/'))) {
       if (moduleImportedBy(code, short, leaf)) used++
     }
   }
-  if (used === 0) findings.push([rel, '模組冇被任何地方 import'])
+  if (used === 0 && !(rel in ALLOW_UNWIRED)) findings.push([rel, '模組冇被任何地方 import'])
+  else if (used > 0 && rel in ALLOW_UNWIRED) findings.push([rel, '已接線但仲喺 ALLOW_UNWIRED 豁免名單 —— 清走豁免'])
+  else if (used === 0) exempted.push(rel)
 }
 
 // ── ③ 路由 ─────────────────────────────────────────────────────────────────
@@ -171,7 +193,7 @@ console.log('  integration-guard —— 接線檢查（憲章第 4 條）')
 console.log(LINE)
 if (findings.length === 0) {
   console.log(`  ✅ INTEGRATION GUARD PASSED —— 冇孤兒組件／模組／路由。`)
-  console.log(`     （已明示豁免嘅未連結路由：${unlinked.length} 條）`)
+  console.log(`     （已明示豁免嘅未連結路由：${unlinked.length} 條；已明示豁免嘅未接線組件／模組：${exempted.length} 個）`)
   console.log(LINE)
   process.exit(0)
 }

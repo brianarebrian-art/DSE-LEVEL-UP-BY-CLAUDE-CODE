@@ -21,14 +21,17 @@ test('breadcrumbs, filters, search, sort and page buttons carry min-h-11', () =>
   assert.match(sd, /<Link href="\/" className="inline-flex min-h-11 items-center hover:text-accent">/)
   assert.match(sd, /<Link href="\/subjects" className="inline-flex min-h-11 items-center hover:text-accent">/)
   const sv = read('app/subjects/SubjectsView.tsx')
-  assert.match(sv, /className="w-full min-h-11 bg-surface-raised/)
-  assert.match(sv, /className="min-h-11 bg-surface-raised border border-line-strong rounded-xl px-3/)
-  assert.match(sv, /inline-flex min-h-11 items-center text-xs px-3 rounded-full border/)
-  assert.match(sv, /<Link href="\/" className="inline-flex min-h-11 items-center hover:text-accent">/)
+  // 搜尋同排序已加高到 min-h-12（48px），篩選 chips 維持 min-h-11。
+  assert.match(sv, /className="w-full min-h-12 bg-surface-raised/)
+  assert.match(sv, /className="hidden min-h-12 bg-surface-raised border border-line-strong rounded-xl px-3/)
+  assert.match(sv, /inline-flex min-h-11 shrink-0 items-center text-xs px-3 rounded-\[10px\] border/)
   const dash = read('app/dashboard/DashboardPageClient.tsx')
   assert.match(dash, /inline-flex min-h-11 items-center gap-2 text-xs text-ink-muted hover:text-ink-soft transition-colors/)
   assert.match(read('components/SyncStatus.tsx'), /inline-flex min-h-11 items-center gap-2 bg-accent-strong/)
-  assert.equal((read('app/account/AccountPageClient.tsx').match(/min-h-11 border border-rose\/40/g) ?? []).length, 2)
+  // 帳戶清除／刪除掣用 btn-danger（globals min-height 48px，桌面 44px），兩處。
+  const account = read('app/account/AccountPageClient.tsx')
+  assert.equal((account.match(/className="btn-danger text-sm"/g) ?? []).length, 2)
+  assert.match(read('app/globals.css'), /\.btn-danger \{\s*min-height: 48px;/)
 })
 
 test('the home demo does not use English jargon for the cause step', () => {

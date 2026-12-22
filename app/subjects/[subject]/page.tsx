@@ -1,12 +1,17 @@
-import { completeSeoMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { getSubject, getActiveSubjects } from '@/data/subjects'
 import SubjectDetailView from './SubjectDetailView'
 import { SITE_ORIGIN } from '@/lib/site'
 import { faqPageSchema } from '@/lib/faq'
 import { JsonLd } from '@/components/Seo/JsonLd'
+import { getServerLocale } from '@/lib/serverLocale'
 import { TOPIC_LABELS } from '../topicCatalog'
-import { subjectDescription, subjectGeneralFaq, SUBJECT_METADATA_OVERRIDES } from '../seoCopy'
+import {
+  subjectDescription,
+  subjectGeneralFaq,
+  SUBJECT_METADATA_OVERRIDES,
+  subjectPageMetadata,
+} from '../seoCopy'
 
 // Cached shells contain labels and count-free descriptions, never inventory snapshots.
 export function generateStaticParams() {
@@ -17,12 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
   const { subject } = await params
   const meta = getSubject(subject)
   if (!meta) notFound()
-  const override = SUBJECT_METADATA_OVERRIDES[subject]
-  return completeSeoMetadata({
-    title: override?.title ?? `HKDSE ${meta.name}科目練習 | DSE Level Up`,
-    description: override?.description ?? subjectDescription(meta.name, meta.status === 'coming-soon'),
-    openGraph: { type: 'article' },
-  }, `/subjects/${subject}`)
+  return subjectPageMetadata(meta, await getServerLocale())
 }
 
 export default async function SubjectPage({ params }: { params: Promise<{ subject: string }> }) {

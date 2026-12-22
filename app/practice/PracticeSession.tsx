@@ -519,7 +519,7 @@ export default function PracticeSession({
   const [flashIdx, setFlashIdx] = useState<number | null>(null)
  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => () => { if (flashTimer.current) clearTimeout(flashTimer.current) }, [])
-  const questionShownAtRef = useRef<number>(Date.now())
+  const questionShownAtRef = useRef<number>(0)
   useEffect(() => {
     questionShownAtRef.current = Date.now()
   }, [currentQ?.id])
@@ -1311,11 +1311,11 @@ export default function PracticeSession({
                     'Your session countdown has finished. No rush — finish at your own pace, or take a break.')}
               </span>
               <button type="button" onClick={() => setSessionTimeUpDismissed(true)}
-                className="inline-flex min-h-11 items-center text-accent underline underline-offset-2">
+                className="inline-flex min-h-12 items-center text-accent underline underline-offset-2">
                 {tr('繼續做，唔再提', 'Keep going, no more reminders')}
               </button>
               <button type="button" onClick={() => { setSessionTimerState(0); setSessionTimer(0) }}
-                className="inline-flex min-h-11 items-center text-accent underline underline-offset-2">
+                className="inline-flex min-h-12 items-center text-accent underline underline-offset-2">
                 {tr('閂咗倒數', 'Turn the countdown off')}
               </button>
             </div>

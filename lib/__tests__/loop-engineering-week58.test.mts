@@ -185,8 +185,10 @@ test('預覽路由在 production 404，草稿經題庫 loader 進入練習', () 
   assert.match(readFileSync('app/api/practice/catalog/route.ts', 'utf8'), /loadSampledBank/)
   assert.match(readFileSync('lib/loop-engineering/week58-batch.ts', 'utf8'), /week58-drafts\.json/)
   assert.doesNotMatch(readFileSync('next.config.ts', 'utf8'), /week58-drafts\.json/)
-  assert.match(readFileSync('lib/pageOrder.ts', 'utf8'), /\/dev\/loop-week58/)
-  assert.match(readFileSync('scripts/integration-guard.mjs', 'utf8'), /\/dev\/loop-week58/)
+  // dev 預覽頁已刪，pageOrder／integration-guard 唔應留低死條目
+  // （guard-nav 會將對應唔到 page.tsx 嘅 EXCLUDED 條目判紅，2026-12-22 清理）。
+  assert.doesNotMatch(readFileSync('lib/pageOrder.ts', 'utf8'), /\/dev\/loop-week58/)
+  assert.doesNotMatch(readFileSync('scripts/integration-guard.mjs', 'utf8'), /\/dev\/loop-week58/)
   assert.equal(readFileSync('data/questions/overlays/math.json', 'utf8').includes('loop-w58-'), false)
 })
 

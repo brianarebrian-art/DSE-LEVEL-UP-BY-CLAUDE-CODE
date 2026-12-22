@@ -17,7 +17,12 @@ test('Q-T02: the score share card carries no Instagram group link; the safety pa
   // 學生安全段已併入 /transparency#student-safety（2026-12-11），舊檔刪除，改掃新頁。
   const safety = read('app/transparency/TransparencyClient.tsx')
   assert.doesNotMatch(safety, /分享卡同「呼吸空間」有一條|Your share card and the Breathing Space/)
-  assert.match(safety, /「呼吸空間」有一條 Instagram 溫書群組連結/)
+  // 站外 IG 群組連結已全站移除；安全段改講明唔連結學生自發聊天群組，
+  // 只連官方 Instagram／Threads／YouTube／GitHub。
+  assert.doesNotMatch(safety, /Instagram 溫書群組連結/)
+  assert.match(safety, /我哋唔會連結任何學生自發嘅聊天群組/)
+  assert.match(safety, /We do not link to any student-run chat group/)
+  assert.match(safety, /官方 Instagram 同 Threads 帳戶/)
 })
 
 test('Q-T04: the level range is hidden until the student asks for it, with the disclaimer first', () => {

@@ -92,8 +92,9 @@ test('正式環境隱藏預覽，preview 不隱藏', () => {
   // 2026-12-11 Stage 2：app/dev 預覽頁已刪，舊 URL 永久轉址去首頁。
   assert.equal(existsSync('app/dev/first-pass-grades/page.tsx'), false)
   assert.match(read('next.config.ts'), /source: '\/dev\/:path\*', destination: '\/', permanent: true/)
-  assert.match(read('lib/pageOrder.ts'), /'\/dev\/first-pass-grades':/)
-  assert.match(read('scripts/integration-guard.mjs'), /'\/dev\/first-pass-grades':/)
+  // dev 預覽頁已刪，pageOrder／integration-guard 唔應留低死條目（2026-12-22 清理）。
+  assert.doesNotMatch(read('lib/pageOrder.ts'), /'\/dev\/first-pass-grades':/)
+  assert.doesNotMatch(read('scripts/integration-guard.mjs'), /'\/dev\/first-pass-grades':/)
   assert.match(read('package.json'), /"loop:first-pass-abc":/)
 })
 

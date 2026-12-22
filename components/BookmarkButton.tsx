@@ -128,7 +128,7 @@ export default function BookmarkButton({
           <button
             type="button"
             onClick={undoToast}
-            className="inline-flex min-h-11 shrink-0 touch-manipulation items-center rounded-md px-2.5 font-semibold underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent"
+            className="inline-flex min-h-12 shrink-0 touch-manipulation items-center rounded-md px-2.5 font-semibold underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent"
           >
             {en ? 'Undo' : '還原'}
           </button>

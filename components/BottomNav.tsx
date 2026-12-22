@@ -25,7 +25,7 @@ export default function BottomNav() {
 
   if (hidden) return null
 
-  const BOTTOM_PREFETCH_OFF = new Set(['/dashboard', '/notes', '/paper-warrior'])
+  const BOTTOM_PREFETCH_OFF = new Set(['/dashboard', '/notes', '/paper-warrior', '/relax'])
   const tabs = [
     { href: '/subjects', label: t.nav.tabPractice, Icon: BookOpen },
     { href: '/notes', label: t.nav.tabNotes, Icon: NotebookPen },

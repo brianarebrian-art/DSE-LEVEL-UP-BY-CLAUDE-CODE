@@ -19,6 +19,7 @@ import path from 'node:path'
 const EXEMPT: { route: string; why: string }[] = [
   { route: 'app/page.tsx', why: '首頁 —— title/description 由 app/layout.tsx 嘅預設提供，本身就係最貼切嗰個。' },
   { route: 'app/admin/page.tsx', why: '管理員後台，noindex，唔會出現喺搜尋結果。' },
+  { route: 'app/notes-pack/page.tsx', why: '純轉址頁（2026-12-18 合併入 /notes#paid-notes）：唔 render 內容、喺 lib/seoPolicy.ts noindex 名單、唔入 sitemap，metadata 冇搜尋或社交預覽用途。' },
 ]
 
 /** Founder OS 全部子頁共用 app/founder/layout.tsx（noindex）；唔使每頁重複 metadata。 */
@@ -61,6 +62,13 @@ test('每一版都有獨立 metadata（或者喺豁免名單並寫明理由）',
       "client component 加唔到 metadata —— 要拆成「殼（server + metadata）＋ 內容（client）」，" +
       '參考 app/privacy/page.tsx。',
   )
+
+  // notes-pack 豁免只成立喺佢仍然係純轉址：有一日佢 render 返內容，
+  // 豁免即刻失效，要補返 metadata，唔可以靠舊豁免矇混過關。
+  const notesPack = fs.readFileSync('app/notes-pack/page.tsx', 'utf8')
+  assert.match(notesPack, /redirect\(`\/notes/, 'notes-pack 唔再轉址去 /notes —— 豁免失效，要加 metadata')
+  assert.doesNotMatch(notesPack, /return\s*[(<]/, 'notes-pack 開始 render 內容 —— 豁免失效，要加 metadata')
+  assert.match(fs.readFileSync('lib/seoPolicy.ts', 'utf8'), /'\/notes-pack'/, 'notes-pack 唔喺 noindex 名單')
 })
 
 test('title 唔可以係泛用嘅 —— 要講返呢版係咩', () => {

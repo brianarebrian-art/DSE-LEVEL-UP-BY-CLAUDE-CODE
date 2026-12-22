@@ -66,6 +66,7 @@ export default function Sidebar() {
         aria-label="DSE Level Up"
         className="flex min-h-16 items-center justify-center border-b border-line px-1.5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent xl:justify-start xl:gap-2.5 xl:px-5 xl:text-left"
       >
+        {/* eslint-disable-next-line @next/next/no-img-element -- static local logo, fixed 36px size */}
         <img src="/icons/logo-owl.png" alt="" aria-hidden width={36} height={36} className="h-9 w-9 shrink-0 rounded-[10px]" />
         <span className="hidden max-w-full text-sm font-semibold leading-tight text-ink xl:block">
           <span className="text-accent">DSE</span>

@@ -147,7 +147,7 @@ test('zh_cmp is not in the Chinese bank, and generic writing notes are not shown
   const card = readFileSync('components/LongQuestionCard.tsx', 'utf8')
   assert.match(card, /ExplanationBody/)
   assert.match(card, /isGenericWritingGuide/)
-  assert.match(readFileSync('app/terms/page.tsx', 'utf8'), /使用條款 \| DSE Level Up/)
+  assert.match(readFileSync('app/terms/page.tsx', 'utf8'), /title: en \? 'Terms of use[^']*\| DSE Level Up' : '使用條款[^']*\| DSE Level Up'/)
   assert.match(readFileSync('components/Footer.tsx', 'utf8'), /href="\/terms"/)
   assert.match(readFileSync('app/privacy/PrivacyClient.tsx', 'utf8'), /href="\/terms"/)
   assert.match(readFileSync('app/subjects/[subject]/SubjectDetailView.tsx', 'utf8'), /概念溫習 MC（非考試題型）/)

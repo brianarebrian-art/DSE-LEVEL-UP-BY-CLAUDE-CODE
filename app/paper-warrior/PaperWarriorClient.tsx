@@ -105,7 +105,7 @@ function RuledLines({ lines, className = '' }: { lines: number; className?: stri
 export default function PaperWarriorClient() {
   const { locale } = useLocale()
   const en = locale === 'en'
-  const tr = (zh: string, e: string) => (en ? e : zh)
+  const tr = useCallback((zh: string, e: string) => (en ? e : zh), [en])
 
   const liveCounts = useLiveBankCounts()
   const [subject, setSubject] = useState(activeSubjects[0]?.id ?? 'math')
@@ -238,17 +238,17 @@ export default function PaperWarriorClient() {
         void loadPaywall()
         void loadReferral()
       } else {
-        const messages: Record<string, [string, string]> = {
-          login_required: ['請先登入，先至兌換到推薦碼。', 'Please sign in first to redeem a referral code.'],
-          invalid_code: ['推薦碼格式唔啱，應該係 8 位英文字母或數字。', 'That code format is not right — it should be 8 letters or digits.'],
-          code_not_found: ['搵唔到呢組推薦碼，檢查吓有冇打錯。', 'That referral code was not found — please check it.'],
-          self_referral: ['唔可以用自己嘅推薦碼。', 'You cannot redeem your own referral code.'],
-          already_redeemed: ['你已經兌換過推薦碼，每個帳戶只可以兌換一次。', 'You have already redeemed a referral code — once per account.'],
-          window_expired: ['兌換期已過：推薦碼只可以喺註冊後 48 小時內兌換。', 'The window has closed: referral codes can only be redeemed within 48 hours of signing up.'],
-          code_cap_reached: ['呢組推薦碼已經用滿，請朋友俾另一組碼你。', 'That referral code has reached its limit — ask a friend for another code.'],
+        const messages: Record<string, string> = {
+          login_required: tr('請先登入，先至兌換到推薦碼。', 'Please sign in first to redeem a referral code.'),
+          invalid_code: tr('推薦碼格式唔啱，應該係 8 位英文字母或數字。', 'That code format is not right — it should be 8 letters or digits.'),
+          code_not_found: tr('搵唔到呢組推薦碼，檢查吓有冇打錯。', 'That referral code was not found — please check it.'),
+          self_referral: tr('唔可以用自己嘅推薦碼。', 'You cannot redeem your own referral code.'),
+          already_redeemed: tr('你已經兌換過推薦碼，每個帳戶只可以兌換一次。', 'You have already redeemed a referral code — once per account.'),
+          window_expired: tr('兌換期已過：推薦碼只可以喺註冊後 48 小時內兌換。', 'The window has closed: referral codes can only be redeemed within 48 hours of signing up.'),
+          code_cap_reached: tr('呢組推薦碼已經用滿，請朋友俾另一組碼你。', 'That referral code has reached its limit — ask a friend for another code.'),
         }
-        const [zh, e] = messages[body?.error ?? ''] ?? ['暫時未能兌換，請稍後再試。', 'Redemption could not be completed just now. Please try again later.']
-        setReferralMsg({ text: tr(zh, e), tone: 'error' })
+        const text = messages[body?.error ?? ''] ?? tr('暫時未能兌換，請稍後再試。', 'Redemption could not be completed just now. Please try again later.')
+        setReferralMsg({ text, tone: 'error' })
       }
     } catch {
       setReferralMsg({ text: tr('暫時未能兌換，請稍後再試。', 'Redemption could not be completed just now. Please try again later.'), tone: 'error' })
@@ -402,7 +402,7 @@ export default function PaperWarriorClient() {
         setBuying(null)
       }
     },
-    [buying, en, guardianConsent],
+    [buying, guardianConsent, tr],
   )
 
   // 列印範圍：只印試卷（連草稿紙）定試卷＋答案卷。用 body 屬性切換，
@@ -784,10 +784,10 @@ export default function PaperWarriorClient() {
               ) : (
                 <div className="flex flex-wrap gap-2">
                   <button onClick={() => setPaperLangChoice('zh')} className={optionButton(paperLangChoice === 'zh')}>
-                    中文卷
+                    {tr('中文卷', 'Chinese paper')}
                   </button>
                   <button onClick={() => setPaperLangChoice('en')} className={optionButton(paperLangChoice === 'en')}>
-                    English paper
+                    {tr('英文卷', 'English paper')}
                   </button>
                 </div>
               )}

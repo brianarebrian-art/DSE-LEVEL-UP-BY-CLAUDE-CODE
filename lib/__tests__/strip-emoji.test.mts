@@ -12,6 +12,12 @@ test('stripEmoji removes pictographs and collapses spaces', () => {
   assert.equal(stripEmoji('前  🌱  後'), '前 後')
 })
 
+test('music accidentals are notation, not emoji', () => {
+  // U+266D／U+266F 係五線譜升降號（學科內容），唔剝、唔當 emoji。
+  assert.equal(stripEmoji('F♯ 大調同 B♭ 大調'), 'F♯ 大調同 B♭ 大調')
+  assert.equal(containsEmoji('F♯'), false)
+})
+
 test('containsEmoji detects banned glyphs', () => {
   assert.equal(containsEmoji('純文字'), false)
   assert.equal(containsEmoji('有🌱emoji'), true)

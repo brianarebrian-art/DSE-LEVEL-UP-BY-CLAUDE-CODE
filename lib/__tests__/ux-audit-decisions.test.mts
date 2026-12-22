@@ -96,7 +96,8 @@ test('B1: the dashboard shows a full rest page on a rest day, before any task or
 // ── C1 (a): a bank that fails to load says so instead of spinning forever ────
 test('C1: both bank loads have a catch that leads to an error screen', () => {
   const gate = read('app/practice/PracticeGate.tsx')
-  assert.match(gate, /kind = long \? 'written' : 'mc'/)
+  // 混合模式加入後 kind 三分；書寫／選擇題分流不變。
+  assert.match(gate, /kind = mixed \? 'mixed' : long \? 'written' : 'mc'/)
   // Catalog query is built with URLSearchParams (subject/kind/size/exclude),
   // not a hand-written query string.
   assert.match(gate, /params\.set\('subject', subjectId\)/)

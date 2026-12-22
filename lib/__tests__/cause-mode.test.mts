@@ -56,11 +56,39 @@ test('A and C only offer a session when the log has topic ids for them', () => {
   assert.equal(CM.parseCause('D'), null)
 })
 
-test('the session reorders before stratifying, so 3:5:2 still holds', () => {
+test('the session reorders before stratifying, so 3:5:2 still holds', async () => {
   const src = readFileSync('app/practice/PracticeSession.tsx', 'utf8')
   const reorder = src.indexOf("if (mode === 'cause' && cause) ordered = orderByCause(")
-  const stratify = src.indexOf('return shuffle(pickByDifficulty(weighted, sessionSize, subjectId))')
-  assert.ok(reorder > 0 && reorder < stratify)
+  // 加權排序夾喺中間（weightedOrder 只排次序唔分層），分層仍係最後一步。
+  const weighted = src.indexOf('const weighted = weightedOrder(')
+  const stratify = src.indexOf('const picked = shuffle(pickByDifficulty(weighted, sessionSize, subjectId))')
+  assert.ok(reorder > 0 && reorder < weighted && weighted < stratify)
+
+  // 行為證明，唔靠 regex：cause 排序後再分層，10 題仍係易3／中5／難2，
+  // 而且每層填入嘅係 cause 優先嗰批（指令字題排前）。
+  const ss: any = await import('../sessionSample.ts')
+  const pickByDifficulty = (ss.default ?? ss).pickByDifficulty
+  const mk = (difficulty: string, i: number, causeHit: boolean) => ({
+    id: `${difficulty}-${causeHit ? 'hit' : 'miss'}-${i}`,
+    // 每題獨立課題，避免 family 去重（同題幹骨架）干擾比例證明。
+    topic: `t-${difficulty}-${i}`,
+    difficulty,
+    content: causeHit ? `以下哪項並非原因？${difficulty}${i}` : `普通題幹 ${difficulty} ${i}`,
+  })
+  const bank = [
+    ...Array.from({ length: 6 }, (_, i) => mk('easy', i, i >= 3)),
+    ...Array.from({ length: 10 }, (_, i) => mk('medium', i, i >= 5)),
+    ...Array.from({ length: 4 }, (_, i) => mk('hard', i, i >= 2)),
+  ]
+  const ordered = CM.orderByCause(bank, 'B', [], 'economics')
+  const picked = pickByDifficulty(ordered, 10, 'economics')
+  assert.equal(picked.length, 10)
+  const count = (d: string) => picked.filter((x: any) => x.difficulty === d).length
+  assert.deepEqual([count('easy'), count('medium'), count('hard')], [3, 5, 2])
+  assert.ok(
+    picked.every((x: any) => x.id.includes('-hit-')),
+    'cause hits fill every tier before non-hits',
+  )
 })
 
 test('the pattern card links to a cause session', () => {

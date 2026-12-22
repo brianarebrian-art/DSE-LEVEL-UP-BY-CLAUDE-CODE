@@ -33,16 +33,14 @@ test('homepage secondary info links disable prefetch', () => {
 })
 
 test('homepage primary practice CTAs keep default prefetch (no prefetch={false})', () => {
-  const qs = home.slice(home.indexOf('function QuickStartGrid'), home.indexOf('export default function HomePage'))
-  assert.match(qs, /href=\{quickStartHref\(s\.id\)\}/)
+  const qs = home.slice(home.indexOf('function QuickStartGrid'), home.indexOf('function PracticeDemo'))
+  assert.match(qs, /href=\{withAttribution\(quickStartHref\(s\.id\), search\)\}/)
   assert.doesNotMatch(qs, /prefetch=\{false\}/, 'quick-start must stay prefetchable')
 
-  const startCta = linkTagContaining(home, 'hero.ctaStartHref')
+  // Hero 主 CTA 直接連 /subjects（開始練習），唔經 hero.ctaStartHref。
+  const startCta = linkTagContaining(home, "withAttribution('/subjects', search)")
   assert.ok(startCta)
   assert.doesNotMatch(startCta!, /prefetch=\{false\}/)
-
-  // Phase 4 首頁收斂後唔再喺首屏鋪科目卡；主練習入口係 QuickStart + /subjects。
-  // /subjects 入口經 hero.ctaStartHref（上一段已斷言該 Link 冇 prefetch={false}）。
   const heroContent = readFileSync('data/heroContent.ts', 'utf8')
   assert.match(heroContent, /ctaStartHref: '\/subjects'/)
 })
@@ -77,7 +75,9 @@ test('sidebar and bottom nav secondary routes disable prefetch; /subjects stays 
   assert.match(side, /href !== '\/subjects'/)
   assert.match(side, /prefetch=\{SIDEBAR_PREFETCH_OFF\.has\(href\) \? false : undefined\}/)
 
-  assert.match(bottom, /BOTTOM_PREFETCH_OFF = new Set\(\['\/dashboard', '\/bookmarks', '\/account'\]\)/)
+  // 入口收縮後底欄五格：練習／筆記／列印卷／我的／陪伴。除 /subjects 外全部唔 prefetch，同側欄一致。
+  assert.match(bottom, /BOTTOM_PREFETCH_OFF = new Set\(\['\/dashboard', '\/notes', '\/paper-warrior', '\/relax'\]\)/)
+  assert.doesNotMatch(bottom, /BOTTOM_PREFETCH_OFF[^)]*'\/subjects'/)
   assert.match(bottom, /prefetch=\{BOTTOM_PREFETCH_OFF\.has\(href\) \? false : undefined\}/)
 })
 

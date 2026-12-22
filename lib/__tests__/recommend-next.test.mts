@@ -74,10 +74,13 @@ test('the subject page uses it, links to the topic, and never says weakest', () 
 
 test('other weak-topic lists use the same evidence threshold and no "weakest" label', () => {
   const strip = (p: string) => readFileSync(p, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
-  for (const f of ['components/DailyPlan.tsx', 'lib/gentleSuggestions.ts']) {
-    const s = strip(f)
-    assert.match(s, /weakestTopics\(\{ min: MIN_EVIDENCE/, f)
-    assert.doesNotMatch(s, /最弱|weakest topics|最抵溫/, f)
-  }
+  // DailyPlan 已改非個人化入口：唔按弱課題排程、唔俾今日任務，學生自己揀。
+  const daily = strip('components/DailyPlan.tsx')
+  assert.doesNotMatch(daily, /weakestTopics|MIN_EVIDENCE|最弱|weakest/i)
+  assert.match(daily, /冇個人化計劃，亦冇指定任務/)
+  assert.match(daily, /No personalised plan and no set tasks/)
+  const gentle = strip('lib/gentleSuggestions.ts')
+  assert.match(gentle, /weakestTopics\(\{ min: MIN_EVIDENCE/)
+  assert.doesNotMatch(gentle, /最弱|weakest topics|最抵溫/)
   assert.doesNotMatch(strip('app/result/ResultPageClient.tsx'), /今次最弱|Weakest this time/)
 })

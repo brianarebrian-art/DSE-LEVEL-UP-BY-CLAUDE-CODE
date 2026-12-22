@@ -31,6 +31,12 @@ const stripComments = (s: string) =>
 const CLAIM = /等級預測|即時等級|Grade Predictor|grade prediction|predicted grade|grade predictor/gi
 const ALLOWED = [
   /not an? (?:HKEAA |DSE )?grade prediction/i,
+  // 否定句假陽性（2026-12-22）：講明「唔係／唔提供」預測，唔係賣預測。
+  /must not be read as an? (?:HKEAA |DSE )?grade prediction/i,
+  /No (?:AI marking or )?grade prediction/i,
+  /不提供[^。]*等級預測/,
+  /唔可以當[^。]*成績預測/,
+  /not a prediction of your HKEAA grade/i,
 ]
 
 test('no user-facing string names the estimate a grade prediction', () => {

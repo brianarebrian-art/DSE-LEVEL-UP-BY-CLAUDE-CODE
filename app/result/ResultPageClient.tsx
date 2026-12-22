@@ -754,8 +754,8 @@ export default function ResultPageClient() {
           </p>
           <p className="mt-1 text-sm leading-relaxed text-ink-muted">
             {locale === 'en'
-              ? 'Stopping here is a complete choice. Rest is part of learning, not falling behind.'
-              : '喺呢度停，係一個完整嘅選擇。休息係學習嘅一部分，唔係落後。'}
+              ? 'Stopping here is a complete choice. Rest is part of learning.'
+              : '喺呢度停，係一個完整嘅選擇。休息係學習嘅一部分。'}
           </p>
           <Link href="/relax" prefetch={false} className="btn-text mt-2 !px-0 text-sm font-semibold">
             {locale === 'en' ? 'Take a breathing break' : '去呼吸空間抖一抖'}

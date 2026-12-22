@@ -108,7 +108,8 @@ test('語言按鈕寫出將要切換去的語言，而且是真正的 button', (
   const src = read('components/LanguageToggle.tsx')
   assert.match(src, /type="button"/)
   assert.match(src, /locale === 'zh' \? 'English' : '中文'/)
-  assert.match(src, /min-h-11/)
+  // px 保底觸控高，字級縮細都唔跌穿 44px。
+  assert.match(src, /!min-h-\[44px\]/)
   assert.match(src, /shrink-0/)
   assert.doesNotMatch(src, /'EN'|"EN"|'中'|"中"/)
   assert.match(src, /語言 \/ Language：切換介面至 English（英文）/)
@@ -118,11 +119,13 @@ test('語言按鈕寫出將要切換去的語言，而且是真正的 button', (
 test('右上角按鈕在選單之外，導覽列留出空位', () => {
   const shell = read('components/AppShell.tsx')
   const nav = read('components/Navbar.tsx')
-  assert.match(shell, /fixed right-3 top-2\.5 z-\[110\]/)
   assert.match(shell, /showsStudentLanguageControl/)
   // 2026-12-11 審計：語言切換入頂欄本身（compact），唔再用 fixed 浮掣＋預留空位。
   assert.match(nav, /showLanguage && <LanguageToggle compact \/>/)
-  assert.match(shell, /immersive && studentLanguage && \(/)
+  // 沉浸頁（練習等）冇 Navbar：語言列入流排喺內容之前，唔浮住遮題幹；
+  // 只有 /relax 保留右上 fixed（連 safe-area），因為嗰度有 pt-14 讓位。
+  assert.match(shell, /immersive && studentLanguage && !pathname\?\.\s*startsWith\('\/relax'\) && \(\s*<div className="immersive-lang-bar no-print">\s*<LanguageToggle compact \/>/)
+  assert.match(shell, /immersive && studentLanguage && pathname\?\.\s*startsWith\('\/relax'\) && \([\s\S]*?fixed right-\[max\(12px,env\(safe-area-inset-right\)\)\] top-\[max\(10px,env\(safe-area-inset-top\)\)\] z-\[110\]/)
   assert.doesNotMatch(nav, /languageGutter/)
   const menuAt = nav.indexOf('id="site-menu"')
   assert.ok(menuAt > 0)
@@ -131,8 +134,18 @@ test('右上角按鈕在選單之外，導覽列留出空位', () => {
 
 test('練習頂欄在語言按鈕下方開始，避免蓋住題幹', () => {
   const session = read('app/practice/PracticeSession.tsx')
-  const sticky = session.slice(session.indexOf('practice-sticky-head'), session.indexOf('practice-sticky-head') + 220)
-  assert.match(sticky, /pt-14/)
+  const stickyAt = session.indexOf('practice-sticky-head')
+  const sticky = session.slice(Math.max(0, stickyAt - 80), stickyAt + 220)
+  // 語言列已入流（immersive-lang-bar 排喺 children 之前），頂欄唔再要
+  // pt-14 避浮掣；sticky 本身貼頂，唔會同語言列重疊。
+  assert.match(sticky, /sticky top-0 z-30 practice-sticky-head/)
+  assert.doesNotMatch(sticky, /pt-14/)
+  const shell = read('components/AppShell.tsx')
+  assert.ok(
+    shell.indexOf('immersive-lang-bar') > 0 &&
+      shell.indexOf('immersive-lang-bar') < shell.indexOf('{children}'),
+    'immersive language bar renders in flow before page content',
+  )
   assert.match(session, /practiceText\(subjectId, currentQ\.content, currentQ\.contentEn, locale\)/)
   assert.match(session, /practiceText\(subjectId, opt\.zh, opt\.en, locale\)/)
   assert.match(session, /practiceText\(subjectId, reveal\?\.explanation \?\? '', reveal\?\.explanationEn, locale\)/)
@@ -145,7 +158,9 @@ test('練習頂欄在語言按鈕下方開始，避免蓋住題幹', () => {
   assert.match(textCard, /practiceText\(q\.subject, q\.content, q\.contentEn, locale\)/)
   assert.match(longCard, /practiceText\(q\.subject, q\.content, q\.contentEn, locale\)/)
   const long = read('app/practice/LongPracticeSession.tsx')
-  assert.match(long, /pt-14/)
+  // 同 MC 一樣靠入流語言列，書寫頂欄 sticky 貼頂連 safe-area，唔用 pt-14。
+  assert.match(long, /sticky top-0 z-30[^"]*pt-\[max\(12px,env\(safe-area-inset-top\)\)\]/)
+  assert.doesNotMatch(long, /pt-14/)
   assert.match(read('components/founder/FounderShell.tsx'), /^(?![\s\S]*LanguageToggle)/)
 })
 

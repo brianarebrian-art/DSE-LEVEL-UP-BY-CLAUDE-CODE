@@ -42,13 +42,24 @@ test('tips keep brand truths and never promise results', () => {
 })
 
 test('mascot animation is transform-only, visible on entry, and stops for reduced motion', () => {
-  const block = css.slice(css.indexOf('@keyframes loading-mascot-bob'))
+  // 只掃載入動畫段（bob keyframes 至 reduced-motion 段尾）：之前掃到檔尾，
+  // 全站其他 opacity: 0 都誤中。段界搵唔到就 fail，唔好靜靜放寬。
+  const start = css.indexOf('@keyframes loading-mascot-bob')
+  const endMarker = '/* ══ 按鈕位置重新設計'
+  const end = css.indexOf(endMarker, start)
+  assert.ok(start > 0 && end > start, 'loading animation block boundaries')
+  const block = css.slice(start, end)
   assert.match(block, /@keyframes loading-mascot-bob/)
   assert.match(block, /@keyframes loading-dot-bounce/)
-  // 入場可見：新動畫入面唔准有 opacity: 0。
+  // 吉祥物本身 transform-only：bob keyframes 入面唔准掂 opacity。
+  const bob = block.slice(0, block.indexOf('.loading-mascot-bob {'))
+  assert.match(bob, /transform:/)
+  assert.doesNotMatch(bob, /opacity/)
+  // 入場可見：載入動畫段入面唔准有 opacity: 0（影／點／貼士最低 0.38 起）。
   assert.doesNotMatch(block, /opacity:\s*0;/)
   assert.match(
     block,
-    /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\.loading-mascot-bob,[\s\S]*?animation: none;/,
+    /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\.loading-mascot-bob,[\s\S]*?\.loading-mascot-shadow,[\s\S]*?\.loading-dot,[\s\S]*?\.loading-tip \{[\s\S]*?animation: none;/,
   )
+  assert.match(block, /\.loading-progress-fill \{\s*animation: none;/)
 })

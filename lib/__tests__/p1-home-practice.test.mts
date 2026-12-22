@@ -22,12 +22,13 @@ test('homepage primary path is the no-sign-in subject picker; secondary is outli
   assert.match(hero, /睇我的進度/)
   assert.match(hero, /href="\/dashboard"/)
   assert.match(hero, /prefetch=\{false\}/)
-  assert.match(hero, /border border-line-strong bg-transparent/)
+  // 次要入口係 btn-text（44px、透明底），唔同主 CTA 搶眼。
+  assert.match(hero, /href="\/dashboard"\s+prefetch=\{false\}\s+className="btn-text/)
   assert.doesNotMatch(hero, /--color-neon|bg-rose/)
-  const grid = home.slice(home.indexOf('function QuickStartGrid'), home.indexOf('export default function HomePage'))
-  assert.match(grid, /h-14/)
-  assert.match(grid, /bg-accent-strong/)
-  assert.match(grid, /text-on-accent/)
+  const grid = home.slice(home.indexOf('function QuickStartGrid'), home.indexOf('function PracticeDemo'))
+  // 快選格 56px 高、btn-secondary 描邊，唔係主色實心。
+  assert.match(grid, /!min-h-\[56px\]/)
+  assert.match(grid, /btn-secondary/)
   assert.doesNotMatch(grid, /prefetch=\{false\}/)
 })
 
@@ -35,8 +36,9 @@ test('header 開始練習 and the hero picker are one guest path', () => {
   const nav = read('components/Navbar.tsx')
   assert.equal((nav.match(/href="\/#quick-start"/g) ?? []).length, 2)
   assert.doesNotMatch(nav, /href="\/start"/)
-  assert.match(nav, /h-14/)
-  assert.match(nav, /border border-line-strong bg-transparent/)
+  // 頂欄開始練習用 btn-primary／btn-secondary（globals 定義 52／48px），首頁上用次要款。
+  assert.match(nav, /pathname === '\/' \? 'btn-secondary' : 'btn-primary'/)
+  assert.match(nav, /t\.nav\.startPractice/)
   const qs = read('lib/quickStart.ts')
   assert.match(qs, /return '\/#quick-start'/)
   assert.match(read('app/HomePageClient.tsx'), /id="quick-start"/)
@@ -45,9 +47,12 @@ test('header 開始練習 and the hero picker are one guest path', () => {
 test('narrow practice pages keep the next button clear of the support control', () => {
   const css = read('app/globals.css')
   const block = css.slice(css.indexOf('/* practice-revealed-p0'), css.indexOf('/* /practice-revealed-p0 */'))
-  assert.match(block, /@media \(max-width: 639px\) \{\s*\.practice-next-bar \{\s*padding-right: 88px;/)
+  // 情緒支援浮掣已移除（入口改殼層導覽），窄屏唔再需要 88px 右墊讓位；
+  // 下一題欄維持 sticky 貼底（safe-area 之上），窄屏准換行唔擠爆。
+  assert.match(block, /@media \(max-width: 639px\) \{[\s\S]*?\.practice-next-bar \{\s*position: sticky;/)
+  assert.match(block, /\.practice-next-bar, \.practice-check-bar \{ flex-wrap: wrap; \}/)
   assert.match(block, /bottom:\s*max\(12px,\s*env\(safe-area-inset-bottom\)\);/)
-  assert.match(block, /height:\s*56px;/)
+  assert.match(block, /\.practice-next-btn \{[\s\S]*?height:\s*56px;/)
   assert.match(block, /\.practice-explain\s*\{[^}]*padding-bottom:\s*calc\(72px \+ env\(safe-area-inset-bottom, 0px\)\);/)
   assert.match(block, /body:has\(\.practice-session\) \.a11y-fab\s*\{\s*display:\s*none;/)
   // 2026-12-11 審計：情緒支援浮掣已移除，入口改由殼層導覽承載。

@@ -60,8 +60,10 @@ test('the first practice set stays open; a later set asks for Google, not paymen
   const guest = read('components/GuestSessionGate.tsx')
   assert.match(guest, /signInWithGoogle/)
   assert.match(guest, /基本功能免費，冇廣告/)
-  assert.match(guest, /Basic features are free with no ads/)
-  assert.doesNotMatch(guest, /paywall|checkout|stripe|付款|收費|subscription/i)
+  assert.match(guest, /basic features are free with no ads/i)
+  // 「唔會自動收費／never starts a charge」係否定句，唔係收費牆；掃描前先剔走。
+  const guestScan = guest.replace(/唔會自動收費|never starts a charge/g, '')
+  assert.doesNotMatch(guestScan, /paywall|checkout|stripe|付款|收費|subscription/i)
 
   // Quick start and the bedtime reminder must not grow a second sign-in stack.
   for (const f of ['app/practice/PracticeShell.tsx', 'components/NotTonightGate.tsx']) {
@@ -90,9 +92,13 @@ test('the quick start sits in the hero, before the trust chips, with the other-s
   // Since audit loop T09 the grid is a shared QuickStartGrid, also used by the bottom CTA.
   const at = hero.indexOf('<QuickStartGrid labelledBy="quick-start-label"')
   assert.ok(at > 0, 'quick-start links in the hero')
-  assert.match(page, /function QuickStartGrid[\s\S]{0,400}href=\{withAttribution\(quickStartHref\(s\.id\), search\)\}/)
+  assert.match(page, /function QuickStartGrid[\s\S]{0,600}href=\{withAttribution\(quickStartHref\(s\.id\), search\)\}/)
   assert.ok(page.indexOf('<QuickStartGrid labelledBy="quick-start-label"') < page.indexOf('h.trust1'), 'quick start before trust chips')
-  assert.ok(hero.indexOf('hero.ctaStartHref') > at, 'other-subjects link after the quick start')
+  // 其他科目連結而家直接寫 /subjects（睇晒 N 科，N 由科目註冊表計，唔寫死），喺快選格之後。
+  const otherSubjects = hero.indexOf('<Link href="/subjects" className="btn-text')
+  assert.ok(otherSubjects > at, 'other-subjects link after the quick start')
+  assert.match(hero, /睇晒 \$\{activeSubjects\.length\} 科/)
+  assert.match(hero, /All \$\{activeSubjects\.length\} subjects/)
   assert.match(hero, /睇我的進度/)
   // Seasonal support stays on the page, below the first screen.
   const below = page.slice(page.indexOf(hero) + hero.length)

@@ -17,8 +17,12 @@ const SCAN_DIRS = ['app', 'components', 'lib']
 const SCAN_FILES = ['data/heroContent.ts']
 
 // Same ranges as lib/stripEmoji.ts (keep in sync).
+// 收窄一處：U+266D ♭／U+266F ♯ 係樂理內容符號（五線譜升降號，
+// components/PrintWrittenFormat.tsx 嘅原創樂譜），唔係 emoji 裝飾，
+// 同譜號 𝄞／𝄢 一樣屬學科內容，所以 2600–26FF 段跳過呢兩個碼位。
+// 其餘 pictograph 照舊全禁，唔係開豁免名單。
 const EMOJI_RE =
-  /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{200D}\u{20E3}]/u
+  /[\u{1F300}-\u{1FAFF}\u{2600}-\u{266C}\u{266E}\u{2670}-\u{26FF}\u{2700}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{200D}\u{20E3}]/u
 const DINGBAT_RE =
   /[⚠✅❌✓✔✖★☆☀☁⚡✨⭐🔥💡📌📍🌱🎓📚🧠💬🙌👏🎯🚀🔢📐⚗️🧬📝📖🕊🔄✍🔍🧮🔖🧭🫂🫁🎧🎹🌧🧘⏳🔇🌬👥📷📸🌙📘📄⏸▶►◀]/u
 

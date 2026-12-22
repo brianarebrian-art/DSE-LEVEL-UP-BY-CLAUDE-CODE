@@ -67,11 +67,23 @@ test('admin and practice labels refresh and do not manufacture review coverage',
   assert.match(admin, /label="覆蓋率".*value="—"/)
   const practice = read('app/practice/page.tsx')
   // 2026-12-11 審計：/practice 逐科題數清單已刪，公開索引靠 /subjects。
-  assert.match(practice, /去科目總覽揀科開始/)
-  assert.doesNotMatch(practice, /LiveBankCount/)
-  assert.doesNotMatch(practice, /questions across \{subjects\.length\}|涵蓋 \{subjects\.length\}/)
-  assert.doesNotMatch(practice, /getSubjectQuestions/)
+  // 頁頭文案搬入 PracticeCatalogHeader（跟 locale），揀科入口喺嗰度。
+  assert.match(practice, /<PracticeCatalogHeader>/)
+  assert.match(practice, /<PracticePageIntro \/>/)
+  const header = read('app/practice/PracticeCatalogHeader.tsx')
+  assert.match(header, /href="\/subjects"/)
+  assert.match(header, /去科目總覽揀科/)
+  assert.match(header, /Choose a subject/)
+  for (const src of [practice, header]) {
+    assert.doesNotMatch(src, /LiveBankCount|useLiveBankCounts/)
+    assert.doesNotMatch(src, /questions across \{subjects\.length\}|涵蓋 \{subjects\.length\}/)
+    assert.doesNotMatch(src, /getSubjectQuestions/)
+  }
   const count = read('components/LiveBankCount.tsx')
   assert.match(count, /useLiveBankCounts\(\)/)
-  assert.match(count, /value === null \? '—'/)
+  // 未知題數出骨架屏，唔扮 0、唔出假數字；讀屏有中英載入狀態。
+  assert.match(count, /: null/)
+  assert.match(count, /value === null \? \(/)
+  assert.match(count, /role="status" aria-label="題數載入中 · Loading question count"/)
+  assert.doesNotMatch(count, /'—'/)
 })

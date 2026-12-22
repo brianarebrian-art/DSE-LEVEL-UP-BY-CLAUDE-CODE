@@ -89,10 +89,13 @@ test('底欄高度只喺一個地方定義，浮動掣一律靠變數讓位', ()
 
 test('底欄入口指向真實路由，全學生頁固定頂底常駐', () => {
   const src = readFileSync(new URL('../BottomNav.tsx', import.meta.url).pathname, 'utf8')
-  for (const href of ['/subjects', '/dashboard', '/bookmarks', '/account']) {
-    assert.ok(src.includes(`'${href}'`), `底欄冇 ${href}`)
-  }
-  // /bookmarks 本來喺全站導覽入面完全冇入口 —— 呢個係底欄補返嘅實際缺口，唔好又剷走。
+  // 2026-12-16 學生入口收縮（Ho 批准）：底欄固定五格
+  // 練習／筆記／列印卷／我的／陪伴，順序同漢堡主列一致。
+  const tabs = [...src.matchAll(/\{ href: '([^']+)', label:/g)].map((m) => m[1])
+  assert.deepEqual(tabs, ['/subjects', '/notes', '/paper-warrior', '/dashboard', '/relax'])
+  // /bookmarks 唔再佔底欄一格，但唔可以變孤兒頁：入口喺「我的」入面。
+  const dashboard = readFileSync(new URL('../../app/dashboard/DashboardPageClient.tsx', import.meta.url).pathname, 'utf8')
+  assert.ok(dashboard.includes('href="/bookmarks"'), '收藏入口唔見咗 —— 底欄收縮唔等於剷走入口')
   //
   // 2026-09-02：沉浸式名單由 BottomNav 搬咗入 lib/immersiveRoutes.ts，
   // 因為 AppShell（Navbar／Footer）都要用同一張。呢個斷言跟住搬，

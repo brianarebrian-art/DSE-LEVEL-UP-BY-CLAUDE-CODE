@@ -2011,6 +2011,8 @@ html[data-contrast='more'][data-theme='cyber'] {
    小貼士換句時輕輕浮入。全部只郁 transform（貼士另加 opacity，但由 0.4 起，
    入場即刻可見 —— opacity 由 0 入場曾經造成兩次空白事故，唔好重蹈）。
    幅度刻意細（≤6px、≤2deg）：陪伴感，唔係表演；對前庭敏感用戶友善啲。
+   週期 1.2s：影子 opacity 一週三個峰，0.9s 會計出 3.33 閃/秒過 WCAG 2.3.1
+   上限；1.2s 係 2.5 閃/秒，吉祥物、影子、三粒點保持同步。
    prefers-reduced-motion 全停並保留靜止最終狀態；舒適模式（html.no-motion）
    經上面嘅 .mascot 規則整隻收埋吉祥物，通用選擇器亦會停晒其餘動畫。 */
 @keyframes loading-mascot-bob {
@@ -2020,7 +2022,7 @@ html[data-contrast='more'][data-theme='cyber'] {
   75%      { transform: translateY(-5px) rotate(-0.6deg); }
 }
 .loading-mascot-bob {
-  animation: loading-mascot-bob 0.9s ease-in-out infinite;
+  animation: loading-mascot-bob 1.2s ease-in-out infinite;
   transform-origin: 50% 85%;
   will-change: transform;
 }
@@ -2031,14 +2033,14 @@ html[data-contrast='more'][data-theme='cyber'] {
   75%      { transform: scaleX(0.85); opacity: 0.4; }
 }
 .loading-mascot-shadow {
-  animation: loading-mascot-shadow 0.9s ease-in-out infinite;
+  animation: loading-mascot-shadow 1.2s ease-in-out infinite;
 }
 @keyframes loading-dot-bounce {
   0%, 100% { transform: translateY(0); opacity: 0.45; }
   40%      { transform: translateY(-4px); opacity: 1; }
 }
 .loading-dot {
-  animation: loading-dot-bounce 0.9s ease-in-out infinite;
+  animation: loading-dot-bounce 1.2s ease-in-out infinite;
 }
 @keyframes loading-tip-in {
   from { opacity: 0.4; transform: translateY(4px); }
@@ -2412,7 +2414,7 @@ html { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px) + 12px); }
 
 /* ── 底部導航 IG 式動態反饋 ──────────────────────────────────────────
    按下：icon 即刻縮到 0.82（觸感回饋，唔等跳頁）；
-   放手／選中：彈回 1.1 並微微上移，spring 曲線帶少少 overshoot；
+   放手／選中：彈回 1.08 並微微上移，臨界阻尼落定，唔過衝（P1-7-R2）；
    選中格 icon 有藥丸底襯 + 填色，標籤加粗變主色。
    只郁 transform／background，唔郁版面；reduced-motion 全停。 */
 .bottom-tab {
@@ -2425,7 +2427,7 @@ html { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px) + 12px); }
   justify-content: center;
   padding: 3px 14px;
   border-radius: 999px;
-  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+  transition: transform 220ms var(--ease-out),
     background-color 180ms var(--ease-out);
   will-change: transform;
 }
@@ -2442,7 +2444,7 @@ html { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px) + 12px); }
   transition-duration: 90ms;
 }
 .bottom-tab-label {
-  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 220ms var(--ease-out);
 }
 .bottom-tab:active .bottom-tab-label { transform: scale(0.94); }
 @media (prefers-reduced-motion: reduce) {

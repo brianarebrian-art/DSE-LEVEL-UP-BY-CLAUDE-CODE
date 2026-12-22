@@ -37,25 +37,15 @@ export const PAGE_ORDER = [
 /**
  * 刻意唔畀 PageNav 嘅 route，每條都要寫低理由。
  *
- * ⚠️ 全螢幕任務模式（/practice、/relax、/paper-warrior、/answer-sheet…）
- *    【唔喺呢度列】—— 佢哋由 `lib/immersiveRoutes.ts` 嘅 IMMERSIVE_ROUTES
- *    自動推導。抄多一份落嚟，兩張表遲早會分叉，而分叉嗰日冇人會知。
- *
- *    佢哋被排除嘅理由亦唔係「順手」：immersiveRoutes.ts 檔頭寫明全屏係為咗
- *    「唔好將『隨時可以走去第二度』呢個念頭一路擺喺眼前」。喺練習頁底部加
- *    一條前／後頁掣，就係將嗰個念頭原封不動擺返落去。
+ * ⚠️ 2026-12-14 起全站學生頁固定頂欄／底欄，IMMERSIVE_ROUTES 只剩
+ *    /founder（自帶 Shell）。練習／列印／呼吸空間等頁唔再靠 immersive
+ *    自動豁免，要喺下面逐條 EXCLUDED 寫明理由：做題同陪伴頁底部加前／後
+ *    頁掣，會將「隨時可以走去第二度」嘅念頭擺返喺學生眼前。
  */
 export const EXCLUDED: Record<string, string> = {
   // 唔係畀學生嘅
   '/admin': '管理後台，唔應該有學生導航',
   '/admin/quality': '管理品質後台，有權限守衛，不屬學生導航',
-  '/calm-demo': '僅 development 可用的 UI 示範，production／preview 回 404，不屬學生導航',
-  '/dev/answer-cards': '開發工具頁',
-  '/dev/long-session': '開發工具頁',
-  '/dev/loop-disclosure': '披露文案預覽，正式環境回 404，不屬學生導航',
-  '/dev/loop-week58': '第 5–8 星期升級草稿預覽，正式環境回 404，學生練習不經此頁',
-  '/dev/first-pass-grades': '首輪分級預覽，正式環境回 404，不屬學生導航',
-  '/sentry-example-page': '開發時確認 Sentry。production 回 404，不屬於學生導航',
 
   // 流程中途，有自己嘅去向
   '/(auth)/sign-in': '登入流程，中途插入循環會令人半路走咗',
@@ -76,14 +66,9 @@ export const EXCLUDED: Record<string, string> = {
   // Footer 資訊／法務頁：由 Footer 直達，唔屬瀏覽循環
   '/about': 'Footer 資訊頁',
   '/guardians': 'Footer 資訊頁（家長指南）',
-  '/community-safety': 'Footer 資訊頁',
-  '/methodology': 'Footer 資訊頁',
-  '/prediction-method': 'Footer 資訊頁',
   '/privacy': 'Footer 法務頁',
   '/terms': 'Footer 法務頁',
   '/transparency': 'Footer 資訊頁',
-  '/trust': 'Footer 資訊頁',
-  '/credits': 'Footer 資訊頁',
   '/feedback': 'Footer 資訊頁：匿名意見，由頁尾進入，唔屬主瀏覽循環',
 
   // 支線功能頁：由 /subjects 或各自入口入，唔喺主循環
@@ -98,9 +83,7 @@ export const EXCLUDED: Record<string, string> = {
   '/review/trace': '先備回溯練習，由進度頁進入，不加入主循環',
   '/exam-day': '支線功能頁',
   '/logic-log': '支線功能頁',
-  '/predictor': '支線功能頁，由側欄「練習表現」入；個人化內容，同 /dashboard 一樣唔入 sitemap',
   '/reading': '支線功能頁',
-  '/sensei': '支線功能頁',
   '/source-lab': '支線功能頁',
   '/writing': '支線功能頁',
   '/dse-maths': '教學科目入口，由首頁學習導覽進入，使用課題連結而非個人進度循環',
@@ -109,9 +92,19 @@ export const EXCLUDED: Record<string, string> = {
   '/dse-english/writing-format': '固定語言教學稿，使用麵包屑、相關技能及自評入口',
   '/dse-maths/question-types/quadratic-discriminant': '原創題型解析稿，返回數學筆記及相關練習',
   '/dse-physics/motion-equations': '物理教學稿，使用麵包屑、相關筆記及科目練習入口',
-  '/ai/practice-generator': '功能受阻的題庫指南，只有真實題庫 CTA，不進個人進度循環',
-  '/ai/study-plan': '手動規劃指南，未提供 AI 工具，使用相關教學及練習連結',
-  '/ai/past-paper-explainer': '原創拆題指南，未提供上傳或生成工具，使用相关概念連結',
+  // 主流程／陪伴頁（2026-12-22 分類）：唔加前／後頁導航打擾
+  '/practice': '練習主流程，做題中唔加前／後頁導航打擾',
+  '/paper-warrior': '列印練習卷主流程，組卷同付款中途唔加前／後頁導航打擾',
+  '/answer-sheet': '紙筆對答案流程頁，由卷號入，對答案中途唔加前／後頁導航打擾',
+  '/notes-pack': '已合併入 /notes 嘅轉址頁，保留舊連結，本身唔渲染內容',
+  '/notes-pack/my': '已購筆記頁，由結帳成功或筆記頁入，屬交易流程唔入瀏覽循環',
+  '/guardians/report': '家長月度報告（noindex），由家長指南入，唔屬學生瀏覽循環',
+  '/accessibility': 'Footer 資訊頁（無障礙說明），由頁尾直達，唔屬瀏覽循環',
+  '/relax': '呼吸空間陪伴頁，唔喺呢度催人去下一頁',
+  '/relax/breathing': '呼吸練習陪伴子頁，唔加前／後頁導航打擾',
+  '/relax/grounding': '接地練習陪伴子頁，唔加前／後頁導航打擾',
+  '/relax/solo': '獨處充電陪伴子頁，唔加前／後頁導航打擾',
+  '/relax/group': '官方帳戶同熱線深連結落腳頁，站外群組連結已移除，唔屬瀏覽循環',
 }
 
 export type OrderedRoute = (typeof PAGE_ORDER)[number]

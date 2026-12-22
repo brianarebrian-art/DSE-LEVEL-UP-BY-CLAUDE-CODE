@@ -15,7 +15,9 @@ test('Organization lists the logo and only the official accounts the site links'
 })
 
 test('/about emits FAQPage from the same list the page shows', () => {
-  assert.match(read('app/about/page.tsx'), /faqPageSchema\(localiseFaq\(ABOUT_FAQS, false\)/)
+  const about = read('app/about/page.tsx')
+  assert.match(about, /faqPageSchema\(localiseFaq\(ABOUT_FAQS, en\), `\$\{SITE_ORIGIN\}\/about`, en \? 'en' : 'zh-HK'\)/)
+  assert.match(about, /<JsonLd data=\{faqJsonLd\(en\)\} \/>/)
   const c = read('components/FAQSection.tsx')
   assert.match(c, /ABOUT_FAQS\.map\(/)
   assert.doesNotMatch(c, /const FAQS/, 'a second copy of the FAQ text would drift from the structured data')
@@ -24,6 +26,10 @@ test('/about emits FAQPage from the same list the page shows', () => {
   assert.equal(schema.mainEntity.length, ABOUT_FAQS.length)
   assert.equal(schema.mainEntity[0].name, ABOUT_FAQS[0].qZh)
   assert.equal(schema.mainEntity[0].acceptedAnswer.text, ABOUT_FAQS[0].aZh)
+  const schemaEn = faqPageSchema(localiseFaq(ABOUT_FAQS, true), 'https://example.test/about', 'en')
+  assert.equal(schemaEn.mainEntity.length, ABOUT_FAQS.length)
+  assert.equal(schemaEn.mainEntity[0].name, ABOUT_FAQS[0].qEn)
+  assert.equal(schemaEn.mainEntity[0].acceptedAnswer.text, ABOUT_FAQS[0].aEn)
 })
 
 test('cached subject FAQPage uses the same count-free answers as the visible FAQ', () => {

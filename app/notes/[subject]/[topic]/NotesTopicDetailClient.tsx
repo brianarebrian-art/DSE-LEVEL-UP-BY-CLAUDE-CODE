@@ -168,7 +168,10 @@ export default function NotesTopicDetailClient({
   // 八節齊全：缺欄位時用現有內容補位，唔造新內容。
   const objectives = objectivesRaw.length ? objectivesRaw : checklistRaw.length ? checklistRaw : mustKnow
   const checklist = checklistRaw.length ? checklistRaw : objectivesRaw.length ? objectivesRaw : mustKnow
-  const sections = (cEn ? note.sectionsEn : note.sectionsZh) ?? note.sectionsZh ?? note.sectionsEn ?? []
+  const sections = useMemo(
+    () => (cEn ? note.sectionsEn : note.sectionsZh) ?? note.sectionsZh ?? note.sectionsEn ?? [],
+    [cEn, note],
+  )
   const quickRefRaw = (cEn ? note.quickRefEn : note.quickRefZh) ?? note.quickRefZh ?? note.quickRefEn ?? []
   const quickRef = quickRefRaw.length
     ? quickRefRaw

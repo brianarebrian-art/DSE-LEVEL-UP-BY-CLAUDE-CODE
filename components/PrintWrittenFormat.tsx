@@ -253,7 +253,7 @@ export function StimulusSvg({ material }: { material: StimulusMaterial }) {
       <line x1={60} y1={zeroY} x2={620} y2={zeroY} stroke="currentColor" strokeWidth={1.5} />
       {chart.unit ? (
         <text x={60} y={28} fontSize={14} fill="currentColor">
-          {chart.seriesLabel ? `${chart.seriesLabel}（${chart.unit}）` : chart.unit}
+          {chart.seriesLabel ? `${chart.seriesLabel} (${chart.unit})` : chart.unit}
         </text>
       ) : null}
       {chart.type === 'line' ? (
@@ -315,11 +315,15 @@ export function StaffSvg({ spec, en }: { spec: StaffNotationSpec; en?: boolean }
   const totalWeight = spec.notes.reduce((sum, note) => sum + DURATION_WEIGHT[note.duration], 0)
   const startX = 110
   const usableW = 500
-  let cursor = 0
-  const placed = spec.notes.map((note) => {
-    const weight = DURATION_WEIGHT[note.duration]
+  const weights = spec.notes.map((note) => DURATION_WEIGHT[note.duration])
+  const prefixWeights = weights.reduce<number[]>(
+    (acc, weight) => [...acc, (acc[acc.length - 1] ?? 0) + weight],
+    [],
+  )
+  const placed = spec.notes.map((note, i) => {
+    const weight = weights[i]
+    const cursor = i === 0 ? 0 : prefixWeights[i - 1]
     const x = startX + ((cursor + weight / 2) / totalWeight) * usableW
-    cursor += weight
     const step = pitchStep(note.pitch)
     const y = bottomY - (step - bottomStep) * (lineGap / 2)
     return { note, x, y, step }

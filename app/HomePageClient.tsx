@@ -142,7 +142,7 @@ export default function HomePage() {
       href: '/relax',
       img: '/illustrations/sound-lofi.svg',
       title: en ? 'Breathing space' : '呼吸空間',
-      body: en ? 'Breathing, sounds, grounding and the time capsule. Resting is part of learning, not falling behind.' : '呼吸、聲音、落地練習同時間囊。休息係學習嘅一部分，唔係落後。',
+      body: en ? 'Breathing, sounds, grounding and the time capsule. Resting is part of learning.' : '呼吸、聲音、落地練習同時間囊。休息係學習嘅一部分。',
     },
   ]
 
@@ -163,7 +163,7 @@ export default function HomePage() {
                 {en ? (<><span className="hero-line cjk-keep block">Master the logic,</span><span className="hero-line hero-line-2 cjk-keep block">not memorised answers.</span></>) : (<><span className="hero-line cjk-keep block">掌握邏輯，</span><span className="hero-line hero-line-2 cjk-keep block">唔係背答案。</span></>)}
               </h1>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden width={714} height={581} className="mascot mb-3 w-14 shrink-0 min-[400px]:w-16 sm:w-20 md:hidden" />
+              <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden width={714} height={581} className="mascot mb-3 w-14 shrink-0 sm:w-20 md:hidden" />
             </div>
             <div aria-hidden className="hero-line hero-line-3 mb-5 h-[3px] w-14 bg-[var(--color-terracotta)]" />
             <p className="hero-line hero-line-3 reading-pretty mb-3 max-w-xl text-base leading-relaxed text-ink-muted">
@@ -208,7 +208,7 @@ export default function HomePage() {
               <Link href={withAttribution('/subjects', search)} onClick={() => trackAggregateEvent('practice_start_click', { placement: 'home_hero' })} className="btn-primary mb-3 flex min-h-14 w-full text-lg font-bold">{en ? 'Start practising' : '開始練習'}</Link>
               <QuickStartGrid labelledBy="quick-start-label" en={en} search={search} />
               <div className="mt-4 flex flex-wrap items-center justify-start gap-2">
-                <Link href="/subjects" className="btn-text text-sm font-semibold">{en ? 'All 25 subjects' : '睇晒 25 科'}</Link>
+                <Link href="/subjects" className="btn-text text-sm font-semibold">{en ? `All ${activeSubjects.length} subjects` : `睇晒 ${activeSubjects.length} 科`}</Link>
                 <Link
                   href="/dashboard"
                   prefetch={false}

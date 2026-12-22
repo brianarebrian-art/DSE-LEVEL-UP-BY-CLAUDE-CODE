@@ -14,31 +14,36 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
 const panel = read('components/A11yPanel.tsx')
+// D14（2026-12-16）：掣拆去輕模組 A11yButton.tsx，面板只 re-export，
+// Navbar 唔再拖成個面板入初始 JS。行為斷言跟去新檔，唔放寬。
+const buttonFile = read('components/A11yButton.tsx')
 const css = read('app/globals.css')
 
 function buttonSource(): string {
-  const at = panel.indexOf('export function A11yButton(')
-  assert.ok(at > 0, 'A11yButton is exported from A11yPanel')
-  return panel.slice(at, panel.indexOf('\n}\n', at))
+  const at = buttonFile.indexOf('export function A11yButton(')
+  assert.ok(at > 0, 'A11yButton is exported from A11yButton.tsx')
+  return buttonFile.slice(at, buttonFile.indexOf('\n}\n', at))
 }
 
 test('the header button opens the same panel, is a labelled pill at all widths', () => {
   const btn = buttonSource()
   assert.match(btn, /data-a11y-trigger/)
   assert.match(btn, /window\.dispatchEvent\(new Event\(OPEN_A11Y_EVENT\)\)/)
-  assert.match(panel, /export const OPEN_A11Y_EVENT = 'dse-open-a11y'/)
+  assert.match(buttonFile, /export const OPEN_A11Y_EVENT = 'dse-open-a11y'/)
+  assert.match(panel, /export \{ A11yButton, OPEN_A11Y_EVENT \} from '@\/components\/A11yButton'/)
   assert.match(btn, /aria-haspopup="dialog"/)
   assert.match(btn, /aria-label=\{en \? 'Open reading settings' : '開啟閱讀設定'\}/)
   assert.match(btn, /\{en \? 'Reading settings' : '閱讀設定'\}/, 'visible label')
   const cls = btn.match(/className=\{`([^`]+)`\}/)![1]
-  for (const c of ['inline-flex', 'min-h-11', 'whitespace-nowrap']) assert.ok(cls.split(/\s+/).includes(c), c)
+  // btn-secondary 提供 pill 外觀；!min-h-[44px] 係 px 保底觸控高（≥44）。
+  for (const c of ['btn-secondary', '!min-h-[44px]', 'shrink-0', 'whitespace-nowrap']) assert.ok(cls.split(/\s+/).includes(c), c)
   assert.ok(!cls.split(/\s+/).includes('md:hidden'), 'not phone-only')
   // The footer link still opens the panel with the same event name.
   assert.match(read('components/Footer.tsx'), /new Event\('dse-open-a11y'\)/)
 })
 
 test('the floating button hides at all widths only when the page has a header button', () => {
-  assert.match(panel, /className="a11y-fab no-print fixed floating-bottom floating-left/)
+  assert.match(panel, /className="a11y-fab btn-secondary no-print fixed floating-bottom floating-left z-50 !min-h-\[44px\] shrink-0 whitespace-nowrap/)
   // Unconditional (all widths): header pill is always present where rendered.
   assert.match(css, /^body:has\(\[data-a11y-trigger\]\) \.a11y-fab \{ display: none; \}$/m)
   // Phone pages with a header button, plus practice immersives (sticky A11y always on).

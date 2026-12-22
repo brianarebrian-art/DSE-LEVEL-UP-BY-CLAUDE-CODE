@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, BookmarkX, FolderPen, Check, X } from 'lucide-react'
-import Illustration from '@/src/components/ui/Illustration'
 import Icon from '@/src/components/ui/Icon'
 import MathText from '@/components/MathText'
 import { ListRowsSkeleton } from '@/components/Skeleton'

@@ -23,7 +23,7 @@ test('the next bar is sticky inside the content column and only after an answer'
   assert.match(block, /background:\s*var\(--color-accent-strong\);/)
   assert.match(block, /color:\s*var\(--color-on-accent\);/)
   assert.match(session, /answerState \? ' practice-session-revealed'/)
-  assert.match(session, /\{answerState !== null && \(\s*<div className="practice-next-bar">/)
+  assert.match(session, /\{answerState !== null && \(\s*<div className="practice-next-bar question-cta-row">/)
 })
 
 test('the explanation card keeps 72px under the text and uses a clay tint', () => {
@@ -39,8 +39,10 @@ test('practice keeps a11y in the sticky header; the FAB stays off the next butto
   assert.match(session, /practice-sticky-head/)
   assert.match(session, /<A11yButton className="!inline-flex" \/>/)
   assert.ok(Number(block.match(/\.practice-next-bar\s*\{[^}]*z-index:\s*(\d+)/)?.[1]) < 50)
-  // 下一題列仍為情緒支援掣留右墊，唔同左下 FAB 搶位。
-  assert.match(block, /\.practice-next-bar\s*\{[^}]*padding-right:\s*56px;/)
+  // 情緒支援浮掣已移除、練習頁 FAB 由上面規則收起，下一題列唔再留右墊，
+  // 掣可以用盡內容欄闊度。右墊返嚟即係有浮掣返嚟遮掣，要重新審。
+  assert.match(block, /\.practice-next-bar\s*\{[^}]*padding-right:\s*0;/)
+  assert.doesNotMatch(block, /\.practice-next-bar\s*\{[^}]*padding-right:\s*(56|88)px;/)
 })
 
 test('revealed copy does not scold', () => {
@@ -51,13 +53,16 @@ test('revealed copy does not scold', () => {
 })
 
 test('checking is a separate step: the bar stays disabled until an option is picked', () => {
-  assert.match(session, /className="practice-check-bar"/)
+  assert.match(session, /className="practice-check-bar question-cta-row"/)
   assert.match(session, /disabled=\{pendingZh === null \|\| checking\}/)
   assert.match(session, /tr\('檢查', 'Check'\)/)
   assert.match(session, /setPendingZh\(opt\.zh\)/)
   assert.doesNotMatch(session, /上一題/)
   assert.match(read('components/PracticeSyncInvite.tsx'), /想喺第二部裝置繼續？可用 Google 同步呢份進度（可選）。唔同步都得，而家呢 10 題唔會中斷。/)
-  assert.match(session, /你選擇了「\$\{answerState\.selectedZh\}」/)
+  // 揭曉句拆開排版：前綴 tr + MathText 顯示所揀選項（跟介面語言）+ 正確答案。
+  assert.match(session, /tr\('你選擇了「', 'You chose “'\)/)
+  assert.match(session, /answerState\.selectedZh/)
+  assert.match(session, /正確答案是「|正確答案已喺上面標示/)
 })
 
 test('Wave 2 sticky bar keeps retry beside next after reveal', () => {

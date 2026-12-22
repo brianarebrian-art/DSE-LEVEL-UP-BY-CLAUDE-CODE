@@ -9,6 +9,7 @@ import {
   OFFICIAL_SOURCE_ZH, OFFICIAL_SOURCE_EN, daysUntil,
 } from '@/lib/examDay/timetable2027'
 import { markSyncExtraChanged, CLOUD_EXTRA_EVENT } from '@/lib/syncMark'
+import ExternalLinkGate from '@/components/ExternalLinkGate'
 
 // 考試日管家升級（2026-12-16）：官方時間表、自選科目、清單、備忘、
 // 家長版、放榜清單。2026-12-20 起登入＋同意後同步（含備忘文字）。科目由用戶自己揀，
@@ -180,9 +181,13 @@ export default function ExamPlanner({ en }: { en: boolean }) {
         <p className="text-xs text-ink-muted mt-3 leading-relaxed">
           {tr('核心科目 4 月 8 至 10 日同 12 至 13 日。日子係俾你安排生活，唔係催你。資料嚟自考評局，2026 年 12 月 16 日核實。',
               'Core subjects run 8-10 and 12-13 April. These dates help you plan your days; they are not here to rush you. Source: HKEAA, checked 16 Dec 2026.')}{' '}
-          <a href={en ? OFFICIAL_SOURCE_EN : OFFICIAL_SOURCE_ZH} target="_blank" rel="noreferrer" className="underline text-accent">
+          <ExternalLinkGate
+            href={en ? OFFICIAL_SOURCE_EN : OFFICIAL_SOURCE_ZH}
+            platform={tr('香港考試及評核局', 'HKEAA')}
+            className="underline text-accent"
+          >
             {tr('考評局重要日期', 'HKEAA important dates')}
-          </a>
+          </ExternalLinkGate>
         </p>
       </div>
 

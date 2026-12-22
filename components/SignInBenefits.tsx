@@ -1,5 +1,7 @@
 'use client'
 
+import { Check } from 'lucide-react'
+
 // 全站統一登入講法（2026-12-12 首日體驗修復）：三點好處 + 保存範圍，
 // 只講實際邏輯做得到嘅嘢。
 // 實際機制：
@@ -26,7 +28,7 @@ export function SignInBenefits({ en, className = '' }: { en: boolean; className?
     <ul className={`space-y-1.5 text-left text-sm leading-relaxed text-ink-muted ${className}`}>
       {items.map((item) => (
         <li key={item} className="flex gap-2">
-          <span aria-hidden className="mt-0.5 shrink-0 text-accent">✓</span>
+          <Check aria-hidden size={16} className="mt-0.5 shrink-0 text-accent" />
           <span>{item}</span>
         </li>
       ))}

@@ -127,7 +127,22 @@ test('自家網域唔准寫死喺 lib/site.ts 以外（掃全部出貨源碼）'
     for (const file of sourceFiles(join(root, dir))) {
       const rel = relative(root, file)
       if (rel === 'lib/site.ts' || rel in OWN_DOMAIN_EXEMPT) continue
-      const hits = stripComments(readFileSync(file, 'utf8')).match(OWN_DOMAIN)
+      let code = stripComments(readFileSync(file, 'utf8'))
+      // 假陽性收窄（2026-12-22），只剝走呢兩種非連結用法，唔豁免成個檔：
+      // 1. .ics UID 嘅 @dselevelup.com 係日曆事件識別字，唔係學生撳嘅連結；
+      //    改佢會令已匯入日曆嘅事件重複。
+      // 2. attribution 嘅 host 比較同 SITE_LINK 常數：前者係認自己來源，
+      //    後者值釘死正式根域名（下面逐字核對），唔加路徑唔加參數。
+      if (rel === 'app/exam-day/ExamPlanner.tsx') {
+        code = code.replace(/`UID:\$\{[^}]+\}-\$\{[^}]+\}@dselevelup\.com`/g, '`UID:stripped`')
+      }
+      if (rel === 'lib/attribution.ts') {
+        assert.match(code, /export const SITE_LINK = 'https:\/\/www\.dselevelup\.com'/, 'SITE_LINK 必須係正式根域名，唔加路徑參數')
+        code = code
+          .replace(/export const SITE_LINK = 'https:\/\/www\.dselevelup\.com'/, '')
+          .replace(/host === 'dselevelup\.com' \|\| host === 'www\.dselevelup\.com'/, 'host === ownHost')
+      }
+      const hits = code.match(OWN_DOMAIN)
       if (hits) offenders.push(`${rel} → ${[...new Set(hits)].join('、')}`)
     }
   }

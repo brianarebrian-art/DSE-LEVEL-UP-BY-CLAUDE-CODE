@@ -59,7 +59,11 @@ export default function PushSettings({ en, dates, onSlots }: {
     night: slots.night, morning: slots.morning, lang: en ? 'en' : 'zh',
   })
 
-  const nextReminder = useMemo(() => {
+  // 「下一次提醒」要用而家時間計：伺服器同瀏覽器嘅 Date.now() 唔同，
+  // 喺 render／useMemo 計會 hydration 對唔上。先出 null（兩邊一致），
+  // mount 後先喺 useEffect 計。
+  const [nextReminder, setNextReminder] = useState<string | null>(null)
+  useEffect(() => {
     const now = Date.now()
     const cands: { at: number; label: string }[] = []
     for (const d of dates) {
@@ -72,12 +76,12 @@ export default function PushSettings({ en, dates, onSlots }: {
       }
     }
     const next = cands.filter((c) => c.at > now).sort((a, b) => a.at - b.at)[0]
-    if (!next) return null
+    if (!next) { setNextReminder(null); return }
     const when = new Date(next.at).toLocaleString(en ? 'en-HK' : 'zh-HK', {
       timeZone: 'Asia/Hong_Kong', month: 'numeric', day: 'numeric',
       hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
     })
-    return `${when} · ${next.label}`
+    setNextReminder(`${when} · ${next.label}`)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dates, slots, en])
 

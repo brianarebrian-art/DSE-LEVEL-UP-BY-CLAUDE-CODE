@@ -117,7 +117,7 @@ test('頁面聲稱「除已披露嘅 Vercel／Sentry 外冇其他分析／追蹤
   // @vercel/speed-insights is allowed only when disclosed (see layout + privacy copy).
   // Other analytics / ad / product-analytics SDKs remain forbidden.
   const TRACKERS =
-    /\bgtag\b|google-analytics|googletagmanager|posthog|mixpanel|hotjar|\bfbq\b|plausible|umami|@vercel\/analytics/i
+    /\bgtag\b|google-analytics|googletagmanager|posthog|mixpanel|hotjar|\bfbq\b|\bplausible\b|\bumami\b|@vercel\/analytics/i
   const hits = sources.filter(
     (f) => !PRIVACY_OWN_FILES.has(f) && TRACKERS.test(stripComments(fs.readFileSync(f, 'utf8'))),
   )
@@ -186,7 +186,8 @@ test('/privacy 必須由頁尾去到，並且喺 sitemap', () => {
 
 test('頁面有獨立 metadata（唔用泛用 title）', () => {
   const shell = fs.readFileSync(SHELL, 'utf8')
-  assert.match(shell, /export const metadata/, '欠獨立 metadata')
-  assert.match(shell, /title:\s*'私隱政策/, 'title 必須具體')
-  assert.match(shell, /description:/, '欠 description —— 家長／學校係由搜尋結果撳入嚟')
+  // 中英雙版 metadata：generateMetadata 按伺服器語言出 title／description。
+  assert.match(shell, /export async function generateMetadata/, '欠獨立 metadata')
+  assert.match(shell, /title: en \? 'Privacy policy[^']*\| DSE Level Up' : '私隱政策[^']*\| DSE Level Up'/, 'title 必須具體而且雙版')
+  assert.match(shell, /description: en \?/, '欠 description —— 家長／學校係由搜尋結果撳入嚟')
 })

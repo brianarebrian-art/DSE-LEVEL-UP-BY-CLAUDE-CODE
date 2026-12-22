@@ -64,11 +64,14 @@ describe('topic notes structured data', () => {
       const imported = await import('./app/notes/[subject]/[topic]/page.tsx');
       const route = imported.default?.default ? imported.default : imported;
       const page = route.default;
-      function findH1(node) {
+      // 可見 h1 喺 client 組件 NotesTopicDetailClient 入面（有 hooks，唔可以
+      // 直接 call）。改為喺 element tree 搵帶 note props 嘅組件節點：headline
+      // 必須由同一份 note 標題砌出嚟，同可見 h1 同源，唔可以另抄一份。
+      function findNote(node) {
         if (!node || typeof node !== 'object') return null;
-        if (node.type === 'h1') return node.props.children;
+        if (node.props?.note?.titleZh && node.props?.note?.titleEn) return node.props.note;
         for (const child of [node.props?.children].flat()) {
-          const found = findH1(child);
+          const found = findNote(child);
           if (found) return found;
         }
         return null;
@@ -82,10 +85,15 @@ describe('topic notes structured data', () => {
         const graph = element.props.children[0].props.data['@graph'];
         const article = graph.find((item) => item['@type'] === 'TechArticle');
         assert.ok(article, params.subject + '/' + params.topic + ': TechArticle required');
-        assert.equal(article.headline, findH1(element));
+        const note = findNote(element);
+        assert.ok(note, params.subject + '/' + params.topic + ': note props required');
+        assert.equal(article.headline, note.titleZh + '自學筆記 · ' + note.titleEn + ' revision notes');
         assert.equal(article.url, 'https://www.dselevelup.com/notes/' + params.subject + '/' + params.topic);
       }
     `], { env: { ...process.env, NODE_ENV: 'test' }, encoding: 'utf8' })
     assert.equal(result.status, 0, result.stderr)
+    const client = readFileSync('app/notes/[subject]/[topic]/NotesTopicDetailClient.tsx', 'utf8')
+    assert.match(client, /<h1[^>]*>\s*\{title\}/)
+    assert.match(client, /sr-only">\{tr\('自學筆記', ' revision notes'\)\}/)
   })
 })

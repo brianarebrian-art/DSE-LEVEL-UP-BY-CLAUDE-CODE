@@ -38,17 +38,23 @@ test('the trust copy states curriculum and review status, and says first pass', 
   assert.doesNotMatch(home, /CONTENT_STATS|WITHDRAWN_FOR_FAULT/)
   assert.doesNotMatch(home, /其餘係純背誦題，已經換走|the rest were pure recall and have been replaced/)
   // Link 可跨行；prefetch={false} 可夾喺 href 同 className 之間。
+  // 現用 btn-text：globals 定 min-height 44px（粗指標 48px），逐字核對。
   assert.match(
     home,
-    /<Link[\s\S]*?href="\/transparency"[\s\S]*?className="inline-flex min-h-11 /,
-    '44px target',
+    /<Link[\s\S]*?href="\/transparency"[\s\S]*?className="btn-text /,
+    'btn-text target',
   )
+  const globals = readFileSync('app/globals.css', 'utf8')
+  const btnText = globals.match(/\.btn-text \{[^}]*min-height: (\d+)px/)
+  assert.ok(btnText && Number(btnText[1]) >= 44, '.btn-text min-height 至少 44px')
 })
 
 test('nothing presents the questions as past papers', () => {
   const visible = strip(dict) + strip(home)
   assert.doesNotMatch(visible, /改寫版歷屆試題|Rewritten past-paper|拆穿歷屆試題|logic of past papers/)
-  assert.doesNotMatch(layout.match(/keywords: \[[^\]]*\]/)![0], /歷屆試題/)
+  const keywords = layout.match(/keywords: en\s*\? (\[[^\]]*\])\s*: (\[[^\]]*\])/)
+  assert.ok(keywords, 'layout keywords 必須係中英雙版陣列')
+  assert.doesNotMatch(keywords[1] + keywords[2], /歷屆試題|past[- ]papers?/i)
   assert.match(dict, /tagline1: '原創 DSE 練習題。選擇題練判斷，唔等於成卷掌握。',/)
 })
 
@@ -104,7 +110,7 @@ test('/about Chinese copy drops the nobility, fast-food and "zero noise" lines',
 test('the FAQ no longer calls accuracy a red line', () => {
   const faq = strip(readFileSync('lib/faq.ts', 'utf8')) // the FAQ text moved here (reply 61a)
   assert.doesNotMatch(faq, /生死線|red line/)
-  assert.match(faq, /我哋會對照課綱核實，屬實即修正。'/)
+  assert.match(faq, /我哋會對照課綱核實，屬實即修正。/)
 })
 
 // 2026-10-04 (founders' reply 15a): withdrawals now have more than one reason, so the home line

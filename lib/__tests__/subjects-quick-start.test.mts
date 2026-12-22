@@ -25,22 +25,28 @@ test('live cards use published inventory to select MC or written practice and ca
 })
 
 test('the subject page is still one tap away, through the subject name', () => {
-  assert.match(card, /<Link\s+href=\{`\/subjects\/\$\{s\.id\}`\}\s+className="after:absolute after:inset-0/)
+  // 科目名連結拉伸成全卡（after:inset-0），本身 44px 高。
+  assert.match(card, /<Link\s+href=\{`\/subjects\/\$\{s\.id\}`\}\s+className="inline-flex min-h-11 items-center after:absolute after:inset-0/)
   // The start link sits above the stretched link, or taps on it would open the subject page.
-  assert.match(card, /livePracticePath\(s\.id, null, counts\)[\s\S]{0,300}className="relative z-10/)
+  assert.match(card, /href=\{withAttribution\(startHref, search\)\}[\s\S]{0,400}className="btn-secondary relative z-10/)
 })
 
 test('links are not nested and the card no longer says 開始練習 while opening the subject page', () => {
-  // The card's root is a <div>, and it contains exactly two links.
-  assert.match(card, /return \(\s*<div className=\{`group relative flex flex-col/)
-  assert.equal(card.match(/<Link\b/g)?.length, 2)
+  // The card's root is a <div> (左圖右文 flex-row), with three sibling links:
+  // subject name (stretched), start, and topics & papers. None nested.
+  assert.match(card, /return \(\s*<div className=\{`group relative flex flex-row/)
+  assert.equal(card.match(/<Link\b/g)?.length, 3)
   assert.doesNotMatch(card, /tl\.startPractice/)
 })
 
 test('the start link is a 48px target with a name that includes its visible text', () => {
-  const start = card.indexOf('href={counts === null')
+  const start = card.indexOf('href={withAttribution(startHref, search)}')
+  assert.ok(start > 0, 'start link in card')
   const link = card.slice(start, card.indexOf('</Link>', start))
-  assert.match(link, /min-h-12/)
+  // btn-secondary 喺 globals 定義 min-height 48px（桌面 44px）。
+  assert.match(link, /btn-secondary relative z-10/)
+  const css = readFileSync(join(ROOT, 'app/globals.css'), 'utf8')
+  assert.match(css, /\.btn-secondary \{\s*min-height: 48px;/)
   assert.match(link, /aria-label=\{en \? `\$\{s\.nameEn\}: \$\{startLabel\}` : `\$\{s\.name\}：\$\{startLabel\}`\}/)
   assert.match(link, /\{startLabel\}/)
 })

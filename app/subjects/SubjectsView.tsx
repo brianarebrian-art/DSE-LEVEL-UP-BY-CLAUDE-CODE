@@ -141,8 +141,6 @@ export default function SubjectsView() {
   const SubjectCard = ({ s, index }: { s: SubjectMeta; index: number }) => {
     // All availability, count labels and session sizes follow the shared live snapshot.
     const inventory = subjectInventory(counts, s.id)
-    const mc = inventory?.mc ?? null
-    const written = inventory?.written ?? null
     const size = inventory === null ? null : Math.min(SESSION_SIZE, inventory.mc)
     // 開始掣嘅文字同去向用同一個 inventory（subjectInventory(counts)，
     // 即 live counts 嘅 mc／written 欄，同卡上題數同一資料源），唔寫死

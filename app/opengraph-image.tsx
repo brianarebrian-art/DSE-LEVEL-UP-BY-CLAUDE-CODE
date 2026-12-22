@@ -30,7 +30,6 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={owl} width={150} height={150} style={{ borderRadius: 28 }} alt="" />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ display: 'flex', fontSize: 76, fontWeight: 700, color: '#0e4f4a' }}>

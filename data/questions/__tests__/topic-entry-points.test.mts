@@ -107,7 +107,7 @@ test('科目頁嘅課題過濾要同時睇 mcCount 同 writtenCount', () => {
   // 完全改返只睇 MC，本測試都會照綠。實測過：鬆散版捉唔到，故收窄至下面兩條。
   const src = readFileSync('app/subjects/[subject]/SubjectDetailView.tsx', 'utf8')
 
-  const chipFilter = src.match(/\{topics\.filter\(([^\n]*)\)\.map\(\(topic\)/)
+  const chipFilter = src.match(/topics\.filter\(\(t\) => ([^\n]*)\)\)\.map\(\(topic\)/)
   assert.ok(chipFilter, '搵唔到課題 chip 嗰句 `topics.filter(...).map((topic)` —— 結構改咗就要一齊更新本測試')
   assert.match(
     chipFilter[1], /writtenCount/,
@@ -115,7 +115,7 @@ test('科目頁嘅課題過濾要同時睇 mcCount 同 writtenCount', () => {
     + `\n  實際過濾條件：${chipFilter[1]}`,
   )
 
-  const chipHref = src.match(/href=\{`\/practice\?subject=\$\{meta\.id\}&topic=([^\n]*)`\}/)
+  const chipHref = src.match(/href=\{comingSoon \? `\/subjects\/\$\{meta\.id\}` : `\/practice\?subject=\$\{meta\.id\}&topic=([^\n]*)`\}/)
   assert.ok(chipHref, '搵唔到課題 chip 嘅 href —— 結構改咗就要一齊更新本測試')
   assert.match(
     chipHref[1], /mode=long/,

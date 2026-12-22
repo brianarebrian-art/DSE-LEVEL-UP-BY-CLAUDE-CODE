@@ -94,7 +94,16 @@ test('no API route reads a request body without the ceiling', () => {
   for (const f of routes('app/api')) {
     const src = readFileSync(f, 'utf8')
     assert.doesNotMatch(src, /\b(req|request)\.(json|text|arrayBuffer|formData)\(\)/, f)
-    if (/readJsonLimited\(/.test(src)) assert.match(src, /BODY_LIMIT\.(progress|small)/, f)
+    if (/readJsonLimited\(/.test(src)) {
+      if (/BODY_LIMIT\.(progress|small)/.test(src)) continue
+      // 例外：support-ticket 要收截圖，本地 BODY_MAX 上限。必須係寫死數字式、
+      // 真係傳入 readJsonLimited，而且唔大過 2 MiB，唔准用變數偷偷放大。
+      const def = src.match(/const BODY_MAX = ([0-9_]+(?: \* [0-9_]+)*)/)
+      assert.ok(def, `${f}: readJsonLimited 必須用 BODY_LIMIT 或寫死 BODY_MAX`)
+      const bytes = def[1].split(' * ').reduce((n, x) => n * Number(x.replaceAll('_', '')), 1)
+      assert.ok(bytes > 0 && bytes <= 2 * 1024 * 1024, `${f}: BODY_MAX=${bytes} 超出 2 MiB 上限`)
+      assert.match(src, /readJsonLimited\([^)]*, BODY_MAX\)/, f)
+    }
   }
 })
 

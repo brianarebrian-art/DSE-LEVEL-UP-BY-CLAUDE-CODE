@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { ClipboardCheck, Lightbulb, ArrowRight, Check, RotateCcw, Save, Bookmark, BookmarkCheck } from 'lucide-react'
+import { ClipboardCheck, Lightbulb, ArrowRight, Check, RotateCcw, Save, Bookmark, BookmarkCheck, Square, SquareCheck } from 'lucide-react'
 import SubjectMark from '@/components/marks/SubjectMark'
 import CauseMark from '@/components/marks/CauseMark'
 import { useLocale } from '@/lib/i18n'
@@ -695,7 +695,7 @@ export default function AnswerSheetClient() {
                                         <button type="button" aria-pressed={on}
                                           onClick={() => setWrittenChecks((prev) => ({ ...prev, [q.id]: on ? ticked.filter((k) => k !== key) : [...ticked, key] }))}
                                           className={`flex min-h-11 w-full items-start gap-2 rounded-lg border p-2 text-left text-xs leading-relaxed transition-colors ${on ? 'border-brand bg-brand-soft/40 text-ink' : 'border-line bg-surface-raised text-ink-muted'}`}>
-                                          <span aria-hidden className="mt-0.5">{on ? '☑' : '☐'}</span>
+                                          <span aria-hidden className="mt-0.5 shrink-0">{on ? <SquareCheck size={15} /> : <Square size={15} />}</span>
                                           <span><MathText>{point}</MathText></span>
                                         </button>
                                       </li>
@@ -885,6 +885,7 @@ export default function AnswerSheetClient() {
               <div className="mt-4 rounded-xl border border-accent/30 bg-accent/[0.07] p-3" role="status">
                 {/* 吉祥物只喺存檔後嘅結果時刻出現（同 /result 一樣），對答案期間唔擺，
                     守 lib/mascot 規則②精神；用 img 資產唔用 <Mascot> 貼紙系統。 */}
+                {/* eslint-disable-next-line @next/next/no-img-element -- static local mascot SVG, fixed size, no optimization needed */}
                 <img src="/illustrations/mascot-celebrate.svg" alt="" aria-hidden width={640} height={515} className="mascot mx-auto mb-2 w-36 sm:w-44" />
  <p className="text-sm font-medium text-accent-strong">
                   {tr(

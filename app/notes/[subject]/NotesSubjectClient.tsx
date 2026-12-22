@@ -4,7 +4,7 @@ import { Suspense, useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { ArrowLeft, ArrowRight, Bookmark, Lightbulb, Target, BookOpen, Printer, Download } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bookmark, Lightbulb, Target, BookOpen, Printer, Download, Check, Star, AlertTriangle } from 'lucide-react'
 import SubjectMark from '@/components/marks/SubjectMark'
 import { NotesArticleSkeleton } from '@/components/Skeleton'
 import CauseMark from '@/components/marks/CauseMark'
@@ -321,7 +321,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
                   <ul className={`mt-2 space-y-1.5 text-ink-soft ${bodyText}`}>
                     {(en ? study.objectivesEn! : study.objectivesZh!).map((line) => (
                       <li key={line} className="flex gap-2">
-                        <span aria-hidden="true" className="mt-0.5 shrink-0 font-semibold text-brand">✓</span>
+                        <Check aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-brand" />
                         <span><MathText>{line}</MathText></span>
                       </li>
                     ))}
@@ -369,7 +369,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
                 <ul className={`mt-2 space-y-2 text-ink-soft ${bodyText}`}>
                   {(en ? study.mustKnowEn : study.mustKnowZh).map((line) => (
                     <li key={line} className="flex gap-2">
-                      <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-brand">★</span>
+                      <Star aria-hidden="true" size={15} className="mt-0.5 shrink-0 text-brand" fill="currentColor" />
                       <span><MathText>{line}</MathText></span>
                     </li>
                   ))}
@@ -434,7 +434,7 @@ function Inner({ subjectId, initialTopic }: { subjectId: string; initialTopic?: 
               {/* 常見陷阱警告框 */}
               <div className="notes-keep mt-7 rounded-xl border-l-4 border-gold bg-gold/10 p-4">
                 <h3 id="note-trap" className="scroll-mt-20 font-serif text-xl font-semibold text-ink">
-                  <span className="mr-2 text-gold-strong">⚠</span>{tr('常見陷阱', 'Common trap')}
+                  <AlertTriangle aria-hidden="true" size={18} className="mr-2 inline-block align-[-3px] text-gold-strong" />{tr('常見陷阱', 'Common trap')}
                 </h3>
                 <p className={`mt-2 text-ink-soft ${bodyText}`}>
                   <MathText>{en ? study.commonTrapEn : study.commonTrapZh}</MathText>

@@ -192,3 +192,41 @@ export function cantoneseSceneSeoDescriptionEn(titleEn: string): string {
     EN_MAX,
   )
 }
+
+const EN_FILLERS = [
+  ' For revision only.',
+  ' Use with textbooks.',
+  ' Start by topic.',
+  ' Free to start.',
+  ' No sign-up needed.',
+  ' Check the steps.',
+  ' At your own pace.',
+  ' Save mistakes to retry.',
+]
+
+/** One subject practice page, English. Claims match subjectPracticeDescription. */
+export function subjectPracticeDescriptionEn(nameEn: string): string {
+  return completeDescription(
+    `HKDSE ${nameEn} practice by topic: original rewritten questions with explanations. Core features free, no ads; not HKEAA papers.`,
+    EN_FILLERS,
+    EN_MIN,
+    EN_MAX,
+  )
+}
+
+/** One subject page whose practice is not open yet, English. */
+export function subjectComingSoonDescriptionEn(nameEn: string): string {
+  return completeDescription(
+    `HKDSE ${nameEn} practice is not open yet: this page outlines the topic scope, and questions will be announced here when practice opens.`,
+    [
+      ' For revision only.',
+      ' Use with textbooks.',
+      ' At your own pace.',
+      ' Check back here.',
+      ' No questions yet.',
+      ' Topic scope first.',
+    ],
+    EN_MIN,
+    EN_MAX,
+  )
+}

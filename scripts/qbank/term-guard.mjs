@@ -117,6 +117,126 @@ const BANNED_ICT = [
 
 // isLanguageBank 同上，見 ./_terms.mjs
 
+// ── 註釋剝除（2026-12-22）──────────────────────────────────────────────────
+// 本閘管嘅係【學生見到嘅題目內容】，唔係程式註釋。types.ts 等型別檔嘅註釋
+// 用廣東話口語寫畀開發者睇（例如「唔可以入學生 payload」），逐行原文掃會
+// 假報 84 處，令真違規淹沒喺噪音入面。剝走註釋先掃，字串／模板字面量原封
+// 不動保留 —— 題目口語仍然捉到（見下面自測）。註釋字元換成空白、保留換行，
+// 行號同欄位唔變，回報位置仍然準確。
+// 狀態機要分得清：字串入面嘅 // 同 /* 唔係註釋（URL、LaTeX）、模板字面量
+// 入面嘅 ${} 表達式入面可以再有字串同註釋、regex 字面量入面嘅引號唔係
+// 字串開頭。regex 同除法靠前一個有效 token 判斷；判斷唔準嗰陣偏向「唔剝」
+// （假報好過漏報）。
+const REGEX_AFTER_KEYWORD = new Set([
+  'return', 'typeof', 'case', 'in', 'of', 'new', 'delete', 'void',
+  'instanceof', 'yield', 'await', 'do', 'else',
+])
+export function stripComments(src) {
+  const out = src.split('')
+  const blank = (from, to) => {
+    for (let k = from; k < to; k++) if (out[k] !== '\n') out[k] = ' '
+  }
+  // frame: code（braceDepth／templateExpr 供 ${} 回到模板）| sq | dq | template | regex
+  const stack = [{ type: 'code', braceDepth: 0, templateExpr: false }]
+  let prevSig = '' // code 入面對上一個有效字元（字串／模板／regex 結束記作 '"'）
+  let prevWord = ''
+  let i = 0
+  while (i < src.length) {
+    const frame = stack[stack.length - 1]
+    const c = src[i]
+    const next = src[i + 1] ?? ''
+    if (frame.type === 'sq' || frame.type === 'dq') {
+      const quote = frame.type === 'sq' ? "'" : '"'
+      if (c === '\\') { i += 2; continue }
+      if (c === quote || c === '\n') { stack.pop(); prevSig = '"'; prevWord = '' }
+      i++
+      continue
+    }
+    if (frame.type === 'template') {
+      if (c === '\\') { i += 2; continue }
+      if (c === '`') { stack.pop(); prevSig = '"'; prevWord = ''; i++; continue }
+      if (c === '$' && next === '{') {
+        stack.push({ type: 'code', braceDepth: 0, templateExpr: true })
+        prevSig = ''; prevWord = ''; i += 2; continue
+      }
+      i++
+      continue
+    }
+    if (frame.type === 'regex') {
+      if (c === '\\') { i += 2; continue }
+      if (c === '[') frame.inClass = true
+      else if (c === ']') frame.inClass = false
+      else if ((c === '/' && !frame.inClass) || c === '\n') {
+        stack.pop(); prevSig = '"'; prevWord = ''
+      }
+      i++
+      continue
+    }
+    // code
+    if (c === '/' && next === '/') {
+      let j = i
+      while (j < src.length && src[j] !== '\n') j++
+      blank(i, j); i = j; continue
+    }
+    if (c === '/' && next === '*') {
+      let j = i + 2
+      while (j < src.length && !(src[j] === '*' && src[j + 1] === '/')) j++
+      j = Math.min(j + 2, src.length)
+      blank(i, j); i = j; continue
+    }
+    if (c === "'") { stack.push({ type: 'sq' }); i++; continue }
+    if (c === '"') { stack.push({ type: 'dq' }); i++; continue }
+    if (c === '`') { stack.push({ type: 'template' }); i++; continue }
+    if (c === '/') {
+      const regexAllowed =
+        prevSig === '' || '(,=:[!&|?{};+-*%<>^~'.includes(prevSig) ||
+        REGEX_AFTER_KEYWORD.has(prevWord)
+      if (regexAllowed) stack.push({ type: 'regex', inClass: false })
+      prevSig = '/'; prevWord = ''; i++; continue
+    }
+    if (c === '{') frame.braceDepth++
+    if (c === '}') {
+      if (frame.templateExpr && frame.braceDepth === 0) {
+        stack.pop(); i++; continue // 回到模板字面量
+      }
+      frame.braceDepth--
+    }
+    if (/[A-Za-z_$]/.test(c)) prevWord += c
+    else if (/[0-9]/.test(c)) { if (prevWord) prevWord += c }
+    else if (!/\s/.test(c)) prevWord = ''
+    if (!/\s/.test(c)) prevSig = c
+    i++
+  }
+  return out.join('')
+}
+
+// 自測：剝註釋唔可以剝走題目內容。任何一項唔過，代表閘本身壞咗，
+// 直接 fail，唔好靜靜哋放行成個題庫。
+function stripCommentsSelfTest() {
+  const cases = [
+    // [原始碼, 剝完之後應該仲有嘅字（null = 唔應該再有口語字）]
+    ['// 唔可以咁寫\nconst q = "標準書面語"', null],
+    ['/** 俾學生睇嘅提示，唔寫答案 */\nconst q = "題目"', null],
+    ['const q = "呢個唔啱" // 註釋', '唔'], // 題目口語必須捉到
+    ['const q = `題目唔啱 ${x} // 唔係註釋`', '唔'], // 模板入面唔係註釋
+    ['const u = "https://example.com/唔" /* 註釋 */', '唔'], // URL 唔係註釋
+    ['const q = `甲 ${/* 唔 */ x} 乙`', null], // ${} 入面嘅註釋要剝
+    ["const r = /'/; const q = '唔啱'", '唔'], // regex 入面嘅引號唔係字串
+    ['const q = "公共財" // 公共財', '公共財'], // 術語紅線同樣只管內容
+  ]
+  for (const [src, mustKeep] of cases) {
+    const stripped = stripComments(src)
+    const ok = mustKeep === null
+      ? !COLLOQUIAL.test(stripped) && !/公共財/.test(stripped)
+      : stripped.includes(mustKeep)
+    if (!ok || stripped.split('\n').length !== src.split('\n').length) {
+      console.log(`  ❌ term-guard 自測失敗：stripComments 剝錯內容 —— ${JSON.stringify(src)}`)
+      process.exit(1)
+    }
+  }
+}
+stripCommentsSelfTest()
+
 let violations = 0
 const report = (file, lineNo, rule, excerpt) => {
   violations++
@@ -155,7 +275,9 @@ if (existsSync(SENSEI_DIR)) {
 }
 
 for (const { key: file, abs } of SCAN) {
-  const lines = readFileSync(abs, 'utf8').split('\n')
+  const rawLines = readFileSync(abs, 'utf8').split('\n')
+  // 掃剝走註釋之後嘅行（內容字串原封不動），回報摘錄用原文行。
+  const lines = stripComments(rawLines.join('\n')).split('\n')
   const isEcon = /^economics/.test(file)
   const isPhysics = /^physics/.test(file)
   const isChemistry = /^chemistry/.test(file)
@@ -164,19 +286,19 @@ for (const { key: file, abs } of SCAN) {
   const isMath = /^(math|m1|m2)/.test(file)
   const isIct = /^ict/.test(file)
   lines.forEach((line, i) => {
-    for (const { re, fix } of BANNED_GLOBAL) if (re.test(line)) report(file, i + 1, `banned term → use ${fix}`, line)
+    for (const { re, fix } of BANNED_GLOBAL) if (re.test(line)) report(file, i + 1, `banned term → use ${fix}`, rawLines[i])
     if (isEcon) {
-      for (const { re, fix } of BANNED_ECON) if (re.test(line)) report(file, i + 1, fix, line)
-      if (BANNED_ECON_BARE_QIYE.re.test(line)) report(file, i + 1, BANNED_ECON_BARE_QIYE.fix, line)
+      for (const { re, fix } of BANNED_ECON) if (re.test(line)) report(file, i + 1, fix, rawLines[i])
+      if (BANNED_ECON_BARE_QIYE.re.test(line)) report(file, i + 1, BANNED_ECON_BARE_QIYE.fix, rawLines[i])
     }
-    if (isPhysics) for (const { re, fix } of BANNED_PHYSICS) if (re.test(line)) report(file, i + 1, fix, line)
-    if (isChemistry) for (const { re, fix } of BANNED_CHEMISTRY) if (re.test(line)) report(file, i + 1, fix, line)
-    if (isBafs) for (const { re, fix } of BANNED_BAFS) if (re.test(line)) report(file, i + 1, fix, line)
-    if (isGeography) for (const { re, fix } of BANNED_GEOGRAPHY) if (re.test(line)) report(file, i + 1, fix, line)
-    if (isMath) for (const { re, fix } of BANNED_MATH) if (re.test(line)) report(file, i + 1, fix, line)
-    if (isIct) for (const { re, fix } of BANNED_ICT) if (re.test(line)) report(file, i + 1, fix, line)
+    if (isPhysics) for (const { re, fix } of BANNED_PHYSICS) if (re.test(line)) report(file, i + 1, fix, rawLines[i])
+    if (isChemistry) for (const { re, fix } of BANNED_CHEMISTRY) if (re.test(line)) report(file, i + 1, fix, rawLines[i])
+    if (isBafs) for (const { re, fix } of BANNED_BAFS) if (re.test(line)) report(file, i + 1, fix, rawLines[i])
+    if (isGeography) for (const { re, fix } of BANNED_GEOGRAPHY) if (re.test(line)) report(file, i + 1, fix, rawLines[i])
+    if (isMath) for (const { re, fix } of BANNED_MATH) if (re.test(line)) report(file, i + 1, fix, rawLines[i])
+    if (isIct) for (const { re, fix } of BANNED_ICT) if (re.test(line)) report(file, i + 1, fix, rawLines[i])
     if (!isLanguageBank(file) && COLLOQUIAL.test(line))
-      report(file, i + 1, `口語/俗語 — question content must be 標準書面語${colloquialHint(line)}`, line)
+      report(file, i + 1, `口語/俗語 — question content must be 標準書面語${colloquialHint(line)}`, rawLines[i])
   })
 }
 
