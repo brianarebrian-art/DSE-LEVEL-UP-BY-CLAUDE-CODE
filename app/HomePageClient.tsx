@@ -181,7 +181,7 @@ export default function HomePage() {
             </div>
             <div id="quick-start" className="max-w-md scroll-mt-24 text-left">
               <p id="quick-start-label" className="mb-2 text-lg font-bold text-ink">
-                {en ? 'Choose one subject. We begin together' : '揀一科，我哋一齊開始'}
+                {en ? 'Start in 3 minutes: pick one subject' : '3 分鐘開始：揀一科就做得'}
               </p>
               <p className="mb-2 text-sm leading-relaxed text-ink-muted">
                 {en ? 'No questionnaire. Tap one subject and begin. You can stop whenever you need. Your practice is not a test of your worth.' : '唔使填問卷，撳一科就開始。需要時隨時可以停。練習唔代表你嘅能力或價值。'}
@@ -196,6 +196,11 @@ export default function HomePage() {
                 {en
                   ? `Visitors: one free set of ${SESSION_SIZE} every day. Sign in to keep practising free today.`
                   : `訪客每日免費試 1 節 ${SESSION_SIZE} 題；登入今日免費繼續。`}
+              </p>
+              <p className="mb-4 text-sm leading-relaxed text-ink-muted">
+                {en
+                  ? 'Pick a subject, then a topic, and start straight away. Bookmark questions you get wrong and come back to them later.'
+                  : '揀科、揀課題、即刻做。做錯嘅題可以收藏起嚟，之後返嚟再睇。'}
               </p>
               <Link href={withAttribution('/subjects', search)} onClick={() => trackAggregateEvent('practice_start_click', { placement: 'home_hero' })} className="btn-primary mb-3 flex min-h-14 w-full text-lg font-bold">{en ? 'Start practising' : '開始練習'}</Link>
               <QuickStartGrid labelledBy="quick-start-label" en={en} search={search} />

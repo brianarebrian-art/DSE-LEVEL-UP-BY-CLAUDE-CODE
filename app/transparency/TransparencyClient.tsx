@@ -90,6 +90,19 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
           : '我哋寧願老老實實講清楚係點整出嚟，都唔想誇大。呢版上面每一樣嘢你都查得到：我哋唔係咩、題目點樣製作、你嘅數據點樣處理、學生喺呢度點樣安全、同埋邊度有限制。'}
       </p>
 
+      {/* 證據一覽（2026-12-22 知道／使用／信賴第一階段）：主張集中一處，
+          每項下面各節有詳情，唔新增未核實數字。 */}
+      <section aria-labelledby="evidence-at-a-glance" className="border-t border-line pt-8 mb-4">
+        <h2 id="evidence-at-a-glance" className="mb-3 text-xl font-medium text-ink">{en ? 'Evidence at a glance' : '證據一覽'}</h2>
+        <ul className="space-y-2.5 text-sm leading-relaxed text-ink-soft list-disc pl-5">
+          <li>{en ? 'Original mock practice, not HKEAA papers. We are not affiliated with the HKEAA.' : '原創模擬練習，唔係考評局試卷。我哋同考評局冇從屬關係。'}</li>
+          <li>{en ? 'Core features are free, with no ads.' : '基本功能免費，冇廣告。'}</li>
+          <li>{en ? 'Registered-teacher question-by-question review coverage is currently 0%. Automated checks are never counted as teacher review.' : '註冊教師逐題審定覆蓋率目前係 0%。自動檢查唔會當教師審定。'}</li>
+          <li>{en ? 'Printable papers: one free trial paper per account, then HK$12 for a single paper or HK$79 for a pack of 10.' : '列印練習卷：每帳戶免費試 1 份，單份 HK$12、10 份套裝 HK$79。'}</li>
+          <li>{en ? 'We never promise what grade you will get, and practice results are not a grade prediction.' : '我哋唔會承諾你攞咩成績，練習結果亦唔係成績預測。'}</li>
+        </ul>
+      </section>
+
       {/* 我哋唔係咩（原 /trust 五點，逐字搬入） */}
       <section aria-labelledby="what-we-are-not" className="border-t border-line pt-8 mb-4">
         <h2 id="what-we-are-not" className="mb-3 text-xl font-medium text-ink">{en ? 'What we are not' : '我哋唔係咩'}</h2>
