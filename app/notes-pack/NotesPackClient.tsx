@@ -390,7 +390,7 @@ export default function NotesPackClient({
                         />
                         <span className="text-sm text-ink">
                           {notesTopicName(option.subject, option.topic, en)}
-                          <span className="block text-[11px] text-ink-muted">
+                          <span className="block text-xs text-ink-muted">
                             {notesSubjectName(
                               option.subject,
                               en ? "en" : "zh",

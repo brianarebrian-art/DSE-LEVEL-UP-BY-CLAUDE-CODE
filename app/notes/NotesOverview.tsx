@@ -192,7 +192,7 @@ export default function NotesOverview() {
                       <span className="text-ink-muted"> · {sample.join(en ? ' · ' : '、')}</span>
                     )}
                   </span>
-                  <span className="mt-0.5 block text-xs text-ink-muted">
+                  <span className="mt-1 block text-xs text-ink-muted">
                     {r.questions === null
                       ? tr('即時題數載入中／暫時未能確認', 'Live question count loading or unavailable')
                       : tr(`題庫 ${formatCount(r.questions)} 題 · ${r.topics} 個有題課題`, `Bank: ${formatCount(r.questions)} questions · ${r.topics} topics`)}
