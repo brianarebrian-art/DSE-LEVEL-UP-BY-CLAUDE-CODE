@@ -6,8 +6,11 @@
 // - matching item.correct（正確選項 key）
 // - cloze blank.accept／answer_text
 // - true_false statement.correct／correction.accept／correction.answer_text
+// - labelling spot.correct，同埋 spot.key／option.key 原 key 本身
+//   （spot.key 經常等於正確 option.key，保留原 key 即洩漏）
 // 全部只可以留喺 server／題庫。俾學生嘅版本必須先經 toPublicMatching／
-// toPublicCloze／toPublicTrueFalse 以 allowlist 重建（唔係 delete 欄位），
+// toPublicCloze／toPublicTrueFalse／toPublicLabelling 以 allowlist 重建
+// （唔係 delete 欄位），
 // 新加嘅秘密欄位唔會意外漏出街。判分喺 server（/api/practice/check），
 // 提交後先回逐項結果同完整規格。
 //
@@ -261,25 +264,80 @@ export function toPublicOrdering(
   }
 }
 
-/** 學生版標籤：allowlist 重建，剔除 spot.correct，options 洗牌。 */
+/**
+ * Labelling 公開 key 重編碼（2026-12-22 答案洩漏修復）。
+ *
+ * 題庫入面 spot.key 經常等於正確 option.key（例如 spot 'condenser'
+ * correct 'condenser'），舊投影保留兩邊原 key，學生 payload 對 key
+ * 就知答案。公開版改用分開命名空間：spot 係 s1/s2…（跟 spots 次序），
+ * option 係 o1/o2…（跟確定性洗牌後嘅顯示次序，唔跟題庫原次序，
+ * 避免 s1→o1 式次序對應洩漏）。洗牌種子只用 spot／option 原 key
+ * 計 hash（唔用 correct），中英版 key 相同所以次序一致；server
+ * gradeLabelling 用同一映射還原原 key 判分，唔使存狀態。
+ * random 參數保留俾舊 caller，公開次序改為確定性，唔再用佢。
+ */
+function labellingOptionOrder(spec: LabellingSpec): number[] {
+  const seedText = [
+    ...spec.spots.map((spot) => spot.key),
+    '|',
+    ...spec.options.map((option) => option.key),
+  ].join('\n')
+  let hash = 0x811c9dc5
+  for (let i = 0; i < seedText.length; i++) {
+    hash ^= seedText.charCodeAt(i)
+    hash = Math.imul(hash, 0x01000193)
+  }
+  // mulberry32：細小確定性 PRNG，同一 spec 永遠同一洗牌。
+  let state = hash >>> 0
+  const random = () => {
+    state = (state + 0x6d2b79f5) >>> 0
+    let t = state
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+  const order = shuffle(
+    spec.options.map((_, i) => i),
+    random,
+  )
+  // 洗牌啱啱等於原次序就輪轉一位，唔俾 o 次序等於題庫次序。
+  if (order.length > 1 && order.every((value, i) => value === i)) {
+    order.push(order.shift()!)
+  }
+  return order
+}
+
+/** 公開 option key（o1…）→ 原 option key，server 判分還原用。 */
+function labellingPublicOptionKeys(spec: LabellingSpec): Map<string, string> {
+  const map = new Map<string, string>()
+  labellingOptionOrder(spec).forEach((optionIndex, displayIndex) => {
+    map.set(`o${displayIndex + 1}`, spec.options[optionIndex].key)
+  })
+  return map
+}
+
+/** 學生版標籤：allowlist 重建，剔除 spot.correct，spot／option key
+ *  重編碼做 s1…／o1… 分開命名空間（見上），原 key 唔入 payload。 */
 export function toPublicLabelling(
   spec: LabellingSpec,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   random: () => number = Math.random,
 ): LabellingSpec {
+  const order = labellingOptionOrder(spec)
   return {
     ...(spec.title ? { title: spec.title } : {}),
     alt: spec.alt,
     shapes: spec.shapes.map((shape) => ({ ...shape })),
-    spots: spec.spots.map((spot) => ({
-      key: spot.key,
+    spots: spec.spots.map((spot, i) => ({
+      key: `s${i + 1}`,
       hint: spot.hint,
       x: spot.x,
       y: spot.y,
       ...(spot.marks !== undefined ? { marks: spot.marks } : {}),
     })),
-    options: shuffle(spec.options, random).map((option) => ({
-      key: option.key,
-      text: option.text,
+    options: order.map((optionIndex, displayIndex) => ({
+      key: `o${displayIndex + 1}`,
+      text: spec.options[optionIndex].text,
     })),
   }
 }
@@ -330,16 +388,23 @@ export function gradeLabelling(
   const items: InteractiveItemGrade[] = []
   let totalMarks = 0
   let awardedMarks = 0
-  for (const spot of spec.spots) {
+  // 新格式：inputs 用公開 key（s1 → o2），還原原 option key 先判分。
+  // 舊格式兼容：部署前已拎到題目嘅學生用原 spot key → 原 option key
+  // 提交，照判；混合格式逐邊還原。結果 item key 用公開 s key，
+  // 同學生畫面嘅 spot key 對齊顯示逐項狀態。
+  const publicToOriginalOption = labellingPublicOptionKeys(spec)
+  spec.spots.forEach((spot, i) => {
+    const publicSpotKey = `s${i + 1}`
     const marks = spot.marks ?? 1
-    const chosen = (inputs[spot.key] ?? '').trim()
+    const raw = (inputs[publicSpotKey] ?? inputs[spot.key] ?? '').trim()
+    const chosen = publicToOriginalOption.get(raw) ?? raw
     const status: CellGradeStatus =
       chosen === '' ? 'blank' : chosen === spot.correct ? 'correct' : 'wrong'
     const marksAwarded = status === 'correct' ? marks : 0
-    items.push({ key: spot.key, status, marksAwarded, marks })
+    items.push({ key: publicSpotKey, status, marksAwarded, marks })
     totalMarks += marks
     awardedMarks += marksAwarded
-  }
+  })
   return { format: 'labelling', items, totalMarks, awardedMarks, selfMarkMarks: 0 }
 }
 

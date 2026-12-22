@@ -196,7 +196,7 @@ describe('gradeOrdering', () => {
 })
 
 describe('gradeLabelling', () => {
-  it('逐位判分，干擾項揀錯 0 分', () => {
+  it('逐位判分（舊原 key 格式兼容），干擾項揀錯 0 分', () => {
     const grade = gradeLabelling(LABELLING_FIXTURE_ZH, {
       flask: 'round_flask',
       condenser: 'burette',
@@ -207,12 +207,102 @@ describe('gradeLabelling', () => {
       grade.items.map((i) => i.status),
       ['correct', 'wrong', 'blank'],
     )
+    // 結果 key 用公開 s key，同學生畫面 spot 對齊。
+    assert.deepEqual(
+      grade.items.map((i) => i.key),
+      ['s1', 's2', 's3'],
+    )
+  })
+  it('公開 s/o key 格式判分正確：全對滿分、揀錯 0 分', () => {
+    const pub = toPublicLabelling(LABELLING_FIXTURE_ZH)
+    const optionKeyByText = new Map(pub.options.map((o) => [o.text, o.key]))
+    const all = gradeLabelling(LABELLING_FIXTURE_ZH, {
+      s1: optionKeyByText.get('圓底燒瓶')!,
+      s2: optionKeyByText.get('冷凝器')!,
+      s3: optionKeyByText.get('錐形瓶')!,
+    })
+    assert.equal(all.awardedMarks, 3)
+    assert.equal(all.totalMarks, 3)
+    const wrong = gradeLabelling(LABELLING_FIXTURE_ZH, {
+      s1: optionKeyByText.get('滴定管')!,
+    })
+    assert.deepEqual(
+      wrong.items.map((i) => i.status),
+      ['wrong', 'blank', 'blank'],
+    )
   })
   it('toPublicLabelling 剔除 correct、保留形狀同提示', () => {
     const pub = toPublicLabelling(LABELLING_FIXTURE_ZH, () => 0.5)
     assert.ok(!JSON.stringify(pub).includes('"correct"'))
     assert.equal(pub.shapes.length, 3)
     assert.equal(pub.options.length, 4)
+  })
+})
+
+// 答案洩漏 guard（2026-12-22）：公開 payload 嘅 key 唔可以等於正確
+// 對應，唔可以有 correct／correctPosition 欄位。Labelling 用對抗
+// fixture（spot.key 等於正確 option.key，題庫真實形態）證明重編碼。
+describe('公開投影答案洩漏 guard', () => {
+  it('labelling：spot.key 等於正確 option.key 都唔洩漏', () => {
+    const spec = {
+      alt: '示意圖',
+      shapes: [],
+      spots: [
+        { key: 'condenser', hint: '中間斜管', x: 50, y: 33, correct: 'condenser', marks: 1 },
+        { key: 'flask', hint: '左邊容器', x: 22, y: 48, correct: 'flask', marks: 1 },
+      ],
+      options: [
+        { key: 'condenser', text: '冷凝器' },
+        { key: 'flask', text: '燒瓶' },
+        { key: 'burette', text: '滴定管' },
+      ],
+    }
+    const pub = toPublicLabelling(spec)
+    const json = JSON.stringify(pub)
+    assert.ok(!json.includes('"correct"'))
+    assert.ok(!json.includes('condenser'), '原 spot／option key 唔入 payload')
+    assert.ok(!json.includes('flask'), '原 spot／option key 唔入 payload')
+    assert.ok(!json.includes('burette'), '原 option key 唔入 payload')
+    assert.deepEqual(
+      pub.spots.map((s) => s.key),
+      ['s1', 's2'],
+    )
+    assert.deepEqual(
+      pub.options.map((o) => o.key).sort(),
+      ['o1', 'o2', 'o3'],
+    )
+    // spot 公開 key 同任何 option 公開 key 分開命名空間，唔會相等。
+    for (const spot of pub.spots) {
+      for (const option of pub.options) assert.notEqual(spot.key, option.key)
+    }
+    // 用公開 key 作答全對，證明 server 還原映射正確。
+    const byText = new Map(pub.options.map((o) => [o.text, o.key]))
+    const grade = gradeLabelling(spec, {
+      s1: byText.get('冷凝器')!,
+      s2: byText.get('燒瓶')!,
+    })
+    assert.equal(grade.awardedMarks, 2)
+  })
+
+  it('matching：公開 item key 唔等於正確 option key、無 correct 欄位', () => {
+    const pub = toPublicMatching(MATCHING_FIXTURE_ZH, () => 0.5)
+    assert.ok(!JSON.stringify(pub).includes('"correct"'))
+    pub.items.forEach((item, i) => {
+      assert.notEqual(item.key, MATCHING_FIXTURE_ZH.items[i].correct)
+      assert.equal(item.correct, undefined)
+    })
+  })
+
+  it('ordering：公開 item key 唔等於正確位置、無 correctPosition 欄位', () => {
+    const pub = toPublicOrdering(ORDERING_FIXTURE_ZH, () => 0.5)
+    assert.ok(!JSON.stringify(pub).includes('correctPosition'))
+    const correctPositionByKey = new Map(
+      ORDERING_FIXTURE_ZH.items.map((item) => [item.key, item.correctPosition]),
+    )
+    for (const item of pub.items) {
+      assert.notEqual(item.key, String(correctPositionByKey.get(item.key)))
+      assert.equal(item.correctPosition, undefined)
+    }
   })
 })
 

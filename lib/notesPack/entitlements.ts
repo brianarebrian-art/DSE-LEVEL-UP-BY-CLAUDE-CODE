@@ -259,12 +259,27 @@ export async function downloadFileBytes(
 export async function incrementDownloadCount(
   entitlement: NotesEntitlement,
 ): Promise<void> {
-  // Best-effort counter for abuse monitoring; a lost increment under
-  // concurrency is acceptable and must not block a paid download.
-  await service()
-    .from("notes_entitlements")
-    .update({ download_count: entitlement.download_count + 1 })
-    .eq("id", entitlement.id);
+  // Atomic increment in the DB (migration 20261222151000): the old
+  // read-modify-write lost increments under concurrency and ignored
+  // errors. Still best-effort for abuse monitoring and must not block
+  // a paid download, but failures are logged instead of silent.
+  const { data, error } = await service().rpc(
+    "increment_notes_download_count",
+    { p_entitlement_id: entitlement.id },
+  );
+  if (error) {
+    console.error(
+      "[notes] download_count increment failed:",
+      error.code ?? "unknown",
+      error.message ?? "",
+    );
+    return;
+  }
+  if (data === null || data === undefined) {
+    console.error(
+      "[notes] download_count increment matched no entitlement row",
+    );
+  }
 }
 
 // ------------------------------------------------------------ Grant/revoke
