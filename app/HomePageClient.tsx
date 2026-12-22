@@ -194,8 +194,11 @@ export default function HomePage() {
               </ol>
               <p className="mb-4 text-sm font-medium leading-relaxed text-ink">
                 {en
-                  ? `Visitors: one free set of ${SESSION_SIZE} every day. Sign in to keep practising free today.`
+                  ? `Visitors: one free set of ${SESSION_SIZE} every day. Sign in to keep practising free today. `
                   : `訪客每日免費試 1 節 ${SESSION_SIZE} 題；登入今日免費繼續。`}
+                <Link href={withAttribution('/paper-warrior', search)} prefetch={false} className="font-semibold text-accent underline underline-offset-2">
+                  {en ? 'Prefer pen and paper? Sign in for 1 free trial printable paper.' : '想用紙筆做？登入後有 1 份列印練習卷免費試。'}
+                </Link>
               </p>
               <p className="mb-4 text-sm leading-relaxed text-ink-muted">
                 {en

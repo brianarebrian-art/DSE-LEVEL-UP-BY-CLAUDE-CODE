@@ -486,6 +486,11 @@ export default function PaperWarriorClient() {
               'Core features are free with no ads; the paid items are printable practice papers and paid notes, which are not on public sale yet. Every account gets 1 free trial paper, then buys credits as needed. Your trial or credit is only used once the paper is generated successfully — if generation fails, nothing is charged.',
             )}
           </p>
+          <ol className="ux-steps mt-4" aria-label={tr('免費試三步', 'Free trial in three steps')}>
+            <li><b aria-hidden>1</b>{tr('登入', 'Sign in')}</li>
+            <li><b aria-hidden>2</b>{tr('揀科同課題生成（成功先扣免費試）', 'Pick a subject and topic and generate (the free trial is used only when generation succeeds)')}</li>
+            <li><b aria-hidden>3</b>{tr('列印或另存 PDF', 'Print or save as PDF')}</li>
+          </ol>
           {paywall && !paywall.configured && (
             <p className="mt-2 rounded-lg bg-surface-sunken px-3 py-2 text-sm text-ink-soft" role="status">
               {tr(
