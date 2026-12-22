@@ -35,19 +35,14 @@ import { getReverseLog } from '@/lib/reverseLog'
 import { getTopicStats } from '@/lib/topicStats'
 import { accuracy, type TopicNote } from '@/lib/notes/notes'
 import type { StudyNote } from '@/lib/notes/studyNotes'
+import { SINGLE_LANGUAGE_NOTES, noteTitleSuffix } from '@/lib/notes/noteHeadline'
 import type { NoteTopicNav } from '@/lib/notes/topicOrder'
 import { topicExplainerSrc } from '@/data/notes/explainers'
 import { NotesTopicDrawer, NotesToc, type NoteSectionLink } from './NotesTopicChrome'
 import { dedupeLines, normalizeMath, splitLongText, stripNumbering } from './noteText'
 
-/** 單一語言科目：內容唔翻譯，介面照跟 locale 並講明。 */
-const SINGLE_LANGUAGE: Record<string, 'zh' | 'en'> = {
-  chinese: 'zh',
-  english: 'en',
-  'chinese-history': 'zh',
-  'chinese-literature': 'zh',
-  'english-literature': 'en',
-}
+/** 單一語言科目：內容唔翻譯，介面照跟 locale 並講明。名單同 headline 共用。 */
+const SINGLE_LANGUAGE = SINGLE_LANGUAGE_NOTES
 
 const SECTION_IDS = [
   'note-objectives',
@@ -371,7 +366,7 @@ export default function NotesTopicDetailClient({
             </p>
             <h1 className="mt-1 font-serif text-3xl font-black leading-tight text-ink sm:text-4xl" lang={cEn ? 'en' : 'zh-Hant'}>
               {title}
-              <span className="sr-only">{tr('自學筆記', ' revision notes')}</span>
+              <span className="sr-only">{noteTitleSuffix(contentLang)}</span>
             </h1>
             {SINGLE_LANGUAGE[subjectId] && contentLang !== (en ? 'en' : 'zh') ? (
               <p className="no-print mt-2 text-sm text-ink-muted">

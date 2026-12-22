@@ -227,9 +227,9 @@ export default function QuadraticEquationsPage() {
           </section>
 
           <section className="mt-10 rounded-2xl border border-accent/30 p-6" aria-labelledby="next-step">
-            <h2 id="next-step" className="text-xl font-medium text-ink">下一步：先寫步驟，再用工具安排練習</h2> {/* i18n-exempt: zh-Hant editorial content */}
-            <p className="mt-3 leading-8 text-ink-soft">先自行選一條方程，寫出你選哪一種方法、每個係數和最終代回。若要了解 AI 練習題生成器的使用方向，可前往相關頁面；<strong>功能狀態：</strong>該頁目前提供使用指引及練習平台入口，本頁不承諾即時生成、機器作文批改或自動評分。</p> {/* i18n-exempt: zh-Hant editorial content */}
-            <Link href="/ai/practice-generator" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-on-accent">查看 AI 練習題生成器的使用指引</Link> {/* i18n-exempt: zh-Hant editorial content */}
+            <h2 id="next-step" className="text-xl font-medium text-ink">下一步：先寫步驟，再去練習頁做題</h2> {/* i18n-exempt: zh-Hant editorial content */}
+            <p className="mt-3 leading-8 text-ink-soft">先自行選一條方程，寫出你選哪一種方法、每個係數和最終代回。之後可到練習頁選科目與課題，按課題做選擇題和書寫題；選擇題即時批改，書寫題對照參考答案自行評分。</p> {/* i18n-exempt: zh-Hant editorial content */}
+            <Link href="/practice" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-on-accent">去練習頁按課題做題</Link> {/* i18n-exempt: zh-Hant editorial content */}
           </section>
         </article>
       </section>
@@ -433,9 +433,9 @@ export default function QuadraticEquationsPage() {
           </section>
 
           <section className="mt-10 rounded-2xl border border-accent/30 p-6" aria-labelledby="next-step">
-            <h2 id="next-step" className="text-xl font-medium text-ink">Next step: write the steps first, then use the tool to arrange practice</h2>
-            <p className="mt-3 leading-8 text-ink-soft">Choose an equation yourself first, and write down which method you are using, each coefficient, and your final substitution check. If you want to understand how the AI practice-question generator is meant to be used, go to the relevant page; <strong>feature status:</strong> that page currently offers usage guidance and an entrance to the practice platform, and this page does not promise instant generation, machine essay marking or automatic scoring.</p>
-            <Link href="/ai/practice-generator" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-on-accent">See the usage guidance for the AI practice-question generator</Link>
+            <h2 id="next-step" className="text-xl font-medium text-ink">Next step: write the steps first, then practise by topic</h2>
+            <p className="mt-3 leading-8 text-ink-soft">Choose an equation yourself first, and write down which method you are using, each coefficient, and your final substitution check. Then go to the practice page, choose a subject and topic, and work through multiple-choice and written questions; multiple choice is marked instantly, and written questions are self-assessed against reference answers.</p>
+            <Link href="/practice" className="mt-4 inline-flex rounded-xl bg-accent-strong px-4 py-3 font-medium text-on-accent">Practise by topic</Link>
           </section>
         </article>
       </section>

@@ -17,10 +17,15 @@ export async function generateMetadata() {
   }, '/practice', locale)
 }
 
-export default function PracticePage() {
+export default async function PracticePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ subject?: string | string[] }>
+}) {
+  const inSession = Boolean((await searchParams).subject)
   return (
     <>
-      <PracticeCatalogHeader>
+      <PracticeCatalogHeader inSession={inSession}>
         <PracticePageIntro />
       </PracticeCatalogHeader>
 

@@ -1,6 +1,7 @@
 import { completeSeoMetadata } from '@/lib/seo'
 import { getServerLocale } from '@/lib/serverLocale'
 import PaperWarriorClient from './PaperWarriorClient'
+import { PageBreadcrumb } from '@/components/Seo/SeoNavigation'
 
 // 紙筆戰士 —— 生成可打印 A4 卷（純前端 window.print()，$0，無後端 PDF 服務）。
 // <body> 係暗色，本頁跟 light-first 慣例補底色。
@@ -14,9 +15,16 @@ export async function generateMetadata() {
   }, '/paper-warrior', locale)
 }
 
-export default function PaperWarriorPage() {
+export default async function PaperWarriorPage() {
+  const locale = await getServerLocale()
+  const en = locale === 'en'
   return (
     <div className="min-h-screen bg-surface text-ink-soft">
+      <PageBreadcrumb
+        path="/paper-warrior"
+        title={en ? 'Printable practice papers' : '列印練習卷'} // i18n-exempt: 中文 breadcrumb 名（英文版喺三元前半）
+        titleEn="Printable practice papers"
+      />
       <PaperWarriorClient />
     </div>
   )

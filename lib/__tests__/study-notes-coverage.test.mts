@@ -87,13 +87,18 @@ describe('topic notes structured data', () => {
         assert.ok(article, params.subject + '/' + params.topic + ': TechArticle required');
         const note = findNote(element);
         assert.ok(note, params.subject + '/' + params.topic + ': note props required');
-        assert.equal(article.headline, note.titleZh + '自學筆記 · ' + note.titleEn + ' revision notes');
+        // headline 同 SSR 可見 H1 同源：跟內容語言，英文／英語文學用英文，
+        // 其餘用中文，唔再中英並列（2026-12-22 SEO smoke 修復）。
+        const englishContent = params.subject === 'english' || params.subject === 'english-literature';
+        assert.equal(article.headline, englishContent
+          ? note.titleEn + ' revision notes'
+          : note.titleZh + '自學筆記');
         assert.equal(article.url, 'https://www.dselevelup.com/notes/' + params.subject + '/' + params.topic);
       }
     `], { env: { ...process.env, NODE_ENV: 'test' }, encoding: 'utf8' })
     assert.equal(result.status, 0, result.stderr)
     const client = readFileSync('app/notes/[subject]/[topic]/NotesTopicDetailClient.tsx', 'utf8')
     assert.match(client, /<h1[^>]*>\s*\{title\}/)
-    assert.match(client, /sr-only">\{tr\('自學筆記', ' revision notes'\)\}/)
+    assert.match(client, /sr-only">\{noteTitleSuffix\(contentLang\)\}/)
   })
 })

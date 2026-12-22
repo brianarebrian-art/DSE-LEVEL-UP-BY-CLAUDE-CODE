@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { getActiveSubjects, getSubject } from '@/data/subjects'
 import { getSubjectStudyNotes, getStudyNote } from '@/lib/notes/studyNotes'
 import { orderedNoteTopics } from '@/lib/notes/topicOrder'
+import { noteTopicHeadline } from '@/lib/notes/noteHeadline'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import NotesTopicDetailClient from './NotesTopicDetailClient'
 
@@ -45,7 +46,8 @@ export default async function NotesTopicPage({
 
   const topics = orderedNoteTopics(subject, await getSubjectStudyNotes(subject), topic)
   const path = `/notes/${subject}/${topic}`
-  const h1 = `${note.titleZh}自學筆記 · ${note.titleEn} revision notes` // i18n-exempt: bilingual H1
+  // headline 同 SSR 可見 H1 同源：跟內容語言（英文／英語文學用英文），唔寫中英並列。
+  const h1 = noteTopicHeadline(subject, note.titleZh, note.titleEn)
 
   const jsonLd = {
     '@context': 'https://schema.org',

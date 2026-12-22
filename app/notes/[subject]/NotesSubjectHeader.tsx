@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
+import { notesSubjectHeadline } from '@/lib/notes/noteHeadline'
 
 /**
  * 科目筆記頁頭（2026-12-14 大改）：只留返回、標題同簡介。
@@ -31,7 +32,7 @@ export default function NotesSubjectHeader({
         {en ? 'All subject notes' : '所有科目筆記'}
       </Link>
       <h1 className="mt-1 font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
-        {en ? `${nameEn} notes` : `${nameZh}筆記`}
+        {en ? `${nameEn} notes` : notesSubjectHeadline(nameZh)}
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
         {en

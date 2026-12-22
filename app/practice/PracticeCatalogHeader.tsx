@@ -1,7 +1,5 @@
 'use client'
 
-import { Suspense } from 'react'
-import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { useLocale } from '@/lib/i18n'
 
@@ -9,14 +7,18 @@ import { useLocale } from '@/lib/i18n'
  * 練習頁上方題庫導覽。有 `?subject=` 時改為 sr-only：學生首屏見題目，
  * 內容仍留喺 DOM 畀讀屏／誠實說明；無參數時可見（揀科入口）。
  * 頁面本身維持 noindex —— 公開索引靠 /subjects。
+ *
+ * inSession 由 server page 讀 searchParams 傳入，唔再用 useSearchParams
+ * 加 Suspense：舊寫法 fallback 同完成段各 render 一份 children，原始
+ * HTML 出現兩個 H1（2026-12-22 SEO smoke）。
  */
-function CatalogBody({
+export default function PracticeCatalogHeader({
+  inSession,
   children,
 }: {
+  inSession: boolean
   children: React.ReactNode
 }) {
-  const params = useSearchParams()
-  const inSession = Boolean(params.get('subject'))
   return (
     <header
       className={
@@ -27,24 +29,6 @@ function CatalogBody({
     >
       {children}
     </header>
-  )
-}
-
-export default function PracticeCatalogHeader({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return (
-    <Suspense
-      fallback={
-        <header className="mx-auto max-w-4xl px-4 pt-8 pb-4 border-b border-line mb-2">
-          {children}
-        </header>
-      }
-    >
-      <CatalogBody>{children}</CatalogBody>
-    </Suspense>
   )
 }
 

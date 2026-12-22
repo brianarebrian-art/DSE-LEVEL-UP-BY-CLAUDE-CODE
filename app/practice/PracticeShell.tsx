@@ -38,9 +38,9 @@ function MissingSubject() {
   return (
     <div className="flex flex-col items-center justify-center gap-4 bg-surface px-4 pb-16 pt-6 text-center text-ink-soft">
       <BookOpen size={36} aria-hidden className="text-accent" />
-      <h1 className="text-xl font-semibold text-ink">
+      <h2 className="text-xl font-semibold text-ink">
         {en ? 'Pick a subject to start' : '先揀一科再開始'}
-      </h1>
+      </h2>
       <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
         {en
           ? 'Practice needs a subject. Choose one from the list, or continue where you left off.'

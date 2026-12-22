@@ -21,6 +21,7 @@ export const PAGE_TITLE_EN: Record<string, string> = {
   '/writing': 'English writing self-assessment',
   '/source-lab': 'Source Lab',
   '/cantonese': 'Everyday Cantonese for newcomers to Hong Kong',
+  '/paper-warrior': 'Printable practice papers',
   '/dse-maths': 'DSE Maths',
   '/dse-english': 'DSE English',
   '/': 'Home',

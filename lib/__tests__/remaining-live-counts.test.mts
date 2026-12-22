@@ -68,7 +68,7 @@ test('admin and practice labels refresh and do not manufacture review coverage',
   const practice = read('app/practice/page.tsx')
   // 2026-12-11 審計：/practice 逐科題數清單已刪，公開索引靠 /subjects。
   // 頁頭文案搬入 PracticeCatalogHeader（跟 locale），揀科入口喺嗰度。
-  assert.match(practice, /<PracticeCatalogHeader>/)
+  assert.match(practice, /<PracticeCatalogHeader inSession=\{inSession\}>/)
   assert.match(practice, /<PracticePageIntro \/>/)
   const header = read('app/practice/PracticeCatalogHeader.tsx')
   assert.match(header, /href="\/subjects"/)

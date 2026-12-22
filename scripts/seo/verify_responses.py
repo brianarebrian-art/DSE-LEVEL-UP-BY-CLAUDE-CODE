@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
 class PageParser(HTMLParser):
@@ -29,12 +29,15 @@ class PageParser(HTMLParser):
         self.buffer = []
         self.script_attrs = {}
         self.ignored = 0
+        self.lang = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags[tag] = self.tags.get(tag, 0) + 1
         if attrs.get('id'):
             self.ids.add(attrs['id'])
+        if tag == 'html':
+            self.lang = attrs.get('lang')
         if tag == 'meta':
             key = attrs.get('name', attrs.get('property', '')).lower()
             self.metadata.setdefault(key, []).append(attrs.get('content', ''))
@@ -69,20 +72,87 @@ class PageParser(HTMLParser):
             self.body_text.append(data)
 
 
+class _NoRedirect(HTTPRedirectHandler):
+    # Redirects are checked as redirects (status + Location), never followed:
+    # following one would grade the destination page under the source path.
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_OPENER = build_opener(_NoRedirect)
+
+
 def fetch(url, user_agent):
     request = Request(url, headers={'User-Agent': user_agent})
     try:
-        response = urlopen(request, timeout=45)
+        response = _OPENER.open(request, timeout=45)
     except HTTPError as error:
         response = error
     headers = {name.lower(): value for name, value in response.headers.items()}
     return response.status, response.geturl(), headers, response.read().decode('utf-8', 'replace')
 
 
+# Description length standard (2026-12-22, Ho approved): Chinese pages
+# 65-80 code points, English pages 140-160, keyed off <html lang>.
+# noindex pages only need exactly one non-empty description.
+DESCRIPTION_RANGES = {'zh': (65, 80), 'en': (140, 160)}
+
+
+def description_issues(lang, descriptions, noindex):
+    if len(descriptions) != 1 or not descriptions[0].strip():
+        return ['Description must be exactly one non-empty value in HTML']
+    if noindex:
+        return []
+    if not lang:
+        return ['Missing html lang']
+    primary = lang.split('-', 1)[0].lower()
+    if primary not in DESCRIPTION_RANGES:
+        return [f'Unsupported html lang {lang}']
+    low, high = DESCRIPTION_RANGES[primary]
+    if not low <= len(descriptions[0]) <= high:
+        return [f'Description must be {low}–{high} Unicode characters for lang {lang}']
+    return []
+
+
+def redirect_issues(item, status, headers):
+    """Expected-redirect routes: status and Location only, no content checks."""
+    issues = []
+    if status != item.get('status', 308):
+        issues.append(f'HTTP {status}')
+    location = headers.get('location', '')
+    if urlsplit(location).path != item['redirect_to']:
+        issues.append(f"Redirect Location {location or '(missing)'} != {item['redirect_to']}")
+    return issues
+
+
+def breadcrumb_issues(item, types):
+    if item.get('noindex', False):
+        return []
+    if item.get('breadcrumb') is False:
+        # Per-route exemption only, and it must carry its reason in the
+        # manifest so the waiver is auditable, never a global relaxation.
+        if not str(item.get('breadcrumb_reason', '')).strip():
+            return ['Breadcrumb exemption missing breadcrumb_reason']
+        return []
+    if 'BreadcrumbList' not in types:
+        return ['Public content missing BreadcrumbList']
+    return []
+
+
 def inspect(origin, canonical_origin, item, name, user_agent, output):
     path = item['path']
     try:
         status, final, headers, html = fetch(origin.rstrip('/') + path, user_agent)
+        if item.get('redirect_to'):
+            record = {
+                'path': path, 'user_agent': name, 'status': status, 'final_url': final,
+                'location': headers.get('location'),
+                'issues': redirect_issues(item, status, headers),
+                'scope': 'Redirect response only; destination checked under its own path',
+            }
+            filename = (path.strip('/').replace('/', '__').replace('?', '_') or 'home') + '-' + name
+            (output / (filename + '.html')).write_text(html, encoding='utf-8')
+            return record
         parser = PageParser()
         parser.feed(html)
         schema, schema_errors = [], []
@@ -106,9 +176,13 @@ def inspect(origin, canonical_origin, item, name, user_agent, output):
             canonical_target = expected_canonical.rstrip('/') if path == '/' else expected_canonical
             if canonical_values != [canonical_target]:
                 issues.append('Canonical missing, duplicated or incorrect')
-            descriptions = parser.metadata.get('description', [])
-            if len(descriptions) != 1 or not 150 <= len(descriptions[0]) <= 160:
-                issues.append('Description must be unique in HTML and 150–160 Unicode characters')
+            if item.get('noindex', False) and not parser.lang:
+                issues.append('Missing html lang')
+            issues.extend(description_issues(
+                parser.lang,
+                parser.metadata.get('description', []),
+                item.get('noindex', False),
+            ))
             for key in ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']:
                 if not parser.metadata.get(key):
                     issues.append('Missing ' + key)
@@ -121,8 +195,7 @@ def inspect(origin, canonical_origin, item, name, user_agent, output):
                 issues.append('Missing JSON-LD')
             issues.extend(schema_errors)
             types = [data.get('@type') for data in schema]
-            if not item.get('noindex', False) and 'BreadcrumbList' not in types:
-                issues.append('Public content missing BreadcrumbList')
+            issues.extend(breadcrumb_issues(item, types))
             if path.startswith('/notes/') and not item.get('noindex', False) and 'TechArticle' not in types:
                 issues.append('Public revision notes missing TechArticle')
             if not nonce_match:
@@ -142,7 +215,7 @@ def inspect(origin, canonical_origin, item, name, user_agent, output):
             'json_ld_errors': schema_errors,
             'internal_links': sorted(set(link for link in parser.links if link.startswith('/') and not link.startswith('//'))),
             'ids': sorted(parser.ids), 'text_length': len(' '.join(parser.body_text)),
-            'in_sitemap': item.get('in_sitemap', False),
+            'in_sitemap': item.get('in_sitemap', False), 'lang': parser.lang,
             'semantic_tags': parser.tags, 'issues': issues,
             'scope': 'HTTP response only; no Search Console or mobile interaction claim',
         }

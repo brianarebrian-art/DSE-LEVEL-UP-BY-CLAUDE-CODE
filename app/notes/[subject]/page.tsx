@@ -4,6 +4,7 @@ import { getActiveSubjects, getSubject } from '@/data/subjects'
 import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
 import { getSubjectStudyNotes } from '@/lib/notes/studyNotes'
 import { dedupeNoteTopics } from '@/lib/notes/topicIndex'
+import { notesSubjectHeadline } from '@/lib/notes/noteHeadline'
 import { SITE_ORIGIN } from '@/lib/site'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import { notesDescription, NOTES_METADATA_OVERRIDES } from '@/app/subjects/seoCopy'
@@ -51,7 +52,8 @@ export default async function NotesSubjectPage({ params }: { params: Promise<{ s
   const topics = allTopics.filter((t) => t.hasNote)
   const topicsWithoutNotes = allTopics.length - topics.length
   const description = NOTES_METADATA_OVERRIDES[subject]?.description ?? notesDescription(meta.name)
-  const h1 = `${meta.name}筆記 · ${meta.nameEn} notes` // i18n-exempt: actual bilingual resource title
+  // headline 同 SSR 可見 H1 同源（NotesSubjectHeader 中文預設版），唔寫中英並列。
+  const h1 = notesSubjectHeadline(meta.name)
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -59,7 +61,7 @@ export default async function NotesSubjectPage({ params }: { params: Promise<{ s
         '@type': 'TechArticle',
         '@id': `${SITE_ORIGIN}/notes/${subject}#resource`,
         url: `${SITE_ORIGIN}/notes/${subject}`,
-        name: h1, // i18n-exempt: server-only JSON-LD 名稱，中英並列
+        name: h1,
         headline: h1,
         description,
         learningResourceType: 'Revision notes',
