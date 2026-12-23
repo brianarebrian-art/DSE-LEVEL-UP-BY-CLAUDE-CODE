@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
+  ANSWER_LANGUAGE_EXCEPTIONS,
+  answerLanguageLabel,
   BILINGUAL_PAPER_SUBJECTS,
   CHINESE_ONLY_PAPER_SUBJECTS,
   ENGLISH_PAPER_SUBJECTS,
@@ -110,6 +112,80 @@ test('25-subject HKDSE language classification covers 3 zh-only + 2 en-only + 20
   // Bilingual dual-paper subject switches smoothly
   assert.equal(practiceText('math', '求解', 'Find the value', 'zh'), '求解')
   assert.equal(practiceText('math', '求解', 'Find the value', 'en'), 'Find the value')
+})
+
+test('answerLanguageLabel: 25 subjects non-empty zh+en, 5 exceptions carry exception sentence, other 20 do not', () => {
+  const all = [
+    ...CHINESE_ONLY_PAPER_SUBJECTS,
+    ...ENGLISH_PAPER_SUBJECTS,
+    ...BILINGUAL_PAPER_SUBJECTS,
+  ]
+  assert.equal(all.length, 25)
+  assert.deepEqual(Object.keys(ANSWER_LANGUAGE_EXCEPTIONS).sort(), [
+    'ethics-religious',
+    'm1',
+    'm2',
+    'math',
+    'music',
+  ])
+
+  const exceptionSentences = {
+    zh: [
+      '數學必修同延伸部分須用同一語言版本。',
+      '音樂所有卷別須用同一語言。',
+      '2027 年卷二單元一佛教只設中文版。',
+    ],
+    en: [
+      'Mathematics compulsory and extended parts must use the same language version.',
+      'All Music papers must use the same language.',
+      'In 2027, Paper 2 Unit 1 (Buddhism) is offered in Chinese only.',
+    ],
+  }
+
+  for (const id of all) {
+    for (const locale of ['zh', 'en'] as const) {
+      const label = answerLanguageLabel(id, locale)
+      assert.ok(label.trim().length > 0, `${id} ${locale} label must be non-empty`)
+      const exception = ANSWER_LANGUAGE_EXCEPTIONS[id]
+      if (exception) {
+        assert.ok(
+          label.includes(exception[locale]),
+          `${id} ${locale} label must include its exception sentence`,
+        )
+      } else {
+        for (const sentence of exceptionSentences[locale]) {
+          assert.ok(
+            !label.includes(sentence),
+            `${id} ${locale} label must not include exception sentence: ${sentence}`,
+          )
+        }
+      }
+    }
+  }
+
+  // 分類句逐字（清單批准文字）
+  assert.equal(
+    answerLanguageLabel('chinese', 'zh'),
+    '本科只設中文試卷，題目以中文作答；介面語言跟你嘅選擇。',
+  )
+  assert.equal(
+    answerLanguageLabel('english', 'en'),
+    'This subject is examined in English only, so its questions stay in English; the interface around them follows your language choice.',
+  )
+  assert.equal(
+    answerLanguageLabel('physics', 'zh'),
+    '本科設中文版同英文版試卷，報考時揀一種語言版本。',
+  )
+  assert.equal(
+    answerLanguageLabel('physics', 'en'),
+    'This subject offers Chinese and English paper versions; you choose one language version when you enter.',
+  )
+  assert.equal(
+    answerLanguageLabel('ethics-religious', 'en'),
+    'This subject offers Chinese and English paper versions; you choose one language version when you enter. In 2027, Paper 2 Unit 1 (Buddhism) is offered in Chinese only.',
+  )
+  assert.equal(answerLanguageLabel('unknown-subject', 'zh'), '')
+  assert.equal(answerLanguageLabel(null, 'en'), '')
 })
 
 test('DOCX Layer 1 + Layer 5: seededOptionOrder is deterministic per student and independent across students', () => {

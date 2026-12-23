@@ -82,6 +82,67 @@ export function hasBilingualDsePaper(subjectId: string | null | undefined): bool
 }
 
 /**
+ * 作答語言例外（考評局《2027 年香港中學文憑考試考試規則》第 2.2 段，
+ * 加 2027 報考須知第 6 段）。只記 5 個 subject id，例外句跟標籤一齊顯示。
+ */
+export const ANSWER_LANGUAGE_EXCEPTIONS: Record<string, { zh: string; en: string }> = {
+  math: {
+    zh: '數學必修同延伸部分須用同一語言版本。',
+    en: 'Mathematics compulsory and extended parts must use the same language version.',
+  },
+  m1: {
+    zh: '數學必修同延伸部分須用同一語言版本。',
+    en: 'Mathematics compulsory and extended parts must use the same language version.',
+  },
+  m2: {
+    zh: '數學必修同延伸部分須用同一語言版本。',
+    en: 'Mathematics compulsory and extended parts must use the same language version.',
+  },
+  music: {
+    zh: '音樂所有卷別須用同一語言。',
+    en: 'All Music papers must use the same language.',
+  },
+  'ethics-religious': {
+    zh: '2027 年卷二單元一佛教只設中文版。',
+    en: 'In 2027, Paper 2 Unit 1 (Buddhism) is offered in Chinese only.',
+  },
+}
+
+/**
+ * 作答語言標籤句，科目頁同列印頁共用同一函數同一文字。
+ * 分類由上面三個 Set 決定；介面語言跟學生選擇，唔跟卷面語言。
+ * 未知 subject id 回傳空字串，唔猜分類。
+ */
+export function answerLanguageLabel(
+  subjectId: string | null | undefined,
+  locale: Locale,
+): string {
+  if (!subjectId) return ''
+  let base: string
+  if (isChineseOnlyPaperSubject(subjectId)) {
+    base =
+      locale === 'en'
+        ? 'This subject is examined in Chinese only, so its questions stay in Chinese; the interface around them follows your language choice.'
+        : '本科只設中文試卷，題目以中文作答；介面語言跟你嘅選擇。'
+  } else if (isEnglishPaperSubject(subjectId)) {
+    base =
+      locale === 'en'
+        ? 'This subject is examined in English only, so its questions stay in English; the interface around them follows your language choice.'
+        : '本科只設英文試卷，題目以英文作答；介面語言跟你嘅選擇。'
+  } else if (hasBilingualDsePaper(subjectId)) {
+    base =
+      locale === 'en'
+        ? 'This subject offers Chinese and English paper versions; you choose one language version when you enter.'
+        : '本科設中文版同英文版試卷，報考時揀一種語言版本。'
+  } else {
+    return ''
+  }
+  const exception = ANSWER_LANGUAGE_EXCEPTIONS[subjectId]
+  if (!exception) return base
+  return locale === 'en' ? `${base} ${exception.en}` : `${base}${exception.zh}`
+}
+
+/**
  * 題幹、選項、解析跟考卷，不跟介面語言。
  * 英文卷用英文欄（沒有英文欄時才用原文）；其他卷一律用原文。
  */

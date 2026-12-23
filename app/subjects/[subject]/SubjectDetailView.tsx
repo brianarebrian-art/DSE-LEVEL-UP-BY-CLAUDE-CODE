@@ -16,7 +16,7 @@ import { topicEvidence } from '@/lib/topicEvidence'
 import { isMCExamFormat, PAPER_STRUCTURE, QUESTION_KIND_LABELS } from '@/data/dse-paper-formats'
 import { notPractisedSentence } from '@/lib/notPractisedHere'
 import { subjectGeneralFaq } from '../seoCopy'
-import { isChineseOnlyPaperSubject, isEnglishPaperSubject } from '@/lib/localePreference'
+import { answerLanguageLabel } from '@/lib/localePreference'
 import { BANK_UPDATED_AT } from '@/data/questions/bank-dates.generated'
 import SetTextPracticeSection from './SetTextPracticeSection'
 import { trackAggregateEvent } from '@/lib/attribution'
@@ -199,15 +199,9 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             {name}
           </h1>
  <p className="text-ink-muted text-lg">{description}</p>
-          {(isChineseOnlyPaperSubject(meta.id) || isEnglishPaperSubject(meta.id)) && (
+          {answerLanguageLabel(meta.id, locale) && (
             <p className="mt-2 text-sm text-ink-muted">
-              {isChineseOnlyPaperSubject(meta.id)
-                ? en
-                  ? 'This subject is examined in Chinese only, so its questions stay in Chinese; the interface around them follows your language choice.'
-                  : '本科只設中文試卷，題目以中文作答；介面語言跟你嘅選擇。'
-                : en
-                  ? 'This subject is examined in English only, so its questions stay in English; the interface around them follows your language choice.'
-                  : '本科只設英文試卷，題目以英文作答；介面語言跟你嘅選擇。'}
+              {answerLanguageLabel(meta.id, locale)}
             </p>
           )}
           {comingSoon

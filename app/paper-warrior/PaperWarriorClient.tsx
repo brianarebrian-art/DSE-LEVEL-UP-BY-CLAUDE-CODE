@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Printer, FileText, RefreshCw, ArrowRight, CheckCircle, AlertCircle, AlertTriangle, Info } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import {
+  answerLanguageLabel,
   isChineseOnlyPaperSubject,
   isEnglishPaperSubject,
 } from '@/lib/localePreference'
@@ -790,6 +791,13 @@ export default function PaperWarriorClient() {
                     {tr('英文卷', 'English paper')}
                   </button>
                 </div>
+              )}
+              {/* 作答語言標籤：介面語言跟 useLocale，唔跟卷面語言；
+                  倫理與宗教揀英文卷照出佛教例外句。 */}
+              {answerLanguageLabel(subject, locale) && (
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                  {answerLanguageLabel(subject, locale)}
+                </p>
               )}
             </div>
           </div>
