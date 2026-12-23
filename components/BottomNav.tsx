@@ -6,6 +6,7 @@ import { useEffect } from 'react'
 import { BookOpen, NotebookPen, Printer, UserRound, Leaf } from 'lucide-react'
 import { useT, useLocale } from '@/lib/i18n'
 import { isImmersiveRoute } from '@/lib/immersiveRoutes'
+import { navTabForPath } from '@/lib/navActive'
 
 /** Morandi shell: five tabs — 練習／筆記／列印卷／我的／陪伴（新資訊架構）。
  *  「呼吸」承載情緒支援入口，取代全站右下浮掣（浮掣碌動時遮題幹／解析）。 */
@@ -42,7 +43,7 @@ export default function BottomNav() {
     >
       <ul className="flex">
         {tabs.map(({ href, label, Icon }) => {
-          const active = pathname === href || pathname.startsWith(`${href}/`)
+          const active = navTabForPath(pathname) === href
           return (
             <li key={href} className="min-w-0 flex-1">
               <Link

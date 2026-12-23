@@ -13,6 +13,7 @@ import { showsStudentLanguageControl } from '@/lib/localePreference'
 import LanguageToggle from '@/components/LanguageToggle'
 import { A11yButton } from '@/components/A11yButton'
 import { useT, useLocale } from '@/lib/i18n'
+import { navTabForPath } from '@/lib/navActive'
 
 // Phase 2 Task 1（Kate/Leo 2026-07-18）：light-first 清晨圖書館。純白底 + #1A1A1A 文字
 // + 青色 accent；實心青掣用 accent-strong。
@@ -182,7 +183,7 @@ export default function Navbar() {
                   prefetch={NAV_PREFETCH_OFF.has(l.href) ? false : undefined}
                   onClick={() => setOpen(false)}
                   className={`min-h-11 flex items-center border-b border-line text-sm ${
- pathname === l.href || pathname.startsWith(`${l.href}/`)
+ navTabForPath(pathname) === l.href
  ? 'text-accent font-medium'
  : 'text-ink-soft hover:text-accent'
  }`}

@@ -41,6 +41,7 @@ const LABELS: Record<string, { zh: string; en: string }> = {
   dse_daily_spectrum: { zh: '每日難度分佈', en: 'Daily difficulty spread' },
   // 2026-10-02 起已停止記錄（練習頁心情小卡已刪）；保留標籤，令舊資料仍然認得出、刪得走。
   dse_emotion_log: { zh: '舊情緒記錄（已停止記錄，永不上雲）', en: 'Old mood records (no longer recorded, never uploaded)' },
+  dse_written_drafts: { zh: '書寫題未提交草稿（只存呢部裝置，永不上雲）', en: 'Unsubmitted written-answer drafts (this device only, never uploaded)' },
   dse_writing_draft: { zh: '寫作草稿（登入並同意後同步文字）', en: 'Writing draft (text syncs after sign-in and consent)' },
   dse_logic_log: { zh: '邏輯日誌備註（登入並同意後同步文字）', en: 'Logic-log notes (text syncs after sign-in and consent)' },
   dse_logic_log_ts: { zh: '邏輯日誌每日本機時間記號', en: 'Logic-log per-day local time markers' },

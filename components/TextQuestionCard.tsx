@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CheckCircle2, Lightbulb, Flag } from 'lucide-react'
 import MathText from '@/components/MathText'
 import QuestionMedia from '@/components/QuestionMedia'
@@ -9,6 +9,7 @@ import { useLocale } from '@/lib/i18n'
 import { practiceText } from '@/lib/localePreference'
 import type { TextQuestion } from '@/data/questions/types'
 import { fetchWrittenKey } from '@/lib/practice/checkClient'
+import { clearWrittenDraft, loadWrittenDraft, saveWrittenDraft } from '@/lib/writtenDraft'
 import TableQuestionInput, { isRenderableTable } from '@/components/TableQuestionInput'
 import InteractiveQuestionInput, {
   isRenderableCloze,
@@ -52,14 +53,15 @@ export default function TextQuestionCard({
   const en = locale === 'en'
   const tr = (zh: string, e?: string) => (en && e ? e : zh)
 
- const [value, setValue] = useState('')
-  const [tableValues, setTableValues] = useState<Record<string, string>>({})
+ const [restoredDraft] = useState(() => loadWrittenDraft(q.id))
+ const [value, setValue] = useState(restoredDraft?.value ?? '')
+  const [tableValues, setTableValues] = useState<Record<string, string>>(restoredDraft?.table ?? {})
   // 表格題：用逐格輸入；唔識嘅子格式 fallback 純文字自評，唔好爛題。
   const tableSpec = q.format === 'table' ? (en && q.tableEn ? q.tableEn : q.table) : undefined
   const isTable = isRenderableTable(tableSpec)
   const hasTableInput = Object.values(tableValues).some((v) => v.trim().length > 0)
   // 配對／填空／真假：逐項輸入，server 逐項判分；結構唔啱 fallback 純文字自評。
-  const [interactiveValues, setInteractiveValues] = useState<Record<string, string>>({})
+  const [interactiveValues, setInteractiveValues] = useState<Record<string, string>>(restoredDraft?.interactive ?? {})
   const interactiveFormat =
     q.format === 'matching' ||
     q.format === 'cloze' ||
@@ -93,7 +95,7 @@ export default function TextQuestionCard({
   const hasInteractiveInput = Object.values(interactiveValues).some((v) => v.trim().length > 0)
   // 繪圖／材料／程式碼／五線譜：逐項輸入，server 判分（drawing 自評）；
   // 結構唔啱 fallback 純文字自評。
-  const [writtenValues, setWrittenValues] = useState<Record<string, string>>({})
+  const [writtenValues, setWrittenValues] = useState<Record<string, string>>(restoredDraft?.written ?? {})
   const writtenFormat =
     q.format === 'drawing' ||
     q.format === 'stimulus' ||
@@ -113,6 +115,11 @@ export default function TextQuestionCard({
     (writtenFormat === 'staff_notation' && isRenderableStaffNotation(staffSpec))
   const hasWrittenInput = Object.values(writtenValues).some((v) => v.trim().length > 0)
  const [submitted, setSubmitted] = useState(false)
+  // 防呆：輸入即自動存本機草稿，誤撳離開唔唔見；提交後清除。永不上雲。
+  useEffect(() => {
+    if (submitted) clearWrittenDraft(q.id)
+    else saveWrittenDraft(q.id, { value, table: tableValues, interactive: interactiveValues, written: writtenValues })
+  }, [q.id, submitted, value, tableValues, interactiveValues, writtenValues])
  const [marked, setMarked] = useState<'correct' | 'wrong' | null>(null)
  const [opening, setOpening] = useState(false)
  const [openError, setOpenError] = useState<string | null>(null)
@@ -210,6 +217,11 @@ export default function TextQuestionCard({
                 onChange={(k, v) => setInteractiveValues((prev) => ({ ...prev, [k]: v }))}
               />
             </div>
+          ) : null}
+ {restoredDraft && !submitted ? (
+            <p role="status" className="mb-2 text-xs text-ink-muted">
+              {en ? 'Your earlier draft on this device has been restored.' : '已恢復你之前喺呢部裝置寫低嘅草稿。'}
+            </p>
           ) : null}
  <textarea
             rows={2}

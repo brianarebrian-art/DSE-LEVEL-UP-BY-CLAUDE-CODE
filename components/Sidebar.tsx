@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { useT, useLocale } from '@/lib/i18n'
 import { isImmersiveRoute } from '@/lib/immersiveRoutes'
+import { navTabForPath } from '@/lib/navActive'
 
 /** Morandi shell: narrow left rail — five primary tabs match BottomNav
  * （練習、筆記、列印卷、我的、陪伴）。2026-12-16 P3：移除空白「更多」組
@@ -30,7 +31,8 @@ const SIDEBAR_PREFETCH_OFF: ReadonlySet<string> = new Set(
 
 function isActive(pathname: string, href: string, exact: boolean): boolean {
   if (href.includes('#')) return false
-  return exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`)
+  if (exact) return pathname === href
+  return navTabForPath(pathname) === href
 }
 
 export default function Sidebar() {
