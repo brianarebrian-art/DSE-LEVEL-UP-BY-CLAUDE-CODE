@@ -1127,7 +1127,7 @@ export default function PracticeSession({
 
         {/* 練習頂欄：返回｜科目｜題序；次要工具收入「更多」。判斷軌喺下面。 */}
         <div className="focus-dim sticky top-0 z-30 practice-sticky-head -mt-2 border-b border-line bg-surface pt-3 pb-3 mb-3">
- <div className="flex items-center gap-2 text-sm">
+ <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
  <Link
               href="/subjects"
               onClick={() => trackAggregateEvent('practice_exit', {
@@ -1141,7 +1141,7 @@ export default function PracticeSession({
  <span className="whitespace-nowrap text-xs">{tr('返回', 'Back')}</span>
  </Link>
             {subjectMeta && (
-              <span className="min-w-0 flex-1 break-words text-[13px] leading-tight text-ink-soft font-medium sm:text-sm">
+              <span className="min-w-[8.5rem] flex-1 break-normal text-[13px] leading-tight text-ink-soft font-medium sm:text-sm">
                 {tr(subjectMeta.name, subjectMeta.nameEn)}
               </span>
             )}
@@ -1160,7 +1160,7 @@ export default function PracticeSession({
               </span>
  )}
  <span className="ml-auto flex items-center gap-1.5 shrink-0">
- <span className="text-sm sm:text-base text-ink tabular-nums font-medium">
+ <span className="whitespace-nowrap text-sm sm:text-base text-ink tabular-nums font-medium">
                 {t.practice.progress.replace('{n}', String(current + 1)).replace('{total}', String(totalQ))}
               </span>
               {showElapsed && (

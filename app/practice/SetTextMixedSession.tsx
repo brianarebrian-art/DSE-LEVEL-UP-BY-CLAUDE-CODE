@@ -258,8 +258,8 @@ export default function SetTextMixedSession({
   return (
     <div className="practice-session min-h-screen bg-surface px-4 py-6 text-ink sm:px-8 sm:py-10">
       <div className="mx-auto max-w-2xl">
-        <div className="chrome-material sticky top-0 z-30 -mx-1 mb-4 flex items-center justify-between gap-2 border-b border-line px-1 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
-          <span className="flex min-w-0 items-center gap-2">
+        <div className="chrome-material sticky top-0 z-30 -mx-1 mb-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-line px-1 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
+          <span className="flex min-w-[8.5rem] flex-1 items-center gap-2">
             <span className="min-w-0 text-[13px] font-medium leading-tight text-ink">
               {tr(`中國語文 · 《${textName}》`, `Chinese Language · ${textName}`)}
             </span>
@@ -267,7 +267,7 @@ export default function SetTextMixedSession({
               {tr(`第 ${idx + 1} / ${items.length} 條`, `${idx + 1} of ${items.length}`)}
             </span>
           </span>
-          <span className="flex items-center gap-2 sm:gap-3">
+          <span className="ml-auto flex flex-wrap items-center justify-end gap-2 sm:gap-3">
             <span className="text-[11px] text-ink-muted">
               {tr(`混合練習 · ${typeLabel.zh}`, `Mixed · ${typeLabel.en}`)}
             </span>

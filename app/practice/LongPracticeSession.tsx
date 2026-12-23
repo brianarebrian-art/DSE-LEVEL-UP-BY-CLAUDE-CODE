@@ -269,8 +269,8 @@ export default function LongPracticeSession({
     // A11yButton !inline-flex）。缺呢個 class 時，md+ 會頂欄＋FAB 雙入口開同一個 panel。
     <div className="practice-session min-h-screen bg-surface px-4 py-6 text-ink sm:px-8 sm:py-10">
       <div className="mx-auto max-w-2xl">
-        <div className="chrome-material sticky top-0 z-30 -mx-1 mb-4 flex items-center justify-between gap-2 border-b border-line px-1 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
-          <span className="flex min-w-0 items-center gap-2">
+        <div className="chrome-material sticky top-0 z-30 -mx-1 mb-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-line px-1 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
+          <span className="flex min-w-[8.5rem] flex-1 items-center gap-2">
             {/* 科目名同 MC 頂欄一致（2026-12-12 真機：書寫頁頂欄冇科目名）。 */}
             <span className="min-w-0 text-[13px] font-medium leading-tight text-ink">
               {(() => { const m = getSubject(subjectId); return m ? tr(m.name, m.nameEn) : tr('練習', 'Practice') })()}
@@ -279,7 +279,7 @@ export default function LongPracticeSession({
               {tr(`第 ${idx + 1} / ${questions.length} 條`, `${idx + 1} of ${questions.length}`)}
             </span>
           </span>
-          <span className="flex items-center gap-2 sm:gap-3">
+          <span className="ml-auto flex flex-wrap items-center justify-end gap-2 sm:gap-3">
             <span className="text-[11px] text-ink-muted">
               {sessionLabel ? tr(sessionLabel.zh, sessionLabel.en) : tr('書寫練習 · 自評制', 'Written practice · self-assessed')}
             </span>

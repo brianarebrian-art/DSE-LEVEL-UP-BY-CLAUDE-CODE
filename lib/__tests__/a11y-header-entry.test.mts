@@ -97,3 +97,21 @@ test('emotional support has no floating button; entry lives in shell navigation'
   assert.doesNotMatch(g, /a11y-fab|data-a11y-trigger/)
   assert.doesNotMatch(css, /body:has\(\[data-a11y-trigger\]\)[^{]*(sos|support)/i)
 })
+
+test('practice headers wrap instead of squeezing the subject name vertical (en, 2026-12-23)', () => {
+  // English header: Back + "English Language" + "Question 1 / 10" + More +
+  // "Reading settings" cannot fit one phone row. The row must wrap and the
+  // subject keeps a minimum width, so it never breaks letter by letter and
+  // the reading-settings pill is never pushed off screen.
+  const s = read('app/practice/PracticeSession.tsx')
+  assert.match(s, /flex flex-wrap items-center gap-x-2 gap-y-1\.5 text-sm/)
+  assert.match(s, /min-w-\[8\.5rem\] flex-1 break-normal/)
+  assert.doesNotMatch(s, /flex-1 break-words text-\[13px\]/)
+  assert.match(s, /whitespace-nowrap text-sm sm:text-base text-ink tabular-nums/)
+  for (const file of ['app/practice/LongPracticeSession.tsx', 'app/practice/SetTextMixedSession.tsx']) {
+    const src = read(file)
+    assert.match(src, /flex flex-wrap items-center justify-between gap-x-2 gap-y-1\.5/, file)
+    assert.match(src, /flex min-w-\[8\.5rem\] flex-1 items-center gap-2/, file)
+    assert.match(src, /ml-auto flex flex-wrap items-center justify-end gap-2/, file)
+  }
+})
