@@ -108,10 +108,15 @@ test('practice headers wrap instead of squeezing the subject name vertical (en, 
   assert.match(s, /min-w-\[8\.5rem\] flex-1 break-normal/)
   assert.doesNotMatch(s, /flex-1 break-words text-\[13px\]/)
   assert.match(s, /whitespace-nowrap text-sm sm:text-base text-ink tabular-nums/)
+  // 2026-12-23 真機截圖（大字級）：右邊工具組本身闊過手機畫面，
+  // shrink-0 會令 Reading settings 出界截斷。工具組要自己換行。
+  assert.match(s, /ml-auto flex max-w-full flex-wrap items-center justify-end gap-1\.5/)
+  assert.doesNotMatch(s, /ml-auto flex items-center gap-1\.5 shrink-0/)
   for (const file of ['app/practice/LongPracticeSession.tsx', 'app/practice/SetTextMixedSession.tsx']) {
     const src = read(file)
     assert.match(src, /flex flex-wrap items-center justify-between gap-x-2 gap-y-1\.5/, file)
     assert.match(src, /flex min-w-\[8\.5rem\] flex-1 items-center gap-2/, file)
-    assert.match(src, /ml-auto flex flex-wrap items-center justify-end gap-2/, file)
+    assert.match(src, /min-w-\[7rem\] flex-1 break-normal text-\[13px\]/, file)
+    assert.match(src, /ml-auto flex max-w-full flex-wrap items-center justify-end gap-2/, file)
   }
 })

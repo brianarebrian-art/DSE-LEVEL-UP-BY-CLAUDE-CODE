@@ -272,14 +272,14 @@ export default function LongPracticeSession({
         <div className="chrome-material sticky top-0 z-30 -mx-1 mb-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-line px-1 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
           <span className="flex min-w-[8.5rem] flex-1 items-center gap-2">
             {/* 科目名同 MC 頂欄一致（2026-12-12 真機：書寫頁頂欄冇科目名）。 */}
-            <span className="min-w-0 text-[13px] font-medium leading-tight text-ink">
+            <span className="min-w-[7rem] flex-1 break-normal text-[13px] font-medium leading-tight text-ink">
               {(() => { const m = getSubject(subjectId); return m ? tr(m.name, m.nameEn) : tr('練習', 'Practice') })()}
             </span>
             <span className="shrink-0 whitespace-nowrap text-xs text-ink-muted">
               {tr(`第 ${idx + 1} / ${questions.length} 條`, `${idx + 1} of ${questions.length}`)}
             </span>
           </span>
-          <span className="ml-auto flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+          <span className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2 sm:gap-3">
             <span className="text-[11px] text-ink-muted">
               {sessionLabel ? tr(sessionLabel.zh, sessionLabel.en) : tr('書寫練習 · 自評制', 'Written practice · self-assessed')}
             </span>

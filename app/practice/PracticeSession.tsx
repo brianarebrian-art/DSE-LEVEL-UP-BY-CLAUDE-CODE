@@ -1159,7 +1159,7 @@ export default function PracticeSession({
                     : tr('專攻運算', 'Calculation focus')}
               </span>
  )}
- <span className="ml-auto flex items-center gap-1.5 shrink-0">
+ <span className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-1.5">
  <span className="whitespace-nowrap text-sm sm:text-base text-ink tabular-nums font-medium">
                 {t.practice.progress.replace('{n}', String(current + 1)).replace('{total}', String(totalQ))}
               </span>
