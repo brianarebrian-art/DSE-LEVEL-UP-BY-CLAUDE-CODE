@@ -82,8 +82,8 @@ export const ABOUT_FAQS: FaqEntry[] = [
   },
   {
     qZh: '列印練習卷點收費？', qEn: 'How much do printable practice papers cost?',
-    aZh: '列印練習卷免費試 1 份，之後單份 HK$12、10 份套裝 HK$79。基本練習免費，收費只係列印卷。（最後更新：2026-12-19）',
-    aEn: 'Printable papers start with one free trial paper, then HK$12 single or HK$79 for a pack of 10. Core practice stays free; only printing is charged. (Last updated: 2026-12-19)',
+    aZh: '列印練習卷免費試 1 份，之後單份 HK$12、10 份套裝 HK$79。基本練習免費。收費項目係列印練習卷，同未公開開賣嘅付費筆記。（最後更新：2026-12-24）',
+    aEn: 'Printable papers start with one free trial paper, then HK$12 single or HK$79 for a pack of 10. Core practice stays free. The paid items are printable practice papers and paid notes, which are not on public sale yet. (Last updated: 2026-12-24)',
   },
   {
     qZh: '免費試 1 份點運作？', qEn: 'How does the free trial paper work?',
@@ -102,13 +102,13 @@ export const ABOUT_FAQS: FaqEntry[] = [
   },
   {
     qZh: '免費筆記同付費筆記有咩分別？', qEn: 'What is the difference between free and paid notes?',
-    aZh: '免費筆記係線上課題筆記，隨時睇同列印；付費筆記係逐課題 PDF 考試工具版，計劃價 HK$39 一課題、HK$99 三課題可跨科。付費筆記未公開開賣，而家買唔到，冇公布開賣日期。（最後更新：2026-12-19）',
-    aEn: 'Free notes are online topic notes you can read and print anytime; paid notes are per-topic PDF exam-tool editions, planned at HK$39 per topic or HK$99 for any three topics across subjects. Paid notes are not on public sale yet, cannot be bought now, and no launch date has been announced. (Last updated: 2026-12-19)',
+    aZh: '免費筆記係線上課題筆記，隨時睇同列印；付費筆記係逐課題 PDF 考試工具版，計劃價 HK$39 一課題、HK$99 三課題計劃價，跨科未開放。付費筆記測試員限定，未公開開賣，而家買唔到，冇公布開賣日期。（最後更新：2026-12-24）',
+    aEn: 'Free notes are online topic notes you can read and print anytime; paid notes are per-topic PDF exam-tool editions, planned at HK$39 per topic or HK$99 for three topics as a planned price; mixing subjects is not open yet. Paid notes are tester-only, not on public sale yet, cannot be bought now, and no launch date has been announced. (Last updated: 2026-12-24)',
   },
   {
     qZh: '付費筆記而家買唔買得？', qEn: 'Can I buy paid notes now?',
-    aZh: '未公開開賣，而家買唔到，亦冇公布開賣日期。計劃價 HK$39 一課題、HK$99 三課題可跨科，免費筆記照舊免費睇。（最後更新：2026-12-19）',
-    aEn: 'Paid notes are not on public sale yet and cannot be bought now, with no launch date announced. Planned pricing is HK$39 per topic or HK$99 for any three topics across subjects; free notes stay free. (Last updated: 2026-12-19)',
+    aZh: '測試員限定，未公開開賣，而家買唔到，亦冇公布開賣日期。計劃價 HK$39 一課題、HK$99 三課題計劃價，跨科未開放，免費筆記照舊免費睇。（最後更新：2026-12-24）',
+    aEn: 'Paid notes are tester-only, not on public sale yet and cannot be bought now, with no launch date announced. Planned pricing is HK$39 per topic or HK$99 for three topics as a planned price; mixing subjects is not open yet. Free notes stay free. (Last updated: 2026-12-24)',
   },
   {
     qZh: 'DSE 數學課題練習點開始？', qEn: 'How do I start HKDSE maths topic practice?',
