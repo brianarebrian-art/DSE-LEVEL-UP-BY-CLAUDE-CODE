@@ -32,7 +32,7 @@ test('EXP 只加唔減，段位只升唔跌 —— 考得差唔可以令學生�
 test('答錯晒都要有 EXP —— 越弱嘅學生唔可以獲得越少回饋', () => {
   const zero = attemptExp({ score: 0, total: 20 })
   assert.ok(zero > 0, '零分一節攞唔到任何 EXP —— 對基礎薄弱嘅學生等於做咗等於冇做')
-  // 但答啱仍然要明顯著數，否則獎勵同表現脫鈎
+  // 但揀中仍然要明顯著數，否則獎勵同表現脫鈎
   assert.ok(attemptExp({ score: 20, total: 20 }) > zero * 3, '滿分同零分嘅差距太細，EXP 失去意義')
 })
 

@@ -34,7 +34,7 @@ import { SESSION_SIZE } from '@/lib/entitlements'
 // 聚合數字用途係量度平台自己，唔會、亦唔准提供畀任何第三方（約束 2）。
 //
 // ── 「即時睇住學生做緊邊條題」點解唔喺呢度（2026-09-07）────────────────
-// 要做到逐個學生、逐條題、即時見到答啱定答錯，需要 `dse_active_session`
+// 要做到逐個學生、逐條題、即時見到揀中定未揀中，需要 `dse_active_session`
 // （入面有 questionIds、answers[].selectedZh、answers[].isCorrect、current）。
 // 三條條文各自獨立擋住：
 //   · §16.E 約束 5 —— 答案原文禁止上雲，2026-09-04 修訂明文【不】涵蓋此項

@@ -37,7 +37,7 @@ export function BreadcrumbView({ items }: { items: Crumb[] }) {
         {items.map((item, index) => (
           <li key={item.path} className="flex items-center gap-2">
             {index > 0 && <span aria-hidden="true">/</span>}
-            {index === items.length - 1 ? <span aria-current="page">{label(item)}</span> : <Link className="underline underline-offset-4 hover:text-accent" href={item.path}>{label(item)}</Link>}
+            {index === items.length - 1 ? <span aria-current="page">{label(item)}</span> : <Link className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-accent" href={item.path}>{label(item)}</Link>}
           </li>
         ))}
       </ol>

@@ -33,7 +33,7 @@ test('正常紀錄照樣寫得入', () => {
   assert.equal(count(), 3)
 })
 
-test('答啱多過總題數 —— 擋（就係嗰條 10000/100）', () => {
+test('揀中多過總題數 —— 擋（就係嗰條 10000/100）', () => {
   reset()
   recordAttempt(rec(10000, 100) as never)
   assert.equal(count(), 0)

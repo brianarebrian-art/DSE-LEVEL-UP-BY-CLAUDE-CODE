@@ -28,11 +28,11 @@ export default function GuestSessionGate({ returnPath }: { returnPath: string })
   return (
     <div className="mx-auto flex max-w-lg flex-col items-center px-4 pb-16 pt-10 text-center">
       <h1 className="text-2xl font-medium text-ink">
-        {en ? 'Today’s free set is done — sign in to keep practising, or come back tomorrow' : '今日免費嗰節做完喇，登入免費繼續，或者明日再嚟'}
+        {en ? 'Today’s free set is done — sign in for unlimited practice, or come back tomorrow' : '今日免費嗰節做完喇，登入後無限練習，或者明日再嚟'}
       </h1>
       <p className="mt-4 text-sm leading-relaxed text-ink-muted">
         {en
-          ? `Visitors get one free set of ${GUEST_FREE_SESSION_QUESTIONS} questions every day (resets 4am Hong Kong time). Sign in with Google to keep practising for free today — signing in never starts a charge, and basic features are free with no ads.`
+          ? `Visitors get one free set of ${GUEST_FREE_SESSION_QUESTIONS} questions every day (resets 4am Hong Kong time). Sign in with Google for unlimited practice — signing in never starts a charge, and basic features are free with no ads.`
           : `訪客每日免費試 1 節 ${GUEST_FREE_SESSION_QUESTIONS} 題（香港時間凌晨 4 點重置）。用 Google 登入就可以今日繼續免費做練習，唔會自動收費；基本功能免費，冇廣告。`}
       </p>
       <SignInBenefits en={en} className="mt-5 w-full max-w-md" />

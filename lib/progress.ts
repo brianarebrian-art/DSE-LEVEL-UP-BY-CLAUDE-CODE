@@ -106,7 +106,7 @@ function isPossibleAttempt(a: AttemptRecord): boolean {
   if (!Number.isFinite(score) || !Number.isFinite(total)) return false
   if (!Number.isInteger(total) || total <= 0) return false
   if (!Number.isInteger(score) || score < 0) return false
-  if (score > total) return false // 答啱多過總題數 —— 呢個係嗰條 10000/100
+  if (score > total) return false // 揀中多過總題數 —— 呢個係嗰條 10000/100
   return true
 }
 

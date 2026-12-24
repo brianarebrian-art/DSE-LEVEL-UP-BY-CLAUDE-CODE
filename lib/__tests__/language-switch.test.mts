@@ -138,7 +138,7 @@ test('練習頂欄在語言按鈕下方開始，避免蓋住題幹', () => {
   const sticky = session.slice(Math.max(0, stickyAt - 80), stickyAt + 220)
   // 語言列已入流（immersive-lang-bar 排喺 children 之前），頂欄唔再要
   // pt-14 避浮掣；sticky 本身貼頂，唔會同語言列重疊。
-  assert.match(sticky, /sticky top-0 z-30 practice-sticky-head/)
+  assert.match(sticky, /sticky top-16 z-30 practice-sticky-head/)
   assert.doesNotMatch(sticky, /pt-14/)
   const shell = read('components/AppShell.tsx')
   assert.ok(
@@ -159,7 +159,7 @@ test('練習頂欄在語言按鈕下方開始，避免蓋住題幹', () => {
   assert.match(longCard, /practiceText\(q\.subject, q\.content, q\.contentEn, locale\)/)
   const long = read('app/practice/LongPracticeSession.tsx')
   // 同 MC 一樣靠入流語言列，書寫頂欄 sticky 貼頂連 safe-area，唔用 pt-14。
-  assert.match(long, /sticky top-0 z-30[^"]*pt-\[max\(12px,env\(safe-area-inset-top\)\)\]/)
+  assert.match(long, /sticky top-16 z-30[^"]*pt-\[max\(12px,env\(safe-area-inset-top\)\)\]/)
   assert.doesNotMatch(long, /pt-14/)
   assert.match(read('components/founder/FounderShell.tsx'), /^(?![\s\S]*LanguageToggle)/)
 })

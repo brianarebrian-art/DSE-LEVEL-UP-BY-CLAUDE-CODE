@@ -50,13 +50,13 @@ export function PracticePageIntro() {
       </p>
       <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-soft">
         {en
-          ? 'Basic features are free, with no ads. Without signing in you can do one set of 10 questions every day; sign in with Google to keep practising today and sync your progress.'
-          : '基本功能免費，冇廣告。唔登入每日可以做 1 節 10 題練習；用 Google 登入就可以今日繼續做，進度亦會同步。'}
+          ? 'Basic features are free, with no ads. Without signing in you can do one set of 10 questions every day; sign in with Google for unlimited practice; progress syncs only after you sign in and agree.'
+          : '基本功能免費，冇廣告。唔登入每日可以做 1 節 10 題練習；用 Google 登入後無限練習；登入並同意後先同步進度，情緒記錄唔上雲。'}
       </p>
       <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-soft">
         {en
-          ? 'Difficulty is set by us internally. In some subjects, questions were written about 10% above public-exam level; in others, the aim was close to public-exam level. None of this has been calibrated with a sample of candidates. How a set feels is only a practice reference, not a public-exam grade. One set does not define you.'
-          : '難度係我哋內部設定。部分科目出題時約高過公開試水平一成，其他科目以接近公開試水平為目標。全部未經考生樣本校準。做得順唔順，只係練習參考，唔代表公開試等級。唔使因為一節練習灰心。'}
+          ? 'Difficulty is set by us internally. Some subjects aim a little above public-exam level and others aim close to it. None of this has been calibrated with a sample of candidates. How a set feels is only a practice reference, not a public-exam grade. One set does not define you.'
+          : '難度係我哋內部設定。部分科目以稍高過公開試水平為目標，其他科目以接近公開試水平為目標。全部未經考生樣本校準。做得順唔順，只係練習參考，唔代表公開試等級。唔使因為一節練習灰心。'}
       </p>
       <p className="mt-3 text-sm">
         <Link href="/subjects" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-accent-strong">

@@ -91,7 +91,7 @@ export default function GuardiansClient() {
         <p>
           {en
             ? 'Practice records stay in your child’s browser by default. Signing in syncs only the items listed in the privacy policy. We run no ads, use no tracking pixels, and never sell data. Synced data can be deleted at any time from the account page. Full detail: '
-            : '練習紀錄預設只留喺子女嘅瀏覽器。登入之後只同步私隱政策列明嘅項目。我哋冇廣告、冇追蹤像素、永遠唔賣數據。同步資料隨時可以喺帳戶頁刪除。完整講法：'}
+            : '練習紀錄預設只留喺子女嘅瀏覽器。登入並同意後只同步私隱政策列明嘅項目，情緒記錄唔上雲。我哋冇廣告、冇追蹤像素、永遠唔賣數據。同步資料隨時可以喺帳戶頁刪除。完整講法：'}
           <Link href="/privacy" className="font-medium text-accent-strong underline underline-offset-2">
             {en ? 'privacy policy' : '私隱政策'}
           </Link>

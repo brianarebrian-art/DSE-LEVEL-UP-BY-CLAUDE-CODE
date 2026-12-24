@@ -7,7 +7,7 @@
  *  3. 邏輯與答案正確性 (logicCorrectness): 20
  *  4. 難度提升真實性 (difficultyAuthenticity): 15
  *  5. 隨機化與防背題設計 (randomizationAntiRote): 10
- *  6. SEN 友善與情緒安全 (senEmotionalSafety): 5
+ *  6. 安靜友善與情緒安全 (senEmotionalSafety): 5
  *  7. 用戶體驗與臨場感 (uxExamRealism): 5
  *  8. 數據可驗證性 (dataVerifiability): 5
  *

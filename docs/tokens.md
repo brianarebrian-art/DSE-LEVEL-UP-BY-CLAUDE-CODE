@@ -9,7 +9,7 @@
 node scripts/gen-token-doc.mjs
 ```
 
-掃到 **406** 個 custom property 宣告，分佈喺 **517** 個 block。
+掃到 **406** 個 custom property 宣告，分佈喺 **518** 個 block。
 
 ## ⚠️ 被覆蓋嘅宣告
 
@@ -911,3 +911,4 @@ node scripts/gen-token-doc.mjs
 | L2717 | `@media print › .question-media-img` |
 | L2721 | `@media print › .question-media-dialog` |
 | L2726 | `.question-media-dialog::backdrop` |
+| L2728 | `input[type="search"]::-webkit-search-cancel-button` |

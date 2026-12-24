@@ -103,7 +103,7 @@ export function subjectGeneralFaq(en: boolean) {
     },
     {
       q: en ? 'Is it free? Do I need an account?' : '使唔使錢？要唔要登入？',
-      a: en ? 'Basic practice is free with no ads. Without signing in you can do one set of 10 questions first; sign in (free) to keep practising without limit and sync progress across devices.' : '基本練習免費、冇廣告。未登入可以先做一節 10 題；登入（免費）之後無限練習，仲可以跨裝置同步進度。',
+      a: en ? 'Basic practice is free with no ads. Without signing in you can do one set of 10 questions first; sign in (free) for unlimited practice; progress syncs across devices only after you sign in and agree, and mood records are never uploaded.' : '基本練習免費、冇廣告。未登入可以先做一節 10 題；登入（免費）之後無限練習；登入並同意後先跨裝置同步進度，情緒記錄唔上雲。',
     },
   ]
 }

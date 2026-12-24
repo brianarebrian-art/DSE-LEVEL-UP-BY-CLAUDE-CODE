@@ -32,11 +32,11 @@ import type { SelfAssessment, WrittenQuestion } from '@/data/questions/types'
 //
 // 純 MC 行 PracticeSession、純短答／純長答行 LongPracticeSession，
 // 只有混合需要呢個 runner —— 三種題型嘅判分方式唔同（MC 客觀核對、
-// 書寫自評），所以收結只報「MC 答啱幾多、書寫自評幾多條」，
+// 書寫自評），所以收結只報「MC 揀中幾多、書寫自評幾多條」，
 // 唔合成一個分數，更加唔估等級（同 LongPracticeSession 決策 ① 一致：
 // 自評唔係客觀分，唔入準確率同練習表現估算）。
 //
-// 紀錄：MC 同書寫都寫課題掌握度（topicStats）；MC 答啱寫概念網。
+// 紀錄：MC 同書寫都寫課題掌握度（topicStats）；MC 揀中寫概念網。
 // 唔寫 recordAttempt —— 混合節唔係一份 MC 卷，入咗去會污染等級估算。
 
 export type MixedItem =
@@ -240,7 +240,7 @@ export default function SetTextMixedSession({
           </h2>
           <p className="mb-8 text-sm leading-relaxed text-ink-muted">
             {tr(
-              `今節做咗 ${items.length} 條：選擇題答啱 ${mcCorrect} / ${mcAnswered} 條，書寫題自評 ${writtenDone} 條。書寫自評只寫入課題練習紀錄，唔會計入準確率或練習表現估算。`,
+              `今節做咗 ${items.length} 條：選擇題揀中 ${mcCorrect} / ${mcAnswered} 條，書寫題自評 ${writtenDone} 條。書寫自評只寫入課題練習紀錄，唔會計入準確率或練習表現估算。`,
               `You worked through ${items.length} questions: ${mcCorrect} of ${mcAnswered} multiple-choice correct, and ${writtenDone} written questions self-assessed. Written self-assessment goes into your topic practice record only; it never counts towards accuracy or the practice performance estimate.`,
             )}
           </p>
@@ -258,7 +258,7 @@ export default function SetTextMixedSession({
   return (
     <div className="practice-session min-h-screen bg-surface px-4 py-6 text-ink sm:px-8 sm:py-10">
       <div className="mx-auto max-w-2xl">
-        <div className="chrome-material sticky top-0 z-30 -mx-1 mb-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-line px-1 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
+        <div className="chrome-material sticky top-16 z-30 -mx-1 mb-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-line px-1 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
           <span className="flex min-w-[8.5rem] flex-1 items-center gap-2">
             <span className="min-w-[7rem] flex-1 break-normal text-[13px] font-medium leading-tight text-ink">
               {tr(`中國語文 · 《${textName}》`, `Chinese Language · ${textName}`)}
@@ -339,7 +339,7 @@ export default function SetTextMixedSession({
                   {reveal.correct ? (
                     <>
                       <CheckCircle2 size={18} aria-hidden className="text-accent" />
-                      {tr('答啱咗，呢個概念你揸得穩。', 'Correct — you hold this concept steady.')}
+                      {tr('揀中，呢個概念你揸得穩。', 'Correct — you hold this concept steady.')}
                     </>
                   ) : (
                     <>

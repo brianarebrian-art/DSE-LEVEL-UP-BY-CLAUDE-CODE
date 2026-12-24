@@ -183,7 +183,7 @@ const zh = {
   },
   practice: {
     progress: '第 {n} / {total} 題',
-    correct: '答啱！',
+    correct: '揀中！',
     wrong: '未揀中——慢慢睇解析',
     next: '下一題',
     seeResult: '睇結果',
@@ -282,7 +282,7 @@ const zh = {
     introWrittenA: '；書寫題（對照參考答案自評）每科 ',
     introWrittenB: ' 至 ',
     introWrittenC: ' 條不等。',
-    introB: '本站未有聆聽、說話、實作同校本評核練習。基本功能免費，冇廣告；唔登入每日可以做 1 節 10 題練習，登入今日繼續做。',
+    introB: '本站未有聆聽、說話、實作同校本評核練習。基本功能免費，冇廣告；訪客每日可以做 1 節 10 題練習，登入後無限練習。',
     startPractice: '開始練習',
     priorities: {
       P0: { label: '核心必爭', desc: '最多考生、最易改寫、即時批改' },
@@ -693,7 +693,7 @@ const en: typeof zh = {
     introWrittenA: '; written questions, self-marked against a reference answer, range from ',
     introWrittenB: ' to ',
     introWrittenC: ' per subject. ',
-    introB: 'There is no listening, speaking, practical or school-based assessment practice here. Basic features are free with no ads; without signing in you can do one set of 10 questions every day; sign in to continue today.',
+    introB: 'There is no listening, speaking, practical or school-based assessment practice here. Basic features are free with no ads; visitors get one set of 10 questions every day; sign in for unlimited practice.',
     startPractice: 'Start practice',
     priorities: {
       P0: { label: 'Core must-win', desc: 'Largest entry, easiest to rewrite, instant marking' },

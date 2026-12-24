@@ -44,8 +44,8 @@ export interface WrittenFormatInputProps {
 }
 
 function statusLabel(status: string, en?: boolean): string {
-  if (status === 'correct') return en ? 'Correct' : '答啱'
-  if (status === 'wrong') return en ? 'Not yet' : '未答啱'
+  if (status === 'correct') return en ? 'Chosen' : '揀中'
+  if (status === 'wrong') return en ? 'Not yet' : '未揀中'
   if (status === 'blank') return en ? 'Blank' : '未作答'
   return en ? 'Self-check' : '自己對'
 }

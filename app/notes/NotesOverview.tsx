@@ -70,7 +70,7 @@ export default function NotesOverview() {
   const [saved, setSaved] = useState<{ subjectId: string; topicId: string; title: string }[]>([])
   const counts = useLiveBankCounts()
   const [noteInfo, setNoteInfo] = useState<Record<string, { count: number; sampleZh: string[]; sampleEn: string[] }> | null>(null)
-  const [noteError, setNoteError] = useState(false)
+  const [, setNoteError] = useState(false)
   useEffect(() => {
     let alive = true
     Promise.all(STUDY_NOTE_SUBJECT_IDS.map(async (id) => {
@@ -142,7 +142,7 @@ export default function NotesOverview() {
         />
       </label>
 
-      <div className="no-print mt-3 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:thin]" role="group" aria-label={tr('按分類篩選', 'Filter by group')}>
+      <div className="no-print mt-3 flex flex-wrap gap-1.5 pb-1" role="group" aria-label={tr('按分類篩選', 'Filter by group')}>
         {[{ id: 'all' as const, zh: '全部', en: 'All' }, ...presentGroups].map((g) => (
           <button
             key={g.id}
@@ -182,22 +182,20 @@ export default function NotesOverview() {
                   <span className="block line-clamp-2 break-words text-base font-semibold text-ink group-hover:text-brand">
                     {en ? r.nameEn : r.name}
                   </span>
-                  <span className="mt-0.5 block text-sm text-ink-muted">
-                    {r.notes !== null
-                      ? tr(`${r.notes} 份課題筆記`, `${r.notes} topic notes`)
-                      : noteError
-                        ? tr('筆記份數暫時未能確認', 'Note count unavailable right now')
-                        : tr('正在載入筆記份數…', 'Loading note counts…')}
-                    {sample.length > 0 && (
-                      <span className="text-ink-muted"> · {sample.join(en ? ' · ' : '、')}</span>
-                    )}
-                  </span>
-                  <span className="mt-1 block text-xs text-ink-muted">
-                    {r.questions === null
-                      ? tr('即時題數載入中／暫時未能確認', 'Live question count loading or unavailable')
-                      : tr(`題庫 ${formatCount(r.questions)} 題 · ${r.topics} 個有題課題`, `Bank: ${formatCount(r.questions)} questions · ${r.topics} topics`)}
-                    {r.attempted > 0 && tr(` · 你做過 ${r.attempted} 題，錯 ${r.wrong} 題`, ` · You did ${r.attempted}, missed ${r.wrong}`)}
-                  </span>
+                  {(r.notes !== null || sample.length > 0) && (
+                    <span className="mt-0.5 block text-sm text-ink-muted">
+                      {r.notes !== null && tr(`${r.notes} 份課題筆記`, `${r.notes} topic notes`)}
+                      {sample.length > 0 && (
+                        <span className="text-ink-muted">{r.notes !== null ? ' · ' : ''}{sample.join(en ? ' · ' : '、')}</span>
+                      )}
+                    </span>
+                  )}
+                  {(r.questions !== null || r.attempted > 0) && (
+                    <span className="mt-1 block text-xs text-ink-muted">
+                      {r.questions !== null && tr(`題庫 ${formatCount(r.questions)} 題 · ${r.topics} 個有題課題`, `Bank: ${formatCount(r.questions)} questions · ${r.topics} topics`)}
+                      {r.attempted > 0 && tr(`${r.questions !== null ? ' · ' : ''}你做過 ${r.attempted} 題，未揀中 ${r.wrong} 題`, `${r.questions !== null ? ' · ' : ''}You did ${r.attempted}, missed ${r.wrong}`)}
+                    </span>
+                  )}
                 </span>
                 <ArrowRight size={16} className="shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-brand motion-reduce:transition-none" aria-hidden="true" />
               </Link>

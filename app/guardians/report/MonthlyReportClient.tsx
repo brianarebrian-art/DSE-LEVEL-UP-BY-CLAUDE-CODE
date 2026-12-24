@@ -106,7 +106,7 @@ export default function MonthlyReportClient() {
                   { label: en ? 'Practice days' : '練習日數', value: String(report.activeDays) },
                   { label: en ? 'Sessions' : '練習節數', value: String(report.sessions) },
                   { label: en ? 'Questions done' : '完成題數', value: report.questions.toLocaleString('en-HK') },
-                  { label: en ? 'Correct' : '答啱比例', value: pct(report.accuracy) },
+                  { label: en ? 'Correct' : '揀中比例', value: pct(report.accuracy) },
                 ].map((s) => (
                   <div key={s.label}>
                     <dt className="text-xs text-ink-muted">{s.label}</dt>
@@ -132,7 +132,7 @@ export default function MonthlyReportClient() {
                       <th scope="col" className="py-2 pr-2 font-medium">{en ? 'Subject' : '科目'}</th>
                       <th scope="col" className="py-2 pr-2 text-right font-medium">{en ? 'Sessions' : '節數'}</th>
                       <th scope="col" className="py-2 pr-2 text-right font-medium">{en ? 'Questions' : '題數'}</th>
-                      <th scope="col" className="py-2 text-right font-medium">{en ? 'Correct' : '答啱'}</th>
+                      <th scope="col" className="py-2 text-right font-medium">{en ? 'Correct' : '揀中'}</th>
                     </tr>
                   </thead>
                   <tbody>

@@ -194,10 +194,6 @@ export default function ResultPageClient() {
   }, [status])
 
   const displayScore = useCountUp(result?.score ?? 0, 280) // Phase 4：短 enter，唔慶祝
-  const displayPct = useCountUp(
-    result ? Math.round((result.score / result.total) * 100) : 0,
-    280
-  )
 
   // After the free unsigned set, practise-again must go through Google (Fluid CPU).
   const guestMustSignIn =
@@ -314,7 +310,6 @@ export default function ResultPageClient() {
   // Name/Class stay as blanks for the student to complete.
   const buildTeacherReport = (): string => {
     const divider = '-'.repeat(50)
-    const pct = Math.round((result.score / result.total) * 100)
     const date = hkDayString(studyAt ?? 0)
     const ranked = [...result.topicResults].sort(
       (a, b) => a.correct / a.total - b.correct / b.total
@@ -341,7 +336,7 @@ export default function ResultPageClient() {
       `${en ? 'Date' : '日期'}: ${date}`,
       `${en ? 'Subject Evaluated' : '評估科目'}: ${subjName}`,
       divider,
-      `${en ? 'Correct' : '答對'}: ${result.score}/${result.total} (${pct}%)`,
+      `${en ? 'Chosen' : '揀中'}: ${result.score}/${result.total}`,
       `${en ? 'This session' : '本節表現'}: ${bandLabel}`,
       en ? 'Topics I would like to revisit together:' : '我想一齊重溫嘅課題：',
       weaknesses,
@@ -403,42 +398,25 @@ export default function ResultPageClient() {
               <span className="text-sm text-ink-muted">{locale === 'en' ? 'Not chosen' : '未揀中'}</span>
             </div>
           </div>
-          {guestMustSignIn ? (
-            <button
-              type="button"
-              onClick={() => {
-                void signInWithGoogle(
-                  result.subjectId
-                    ? `/practice?subject=${encodeURIComponent(result.subjectId)}`
-                    : '/practice',
-                )
-              }}
-              className="mt-5 flex h-14 w-full items-center justify-center rounded-[var(--radius-control)] bg-accent-strong text-[17px] font-bold text-on-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {locale === 'en' ? 'Sign in with Google to continue' : '登入 Google 後繼續練習'}
-            </button>
-          ) : (
-            <Link
-              href={result.subjectId ? `/practice?subject=${encodeURIComponent(result.subjectId)}` : '/#quick-start'}
-              className="mt-5 flex h-14 w-full items-center justify-center rounded-[var(--radius-control)] bg-accent-strong text-[17px] font-bold text-on-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {locale === 'en' ? `One more small step: ${result.total} questions` : `再行一小步：${result.total} 題`}
+          <a href="#result-review" className="mt-5 flex h-14 w-full items-center justify-center rounded-[var(--radius-control)] bg-accent-strong text-[17px] font-bold text-on-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent">
+            {locale === 'en' ? 'Review the explanations' : '睇返解析'}
+          </a>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+            <Link href={result.subjectId ? `/practice?subject=${encodeURIComponent(result.subjectId)}` : '/#quick-start'} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
+              {locale === 'en' ? 'Practise another set' : '再練一節'}
             </Link>
-          )}
-          {guestMustSignIn ? (
-            <p className="mt-5 text-sm text-ink-muted">
-              {locale === 'en'
-                ? 'Picking another subject to practise opens after you sign in — it is free, with no automatic charge.'
-                : '登入後先可以揀其他科目繼續做，免費，唔會自動收費。'}
+            <Link href="/subjects" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
+              {locale === 'en' ? 'Pick another topic' : '揀其他課題'}
+            </Link>
+          </div>
+          {guestMustSignIn && (
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+              {locale === 'en' ? 'Visitors get one set of 10 questions a day. ' : '訪客每日 1 節 10 題。'}
+              <button type="button" onClick={() => { void signInWithGoogle(result.subjectId ? `/practice?subject=${encodeURIComponent(result.subjectId)}` : '/practice') }} className="inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4">
+                {locale === 'en' ? 'Sign in for unlimited practice and, after you agree, sync' : '登入後無限練習，同意後先同步'}
+              </button>
+              {locale === 'en' ? ', or come back tomorrow. Mood records are never uploaded.' : '，或者明日再嚟。情緒記錄唔上雲。'}
             </p>
-          ) : (
-            <Link
-              href="/subjects"
-              className="mt-5 inline-flex min-h-12 items-center font-bold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {locale === 'en' ? 'Pick another subject' : '揀其他科目'}
-              <span aria-hidden>{' →'}</span>
-            </Link>
           )}
         </section>
 
@@ -446,8 +424,8 @@ export default function ResultPageClient() {
           <p>
             {guestMustSignIn
               ? locale === 'en'
-                ? 'Today’s free set is done — sign in to keep practising, or come back tomorrow.'
-                : '今日免費嗰節做完喇，登入免費繼續，或者明日再嚟。'
+                ? 'Today’s free set is done. Sign in for unlimited practice, or come back tomorrow.'
+                : '今日免費嗰節做完喇。登入後無限練習，或者明日再嚟。'
               : locale === 'en'
                 ? 'To keep this progress, sync with Google. Skipping is fine — you can start another set whenever you want.'
                 : '想記住進度，可用 Google 同步。唔同步都得，隨時可以再開另一份。'}
@@ -487,7 +465,7 @@ export default function ResultPageClient() {
           {/* 2026-09-30（LOOP 42）：此頁原本冇 h1，讀屏用戶以標題導航時由 h2 開始。 */}
           <p className="mb-2 text-sm font-medium text-ink-muted">{locale === 'en' ? 'This session' : '本節分數'}</p>
  <p className="text-ink-muted mb-4 text-sm" style={{ fontVariantNumeric: 'tabular-nums' }}>
-            {locale === 'en' ? `${displayScore} of ${result.total} chosen (${displayPct}%)` : `揀中 ${displayScore} / ${result.total}（${displayPct}%）`}
+            {locale === 'en' ? `${displayScore} of ${result.total} chosen` : `揀中 ${displayScore} / ${result.total}`}
           </p>
 
  <p className="mb-2 text-base text-ink">
@@ -529,8 +507,8 @@ export default function ResultPageClient() {
               <nav aria-label={en ? 'Next steps' : '下一步'} className="no-print space-y-3">
                 <p className="text-sm leading-relaxed text-ink-muted">
                   {en
-                    ? 'Today’s free set is done — sign in to keep practising today, or come back tomorrow for another free set. Basic features are free with no ads, and signing in never starts a charge.'
-                    : '今日免費嗰節做完喇，登入今日免費繼續，或者明日再嚟做多一節。基本功能免費，冇廣告，登入唔會自動收費。'}
+                    ? 'Today’s free set is done. Sign in for unlimited practice, or come back tomorrow for another free set. Basic features are free with no ads, and signing in never starts a charge.'
+                    : '今日免費嗰節做完喇。登入後無限練習，或者明日再嚟做多一節。基本功能免費，冇廣告，登入唔會自動收費。'}
                 </p>
                 <button
                   type="button"
@@ -651,7 +629,7 @@ export default function ResultPageClient() {
         <TomorrowStrip en={locale === 'en'} />
 
         {/* Topic breakdown */}
-        <div className="bg-surface-raised border border-line rounded-2xl p-6">
+        <div id="result-review" className="scroll-mt-24 bg-surface-raised border border-line rounded-2xl p-6">
  <div className="text-sm font-medium text-ink mb-4">{r.topicAnalysis}</div>
  <div className="space-y-3">
             {result.topicResults.map((tr) => {

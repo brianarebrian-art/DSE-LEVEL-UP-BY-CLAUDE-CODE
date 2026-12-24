@@ -18,7 +18,7 @@
 
 export const ANSWER_SOUND_KEY = 'dse_answer_sound'
 
-/** 讀取答題提示音設定。預設關閉 —— 學生需主動開啟（SEN 友善）。 */
+/** 讀取答題提示音設定。預設關閉 —— 學生需主動開啟（安靜友善）。 */
 export function isAnswerSoundOn(): boolean {
   try {
     return localStorage.getItem(ANSWER_SOUND_KEY) === '1'

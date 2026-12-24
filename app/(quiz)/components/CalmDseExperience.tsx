@@ -130,7 +130,7 @@ export default function CalmDseExperience() {
             <ArrowRight aria-hidden="true" size={20} strokeWidth={1.5} />
           </a>
           <ul aria-label={tr('平台特色', 'Platform features')} className="flex flex-wrap justify-center gap-2">
-            {[tr('秒開', 'Quick start'), tr('零廣告', 'No ads'), tr('SEN 友善', 'SEN-friendly')].map((item) => (
+            {[tr('秒開', 'Quick start'), tr('零廣告', 'No ads'), tr('大字同安靜模式', 'Larger text, quiet mode')].map((item) => (
               <li key={item} className="rounded-full border border-[#D9D4CA] bg-[#FFFEFB] px-4 py-2 text-sm text-[#65635E]">
                 {item}
               </li>

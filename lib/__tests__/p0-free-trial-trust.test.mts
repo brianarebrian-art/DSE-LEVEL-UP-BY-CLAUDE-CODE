@@ -1,6 +1,6 @@
-// P0 2026-12-22：免費試入口、3 分鐘開始、信任證據。
-// 3 分鐘開始同證據一覽由第一階段 commit 6ad5bec 上線；呢度釘住四項齊全：
-// 首頁第一屏列印免費試、列印頁編號三步、3 分鐘開始、信任頁證據一覽。
+// P0 2026-12-22：免費試入口、好快開始、信任證據。
+// 好快開始同證據一覽由第一階段 commit 6ad5bec 上線；呢度釘住四項齊全：
+// 首頁第一屏列印免費試、列印頁編號三步、好快開始、信任頁證據一覽。
 // 中英雙版，價錢唔改，唔保證成績。
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -14,9 +14,9 @@ const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
 test('homepage hero shows 3-minute start and the printable free trial, both languages', () => {
   const home = read('app/HomePageClient.tsx')
   const hero = home.slice(home.indexOf('id="homepage-hero"'), home.indexOf('</section>', home.indexOf('id="homepage-hero"')))
-  assert.match(hero, /3 分鐘開始/)
-  assert.match(hero, /Start in 3 minutes/)
-  assert.match(hero, /揀科、揀課題、即刻做。做錯嘅題可以收藏/)
+  assert.match(hero, /好快開始/)
+  assert.match(hero, /Quick start/)
+  assert.match(hero, /揀科、揀課題、即刻做。未揀中嘅題可以收藏/)
   assert.match(hero, /想用紙筆做？登入後有 1 份列印練習卷免費試。/)
   assert.match(hero, /Prefer pen and paper\? Sign in for 1 free trial printable paper\./)
   // 免費試一行喺主按鈕之前，唔係碌到 FAQ 先知。

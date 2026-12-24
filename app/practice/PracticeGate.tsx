@@ -146,8 +146,8 @@ function Loading({ kind }: { kind?: 'mc' }) {
         {kind === 'mc' && authStatus === 'unauthenticated' && (
           <p className="mt-1.5 text-center text-sm text-ink-muted">
             {en
-              ? `Visitors get one free set of ${SESSION_SIZE} questions every day; sign in to keep practising for free today.`
-              : `訪客每日免費試做 1 節 ${SESSION_SIZE} 題；登入今日免費繼續。`}
+              ? `Visitors get one free set of ${SESSION_SIZE} questions every day; sign in for unlimited practice.`
+              : `訪客每日免費試做 1 節 ${SESSION_SIZE} 題；登入後無限練習。`}
           </p>
         )}
         <p aria-hidden className="mt-1.5 min-h-5 text-sm text-ink-muted">

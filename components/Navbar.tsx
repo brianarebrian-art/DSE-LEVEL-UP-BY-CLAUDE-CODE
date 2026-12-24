@@ -6,12 +6,12 @@ import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import Icon from '@/src/components/ui/Icon'
 import AuthButton from '@/components/AuthButton'
-import SignInNote from '@/components/SignInNote'
 import Greeting from '@/components/Greeting'
 import ThemeToggle from '@/components/ThemeToggle'
 import { showsStudentLanguageControl } from '@/lib/localePreference'
 import LanguageToggle from '@/components/LanguageToggle'
 import { A11yButton } from '@/components/A11yButton'
+import SignInNote from '@/components/SignInNote'
 import { useT, useLocale } from '@/lib/i18n'
 import { navTabForPath } from '@/lib/navActive'
 
@@ -107,13 +107,13 @@ export default function Navbar() {
   // 唔再用半透明 chrome-material，捲動文字唔透出重疊。
   return (
     <nav className="fixed top-0 right-0 left-0 z-50 border-b border-line bg-surface-raised md:left-20 xl:left-[260px]">
- <div className="flex h-16 items-center gap-2 pl-4 sm:pl-8">
+ <div className="flex h-16 items-center gap-1 pl-2 sm:gap-2 sm:pl-8">
         {/* Logo */}
-        <div className="flex min-w-0 items-center gap-2">
- <div className="hidden lg:block">
+        <div className="flex shrink-0 items-center gap-2">
+ <div className="hidden xl:block">
  <Greeting />
  </div>
- <Link href="/" aria-label="DSE Level Up" className="btn-text !no-underline flex min-h-11 min-w-11 items-center gap-2 text-sm font-semibold leading-tight text-ink sm:text-lg md:hidden">
+ <Link href="/" aria-label="DSE Level Up" className="btn-text !no-underline flex min-h-11 min-w-11 items-center gap-2 text-sm font-semibold leading-tight text-ink sm:text-lg md:hidden!">
  {/* eslint-disable-next-line @next/next/no-img-element -- static local logo, fixed 32px size */}
  <img src="/icons/logo-owl.png" alt="" aria-hidden width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
  <span className="hidden min-w-0 whitespace-nowrap sm:inline">
@@ -143,9 +143,9 @@ export default function Navbar() {
           </Link>
  </div>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 pr-2 sm:pr-4">
+        <div className="ml-auto flex shrink-0 items-center gap-1 pr-2 sm:gap-2 sm:pr-4">
           {showLanguage && <LanguageToggle compact />}
-          <A11yButton />
+          {!pathname?.startsWith('/practice') && <A11yButton />}
           <div className="hidden items-center gap-2 border-l border-line pl-2 md:flex">
             <ThemeToggle compact />
             <AuthButton />

@@ -62,7 +62,7 @@ const DailyStatsCard = forwardRef<HTMLDivElement, { data: DailyStatsCardData; en
         </div>
 
         <div style={{ width: '100%', height: 1, background: 'rgba(240,232,220,0.08)', margin: '28px 0 20px' }} />
-        <div style={{ fontSize: 22, color: C.sub, marginBottom: 28 }}>{d.date} · {d.subject} · {en ? "Today's stats" : '今日戰績'}</div>
+        <div style={{ fontSize: 22, color: C.sub, marginBottom: 28 }}>{d.date} · {d.subject} · {en ? "Today's practice record" : '今日練習紀錄'}</div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, width: '100%', zIndex: 1 }}>
           <Bento border="rgba(122,158,126,0.28)">
@@ -73,7 +73,7 @@ const DailyStatsCard = forwardRef<HTMLDivElement, { data: DailyStatsCardData; en
           <Bento border="rgba(184,149,111,0.28)">
             <div style={{ fontSize: 22, color: C.sub }}>{en ? 'Accuracy' : '正確率'}</div>
             <div style={{ fontSize: 104, fontWeight: 700, color: C.clay, lineHeight: 1 }}>{d.accuracy}%</div>
-            <div style={{ fontSize: 22, color: C.sub, marginTop: 8 }}>{d.correctCount} / {d.totalCount} {en ? 'correct' : '做啱'}</div>
+            <div style={{ fontSize: 22, color: C.sub, marginTop: 8 }}>{d.correctCount} / {d.totalCount} {en ? 'correct' : '揀中'}</div>
           </Bento>
         </div>
 
@@ -93,7 +93,7 @@ const DailyStatsCard = forwardRef<HTMLDivElement, { data: DailyStatsCardData; en
                   <div key={tr.label} style={{ textAlign: 'center' }}>
                     <div style={{ width: 18, height: 18, borderRadius: '50%', background: tr.color, margin: '0 auto 10px' }} />
                     <div style={{ fontSize: 22, color: C.ink }}>{tr.label}</div>
-                    <div style={{ fontSize: 18, color: C.sub, marginTop: 2 }}>{tr.correct}/{tr.total} {en ? 'correct' : '做啱'}</div>
+                    <div style={{ fontSize: 18, color: C.sub, marginTop: 2 }}>{tr.correct}/{tr.total} {en ? 'correct' : '揀中'}</div>
                   </div>
                 ))}
               </div>
@@ -106,7 +106,7 @@ const DailyStatsCard = forwardRef<HTMLDivElement, { data: DailyStatsCardData; en
             <Bento border="rgba(138,173,142,0.28)" full>
               <div style={{ fontSize: 22, color: C.moss, fontWeight: 600 }}>{en ? 'All correct today' : '今日全對嘅課題'}</div>
               <div style={{ fontSize: 40, color: C.ink, fontWeight: 700, marginTop: 8, textAlign: 'center' }}>{en ? `“${d.strengthTopic}”` : `「${d.strengthTopic}」`}</div>
-              <div style={{ fontSize: 18, color: C.sub, marginTop: 8 }}>{en ? 'Every question on it was right this session.' : '今節呢個課題嘅題目全部答啱。'}</div>
+              <div style={{ fontSize: 18, color: C.sub, marginTop: 8 }}>{en ? 'Every question on it was right this session.' : '今節呢個課題嘅題目全部揀中。'}</div>
             </Bento>
           </div>
         )}

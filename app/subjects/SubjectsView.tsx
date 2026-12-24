@@ -214,10 +214,6 @@ export default function SubjectsView() {
         </div>
         ) : (
         <div className="mb-3">
-          <div aria-hidden className="mb-1.5 space-y-1.5">
-            <div className="h-3 w-3/4 animate-pulse rounded bg-surface-sunken" />
-            <div className="h-3 w-1/2 animate-pulse rounded bg-surface-sunken" />
-          </div>
           <p className="text-xs text-ink-muted leading-relaxed">{gapSentence}</p>
         </div>
         )}
@@ -299,16 +295,14 @@ export default function SubjectsView() {
                   ? en
                     ? 'Question counts could not be confirmed yet and will retry automatically; subject links below go to each subject page meanwhile. '
                     : '題數暫時未能確認，會自動重試；下面入口先去各科科目頁。'
-                  : en
-                    ? 'Loading question counts… '
-                    : '正在載入題數… '}
+                  : ''}
               </span>
             )}
             {activeCount !== null && <span className="text-accent">{activeCount}{tl.introLiveA}</span>}
             {writtenMax > 0 && <>{tl.introWrittenA}{writtenMin}{tl.introWrittenB}{writtenMax}{tl.introWrittenC}</>}
             {tl.introB}
           </p>
-          {counts !== null && <div className="mt-2"><BankCountScope counts={counts} /></div>}
+          {counts !== null && (<details className="mt-2"><summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-ink-muted">{en ? "Question bank details" : "題庫資料"}</summary><BankCountScope counts={counts} /></details>)}
           <div className="mt-4 flex flex-wrap gap-2">
             <SharePracticeButton en={en} />
             <Link href={withAttribution('/paper-warrior', search)} className="btn-secondary pressable min-h-12 text-sm font-semibold">
@@ -330,7 +324,7 @@ export default function SubjectsView() {
         {isAuthUiEnabled() && authStatus === 'unauthenticated' && guestUsed && (
           <div className="mb-5 rounded-2xl border border-gold/30 bg-surface-raised p-4 text-sm leading-relaxed text-ink-muted" role="status">
             <p className="font-medium text-ink">
-              {en ? 'Today’s free set is done — sign in to keep practising, or come back tomorrow' : '今日免費嗰節做完喇，登入免費繼續，或者明日再嚟'}
+              {en ? 'Today’s free set is done — sign in for unlimited practice, or come back tomorrow' : '今日免費嗰節做完喇，登入後無限練習，或者明日再嚟'}
             </p>
             <p className="mt-1">
               {en
@@ -537,15 +531,13 @@ export default function SubjectsView() {
                         )}
                         <span className="ml-2 text-xs font-normal text-ink-muted">{en ? hit.subjectEn : hit.subjectZh}</span>
                       </span>
-                      <span className="text-xs tabular-nums text-ink-muted">
-                        {inv === null
-                          ? en ? 'Loading question counts…' : '正在載入題數…'
-                          : has
+                      {inv !== null && (<span className="text-xs tabular-nums text-ink-muted">
+                        {has
                             ? en
                               ? `${formatCount(inv.total)} questions · ${formatCount(inv.mc)} marked instantly · ${formatCount(inv.written)} self-assessed`
                               : `${formatCount(inv.total)} 題 · 即時批改 ${formatCount(inv.mc)} · 自評書寫 ${formatCount(inv.written)}`
                             : en ? 'No published questions yet — view subject' : '暫未有已公開題目，去科目頁睇'}
-                      </span>
+                      </span>)}
                     </Link>
                   </li>
                 )

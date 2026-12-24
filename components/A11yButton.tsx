@@ -23,7 +23,7 @@ export function A11yButton({ className = '' }: { className?: string }) {
       className={`btn-secondary !min-h-[44px] shrink-0 whitespace-nowrap text-xs sm:text-sm ${className}`}
     >
       <Image src="/icons/accessibility.svg" alt="" aria-hidden width={20} height={20} className="shrink-0 object-contain" unoptimized />
-      <span className="whitespace-nowrap">{en ? 'Reading settings' : '閱讀設定'}</span>
+      <span className="hidden whitespace-nowrap lg:inline">{en ? 'Reading settings' : '閱讀設定'}</span>
     </button>
   )
 }

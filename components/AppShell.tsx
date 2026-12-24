@@ -76,7 +76,7 @@ export default function AppShell({
       <div className="relative">
       <main
         id="main-content"
-        className={immersive ? immersiveOffset : `pt-16 pb-[calc(var(--bottom-nav-h)_+_env(safe-area-inset-bottom))] ${inset}`}
+        className={immersive ? immersiveOffset : `pt-16 pb-[calc(var(--bottom-nav-h)_+_env(safe-area-inset-bottom)_+_1rem)] ${inset}`}
       >
         {immersive && studentLanguage && !pathname?.startsWith('/relax') && (
           <div className="immersive-lang-bar no-print">

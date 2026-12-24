@@ -70,7 +70,7 @@ export default function ConceptNetView() {
  <p className="text-xs text-ink-muted mb-8 leading-relaxed">
         {en
           ? 'A text lights up once you have answered a question on it correctly. This is a map of what you already hold — not a collection to complete.'
-          : '答啱一條該篇嘅題目，佢就會著。呢度畫嘅係你已經揸得穩嘅版圖，唔係一套要儲齊嘅嘢。'}
+          : '揀中一條該篇嘅題目，佢就會著。呢度畫嘅係你已經揸得穩嘅版圖，唔係一套要儲齊嘅嘢。'}
       </p>
 
  <div className="bg-surface-raised border border-line rounded-2xl p-5 sm:p-7 mb-8">
@@ -88,7 +88,7 @@ export default function ConceptNetView() {
             {selected.explored
               ? en
                 ? `${selected.hits} answered correctly so far`
-                : `至今答啱咗 ${selected.hits} 條`
+                : `至今揀中 ${selected.hits} 條`
               : en
                 ? 'waiting to be discovered'
                 : '等待發現'}

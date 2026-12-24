@@ -12,7 +12,7 @@ export default function SharePracticeButton({ en }: { en: boolean }) {
       title: 'DSE Level Up',
       text: en
         ? 'Free HKDSE practice by topic. One set of 10 questions, no ads.'
-        : '免費 DSE 按課題練習，每日一節 10 題，冇廣告。',
+        : '免費 DSE 按課題練習，訪客每日 1 節 10 題，登入後無限練習，冇廣告。',
       url: BIO_LINKS.share,
     }
     try {

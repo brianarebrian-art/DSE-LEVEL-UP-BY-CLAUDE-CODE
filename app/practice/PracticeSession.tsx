@@ -475,7 +475,7 @@ export default function PracticeSession({
   const correctText = reveal?.correctText ?? ''
   const shownNotes = currentQ ? notesInSeenOrder(reveal?.optionNotes, currentQ.shuffledOptions) : []
   const shownCorrectId = reveal?.correctOptionId ?? currentQ?.shuffledOptions.find((o) => o.zh === correctText)?.optionId ?? -1
-  // 2026-09-09：「下一題」原本會喺反思鎖期間扣住（要答啱追問題 ＋ 等夠 30 秒）。
+  // 2026-09-09：「下一題」原本會喺反思鎖期間扣住（要揀中追問題 ＋ 等夠 30 秒）。
   // 鎖已剷除，所以永遠唔扣 —— 學生揀完錯因即刻睇得到解析，撳得到下一題。
 
   // UX 循環 LOOP 4（2026-09-30）：答題後把回饋帶入視線（規則及實測見 lib/practiceScroll.ts）。
@@ -1096,7 +1096,7 @@ export default function PracticeSession({
  <Loader2 size={20} aria-hidden className="animate-spin text-accent motion-reduce:animate-none" />
  <span className="max-w-sm text-center text-sm leading-relaxed">
           {authStatus === 'unauthenticated'
-            ? tr('準備緊你嘅 1 節 10 題 — 訪客每日免費試做 1 節，登入今日免費繼續。', 'Preparing your set of 10 — visitors get one free set every day; sign in to keep practising for free today.')
+            ? tr('準備緊你嘅 1 節 10 題 — 訪客每日免費試做 1 節 10 題，登入後無限練習。', 'Preparing your set of 10 — visitors get one free set of 10 questions every day; sign in for unlimited practice.')
             : tr('準備緊你嘅 1 節 10 題…', 'Preparing your set of 10…')}
         </span>
  </div>
@@ -1126,7 +1126,7 @@ export default function PracticeSession({
  <div className={answerState ? 'practice-revealed-scroll' : undefined}>
 
         {/* 練習頂欄：返回｜科目｜題序；次要工具收入「更多」。判斷軌喺下面。 */}
-        <div className="focus-dim sticky top-0 z-30 practice-sticky-head -mt-2 border-b border-line bg-surface pt-3 pb-3 mb-3">
+        <div className="focus-dim sticky top-16 z-30 practice-sticky-head -mt-2 border-b border-line bg-surface pt-3 pb-3 mb-3">
  <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
  <Link
               href="/subjects"
@@ -1193,7 +1193,6 @@ export default function PracticeSession({
                 }}
                 onRest={() => setRestOpen(true)}
               />
-              {/* 無障礙入口：練習沉浸時頂欄常駐（含桌面），一撳可達。 */}
               <A11yButton className="!inline-flex" />
  </span>
  </div>
@@ -1206,7 +1205,7 @@ export default function PracticeSession({
             aria-valuenow={progressValue}
             aria-valuetext={locale === 'en'
               ? `${progressChosen} correct, ${progressMissed} not yet, question ${current + 1} of ${totalQ}`
-              : `答啱 ${progressChosen}，未啱 ${progressMissed}，第 ${current + 1} / ${totalQ} 題`}
+              : `揀中 ${progressChosen}，未揀中 ${progressMissed}，第 ${current + 1} / ${totalQ} 題`}
             aria-label={locale === 'en' ? 'Progress' : '進度'}
           >
             <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progressPct}%` }} />
@@ -1214,7 +1213,7 @@ export default function PracticeSession({
           {/* P1 進度安心：永遠講清第幾題、完成後下一步；唔用 streak、假進度、倒數催迫。 */}
           {/* Goal-Gradient：剩 3 題內先講真剩餘數，幫學生睇到終點；
               唔用假進度、唔倒數催迫，隨時停仍然成立。 */}
-          <p className={`ds-progress-note${totalQ - current - 1 <= 3 && totalQ > 1 ? ' ds-progress-note-near' : ''}`}>
+          <p className={`hidden sm:block ds-progress-note${totalQ - current - 1 <= 3 && totalQ > 1 ? ' ds-progress-note-near' : ''}`}>
             {current + 1 === totalQ && totalQ > 1
               ? tr(
                   `最後一題（第 ${current + 1} / ${totalQ} 題），慢慢睇。做完會去結果頁，再揀下一步。`,
@@ -1233,7 +1232,7 @@ export default function PracticeSession({
         </div>
  </div>
 
-        <p className="mb-3 px-1 text-xs text-ink-muted">{tr('本節係課題練習，唔係完整模擬卷，亦唔包聆聽、說話、實作或校本評核。', 'This is topic practice, not a full mock paper. It does not cover listening, speaking, practical work or school-based assessment.')}</p>
+        <details className="mb-3 px-1 text-xs text-ink-muted"><summary className="inline-flex min-h-12 cursor-pointer items-center">{tr('本節範圍', 'Scope of this set')}</summary><p>{tr('本節係課題練習，唔係完整模擬卷，亦唔包聆聽、說話、實作或校本評核。', 'This is topic practice, not a full mock paper. It does not cover listening, speaking, practical work or school-based assessment.')}</p></details>
         {/* 2026-09-30（UX 循環 LOOP 8）：≥1024px 題目與回饋並排。1024×768 實測，題目卡只佔中間 672px、
             兩邊各約 170px 空白，答題後回饋由 y=668 開始，「下一題」在 y=1171，要捲約 500px。
             並排後回饋在題目右邊由頂開始；1023px 或以下維持單欄，行為不變。 */}
@@ -1430,8 +1429,8 @@ export default function PracticeSession({
           {answerState === null
             ? ''
             : answerState.isCorrect
-              ? tr('答啱。解析喺右邊；窄螢幕就喺下面。', 'Correct. The explanation is on the right; on a narrow screen it is below.')
-              : tr('未啱。正確答案同解析已經標示。可以記低原因，亦可以略過。', 'Not quite. The answer and explanation are shown. You can note a reason, or skip.')}
+              ? tr('揀中。解析喺右邊；窄螢幕就喺下面。', 'Correct. The explanation is on the right; on a narrow screen it is below.')
+              : tr('未揀中。正確答案同解析已經標示。可以記低原因，亦可以略過。', 'Not quite. The answer and explanation are shown. You can note a reason, or skip.')}
         </p>
 
         {/* Feedback + Next */}
@@ -1468,7 +1467,7 @@ export default function PracticeSession({
                           selectedZh={answerState.selectedZh}
                           subjectId={subjectId}
                         />
-                        {/* 答啱一樣要出來源披露 —— 兩條分支都要，否則答啱嘅學生
+                        {/* 揀中一樣要出來源披露 —— 兩條分支都要，否則揀中嘅學生
                             永遠見唔到，個披露就變成「淨係錯先話你知」。 */}
                         <QuestionProvenance questionId={currentQ.id} subjectId={subjectId} year={currentQ.year} />
  </div>
@@ -1483,7 +1482,7 @@ export default function PracticeSession({
  <img src="/illustrations/mascot-companion.svg" alt="" aria-hidden width={640} height={679} loading="lazy" className="mascot w-14 shrink-0 rounded-lg object-cover" />
  <div className="flex items-center gap-2">
  <Brain size={18} aria-hidden className="text-warning" />
- <span className="text-warning font-medium">{tr('未啱，慢慢睇', 'Not quite — take your time')}</span>
+ <span className="text-warning font-medium">{tr('未揀中，慢慢睇', 'Not quite — take your time')}</span>
  </div>
  </div>
  <div className="border-t border-warning/15 pt-3">
@@ -1666,7 +1665,7 @@ export default function PracticeSession({
               onClick={() => next()}
               disabled={checking}
               className="practice-retry-btn"
-              title={tr('跳過呢題，唔計答啱；之後可以喺解析同筆記再睇返', 'Skip this question — it will not count as correct')}
+              title={tr('跳過呢題，唔計揀中；之後可以喺解析同筆記再睇返', 'Skip this question — it will not count as correct')}
             >
               {tr('跳過呢題', 'Skip')}
             </button>

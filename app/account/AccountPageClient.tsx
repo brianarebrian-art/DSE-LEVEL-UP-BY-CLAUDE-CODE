@@ -85,8 +85,8 @@ export default function AccountPageClient() {
               : '你已登入。你同意現行私隱政策之後，進度、考試日選擇、偏好、寫作草稿同邏輯日誌備註會跨裝置同步。上次同步時間喺「我的進度」同步卡睇到。'
             : status === 'unauthenticated'
               ? en
-                ? 'Without signing in: this session’s result and topic tallies stay on this device; the full progress log lives in this browser tab only, and saved questions stay on this device. Sign in with Google to keep practising for free and sync progress and saved questions across devices — signing in never starts a charge.'
-                : '未登入時：今節結果同課題統計留喺呢部裝置，完整進度紀錄只留喺呢個分頁，收藏只留喺呢部裝置。用 Google 登入可以繼續免費做練習、跨裝置同步進度同收藏，唔會自動收費。'
+                ? 'Without signing in: this session’s result and topic tallies stay on this device; the full progress log lives in this browser tab only, and saved questions stay on this device. Visitors get one set of 10 questions a day; sign in with Google for unlimited practice. Progress and saved questions sync across devices only after you sign in and agree, and mood records are never uploaded — signing in never starts a charge.'
+                : '未登入時：今節結果同課題統計留喺呢部裝置，完整進度紀錄只留喺呢個分頁，收藏只留喺呢部裝置。訪客每日 1 節 10 題；用 Google 登入後無限練習，登入並同意後先跨裝置同步進度同收藏，情緒記錄唔上雲，唔會自動收費。'
               : en
                 ? 'Checking your sign-in status…'
                 : '確認緊登入狀態…'}

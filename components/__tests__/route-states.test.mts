@@ -167,5 +167,5 @@ test('底欄讓位喺頁尾，唔喺 <main>（R2-11：捲到最底頁尾最後�
   const shell = readFileSync(new URL('../AppShell.tsx', import.meta.url).pathname, 'utf8')
   const footer = readFileSync(new URL('../Footer.tsx', import.meta.url).pathname, 'utf8')
   assert.ok(!/paddingBottom: 'var\(--bottom-nav-h\)'/.test(shell), '<main> 仲有底欄讓位')
-  assert.ok(/paddingBottom: 'calc\(var\(--bottom-nav-h\) \+ env\(safe-area-inset-bottom\)\)'/.test(footer), 'Footer 冇底欄讓位')
+  assert.ok(/paddingBottom: 'calc\(var\(--bottom-nav-h\) \+ env\(safe-area-inset-bottom\) \+ 1rem\)'/.test(footer), 'Footer 冇底欄讓位')
 })

@@ -80,7 +80,7 @@ export default function ReadingClient() {
   // Which option text the student picked, per question key.
   const [picked, setPicked] = useState<Record<string, string>>({})
 
-  // 完成狀態：全部題答晒先計分，唔預測等級，只講答啱幾多題同下一步。
+  // 完成狀態：全部題答晒先計分，唔預測等級，只講揀中幾多題同下一步。
   const allQuestions = readingPassages.flatMap((p) => p.questions.map((q, i) => ({ key: `${p.id}-${i}`, answer: q.options[0] })))
   const answeredCount = allQuestions.filter(({ key }) => picked[key] !== undefined).length
   const correctCount = allQuestions.filter(({ key, answer }) => picked[key] === answer).length

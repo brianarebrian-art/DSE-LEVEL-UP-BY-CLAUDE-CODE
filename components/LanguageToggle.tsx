@@ -25,7 +25,7 @@ export default function LanguageToggle({ className = '', compact = false }: { cl
           手機頂欄先至同時擺得落無障礙掣同漢堡選單，唔使浮掣遮住佢哋。 */}
       {!compact && <span>{controlLabel}</span>}
       {!compact && <span aria-hidden="true" className="text-ink-muted">{' · '}</span>}
-      <span className="font-semibold">{label}</span>
+      <span className={`font-semibold ${compact ? 'hidden sm:inline md:hidden lg:inline' : ''}`}>{label}</span>
     </button>
   )
 }

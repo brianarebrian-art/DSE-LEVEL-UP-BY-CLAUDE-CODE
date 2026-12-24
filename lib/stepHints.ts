@@ -54,7 +54,7 @@ const QUANT_STEPS: HintStep[] = [
   },
   {
     zh: '收束', en: 'Close it off',
-    promptZh: '綜合以上，你嘅答案係？再讀一次題目，答啱咗佢問嗰樣未？',
+    promptZh: '綜合以上，你嘅答案係？再讀一次題目，揀中佢問嗰樣未？',
     promptEn: 'Put it together — then reread the question: did you answer what it actually asked?',
   },
 ]
@@ -82,7 +82,7 @@ const DISCURSIVE_STEPS: HintStep[] = [
   },
   {
     zh: '收束', en: 'Close it off',
-    promptZh: '結尾扣返指令字。再讀一次題目，答啱咗佢問嗰樣未？',
+    promptZh: '結尾扣返指令字。再讀一次題目，揀中佢問嗰樣未？',
     promptEn: 'Close by returning to the command word, then reread the question: did you answer it?',
   },
 ]

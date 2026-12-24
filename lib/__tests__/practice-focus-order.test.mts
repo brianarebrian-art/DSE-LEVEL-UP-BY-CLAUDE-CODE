@@ -50,7 +50,7 @@ test('the session wires that order and does not drop revealed options', () => {
   assert.match(session, /data-practice-option/)
   assert.doesNotMatch(session, /(?<!aria-)disabled=\{answerState !== null\}/)
   assert.doesNotMatch(session, /outline-none/)
-  assert.match(session, /未啱。正確答案同解析已經標示/)
+  assert.match(session, /未揀中。正確答案同解析已經標示/)
   const handler = session.slice(session.indexOf('const onKey = (e: KeyboardEvent)'), session.indexOf("window.addEventListener('keydown'"))
   assert.match(handler, /ArrowDown/)
   const arrow = handler.slice(handler.indexOf('ArrowDown'), handler.indexOf('const k = e.key.toUpperCase()'))

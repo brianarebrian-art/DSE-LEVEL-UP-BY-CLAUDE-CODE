@@ -1312,7 +1312,7 @@ html.font-easy .option-checking, html.font-easy .option-checking-spin { animatio
 .ml-lift:hover { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(44, 42, 41, 0.12); }
 
 /* 同一基因第三次出現：輕微脈衝 scale 1→1.03→1（規格 §7.3D，1s）。
-   憲章 §7：呢個係【引起注意】，唔係懲罰 —— 幅度同答啱嘅 .pulse-correct 一致，
+   憲章 §7：呢個係【引起注意】，唔係懲罰 —— 幅度同揀中嘅 .pulse-correct 一致，
    冇震屏、冇變色、冇音效。 */
 @keyframes ml-notice {
   0%, 100% { transform: scale(1); }
@@ -2724,3 +2724,5 @@ p, li { text-wrap: pretty; }
 }
 
 .question-media-dialog::backdrop { background: rgb(0 0 0 / 0.85); }
+
+input[type="search"]::-webkit-search-cancel-button { display: none; }

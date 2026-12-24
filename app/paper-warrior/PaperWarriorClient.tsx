@@ -822,8 +822,8 @@ export default function PaperWarriorClient() {
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
               {tr(
-                '易、中、難係我哋內部標籤，比例亦係內部設定，唔係考評局嘅分佈。部分科目出題時約高過公開試水平一成，其他科目以接近公開試水平為目標。全部未經考生樣本校準。呢份卷只供練習，唔代表公開試等級。',
-                'Easy, medium and hard are our internal labels, and the mix is set by us. It is not an HKEAA distribution. In some subjects, questions were written about 10% above public-exam level; in others, the aim was close to public-exam level. None of this has been calibrated with a sample of candidates. This paper is for practice only and does not stand for a public-exam grade.',
+                '易、中、難係我哋內部標籤，比例亦係內部設定，唔係考評局嘅分佈。部分科目以稍高過公開試水平為目標，其他科目以接近公開試水平為目標。全部未經考生樣本校準。呢份卷只供練習，唔代表公開試等級。',
+                'Easy, medium and hard are our internal labels, and the mix is set by us. It is not an HKEAA distribution. Some subjects aim a little above public-exam level and others aim close to it. None of this has been calibrated with a sample of candidates. This paper is for practice only and does not stand for a public-exam grade.',
               )}
             </p>
           </div>

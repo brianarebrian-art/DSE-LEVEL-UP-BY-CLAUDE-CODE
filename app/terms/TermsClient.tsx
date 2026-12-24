@@ -69,8 +69,8 @@ export default function TermsClient() {
         </p>
         <p>
           {en
-            ? 'In some subjects, questions were written about 10% above public-exam level. In other subjects, the aim was close to public-exam level. That 10% figure is a writing target for part of the bank. It is not a measured result for every subject.'
-            : '部分科目出題時約高過公開試水平一成。其他科目以接近公開試水平為目標。嗰一成係部分題庫嘅出題目標，唔係全科量度出嚟嘅結果。'}
+            ? 'Some subjects aim a little above public-exam level and others aim close to it. That is a writing aim, not a measured result, and it has not been calibrated with a sample of candidates.'
+            : '部分科目以稍高過公開試水平為目標，其他科目以接近公開試水平為目標。呢個只係出題目標，唔係量度結果，亦未經考生樣本校準。'}
         </p>
         <p>
           {en

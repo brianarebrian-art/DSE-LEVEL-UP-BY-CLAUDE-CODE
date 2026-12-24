@@ -52,9 +52,9 @@ function statusText(
 ): { label: string; cls: string } | null {
   switch (status) {
     case 'correct':
-      return { label: en ? 'Correct' : '答啱', cls: 'text-accent' }
+      return { label: en ? 'Chosen' : '揀中', cls: 'text-accent' }
     case 'wrong':
-      return { label: en ? 'Not yet — check the answer below' : '未啱 — 對照下面答案', cls: 'text-gold' }
+      return { label: en ? 'Not yet — check the answer below' : '未揀中 — 對照下面答案', cls: 'text-gold' }
     case 'blank':
       return { label: en ? 'Left blank' : '未作答', cls: 'text-ink-muted' }
     case 'self':

@@ -62,8 +62,9 @@ parameters, so a template error can affect multiple questions. Passing automated
 question is correct; no person approves them beforehand. Founders review published items afterwards and can
 withdraw errors; a report button and the contact address support reports.
 
-Core features are free, with no ads. Guests can try one 10-question set;
- signing in (free) lets practice continue and sync progress. Multiple-choice
+Core features are free, with no ads. Guests get one 10-question set a day;
+ signing in (free) gives unlimited practice. Progress syncs only after
+ sign-in and consent; mood records are never uploaded. Multiple-choice
 explanations appear after an answer without a forced countdown. Students may
 optionally tag mistake causes (concept / misread / working slips) after a
 wrong MC answer, or in written self-marking flows; tagging is never required to

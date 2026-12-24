@@ -27,8 +27,8 @@ export const ABOUT_FAQS: FaqEntry[] = [
   },
   {
     qZh: '基本功能係咪免費？', qEn: 'Are core features free?',
-    aZh: '基本功能免費，冇廣告，登入後可以繼續練習。收費項目只有列印練習卷，同未公開開賣嘅付費筆記。（最後更新：2026-12-19）',
-    aEn: 'Core features are free with no ads, and signing in lets you keep practising. The only paid items are printable practice papers and paid notes, which are not on public sale yet. (Last updated: 2026-12-19)',
+    aZh: '基本功能免費，冇廣告。訪客每日 1 節 10 題，登入後無限練習。收費項目只有列印練習卷，同未公開開賣嘅付費筆記。（最後更新：2026-12-19）',
+    aEn: 'Core features are free with no ads. Visitors get one set of 10 questions a day; sign in for unlimited practice. The only paid items are printable practice papers and paid notes, which are not on public sale yet. (Last updated: 2026-12-19)',
   },
   {
     qZh: '有冇廣告？', qEn: 'Are there ads?',
@@ -37,13 +37,13 @@ export const ABOUT_FAQS: FaqEntry[] = [
   },
   {
     qZh: '要唔要登入先可以練習？', qEn: 'Do I need to sign in to practise?',
-    aZh: '唔使登入都可以試做練習，登入先可以繼續做同同步進度。登入免費，唔會自動收費。（最後更新：2026-12-19）',
-    aEn: 'You can try practice without signing in; signing in lets you keep practising and sync progress. Signing in is free and never charges you automatically. (Last updated: 2026-12-19)',
+    aZh: '唔使登入每日可以做 1 節 10 題；登入後無限練習，登入並同意後先同步進度，情緒記錄唔上雲。登入免費，唔會自動收費。（最後更新：2026-12-19）',
+    aEn: 'Visitors get one set of 10 questions a day; sign in for unlimited practice. Progress syncs only after you sign in and agree, and mood records are never uploaded. Signing in is free and never charges you automatically. (Last updated: 2026-12-19)',
   },
   {
     qZh: '訪客每日可以做幾多題？', qEn: 'How many questions can a guest do each day?',
-    aZh: '未登入每日可以做 1 節 10 題練習，登入後今日可以繼續做。基本功能免費、冇廣告。（最後更新：2026-12-19）',
-    aEn: 'Without signing in you can do one set of 10 questions a day; sign in to keep practising today. Core features are free with no ads. (Last updated: 2026-12-19)',
+    aZh: '未登入每日可以做 1 節 10 題練習，登入後無限練習。基本功能免費、冇廣告。（最後更新：2026-12-19）',
+    aEn: 'Without signing in you can do one set of 10 questions a day; sign in for unlimited practice. Core features are free with no ads. (Last updated: 2026-12-19)',
   },
   {
     qZh: '有幾多科可以按課題練習？', qEn: 'How many subjects have topic practice?',
@@ -126,7 +126,7 @@ export const ABOUT_FAQS: FaqEntry[] = [
     aEn: 'Revise text by text: grasp the theme and key vocabulary first, then do that text\'s topic practice. Each of the twelve prescribed classical texts has its own entry; read the explanations instead of only memorising translations. (Last updated: 2026-12-19)',
   },
   {
-    qZh: '做錯題之後點覆盤？', qEn: 'How do I review after getting questions wrong?',
+    qZh: '未揀中嘅題之後點覆盤？', qEn: 'How do I review after getting questions wrong?',
     aZh: '先分錯因係概念盲區、審題陷阱定步驟出錯，再睇解析第一步自己行一次。隔幾日做返同一課題，睇同類錯誤有冇再出現。（最後更新：2026-12-19）',
     aEn: 'First sort the cause: concept gap, misreading trap or working slip. Then follow the explanation\'s first step yourself, and redo the same topic a few days later to see if the same error returns. (Last updated: 2026-12-19)',
   },
@@ -180,8 +180,8 @@ export function subjectFaq(
     {
       q: en ? 'Is it free? Do I need an account?' : '使唔使錢？要唔要登入？',
       a: en
-        ? 'Core features are free, with no ads. You can practise one set of 10 questions without signing in; sign in with Google to keep practising and sync your progress. The paid items are printable practice papers (after one free trial paper) and paid notes, which are not on public sale yet.'
-        : '基本功能免費，冇廣告。唔登入每日可以做 1 節 10 題練習；用 Google 登入可以今日繼續做題，進度亦會同步去你其他裝置。收費項目係列印練習卷（免費試 1 份之後先收費），同未公開開賣嘅付費筆記。',
+        ? 'Core features are free, with no ads. Visitors get one set of 10 questions a day; sign in with Google for unlimited practice. Progress syncs only after you sign in and agree, and mood records are never uploaded. The paid items are printable practice papers (after one free trial paper) and paid notes, which are not on public sale yet.'
+        : '基本功能免費，冇廣告。訪客每日可以做 1 節 10 題練習；用 Google 登入後無限練習，登入並同意後先同步進度去你其他裝置，情緒記錄唔上雲。收費項目係列印練習卷（免費試 1 份之後先收費），同未公開開賣嘅付費筆記。',
     },
   ]
 }

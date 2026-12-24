@@ -70,7 +70,7 @@ test('未夠連續次數就冇偏好 —— 唔可以一答錯就即刻降', () 
   assert.equal(preferredTier('easy', s), null)
 })
 
-test('答啱會清走連續答錯，反之亦然', () => {
+test('揀中會清走連續答錯，反之亦然', () => {
   let s = EMPTY_STREAK
   s = advanceStreak(s, false)
   s = advanceStreak(s, false)

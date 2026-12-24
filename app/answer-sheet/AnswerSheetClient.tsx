@@ -33,7 +33,7 @@ import { addBookmark, isBookmarked, removeBookmark } from '@/lib/bookmarks'
 // 呢層冇咗，自評屬誠信制。呢個係可以接受嘅 —— 成績只入自己部機、冇人比較、
 // 冇排名，呃到嘅只有自己。換返嚟嘅係真係有人肯用。
 //
-// 錯因自診完整保留：剔「未啱」先出三維自診，一樣寫入 dse_reverse_log 餵錯因雷達。
+// 錯因自診完整保留：剔「未揀中」先出三維自診，一樣寫入 dse_reverse_log 餵錯因雷達。
 
 const REVERSE_CAUSES: {
   key: ReverseCause; zh: string; zhDesc: string; en: string; enDesc: string
@@ -409,7 +409,7 @@ export default function AnswerSheetClient() {
           <button type="button" onClick={() => setMode('quick')} aria-pressed={mode === 'quick'}
             className={`min-h-11 rounded-xl border p-3 text-left transition-colors ${mode === 'quick' ? 'border-brand bg-brand-soft/40' : 'border-line bg-surface hover:border-brand/50'}`}>
             <span className="block text-sm font-medium text-ink">{tr('快速對答案', 'Quick check')}</span>
-            <span className="mt-0.5 block text-xs leading-relaxed text-ink-muted">{tr('開卷即出答案，對住張紙逐題剔啱／未啱。', 'Answers appear at once; mark each against your paper.')}</span>
+            <span className="mt-0.5 block text-xs leading-relaxed text-ink-muted">{tr('開卷即出答案，對住張紙逐題剔啱／未揀中。', 'Answers appear at once; mark each against your paper.')}</span>
           </button>
           <button type="button" onClick={() => setMode('exam')} aria-pressed={mode === 'exam'}
             className={`min-h-11 rounded-xl border p-3 text-left transition-colors ${mode === 'exam' ? 'border-brand bg-brand-soft/40' : 'border-line bg-surface hover:border-brand/50'}`}>
@@ -430,7 +430,7 @@ export default function AnswerSheetClient() {
           </div>
         )}
         <p className="mt-3 text-xs leading-relaxed text-ink-muted">
-          {tr('對答案要登入返生成嗰份卷嘅帳戶；紀錄會存喺呢部裝置，登入後先會跟帳戶同步。', 'Sign in with the account that generated this paper to check answers. Records stay on this device until you sign in to sync them.')}
+          {tr('對答案要登入返生成嗰份卷嘅帳戶；紀錄會存喺呢部裝置，登入並同意後先會跟帳戶同步，情緒記錄唔上雲。', 'Sign in with the account that generated this paper to check answers. Records stay on this device until you sign in and agree to sync them; mood records are never uploaded.')}
         </p>
         {error && (
           <p className="mt-3 rounded-lg border border-gold/30 bg-surface-sunken p-3 text-sm text-gold-strong">
@@ -463,13 +463,13 @@ export default function AnswerSheetClient() {
             </p>
  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
               {tr(
-                '下面係全部正確答案。對住你張紙逐題剔返啱定未啱 —— 剔咗先知道邊個課題要補。',
+                '下面係全部正確答案。對住你張紙逐題剔返啱定未揀中 —— 剔咗先知道邊個課題要補。',
                 'Every correct answer is below. Mark each one against your paper — the marks are what tell you which topics to work on.',
               )}
             </p>
  <p className="mt-2 text-sm font-medium text-accent-strong">
               {tr(
-                `已剔 ${tally.marked} / ${paper.items.length} · 啱 ${tally.right} · 未啱 ${tally.wrong}`,
+                `已剔 ${tally.marked} / ${paper.items.length} · 啱 ${tally.right} · 未揀中 ${tally.wrong}`,
                 `Marked ${tally.marked} of ${paper.items.length} · ${tally.right} right · ${tally.wrong} to revisit`,
               )}
             </p>
@@ -496,7 +496,7 @@ export default function AnswerSheetClient() {
             </div>
             {(revealed || revealMode === 'instant') && (
               <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={tr('篩選題目', 'Filter questions')}>
-                {([['all', tr('全部', 'All')], ['wrong', tr(`只睇未啱（${tally.wrong}）`, `To revisit (${tally.wrong})`)], ['unmarked', tr('只睇未剔', 'Unmarked')]] as const).map(([key, label]) => (
+                {([['all', tr('全部', 'All')], ['wrong', tr(`只睇未揀中（${tally.wrong}）`, `To revisit (${tally.wrong})`)], ['unmarked', tr('只睇未剔', 'Unmarked')]] as const).map(([key, label]) => (
                   <button key={key} type="button" onClick={() => setFilter(key)} aria-pressed={filter === key}
                     className={`min-h-11 rounded-lg border px-3 text-sm transition-colors ${filter === key ? 'border-brand bg-brand-soft/40 text-ink' : 'border-line bg-surface text-ink-muted'}`}>
                     {label}
@@ -578,7 +578,7 @@ export default function AnswerSheetClient() {
  : 'border-line bg-surface text-ink-muted hover:border-gold/40'
  }`}
                     >
- <RotateCcw size={15} aria-hidden /> {tr('我未啱', 'Not yet')}
+ <RotateCcw size={15} aria-hidden /> {tr('我未揀中', 'Not yet')}
                     </button>
                     </>)}
                     {showAnswer && (
@@ -795,7 +795,7 @@ export default function AnswerSheetClient() {
               </div>
               <div>
                 <dt className="text-xs text-ink-muted">{tr('要重溫', 'To revisit')}</dt>
-                <dd className="mt-0.5 font-medium text-ink">{tr(`${tally.wrong} 題未啱`, `${tally.wrong} questions`)}</dd>
+                <dd className="mt-0.5 font-medium text-ink">{tr(`${tally.wrong} 題未揀中`, `${tally.wrong} questions`)}</dd>
               </div>
             </dl>
             <div className="mt-4 flex flex-wrap gap-2">

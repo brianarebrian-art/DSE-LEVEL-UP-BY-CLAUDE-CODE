@@ -156,7 +156,7 @@ export default function AboutClient() {
               <strong className="text-ink">{en ? 'Create value. ' : '價值創造。'}</strong>
               {en
                 ? 'Learning is not only about getting an answer right. It is about turning a difficulty into understanding, and using what you learn to help yourself and the people around you.'
-                : '學習唔只係答啱一題。係將困難變成理解，再用學到嘅嘢幫助自己同身邊嘅人。'}
+                : '學習唔只係揀中一題。係將困難變成理解，再用學到嘅嘢幫助自己同身邊嘅人。'}
             </p>
             <p>
               <strong className="text-ink">{en ? 'Grow from within. ' : '人間革命。'}</strong>
@@ -446,7 +446,7 @@ export default function AboutClient() {
         <p>
           {en
             ? 'Only one thing goes in: how many multiple-choice questions you got right in the set you just finished, on this device. Written answers are never scored by machine here.'
-            : '只計一樣嘢：你啱啱做完嗰一節答啱咗幾多條選擇題，喺你呢部機。書寫題喺呢度永遠唔由機器批改。'}
+            : '只計一樣嘢：你啱啱做完嗰一節揀中幾多條選擇題，喺你呢部機。書寫題喺呢度永遠唔由機器批改。'}
         </p>
         <ul className="ml-4 list-disc space-y-1.5">
           <li>{en ? `Fewer than ${MIN_BAND_EVIDENCE} questions: “Not enough evidence”.` : `少過 ${MIN_BAND_EVIDENCE} 題：「證據不足」。`}</li>

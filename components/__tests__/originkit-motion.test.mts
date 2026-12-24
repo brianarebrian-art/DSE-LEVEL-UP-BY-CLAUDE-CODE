@@ -3,7 +3,7 @@
 // ----------------------------------------------------------------------------
 // 動畫本身壞咗，眼見得到；下面呢四樣壞咗係【睇唔出】嘅，所以要用測試鎖住。
 //
-//   1. 答錯唔可以比答啱「大聲」。憲章 §7 禁止一切打擊自信嘅元素，規格書 §0
+//   1. 答錯唔可以比揀中「大聲」。憲章 §7 禁止一切打擊自信嘅元素，規格書 §0
 //      亦明訂「答錯無震屏、無負面驚嚇回饋」。青色同金色衝擊波必須同一時長、
 //      同一尺寸 —— 有人日後「順手」把答錯版本改快或改大，呢條就會紅。
 //   2. 三重降級必須齊全：prefers-reduced-motion／SEN(font-easy)／Light 主題。
@@ -53,7 +53,7 @@ function mediaBodies(query: string): string[] {
 }
 
 // Phase 3：衝擊波停用；答對／答錯共用 ≤200ms opacity，力度一致（憲章 §7）。
-test('答錯回饋唔可以比答啱大聲 —— 共用 answer-feedback 時長', () => {
+test('答錯回饋唔可以比揀中大聲 —— 共用 answer-feedback 時長', () => {
   const ok = ruleBody('.answer-feedback {')
   const miss = ruleBody('.answer-feedback-miss {')
   assert.match(ok, /animation:\s*answer-feedback\s+180ms/, '.answer-feedback 應為 180ms')

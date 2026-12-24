@@ -243,14 +243,14 @@ export default function DashboardPageClient() {
           <p className="text-ink-muted mb-6">
             {en
               ? `You have done ${deviceDone} questions on this device, with ${deviceCorrect} correct. Your next step is below.`
-              : `你喺呢部裝置已做 ${deviceDone} 題，答啱 ${deviceCorrect} 題。下一步喺下面。`}
+              : `你喺呢部裝置已做 ${deviceDone} 題，揀中 ${deviceCorrect} 題。下一步喺下面。`}
           </p>
           <ul className="mb-8 space-y-2">
             {[...bySubject.entries()].map(([subjectId, v]) => (
               <li key={subjectId} className="flex items-center justify-between rounded-2xl border border-line bg-surface-raised px-5 py-4 text-sm">
                 <span className="font-medium text-ink">{subjName(subjectId, subjectId)}</span>
                 <span className="text-ink-muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                  {en ? `${v.correct}/${v.done} correct` : `答啱 ${v.correct}/${v.done} 題`}
+                  {en ? `${v.correct}/${v.done} correct` : `揀中 ${v.correct}/${v.done} 題`}
                 </span>
               </li>
             ))}
@@ -397,7 +397,7 @@ export default function DashboardPageClient() {
             <p className="mt-2 text-base leading-relaxed text-ink-soft">
               {en
                 ? `You have done ${stats.totalQuestions} questions, with ${stats.totalCorrect} correct. You practised on ${stats.recentActiveDays} of the last 30 days. Rest days do not erase what you did.`
-                : `你已做 ${stats.totalQuestions} 題，答啱 ${stats.totalCorrect} 題。近 30 日有 ${stats.recentActiveDays} 日練過。休息唔會抹走你做過嘅嘢。`}
+                : `你已做 ${stats.totalQuestions} 題，揀中 ${stats.totalCorrect} 題。近 30 日有 ${stats.recentActiveDays} 日練過。休息唔會抹走你做過嘅嘢。`}
             </p>
             <div className="question-cta-row mt-4">
               <Link href="/#quick-start" className="btn-primary flex-1 text-base font-bold">

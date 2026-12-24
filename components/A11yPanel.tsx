@@ -340,12 +340,12 @@ export default function A11yPanel() {
             OG 圖，SVG 重繪先有真透明背景）。無障礙名稱由 button aria-label 提供。
             unoptimized：SVG 不經 next 優化器。 */}
         <Image src="/icons/accessibility.svg" alt="" aria-hidden width={20} height={20} className="shrink-0 object-contain" unoptimized />
-        <span className="whitespace-nowrap">{en ? 'Reading settings' : '閱讀設定'}</span>
+        <span className="hidden whitespace-nowrap sm:inline">{en ? 'Reading settings' : '閱讀設定'}</span>
       </button>
 
       {open && (
         <div
-          className="no-print fixed floating-bottom-3 floating-panel-max-h floating-left z-50 w-72 max-w-[calc(100vw-var(--sidebar-w)-2rem)] bg-surface-sunken border border-line-strong rounded-2xl p-4 shadow-xl"
+          className="no-print fixed floating-bottom-3 floating-panel-max-h floating-left z-50 w-72 max-w-[calc(100vw-var(--sidebar-w)-2rem)] bg-surface-sunken border border-line-strong rounded-2xl p-4 pb-8 shadow-xl"
           role="dialog"
           aria-label={en ? 'Reading settings' : '閱讀設定'}
         >

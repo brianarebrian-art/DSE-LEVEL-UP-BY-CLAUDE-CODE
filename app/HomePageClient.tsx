@@ -156,11 +156,11 @@ export default function HomePage() {
           <div className="hero-rise text-left">
             {/* 手機首屏：吉祥物細尺寸伴隨 h1（六項大改①），快選位置不變、唔推落摺疊下 */}
             <div className="flex items-center justify-start gap-2 md:block">
-              <h1 id="homepage-heading" className="font-serif heading-balance mb-4 min-w-0 flex-1 text-[clamp(2.25rem,10vw,4.25rem)] font-black leading-[1.12] tracking-normal text-ink">
+              <h1 id="homepage-heading" className="font-serif heading-balance mb-4 min-w-0 flex-1 text-[clamp(2rem,9vw,4.25rem)] font-black leading-[1.12] tracking-normal text-ink">
                 {/* tracking-normal（唔用 tight）：全形句號前唔好留空位（「唔係背答案 。」）。
                     唔用 whitespace-nowrap：200% 字級下整句 nowrap 會撐爆 320px；
                     cjk-keep 令短語唔喺詞中斷、真係唔夠位先斷。 */}
-                {en ? (<><span className="hero-line cjk-keep block">Master the logic,</span><span className="hero-line hero-line-2 cjk-keep block">not memorised answers.</span></>) : (<><span className="hero-line cjk-keep block">掌握邏輯，</span><span className="hero-line hero-line-2 cjk-keep block">唔係背答案。</span></>)}
+                {en ? (<><span className="hero-line cjk-keep block">Master the logic,</span><span className="hero-line hero-line-2 cjk-keep block">not memorised answers.</span></>) : (<><span className="hero-line cjk-keep block">掌握邏輯<span className="-ml-[0.36em]">，</span></span><span className="hero-line hero-line-2 cjk-keep block">唔係背<span className="whitespace-nowrap">答案<span className="-ml-[0.36em]">。</span></span></span></>)}
               </h1>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden width={714} height={581} className="mascot mb-3 w-14 shrink-0 sm:w-20 md:hidden" />
@@ -173,15 +173,15 @@ export default function HomePage() {
             </p>
             <p className="hero-line hero-line-4 reading-pretty mb-3 max-w-xl text-sm leading-relaxed text-ink-muted">
               {en
-                ? 'Core features are free, with no ads. Made for Hong Kong students, with SEN-friendly choices.'
-                : '基本功能免費，冇廣告。為香港同學而設，照顧 SEN 需要。'}
+                ? 'Core features are free, with no ads. Larger text, wider line spacing and a quiet mode are built in.'
+                : '基本功能免費，冇廣告。可以調大字、疏行距，開安靜模式。'}
             </p>
             <div className="mb-4">
               <ContinueCard />
             </div>
             <div id="quick-start" className="max-w-md scroll-mt-24 text-left">
               <p id="quick-start-label" className="mb-2 text-lg font-bold text-ink">
-                {en ? 'Start in 3 minutes: pick one subject' : '3 分鐘開始：揀一科就做得'}
+                {en ? 'Quick start: pick one subject' : '好快開始：揀一科就做得'}
               </p>
               <p className="mb-2 text-sm leading-relaxed text-ink-muted">
                 {en ? 'No questionnaire. Tap one subject and begin. You can stop whenever you need. Your practice is not a test of your worth.' : '唔使填問卷，撳一科就開始。需要時隨時可以停。練習唔代表你嘅能力或價值。'}
@@ -192,18 +192,18 @@ export default function HomePage() {
                 <li><b aria-hidden>2</b>{en ? `Do ${SESSION_SIZE} questions` : `做 ${SESSION_SIZE} 題`}</li>
                 <li><b aria-hidden>3</b>{en ? 'See why, choose next' : '睇解析，揀下一步'}</li>
               </ol>
-              <p className="mb-4 text-sm font-medium leading-relaxed text-ink">
+              <p className="mb-4 text-balance text-sm font-medium leading-relaxed text-ink">
                 {en
-                  ? `Visitors: one free set of ${SESSION_SIZE} every day. Sign in to keep practising free today. `
-                  : `訪客每日免費試 1 節 ${SESSION_SIZE} 題；登入今日免費繼續。`}
+                  ? `Visitors: one free set of ${SESSION_SIZE} every day. Sign in for unlimited practice. `
+                  : `訪客每日免費試 1 節 ${SESSION_SIZE} 題；登入後無限練習。`}
                 <Link href={withAttribution('/paper-warrior', search)} prefetch={false} className="font-semibold text-accent underline underline-offset-2">
                   {en ? 'Prefer pen and paper? Sign in for 1 free trial printable paper.' : '想用紙筆做？登入後有 1 份列印練習卷免費試。'}
                 </Link>
               </p>
-              <p className="mb-4 text-sm leading-relaxed text-ink-muted">
+              <p className="mb-4 text-balance text-sm leading-relaxed text-ink-muted">
                 {en
                   ? 'Pick a subject, then a topic, and start straight away. Bookmark questions you get wrong and come back to them later.'
-                  : '揀科、揀課題、即刻做。做錯嘅題可以收藏起嚟，之後返嚟再睇。'}
+                  : '揀科、揀課題、即刻做。未揀中嘅題可以收藏起嚟，之後返嚟再睇。'}
               </p>
               <Link href={withAttribution('/subjects', search)} onClick={() => trackAggregateEvent('practice_start_click', { placement: 'home_hero' })} className="btn-primary mb-3 flex min-h-14 w-full text-lg font-bold">{en ? 'Start practising' : '開始練習'}</Link>
               <QuickStartGrid labelledBy="quick-start-label" en={en} search={search} />
@@ -291,7 +291,7 @@ export default function HomePage() {
             {en ? 'Try one blind question' : '試一題盲測'}
           </h2>
           <p className="mb-6 mt-2 text-sm leading-relaxed text-ink-muted">
-            {en ? 'One question, no sign-in. Getting it wrong is fine. See how the explanation walks with you to the next step.' : '唔使登入，做一題。答錯都冇問題，睇吓解析點陪你行到下一步。'}
+            {en ? 'One question, no sign-in. Not choosing the answer is fine. See how the explanation walks with you to the next step.' : '唔使登入，做一題。未揀中都冇問題，睇吓解析點陪你行到下一步。'}
           </p>
           <BlindTestQuestion />
         </div>

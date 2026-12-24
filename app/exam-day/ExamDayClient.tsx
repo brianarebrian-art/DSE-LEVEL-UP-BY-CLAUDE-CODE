@@ -275,7 +275,7 @@ export default function ExamDayClient() {
   return (
     <div className="min-h-screen px-4 py-10 bg-surface text-ink-soft">
  <div className="max-w-2xl mx-auto">
- <div className="sticky top-0 z-30 -mt-2 pt-2 pb-2 mb-1 bg-surface flex items-center gap-2 text-sm">
+ <div className="sticky top-16 z-30 -mt-2 pt-2 pb-2 mb-1 bg-surface flex items-center gap-2 text-sm">
  <Link
             href="/dashboard"
             aria-label={tr('返回我的進度', 'Back to progress')}

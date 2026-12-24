@@ -22,7 +22,7 @@ export default function FAQSection() {
       <div className="divide-y divide-line">
         {ABOUT_FAQS.map((f, i) => (
           <details key={i} className="group py-2.5">
-            <summary className="cursor-pointer list-none flex items-start justify-between gap-3 text-sm font-medium text-ink-soft hover:text-ink transition-colors">
+            <summary className="cursor-pointer list-none flex min-h-11 items-center items-start justify-between gap-3 py-1 text-sm font-medium text-ink-soft hover:text-ink transition-colors">
               <span>{en ? f.qEn : f.qZh}</span>
               <span className="text-ink-muted group-open:rotate-45 transition-transform shrink-0 mt-0.5">＋</span>
             </summary>

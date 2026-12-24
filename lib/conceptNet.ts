@@ -9,7 +9,7 @@
 //   1. 十二篇 = 香港考評局指定文言經典學習材料嘅官方篇目，非本平台自訂。
 //   2. 一條題目屬於邊一篇，由題幹原文出現嘅篇名決定（TITLE_PATTERNS），
 //      唔靠人手標註，亦唔靠估。
-//   3. 跨篇連接只會喺【同一條題目同時提到兩篇】而學生又答啱嗰陣先建立 ——
+//   3. 跨篇連接只會喺【同一條題目同時提到兩篇】而學生又揀中嗰陣先建立 ——
 //      即係題庫入面真實存在嘅跨篇比較題，唔係我哋畫出嚟嘅關係。
 //
 // 「文體分組」（GROUPS）係本平台為咗令個網睇得明而做嘅導覽分類，
@@ -100,9 +100,9 @@ export function pairKey(a: string, b: string): string {
 
 interface Store {
   v: number
-  /** 每篇答啱咗幾多條 */
+  /** 每篇揀中幾多條 */
   hits: Record<string, number>
-  /** 真實跨篇題答啱咗幾多次 */
+  /** 真實跨篇題揀中幾多次 */
   cross: Record<string, number>
 }
 
@@ -134,8 +134,8 @@ function load(): Store {
 }
 
 /**
- * 記低一節練習之中【答啱咗】嘅題目觸及嘅範文。
- * 只收答啱 —— 個網代表「你已經有把握嘅知識版圖」，答錯嗰啲由錯題系統負責。
+ * 記低一節練習之中【揀中】嘅題目觸及嘅範文。
+ * 只收揀中 —— 個網代表「你已經有把握嘅知識版圖」，答錯嗰啲由錯題系統負責。
  */
 export function recordConceptHits(rows: { texts: string[]; correct: boolean }[]): void {
   if (typeof window === 'undefined') return
@@ -168,7 +168,7 @@ export interface ConceptNode extends ConceptText {
 export interface ConceptEdge {
   a: string
   b: string
-  /** true = 真實跨篇題答啱過；false = 兩篇都探索過，可以開始比較 */
+  /** true = 真實跨篇題揀中過；false = 兩篇都探索過，可以開始比較 */
   crossText: boolean
 }
 
@@ -185,7 +185,7 @@ export interface ConceptNetState {
  * 邊嘅兩種來源（規格書 §4.4）：
  *   • 同組之內兩篇都探索過 → 可比較連接（幼線）。限同組係為咗個網睇得明 ——
  *     十二篇全開會出到 66 條線，變成一嚿嘢，資訊過載本身就係壓力源。
- *   • 真實跨篇題答啱過 → 跨篇連接（亮線），【不限】組別，因為呢條關係
+ *   • 真實跨篇題揀中過 → 跨篇連接（亮線），【不限】組別，因為呢條關係
  *     係題庫真實存在嘅，唔應該畀我哋自訂嘅文體分組擋住。
  */
 export function computeConceptNet(): ConceptNetState {

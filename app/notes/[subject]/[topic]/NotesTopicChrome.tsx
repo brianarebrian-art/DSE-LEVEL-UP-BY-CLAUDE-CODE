@@ -139,7 +139,7 @@ export function NotesToc({
   return (
     <nav
       aria-label={en ? 'On this page' : '本頁目錄'}
-      className="no-print sticky top-0 z-30 -mx-4 border-b border-line bg-surface/95 px-4 backdrop-blur lg:mx-0 lg:border-b-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none"
+      className="no-print sticky top-16 z-30 -mx-4 border-b border-line bg-surface/95 px-4 backdrop-blur lg:mx-0 lg:border-b-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none"
     >
       <div
         className="absolute inset-x-0 top-0 h-0.5 bg-line lg:hidden"
