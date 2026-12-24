@@ -6,7 +6,7 @@ import { ChevronLeft, CloudSun, TrainFront, Clock, RefreshCw, Bus, Footprints } 
 import { useLocale } from '@/lib/i18n'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
 import ExamPlanner, { PLANNER_KEY, PLANNER_EVENT } from './ExamPlanner'
-import { TIMETABLE_2027 } from '@/lib/examDay/timetable2027'
+import { TIMETABLE_2027, withCoreSubjects } from '@/lib/examDay/timetable2027'
 import { writePushConfig, examDateOf } from '@/lib/push/client'
 import { markSyncExtraChanged, CLOUD_EXTRA_EVENT } from '@/lib/syncMark'
 import PushSettings, { readSlots, type SlotPrefs } from './PushSettings'
@@ -147,7 +147,8 @@ export default function ExamDayClient() {
     const read = () => {
       try {
         const raw = localStorage.getItem(PLANNER_KEY)
-        const ids: string[] = raw ? (JSON.parse(raw).subjects ?? []) : []
+        // 必修四科永遠包埋，舊存檔未補齊都唔會漏推送日期。
+        const ids: string[] = withCoreSubjects(raw ? (JSON.parse(raw).subjects ?? []) : [])
         const dates = TIMETABLE_2027
           .filter((e) => ids.includes(e.subjectId) && !e.tentative)
           .flatMap((e) => e.dates)

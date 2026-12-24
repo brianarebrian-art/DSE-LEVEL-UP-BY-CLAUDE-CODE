@@ -7,6 +7,7 @@ import { subjects } from '@/data/subjects'
 import {
   TIMETABLE_2027, WRITTEN_START, RESULTS_DATE,
   OFFICIAL_SOURCE_ZH, OFFICIAL_SOURCE_EN, daysUntil,
+  CORE_SUBJECT_IDS, isCoreSubject, withCoreSubjects,
 } from '@/lib/examDay/timetable2027'
 import { markSyncExtraChanged, CLOUD_EXTRA_EVENT } from '@/lib/syncMark'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
@@ -23,7 +24,7 @@ interface PlannerState {
   checks: Record<string, boolean>
   memo: string
 }
-const EMPTY: PlannerState = { subjects: [], checks: {}, memo: '' }
+const EMPTY: PlannerState = { subjects: [...CORE_SUBJECT_IDS], checks: {}, memo: '' }
 
 function readState(): PlannerState {
   try {
@@ -31,7 +32,10 @@ function readState(): PlannerState {
     if (!raw) return EMPTY
     const o = JSON.parse(raw) as Record<string, unknown>
     return {
-      subjects: Array.isArray(o.subjects) ? o.subjects.filter((s): s is string => typeof s === 'string') : [],
+      // 舊用戶自動補齊四科必修，選修保留，唔刪唔重複。
+      subjects: withCoreSubjects(
+        Array.isArray(o.subjects) ? o.subjects.filter((s): s is string => typeof s === 'string') : [],
+      ),
       checks: o.checks && typeof o.checks === 'object' ? (o.checks as Record<string, boolean>) : {},
       memo: typeof o.memo === 'string' ? o.memo.slice(0, 2000) : '',
     }
@@ -46,7 +50,18 @@ export default function ExamPlanner({ en }: { en: boolean }) {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setState(readState())
+    const next = readState()
+    setState(next)
+    // 補齊必修後寫返一次，推送同其他裝置先跟到；之後唔再重複寫。
+    try {
+      const raw = localStorage.getItem(PLANNER_KEY)
+      const stored = raw ? (JSON.parse(raw).subjects ?? []) : []
+      if (JSON.stringify(stored) !== JSON.stringify(next.subjects)) {
+        localStorage.setItem(PLANNER_KEY, JSON.stringify(next))
+        markSyncExtraChanged(PLANNER_KEY)
+        window.dispatchEvent(new Event(PLANNER_EVENT))
+      }
+    } catch { /* private mode */ }
     setMounted(true)
     const onCloud = () => setState(readState())
     window.addEventListener(CLOUD_EXTRA_EVENT, onCloud)
@@ -60,6 +75,7 @@ export default function ExamPlanner({ en }: { en: boolean }) {
   }
 
   const toggleSubject = (id: string) => {
+    if (isCoreSubject(id)) return // 必修自動加入，唔可以取消
     const has = state.subjects.includes(id)
     save({ ...state, subjects: has ? state.subjects.filter((s) => s !== id) : [...state.subjects, id] })
   }
@@ -191,14 +207,27 @@ export default function ExamPlanner({ en }: { en: boolean }) {
         </p>
       </div>
 
-      {/* 自選科目 */}
+      {/* 必修自動加入 + 自選選修 */}
       <div className="bg-surface-raised border border-line rounded-2xl p-5 mb-4">
-        <p className="text-sm font-medium text-ink mb-1">{tr('揀你報考嘅科目', 'Choose the subjects you entered')}</p>
+        <p className="text-sm font-medium text-ink mb-1">{tr('你嘅考試科目', 'Your exam subjects')}</p>
         <p className="text-xs text-ink-muted mb-3">
-          {tr('你自己揀，我哋只係幫你排好日期。未登入只存喺你部機；登入並同意同步後跟帳戶去其他裝置。', 'You choose; we only line up the dates. Signed out they stay on this device; signed in with sync consent they follow your account.') }
+          {tr('四科必修已自動加入，唔使揀。你只需要揀選修科，我哋幫你排好日期。未登入只存喺你部機；登入並同意同步後跟帳戶去其他裝置。',
+              'The four core subjects are added for you. Just choose your electives and we line up the dates. Signed out they stay on this device; signed in with sync consent they follow your account.')}
         </p>
+        <ul className="space-y-1 mb-4" aria-label={tr('必修科目，已自動加入', 'Core subjects, added for you')}>
+          {CORE_SUBJECT_IDS.map((id) => (
+            <li key={id} className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-2 text-sm">
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border bg-accent-strong text-on-accent border-accent">
+                <Check size={13} aria-hidden />
+              </span>
+              <span className="text-ink font-medium">{nameOf(id)}</span>
+              <span className="text-xs text-ink-muted">{tr('必修 · 已加入', 'Core · added')}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm font-medium text-ink mb-2">{tr('揀你嘅選修科', 'Choose your electives')}</p>
         <div className="flex flex-wrap gap-2">
-          {TIMETABLE_2027.map((e) => (
+          {TIMETABLE_2027.filter((e) => !isCoreSubject(e.subjectId)).map((e) => (
             <button
               key={e.subjectId}
               type="button"
@@ -210,6 +239,10 @@ export default function ExamPlanner({ en }: { en: boolean }) {
             </button>
           ))}
         </div>
+        <p className="text-xs text-ink-muted mt-3">
+          {tr(`必修 4 科加選修 ${state.subjects.length - CORE_SUBJECT_IDS.length} 科，一共 ${state.subjects.length} 科。`,
+              `4 core plus ${state.subjects.length - CORE_SUBJECT_IDS.length} electives, ${state.subjects.length} subjects in total.`)}
+        </p>
 
         {myEntries.length > 0 && (
           <>
@@ -217,6 +250,7 @@ export default function ExamPlanner({ en }: { en: boolean }) {
               {myEntries.map((e) => (
                 <li key={e.subjectId} className="rounded-xl bg-surface-sunken px-3 py-3 text-sm">
                   <span className="font-medium text-ink">{nameOf(e.subjectId)}</span>
+                  <span className="text-xs text-ink-muted"> · {isCoreSubject(e.subjectId) ? tr('必修', 'Core') : tr('選修', 'Elective')}</span>
                   <span className="block text-ink-soft mt-0.5">
                     {e.dates.map(fmtDate).join(en ? ' / ' : '／')}
                     {e.tentative && <span className="text-ink-muted"> · {tr('日期待落實', 'date to be finalised')}</span>}

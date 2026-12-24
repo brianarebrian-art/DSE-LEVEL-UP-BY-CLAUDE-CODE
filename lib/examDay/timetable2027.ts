@@ -54,6 +54,23 @@ export const TIMETABLE_2027: ExamEntry[] = [
   { subjectId: 'ethics-religious', dates: ['2027-04-30'] },
 ]
 
+/** 四科必修（2026-12-24 何善恒 Brian 指示）：自動加入，唔使學生揀，唔可以取消。 */
+export const CORE_SUBJECT_IDS = ['chinese', 'english', 'math', 'csd'] as const
+
+export function isCoreSubject(id: string): boolean {
+  return (CORE_SUBJECT_IDS as readonly string[]).includes(id)
+}
+
+/**
+ * 已存選擇補齊必修：剔走重複同唔識嘅 id，選修原樣保留，
+ * 必修排前面。舊用戶第一次打開就補齊，新用戶零選修都有四科。
+ */
+export function withCoreSubjects(subjects: readonly string[]): string[] {
+  const known = new Set(TIMETABLE_2027.map((e) => e.subjectId))
+  const electives = [...new Set(subjects)].filter((id) => known.has(id) && !isCoreSubject(id))
+  return [...CORE_SUBJECT_IDS, ...electives]
+}
+
 export function daysUntil(isoDate: string, now = new Date()): number {
   const target = Date.parse(`${isoDate}T00:00:00+08:00`)
   const todayHk = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Hong_Kong' })
