@@ -263,7 +263,7 @@ export default function ExamDayClient() {
 
   const allDates = [...new Set([...(examDateOf(prefs.examAt) ? [examDateOf(prefs.examAt)!] : []), ...plannerDates])].sort()
 
-  const field = 'mt-1 w-full min-h-11 rounded-xl border border-line-strong bg-surface-sunken px-3 text-sm text-ink'
+  const field = 'mt-1 block w-full min-w-0 max-w-full box-border min-h-11 rounded-xl border border-line-strong bg-surface-sunken px-3 text-sm text-ink'
 
   const MODES: { id: Mode; zh: string; en: string; Icon: typeof Bus }[] = [
     { id: 'mtr', zh: '港鐵', en: 'MTR', Icon: TrainFront },
@@ -301,7 +301,7 @@ export default function ExamDayClient() {
               type="datetime-local"
               value={prefs.examAt}
               onChange={(e) => set('examAt', e.target.value)}
-              className={field}
+              className={`${field} appearance-none`}
             />
  </label>
 

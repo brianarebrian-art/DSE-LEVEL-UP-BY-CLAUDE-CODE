@@ -152,7 +152,7 @@ export default function CapsuleClient() {
                 {en ? o.en : o.zh}
               </button>
  ))}
- <label className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-sunken px-3 text-xs text-ink-muted">
+ <label className="inline-flex max-w-full min-h-11 items-center gap-2 rounded-full bg-surface-sunken px-3 text-xs text-ink-muted">
               {en ? 'Or a date:' : '或者揀日子：'}
               <input
                 type="date"
@@ -165,7 +165,7 @@ export default function CapsuleClient() {
                     setWhen(new Date(y, m - 1, d).getTime())
                   }
                 }}
-                className="bg-transparent text-xs text-ink-soft focus:outline-none"
+                className="min-w-0 max-w-full appearance-none bg-transparent text-xs text-ink-soft focus:outline-none"
               />
  </label>
  </div>
