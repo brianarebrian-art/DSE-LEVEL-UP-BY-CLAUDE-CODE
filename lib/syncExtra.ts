@@ -100,11 +100,34 @@ export function cleanExtraValue(key: string, v: unknown): unknown {
       if (!isObj(v)) return null
       const num = (x: unknown, d: number) =>
         typeof x === 'number' && Number.isFinite(x) && x >= 0 && x <= 240 ? Math.round(x) : d
+      const place = (x: unknown) => {
+        if (!isObj(x)) return null
+        const g = (k: string) => str(x[k], 80)
+        const c = (k: string, lo: number, hi: number) =>
+          typeof x[k] === 'number' && Number.isFinite(x[k]) && (x[k] as number) >= lo && (x[k] as number) <= hi ? (x[k] as number) : null
+        if (!g('nameZh') && !g('nameEn')) return null
+        return {
+          nameZh: g('nameZh'), nameEn: g('nameEn'), districtZh: g('districtZh'), districtEn: g('districtEn'),
+          addressZh: g('addressZh'), addressEn: g('addressEn'), lat: c('lat', 22, 23), lng: c('lng', 113, 115),
+          source: x.source === 'landsd' ? 'landsd' : 'als',
+        }
+      }
+      const fromPlace = place(v.fromPlace)
+      const toPlace = place(v.toPlace)
+      const examTime = /^\d{2}:\d{2}$/.test(str(v.examTime, 5)) ? str(v.examTime, 5) : ''
+      // 未確認草稿唔同步：缺已確認地點、座標或開考時間，呢欄當唔成立，
+      // 唔可以覆蓋另一部機已確認資料。
+      if (!fromPlace || !toPlace || fromPlace.lat === null || fromPlace.lng === null ||
+          toPlace.lat === null || toPlace.lng === null || !examTime) return null
       return {
         examAt: str(v.examAt, 40),
+        examKey: str(v.examKey, 40),
+        examTime,
         mode: oneOf(v.mode, ['mtr', 'bus', 'self']) ?? 'mtr',
         from: str(v.from, 40),
         to: str(v.to, 40),
+        fromPlace,
+        toPlace,
         toStation: num(v.toStation, 10),
         toVenue: num(v.toVenue, 8),
         doorToDoor: num(v.doorToDoor, 45),

@@ -32,10 +32,19 @@ test('偏好跟較新：主題／語言／考試日', () => {
     mergeTimed('dse_locale', { v: 'zh', ts: 100 }, { v: 'en', ts: 300 }),
     { v: 'en', ts: 300 },
   )
+  const place = { nameZh: '沙田循道衞理中學', nameEn: '', districtZh: '沙田區', districtEn: '', addressZh: '新田圍邨', addressEn: '', lat: 22.37, lng: 114.19, source: 'als' }
   const exam = mergeTimed('dse_exam_day_prefs',
-    { v: { examAt: '', mode: 'bus', from: '將軍澳', to: '柴灣', toStation: 5, toVenue: 5, doorToDoor: 60 }, ts: 500 },
-    { v: { examAt: '', mode: 'mtr', from: '天后', to: '銅鑼灣', toStation: 10, toVenue: 8, doorToDoor: 45 }, ts: 400 })
+    { v: { examAt: '', examTime: '08:30', mode: 'bus', from: '將軍澳', to: '柴灣', fromPlace: place, toPlace: place, toStation: 5, toVenue: 5, doorToDoor: 60 }, ts: 500 },
+    { v: { examAt: '', examTime: '08:30', mode: 'mtr', from: '天后', to: '銅鑼灣', fromPlace: place, toPlace: place, toStation: 10, toVenue: 8, doorToDoor: 45 }, ts: 400 })
   assert.equal(exam.v.from, '將軍澳')
+  const cleaned = extra.cleanExtraValue('dse_exam_day_prefs', { examKey: 'chi', examTime: '08:30', fromPlace: place, toPlace: place })
+  assert.equal(cleaned.examKey, 'chi')
+  assert.equal(cleaned.examTime, '08:30')
+  assert.equal(cleaned.fromPlace.lat, 22.37)
+  // 未確認草稿唔同步：壞座標／缺開考時間／缺地點都回 null，唔覆蓋已確認
+  assert.equal(extra.cleanExtraValue('dse_exam_day_prefs', { examKey: 'chi', examTime: '08:30', fromPlace: place, toPlace: { ...place, lat: 999 } }), null)
+  assert.equal(extra.cleanExtraValue('dse_exam_day_prefs', { examKey: 'chi', examTime: '', fromPlace: place, toPlace: place }), null)
+  assert.equal(extra.cleanExtraValue('dse_exam_day_prefs', { examKey: 'chi', examTime: '08:30', fromPlace: null, toPlace: place }), null)
 })
 
 test('空值保護：新機冇值唔帶欄，雲端唔會俾洗走', () => {

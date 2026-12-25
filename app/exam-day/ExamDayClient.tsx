@@ -223,6 +223,12 @@ export default function ExamDayClient() {
   const toR = useMemo(() => resolvePlace(prefs.to), [prefs.to])
 
   const confirmed = !!prefs.fromPlace && !!prefs.toPlace
+  const missing: string[] = [
+    ...(!prefs.fromPlace ? [tr('出發地未確認', 'starting place not confirmed')] : []),
+    ...(!prefs.toPlace ? [tr('試場未確認', 'exam centre not confirmed')] : []),
+    ...(!prefs.examTime ? [tr('開考時間未填', 'start time not entered')] : []),
+  ]
+  const complete = missing.length === 0
   const journey: Journey | null = useMemo(() => {
     if (prefs.mode !== 'mtr' || !confirmed) return null
     const a = resolvePlace(prefs.fromPlace!.nameZh) ?? fromR
@@ -333,7 +339,7 @@ export default function ExamDayClient() {
   ]
 
   return (
-    <div className="min-h-screen px-4 py-10 bg-surface text-ink-soft">
+    <div className="min-h-screen px-4 pt-10 pb-32 bg-surface text-ink-soft">
  <div className="max-w-2xl mx-auto">
  <div className="sticky top-16 z-30 -mt-2 pt-2 pb-2 mb-1 bg-surface flex items-center gap-2 text-sm">
  <Link
@@ -374,7 +380,7 @@ export default function ExamDayClient() {
  </label>
  </div>
  <fieldset className="mb-4">
- <legend className="text-xs text-ink-muted mb-1.5">{tr('你點去試場？', 'How do you get there?')}</legend>
+ <legend className="text-xs text-ink-muted mb-1.5">{tr('你點去試場？（預設港鐵，可改）', 'How do you get there? (MTR by default, changeable)')}</legend>
  <div className="grid grid-cols-3 gap-2">
               {MODES.map((m) => (
  <button
@@ -398,20 +404,20 @@ export default function ExamDayClient() {
           <>
  <div className="grid gap-3 sm:grid-cols-2">
  <GovPlaceField label={tr('由邊度出發？', 'Starting from')} placeholder={tr('打屋苑、街道或地標名', 'Estate, street or landmark')} value={prefs.from} place={prefs.fromPlace} en={en} tr={tr} field={field}
-   onText={(v) => save({ ...prefs, from: v, fromPlace: null })} onConfirm={(pl) => save({ ...prefs, from: en ? pl.nameEn : pl.nameZh, fromPlace: pl })} />
+   kind="from" onText={(v) => save({ ...prefs, from: v, fromPlace: null })} onConfirm={(pl) => save({ ...prefs, from: en ? pl.nameEn : pl.nameZh, fromPlace: pl })} />
  <GovPlaceField label={tr('試場喺邊？（跟准考證學校名同地址對）', 'Exam centre (match your admission form)')} placeholder={tr('打學校名', 'School name')} value={prefs.to} place={prefs.toPlace} en={en} tr={tr} field={field}
-   onText={(v) => save({ ...prefs, to: v, toPlace: null })} onConfirm={(pl) => save({ ...prefs, to: en ? pl.nameEn : pl.nameZh, toPlace: pl })} />
+   kind="to" onText={(v) => save({ ...prefs, to: v, toPlace: null })} onConfirm={(pl) => save({ ...prefs, to: en ? pl.nameEn : pl.nameZh, toPlace: pl })} />
  </div>
- <p className="text-xs text-ink-muted mt-2 leading-relaxed">{tr('地點用政府搜尋（地址搜尋同地政總署），搜尋字直接去政府，唔經我哋伺服器，唔儲存。出發地唔使交屋企 exact 地址，屋苑門口、附近地標或港鐵站都得。同名地點睇區同地址分，確認咗先計。', 'Places use government search (ALS and Lands Department). Your search goes straight to the government, not our server, and is not stored. No need for your exact home address; an estate entrance, landmark or station works. Tell same-name places apart by district and address; we only calculate after you confirm.')}</p>
+ <p className="text-xs text-ink-muted mt-2 leading-relaxed">{tr('地點用政府搜尋（地址搜尋同地政總署），搜尋字直接去政府，唔經我哋伺服器，唔儲存；你確認後嘅地點、座標同開考時間，登入並同意後先同步，未確認草稿唔同步。出發地唔使交屋企 exact 地址，屋苑門口、附近地標或港鐵站都得。同名地點睇區同地址分，確認咗先計。', 'Places use government search (ALS and Lands Department). Your search goes straight to the government, not our server, and is not stored. Confirmed places, coordinates and start time sync only after sign-in and consent; unconfirmed drafts do not sync. No need for your exact home address; an estate entrance, landmark or station works. Tell same-name places apart by district and address; we only calculate after you confirm.')}</p>
           {prefs.mode === 'mtr' ? (
             <div className="grid gap-3 sm:grid-cols-2 mt-3">
  <label className="text-xs text-ink-muted">
-                  {tr('由屋企去到上車站要幾耐？（分鐘）', 'Minutes to reach your first station')}
+                  {tr('由屋企去到上車站要幾耐？（分鐘，預設 10，可改）', 'Minutes to reach your first station (default 10, changeable)')}
                   <input type="number" inputMode="numeric" min={0} max={120} value={prefs.toStation}
                     onChange={(e) => set('toStation', Math.max(0, Math.min(120, Number(e.target.value) || 0)))} className={field} />
  </label>
  <label className="text-xs text-ink-muted">
-                  {tr('落車行去試場要幾耐？（分鐘）', 'Minutes from station to the centre')}
+                  {tr('落車行去試場要幾耐？（分鐘，預設 8，可改）', 'Minutes from station to the centre (default 8, changeable)')}
                   <input type="number" inputMode="numeric" min={0} max={120} value={prefs.toVenue}
                     onChange={(e) => set('toVenue', Math.max(0, Math.min(120, Number(e.target.value) || 0)))} className={field} />
  </label>
@@ -419,8 +425,8 @@ export default function ExamDayClient() {
           ) : (
  <label className="block text-xs text-ink-muted">
               {prefs.mode === 'bus'
-                ? tr('平時由屋企去到試場，成程要幾耐？（分鐘）', 'Your usual door-to-door trip (minutes)')
-                : tr('由出門到入到試場要幾耐？（分鐘）', 'Door to door (minutes)')}
+                ? tr('平時由屋企去到試場，成程要幾耐？（分鐘，預設 45，可改）', 'Your usual door-to-door trip (minutes, default 45, changeable)')
+                : tr('由出門到入到試場要幾耐？（分鐘，預設 45，可改）', 'Door to door (minutes, default 45, changeable)')}
               <input
                 type="number" inputMode="numeric" min={0} max={240}
                 value={prefs.doorToDoor}
@@ -447,23 +453,28 @@ export default function ExamDayClient() {
  <RefreshCw size={15} aria-hidden className={loading ? 'animate-spin' : ''} />
             {loading ? tr('攞緊…', 'Fetching…') : tr('更新天氣同車務', 'Refresh weather & trains')}
           </button>
+          {!complete && (
+            <p className="text-xs text-ink-muted mt-2">{tr(`仲欠：${missing.join('、')}。未齊唔會出車程結果，唔會用預設值扮計好；上面更新只攞今日天氣同車務。`, `Still missing: ${missing.join(', ')}. No journey result until these are done, and defaults never fake a result; refresh above only fetches today's weather and trains.`)}</p>
+          )}
           {(prefs.fromPlace || prefs.toPlace) && (
             <button type="button" onClick={() => save({ ...prefs, from: '', to: '', fromPlace: null, toPlace: null })}
               className="mt-3 min-h-11 rounded-lg border border-line-strong px-4 text-xs text-ink">
               {tr('清除已確認地點（座標即刻刪走）', 'Clear confirmed places (coordinates deleted at once)')}
             </button>
           )}
-          {savedAt && <p className="text-xs text-ink-muted mt-2">{tr(`已儲存 ${savedAt}（喺呢部機，登入同意後先同步）`, `Saved ${savedAt} on this device; syncs only after sign-in and consent`)}</p>}
+          {savedAt && <p className="text-xs text-ink-muted mt-2">{complete
+            ? tr(`已確認資料 ${savedAt} 存喺呢部機，登入並同意後先同步。`, `Confirmed details saved on this device at ${savedAt}; syncs only after sign-in and consent.`)
+            : tr(`草稿 ${savedAt} 只存喺呢部機，尚未同步。仲欠：${missing.join('、')}。`, `Draft saved on this device only at ${savedAt}, not synced yet. Still missing: ${missing.join(', ')}.`)}</p>}
           <PushSettings en={en} dates={allDates} onSlots={setSlots} />
 
           {/* 呢句要跟模式變。巴士模式根本乜都唔傳，照出「傳去伺服器嘅淨係一個 */}
           {/* 上車站」就係喺私隱聲明度講咗一句唔啱嘅嘢 —— 講少咗都係講錯。 */}
           <p className="text-xs text-ink-muted mt-3 leading-relaxed">
             {prefs.mode === 'mtr'
-              ? tr('未登入時呢啲設定只存喺你部機；登入並同意同步後，會跟帳戶同步到你其他裝置（包括出發同目的地名）。攞實時班次嗰陣，傳去伺服器嘅淨係一個上車站。',
-                   'Signed out, these settings stay on your device. Signed in with sync consent, they follow your account to your other devices, including the place names. Live train times send only your boarding station.')
-              : tr('未登入時呢啲設定只存喺你部機；登入並同意同步後，會跟帳戶同步到你其他裝置（包括出發同目的地名）。呢個模式攞天氣唔使話俾伺服器聽你喺邊。',
-                   'Signed out, these settings stay on your device. Signed in with sync consent, they follow your account to your other devices, including the place names. Weather fetching never tells the server where you are.')}
+              ? tr('未登入時呢啲設定只存喺你部機；登入並同意同步後，會跟帳戶同步到你其他裝置（包括已確認出發同試場地點同座標）。攞實時班次嗰陣，傳去伺服器嘅淨係一個上車站。',
+                   'Signed out, these settings stay on your device. Signed in with sync consent, they follow your account to your other devices, including confirmed places, coordinates and start time. Live train times send only your boarding station.')
+              : tr('未登入時呢啲設定只存喺你部機；登入並同意同步後，會跟帳戶同步到你其他裝置（包括已確認出發同試場地點同座標）。呢個模式攞天氣唔使話俾伺服器聽你喺邊。',
+                   'Signed out, these settings stay on your device. Signed in with sync consent, they follow your account to your other devices, including confirmed places, coordinates and start time. Weather fetching never tells the server where you are.')}
           </p>
  </div>
 
@@ -631,8 +642,8 @@ export default function ExamDayClient() {
 }
 
 /** 政府搜尋地點格：打字出結果（名＋區＋地址），揀中要確認，未確認唔計。 */
-function GovPlaceField({ label, placeholder, value, place, en, tr, field, onText, onConfirm }: {
-  label: string; placeholder: string; value: string; place: GovPlace | null
+function GovPlaceField({ label, placeholder, value, place, en, tr, field, kind, onText, onConfirm }: {
+  label: string; placeholder: string; value: string; place: GovPlace | null; kind: 'from' | 'to'
   en: boolean; tr: (zh: string, e: string) => string; field: string
   onText: (v: string) => void; onConfirm: (p: GovPlace) => void
 }) {
@@ -690,6 +701,10 @@ function GovPlaceField({ label, placeholder, value, place, en, tr, field, onText
         <p className="mt-1.5 text-xs">{tr('其中一個政府來源暫時唔通，下面結果可能唔齊，睇區同地址小心揀。', 'One government source is unavailable, so results may be incomplete. Check district and address carefully.')}</p>
       )}
       {!place && !pending && results.length > 0 && (
+        <>
+        <p className="mt-1.5 text-xs">{results.length === 1
+          ? tr('只搜尋到 1 個結果，都要你確認，唔會自動揀。', 'Only 1 result found. You still confirm it; nothing is auto-picked.')
+          : tr(`搜尋到 ${results.length} 個結果，睇區同地址揀，唔會自動揀第一個。`, `${results.length} results. Choose by district and address; the first is never auto-picked.`)}</p>
         <ul className="mt-1.5 space-y-1">
           {results.map((p, i) => (
             <li key={`${p.nameZh}-${p.districtZh}-${i}`}>
@@ -699,14 +714,18 @@ function GovPlaceField({ label, placeholder, value, place, en, tr, field, onText
             </li>
           ))}
         </ul>
+        </>
       )}
       {pending && !place && (
         <div className="mt-2 rounded-xl bg-surface-sunken px-3 py-3">
           <p className="text-sm text-ink">{tr('係呢度？', 'Is this the place?')}</p>
           <p className="text-xs mt-1">{line(pending)}</p>
+          <p className="text-xs mt-1">{kind === 'to'
+            ? tr('請同准考證逐項對：學校全名、區、地址全部啱先確認。', 'Check against your admission form: full school name, district and address must all match.')
+            : tr('請對清楚全名、區同地址，啱先確認。', 'Check the full name, district and address before confirming.')}</p>
           <div className="flex gap-2 mt-2">
-            <button type="button" onClick={() => { onConfirm(pending); setPending(null); setResults([]) }} className="min-h-11 rounded-lg bg-accent-strong text-on-accent px-4 text-xs font-medium">{tr('係', 'Yes')}</button>
-            <button type="button" onClick={() => setPending(null)} className="min-h-11 rounded-lg border border-line-strong px-4 text-xs text-ink">{tr('改吓', 'Change')}</button>
+            <button type="button" onClick={() => { onConfirm(pending); setPending(null); setResults([]) }} className="min-h-11 rounded-lg bg-accent-strong text-on-accent px-4 text-xs font-medium">{kind === 'to' ? tr('係，確認呢個試場', 'Yes, confirm this centre') : tr('係，確認呢個出發地', 'Yes, confirm this starting place')}</button>
+            <button type="button" onClick={() => setPending(null)} className="min-h-11 rounded-lg border border-line-strong px-4 text-xs text-ink">{tr('唔係，睇其他結果／重新搜尋', 'No, see other results / search again')}</button>
           </div>
         </div>
       )}
