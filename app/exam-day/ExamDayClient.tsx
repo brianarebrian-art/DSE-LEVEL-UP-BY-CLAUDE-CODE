@@ -11,9 +11,14 @@ import { writePushConfig, examDateOf } from '@/lib/push/client'
 import { markSyncExtraChanged, CLOUD_EXTRA_EVENT } from '@/lib/syncMark'
 import PushSettings, { readSlots, type SlotPrefs } from './PushSettings'
 import {
-  resolvePlace, planJourney, suggestNames, stationLabel, lineLabel,
+  resolvePlace, planJourney, stationLabel, lineLabel,
   type Journey,
 } from '@/lib/examDay/network'
+import {
+  parseAls, parseLandsd, mergePlaces, haversineKm, estimateMinutes, departureTimes, placeCategory,
+  type GovPlace,
+} from '@/lib/examDay/placeSearch'
+import { subjects } from '@/data/subjects'
 
 // 考試日管家（報告 v4.0 §6）
 //
@@ -78,9 +83,15 @@ type Mode = 'mtr' | 'bus' | 'self'
 const KEY = 'dse_exam_day_prefs'
 interface Prefs {
   examAt: string
+  /** 出門跟科目：揀邊科邊日，日期自動帶入，時間跟准考證填 */
+  examKey: string
+  examTime: string
   mode: Mode
   from: string
   to: string
+  /** 政府搜尋確認咗嘅地點；未確認（null）唔計車程 */
+  fromPlace: GovPlace | null
+  toPlace: GovPlace | null
   /** 由屋企去到上車站（行路／小巴／輕鐵／搭車都算） */
   toStation: number
   /** 落車之後行去試場 */
@@ -88,7 +99,7 @@ interface Prefs {
   /** 巴士／自己去：由出門到入到試場，成程幾耐 */
   doorToDoor: number
 }
-const EMPTY: Prefs = { examAt: '', mode: 'mtr', from: '', to: '', toStation: 10, toVenue: 8, doorToDoor: 45 }
+const EMPTY: Prefs = { examAt: '', examKey: '', examTime: '', mode: 'mtr', from: '', to: '', fromPlace: null, toPlace: null, toStation: 10, toVenue: 8, doorToDoor: 45 }
 
 /** localStorage 讀返嚟嘅嘢唔可以信 —— 逐格檢查，壞一格唔好拖冧成頁。 */
 function readPrefs(): Prefs {
@@ -99,11 +110,27 @@ function readPrefs(): Prefs {
  const num = (v: unknown, d: number) =>
  typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 240 ? Math.round(v) : d
     const str = (v: unknown) => (typeof v === 'string' ? v.slice(0, 40) : '')
+    const place = (v: unknown): GovPlace | null => {
+      if (!v || typeof v !== 'object') return null
+      const x = v as Record<string, unknown>
+      const g = (k: string) => (typeof x[k] === 'string' ? (x[k] as string).slice(0, 80) : '')
+      const c = (k: string) => (typeof x[k] === 'number' && Number.isFinite(x[k]) ? (x[k] as number) : null)
+      if (!g('nameZh') && !g('nameEn')) return null
+      return {
+        nameZh: g('nameZh'), nameEn: g('nameEn'), districtZh: g('districtZh'), districtEn: g('districtEn'),
+        addressZh: g('addressZh'), addressEn: g('addressEn'), lat: c('lat'), lng: c('lng'),
+        source: x.source === 'landsd' ? 'landsd' : 'als',
+      }
+    }
     return {
       examAt: str(o.examAt),
+      examKey: str(o.examKey),
+      examTime: str(o.examTime),
       mode: o.mode === 'bus' || o.mode === 'self' ? o.mode : 'mtr',
       from: str(o.from),
       to: str(o.to),
+      fromPlace: place(o.fromPlace),
+      toPlace: place(o.toPlace),
       toStation: num(o.toStation, EMPTY.toStation),
       toVenue: num(o.toVenue, EMPTY.toVenue),
       doorToDoor: num(o.doorToDoor, EMPTY.doorToDoor),
@@ -143,6 +170,7 @@ export default function ExamDayClient() {
   // 把考試日期鏡一份落 IndexedDB —— service worker 冇 localStorage，
   // 讀唔到就永遠判斷唔到「今日係咪你考試」，於是永遠唔會出通知。
   const [plannerDates, setPlannerDates] = useState<string[]>([])
+  const [plannerSubjects, setPlannerSubjects] = useState<string[]>([])
   useEffect(() => {
     const read = () => {
       try {
@@ -153,6 +181,7 @@ export default function ExamDayClient() {
           .filter((e) => ids.includes(e.subjectId) && !e.tentative)
           .flatMap((e) => e.dates)
         setPlannerDates([...new Set(dates)])
+        setPlannerSubjects(ids)
       } catch { setPlannerDates([]) }
     }
     read()
@@ -171,20 +200,42 @@ export default function ExamDayClient() {
     })
   }, [prefs.examAt, en, plannerDates, slots])
 
+  const [savedAt, setSavedAt] = useState<string | null>(null)
   const save = (p: Prefs) => {
     setPrefs(p)
+    setSavedAt(new Date().toLocaleTimeString(en ? 'en-HK' : 'zh-HK', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }))
     try { localStorage.setItem(KEY, JSON.stringify(p)); markSyncExtraChanged(KEY) } catch { /* 私隱模式寫唔入，唔阻功能 */ }
   }
   const set = <K extends keyof Prefs>(k: K, v: Prefs[K]) => save({ ...prefs, [k]: v })
 
-  const places = useMemo(() => suggestNames(en), [en])
+  // 出門跟科目：已揀科目逐場列出，日期自動帶入；時間由學生跟准考證填。
+  const examOptions = useMemo(() => TIMETABLE_2027
+    .filter((e) => plannerSubjects.includes(e.subjectId))
+    .flatMap((e) => e.dates.map((d) => ({ key: `${e.subjectId}|${d}`, subjectId: e.subjectId, date: d, tentative: !!e.tentative })))
+    .sort((a, b) => a.date.localeCompare(b.date)), [plannerSubjects])
+  const examOpt = examOptions.find((o) => o.key === prefs.examKey) ?? examOptions[0] ?? null
+  const effectiveExamAt = examOpt && prefs.examTime ? `${examOpt.date}T${prefs.examTime}` : prefs.examAt
+  const subjectName = (id: string) => {
+    const s = subjects.find((x) => x.id === id)
+    return s ? (en ? s.nameEn : s.name) : id
+  }
   const fromR = useMemo(() => resolvePlace(prefs.from), [prefs.from])
   const toR = useMemo(() => resolvePlace(prefs.to), [prefs.to])
 
+  const confirmed = !!prefs.fromPlace && !!prefs.toPlace
   const journey: Journey | null = useMemo(() => {
-    if (prefs.mode !== 'mtr' || !fromR || !toR) return null
-    return planJourney(fromR.station.id, toR.station.id)
-  }, [prefs.mode, fromR, toR])
+    if (prefs.mode !== 'mtr' || !confirmed) return null
+    const a = resolvePlace(prefs.fromPlace!.nameZh) ?? fromR
+    const b = resolvePlace(prefs.toPlace!.nameZh) ?? toR
+    if (!a || !b) return null
+    return planJourney(a.station.id, b.station.id)
+  }, [prefs.mode, confirmed, prefs.fromPlace, prefs.toPlace, fromR, toR])
+  // 冇車站路線就用座標距離自己計估算（寫明估算，唔扮實時）
+  const distanceKm = useMemo(() => {
+    const a = prefs.fromPlace, b = prefs.toPlace
+    if (!a || !b || a.lat === null || a.lng === null || b.lat === null || b.lng === null) return null
+    return haversineKm({ lat: a.lat, lng: a.lng }, { lat: b.lat, lng: b.lng })
+  }, [prefs.fromPlace, prefs.toPlace])
 
   const load = useCallback(async (line: string | null, sta: string | null) => {
     const mine = ++seq.current
@@ -217,7 +268,14 @@ export default function ExamDayClient() {
   const rows = useMemo(() => {
     if (!brief) return null
     const r: { key: string; label: string; minutes: number }[] = []
-    if (prefs.mode === 'mtr') {
+    if (!confirmed) return null
+    if (prefs.mode === 'mtr' && !journey) {
+      if (distanceKm === null) return null
+      r.push({ key: 'wait', minutes: 5, label: tr('等車（估算）', 'Waiting (estimate)') })
+      r.push({ key: 'ride', minutes: estimateMinutes(distanceKm, 'mtr'), label: tr(`車程粗略估算（直線約 ${distanceKm.toFixed(1)} 公里，已加繞路同鬆動，包等車轉乘估算，唔係實時）`, `Journey estimate (about ${distanceKm.toFixed(1)} km straight line, our calculation, not live)`) })
+      if (prefs.toVenue > 0)
+        r.push({ key: 'walk', minutes: prefs.toVenue, label: tr('落車行去試場', 'Walk to the exam centre') })
+    } else if (prefs.mode === 'mtr') {
       if (!journey) return null
       if (prefs.toStation > 0)
         r.push({ key: 'feed', minutes: prefs.toStation, label: tr(`去到${stationLabel(journey.boardStation)}站`, `Get to ${stationLabel(journey.boardStation, true)} Station`) })
@@ -232,9 +290,11 @@ export default function ExamDayClient() {
       if (prefs.toVenue > 0)
         r.push({ key: 'walk', minutes: prefs.toVenue, label: tr('落車行去試場', 'Walk to the exam centre') })
     } else {
+      const mins = prefs.doorToDoor > 0 ? prefs.doorToDoor : distanceKm !== null ? estimateMinutes(distanceKm, prefs.mode) : 0
+      if (mins <= 0) return null
       r.push({
         key: 'd2d',
-        minutes: prefs.doorToDoor,
+        minutes: mins,
         label: prefs.mode === 'bus' ? tr('成程車（你自己填嘅）', 'Whole trip (your own figure)') : tr('由出門到入到試場', 'Door to door'),
       })
     }
@@ -245,15 +305,15 @@ export default function ExamDayClient() {
     }
     r.push({ key: 'early', minutes: brief.arriveEarlyMinutes, label: tr('提早到場', 'Arrive early') })
     return r
-  }, [brief, journey, prefs, en]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [brief, journey, prefs, en, confirmed, distanceKm]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const totalMinutes = rows?.reduce((a, b) => a + b.minutes, 0) ?? 0
   const leaveBy = useMemo(() => {
-    if (!rows || !prefs.examAt) return null
-    const t = Date.parse(prefs.examAt)
+    if (!rows || !effectiveExamAt) return null
+    const t = Date.parse(effectiveExamAt)
     if (!Number.isFinite(t)) return null
-    return new Date(t - totalMinutes * 60_000)
-  }, [rows, prefs.examAt, totalMinutes])
+    return departureTimes(t, totalMinutes, brief?.arriveEarlyMinutes ?? 30)
+  }, [rows, effectiveExamAt, totalMinutes, brief])
 
   const hhmm = (d: Date | string | null) => {
     if (!d) return '—'
@@ -262,7 +322,7 @@ export default function ExamDayClient() {
     return dt.toLocaleTimeString(en ? 'en-HK' : 'zh-HK', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
   }
 
-  const allDates = [...new Set([...(examDateOf(prefs.examAt) ? [examDateOf(prefs.examAt)!] : []), ...plannerDates])].sort()
+  const allDates = [...new Set([...(examDateOf(effectiveExamAt) ? [examDateOf(effectiveExamAt)!] : []), ...plannerDates])].sort()
 
   const field = 'mt-1 block w-full min-w-0 max-w-full box-border min-h-11 rounded-xl border border-line-strong bg-surface-sunken px-3 text-sm text-ink'
 
@@ -296,16 +356,23 @@ export default function ExamDayClient() {
 
         {/* ── 設定 ── */}
         <div className="bg-surface-raised border border-line rounded-2xl p-5 mb-4 ml-q-enter">
- <label className="block text-xs text-ink-muted mb-4">
-            {tr('考試開始時間', 'Exam starts')}
-            <input
-              type="datetime-local"
-              value={prefs.examAt}
-              onChange={(e) => set('examAt', e.target.value)}
-              className={`${field} appearance-none`}
-            />
+ <div className="grid gap-3 sm:grid-cols-2 mb-4">
+ <label className="block text-xs text-ink-muted">
+            {tr('邊科邊日考？（跟你上面揀嘅科目）', 'Which exam? (from your subjects above)')}
+            <select value={examOpt?.key ?? ''} onChange={(e) => set('examKey', e.target.value)} className={field}>
+              {examOptions.map((o) => (
+                <option key={o.key} value={o.key}>
+                  {subjectName(o.subjectId)} · {o.date}{o.tentative ? tr('（日期待落實）', ' (date TBC)') : ''}
+                </option>
+              ))}
+            </select>
  </label>
-
+ <label className="block text-xs text-ink-muted">
+            {tr('開考時間（跟准考證填）', 'Start time (from your admission form)')}
+            <input type="time" value={prefs.examTime} onChange={(e) => set('examTime', e.target.value)} className={`${field} appearance-none`} />
+            {!prefs.examTime && <span className="block mt-1.5 text-xs">{tr('未填時間，計唔到出門。唔好估，跟准考證。', 'No start time yet, so no departure time. Do not guess; check your admission form.')}</span>}
+ </label>
+ </div>
  <fieldset className="mb-4">
  <legend className="text-xs text-ink-muted mb-1.5">{tr('你點去試場？', 'How do you get there?')}</legend>
  <div className="grid grid-cols-3 gap-2">
@@ -328,55 +395,28 @@ export default function ExamDayClient() {
  </div>
  </fieldset>
 
-          {prefs.mode === 'mtr' ? (
-            <>
- <datalist id="hk-places">
-                {places.map((p) => <option key={p} value={p} />)}
- </datalist>
+          <>
  <div className="grid gap-3 sm:grid-cols-2">
- <label className="text-xs text-ink-muted">
-                  {tr('由邊度出發？', 'Starting from')}
-                  <input
-                    list="hk-places"
-                    value={prefs.from}
-                    placeholder={tr('例如：將軍澳、小西灣', 'e.g. Tseung Kwan O')}
-                    onChange={(e) => set('from', e.target.value)}
-                    className={field}
-                  />
- <PlaceHint raw={prefs.from} r={fromR} en={en} tr={tr} />
- </label>
- <label className="text-xs text-ink-muted">
-                  {tr('試場喺邊？', 'Exam centre is at')}
-                  <input
-                    list="hk-places"
-                    value={prefs.to}
-                    placeholder={tr('例如：銅鑼灣、沙田', 'e.g. Causeway Bay')}
-                    onChange={(e) => set('to', e.target.value)}
-                    className={field}
-                  />
- <PlaceHint raw={prefs.to} r={toR} en={en} tr={tr} />
- </label>
+ <GovPlaceField label={tr('由邊度出發？', 'Starting from')} placeholder={tr('打屋苑、街道或地標名', 'Estate, street or landmark')} value={prefs.from} place={prefs.fromPlace} en={en} tr={tr} field={field}
+   onText={(v) => save({ ...prefs, from: v, fromPlace: null })} onConfirm={(pl) => save({ ...prefs, from: en ? pl.nameEn : pl.nameZh, fromPlace: pl })} />
+ <GovPlaceField label={tr('試場喺邊？（跟准考證學校名同地址對）', 'Exam centre (match your admission form)')} placeholder={tr('打學校名', 'School name')} value={prefs.to} place={prefs.toPlace} en={en} tr={tr} field={field}
+   onText={(v) => save({ ...prefs, to: v, toPlace: null })} onConfirm={(pl) => save({ ...prefs, to: en ? pl.nameEn : pl.nameZh, toPlace: pl })} />
+ </div>
+ <p className="text-xs text-ink-muted mt-2 leading-relaxed">{tr('地點用政府搜尋（地址搜尋同地政總署），搜尋字直接去政府，唔經我哋伺服器，唔儲存。出發地唔使交屋企 exact 地址，屋苑門口、附近地標或港鐵站都得。同名地點睇區同地址分，確認咗先計。', 'Places use government search (ALS and Lands Department). Your search goes straight to the government, not our server, and is not stored. No need for your exact home address; an estate entrance, landmark or station works. Tell same-name places apart by district and address; we only calculate after you confirm.')}</p>
+          {prefs.mode === 'mtr' ? (
+            <div className="grid gap-3 sm:grid-cols-2 mt-3">
  <label className="text-xs text-ink-muted">
                   {tr('由屋企去到上車站要幾耐？（分鐘）', 'Minutes to reach your first station')}
-                  <input
-                    type="number" inputMode="numeric" min={0} max={120}
-                    value={prefs.toStation}
-                    onChange={(e) => set('toStation', Math.max(0, Math.min(120, Number(e.target.value) || 0)))}
-                    className={field}
-                  />
+                  <input type="number" inputMode="numeric" min={0} max={120} value={prefs.toStation}
+                    onChange={(e) => set('toStation', Math.max(0, Math.min(120, Number(e.target.value) || 0)))} className={field} />
  </label>
  <label className="text-xs text-ink-muted">
                   {tr('落車行去試場要幾耐？（分鐘）', 'Minutes from station to the centre')}
-                  <input
-                    type="number" inputMode="numeric" min={0} max={120}
-                    value={prefs.toVenue}
-                    onChange={(e) => set('toVenue', Math.max(0, Math.min(120, Number(e.target.value) || 0)))}
-                    className={field}
-                  />
+                  <input type="number" inputMode="numeric" min={0} max={120} value={prefs.toVenue}
+                    onChange={(e) => set('toVenue', Math.max(0, Math.min(120, Number(e.target.value) || 0)))} className={field} />
  </label>
- </div>
- </>
- ) : (
+            </div>
+          ) : (
  <label className="block text-xs text-ink-muted">
               {prefs.mode === 'bus'
                 ? tr('平時由屋企去到試場，成程要幾耐？（分鐘）', 'Your usual door-to-door trip (minutes)')
@@ -389,13 +429,15 @@ export default function ExamDayClient() {
               />
  <span className="block mt-1.5 text-xs text-ink-muted leading-relaxed">
                 {prefs.mode === 'bus'
-                  ? tr('巴士冇免費嘅行程時間 API，所以呢格要你自己填 —— 你平時搭嗰程車幾耐，你自己最清楚。填一個唔趕嘅日子嘅時間，落雨嗰陣我會再幫你加返緩衝。',
+                  ? tr('紅 van、電車冇官方 ETA，巴士時間都係估計。呢格要你自己填 —— 你平時搭嗰程車幾耐，你自己最清楚。填一個唔趕嘅日子嘅時間，落雨嗰陣我會再幫你加返緩衝。',
                       'There is no free journey-time API for buses, so this one is yours to fill in — you know your usual trip best. Use a relaxed, non-rushed day; the rain buffer is added on top.')
                   : tr('包埋落車、行入試場、上樓搵課室嗰段時間。',
                       'Include getting dropped off, walking in, and finding the room.')}
               </span>
+              {prefs.doorToDoor <= 0 && <span className="block mt-1.5 text-xs text-warn">{tr('填咗 0 分鐘，咁計唔到。改返你平時真係用幾耐，或者留空用距離估算。', '0 minutes cannot work. Enter your real usual time, or leave it for a distance estimate.')}</span>}
  </label>
- )}
+          )}
+ </>
 
  <button
             onClick={() => void load(boardLine, boardSta)}
@@ -405,6 +447,13 @@ export default function ExamDayClient() {
  <RefreshCw size={15} aria-hidden className={loading ? 'animate-spin' : ''} />
             {loading ? tr('攞緊…', 'Fetching…') : tr('更新天氣同車務', 'Refresh weather & trains')}
           </button>
+          {(prefs.fromPlace || prefs.toPlace) && (
+            <button type="button" onClick={() => save({ ...prefs, from: '', to: '', fromPlace: null, toPlace: null })}
+              className="mt-3 min-h-11 rounded-lg border border-line-strong px-4 text-xs text-ink">
+              {tr('清除已確認地點（座標即刻刪走）', 'Clear confirmed places (coordinates deleted at once)')}
+            </button>
+          )}
+          {savedAt && <p className="text-xs text-ink-muted mt-2">{tr(`已儲存 ${savedAt}（喺呢部機，登入同意後先同步）`, `Saved ${savedAt} on this device; syncs only after sign-in and consent`)}</p>}
           <PushSettings en={en} dates={allDates} onSlots={setSlots} />
 
           {/* 呢句要跟模式變。巴士模式根本乜都唔傳，照出「傳去伺服器嘅淨係一個 */}
@@ -439,19 +488,19 @@ export default function ExamDayClient() {
  <Clock size={14} aria-hidden /> {tr('建議出門時間', 'Suggested departure')}
               </div>
 
-              {!prefs.examAt ? (
-                <p className="text-sm text-ink">{tr('填咗考試開始時間先計到。', 'Enter your exam start time first.')}</p>
+              {!effectiveExamAt ? (
+                <p className="text-sm text-ink">{tr('揀科目再填准考證開考時間先計到。', 'Pick the exam and enter the start time from your admission form first.')}</p>
  ) : !rows ? (
  <p className="text-sm text-ink">
-                  {tr('填埋出發地同試場先計到 —— 冇目的地就冇車程，冇車程嘅「建議時間」係作出嚟嘅。',
-                      'Fill in both places first — without a destination there is no journey time, and a departure time without one is made up.')}
+                  {tr('出發地同試場都要喺政府搜尋結果揀中再確認，先計到。未確認唔計，唔會用錯同名地點扮準確。',
+                      'Pick and confirm both places from the government search results first. Unconfirmed places are never calculated, so a same-name place cannot fake accuracy.')}
                 </p>
  ) : (
  <>
- <p className="text-4xl font-semibold text-ink tabular-nums">{hhmm(leaveBy)}</p>
+ <p className="text-4xl font-semibold text-ink tabular-nums">{hhmm(leaveBy?.suggested ?? null)}</p>
  <p className="text-xs text-ink-muted mt-1 mb-4">
-                    {tr(`合共 ${totalMinutes} 分鐘，開考時間 ${hhmm(new Date(prefs.examAt))}`,
-                        `${totalMinutes} minutes in total, exam starts ${hhmm(new Date(prefs.examAt))}`)}
+                    {tr(`合共 ${totalMinutes} 分鐘，開考 ${hhmm(new Date(effectiveExamAt))}。呢個時間預咗早到約 30 分鐘，係預鬆唔係保證；最遲出門 ${hhmm(leaveBy?.latest ?? null)}，遲過就開考先到。車程係估算，班次同天氣係今日實時，分開睇。`,
+                        `${totalMinutes} minutes in total, exam starts ${hhmm(new Date(effectiveExamAt))}. This leaves about 30 minutes spare; it is a buffer, not a guarantee. Latest departure ${hhmm(leaveBy?.latest ?? null)}. Journey time is an estimate; trains and weather below are live today.`)}
                   </p>
  <ul className="space-y-1 border-t border-line pt-3">
                     {rows.map((r) => (
@@ -487,7 +536,7 @@ export default function ExamDayClient() {
             {/* ── 天氣 ── */}
             <div className="bg-surface-raised border border-line rounded-2xl p-5 mb-4 ml-reveal">
  <div className="flex items-center gap-2 text-xs text-ink-muted mb-2">
- <CloudSun size={14} aria-hidden /> {tr('天氣', 'Weather')}
+ <CloudSun size={14} aria-hidden /> {tr('今日天氣（唔係考試日）', 'Weather today (not exam day)')}
               </div>
               {brief.weather.warnings.length ? (
                 <ul className="mb-2 space-y-1">
@@ -516,7 +565,7 @@ export default function ExamDayClient() {
               <div className="bg-surface-raised border border-line rounded-2xl p-5 mb-4 ml-reveal">
  <div className="flex items-center gap-2 text-xs text-ink-muted mb-2">
  <TrainFront size={14} aria-hidden />
-                  {tr('港鐵', 'MTR')} · {stationLabel(brief.mtr.station, en)}
+                  {tr('港鐵實時班次（而家）', 'MTR live trains (now)')} · {stationLabel(brief.mtr.station, en)}
                   {brief.mtr.line ? ` · ${lineLabel(brief.mtr.line, en)}` : ''}
                 </div>
                 {brief.mtr.disrupted && (
@@ -581,34 +630,86 @@ export default function ExamDayClient() {
   )
 }
 
-/** 打咗個地方名之後嘅回應：認得、認得但要轉個站、定係唔認得。 */
-function PlaceHint({ raw, r, en, tr }: {
-  raw: string
-  r: ReturnType<typeof resolvePlace>
-  en: boolean
-  tr: (zh: string, e: string) => string
+/** 政府搜尋地點格：打字出結果（名＋區＋地址），揀中要確認，未確認唔計。 */
+function GovPlaceField({ label, placeholder, value, place, en, tr, field, onText, onConfirm }: {
+  label: string; placeholder: string; value: string; place: GovPlace | null
+  en: boolean; tr: (zh: string, e: string) => string; field: string
+  onText: (v: string) => void; onConfirm: (p: GovPlace) => void
 }) {
-  void en
-  if (!raw.trim()) return null
-  if (!r) {
-    return (
-      <span className="block mt-1.5 text-xs text-ink-muted leading-relaxed">
-        {tr('搵唔到呢個地方 —— 佢可能冇港鐵去到。揀返上面「巴士、小巴」，自己填成程車幾耐就得。',
-            'No match — there may be no MTR there. Switch to “Bus / minibus” above and enter your own trip time.')}
-      </span>
-    )
-  }
-  if (r.viaAlias) {
-    return (
-      <span className="block mt-1.5 text-xs text-ink-muted leading-relaxed">
-        {tr(`${raw.trim()}冇港鐵站，最近係${r.station.zh}站 —— 記得下面嗰格要計埋去${r.station.zh}站嗰段時間。`,
-            `No station at ${raw.trim()}; the nearest is ${r.station.en}. Remember to count the time to get there below.`)}
-      </span>
- )
- }
- return (
- <span className="block mt-1.5 text-xs text-ink-muted">
-      {tr(`${r.station.zh}站`, `${r.station.en} Station`)}
-    </span>
+  const [results, setResults] = useState<GovPlace[]>([])
+  const [pending, setPending] = useState<GovPlace | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [failState, setFailState] = useState<'none' | 'error' | 'partial' | null>(null)
+  const [retry, setRetry] = useState(0)
+  const seq = useRef(0)
+  useEffect(() => {
+    const q = value.trim()
+    if (place || q.length < 2) { setResults([]); return }
+    const mine = ++seq.current
+    const timer = setTimeout(async () => {
+      setBusy(true); setFailState(null)
+      try {
+        const [als, landsd] = await Promise.allSettled([
+          fetch(`https://www.als.gov.hk/lookup?q=${encodeURIComponent(q)}&n=8`, { headers: { Accept: 'application/json' } }).then((r) => r.json()),
+          fetch(`https://www.map.gov.hk/gs/api/v1.0.0/locationSearch?q=${encodeURIComponent(q)}`).then((r) => r.json()),
+        ])
+        if (mine !== seq.current) return
+        const merged = mergePlaces(
+          als.status === 'fulfilled' ? parseAls(als.value) : [],
+          landsd.status === 'fulfilled' ? parseLandsd(landsd.value) : [],
+        )
+        setResults(merged)
+        const failedCount = [als, landsd].filter((x) => x.status === 'rejected').length
+        if (failedCount === 2) setFailState('error')
+        else if (!merged.length) setFailState('none')
+        else if (failedCount === 1) setFailState('partial')
+      } catch { if (mine === seq.current) setFailState('error') }
+      finally { if (mine === seq.current) setBusy(false) }
+    }, 450)
+    return () => clearTimeout(timer)
+  }, [value, place, retry])
+  const line = (p: GovPlace) => en
+    ? [p.nameEn, p.districtEn, p.addressEn].filter(Boolean).join(' · ')
+    : [p.nameZh, placeCategory(p.nameZh), p.districtZh, p.addressZh].filter(Boolean).join(' · ')
+  return (
+    <div className="text-xs text-ink-muted">
+      <label className="block">{label}
+        <input value={value} placeholder={placeholder} onChange={(e) => { setPending(null); onText(e.target.value) }} className={field} autoComplete="off" />
+      </label>
+      {place && <p className="mt-1.5 text-xs text-ink">✓ {line(place)}</p>}
+      {!place && busy && <p className="mt-1.5 text-xs">{tr('政府搜尋緊…', 'Searching government data…')}</p>}
+      {!place && failState === 'none' && !busy && value.trim().length >= 2 && (
+        <p className="mt-1.5 text-xs">{tr('政府搜尋搵唔到。試下打街道、屋苑或學校全名；揀唔到就唔會計，唔好亂揀同名地點。', 'No match in government search. Try a street, estate or full school name. Without a confirmed place we do not calculate.')}</p>
+      )}
+      {!place && failState === 'error' && !busy && (
+        <p className="mt-1.5 text-xs">{tr('政府搜尋暫時唔通，唔係你打錯。', 'Government search is temporarily unavailable; it is not your typing.')}
+          <button type="button" onClick={() => setRetry((r) => r + 1)} className="underline ml-1 min-h-11">{tr('再試', 'Retry')}</button>
+        </p>
+      )}
+      {!place && failState === 'partial' && !busy && (
+        <p className="mt-1.5 text-xs">{tr('其中一個政府來源暫時唔通，下面結果可能唔齊，睇區同地址小心揀。', 'One government source is unavailable, so results may be incomplete. Check district and address carefully.')}</p>
+      )}
+      {!place && !pending && results.length > 0 && (
+        <ul className="mt-1.5 space-y-1">
+          {results.map((p, i) => (
+            <li key={`${p.nameZh}-${p.districtZh}-${i}`}>
+              <button type="button" onClick={() => setPending(p)} className="w-full min-h-11 text-left rounded-lg border border-line-strong px-3 py-2 text-xs text-ink hover:bg-surface-sunken">
+                {line(p)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {pending && !place && (
+        <div className="mt-2 rounded-xl bg-surface-sunken px-3 py-3">
+          <p className="text-sm text-ink">{tr('係呢度？', 'Is this the place?')}</p>
+          <p className="text-xs mt-1">{line(pending)}</p>
+          <div className="flex gap-2 mt-2">
+            <button type="button" onClick={() => { onConfirm(pending); setPending(null); setResults([]) }} className="min-h-11 rounded-lg bg-accent-strong text-on-accent px-4 text-xs font-medium">{tr('係', 'Yes')}</button>
+            <button type="button" onClick={() => setPending(null)} className="min-h-11 rounded-lg border border-line-strong px-4 text-xs text-ink">{tr('改吓', 'Change')}</button>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }

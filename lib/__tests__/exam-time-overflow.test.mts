@@ -12,7 +12,7 @@ const root = join(process.cwd())
 test('考試日管家時間框唔超出容器', () => {
   const src = readFileSync(join(root, 'app/exam-day/ExamDayClient.tsx'), 'utf8')
   assert.match(src, /const field = '[^']*min-w-0 max-w-full box-border/)
-  assert.match(src, /type="datetime-local"[\s\S]*?className=\{`\$\{field\} appearance-none`\}/)
+  assert.match(src, /type="time"[\s\S]*?className=\{`\$\{field\} appearance-none`\}/)
 })
 
 test('時間囊日期框唔超出容器', () => {
