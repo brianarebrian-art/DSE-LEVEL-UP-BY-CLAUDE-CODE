@@ -7,11 +7,34 @@ export interface GovPlace {
   nameEn: string
   districtZh: string
   districtEn: string
+  /** 簡短可導航地址，清單同確認屏第一層用呢個。 */
   addressZh: string
   addressEn: string
+  /**
+   * 政府紀錄詳細地址（樓層／校舍／共用設施），只作次要顯示。
+   * 入面可能有另一間學校名（共用設施紀錄），唔可以當試場名，
+   * 亦唔可以搶過簡短地址令學生以為揀錯（2026-12-26 第三方覆核）。
+   */
+  detailZh?: string
+  detailEn?: string
   lat: number | null
   lng: number | null
   source: 'als' | 'landsd'
+}
+
+const DETAIL_MARK = /地下|天台|共用|校舍|\d+\s*樓|G\/F|LG\/F|roof|shared/i
+
+/** 長詳細地址分拆：簡短地址先行，樓層／共用設施入 detail 次要。 */
+export function splitAddress(address: string): { short: string; detail: string } {
+  const a = address.trim()
+  if (!a) return { short: '', detail: '' }
+  if (a.length <= 28 && !DETAIL_MARK.test(a)) return { short: a, detail: '' }
+  const cut = a.search(/地下|天台|共用|\d+\s*樓|G\/F|LG\/F|roof|shared/i)
+  const head = (cut > 0 ? a.slice(0, cut) : a.split(/[，,]/)[0]).replace(/[，,、\s]+$/, '')
+  // 簡短地址唔可以淨係得校舍描述，否則學生對唔返准考證；咁就成句入 detail，
+  // 簡短地址留空俾合併時用 ALS 簡短地址補。
+  if (!head || /校舍/.test(head)) return { short: '', detail: a }
+  return { short: head, detail: a }
 }
 
 const s = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
@@ -65,13 +88,17 @@ export function parseLandsd(data: unknown): GovPlace[] {
     const nameZh = s(item.nameZH)
     const nameEn = s(item.nameEN)
     if (!nameZh && !nameEn) continue
+    const zh = splitAddress(s(item.addressZH))
+    const en = splitAddress(s(item.addressEN))
     out.push({
       nameZh: nameZh || nameEn,
       nameEn: nameEn || nameZh,
       districtZh: s(item.districtZH),
       districtEn: s(item.districtEN),
-      addressZh: s(item.addressZH),
-      addressEn: s(item.addressEN),
+      addressZh: zh.short,
+      addressEn: en.short,
+      ...(zh.detail ? { detailZh: zh.detail } : {}),
+      ...(en.detail ? { detailEn: en.detail } : {}),
       lat: null,
       lng: null,
       source: 'landsd',
@@ -80,13 +107,28 @@ export function parseLandsd(data: unknown): GovPlace[] {
   return out
 }
 
-/** 合併去重：同名同區只留一個，有座標嗰個優先。 */
+/**
+ * 合併去重：同名同區只留一個。
+ * 簡短地址同座標優先用 ALS；地政總署長地址只入 detail 次要，
+ * 唔俾樓層／共用設施入面另一間學校名搶過試場名。
+ */
 export function mergePlaces(a: GovPlace[], b: GovPlace[], limit = 8): GovPlace[] {
   const seen = new Map<string, GovPlace>()
   for (const p of [...a, ...b]) {
     const key = `${p.nameZh}|${p.districtZh}`
     const old = seen.get(key)
-    if (!old || (old.lat === null && p.lat !== null)) seen.set(key, p)
+    if (!old) { seen.set(key, p); continue }
+    const base = old.source === 'als' || (old.lat !== null && p.lat === null) ? old : p
+    const other = base === old ? p : old
+    seen.set(key, {
+      ...base,
+      addressZh: base.addressZh || other.addressZh,
+      addressEn: base.addressEn || other.addressEn,
+      detailZh: base.detailZh || other.detailZh || (other.addressZh && other.addressZh !== base.addressZh ? other.addressZh : undefined),
+      detailEn: base.detailEn || other.detailEn || (other.addressEn && other.addressEn !== base.addressEn ? other.addressEn : undefined),
+      lat: base.lat ?? other.lat,
+      lng: base.lng ?? other.lng,
+    })
   }
   return [...seen.values()].slice(0, limit)
 }

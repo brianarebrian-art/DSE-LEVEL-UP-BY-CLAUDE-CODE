@@ -108,7 +108,10 @@ export function cleanExtraValue(key: string, v: unknown): unknown {
         if (!g('nameZh') && !g('nameEn')) return null
         return {
           nameZh: g('nameZh'), nameEn: g('nameEn'), districtZh: g('districtZh'), districtEn: g('districtEn'),
-          addressZh: g('addressZh'), addressEn: g('addressEn'), lat: c('lat', 22, 23), lng: c('lng', 113, 115),
+          addressZh: g('addressZh'), addressEn: g('addressEn'),
+          ...(str(x.detailZh, 160) ? { detailZh: str(x.detailZh, 160) } : {}),
+          ...(str(x.detailEn, 160) ? { detailEn: str(x.detailEn, 160) } : {}),
+          lat: c('lat', 22, 23), lng: c('lng', 113, 115),
           source: x.source === 'landsd' ? 'landsd' : 'als',
         }
       }

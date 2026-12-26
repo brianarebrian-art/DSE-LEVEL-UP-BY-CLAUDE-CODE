@@ -116,9 +116,13 @@ function readPrefs(): Prefs {
       const g = (k: string) => (typeof x[k] === 'string' ? (x[k] as string).slice(0, 80) : '')
       const c = (k: string) => (typeof x[k] === 'number' && Number.isFinite(x[k]) ? (x[k] as number) : null)
       if (!g('nameZh') && !g('nameEn')) return null
+      const d = (k: string) => (typeof x[k] === 'string' ? (x[k] as string).slice(0, 160) : '')
       return {
         nameZh: g('nameZh'), nameEn: g('nameEn'), districtZh: g('districtZh'), districtEn: g('districtEn'),
-        addressZh: g('addressZh'), addressEn: g('addressEn'), lat: c('lat'), lng: c('lng'),
+        addressZh: g('addressZh'), addressEn: g('addressEn'),
+        ...(d('detailZh') ? { detailZh: d('detailZh') } : {}),
+        ...(d('detailEn') ? { detailEn: d('detailEn') } : {}),
+        lat: c('lat'), lng: c('lng'),
         source: x.source === 'landsd' ? 'landsd' : 'als',
       }
     }
@@ -445,16 +449,20 @@ export default function ExamDayClient() {
           )}
  </>
 
+ {/* 未齊資料時更新掣降次要，唔用主色扮完全可用（2026-12-26 預覽）。 */}
  <button
             onClick={() => void load(boardLine, boardSta)}
             disabled={loading}
-            className="ml-press mt-4 w-full min-h-11 rounded-xl bg-accent-strong hover:bg-accent-hover text-on-accent font-medium inline-flex items-center justify-center gap-2 disabled:opacity-60"
+            className={complete
+              ? 'ml-press mt-4 w-full min-h-11 rounded-xl bg-accent-strong hover:bg-accent-hover text-on-accent font-medium inline-flex items-center justify-center gap-2 disabled:opacity-60'
+              : 'ml-press mt-4 w-full min-h-11 rounded-xl border border-line-strong bg-transparent text-ink-muted font-medium inline-flex items-center justify-center gap-2 disabled:opacity-60'}
           >
  <RefreshCw size={15} aria-hidden className={loading ? 'animate-spin' : ''} />
-            {loading ? tr('攞緊…', 'Fetching…') : tr('更新天氣同車務', 'Refresh weather & trains')}
+            {loading ? tr('攞緊…', 'Fetching…') : tr('更新今日天氣同交通消息', "Refresh today's weather & transport news")}
           </button>
+          <p className="text-xs text-ink-muted mt-2">{tr('呢個掣只更新今日資料，唔會計出門時間。', 'This button only refreshes today\u2019s data; it does not work out your departure time.')}</p>
           {!complete && (
-            <p className="text-xs text-ink-muted mt-2">{tr(`仲欠：${missing.join('、')}。未齊唔會出車程結果，唔會用預設值扮計好；上面更新只攞今日天氣同車務。`, `Still missing: ${missing.join(', ')}. No journey result until these are done, and defaults never fake a result; refresh above only fetches today's weather and trains.`)}</p>
+            <p className="text-xs text-ink-muted mt-2">{tr(`仲欠：${missing.join('、')}。未齊唔會出車程結果，唔會用預設值扮計好。`, `Still missing: ${missing.join(', ')}. No journey result until these are done, and defaults never fake a result.`)}</p>
           )}
           {(prefs.fromPlace || prefs.toPlace) && (
             <button type="button" onClick={() => save({ ...prefs, from: '', to: '', fromPlace: null, toPlace: null })}
@@ -464,7 +472,7 @@ export default function ExamDayClient() {
           )}
           {savedAt && <p className="text-xs text-ink-muted mt-2">{complete
             ? tr(`已確認資料 ${savedAt} 存喺呢部機，登入並同意後先同步。`, `Confirmed details saved on this device at ${savedAt}; syncs only after sign-in and consent.`)
-            : tr(`草稿 ${savedAt} 只存喺呢部機，尚未同步。仲欠：${missing.join('、')}。`, `Draft saved on this device only at ${savedAt}, not synced yet. Still missing: ${missing.join(', ')}.`)}</p>}
+            : tr(`草稿 ${savedAt} 只存喺呢部機，尚未同步。`, `Draft saved on this device only at ${savedAt}, not synced yet.`)}</p>}
           <PushSettings en={en} dates={allDates} onSlots={setSlots} />
 
           {/* 呢句要跟模式變。巴士模式根本乜都唔傳，照出「傳去伺服器嘅淨係一個 */}
@@ -679,15 +687,23 @@ function GovPlaceField({ label, placeholder, value, place, en, tr, field, kind, 
     }, 450)
     return () => clearTimeout(timer)
   }, [value, place, retry])
+  // 清單同已確認只出簡短地址；詳細地址（樓層／共用設施）唔入清單搶眼。
   const line = (p: GovPlace) => en
     ? [p.nameEn, p.districtEn, p.addressEn].filter(Boolean).join(' · ')
     : [p.nameZh, placeCategory(p.nameZh), p.districtZh, p.addressZh].filter(Boolean).join(' · ')
+  const detail = (p: GovPlace) => (en ? p.detailEn : p.detailZh) || ''
   return (
     <div className="text-xs text-ink-muted">
       <label className="block">{label}
         <input value={value} placeholder={placeholder} onChange={(e) => { setPending(null); onText(e.target.value) }} className={field} autoComplete="off" />
       </label>
       {place && <p className="mt-1.5 text-xs text-ink">✓ {line(place)}</p>}
+      {place && detail(place) && (
+        <p className="mt-1 text-xs text-ink-muted leading-relaxed">
+          {tr(`政府紀錄詳細地址：${detail(place)}`, `Government record detail: ${detail(place)}`)}
+          {/共用|shared/i.test(detail(place)) && tr('。詳細地址入面另一間學校名係共用設施紀錄，唔係你嘅試場名。', '. Any other school name in the detail is a shared-facility record, not your exam centre.')}
+        </p>
+      )}
       {!place && busy && <p className="mt-1.5 text-xs">{tr('政府搜尋緊…', 'Searching government data…')}</p>}
       {!place && failState === 'none' && !busy && value.trim().length >= 2 && (
         <p className="mt-1.5 text-xs">{tr('政府搜尋搵唔到。試下打街道、屋苑或學校全名；揀唔到就唔會計，唔好亂揀同名地點。', 'No match in government search. Try a street, estate or full school name. Without a confirmed place we do not calculate.')}</p>
@@ -719,10 +735,20 @@ function GovPlaceField({ label, placeholder, value, place, en, tr, field, kind, 
       {pending && !place && (
         <div className="mt-2 rounded-xl bg-surface-sunken px-3 py-3">
           <p className="text-sm text-ink">{tr('係呢度？', 'Is this the place?')}</p>
-          <p className="text-xs mt-1">{line(pending)}</p>
+          {/* 地址分層：全名、類別、區、簡短地址先；詳細地址次要。 */}
+          <p className="text-sm font-medium text-ink mt-1">{en ? pending.nameEn : pending.nameZh}</p>
+          <p className="text-xs mt-1">{en
+            ? [pending.districtEn, pending.addressEn && `Short address: ${pending.addressEn}`].filter(Boolean).join(' · ')
+            : [placeCategory(pending.nameZh), pending.districtZh, pending.addressZh && `簡短地址：${pending.addressZh}`].filter(Boolean).join(' · ')}</p>
+          {detail(pending) && (
+            <p className="text-xs text-ink-muted mt-1.5 leading-relaxed border-l-[3px] border-gold pl-2">
+              {tr(`政府紀錄詳細地址：${detail(pending)}`, `Government record detail: ${detail(pending)}`)}
+              {/共用|shared/i.test(detail(pending)) && tr('。詳細地址入面另一間學校名係共用設施紀錄，唔係你嘅試場名。', '. Any other school name in the detail is a shared-facility record, not your exam centre.')}
+            </p>
+          )}
           <p className="text-xs mt-1">{kind === 'to'
-            ? tr('請同准考證逐項對：學校全名、區、地址全部啱先確認。', 'Check against your admission form: full school name, district and address must all match.')
-            : tr('請對清楚全名、區同地址，啱先確認。', 'Check the full name, district and address before confirming.')}</p>
+            ? tr('請同准考證逐項對：學校全名、區、簡短地址全部啱先確認。座標未確認前唔出車程。', 'Check against your admission form: full school name, district and short address must all match. No journey time before you confirm.')
+            : tr('請對清楚全名、區同簡短地址，啱先確認。', 'Check the full name, district and short address before confirming.')}</p>
           <div className="flex gap-2 mt-2">
             <button type="button" onClick={() => { onConfirm(pending); setPending(null); setResults([]) }} className="min-h-11 rounded-lg bg-accent-strong text-on-accent px-4 text-xs font-medium">{kind === 'to' ? tr('係，確認呢個試場', 'Yes, confirm this centre') : tr('係，確認呢個出發地', 'Yes, confirm this starting place')}</button>
             <button type="button" onClick={() => setPending(null)} className="min-h-11 rounded-lg border border-line-strong px-4 text-xs text-ink">{tr('唔係，睇其他結果／重新搜尋', 'No, see other results / search again')}</button>
