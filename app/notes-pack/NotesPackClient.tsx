@@ -3,8 +3,8 @@
 // Sales + purchase UI for the paid notes print pack.
 // Prices shown here are display only: the server re-derives the amount
 // from lib/notesPack/catalog.ts and ignores anything the client sends.
-// Pricing: HK$39 for 1 topic, HK$99 planned price for 3 topics.
-// Mixing subjects is not open yet. Paid notes are tester-only. Selection survives the login round-trip via sessionStorage
+// Pricing: HK$39 for 1 topic, HK$99 for 3 topics, which may mix
+// subjects. Paid notes are tester-only and not on public sale yet. Selection survives the login round-trip via sessionStorage
 // plus the ?pack=&topics= query on the sign-in return path.
 
 import { useEffect, useMemo, useState } from "react";
@@ -43,7 +43,7 @@ const LIMITS = {
   zh: [
     "線上筆記繼續免費，唔買都睇得晒。收費買嘅係按課題整理好嘅可列印檔案，唔係獨家內容。",
     "筆記未經教師逐頁審定，唔會保證成績，亦唔係考評局教材。",
-    "每個課題 HK$39，三課題計劃價 HK$99，跨科未開放。付費筆記測試員限定，未公開開賣。雙語科目課題中英兩版都包，唔另收費。單一語言科目只包作答語言版，揀課題時會標明。",
+    "每個課題 HK$39；三課題 HK$99，可跨科揀。付費筆記測試員限定，未公開開賣。雙語科目課題中英兩版都包，唔另收費。單一語言科目只包作答語言版，揀課題時會標明。",
     "購買後 12 個月內可重複下載已買課題同一版本；修訂版推出時，購買期內免費更新。",
     "下載檔案會即時加上買家水印，請勿轉發。退款按課題取消下載權：退邊個課題就封邊個，其他已買課題不受影響。已下載檔案按條款處理。",
     "需要登入帳戶先可以購買同下載，授權綁定購買帳戶，唔可以轉讓。",
@@ -51,7 +51,7 @@ const LIMITS = {
   en: [
     "Online notes stay free for everyone. The paid pack is the same material organised into printable files by topic, not exclusive content.",
     "Notes are not reviewed page by page by a teacher, do not guarantee grades, and are not HKEAA material.",
-    "HK$39 per topic, or HK$99 planned price for 3 topics; mixing subjects is not open yet. Paid notes are tester-only and not on public sale yet. Topics in bilingual subjects include both Chinese and English editions at no extra charge. Single-language subjects include only the answering-language edition, labelled when you choose.",
+    "HK$39 per topic, or HK$99 for 3 topics, which may mix subjects. Paid notes are tester-only and not on public sale yet. Topics in bilingual subjects include both Chinese and English editions at no extra charge. Single-language subjects include only the answering-language edition, labelled when you choose.",
     "Re-download the topics you bought, same version, for 12 months after purchase; revisions are free within that period.",
     "Downloads are watermarked for the buyer at download time. Do not share them. Refunds cancel download access per topic: only the refunded topic is blocked, other topics you own are unaffected. Files already downloaded are covered by the terms.",
     "You must be logged in to buy and download. Access is tied to the purchasing account and is not transferable.",
@@ -280,7 +280,7 @@ export default function NotesPackClient({
     <Wrapper id={embedded ? "paid-notes" : undefined} className={embedded ? "no-print scroll-mt-24 border-y border-line bg-surface-raised px-4 py-10" : "min-h-screen px-4 py-10"}>
       <div className="mx-auto max-w-3xl">
         <Heading className="text-2xl font-medium text-ink">
-          {en ? "Paid topic notes: Mathematics" : "付費課題筆記：數學"}
+          {en ? "Paid topic notes" : "付費課題筆記"}
         </Heading>
         <p className="mt-3 text-sm leading-relaxed text-ink-muted">
           {en
@@ -304,7 +304,7 @@ export default function NotesPackClient({
             {(
               [
                 { code: "single" as const, zh: "1 個課題 HK$39", en: "1 topic HK$39", noteZh: "任選 1 個課題", noteEn: "Any 1 topic" },
-                { code: "three" as const, zh: "3 個課題 HK$99", en: "3 topics HK$99", noteZh: "三課題計劃價，跨科未開放，平均 HK$33／課題", noteEn: "Planned price for 3 topics; mixing subjects not open yet, HK$33 each on average" },
+                { code: "three" as const, zh: "3 個課題 HK$99", en: "3 topics HK$99", noteZh: "可跨科揀，平均 HK$33／課題", noteEn: "May mix subjects, HK$33 each on average" },
               ]
             ).map((option) => (
               <button

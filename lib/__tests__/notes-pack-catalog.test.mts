@@ -12,6 +12,9 @@ import {
   encodeSelections,
   entitlementCoversTopic,
   expandGrantSelections,
+  isWhitelistedTopic,
+  PAID_NOTES_TOPIC_WHITELIST,
+  PAID_NOTES_WHITELIST_SUBJECTS,
   refundRevocationTarget,
   validateNotesCheckout,
   validateSelection,
@@ -123,11 +126,27 @@ test('single-language subjects only sell their answering-language edition', () =
   const wrong = validateSelection(
     {
       pack: 'single',
-      selections: [{ subject: 'chinese', topic: 'reading', language: 'en' }],
+      selections: [{ subject: 'chinese', topic: 'reading_classical', language: 'en' }],
     },
     ALL,
   )
-  assert.deepEqual(wrong, { ok: false, error: 'topic_not_on_sale' })
+  assert.deepEqual(wrong, { ok: false, error: 'language_not_available' })
+  const rightZh = validateSelection(
+    {
+      pack: 'single',
+      selections: [{ subject: 'chinese', topic: 'reading_classical', language: 'zh' }],
+    },
+    ALL,
+  )
+  assert.equal(rightZh.ok, true)
+  const wrongEn = validateSelection(
+    {
+      pack: 'single',
+      selections: [{ subject: 'english', topic: 'p1_inference', language: 'zh' }],
+    },
+    ALL,
+  )
+  assert.deepEqual(wrongEn, { ok: false, error: 'language_not_available' })
   const right = validateSelection(
     {
       pack: 'single',
@@ -231,17 +250,51 @@ test('refunds revoke per topic share', () => {
   assert.equal(refundRevocationTarget(0, 9900, 9900, 3), 0)
 })
 
-test('only the 8 whitelisted math topics are on sale', () => {
+test('whitelist is the 296 sellable topics across 23 subjects, no music or visual arts', () => {
+  assert.equal(PAID_NOTES_TOPIC_WHITELIST.length, 296)
+  assert.equal(new Set(PAID_NOTES_TOPIC_WHITELIST).size, 296)
+  assert.equal(PAID_NOTES_WHITELIST_SUBJECTS.length, 23)
+  assert.ok(!PAID_NOTES_WHITELIST_SUBJECTS.includes('music'))
+  assert.ok(!PAID_NOTES_WHITELIST_SUBJECTS.includes('visual-arts'))
+  assert.ok(PAID_NOTES_TOPIC_WHITELIST.every((k) => !k.startsWith('music/') && !k.startsWith('visual-arts/')))
+  assert.equal(isWhitelistedTopic('math', 'quadratic_equations'), true)
+  assert.equal(isWhitelistedTopic('biology', 'cells_and_molecules_of_life'), true)
   const outside = validateSelection(
-    { pack: 'single', selections: [{ subject: 'math', topic: 'quadratic_equations', language: 'zh' }] },
-    ALL,
-  )
-  assert.deepEqual(outside, { ok: false, error: 'topic_not_on_sale' })
-  const otherSubject = validateSelection(
     { pack: 'single', selections: [{ subject: 'physics', topic: 'force_and_motion', language: 'zh' }] },
     ALL,
   )
-  assert.deepEqual(otherSubject, { ok: false, error: 'topic_not_on_sale' })
+  assert.deepEqual(outside, { ok: false, error: 'topic_not_on_sale' })
+  for (const subject of ['music', 'visual-arts']) {
+    const notSold = validateSelection(
+      { pack: 'single', selections: [{ subject, topic: 'anything', language: 'zh' }] },
+      ALL,
+    )
+    assert.deepEqual(notSold, { ok: false, error: 'topic_not_on_sale' })
+  }
+})
+
+test('three pack HK$99 may mix subjects, including single-language topics', () => {
+  const cross = validateSelection(
+    {
+      pack: 'three',
+      selections: [
+        { subject: 'biology', topic: 'cells_and_molecules_of_life', language: 'zh' },
+        { subject: 'chinese', topic: 'reading_classical', language: 'zh' },
+        { subject: 'english', topic: 'p1_inference', language: 'en' },
+      ],
+    },
+    ALL,
+  )
+  assert.equal(cross.ok, true)
+  if (cross.ok) assert.equal(cross.product.amountCents, 9900)
+  const gated = validateSelection(
+    {
+      pack: 'single',
+      selections: [{ subject: 'biology', topic: 'cells_and_molecules_of_life', language: 'zh' }],
+    },
+    ['math'],
+  )
+  assert.deepEqual(gated, { ok: false, error: 'subject_not_on_sale' })
 })
 
 test('paid notes merged into /notes, old page redirects', async () => {
@@ -253,6 +306,16 @@ test('paid notes merged into /notes, old page redirects', async () => {
   // Tester-only: server renders nothing for the public.
   assert.match(section, /paidNotesAccessAllowed\(\)\)\) return null/)
   assert.match(section, /isWhitelistedTopic/)
+  assert.match(section, /paidNotesSubjects/)
+  assert.match(section, /PAID_NOTES_WHITELIST_SUBJECTS/)
+  assert.doesNotMatch(section, /id === "math"/)
+  const client = await readFile(new URL('../../app/notes-pack/NotesPackClient.tsx', import.meta.url), 'utf8')
+  assert.match(client, /可跨科揀/)
+  assert.match(client, /may mix subjects/)
+  assert.match(client, /測試員限定，未公開開賣/)
+  assert.match(client, /tester-only and not on public sale yet/)
+  assert.doesNotMatch(client, /跨科未開放|mixing subjects is not open yet/)
+  assert.doesNotMatch(client, /付費課題筆記：數學|Paid topic notes: Mathematics/)
   assert.match(oldPage, /redirect\(`\/notes/)
   assert.doesNotMatch(oldPage, /HK\$39/)
 })

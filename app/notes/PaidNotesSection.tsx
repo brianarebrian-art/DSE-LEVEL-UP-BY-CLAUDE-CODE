@@ -2,6 +2,7 @@ import { getAuthUser } from "../../lib/auth/server";
 import {
   isUuid,
   isWhitelistedTopic,
+  PAID_NOTES_WHITELIST_SUBJECTS,
   topicKey,
 } from "../../lib/notesPack/catalog";
 import {
@@ -26,8 +27,14 @@ export default async function PaidNotesSection({
 }) {
   if (!paidNotesEnabled() || !(await paidNotesAccessAllowed())) return null;
 
-  const launchedSubjects = paidNotesSubjects().filter(
-    (id) => id === "math" && notesSubject(id) !== null,
+  // Subjects follow PAID_NOTES_SUBJECTS, narrowed to subjects that
+  // actually have whitelisted topics (music and visual arts never show,
+  // even if the env list is widened by mistake). Empty env = nothing
+  // on sale. Tester-only gate above still applies.
+  const launchedSubjects = [...new Set(paidNotesSubjects())].filter(
+    (id) =>
+      notesSubject(id) !== null &&
+      PAID_NOTES_WHITELIST_SUBJECTS.includes(id),
   );
   const topics = (
     await listSellableTopics(launchedSubjects, paidNotesVersion()).catch(
