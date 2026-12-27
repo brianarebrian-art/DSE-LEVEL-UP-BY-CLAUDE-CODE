@@ -120,7 +120,12 @@ export default function Navbar() {
             DSE <span className="text-accent">Level{'\u00A0'}Up</span>
  </span>
  </Link>
- </div>
+        </div>
+
+        <div className="hud-top-status" aria-label={en ? 'DSE Level Up learning space' : 'DSE Level Up 溫習空間'}>
+          <span className="hud-top-status-mark" aria-hidden="true" />
+          <span>{en ? 'DSE LEARNING SPACE' : 'DSE 溫習空間'}</span>
+        </div>
 
         {/* 橫向導航條 —— 只喺真係夠位（≥1280px）先出，否則寧願用漢堡都唔好斷行 */}
         {/* 2026-09-30（改進循環 2，prompt §25）：原本 lg 起才出，768–1023px 平板同時有側欄及漢堡選單。

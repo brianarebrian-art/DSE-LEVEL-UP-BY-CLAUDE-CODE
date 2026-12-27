@@ -147,12 +147,12 @@ export default function HomePage() {
   ]
 
   return (
-    <div className="min-h-[100svh] bg-surface text-ink-soft">
+    <div className="command-center min-h-[100svh] bg-surface text-ink-soft">
       <CountdownBanner />
 
       {/* ── Hero ＋ 科目快選 ── */}
       <section id="homepage-hero" aria-labelledby="homepage-heading" className="relative px-4 pb-10 pt-5 sm:pb-14 sm:pt-8">
-        <div className="relative z-10 mx-auto grid max-w-5xl items-start gap-8 md:grid-cols-[1.1fr_0.9fr] md:gap-14">
+        <div className="relative z-10 mx-auto grid max-w-5xl items-start gap-8 xl:grid-cols-[1.1fr_0.9fr] xl:gap-14">
           <div className="hero-rise text-left">
             {/* 手機首屏：吉祥物細尺寸伴隨 h1（六項大改①），快選位置不變、唔推落摺疊下 */}
             <div className="flex items-center justify-start gap-2 md:block">
@@ -226,19 +226,34 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-mascot hero-rise hero-rise-2 relative mx-auto hidden w-full max-w-sm justify-center md:flex md:max-w-none">
-            {/* 桌面拱形底襯（品牌綠裝飾底，唔載字） */}
-            <div className="relative w-full max-w-[240px] sm:max-w-[340px] md:max-w-[440px]">
-              {/* 吉祥物主視覺（Ho 提供原圖，去黑底透明底） */}
+          <div className="hero-mascot hero-rise hero-rise-2 relative mx-auto hidden w-full max-w-sm flex-col items-center justify-center gap-5 md:flex md:max-w-none">
+            <div className="home-orbital-core relative w-full max-w-[240px] sm:max-w-[340px] md:max-w-[440px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/illustrations/mascot-owl.svg"
-                alt={en ? 'The DSE Level Up owl mascot in a green hoodie, reading a book' : 'DSE Level Up 吉祥物貓頭鷹著綠色 hoodie 睇書'}
+                alt={en ? 'The DSE Level Up owl mascot reading a book' : 'DSE Level Up 吉祥物貓頭鷹睇書'}
                 width={714}
                 height={581}
-                className="mascot relative w-full"
+                className="mascot relative z-10 w-full"
               />
             </div>
+            <aside className="home-intelligence-feed w-full max-w-xl" aria-labelledby="home-feed-title">
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <h2 id="home-feed-title" className="text-sm font-semibold tracking-wide text-ink">
+                  {en ? 'A calmer way to revise' : '安靜啲嘅溫習方式'}
+                </h2>
+                <span className="hud-feed-label">{en ? 'THE FACTS' : '平台資料'}</span>
+              </div>
+              <ul className="grid gap-2 sm:grid-cols-2">
+                <li className="hud-feed-item"><span className="hud-feed-mark" aria-hidden="true">25</span><span>{en ? 'subjects with practice' : '科課題練習'}</span></li>
+                <li className="hud-feed-item"><span className="hud-feed-mark" aria-hidden="true">10</span><span>{en ? 'questions in a guest daily set' : '訪客每日一節 10 題'}</span></li>
+                <li className="hud-feed-item"><span className="hud-feed-mark" aria-hidden="true">∞</span><span>{en ? 'unlimited practice when signed in' : '登入後無限練習'}</span></li>
+                <li className="hud-feed-item"><span className="hud-feed-mark hud-feed-mark-word" aria-hidden="true">{en ? 'FREE' : '免費'}</span><span>{en ? 'core features, with no ads' : '基本功能，冇廣告'}</span></li>
+              </ul>
+              <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+                {en ? 'No ranking, streaks, grade predictions or personalised study plans.' : '冇排名、連續打卡、預測成績或者個人化溫習計劃。'}
+              </p>
+            </aside>
           </div>
         </div>
       </section>
