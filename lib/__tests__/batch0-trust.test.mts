@@ -32,6 +32,8 @@ test('batch0: blind question is answerable with explanation and skip', () => {
   assert.match(s, /min-h-11/)
   assert.match(s, /跳過，直接睇解析/)
   assert.match(s, /∠ACB 係圓心角一半，即 65°/)
+  assert.match(s, /°（數字遮住咗）/)
+  assert.match(s, /° \(number hidden\)/)
 })
 
 test('batch0: result primary action reviews explanations, no percentage', () => {

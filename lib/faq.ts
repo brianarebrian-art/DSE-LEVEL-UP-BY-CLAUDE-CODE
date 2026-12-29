@@ -76,9 +76,9 @@ export const ABOUT_FAQS: FaqEntry[] = [
     aEn: 'Every explanation has a report button; pick the kind of problem and send, and the question number goes with it. We verify against the syllabus and fix confirmed errors. (Last updated: 2026-12-19)',
   },
   {
-    qZh: '有咩 SEN 或閱讀支援？', qEn: 'What SEN or reading support is there?',
-    aZh: '有閱讀尺、易讀字體、字級行距字距同舒適模式，全部自選、預設關。手機頁頂嘅無障礙掣（閱讀設定）可以開關。呼吸練習喺呼吸空間，做題途中隨時可以休息。（最後更新：2026-12-19）',
-    aEn: 'A reading ruler, easy-read font, text size and spacing controls and a comfort mode are available, all opt-in and off by default. Use the accessibility button at the top of the page on phones (Reading settings) to turn them on or off. Breathing exercises live in Breathing Space, and you can rest mid-session. (Last updated: 2026-12-19)',
+    qZh: '有咩閱讀同舒適支援？', qEn: 'What reading and comfort support is there?',
+    aZh: '有閱讀尺、易讀字體、字級行距字距同舒適模式，全部自選、預設關。手機頁頂嘅無障礙掣（閱讀設定）可以開關。呼吸練習喺呼吸空間，做題途中隨時可以休息。（最後更新：2026-12-29）',
+    aEn: 'A reading ruler, easy-read font, text size and spacing controls and a comfort mode are available, all opt-in and off by default. Use the accessibility button at the top of the page on phones (Reading settings) to turn them on or off. Breathing exercises live in Breathing Space, and you can rest mid-session. (Last updated: 2026-12-29)',
   },
   {
     qZh: '列印練習卷點收費？', qEn: 'How much do printable practice papers cost?',
@@ -131,7 +131,7 @@ export const ABOUT_FAQS: FaqEntry[] = [
     aEn: 'First sort the cause: concept gap, misreading trap or working slip. Then follow the explanation\'s first step yourself, and redo the same topic a few days later to see if the same error returns. (Last updated: 2026-12-19)',
   },
   {
-    qZh: '選擇題點練判斷？', qEn: 'How do I practise multiple-choice judgement?',
+    qZh: '點練選擇題判斷？', qEn: 'How do I practise multiple-choice judgement?',
     aZh: '逐個選項揾排除理由，唔好淨係揾啱嗰個。做完睇解析點樣排除其他選項，判斷力就係咁練返嚟。（最後更新：2026-12-19）',
     aEn: 'Find a reason to eliminate each option instead of only hunting for the right one. Afterwards, read how the explanation rules the others out; that is how judgement is trained. (Last updated: 2026-12-19)',
   },

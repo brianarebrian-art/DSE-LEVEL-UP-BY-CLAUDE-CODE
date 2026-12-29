@@ -127,7 +127,9 @@ export default function BlindTestQuestion() {
         {tr('由圓外一點 P 引兩條切線，', 'From external point P two tangents are drawn; ')}
         {tr('已知 ∠APB = ', '∠APB = ')}
         <Black revealed={revealed} onReveal={reveal} label={tr('顯示被遮蓋嘅數值', 'Reveal the hidden value')}>50</Black>
-        {tr('°，C 為優弧上一點，求 ∠ACB。', '°, with C on the major arc. Find ∠ACB.')}
+        {revealed
+          ? tr('°，C 為優弧上一點，求 ∠ACB。', '°, with C on the major arc. Find ∠ACB.')
+          : tr('°（數字遮住咗），C 為優弧上一點，求 ∠ACB。', '° (number hidden), with C on the major arc. Find ∠ACB.')}
       </p>
 
       <p className="mb-3 text-sm leading-relaxed text-paper-ink">

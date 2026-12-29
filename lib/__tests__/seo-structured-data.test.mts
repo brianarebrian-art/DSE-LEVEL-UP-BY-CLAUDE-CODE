@@ -32,6 +32,20 @@ test('/about emits FAQPage from the same list the page shows', () => {
   assert.equal(schemaEn.mainEntity[0].acceptedAnswer.text, ABOUT_FAQS[0].aEn)
 })
 
+test('homepage FAQ titles use function wording and clean text in visible copy and schema', () => {
+  const titlesZh = ABOUT_FAQS.map((f) => f.qZh)
+  const titlesEn = ABOUT_FAQS.map((f) => f.qEn)
+  assert.ok(titlesZh.includes('有咩閱讀同舒適支援？'))
+  assert.ok(titlesEn.includes('What reading and comfort support is there?'))
+  assert.ok(titlesZh.includes('點練選擇題判斷？'))
+  assert.ok(!titlesZh.some((t) => t.includes('SEN') || t.includes('\uFFFD')))
+  assert.ok(!titlesEn.some((t) => t.includes('SEN') || t.includes('\uFFFD')))
+  const schema = faqPageSchema(localiseFaq(ABOUT_FAQS, false), 'https://example.test/')
+  const schemaTitles = schema.mainEntity.map((f) => f.name)
+  assert.ok(schemaTitles.includes('有咩閱讀同舒適支援？'))
+  assert.ok(schemaTitles.includes('點練選擇題判斷？'))
+})
+
 test('cached subject FAQPage uses the same count-free answers as the visible FAQ', () => {
   const page = read('app/subjects/[subject]/page.tsx')
   assert.match(page, /faqPageSchema\(subjectGeneralFaq\(false\)/)
