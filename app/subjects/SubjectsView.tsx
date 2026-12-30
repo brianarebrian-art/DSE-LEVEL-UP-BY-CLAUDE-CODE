@@ -303,6 +303,11 @@ export default function SubjectsView() {
             {tl.introB}
           </p>
           {counts !== null && (<details className="mt-2"><summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-ink-muted">{en ? "Question bank details" : "題庫資料"}</summary><BankCountScope counts={counts} /></details>)}
+          <p className="mt-4 text-sm font-medium leading-relaxed text-ink">
+            <Link href={withAttribution('/paper-warrior', search)} prefetch={false} onClick={() => trackAggregateEvent('print_entry_click', { placement: 'subjects_header' })} className="font-semibold text-accent underline underline-offset-2">
+              {en ? 'Prefer pen and paper? Sign in for 1 free trial printable paper.' : '想用紙筆做？登入後有 1 份列印練習卷免費試。'}
+            </Link>
+          </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <SharePracticeButton en={en} />
             <Link href={withAttribution('/paper-warrior', search)} className="btn-secondary pressable min-h-12 text-sm font-semibold">

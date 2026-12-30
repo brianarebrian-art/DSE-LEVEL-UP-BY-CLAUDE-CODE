@@ -95,8 +95,13 @@
  * 新增雜湊代碼、首次開始／完成完整練習日期、7 日內有冇再練習，
  * 保留最多 30 日。屬新增個人資料採集類別，一定要 bump 同重新同意；
  * 未同意現行版本之前，server 唔寫 cohort。
+ *
+ * 2026-12-30.v1 —— 免費試入口量度（何善恒 Brian 批准部署最小改動包）：
+ * Vercel Web Analytics 固定清單新增 print_entry_click，只帶入口位置、
+ * 科目、登入狀態類別同即時 referrer 來源類別，唔記帳戶、答案或付款。
+ * 屬新增採集類別，所以 bump 同重新同意。
  */
-export const POLICY_VERSION = '2026-12-22.v1'
+export const POLICY_VERSION = '2026-12-30.v1'
 
 /** 同意狀態。`unknown` = 未問過或者查緊。 */
 export type ConsentState = 'unknown' | 'granted' | 'declined'

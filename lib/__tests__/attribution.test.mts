@@ -86,3 +86,18 @@ test('answeredBucket 分桶', () => {
   assert.equal(A.answeredBucket(9), '5_9')
   assert.equal(A.answeredBucket(10), '10plus')
 })
+
+test('print_entry_click：只記入口類別同科目，個人資料剔走', () => {
+  const shared = { authState: 'guest' as const, sourceCategory: 'none' as const }
+  for (const placement of ['result', 'home_hero', 'subjects_header']) {
+    const out = A.sanitizeAggregateEvent(
+      'print_entry_click',
+      { placement, subject: 'math', email: 'a@b.com', topic: 'arith_geo_sequences' },
+      shared,
+    )
+    assert.deepEqual(out, {
+      name: 'print_entry_click',
+      data: { placement, subject: 'math', auth_state: 'guest', source_category: 'none' },
+    })
+  }
+})

@@ -44,6 +44,7 @@ export const AGGREGATE_EVENTS = [
   'practice_exit',
   'signup_prompt_view',
   'signup_prompt_dismiss',
+  'print_entry_click',
 ] as const
 
 export type AggregateEvent = (typeof AGGREGATE_EVENTS)[number]
@@ -70,6 +71,8 @@ const PLACEMENTS = new Set([
   'practice_sync_invite',
   'subjects_guest_banner',
   'result_signup_prompt',
+  'result',
+  'subjects_header',
 ])
 
 const FORMATS = new Set(['mc', 'written', 'mixed'])

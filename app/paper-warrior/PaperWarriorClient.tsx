@@ -317,6 +317,17 @@ export default function PaperWarriorClient() {
     }
   }, [subject, topic, size, written, subjectHasWritten, busy, withExplain, diff, loadPaywall])
 
+  // 入口連結帶科目／課題（結果頁、科目頁、筆記頁）：入嚟就揀好，唔使重揀。
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const s = params.get('subject')
+    if (s && activeSubjects.some((x) => x.id === s)) {
+      setSubject(s)
+      const tp = params.get('topic')
+      if (tp && (TOPIC_LABELS[s] ?? []).some((x) => x.id === tp)) setTopic(tp)
+    }
+  }, [])
+
   // 付款回跳（?checkout=success&session_id=…）先向 server 核實 session 加額。
   useEffect(() => {
     void loadPaywall()
@@ -517,6 +528,9 @@ export default function PaperWarriorClient() {
                   : tr(`免費試用已用，付費額度剩 ${paywall.credits} 份。`, `Free trial used; paid credits remaining: ${paywall.credits}.`)}
             </p>
           )}
+          <p className="mt-4 text-sm font-medium text-ink">
+            {tr('只買額度先要勾呢項。免費試唔使付款，唔使勾。', 'Only tick this when buying credits. The free trial needs no payment and no tick.')}
+          </p>
           <GuardianConsent en={en} checked={guardianConsent} onChange={setGuardianConsent} id="paper-guardian-consent" />
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
             <div className="flex flex-col rounded-xl border border-line p-4">
@@ -886,6 +900,14 @@ export default function PaperWarriorClient() {
             <p className="mt-2 text-ink-soft">{tr('每次成功生成一份新卷扣 1 份額度，包括同一規格再生成（題目會重新抽），同改科目、課題、難度、語言，或者生成後先加答案卷。生成失敗或中斷後重試唔重扣。重印同一份已生成嘅卷唔扣額。基本功能免費，冇廣告；收費項目係列印練習卷，同未公開開賣嘅付費筆記。', 'Each successfully generated new paper costs 1 credit, including generating again with the same specification (questions are newly drawn), and changing subject, topics, difficulty or language, or adding the answer booklet afterwards. Retrying after a failed or interrupted generation does not deduct again. Reprinting the same generated paper costs nothing. Core features are free with no ads; the paid items are printable papers and paid notes, which are not on public sale yet.')}</p>
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
+            {paywall !== null && !paywall.loggedIn && !paper ? (
+              <Link
+                href={`/sign-in?next=${encodeURIComponent(`/paper-warrior?subject=${subject}${topic ? `&topic=${topic}` : ''}`)}`}
+                className="btn-primary !min-h-[52px] text-sm"
+              >
+                {tr('登入後用免費試生成', 'Sign in to generate with the free trial')}
+              </Link>
+            ) : (
             <button
               onClick={generate}
               disabled={busy}
@@ -895,6 +917,7 @@ export default function PaperWarriorClient() {
               <RefreshCw size={15} className={busy ? 'animate-spin' : undefined} />
               {busy ? tr('出緊卷…', 'Building…') : paper ? tr('重新生成新卷（再扣 1 份額度）', 'Generate a new paper (uses 1 more credit)') : paywall?.loggedIn && !paywall.trialUsed ? tr('生成試卷（用免費試用）', 'Generate paper (uses free trial)') : tr('生成試卷（扣 1 份額度）', 'Generate paper (uses 1 credit)')}
             </button>
+            )}
             {paper && (
               <>
                 <button
@@ -979,7 +1002,7 @@ export default function PaperWarriorClient() {
               {gateError === 'login_required' ? (
                 <>
                   {tr('列印卷免費試用要先登入帳戶。', 'Sign in to use your free trial printable paper.')}{' '}
-                  <Link href="/sign-in" className="font-medium underline underline-offset-2">
+                  <Link href={`/sign-in?next=${encodeURIComponent(`/paper-warrior?subject=${subject}${topic ? `&topic=${topic}` : ''}`)}`} className="font-medium underline underline-offset-2">
                     {tr('登入', 'Sign in')}
                   </Link>
                 </>

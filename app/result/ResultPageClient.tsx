@@ -524,6 +524,13 @@ export default function ResultPageClient() {
                 >
                   {en ? 'Read subject notes (no sign-in needed)' : '睇學科筆記（唔使登入）'} <ArrowRight size={16} aria-hidden />
                 </Link>
+                <Link
+                  href={result.subjectId ? `/paper-warrior?subject=${encodeURIComponent(result.subjectId)}` : '/paper-warrior'}
+                  onClick={() => trackAggregateEvent('print_entry_click', { placement: 'result', ...(result.subjectId ? { subject: result.subjectId } : {}) })}
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface-raised px-4 py-3 text-center text-ink-soft transition-[colors,transform] duration-100 hover:bg-surface-sunken"
+                >
+                  {en ? 'Try the same subject on paper. Every account gets 1 free trial printable paper.' : '用紙筆做同一科。每個帳戶有 1 份列印卷免費試。'}
+                </Link>
               </nav>
             )
           }
@@ -575,6 +582,13 @@ export default function ResultPageClient() {
                   {r.pickTopic} <ArrowRight size={16} aria-hidden />
  </Link>
  </div>
+ <Link
+                  href={result.subjectId ? `/paper-warrior?subject=${encodeURIComponent(result.subjectId)}` : '/paper-warrior'}
+                  onClick={() => trackAggregateEvent('print_entry_click', { placement: 'result', ...(result.subjectId ? { subject: result.subjectId } : {}) })}
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface-raised px-4 py-3 text-center text-ink-soft transition-[colors,transform] duration-100 hover:bg-surface-sunken"
+                >
+                  {en ? 'Try the same subject on paper. Every account gets 1 free trial printable paper.' : '用紙筆做同一科。每個帳戶有 1 份列印卷免費試。'}
+                </Link>
  </nav>
           )
         })()}
