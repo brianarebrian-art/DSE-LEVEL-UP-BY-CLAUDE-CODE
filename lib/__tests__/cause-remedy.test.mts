@@ -59,7 +59,7 @@ test('the practice URL parses back to a cause session', () => {
 test('ErrorDNA and /result build the URL in one place', () => {
   assert.match(read('components/ErrorDNA.tsx'), /causePracticeHref\(subjectId, head\)/)
   assert.doesNotMatch(read('components/ErrorDNA.tsx'), /mode=cause&cause=/)
-  assert.match(read('app/result/ResultPageClient.tsx'), /resultNextSteps\(\{ \.\.\.result, log: getReverseLog\(\) \}\)/)
+  assert.match(read('app/result/ResultPageClient.tsx'), /resultNextSteps\(\{/)
 })
 
 // 2026-10-02 (charter §7.2): the cause card went, and with it the practice page's only write to

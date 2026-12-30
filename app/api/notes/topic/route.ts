@@ -8,6 +8,7 @@ import { readLiveBankCounts } from '@/lib/counts/server'
 import type { ReverseLogEntry } from '@/lib/reverseLog'
 import type { TopicStatEntry } from '@/lib/topicStats'
 import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
+import { resolveTopicAlias } from '@/lib/practice/subjectMap'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -49,12 +50,13 @@ export async function POST(request: Request) {
     )
   }
   // 自報 mistakes 上限收緊：最多派 5 題 explanation，唔俾批量自報掃答案。
-  const topic = (SUBJECT_TOPICS[subjectId] ?? []).find((t) => t.id === topicId)
+  const bankTopicId = resolveTopicAlias(subjectId, topicId) ?? topicId
+  const topic = (SUBJECT_TOPICS[subjectId] ?? []).find((t) => t.id === bankTopicId)
   const counts = await readLiveBankCounts().catch(() => null)
   if (!counts) {
     return NextResponse.json({ error: 'bank_counts_unavailable' }, { status: 503, headers: { 'cache-control': 'no-store' } })
   }
-  const topicCounts = counts.subjects[subjectId]?.topics[topicId]
+  const topicCounts = counts.subjects[subjectId]?.topics[bankTopicId]
   if (!topicCounts) return NextResponse.json({ error: 'unknown_topic' }, { status: 404, headers: { 'cache-control': 'no-store' } })
 
   const mistakes = normalizeMistakes(read.value?.mistakes, topicId, topic?.zh ?? topicId)
@@ -74,7 +76,7 @@ export async function POST(request: Request) {
       types: ['mc'],
       limit: 40,
       seed: `notes-topic:${subjectId}:${topicId}`,
-      topic: topicId,
+      topic: bankTopicId,
     }),
     loadBankByIds(subjectId, mistakes.map((m) => m.questionId)),
   ])

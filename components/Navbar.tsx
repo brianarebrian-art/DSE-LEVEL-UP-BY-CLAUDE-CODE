@@ -110,7 +110,7 @@ export default function Navbar() {
  <div className="flex h-16 items-center gap-1 pl-2 sm:gap-2 sm:pl-8">
         {/* Logo */}
         <div className="flex shrink-0 items-center gap-2">
- <div className="hidden xl:block">
+ <div className="hidden shrink-0 2xl:block">
  <Greeting />
  </div>
  <Link href="/" aria-label="DSE Level Up" className="btn-text !no-underline flex min-h-11 min-w-11 items-center gap-2 text-sm font-semibold leading-tight text-ink sm:text-lg md:hidden!">

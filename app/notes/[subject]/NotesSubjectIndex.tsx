@@ -75,7 +75,7 @@ export default function NotesSubjectIndex({
       ) : (
         <ol className="grid sm:grid-cols-2 sm:gap-x-8">
           {visible.map((t) => {
-            const inventory = topicInventory(counts, subject, t.id)
+            const inventory = topicInventory(counts, subject, t.bankId ?? t.id)
             const position = topics.indexOf(t) + 1
             return (
               <li key={t.id} className="border-b border-line">
@@ -95,7 +95,9 @@ export default function NotesSubjectIndex({
                         ? tr('題數載入中／暫時未能確認', 'Question count loading or unavailable')
                         : inventory.total > 0
                           ? tr(`題庫 ${inventory.total} 題`, `${inventory.total} bank questions`)
-                          : tr('題庫暫未有呢個課題嘅題目', 'No bank questions for this topic yet')}
+                          : t.bankId
+                            ? tr('題庫暫未有呢個課題嘅題目', 'No bank questions for this topic yet')
+                            : tr('筆記課題 · 練習去科目頁揀課題', 'Notes topic · pick a topic on the subject page to practise')}
                     </span>
                   </span>
                   <ArrowRight size={16} className="shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-brand motion-reduce:transition-none" aria-hidden="true" />

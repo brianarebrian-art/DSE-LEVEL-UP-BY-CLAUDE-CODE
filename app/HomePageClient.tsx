@@ -156,7 +156,7 @@ export default function HomePage() {
           <div className="hero-rise text-left">
             {/* 手機首屏：吉祥物細尺寸伴隨 h1（六項大改①），快選位置不變、唔推落摺疊下 */}
             <div className="flex items-center justify-start gap-2 md:block">
-              <h1 id="homepage-heading" className="font-serif heading-balance mb-4 min-w-0 flex-1 text-[clamp(2rem,9vw,4.25rem)] font-black leading-[1.12] tracking-normal text-ink">
+              <h1 id="homepage-heading" className={`font-serif heading-balance mb-4 min-w-0 flex-1 font-black leading-[1.12] tracking-normal text-ink ${en ? 'text-[clamp(1.75rem,6vw,3rem)]' : 'text-[clamp(2rem,9vw,4.25rem)]'}`}>
                 {/* tracking-normal（唔用 tight）：全形句號前唔好留空位（「唔係背答案 。」）。
                     唔用 whitespace-nowrap：200% 字級下整句 nowrap 會撐爆 320px；
                     cjk-keep 令短語唔喺詞中斷、真係唔夠位先斷。 */}

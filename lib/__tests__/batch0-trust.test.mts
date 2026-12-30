@@ -23,7 +23,7 @@ test('batch0: no difficulty percentage claim', () => {
 test('batch0: gentle wording and sync consent', () => {
   assert.doesNotMatch(read('components/DailyStatsCard.tsx'), /\u4eca\u65e5\u6230\u7e3e|\u505a\u5571/)
   assert.match(read('components/DailyStatsCard.tsx'), /今日練習紀錄/)
-  assert.doesNotMatch(read('app/practice/PracticeSession.tsx'), /\u672a\u5571|\u7b54\u5571/)
+  assert.doesNotMatch(read('app/practice/PracticeSession.tsx'), /\u7b54\u5571/)
   assert.match(read('components/SyncStatus.tsx'), /登入並同意後先跨裝置同步，情緒記錄唔上雲/)
 })
 

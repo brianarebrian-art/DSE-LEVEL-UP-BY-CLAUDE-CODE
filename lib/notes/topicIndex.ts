@@ -22,6 +22,9 @@ export interface NoteTopicEntry {
   en?: string
   /** 有可閱讀筆記（詳情頁存在）先可以連去 /notes/[subject]/[topic]。 */
   hasNote: boolean
+  /** 對應題庫課題 id（目錄項）；筆記獨有、無對應題庫課題時 undefined，
+   *  顯示層唔可以因此講「題庫暫未有題目」。 */
+  bankId?: string
 }
 
 export interface NoteTitleLike {
@@ -41,7 +44,7 @@ function normalizeLabel(label: string | undefined): string {
  * 只係唔喺索引重複出現，須人手核實係咪同一課題再處理內容。
  */
 export function dedupeNoteTopics(
-  entries: readonly { id: string; zh: string; en?: string }[],
+  entries: readonly { id: string; zh: string; en?: string; bankId?: string }[],
   notesById: Readonly<Record<string, NoteTitleLike>>,
 ): NoteTopicEntry[] {
   const out: NoteTopicEntry[] = []
@@ -55,11 +58,12 @@ export function dedupeNoteTopics(
     ].filter(Boolean)
     const existing = keys.map((k) => byKey.get(k)).find(Boolean)
     if (!existing) {
-      const created: NoteTopicEntry = { id: entry.id, zh: entry.zh, en: entry.en, hasNote }
+      const created: NoteTopicEntry = { id: entry.id, zh: entry.zh, en: entry.en, hasNote, bankId: entry.bankId }
       out.push(created)
       for (const k of keys) byKey.set(k, created)
       continue
     }
+    if (!existing.bankId && entry.bankId) existing.bankId = entry.bankId
     if (!existing.hasNote && hasNote) {
       // 位置同顯示名保留目錄嗰項，連結改去真係有筆記嗰個 id。
       existing.id = entry.id

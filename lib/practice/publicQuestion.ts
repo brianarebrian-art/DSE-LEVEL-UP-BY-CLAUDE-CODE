@@ -54,6 +54,7 @@ import {
 import { evaluateTimingFlag, seededOptionOrder, type TimingFlag } from './antiCheat'
 import { safeFrameworkLabel } from './safeLabel'
 import { sanitizeQuestionImage } from './questionImage'
+import { optionsHaveFixedLabels } from '@/lib/optionNotes'
 import type { QuestionImage } from '@/data/questions/types'
 
 export type PublicMc = {
@@ -219,7 +220,7 @@ function shuffle<T>(list: readonly T[], random: () => number): T[] {
 }
 
 export function toPublicMc(q: MCQuestion, random: () => number = Math.random): PublicMc {
-  const order = shuffle(q.options.map((_, i) => i), random)
+  const order = optionsHaveFixedLabels(q.options, q.optionsEn) ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i), random)
   const optionsEn = q.optionsEn
     ? order.map((i) => q.optionsEn![i] ?? q.options[i])
     : undefined
@@ -253,7 +254,7 @@ export function toPublicMc(q: MCQuestion, random: () => number = Math.random): P
  * Same student refreshing gets identical option order; distinct students get independent orders.
  */
 export function toPublicMcSeeded(q: MCQuestion, studentSeed: string): PublicMc {
-  const order = seededOptionOrder(studentSeed, q.id, q.options.length)
+  const order = optionsHaveFixedLabels(q.options, q.optionsEn) ? q.options.map((_, i) => i) : seededOptionOrder(studentSeed, q.id, q.options.length)
   const optionsEn = q.optionsEn
     ? order.map((i) => q.optionsEn![i] ?? q.options[i])
     : undefined

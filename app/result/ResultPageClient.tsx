@@ -26,6 +26,7 @@ import ShareStatsCardButton from '@/components/ShareStatsCardButton'
 import { type DailyStatsCardData } from '@/components/DailyStatsCard'
 import { buildCauseCardData } from '@/lib/causeCard'
 import { resultNextSteps } from '@/lib/resultNextSteps'
+import { breakdownFromLegacy, weakestFromBreakdown, type TopicBreakdown } from '@/lib/resultSummary'
 import { withFromResult } from '@/lib/practiceCount'
 import { isAuthUiEnabled, mayStartGuestPractice } from '@/lib/guestPracticeQuota'
 import { getReverseLog } from '@/lib/reverseLog'
@@ -57,6 +58,9 @@ interface StoredResult {
   submitted?: { questionId: string; selectedZh: string | null }[]
   /** 課題顯示名稱 → 課題 id（2026-09-30 起）。舊記錄冇呢欄，就唔出「練返最弱課題」。 */
   topicIds?: Record<string, string>
+  wrong?: number
+  skipped?: number
+  topicBreakdown?: TopicBreakdown[]
 }
 
 /**
@@ -252,10 +256,30 @@ export default function ResultPageClient() {
     )
   }
 
-  const barWidth = Math.round((result.score / result.total) * 100)
+  // 跳過唔係答錯：新記錄有 wrong/skipped；舊記錄用 submitted 數跳過；
+  // 再舊就冇得拆，照舊 wrong = total - score、skipped = 0，唔估。
+  const submittedSkipped = Array.isArray(result.submitted)
+    ? result.submitted.filter((s) => s.selectedZh === null).length
+    : null
+  const skippedCount =
+    typeof result.skipped === 'number' && typeof result.wrong === 'number' &&
+    result.score + result.wrong + result.skipped === result.total
+      ? result.skipped
+      : submittedSkipped !== null && submittedSkipped <= result.total - result.score
+        ? submittedSkipped
+        : 0
+  const wrongCount = result.total - result.score - skippedCount
+  const answeredCount = result.score + wrongCount
+  const breakdown: TopicBreakdown[] =
+    Array.isArray(result.topicBreakdown) &&
+    result.topicBreakdown.reduce((n, r) => n + r.correct + r.wrong + r.skipped, 0) === result.total
+      ? result.topicBreakdown
+      : breakdownFromLegacy(result.topicResults)
+  const weakest = weakestFromBreakdown(breakdown)
+  const barWidth = answeredCount > 0 ? Math.round((result.score / answeredCount) * 100) : 0
   // 2026-09-30（改進循環 2）：原本由十題推出 DSE 等級（5**、5* …），又畫等級刻度、
   // 「距離下一級差幾分」。十題改寫題撐唔起一個考評局等級，所以改為只講本節表現。
-  const band = getPracticePerformanceBand(result.score, result.total)
+  const band = getPracticePerformanceBand(result.score, answeredCount)
   const bandLabel = locale === 'en' ? PRACTICE_BAND_LABEL[band].en : PRACTICE_BAND_LABEL[band].zh
   const formatTime = (s: number) => `${Math.floor(s / 60)}${r.timeMin}${s % 60}${r.timeSec}`
 
@@ -283,21 +307,22 @@ export default function ResultPageClient() {
   const cardTiers = dr
     ? tierMeta.filter((m) => dr[m.key].total > 0).map((m) => ({ label: m.label, correct: dr[m.key].correct, total: dr[m.key].total, color: m.color }))
     : []
-  const ratioSorted = [...result.topicResults].filter((tt) => tt.total > 0).sort((a, b) => b.correct / b.total - a.correct / a.total)
-  const bestTopic = ratioSorted[0]
-  const worstTopic = ratioSorted[ratioSorted.length - 1]
+  const bestTopic = breakdown.find(
+    (r) => r.correct > 0 && r.wrong === 0 && r.topic !== weakest?.topic,
+  )
+  const worstTopic = weakest ?? undefined
   const cardData: DailyStatsCardData = {
     date: formatStudyDay(studyAt ?? 0, locale === 'en'),
     subject: subjName,
     questionsDone: result.total,
-    accuracy: Math.round((result.score / result.total) * 100),
+    accuracy: answeredCount > 0 ? Math.round((result.score / answeredCount) * 100) : 0,
     correctCount: result.score,
     totalCount: result.total,
     timeSpent: formatTime(result.elapsed),
     avgPerQuestion: formatTime(Math.round(result.elapsed / Math.max(1, result.total))),
     tiers: cardTiers,
-    strengthTopic: bestTopic && bestTopic.correct === bestTopic.total && bestTopic.topic !== worstTopic?.topic ? bestTopic.topic : undefined,
-    focusTopic: worstTopic && worstTopic.correct < worstTopic.total ? worstTopic.topic : undefined,
+    strengthTopic: bestTopic?.topic,
+    focusTopic: worstTopic?.topic,
     siteUrl: siteHost || SITE_ORIGIN.replace(/^https:\/\//, ''),
   }
   // UX audit A2 (c): the cause card, shared instead of the score card by default.
@@ -311,11 +336,9 @@ export default function ResultPageClient() {
   const buildTeacherReport = (): string => {
     const divider = '-'.repeat(50)
     const date = hkDayString(studyAt ?? 0)
-    const ranked = [...result.topicResults].sort(
-      (a, b) => a.correct / a.total - b.correct / b.total
- )
- const weak = ranked.filter((tr) => tr.correct / tr.total < 1)
-    const weakLines = (weak.length ? weak : ranked).slice(0, 2)
+    const weakLines = weakest
+      ? [{ topic: weakest.topic, correct: weakest.correct, total: weakest.correct + weakest.wrong }]
+      : []
     const en = locale === 'en'
     const weaknesses = weakLines.length
       ? weakLines.map((tr) => `- ${tr.topic} (${tr.correct}/${tr.total})`).join('\n')
@@ -336,7 +359,7 @@ export default function ResultPageClient() {
       `${en ? 'Date' : '日期'}: ${date}`,
       `${en ? 'Subject Evaluated' : '評估科目'}: ${subjName}`,
       divider,
-      `${en ? 'Chosen' : '揀中'}: ${result.score}/${result.total}`,
+      `${en ? 'Chosen' : '揀中'}: ${result.score}/${answeredCount}${skippedCount ? ` (${en ? 'skipped' : '跳過'} ${skippedCount})` : ''}`,
       `${en ? 'This session' : '本節表現'}: ${bandLabel}`,
       en ? 'Topics I would like to revisit together:' : '我想一齊重溫嘅課題：',
       weaknesses,
@@ -388,23 +411,36 @@ export default function ResultPageClient() {
               ? `These ${result.total} questions are done. You took this step.`
               : `呢份 ${result.total} 題已完成。你已經行咗呢一步。`}
           </h1>
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="mt-5 grid grid-cols-3 gap-3">
             <div className="rounded-[var(--radius-control)] bg-surface-sunken px-2 py-3">
               <b className="block text-[2.125rem] font-semibold leading-tight text-success">{result.score}</b>
               <span className="text-sm text-ink-muted">{locale === 'en' ? 'Chosen' : '揀中'}</span>
             </div>
             <div className="rounded-[var(--radius-control)] bg-surface-sunken px-2 py-3">
-              <b className="block text-[2.125rem] font-semibold leading-tight text-ink">{result.total - result.score}</b>
+              <b className="block text-[2.125rem] font-semibold leading-tight text-ink">{wrongCount}</b>
               <span className="text-sm text-ink-muted">{locale === 'en' ? 'Not chosen' : '未揀中'}</span>
             </div>
+            <div className="rounded-[var(--radius-control)] bg-surface-sunken px-2 py-3">
+              <b className="block text-[2.125rem] font-semibold leading-tight text-ink">{skippedCount}</b>
+              <span className="text-sm text-ink-muted">{locale === 'en' ? 'Skipped' : '跳過'}</span>
+            </div>
           </div>
+          {skippedCount > 0 && (
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              {locale === 'en'
+                ? `You skipped ${skippedCount} this session. Skips do not count as wrong. Pick one and read its explanation slowly.`
+                : `今節跳過咗 ${skippedCount} 題，唔計答錯。可以揀一題慢慢睇解析。`}
+            </p>
+          )}
           <a href="#result-review" className="mt-5 flex h-14 w-full items-center justify-center rounded-[var(--radius-control)] bg-accent-strong text-[17px] font-bold text-on-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent">
             {locale === 'en' ? 'Review the explanations' : '睇返解析'}
           </a>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-            <Link href={result.subjectId ? `/practice?subject=${encodeURIComponent(result.subjectId)}` : '/#quick-start'} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
-              {locale === 'en' ? 'Practise another set' : '再練一節'}
-            </Link>
+            {!guestMustSignIn && (
+              <Link href={result.subjectId ? `/practice?subject=${encodeURIComponent(result.subjectId)}` : '/#quick-start'} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
+                {locale === 'en' ? 'Practise another set' : '再練一節'}
+              </Link>
+            )}
             <Link href="/subjects" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
               {locale === 'en' ? 'Pick another topic' : '揀其他課題'}
             </Link>
@@ -465,7 +501,7 @@ export default function ResultPageClient() {
           {/* 2026-09-30（LOOP 42）：此頁原本冇 h1，讀屏用戶以標題導航時由 h2 開始。 */}
           <p className="mb-2 text-sm font-medium text-ink-muted">{locale === 'en' ? 'This session' : '本節分數'}</p>
  <p className="text-ink-muted mb-4 text-sm" style={{ fontVariantNumeric: 'tabular-nums' }}>
-            {locale === 'en' ? `${displayScore} of ${result.total} chosen` : `揀中 ${displayScore} / ${result.total}`}
+            {locale === 'en' ? `${displayScore} of ${answeredCount} answered chosen` : `答咗嘅題入面揀中 ${displayScore} / ${answeredCount}`}
           </p>
 
  <p className="mb-2 text-base text-ink">
@@ -500,7 +536,11 @@ export default function ResultPageClient() {
         {/* 下一步（UX 循環 LOOP 7，2026-09-30）：原本在頁底、教師報告及 IG 卡之後（360×800 實測 y≈2,470）。
             現在緊接分數之後。規則見 lib/resultNextSteps.ts。 */}
         {(() => {
-          const steps = resultNextSteps({ ...result, log: getReverseLog() })
+          const steps = resultNextSteps({
+            ...result,
+            topicResults: breakdown.map((r) => ({ topic: r.topic, correct: r.correct, total: r.correct + r.wrong })),
+            log: getReverseLog(),
+          })
           const en = locale === 'en'
           if (guestMustSignIn) {
             return (
@@ -629,14 +669,14 @@ export default function ResultPageClient() {
  </div>
  <div className="flex justify-between text-xs text-ink-muted tabular-nums">
  <span>0</span>
- <span>{result.total}</span>
+ <span>{answeredCount}</span>
  </div>
  <div className="mt-4 text-xs text-ink-muted text-center">
             {r.timeUsedA}{formatTime(result.elapsed)}
           </div>
  </div>
 
- <DiscoveryStrip startedAt={result.startedAt} en={locale === 'en'} attempted={result.total} />
+ <DiscoveryStrip startedAt={result.startedAt} en={locale === 'en'} attempted={answeredCount} />
 
         {/* 聽日有嘢等你 —— 回訪鉤子。擺喺發現卡之後：先講「今日你搞明白咗乜」，
             再講「聽日有咩等緊你」，順序同學生嘅情緒節奏一致。 */}
@@ -646,43 +686,45 @@ export default function ResultPageClient() {
         <div id="result-review" className="scroll-mt-24 bg-surface-raised border border-line rounded-2xl p-6">
  <div className="text-sm font-medium text-ink mb-4">{r.topicAnalysis}</div>
  <div className="space-y-3">
-            {result.topicResults.map((tr) => {
-              const pct = Math.round((tr.correct / tr.total) * 100)
+            {breakdown.map((tr) => {
+              const answered = tr.correct + tr.wrong
+              const pct = answered > 0 ? Math.round((tr.correct / answered) * 100) : 0
+              const en = locale === 'en'
               return (
                 <div key={tr.topic}>
- <div className="flex justify-between text-sm mb-1">
- <span className="text-ink-soft">{tr.topic}</span>
- <span
-                      className={pct >= 80 ? 'text-accent' : pct >= 50 ? 'text-gold' : 'text-rose'}
-                    >
-                      {tr.correct}/{tr.total}
+                  <div className="flex justify-between gap-3 text-sm mb-1">
+                    <span className="text-ink-soft">{tr.topic}</span>
+                    <span className={answered === 0 ? 'text-ink-muted' : pct >= 80 ? 'text-accent' : pct >= 50 ? 'text-gold' : 'text-rose'}>
+                      {en
+                        ? `Chosen ${tr.correct} · Wrong ${tr.wrong} · Skipped ${tr.skipped}`
+                        : `揀中 ${tr.correct} · 答錯 ${tr.wrong} · 跳過 ${tr.skipped}`}
                     </span>
- </div>
- <div className="h-1.5 bg-line rounded-full overflow-hidden">
- <div
-                      className={`h-full w-full origin-left rounded-full ${pct >= 80 ? 'bg-accent' : pct >= 50 ? 'bg-gold' : 'bg-rose'}`}
-                      style={{ transform: `scaleX(${pct / 100})` }}
-                    />
- </div>
- </div>
- )
- })}
- </div>
-
-          {/* Weakest topic recommendation */}
-          {(() => {
-            const weak = [...result.topicResults].sort(
-              (a, b) => a.correct / a.total - b.correct / b.total
- )[0]
- if (weak && weak.correct / weak.total < 0.8) {
-              return (
-                <div className="mt-4 p-3 bg-surface-sunken border-l-[3px] border-gold rounded-xl text-sm text-ink">
-                  {r.weakAdviceA}<strong>{weak.topic}</strong>{r.weakAdviceB}{weak.correct}/{weak.total}{r.weakAdviceC}
+                  </div>
+                  {answered > 0 && (
+                    <div className="h-1.5 bg-line rounded-full overflow-hidden">
+                      <div
+                        className={`h-full w-full origin-left rounded-full ${pct >= 80 ? 'bg-accent' : pct >= 50 ? 'bg-gold' : 'bg-rose'}`}
+                        style={{ transform: `scaleX(${pct / 100})` }}
+                      />
+                    </div>
+                  )}
                 </div>
- )
- }
- })()}
- </div>
+              )
+            })}
+          </div>
+
+          {weakest ? (
+            <div className="mt-4 p-3 bg-surface-sunken border-l-[3px] border-gold rounded-xl text-sm text-ink">
+              {r.weakAdviceA}<strong>{weakest.topic}</strong>{r.weakAdviceB}{weakest.correct}/{weakest.correct + weakest.wrong}{r.weakAdviceC}
+            </div>
+          ) : skippedCount > 0 ? (
+            <div className="mt-4 p-3 bg-surface-sunken border-l-[3px] border-gold rounded-xl text-sm text-ink">
+              {locale === 'en'
+                ? 'No topic needs strengthening from this session yet. The skipped questions are a good place to start reading explanations.'
+                : '今節未有課題要特別加強。跳過咗嘅題，可以做睇解析嘅起點。'}
+            </div>
+          ) : null}
+        </div>
 
         {/* Teacher hand-in tool — copies the fixed report template to clipboard */}
         <button

@@ -241,6 +241,18 @@ function buildTopicResults(qs: PreparedQuestion[], ans: AnswerState[]) {
   return Object.values(map)
 }
 
+// 本機結果頁專用：分開答對／答錯／跳過。唔入 recordAttempt（上雲 schema）。
+function buildTopicBreakdown(qs: PreparedQuestion[], ans: AnswerState[]) {
+  const map: Record<string, { topic: string; correct: number; wrong: number; skipped: number }> = {}
+  qs.forEach((q, i) => {
+    if (!map[q.topicZh]) map[q.topicZh] = { topic: q.topicZh, correct: 0, wrong: 0, skipped: 0 }
+    if (!ans[i]) map[q.topicZh].skipped++
+    else if (ans[i]?.isCorrect) map[q.topicZh].correct++
+    else map[q.topicZh].wrong++
+  })
+  return Object.values(map)
+}
+
 // Per-topic outcomes keyed by topic ID (+ display label) for the weakness tally.
 function buildTopicOutcomes(qs: PreparedQuestion[], ans: AnswerState[]) {
   // labelEn 一併存低 —— 儀表板嘅英文介面先至有課題名睇（非華語考生）
@@ -249,6 +261,7 @@ function buildTopicOutcomes(qs: PreparedQuestion[], ans: AnswerState[]) {
     { topic: string; label: string; labelEn?: string; correct: number; total: number }
   > = {}
   qs.forEach((q, i) => {
+    if (!ans[i]) return // 跳過唔入弱點統計，唔當答錯
     const e =
       map[q.topic] ?? { topic: q.topic, label: q.topicZh, labelEn: q.topicEn, correct: 0, total: 0 }
     e.total++
@@ -644,9 +657,13 @@ export default function PracticeSession({
       const grade = levelEstimateBlock(subjectId)
         ? '—'
         : predictGrade(score, getPracticeCutoffs(totalQ, subjectId), subjectId).grade
+      const answeredCount = newAnswers.filter(Boolean).length
       const resultData = {
         score,
         total: totalQ,
+        wrong: answeredCount - score,
+        skipped: totalQ - answeredCount,
+        topicBreakdown: buildTopicBreakdown(questions, newAnswers),
         subjectId,
         subjectName,
         topicFilter: topicFilter ?? null,
@@ -1383,6 +1400,12 @@ export default function PracticeSession({
                     <span className="ml-auto inline-flex items-center gap-1 shrink-0 text-xs font-medium text-ink">
  <CheckCircle size={18} aria-hidden className="text-success" />
                       {tr('答案', 'Answer')}
+                    </span>
+                  )}
+                  {isPending && !checking && (
+                    <span className="ml-auto inline-flex items-center gap-1 shrink-0 text-xs font-semibold text-accent">
+                      <CheckCircle size={18} aria-hidden />
+                      {tr('已揀', 'Selected')}
                     </span>
                   )}
                   {checking && isPending && (

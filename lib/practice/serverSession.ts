@@ -10,6 +10,7 @@ import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import type { MCQuestion } from '@/data/questions/types'
 import { FRONTEND_TO_DB } from './subjectMap'
 import { isSafeFrameworkLabel } from './safeLabel'
+import { optionsHaveFixedLabels } from '@/lib/optionNotes'
 
 export const PRACTICE_SERVER_GRADE_FLAG = 'PRACTICE_SERVER_GRADE'
 
@@ -154,7 +155,11 @@ export function shuffleOptions(
   rng: () => number,
 ): { options: string[]; optionsEn?: string[]; correctShuffledIndex: number } {
   const idx = [...q.options.keys()]
+  // Fixed-label options keep stored order; still draw the same rng values so
+  // replay of later questions in the session does not shift.
+  const fixed = optionsHaveFixedLabels(q.options, q.optionsEn)
   for (let i = idx.length - 1; i > 0; i--) {
+    if (fixed) { rng(); continue }
     const j = Math.floor(rng() * (i + 1))
     ;[idx[i], idx[j]] = [idx[j], idx[i]]
   }

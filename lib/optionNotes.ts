@@ -27,15 +27,31 @@ export function shuffled<T>(arr: readonly T[], random: () => number = Math.rando
   return a
 }
 
+/**
+ * Options whose own text names a fixed label (表A／圖B／選項C／Table D／
+ * Option A, or a leading "A." / "（A）") must keep stored order: the display
+ * letter is assigned by position, so shuffling would put 「表D」 under
+ * letter B and mislead the student (Antigravity F-002, 2026-12-30).
+ */
+const FIXED_LABEL_RE =
+  /(?:表|圖|選項|Table|Figure|Fig\.?|Option)\s*[A-F]\b|^\s*[（(]?[A-F][）).、:：]|以上皆|上述皆|all of the above|none of the above/i
+
+export function optionsHaveFixedLabels(
+  options: readonly string[],
+  optionsEn?: readonly (string | null | undefined)[] | null,
+): boolean {
+  return options.some(
+    (text, i) => FIXED_LABEL_RE.test(text ?? '') || FIXED_LABEL_RE.test(optionsEn?.[i] ?? ''),
+  )
+}
+
 /** The question's options in a fresh random order, each tagged with its identity. */
 export function displayOptions(
   q: Pick<MCQuestion, 'options' | 'optionsEn'>,
   random: () => number = Math.random,
 ): DisplayOption[] {
-  return shuffled(
-    q.options.map((zh, i) => ({ zh, en: q.optionsEn?.[i] ?? null, optionId: i })),
-    random,
-  )
+  const mapped = q.options.map((zh, i) => ({ zh, en: q.optionsEn?.[i] ?? null, optionId: i }))
+  return optionsHaveFixedLabels(q.options, q.optionsEn) ? mapped : shuffled(mapped, random)
 }
 
 /**

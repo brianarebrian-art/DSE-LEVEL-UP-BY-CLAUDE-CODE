@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { CheckCircle, Lightbulb, Brain } from 'lucide-react'
 import { readingPassages } from '@/data/reading'
 import { useLocale } from '@/lib/i18n'
+import { optionsHaveFixedLabels } from '@/lib/optionNotes'
 
 // Light-first migration (Kate/Leo 2026-07-21, task #97): 清晨圖書館 palette.
 // English accent = purple #7C3AED; part badge gold #B8860B; correct = teal #008B84,
@@ -71,7 +72,8 @@ export default function ReadingClient() {
     for (const p of readingPassages) {
       p.questions.forEach((q, i) => {
         const key = `${p.id}-${i}`
-        map[key] = seededShuffle(q.options.map((text, idx) => ({ text, correct: idx === 0 })), key)
+        const mapped = q.options.map((text, idx) => ({ text, correct: idx === 0 }))
+        map[key] = optionsHaveFixedLabels(q.options) ? mapped : seededShuffle(mapped, key)
       })
     }
     return map

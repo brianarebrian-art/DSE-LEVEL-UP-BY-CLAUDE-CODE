@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto'
+import { optionsHaveFixedLabels } from '@/lib/optionNotes'
 
 export type Section = 'section_a' | 'section_b' | 'other'
 export type Difficulty = 'easy' | 'medium' | 'hard'
@@ -235,7 +236,7 @@ export function assemblePaper(input: {
 
   const randomized = shuffle(picked, random)
   const items = randomized.map((question, index): AssembledItem => {
-    const shuffledOptions = shuffle(question.options, random)
+    const shuffledOptions = optionsHaveFixedLabels(question.options.map((o) => o.text)) ? [...question.options] : shuffle(question.options, random)
     const correctOptionIndex = shuffledOptions.findIndex((option) => option.optionId === question.correctOptionId)
     if (correctOptionIndex < 0) throw new Error(`answer_key_mapping_failed:${question.id}`)
     return {

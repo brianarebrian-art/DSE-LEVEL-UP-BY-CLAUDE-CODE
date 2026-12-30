@@ -48,7 +48,7 @@ export default async function NotesSubjectPage({ params }: { params: Promise<{ s
   const noteOnly = Object.entries(notes)
     .filter(([id]) => !known.has(id))
     .map(([id, note]) => ({ id, zh: note.titleZh, en: note.titleEn }))
-  const allTopics = dedupeNoteTopics([...labels, ...noteOnly], notes)
+  const allTopics = dedupeNoteTopics([...labels.map((t) => ({ ...t, bankId: t.id })), ...noteOnly], notes)
   const topics = allTopics.filter((t) => t.hasNote)
   const topicsWithoutNotes = allTopics.length - topics.length
   const description = NOTES_METADATA_OVERRIDES[subject]?.description ?? notesDescription(meta.name)

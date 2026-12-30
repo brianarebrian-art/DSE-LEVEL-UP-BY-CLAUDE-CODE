@@ -13,6 +13,7 @@
 import type { Question, MCQuestion, AnyQuestion, WrittenQuestion } from '@/data/questions/types'
 import { isWrittenQuestion } from '@/data/questions/types'
 import { SITE_ORIGIN } from '@/lib/site'
+import { optionsHaveFixedLabels } from '@/lib/optionNotes'
 
 export interface PaperSpec {
   subject: string
@@ -218,10 +219,12 @@ export function buildPaper(spec: PaperSpec, pool: Question[]): PaperItem[] {
   return picked.map((q) => {
     // 每題自己一條 seed 流，令選項次序同樣可重建。
     const optRnd = rngFrom(`${spec.seed}|${q.id}`)
-    const order = shuffled(
-      q.options.map((_, i) => i),
-      optRnd,
-    )
+    const order = optionsHaveFixedLabels(q.options, q.optionsEn)
+      ? q.options.map((_, i) => i)
+      : shuffled(
+          q.options.map((_, i) => i),
+          optRnd,
+        )
     return {
       question: q,
       options: order.map((i) => q.options[i]),

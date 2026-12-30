@@ -1634,8 +1634,7 @@ body:has(.practice-session) [data-sos-fab] {
    窄屏把右墊加到 88px，水平間距約 40px。唔抬高情緒支援掣，避免蓋住解析。
    桌面欄已置中，維持 56px。a11y 浮鈕仍由上面規則收起。 */
 .practice-check-bar {
-  position: sticky;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  position: static;
   z-index: 20;
   display: flex;
   align-items: stretch;
@@ -2394,6 +2393,12 @@ html { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px) + 12px); }
 :root[data-theme='cyber'] .btn-primary,
 :root[data-theme='cyber'] .practice-next-btn {
   color: #10201d;
+}
+:root[data-theme='cyber'] .practice-next-btn:disabled {
+  color: var(--color-ink-muted);
+  background: var(--color-surface-sunken);
+  border-color: var(--color-line-strong);
+  opacity: 1;
 }
 :root[data-theme='cyber'] .btn-danger-confirm {
   color: #2a130d;
