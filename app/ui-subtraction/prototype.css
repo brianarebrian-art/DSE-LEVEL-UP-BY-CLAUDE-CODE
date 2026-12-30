@@ -197,8 +197,13 @@
   .subtraction-prototype .proto-table td { display: grid; grid-template-columns: minmax(7rem, .42fr) minmax(0, 1fr); gap: .6rem; max-width: none; min-width: 0; padding: .45rem 0; border-bottom: 0; }
   .subtraction-prototype .proto-table td::before { color: var(--proto-muted); font-weight: 700; content: attr(data-label); }
   .subtraction-prototype .proto-table td:first-child { font-weight: 700; }
+  .subtraction-prototype .proto-map-table { table-layout: auto; }
   .subtraction-prototype .proto-map-table tr { display: block; }
-  .subtraction-prototype .proto-map-table td { display: grid; grid-template-columns: minmax(7rem, .42fr) minmax(0, 1fr); gap: .6rem; overflow-wrap: anywhere; }
+  .subtraction-prototype .proto-map-table td { display: grid; width: 100%; grid-template-columns: minmax(7rem, .42fr) minmax(0, 1fr); gap: .6rem; overflow-wrap: anywhere; }
+  .subtraction-prototype .proto-map-table td:first-child,
+  .subtraction-prototype .proto-map-table td:nth-child(2),
+  .subtraction-prototype .proto-map-table td:nth-child(3),
+  .subtraction-prototype .proto-map-table td:last-child { width: 100%; }
   .subtraction-prototype .proto-map-table td:first-child { grid-column: auto; }
 }
 
