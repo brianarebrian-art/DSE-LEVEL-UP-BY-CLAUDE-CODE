@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { readTimerPref, writeTimerHidden } from '@/lib/timerPreference'
 import { readSyncConsent, setSyncConsent, SETTINGS_SYNC_EVENT } from '@/lib/settingsSyncConsent'
 import Image from 'next/image'
@@ -74,6 +75,7 @@ const STEP = 2
 // 換色唔會令佢哋失效，亦即係話【換色本身冇測試網】—— 改完要實跑睇。
 export default function A11yPanel() {
   const { locale } = useLocale()
+  const pathname = usePathname()
   const en = locale === 'en'
   const [open, setOpen] = useState(false)
 
@@ -324,6 +326,8 @@ export default function A11yPanel() {
     // ReadingRuler 同 PracticeSession 都聽 dse-a11y，即時生效
     window.dispatchEvent(new Event('dse-a11y'))
   }, [easy, hideTimer, ruler, noMotion, sound])
+
+  if (pathname === '/ui-subtraction' || pathname?.startsWith('/ui-subtraction/')) return null
 
   return (
     <>

@@ -22,6 +22,7 @@
 // 只保留 Founder OS 例外：佢自帶完整 Shell，疊學生欄會雙層遮擋。
 export const IMMERSIVE_ROUTES = [
   '/founder',
+  '/ui-subtraction',
 ] as const
 
 /** pathname 係咪落喺全螢幕任務模式（同一前綴嘅子路由一齊計）。 */
