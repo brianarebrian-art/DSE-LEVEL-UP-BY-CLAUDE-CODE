@@ -100,8 +100,12 @@
  * Vercel Web Analytics 固定清單新增 print_entry_click，只帶入口位置、
  * 科目、登入狀態類別同即時 referrer 來源類別，唔記帳戶、答案或付款。
  * 屬新增採集類別，所以 bump 同重新同意。
+ *
+ * 2026-12-30.v2 —— 我的列印卷歷史（何善恒 Brian 批准真歷史表）：
+ * 生成列印卷後存卷號、規格、題目快照同生成時間入帳戶，關頁再入
+ * 搵得返。未同意現行版本唔寫歷史，生成照常。屬新增採集類別，bump。
  */
-export const POLICY_VERSION = '2026-12-30.v1'
+export const POLICY_VERSION = '2026-12-30.v2'
 
 /** 同意狀態。`unknown` = 未問過或者查緊。 */
 export type ConsentState = 'unknown' | 'granted' | 'declined'
@@ -121,8 +125,8 @@ export const CONSENT_POINTS: { q: ConsentPoint; a: ConsentPoint }[] = [
   {
     q: { zh: '我哋會攞你啲咩？', en: 'What do we take?' },
     a: {
-      zh: '你嘅練習進度、逐個課題嘅答對率、未做完嗰份卷（連你每題揀咗邊個選項）、你答錯嘅題（連你揀嘅選項同正解）、你揀嘅錯因、收藏、考試日選擇（包括出發同目的地名、備忘文字）、主題語言等偏好，同埋你寫嘅寫作草稿同邏輯日誌備註文字。另外，同意後會用雜湊代碼記錄你首次開始同完成完整練習嘅日期，同 7 日內有冇再練習，最多保留 30 日，只用嚟計總數。時間囊同最近一次結果唔會上傳。',
-      en: 'Your practice progress, accuracy per topic, any unfinished set (including which option you picked), wrong answers (your option and the correct one), causes you picked, saved items, exam-day choices (including place names and memo text), theme and language preferences, and the text of your writing drafts and logic-log notes. After you agree, a hashed code also records the dates you first started and first finished a full practice set and whether you practised again within 7 days, kept for at most 30 days and used only for totals. Time capsules and your latest result are not uploaded.',
+      zh: '你嘅練習進度、逐個課題嘅答對率、未做完嗰份卷（連你每題揀咗邊個選項）、你答錯嘅題（連你揀嘅選項同正解）、你揀嘅錯因、收藏、考試日選擇（包括出發同目的地名、備忘文字）、主題語言等偏好，同埋你寫嘅寫作草稿同邏輯日誌備註文字。另外，同意後會用雜湊代碼記錄你首次開始同完成完整練習嘅日期，同 7 日內有冇再練習，最多保留 30 日，只用嚟計總數。時間囊同最近一次結果唔會上傳。你生成嘅列印卷會存入「我的列印卷」歷史（卷號、規格同題目快照），等你關咗頁都搵得返；未同意就唔存。',
+      en: 'Your practice progress, accuracy per topic, any unfinished set (including which option you picked), wrong answers (your option and the correct one), causes you picked, saved items, exam-day choices (including place names and memo text), theme and language preferences, and the text of your writing drafts and logic-log notes. After you agree, a hashed code also records the dates you first started and first finished a full practice set and whether you practised again within 7 days, kept for at most 30 days and used only for totals. Time capsules and your latest result are not uploaded. Papers you generate are saved to your printable-paper history (code, specification and question snapshot) so you can reopen them after closing the page; nothing is saved before you agree.',
     },
   },
   {

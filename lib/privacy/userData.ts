@@ -31,6 +31,7 @@ export const USER_SCOPED_TABLES = [
   'mock_exam_profiles',
   'notes_entitlements', // 收費筆記下載權；刪帳號即清走，唔保留下載資格
   'print_paper_credits', // 列印卷額度；刪帳號即清走
+  'print_paper_history', // 我的列印卷歷史快照；刪帳號即清走
   'referral_codes', // 推薦碼；刪帳號即清走，唔保留推薦資格
 ] as const
 

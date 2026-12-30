@@ -36,6 +36,7 @@ test('account deletion lists only tables that exist', () => {
       'notes_entitlements',
       'practice_attempts',
       'print_paper_credits',
+      'print_paper_history',
       'privacy_consents',
       'profiles',
       'referral_codes',

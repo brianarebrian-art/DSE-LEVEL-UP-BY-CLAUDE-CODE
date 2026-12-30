@@ -20,6 +20,7 @@ import {
   readPrintCredits,
 } from '@/lib/paper/printCredits'
 import { generatePaperBeforeCharge } from '@/lib/paper/printAccess'
+import { savePendingHistory, activateHistory, chargeKeyFor } from '@/lib/paper/printHistory'
 import { safeLog } from '@/lib/safeLog'
 import { assertSameOrigin } from '@/lib/founder/origin'
 import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
@@ -184,9 +185,8 @@ export async function POST(request: Request) {
         if (pool.length === 0 && writtenPool.length === 0) {
           throw fail('empty_paper', 404)
         }
-        const items = buildPaper(spec, pool).map((item) =>
-          projectPaperMc(item, withExplain),
-        )
+        const rawItems = buildPaper(spec, pool)
+        const items = rawItems.map((item) => projectPaperMc(item, withExplain))
         // 純書寫卷（冇 MC 題但有書寫題）：自動補乙部，題數跟 size
         // 上限封頂 MAX_WRITTEN，並寫入 spec／卷號 w 段，令對答案頁
         // 重建到同一批題；唔再靠 key route 猜 fallback。
@@ -195,18 +195,37 @@ export async function POST(request: Request) {
         }
         // 答案卷模式（withExplain）先至附參考答案同評分準則；純題目
         // 模式一律唔附。
-        const writtenItems = buildWrittenSection(spec, writtenPool).map((q) =>
-          projectPaperWritten(q, withExplain),
-        )
+        const rawWritten = buildWrittenSection(spec, writtenPool)
+        const writtenItems = rawWritten.map((q) => projectPaperWritten(q, withExplain))
         if (items.length === 0 && writtenItems.length === 0) {
           throw fail('empty_paper', 404)
         }
+        const code = encodePaperCode(spec)
+        // 真歷史快照：題目版 + 答案版完整投影，題庫改版後仍搵返同一份。
+        // 扣額前存 pending（先查私隱同意），扣額成功先 activate。
+        const snapshot = {
+          items: rawItems.map((item) => projectPaperMc(item, false)),
+          itemsKey: rawItems.map((item) => projectPaperMc(item, true)),
+          writtenItems: rawWritten.map((q) => projectPaperWritten(q, false)),
+          writtenItemsKey: rawWritten.map((q) => projectPaperWritten(q, true)),
+        }
+        const history = await savePendingHistory({
+          userId,
+          code,
+          spec,
+          snapshot,
+          chargeKey: chargeKeyFor(userId, specFingerprint),
+          questionIds: [...rawItems.map((i) => i.question.id), ...rawWritten.map((q) => q.id)],
+          optionOrders: rawItems.map((i) => i.optionOrder),
+        })
         const body = {
           spec,
-          code: encodePaperCode(spec),
+          code,
           withExplain,
           items,
           writtenItems,
+          historySaved: history.saved,
+          historyReason: history.reason ?? null,
         }
         if (!withExplain) {
           const leaks = assertNoAnswerLeak(body)
@@ -225,6 +244,7 @@ export async function POST(request: Request) {
           throw fail('print_credits_unavailable', 503)
         }
         if (!consumed.ok) throw fail('print_not_entitled', 402)
+        await activateHistory(userId, chargeKeyFor(userId, specFingerprint))
         return {
           source: consumed.source,
           creditsRemaining: consumed.creditsRemaining,

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { loadMcBank, loadWrittenBank } from '@/lib/practice/bankCache'
-import { buildPaper, buildWrittenSection, decodePaperCode } from '@/lib/paper/paper'
+import { buildPaper, buildWrittenSection, decodePaperCode, encodePaperCode } from '@/lib/paper/paper'
+import { getHistorySnapshot } from '@/lib/paper/printHistory'
 import { projectPaperMc, projectPaperWritten } from '@/lib/practice/publicQuestion'
 import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
 import { resolveTopicAlias } from '@/lib/practice/subjectMap'
@@ -42,11 +43,11 @@ export async function POST(request: Request) {
   }
   const code = read.value?.code
   if (typeof code !== 'string' || code.length < 4 || code.length > 120) {
-    return NextResponse.json({ error: 'invalid_code' }, { status: 400 })
+    return NextResponse.json({ error: 'paper_not_found' }, { status: 404 })
   }
   const spec = decodePaperCode(code)
   if (!spec) {
-    return NextResponse.json({ error: 'invalid_code' }, { status: 400 })
+    return NextResponse.json({ error: 'paper_not_found' }, { status: 404 })
   }
   const resolvedTopic = resolveTopicAlias(spec.subject, spec.topic || null) ?? ''
   // Ownership fingerprints mirror the build charge fingerprint; accept the
@@ -78,7 +79,20 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'paper_key_unavailable' }, { status: 503 })
   }
   if (!owned) {
-    return NextResponse.json({ error: 'paper_not_owned' }, { status: 403 })
+    // 他人卷號同不存在同一錯誤，唔洩漏存在與否。
+    return NextResponse.json({ error: 'paper_not_found' }, { status: 404 })
+  }
+  // 真歷史快照優先：題庫改版後仍係同一份。冇快照（舊卷）先 seed 重建。
+  try {
+    const found = await getHistorySnapshot(user.id, encodePaperCode(spec))
+    if (found) {
+      return NextResponse.json(
+        { spec: found.spec, items: found.snapshot.itemsKey, writtenItems: found.snapshot.writtenItemsKey },
+        { headers: { 'cache-control': 'no-store' } },
+      )
+    }
+  } catch (error) {
+    safeLog('error', 'paper key snapshot read failed', error)
   }
 
   const pool = resolvedTopic

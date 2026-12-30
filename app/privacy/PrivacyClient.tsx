@@ -292,6 +292,11 @@ export default function PrivacyClient({ storesEmail = false }: { storesEmail?: b
         </p>
         <p>
           {en
+            ? 'Printable-paper history: after you agree to the current policy, each paper you generate is saved to your account with its paper code, specification, a snapshot of its questions and answer booklet, and the generation time, so you can reopen and reprint the same paper after closing the page, even if the question bank later changes. Only you can read your history. You can delete a paper from your history, and deleting your account deletes the history. If you have not agreed to the current policy, no history is saved and generation still works. This paragraph was added on 30 December 2026.'
+            : '列印卷歷史：你同意現行政策之後，每份生成嘅列印卷會存入你帳戶，包括卷號、規格、題目同答案卷快照、生成時間，等你關咗頁都開得返、重印得返同一份，題庫之後改版都唔變。歷史只限你自己睇。你可以喺歷史刪走一份卷，刪帳戶會一併刪走歷史。未同意現行政策就唔存歷史，生成照常。本段於 2026 年 12 月 30 日加入。'}
+        </p>
+        <p>
+          {en
             ? 'Payment and ledger records are kept while your account is in use and afterwards only as long as needed for accounting, refund and dispute handling. Ask us by email to delete your data; records we must keep for accounting or a live dispute are explained in the reply. Stripe keeps its own payment records under its own privacy policy.'
             : '付款同帳本紀錄喺你帳戶使用期間保留，之後只保留會計、退款同爭議處理所需嘅時間。你可以電郵要求刪除資料；如有紀錄因會計或未完爭議要暫時保留，我哋會喺回覆講明。Stripe 會按佢自己嘅私隱政策保存付款紀錄。'}
         </p>

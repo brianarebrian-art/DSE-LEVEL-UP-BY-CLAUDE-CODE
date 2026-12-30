@@ -46,6 +46,7 @@ export interface PaperItem {
   options: string[] // 已按 seed 洗牌（顯示次序）
   optionsEn: string[]
   answerIndex: number // 正確答案喺【洗牌後】嘅位置
+  optionOrder: number[] // 顯示次序對應原選項 index，歷史快照用
 }
 
 const SEP = '~'
@@ -226,6 +227,7 @@ export function buildPaper(spec: PaperSpec, pool: Question[]): PaperItem[] {
       options: order.map((i) => q.options[i]),
       optionsEn: order.map((i) => q.optionsEn?.[i] ?? q.options[i]),
       answerIndex: order.indexOf(q.correctIndex),
+      optionOrder: order,
     }
   })
 }

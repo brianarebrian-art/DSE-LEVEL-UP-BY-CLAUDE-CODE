@@ -72,7 +72,10 @@ type PaperView = {
   withExplain: boolean
   items: PublicPaperMc[]
   writtenItems: PaperWritten[]
+  historySaved?: boolean
+  historyReason?: string | null
 }
+type HistoryEntry = { code: string; spec: PaperSpec; createdAt: string }
 
 // 列印練習卷 —— 揀範圍 → 生成模擬考試卷 → window.print()。
 // 卷面格式（封面、考生須知、分部連分數、答題空間、草稿紙、頁碼）
@@ -146,6 +149,9 @@ export default function PaperWarriorClient() {
   const [referralMsg, setReferralMsg] = useState<{ text: string; tone: MsgTone } | null>(null)
   const [redeeming, setRedeeming] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [history, setHistory] = useState<HistoryEntry[]>([])
+  const [paperSaved, setPaperSaved] = useState(false)
+  const [codeCopied, setCodeCopied] = useState(false)
   const requestSeq = useRef(0)
 
   const subjectCounts = liveCounts?.subjects[subject]
@@ -184,6 +190,41 @@ export default function PaperWarriorClient() {
       /* 收費狀態攞唔到就唔顯示，唔擋出卷 */
     }
   }, [])
+
+  const loadHistory = useCallback(async () => {
+    try {
+      const res = await fetch('/api/paper/history')
+      if (res.ok) setHistory(((await res.json()) as { entries: HistoryEntry[] }).entries ?? [])
+    } catch { /* 歷史攞唔到唔擋出卷 */ }
+  }, [])
+  useEffect(() => { void loadHistory() }, [loadHistory])
+
+  // 關頁警告：已生成、未列印／存 PDF、未複製卷號先出，唔騷擾。
+  useEffect(() => {
+    if (!paper || paperSaved || codeCopied) return
+    const warn = (e: BeforeUnloadEvent) => { e.preventDefault() }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [paper, paperSaved, codeCopied])
+
+  const openHistory = useCallback(async (code: string) => {
+    const res = await fetch('/api/paper/history', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ code, withExplain }),
+    })
+    if (!res.ok) return
+    const body = (await res.json()) as PaperView
+    setPaperSaved(true); setCodeCopied(false); setRevealCode(false)
+    setPaper(body)
+  }, [withExplain])
+
+  const removeHistory = useCallback(async (code: string) => {
+    const res = await fetch('/api/paper/history', {
+      method: 'DELETE', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ code }),
+    })
+    if (res.ok) void loadHistory()
+  }, [loadHistory])
 
   // 推薦獎勵碼：自己專屬碼、分享連結、新帳戶 48 小時內兌換雙向各 +5。
   const loadReferral = useCallback(async () => {
@@ -302,6 +343,9 @@ export default function PaperWarriorClient() {
       // 成功先清 pending seed：下一次撳生成係新一份新卷。
       pendingSeed.current = null
       setRevealCode(false)
+      setPaperSaved(false)
+      setCodeCopied(false)
+      void loadHistory()
       const hasPaper = Boolean(body.items?.length || body.writtenItems?.length)
       setPaper(hasPaper ? body : null)
       if (!hasPaper) setBuildError(true)
@@ -315,7 +359,7 @@ export default function PaperWarriorClient() {
     } finally {
       setBusy(false)
     }
-  }, [subject, topic, size, written, subjectHasWritten, busy, withExplain, diff, loadPaywall])
+  }, [subject, topic, size, written, subjectHasWritten, busy, withExplain, diff, loadPaywall, loadHistory])
 
   // 入口連結帶科目／課題（結果頁、科目頁、筆記頁）：入嚟就揀好，唔使重揀。
   useEffect(() => {
@@ -426,6 +470,7 @@ export default function PaperWarriorClient() {
       window.removeEventListener('afterprint', clear)
     }
     window.addEventListener('afterprint', clear)
+    setPaperSaved(true)
     requestAnimationFrame(() => window.print())
   }, [])
 
@@ -488,6 +533,24 @@ export default function PaperWarriorClient() {
             )}
           </p>
         </header>
+
+        {history.length > 0 && (
+          <section aria-label={tr('我的列印卷', 'My printable papers')} className="mb-6 rounded-2xl border border-line bg-surface-raised p-5">
+            <h2 className="text-base font-medium text-ink">{tr('我的列印卷', 'My printable papers')}</h2>
+            <p className="mt-1 text-sm text-ink-muted">{tr('關咗頁都喺度。撳開同一份，重印唔扣額。', 'Still here after you close the page. Reopen the same paper; reprinting costs nothing.')}</p>
+            <ul className="mt-3 space-y-2">
+              {history.map((h) => (
+                <li key={h.code + h.createdAt} className="flex flex-wrap items-center gap-2 rounded-xl bg-surface-sunken px-3 py-2 text-sm">
+                  <span className="font-medium text-ink">{activeSubjects.find((x) => x.id === h.spec.subject)?.[en ? 'nameEn' : 'name'] ?? h.spec.subject}</span>
+                  <span className="text-ink-muted">{h.spec.size} {tr('題', 'questions')} · {new Date(h.createdAt).toLocaleDateString(en ? 'en-HK' : 'zh-HK')}</span>
+                  <span className="tracking-wider text-ink-muted">{h.code}</span>
+                  <button type="button" onClick={() => void openHistory(h.code)} className="btn-secondary ml-auto min-h-11 text-sm">{tr('開返呢份', 'Reopen')}</button>
+                  <button type="button" onClick={() => void removeHistory(h.code)} className="btn-secondary min-h-11 text-sm">{tr('刪除', 'Delete')}</button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* ── 列印卷收費（基本功能免費冇廣告；收費項目係列印卷同 未公開開賣付費筆記）────────── */}
         <section aria-label={tr('列印練習卷收費', 'Printable paper pricing')} className="mb-6 rounded-2xl border border-line bg-surface-raised p-5">
@@ -970,6 +1033,25 @@ export default function PaperWarriorClient() {
                   `${paper.items.length} Section A questions${paper.writtenItems.length ? ` and ${paper.writtenItems.length} Section B questions` : ''} ready — ${totalMarks} marks, suggested time ${suggestedMinutes} minutes.`,
                 )}
               </p>
+              <div className="mt-3 rounded-xl bg-surface-raised p-3">
+                <p className="text-base font-medium text-ink">{tr('先存好呢份卷', 'Save this paper first')}</p>
+                <p className="mt-1 text-sm text-ink-soft">
+                  {paper.historySaved
+                    ? tr('已存入「我的列印卷」，關咗頁都開得返、重印唔扣額。亦可以而家另存 PDF。', 'Saved to My printable papers. Reopen it after closing the page; reprinting costs nothing. You can also save a PDF now.')
+                    : paper.historyReason === 'consent'
+                      ? tr('未同意現行私隱政策，所以未存入歷史。請先另存 PDF 或抄低卷號，關頁後未必搵得返。', 'Not saved to history because the current privacy policy is not agreed yet. Save a PDF or copy the paper code first; after closing, it may not be recoverable.')
+                      : tr('歷史未存成功。請先另存 PDF 或抄低卷號，關頁後未必搵得返。', 'History could not be saved. Save a PDF or copy the paper code first; after closing, it may not be recoverable.')}
+                </p>
+                <p className="mt-2 text-lg font-medium tracking-wider text-ink">{paper.code}</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button type="button" className="btn-secondary min-h-11 text-sm" onClick={() => { void navigator.clipboard?.writeText(paper.code).then(() => setCodeCopied(true)).catch(() => {}) }}>
+                    {codeCopied ? tr('卷號已複製', 'Code copied') : tr('複製卷號', 'Copy paper code')}
+                  </button>
+                  <button type="button" className="btn-secondary min-h-11 text-sm" onClick={() => printPaper(paper.withExplain ? 'all' : 'paper')}>
+                    {tr('列印或另存 PDF', 'Print or save as PDF')}
+                  </button>
+                </div>
+              </div>
               {paper.withExplain ? (
                 <p className="mt-1">
                   {tr('做完紙筆之後，去 ', 'When you have finished on paper, go to ')}

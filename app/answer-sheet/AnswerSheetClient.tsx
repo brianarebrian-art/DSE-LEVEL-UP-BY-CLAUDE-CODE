@@ -118,7 +118,7 @@ export default function AnswerSheetClient() {
         setErrorKind(
           errBody?.error === 'login_required'
             ? 'login'
-            : errBody?.error === 'paper_not_owned'
+            : errBody?.error === 'paper_not_found'
               ? 'not_owned'
               : 'other',
         )
