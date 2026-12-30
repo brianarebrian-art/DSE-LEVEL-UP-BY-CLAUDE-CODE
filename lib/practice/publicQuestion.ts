@@ -56,6 +56,7 @@ import { safeFrameworkLabel } from './safeLabel'
 import { sanitizeQuestionImage } from './questionImage'
 import { optionsHaveFixedLabels } from '@/lib/optionNotes'
 import type { QuestionImage } from '@/data/questions/types'
+import { toPublicBlueprint, type PublicBlueprint } from '@/lib/gap-repair/blueprint'
 
 export type PublicMc = {
   id: string
@@ -75,6 +76,8 @@ export type PublicMc = {
   contentEn?: string
   /** 題目附圖（已過白名單；alt 唔載答案）。 */
   image?: QuestionImage
+  /** Student-safe form labels only. Audit findings never travel here. */
+  blueprint?: PublicBlueprint
   /** Already shuffled. Index 0 is not the stored correct option. */
   options: string[]
   optionsEn?: string[]
@@ -100,6 +103,8 @@ export type PublicWritten = {
   contentEn?: string
   /** 題目附圖（已過白名單；alt 唔載答案）。 */
   image?: QuestionImage
+  /** Student-safe form labels only. Audit findings never travel here. */
+  blueprint?: PublicBlueprint
   suggestedMinutes?: number
   /** 子格式（例如 'table'）。唔識嘅值前端 fallback 純文字自評。 */
   format?: string
@@ -243,6 +248,7 @@ export function toPublicMc(q: MCQuestion, random: () => number = Math.random): P
     content: q.content,
     contentEn: q.contentEn,
     image: sanitizeQuestionImage(q.image),
+    blueprint: toPublicBlueprint(q) ?? undefined,
     options: order.map((i) => q.options[i]),
     optionsEn,
     optionIds: order,
@@ -277,6 +283,7 @@ export function toPublicMcSeeded(q: MCQuestion, studentSeed: string): PublicMc {
     content: q.content,
     contentEn: q.contentEn,
     image: sanitizeQuestionImage(q.image),
+    blueprint: toPublicBlueprint(q) ?? undefined,
     options: order.map((i) => q.options[i]),
     optionsEn,
     optionIds: order,
@@ -303,6 +310,7 @@ export function withheldWritten(q: PublicWritten): WrittenQuestion {
     content: q.content,
     contentEn: q.contentEn,
     image: sanitizeQuestionImage(q.image),
+    blueprint: q.blueprint,
     referenceAnswer: '',
     format: q.format,
     table: q.table,
@@ -380,6 +388,7 @@ export function toPublicWritten(q: WrittenQuestion): PublicWritten {
     content: q.content,
     contentEn: q.contentEn,
     image: sanitizeQuestionImage(q.image),
+    blueprint: toPublicBlueprint(q) ?? undefined,
     suggestedMinutes: q.type === 'long' ? q.suggestedMinutes : undefined,
     format: q.format,
     table: q.table ? toPublicTable(q.table) : undefined,

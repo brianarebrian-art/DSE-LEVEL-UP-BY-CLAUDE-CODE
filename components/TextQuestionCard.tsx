@@ -27,6 +27,9 @@ import WrittenFormatInput, {
 } from '@/components/WrittenFormatInput'
 import type { WrittenKeyResult } from '@/lib/practice/publicQuestion'
 import WrittenMarkingChecklist from '@/components/WrittenMarkingChecklist'
+import WrittenFormSupport from '@/components/gap-repair/WrittenFormSupport'
+import { readBlueprint } from '@/lib/gap-repair/blueprint'
+import { taskFormLabel } from '@/lib/gap-repair/taxonomy'
 
 // 文字題 — a short free-text answer. HONESTY RULE: we never claim to auto-grade. After
 // the student submits, we reveal the reference answer and they self-mark. The result is
@@ -147,7 +150,12 @@ export default function TextQuestionCard({
           {en ? 'Text answer' : '文字題'}
         </span>
  <span className="text-xs text-ink-muted">{tr(q.frameworkZh, q.frameworkEn)}</span>
+        {readBlueprint(q) ? (
+          <span className="text-xs text-ink-muted">{taskFormLabel(readBlueprint(q)!.task_form, en)}</span>
+        ) : null}
  </div>
+
+      <WrittenFormSupport question={q} submitted={submitted} />
 
  <div className="text-sm sm:text-base text-ink leading-relaxed mb-4 whitespace-pre-line">
  <MathText>{practiceText(q.subject, q.content, q.contentEn, locale)}</MathText>

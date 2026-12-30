@@ -25,6 +25,7 @@ const ROOT = process.cwd()
 /** 明示豁免：唔應該有站內連結嘅路由，逐條寫低理由。 */
 const ALLOW_UNLINKED = {
   '/admin': '題目審批後台，只俾管理員直接輸入網址入',
+  '/preview/gap-repair': '本機預覽原創示範題型與模組外殼，只供擁有者覆核，不向學生導航',
   '/sign-in-error': '登入失敗時由 OAuth／callback 重新導向入嚟，唔應該有站內連結',
   '/relax/group': '官方帳戶同專業熱線深連結落腳頁。站外未受控 IG 群組連結已於 2026-12-16 移除，刻意冇站內連結，唔加返',
 }

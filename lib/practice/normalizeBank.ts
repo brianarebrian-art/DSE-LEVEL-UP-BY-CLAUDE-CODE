@@ -41,6 +41,7 @@ TrueFalseSpec,
 import { TOPIC_LABELS } from '@/app/subjects/topicCatalog'
 import { safeFrameworkLabel } from './safeLabel'
 import { sanitizeQuestionImage } from './questionImage'
+import { readBlueprint } from '@/lib/gap-repair/blueprint'
 
 export interface RawBankRow {
 id: string
@@ -345,6 +346,7 @@ content,
 contentEn: str(d.contentEn),
 image: sanitizeQuestionImage(d.image),
 marks: num(d.marks)?? 1,
+blueprint: readBlueprint({ blueprint: d.blueprint }) ?? undefined,
 }
 
 let question: AnyQuestion

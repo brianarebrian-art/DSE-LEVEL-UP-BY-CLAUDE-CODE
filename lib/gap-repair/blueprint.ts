@@ -48,6 +48,7 @@ export interface PublicBlueprint {
   suggested_time_seconds: number | null
   paper?: string
   section?: string
+  compulsory_optional?: CompulsoryOptional
 }
 
 export type BlueprintState = 'complete' | 'missing' | 'incomplete'
@@ -111,6 +112,7 @@ export function toPublicBlueprint(question: { blueprint?: unknown } | null | und
       typeof blueprint.suggested_time_seconds === 'number' ? blueprint.suggested_time_seconds : null,
     paper: blueprint.paper,
     section: blueprint.section,
+    compulsory_optional: blueprint.compulsory_optional,
   }
 }
 

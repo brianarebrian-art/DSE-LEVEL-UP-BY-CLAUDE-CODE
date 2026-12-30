@@ -12,6 +12,7 @@ import { OPEN_A11Y_EVENT } from '@/components/A11yButton'
 import { ANSWER_SOUND_KEY, isAnswerSoundOn, playCorrectChime } from '@/lib/answerChime'
 import { markSyncExtraChanged } from '@/lib/syncMark'
 import { QUIET_KEY } from '@/lib/quietMode'
+import ExtraTimeControl from '@/components/gap-repair/ExtraTimeControl'
 import {
   applyContrastMore,
   applyFontSize,
@@ -575,7 +576,7 @@ export default function A11yPanel() {
  <span>
  <span className="block text-sm">{en ? 'Hide practice timer' : '隱藏練習計時器'}</span>
  <span className="block text-xs text-ink-muted">{en ? 'Less time pressure' : '減低時間壓力'}</span>
- </span>
+            </span>
  </span>
  <span
               className={`text-xs font-bold px-2 py-1 rounded-full shrink-0 ${
@@ -585,6 +586,10 @@ export default function A11yPanel() {
               {hideTimer ? (en ? 'ON' : '開') : en ? 'OFF' : '關'}
             </span>
  </button>
+
+          <div className="mt-2.5">
+            <ExtraTimeControl />
+          </div>
 
           {/* 答對輕柔提示音（第 1 週 · 引擎一）—— 預設關閉，答錯永遠無聲 */}
           <button

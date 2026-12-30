@@ -74,7 +74,7 @@ test('bilingual pair mismatch in marks is rejected', () => {
 })
 
 test('old questions without blueprint stay usable and show a missing label', () => {
-  const oldQuestion = { id: 'legacy-1', type: 'mc', content: 'Fixture stem only.' }
+  const oldQuestion = { id: 'legacy-1', type: 'mc', content: 'Fixture stem only.', blueprint: undefined }
   assert.equal(readBlueprint(oldQuestion), null)
   assert.equal(blueprintState(oldQuestion), 'missing')
   assert.equal(blueprintStatusLabel('missing', false), '尚未標示題目藍圖')
