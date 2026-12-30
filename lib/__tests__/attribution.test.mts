@@ -89,7 +89,7 @@ test('answeredBucket 分桶', () => {
 
 test('print_entry_click：只記入口類別同科目，個人資料剔走', () => {
   const shared = { authState: 'guest' as const, sourceCategory: 'none' as const }
-  for (const placement of ['result', 'home_hero', 'subjects_header']) {
+  for (const placement of ['result', 'home_print', 'subjects_header']) {
     const out = A.sanitizeAggregateEvent(
       'print_entry_click',
       { placement, subject: 'math', email: 'a@b.com', topic: 'arith_geo_sequences' },

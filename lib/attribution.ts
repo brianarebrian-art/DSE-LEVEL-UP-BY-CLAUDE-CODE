@@ -73,6 +73,7 @@ const PLACEMENTS = new Set([
   'result_signup_prompt',
   'result',
   'subjects_header',
+  'home_print',
 ])
 
 const FORMATS = new Set(['mc', 'written', 'mixed'])

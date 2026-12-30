@@ -196,7 +196,7 @@ export default function HomePage() {
                 {en
                   ? `Visitors: one free set of ${SESSION_SIZE} every day. Sign in for unlimited practice. `
                   : `訪客每日免費試 1 節 ${SESSION_SIZE} 題；登入後無限練習。`}
-                <Link href={withAttribution('/paper-warrior', search)} prefetch={false} onClick={() => trackAggregateEvent('print_entry_click', { placement: 'home_hero' })} className="font-semibold text-accent underline underline-offset-2">
+                <Link href={withAttribution('/paper-warrior', search)} prefetch={false} onClick={() => trackAggregateEvent('print_entry_click', { placement: 'home_print' })} className="font-semibold text-accent underline underline-offset-2">
                   {en ? 'Prefer pen and paper? Sign in for 1 free trial printable paper.' : '想用紙筆做？登入後有 1 份列印練習卷免費試。'}
                 </Link>
               </p>
