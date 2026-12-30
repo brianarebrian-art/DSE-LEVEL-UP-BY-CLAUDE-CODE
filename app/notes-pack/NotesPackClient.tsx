@@ -300,32 +300,51 @@ export default function NotesPackClient({
           <h2 className="text-base font-bold text-ink">
             {en ? "Choose a pack" : "揀套裝"}
           </h2>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {(
-              [
-                { code: "single" as const, zh: "1 個課題 HK$39", en: "1 topic HK$39", noteZh: "任選 1 個課題", noteEn: "Any 1 topic" },
-                { code: "three" as const, zh: "3 個課題 HK$99", en: "3 topics HK$99", noteZh: "可跨科揀，平均 HK$33／課題", noteEn: "May mix subjects, HK$33 each on average" },
-              ]
-            ).map((option) => (
-              <button
-                key={option.code}
-                type="button"
-                aria-pressed={pack === option.code}
-                onClick={() => changePack(option.code)}
-                className={`min-h-11 rounded-2xl border p-4 text-left ${
-                  pack === option.code
-                    ? "border-accent bg-surface-raised"
-                    : "border-line bg-surface-raised"
-                }`}
-              >
-                <span className="block text-base font-bold text-ink">
-                  {en ? option.en : option.zh}
-                </span>
-                <span className="mt-1 block text-sm text-ink-muted">
-                  {en ? option.noteEn : option.noteZh}
-                </span>
-              </button>
-            ))}
+          {/* B 檔案夾式（預覽）：課題檔案夾標籤加檔案身，逐課整理，唔扮老師審定。 */}
+          <div className="mt-3">
+            <div aria-hidden className="ml-2 inline-block rounded-t-xl bg-accent-strong px-4 py-1.5 text-sm font-bold text-on-accent">
+              {en ? "Topic file" : "課題檔案"}
+            </div>
+            <div className="rounded-2xl rounded-tl-none border border-line bg-surface p-4">
+              <p className="text-base font-bold text-ink">
+                {en ? "One PDF per topic, read topic by topic." : "一課題一份 PDF，逐課慢慢睇。"}
+              </p>
+              <p className="mt-2 inline-block rounded-full bg-surface-sunken px-3 py-1 text-xs font-semibold text-ink">
+                {en ? "Not on public sale yet — tester stage" : "未公開開賣，tester 階段"}
+              </p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {(
+                  [
+                    { code: "single" as const, zh: "HK$39／課題", en: "HK$39 / topic", noteZh: "任選 1 個課題，中英版按科目提供", noteEn: "Any 1 topic; editions by subject" },
+                    { code: "three" as const, zh: "HK$99／三課題", en: "HK$99 / 3 topics", noteZh: "可跨科揀，平均 HK$33／課題", noteEn: "May mix subjects, HK$33 each on average" },
+                  ]
+                ).map((option) => (
+                  <button
+                    key={option.code}
+                    type="button"
+                    aria-pressed={pack === option.code}
+                    onClick={() => changePack(option.code)}
+                    className={`min-h-11 rounded-2xl border-2 p-4 text-left ${
+                      pack === option.code
+                        ? "border-accent bg-surface-raised"
+                        : "border-line bg-surface-raised"
+                    }`}
+                  >
+                    <span className="block text-xl font-bold text-ink">
+                      {en ? option.en : option.zh}
+                    </span>
+                    <span className="mt-1 block text-sm text-ink-muted">
+                      {en ? option.noteEn : option.noteZh}
+                    </span>
+                    {pack === option.code ? (
+                      <span className="mt-2 block text-xs font-semibold text-accent">
+                        {en ? "Selected" : "已揀"}
+                      </span>
+                    ) : null}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
           <p className="mt-2 text-sm text-ink-muted">
             {en

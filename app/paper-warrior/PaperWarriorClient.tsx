@@ -533,43 +533,59 @@ export default function PaperWarriorClient() {
           </p>
           <GuardianConsent en={en} checked={guardianConsent} onChange={setGuardianConsent} id="paper-guardian-consent" />
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
-            <div className="flex flex-col rounded-xl border border-line p-4">
-              <p className="text-sm font-medium text-ink">{tr('免費試', 'Free trial')}</p>
-              <p className="mt-3 text-2xl font-medium text-ink">HK$0</p>
-              <p className="mb-4 mt-1 text-sm text-ink-muted">{tr('每個帳戶免費試 1 份，生成成功先扣試用。', '1 free trial paper per account; only used when generation succeeds.')}</p>
-              <a href="#paper-generate" className="btn-secondary mt-auto w-full text-sm">{tr('用免費試生成', 'Generate with free trial')}</a>
+            {/* A 撕票式（預覽）：虛線撕票邊加票尾，價錢左對齊，唔加倒數假優惠。 */}
+            <div className="relative flex overflow-hidden rounded-xl border border-line bg-surface">
+              <div className="flex flex-1 flex-col p-4">
+                <p className="text-sm font-medium text-ink">{tr('免費試', 'Free trial')}</p>
+                <p className="mt-3 text-2xl font-medium text-ink">HK$0</p>
+                <p className="mb-4 mt-1 text-sm text-ink-muted">{tr('每個帳戶免費試 1 份，生成成功先扣試用。', '1 free trial paper per account; only used when generation succeeds.')}</p>
+                <a href="#paper-generate" className="btn-secondary mt-auto w-full text-sm">{tr('用免費試生成', 'Generate with free trial')}</a>
+              </div>
+              <div aria-hidden className="flex w-10 shrink-0 items-end justify-center border-l border-dashed border-line-strong py-4">
+                <span className="text-[10px] tracking-widest text-ink-muted [writing-mode:vertical-rl]">DSE Level Up</span>
+              </div>
             </div>
-            <div className="flex flex-col rounded-xl border border-line p-4">
-              <p className="text-sm font-medium text-ink">{tr('單份', 'Single paper')}</p>
-              <p className="mt-3 text-2xl font-medium text-ink">HK$12</p>
-              <p className="mb-4 mt-1 text-sm text-ink-muted">{tr('1 份列印卷額度', '1 printable paper credit')}</p>
-              <button
-                type="button"
-                onClick={() => void buy('single')}
-                aria-describedby="paper-buy-trust"
-                disabled={buying !== null || !guardianConsent || (paywall !== null && !paywall.configured)}
-                className="btn-secondary mt-auto w-full text-sm"
-              >
-                {buying === 'single' ? tr('前往付款…', 'Going to checkout…') : tr('買單份 HK$12', 'Buy single — HK$12')}
-              </button>
+            <div className="relative flex overflow-hidden rounded-xl border border-line bg-surface">
+              <div className="flex flex-1 flex-col p-4">
+                <p className="text-sm font-medium text-ink">{tr('單份', 'Single paper')}</p>
+                <p className="mt-3 text-2xl font-medium text-ink">HK$12</p>
+                <p className="mb-4 mt-1 text-sm text-ink-muted">{tr('1 份列印卷額度', '1 printable paper credit')}</p>
+                <button
+                  type="button"
+                  onClick={() => void buy('single')}
+                  aria-describedby="paper-buy-trust"
+                  disabled={buying !== null || !guardianConsent || (paywall !== null && !paywall.configured)}
+                  className="btn-secondary mt-auto w-full text-sm"
+                >
+                  {buying === 'single' ? tr('前往付款…', 'Going to checkout…') : tr('買單份 HK$12', 'Buy single — HK$12')}
+                </button>
+              </div>
+              <div aria-hidden className="flex w-10 shrink-0 items-end justify-center border-l border-dashed border-line-strong py-4">
+                <span className="text-[10px] tracking-widest text-ink-muted [writing-mode:vertical-rl]">DSE Level Up</span>
+              </div>
             </div>
-            <div className="flex flex-col rounded-xl border-2 border-accent p-4 ring-1 ring-accent/30">
-              <p className="text-sm font-medium text-ink">
-                {tr('套裝（較抵）', 'Pack (better value)')}
-              </p>
-              <p className="mt-3 text-2xl font-medium text-ink">HK$79</p>
-              <p className="mb-4 mt-1 text-sm text-ink-muted">
-                {tr('10 份列印卷額度，每份 HK$7.9，較單份抵。', '10 printable paper credits — HK$7.9 each, cheaper than single.')}
-              </p>
-              <button
-                type="button"
-                onClick={() => void buy('pack')}
-                aria-describedby="paper-buy-trust"
-                disabled={buying !== null || !guardianConsent || (paywall !== null && !paywall.configured)}
-                className="btn-primary mt-auto w-full text-sm"
-              >
-                {buying === 'pack' ? tr('前往付款…', 'Going to checkout…') : tr('買套裝 HK$79', 'Buy pack — HK$79')}
-              </button>
+            <div className="relative flex overflow-hidden rounded-xl border-2 border-accent bg-accent-strong text-on-accent ring-1 ring-accent/30">
+              <div className="flex flex-1 flex-col p-4">
+                <p className="text-sm font-medium">
+                  {tr('套裝（較抵）', 'Pack (better value)')}
+                </p>
+                <p className="mt-3 text-2xl font-medium">HK$79</p>
+                <p className="mb-4 mt-1 text-sm opacity-90">
+                  {tr('10 份列印卷額度，每份 HK$7.9，較單份抵。', '10 printable paper credits — HK$7.9 each, cheaper than single.')}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => void buy('pack')}
+                  aria-describedby="paper-buy-trust"
+                  disabled={buying !== null || !guardianConsent || (paywall !== null && !paywall.configured)}
+                  className="btn-secondary mt-auto w-full text-sm"
+                >
+                  {buying === 'pack' ? tr('前往付款…', 'Going to checkout…') : tr('買套裝 HK$79', 'Buy pack — HK$79')}
+                </button>
+              </div>
+              <div aria-hidden className="flex w-10 shrink-0 items-end justify-center border-l border-dashed border-on-accent/50 py-4">
+                <span className="text-[10px] tracking-widest opacity-80 [writing-mode:vertical-rl]">DSE Level Up</span>
+              </div>
             </div>
           </div>
           {/* P1 購買信任位：總價已放付款掣；免費試、額度、退款、下一步貼近購買位。 */}
