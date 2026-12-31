@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import HotlineCard from '@/components/HotlineCard'
 import CoverageCard from '@/components/forms/CoverageCard'
+import ElectiveMatrix from '@/components/forms/ElectiveMatrix'
 import NonWrittenShell from '@/components/forms/NonWrittenShell'
 import TaskFormPractice from '@/components/forms/TaskFormPractice'
 import TaskFormPrint from '@/components/forms/TaskFormPrint'
@@ -79,6 +80,10 @@ export default function LocalFormsClient({
           <CoverageCard key={card.subject} card={card} en={en} />
         ))}
       </section>
+
+      <div className="mt-8">
+        <ElectiveMatrix en={en} />
+      </div>
 
       <section className="mt-8" aria-labelledby="shell-status-heading">
         <h2 id="shell-status-heading" className="text-base font-semibold">
