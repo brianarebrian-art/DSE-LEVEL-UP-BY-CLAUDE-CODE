@@ -1,0 +1,40 @@
+{
+  "fixture": true,
+  "records": [
+    {
+      "question_id": "FIX-GEO-001",
+      "locator": null,
+      "stem_zh": "FIXTURE 舊題：指出一種海岸侵蝕過程。",
+      "stem_en": "FIXTURE old item: name one coastal erosion process.",
+      "answer": "FIXTURE old answer"
+    },
+    {
+      "question_id": "FIX-GEO-002",
+      "locator": null,
+      "stem_zh": "FIXTURE 舊題：列出海岸管理措施。",
+      "stem_en": "FIXTURE old item: list coastal management measures.",
+      "answer": "FIXTURE old answer"
+    },
+    {
+      "question_id": "FIX-GEO-003",
+      "locator": null,
+      "stem_zh": "FIXTURE 舊題：已刪單元練習。",
+      "stem_en": "FIXTURE old item: removed-unit drill.",
+      "answer": "FIXTURE old answer"
+    },
+    {
+      "question_id": "FIX-GEO-004",
+      "locator": null,
+      "stem_zh": "FIXTURE 舊題：重複操練。",
+      "stem_en": "FIXTURE old item: duplicate drill.",
+      "answer": "FIXTURE old answer"
+    },
+    {
+      "question_id": "FIX-CHI-001",
+      "locator": null,
+      "stem_zh": "FIXTURE 舊題：指出論證方法。",
+      "stem_en": null,
+      "answer": "FIXTURE 舊答案"
+    }
+  ]
+}
