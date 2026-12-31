@@ -9,10 +9,14 @@ import {
 
 test('2027 geography fieldwork has only the two verified units', () => {
   assert.deepEqual(geographyFieldworkIds(), [
-    'managing-coastal-environments',
+    'managing-coastal-environment',
     'building-a-sustainable-city',
   ])
-  assert.equal(geographyFieldworkIds().includes('transforming-industrial-location'), false)
+  assert.equal(geographyFieldworkIds().includes('changing-industrial-location'), false)
+  const geography = ELECTIVE_MATRIX_2027.find((row) => row.subject === 'geography')
+  assert.equal(geography?.choose, 1)
+  assert.equal(geography?.units[0]?.en, 'Managing Coastal Environment')
+  assert.match(geography?.noteEn ?? '', /Changing Industrial Location/)
 })
 
 test('2027 music has no elective project paper', () => {

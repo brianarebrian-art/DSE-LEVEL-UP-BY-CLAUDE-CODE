@@ -46,6 +46,7 @@ export const EXCLUDED: Record<string, string> = {
   // 唔係畀學生嘅
   '/admin': '管理後台，唔應該有學生導航',
   '/admin/quality': '管理品質後台，有權限守衛，不屬學生導航',
+  '/local-audit': '本地審核進度預覽，不屬學生瀏覽循環，亦唔加前／後頁導航',
   '/local-forms': '本地題型預覽，不屬學生瀏覽循環，亦唔加前／後頁導航',
 
   // 流程中途，有自己嘅去向

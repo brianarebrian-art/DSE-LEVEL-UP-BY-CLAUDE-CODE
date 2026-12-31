@@ -18,17 +18,17 @@ export interface ElectiveSubject2027 {
 }
 
 export const GEOGRAPHY_FIELDWORK_2027: ElectiveUnit2027[] = [
-  { id: 'managing-coastal-environments', zh: '管理海岸環境', en: 'Managing Coastal Environments' },
+  { id: 'managing-coastal-environment', zh: '管理海岸環境', en: 'Managing Coastal Environment' },
   { id: 'building-a-sustainable-city', zh: '建設可持續城市', en: 'Building a Sustainable City' },
 ]
 
 export const ELECTIVE_MATRIX_2027: ElectiveSubject2027[] = [
   {
     subject: 'geography',
-    choose: 2,
+    choose: 1,
     units: GEOGRAPHY_FIELDWORK_2027,
-    noteZh: '2027 地理卷一乙部實地考察只得兩個單元。Transforming Industrial Location 已刪。',
-    noteEn: 'In 2027, Geography Paper 1 Section B fieldwork has only two units. Transforming Industrial Location is removed.',
+    noteZh: '2027 地理卷一乙部實地考察兩個單元選一。Changing Industrial Location 已刪。',
+    noteEn: 'In 2027, Geography Paper 1 Section B fieldwork chooses one of two units. Changing Industrial Location is removed.',
   },
   {
     subject: 'music',

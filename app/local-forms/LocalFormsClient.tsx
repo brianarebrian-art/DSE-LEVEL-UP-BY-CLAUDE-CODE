@@ -79,7 +79,7 @@ export default function LocalFormsClient({
             {missingBlueprintFields(draft).join(', ')}
           </p>
         )}
-        {item && !blocked && (mode === 'practice' ? <TaskFormPractice item={item} en={en} /> : <TaskFormPrint item={item} en={en} />)}
+        {item && !blocked && (mode === 'practice' ? <TaskFormPractice key={item.id} item={item} en={en} /> : <TaskFormPrint key={item.id} item={item} en={en} />)}
       </div>
 
       <section className="mt-8 space-y-4" aria-labelledby="coverage-heading">
