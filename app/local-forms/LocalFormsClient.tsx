@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from 'react'
 import HotlineCard from '@/components/HotlineCard'
+import CoverageCard from '@/components/forms/CoverageCard'
 import TaskFormPractice from '@/components/forms/TaskFormPractice'
 import TaskFormPrint from '@/components/forms/TaskFormPrint'
+import { COVERAGE_FIXTURES } from '@/lib/forms/coverage'
 import { FORM_FIXTURES } from '@/lib/forms/fixtures'
 import { WRITTEN_PREVIEW_FORMS, type TaskForm } from '@/lib/forms/taxonomy'
 import { useLocale } from '@/lib/i18n'
@@ -67,6 +69,15 @@ export default function LocalFormsClient({
       <div className="mt-6">
         {item && (mode === 'practice' ? <TaskFormPractice item={item} en={en} /> : <TaskFormPrint item={item} en={en} />)}
       </div>
+
+      <section className="mt-8 space-y-4" aria-labelledby="coverage-heading">
+        <h2 id="coverage-heading" className="text-base font-semibold">
+          {en ? 'Coverage cards' : '覆蓋卡'}
+        </h2>
+        {COVERAGE_FIXTURES.map((card) => (
+          <CoverageCard key={card.subject} card={card} en={en} />
+        ))}
+      </section>
 
       <section className="mt-8" aria-labelledby="shell-status-heading">
         <h2 id="shell-status-heading" className="text-base font-semibold">
