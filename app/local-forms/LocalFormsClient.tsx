@@ -2,13 +2,15 @@
 
 import { useMemo, useState } from 'react'
 import HotlineCard from '@/components/HotlineCard'
+import BlueprintGate from '@/components/forms/BlueprintGate'
 import CoverageCard from '@/components/forms/CoverageCard'
 import ElectiveMatrix from '@/components/forms/ElectiveMatrix'
 import NonWrittenShell from '@/components/forms/NonWrittenShell'
 import TaskFormPractice from '@/components/forms/TaskFormPractice'
 import TaskFormPrint from '@/components/forms/TaskFormPrint'
+import { canRenderToStudentPreview, missingBlueprintFields, type BlueprintDraft } from '@/lib/forms/blueprint'
 import { COVERAGE_FIXTURES } from '@/lib/forms/coverage'
-import { FORM_FIXTURES } from '@/lib/forms/fixtures'
+import { FORM_FIXTURES, type FormFixture } from '@/lib/forms/fixtures'
 import { WRITTEN_PREVIEW_FORMS, type TaskForm } from '@/lib/forms/taxonomy'
 import { useLocale } from '@/lib/i18n'
 
@@ -22,6 +24,8 @@ export default function LocalFormsClient({
   const [form, setForm] = useState<TaskForm>('data-response')
   const [mode, setMode] = useState<'practice' | 'print'>('practice')
   const item = useMemo(() => FORM_FIXTURES.find((row) => row.taxonomy.taskForm === form), [form])
+  const draft = item ? fixtureBlueprint(item) : null
+  const blocked = draft ? !canRenderToStudentPreview(draft) : false
 
   return (
     <div
@@ -69,7 +73,13 @@ export default function LocalFormsClient({
       </div>
 
       <div className="mt-6">
-        {item && (mode === 'practice' ? <TaskFormPractice item={item} en={en} /> : <TaskFormPrint item={item} en={en} />)}
+        {item && blocked && draft && (
+          <p className="rounded-lg border border-line-strong p-3 text-sm">
+            {en ? 'Blocked from student preview. Missing fields: ' : '不能進入學生預覽。缺少欄位：'}
+            {missingBlueprintFields(draft).join(', ')}
+          </p>
+        )}
+        {item && !blocked && (mode === 'practice' ? <TaskFormPractice item={item} en={en} /> : <TaskFormPrint item={item} en={en} />)}
       </div>
 
       <section className="mt-8 space-y-4" aria-labelledby="coverage-heading">
@@ -103,8 +113,27 @@ export default function LocalFormsClient({
         </div>
       </section>
       <div className="mt-8">
+        <BlueprintGate en={en} />
+      </div>
+      <div className="mt-8">
         <HotlineCard />
       </div>
     </div>
   )
+}
+
+function fixtureBlueprint(item: FormFixture): BlueprintDraft {
+  return {
+    id: item.id,
+    component: item.taxonomy.component,
+    taskForm: item.taxonomy.taskForm,
+    materialType: item.taxonomy.materialType,
+    pathKind: item.taxonomy.pathKind,
+    marks: item.taxonomy.marks,
+    timeMinutes: item.taxonomy.timeMinutes,
+    year: item.taxonomy.year,
+    subject: item.subject,
+    stemZh: item.stemZh,
+    stemEn: item.stemEn,
+  }
 }
