@@ -16,7 +16,7 @@ export default function AuditDashboardClient({ model }: { model: DashboardModel 
 
   return (
     <div
-      className="mx-auto min-h-dvh w-full max-w-6xl px-4 py-6 text-ink"
+      className="mx-auto min-h-dvh w-full max-w-6xl overflow-x-hidden px-4 py-6 text-ink [overflow-wrap:anywhere]"
       style={{
         paddingTop: 'max(1.5rem, env(safe-area-inset-top))',
         paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))',
