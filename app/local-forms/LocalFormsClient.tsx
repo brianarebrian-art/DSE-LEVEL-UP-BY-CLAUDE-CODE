@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import HotlineCard from '@/components/HotlineCard'
 import CoverageCard from '@/components/forms/CoverageCard'
+import NonWrittenShell from '@/components/forms/NonWrittenShell'
 import TaskFormPractice from '@/components/forms/TaskFormPractice'
 import TaskFormPrint from '@/components/forms/TaskFormPrint'
 import { COVERAGE_FIXTURES } from '@/lib/forms/coverage'
@@ -89,6 +90,12 @@ export default function LocalFormsClient({
           <li>{en ? `SBA support: ${shells.sbaSupport ? 'open locally' : 'closed'}` : `校本評核支援：${shells.sbaSupport ? '本地已開' : '關閉'}`}</li>
           <li>{en ? `Practical: ${shells.practical ? 'open locally' : 'closed'}` : `實習：${shells.practical ? '本地已開' : '關閉'}`}</li>
         </ul>
+        <div className="mt-4 space-y-3">
+          {shells.listening && <NonWrittenShell kind="listening" en={en} />}
+          {shells.speaking && <NonWrittenShell kind="speaking" en={en} />}
+          {shells.sbaSupport && <NonWrittenShell kind="sba-support" en={en} />}
+          {shells.practical && <NonWrittenShell kind="practical" en={en} />}
+        </div>
       </section>
       <div className="mt-8">
         <HotlineCard />
