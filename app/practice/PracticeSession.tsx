@@ -111,6 +111,7 @@ function prepareQuestion(q: PublicMc): PreparedQuestion {
   // Allowlist. Catalog fields are copied one by one so a leaked key cannot ride along.
   const stored: Question = {
     id: q.id,
+    displayId: q.displayId,
     type: 'mc',
     subject: q.subject,
     topic: q.topic,
@@ -1146,7 +1147,7 @@ export default function PracticeSession({
  <div className={answerState ? 'practice-revealed-scroll' : undefined}>
 
         {/* 練習頂欄：返回｜科目｜題序；次要工具收入「更多」。判斷軌喺下面。 */}
-        <div className="focus-dim sticky top-16 z-30 practice-sticky-head -mt-2 border-b border-line bg-surface pt-3 pb-3 mb-3">
+        <div className="focus-dim sm:sticky sm:top-16 z-30 practice-sticky-head -mt-2 border-b border-line bg-surface pt-3 pb-3 mb-3">
  <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
  <Link
               href="/subjects"
