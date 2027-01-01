@@ -1,0 +1,615 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T03:49:03.278Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-input-2026-12-09.json",
+  "count": 20,
+  "eligibleCount": 5,
+  "rejectedCount": 1,
+  "errorCount": 14,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "數學",
+          "topic": "二次方程",
+          "difficulty": "medium",
+          "question": "一塊長方形展板的長比闊多 3 cm，面積是 40 cm²。這塊展板的闊是多少？",
+          "options": [
+            "8 cm",
+            "−8 cm",
+            "5 cm",
+            "−5 cm"
+          ],
+          "correctIndex": 2,
+          "explanation": "設展板的闊為 x cm，則長為 (x + 3) cm。由面積得 x(x + 3) = 40，即 x² + 3x − 40 = 0 = (x + 8)(x − 5)。方程的解是 x = −8 或 x = 5；闊度不能是負數，所以展板的闊是 5 cm。",
+          "difficultyDelta": "比直接解已列出的二次方程多一步：先從長闊關係和面積建立方程，再解方程並按闊度的實際限制排除負根。",
+          "originalityNote": "改用長方形展板的全新情境、條件與數字；題目措辭和選項結構並非照搬輸入題目。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由題目條件可得 x(x + 3) = 40，因式分解後的根為 5 和 −8。",
+          "闊度為正的長度，因此只有 5 cm 符合情境；四個選項互不相同，且只有一個正確答案。",
+          "新題考查以二次方程解決情境問題，推理使用建立方程、因式分解及排除不合情境的根。",
+          "新題未見明顯複製輸入題目的措辭；此判斷僅限於文字比較，不構成法律意見。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1060,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 516,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 1011,
+        "prompt_tokens_details": {},
+        "total_tokens": 2071,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "M1 數學",
+          "topic": "排列與組合",
+          "difficulty": "medium",
+          "question": "某校從 7 位不同學生中選出 3 位參加工作坊。若甲、乙兩人不能同時入選，可選的三人組合共有多少種？",
+          "options": [
+            "30 種",
+            "25 種",
+            "35 種",
+            "20 種"
+          ],
+          "correctIndex": 0,
+          "explanation": "不設限制時共有 \\(\\binom{7}{3}=35\\) 種。甲、乙同時入選的組合中，第三人可從其餘 5 人選出，共 \\(\\binom{5}{1}=5\\) 種。因此符合條件的組合數為 \\(35-5=30\\) 種。",
+          "difficultyDelta": "比直接計算一個組合數多一步：先計算所有三人組合，再扣除違反限制的組合，需辨識被排除情況的數目。",
+          "originalityNote": "採用校園工作坊情境及限制條件，與輸入題目的措辭、數字和直接計算結構不同。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目指定從 7 位不同學生中選 3 位，並明確指出甲、乙不能同時入選。",
+          "所有組合數為 \\(\\binom{7}{3}=35\\)；同時選入甲、乙的組合數為 \\(\\binom{5}{1}=5\\)，故符合條件的數目唯一為 30。",
+          "四個選項互異，正解索引 0 對應 30 種；選項均為相近長度的數值表達。",
+          "新題採用不同情境、數字及限制式計數結構；本判斷僅檢查是否明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1374,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 818,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 908,
+        "prompt_tokens_details": {},
+        "total_tokens": 2282,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m2",
+          "topic": "微分法（多項式求導及代入）",
+          "difficulty": "medium",
+          "question": "設 $f(x)=3x^{3}-4x^{2}+5$。求 $f'(2)$。",
+          "options": [
+            "$20$",
+            "$28$",
+            "$36$",
+            "$44$"
+          ],
+          "correctIndex": 0,
+          "explanation": "逐項使用冪法則，得 $f'(x)=9x^{2}-8x$。代入 $x=2$，$f'(2)=9(2^{2})-8(2)=36-16=20$。",
+          "difficultyDelta": "比原題多一步：先對含兩個非零次方項的多項式求導，再把指定數值代入導函數；所需概念仍限於冪法則及代入運算。",
+          "originalityNote": "改用新多項式及求導後代入的問法；沒有沿用原題的措辭或單項式結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入題目考查冪函數的微分；新題仍考查多項式求導，並增加導函數代入指定值的一步。",
+          "由冪法則得 $f'(x)=9x^{2}-8x$，所以 $f'(2)=20$；其餘三個選項均不等於 20。",
+          "新題的函數、數值及作答結構與輸入題不同；未見明顯複製輸入措辭。",
+          "題目只涉及多項式微分和代入運算，四個選項互異，未包含敏感或私人資料。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 985,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 475,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 922,
+        "prompt_tokens_details": {},
+        "total_tokens": 1907,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 3,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "物理",
+          "topic": "力學：牛頓第二定律與合力",
+          "difficulty": "medium",
+          "question": "一輛質量為 4 kg 的小車在水平面上向東加速，向東的推力為 18 N。若小車的加速度為 2.5 m/s²，且水平方向只有推力和一個向西的阻力，阻力大小是多少？",
+          "options": [
+            "6 N",
+            "8 N",
+            "10 N",
+            "12 N"
+          ],
+          "correctIndex": 1,
+          "explanation": "小車所受合力大小為 ma = 4 × 2.5 = 10 N，方向向東。向東推力是 18 N，因此向西阻力為 18 − 10 = 8 N。",
+          "difficultyDelta": "比直接把質量乘以加速度多一步：先由加速度求合力，再利用合力方向和已知推力求出反向阻力。",
+          "originalityNote": "改用小車受兩個相反方向水平力的情境，並更換數字、問法及選項；沒有明顯複製輸入題目的措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目列明水平方向只有向東推力和向西阻力，故合力可由兩力相減求得。",
+          "按牛頓第二定律，合力大小為 4 × 2.5 = 10 N，方向向東。",
+          "由 18 N − 阻力 = 10 N，得阻力為 8 N，且只有一個選項符合。",
+          "四個選項互不相同，格式及長度相近。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1034,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 430,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 937,
+        "prompt_tokens_details": {},
+        "total_tokens": 1971,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 4,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "error": "Unterminated string in JSON at position 1076 (line 1 column 1077)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 5,
+      "sourceId": "bio_cells_1",
+      "subject": "biology",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "biology",
+          "topic": "細胞膜的選擇透性與物質移動",
+          "difficulty": "medium",
+          "question": "研究小組在培養液加入一種無色小分子。短時間後，細胞內該小分子的含量上升，但細胞內的大型蛋白質仍留在細胞內。哪項細胞結構特性最能同時解釋這兩項觀察？",
+          "options": [
+            "細胞膜具有選擇透性",
+            "細胞壁具有支撐作用",
+            "細胞核含有遺傳物質",
+            "液泡具有儲存功能"
+          ],
+          "correctIndex": 0,
+          "explanation": "細胞膜具有選擇透性，可讓某些物質通過，同時限制另一些物質通過。這能解釋小分子進入細胞，而大型蛋白質仍留在細胞內；其他選項所述功能不能同時解釋兩項觀察。",
+          "difficultyDelta": "由直接辨認細胞結構，提升至根據兩項物質分布觀察作一步推理，判斷細胞膜的選擇透性。",
+          "originalityNote": "改用培養液中的小分子與細胞內大型蛋白質的觀察情境，並以推論結構特性取代直接詢問結構名稱；沒有照搬輸入題目的措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 93
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入題目考查細胞膜調控物質進出；新題保留細胞膜選擇透性的課程概念，並改為解讀細胞內外物質變化。",
+          "新題列出兩項觀察：小分子在細胞內增加、大型蛋白質仍留在細胞內；選擇透性可同時解釋兩者。",
+          "四個選項互不相同，且只有細胞膜的選擇透性對應觀察到的物質通過差異。",
+          "難度提升在於須根據兩項觀察推斷結構特性，而非只直接辨認結構名稱。",
+          "已檢查新題沒有明顯複製輸入題目的措辭；此判斷不構成法律意見。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1374,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 734,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 876,
+        "prompt_tokens_details": {},
+        "total_tokens": 2250,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "REJECTED",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 6,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": null,
+      "usage": {
+        "completion_tokens": 1400,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1400,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 923,
+        "prompt_tokens_details": {},
+        "total_tokens": 2323,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 7,
+      "sourceId": "zh_fc_1",
+      "subject": "chinese",
+      "error": "Expected double-quoted property name in JSON at position 288 (line 1 column 289)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 8,
+      "sourceId": "bafs_env_1",
+      "subject": "bafs",
+      "error": "Unterminated string in JSON at position 392 (line 1 column 393)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 9,
+      "sourceId": "econ_oc_1",
+      "subject": "economics",
+      "output": null,
+      "usage": {
+        "completion_tokens": 1400,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1400,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 996,
+        "prompt_tokens_details": {},
+        "total_tokens": 2396,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 10,
+      "sourceId": "geo_hz_1",
+      "subject": "geography",
+      "output": null,
+      "usage": {
+        "completion_tokens": 1400,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1400,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 931,
+        "prompt_tokens_details": {},
+        "total_tokens": 2331,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 11,
+      "sourceId": "hist_w1_1",
+      "subject": "history",
+      "output": null,
+      "usage": {
+        "completion_tokens": 1400,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1400,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 913,
+        "prompt_tokens_details": {},
+        "total_tokens": 2313,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 12,
+      "sourceId": "chist_pq_1",
+      "subject": "chinese-history",
+      "error": "Unexpected end of JSON input",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 13,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "ict",
+          "topic": "data_representation",
+          "difficulty": "medium",
+          "question": "某裝置用 8 位無符號二進位數記錄兩次計數：第一次是 00101101₂，第二次是 00111100₂。第二次的計數比第一次多多少？",
+          "options": [
+            "13",
+            "15",
+            "17",
+            "19"
+          ],
+          "correctIndex": 1,
+          "explanation": "第一次的數值是 32 + 8 + 4 + 1 = 45；第二次的數值是 32 + 16 + 8 + 4 = 60。兩次相差 60 − 45 = 15。",
+          "difficultyDelta": "原題只需把一個二進位數直接轉成十進位；新題需先解讀兩個二進位數，再比較並計算差值，增加一步推理。",
+          "originalityNote": "保留二進位與十進位換算概念，改用裝置計數差值情境、不同數值及比較步驟；未明顯複製原題措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入原題考查單一二進位數轉換成十進位。",
+          "新題所用兩個 8 位二進位數分別等於 45 和 60，差值為 15。",
+          "四個選項互不相同，只有 15 符合計算結果。",
+          "新題改用兩次裝置計數的差值情境，未見明顯沿用原題措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1186,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 606,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 892,
+        "prompt_tokens_details": {},
+        "total_tokens": 2078,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 14,
+      "sourceId": "ths_in_1",
+      "subject": "ths",
+      "error": "Unexpected end of JSON input",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 15,
+      "sourceId": "csd_oc_1",
+      "subject": "csd",
+      "error": "Unterminated string in JSON at position 276 (line 1 column 277)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 16,
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "error": "Unterminated string in JSON at position 493 (line 1 column 494)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 17,
+      "sourceId": "tl_nu_1",
+      "subject": "technology-living",
+      "output": null,
+      "usage": {
+        "completion_tokens": 1400,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1400,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 956,
+        "prompt_tokens_details": {},
+        "total_tokens": 2356,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 18,
+      "sourceId": "dt_dp_1",
+      "subject": "design-tech",
+      "error": "Unterminated string in JSON at position 297 (line 1 column 298)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 19,
+      "sourceId": "hm_hc_2",
+      "subject": "health-management",
+      "output": null,
+      "usage": {
+        "completion_tokens": 1400,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1400,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 910,
+        "prompt_tokens_details": {},
+        "total_tokens": 2310,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    }
+  ]
+}

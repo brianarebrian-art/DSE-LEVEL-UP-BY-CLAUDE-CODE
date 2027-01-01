@@ -109,8 +109,14 @@ test('session feedback, general feedback and question reports keep their old row
   await checkRow(toRow(report.value))
 })
 
-test('the three write routes gate on getSyncUserId before any insert', () => {
-  for (const file of ['app/api/feedback/route.ts', 'app/api/feedback-general/route.ts', 'app/api/report/route.ts']) {
+test('feedback routes gate on getSyncUserId; report is an anonymous ticket', () => {
+  // 2026-12-16: question reports need no sign-in (anonymous ticket, rate
+  // limited in proxy.ts, stores no account/IP/free text). Feedback stays gated.
+  const report = read('app/api/report/route.ts').replace(/^\s*\/\/.*$/gm, '')
+  assert.equal(report.includes('getSyncUserId'), false)
+  assert.match(report, /parseReport\(read\.value\)/)
+  assert.equal(report.split('.from(').length - 1, 1)
+  for (const file of ['app/api/feedback/route.ts', 'app/api/feedback-general/route.ts']) {
     const route = read(file).replace(/^\s*\/\/.*$/gm, '')
     const gate = route.indexOf('if (!userId)')
     const insert = route.indexOf('.insert(')

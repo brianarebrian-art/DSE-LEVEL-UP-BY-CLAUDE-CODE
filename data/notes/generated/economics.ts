@@ -33,19 +33,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "生產可能線（PPF）",
     "titleEn": "Production Possibility Frontier",
     "conceptZh": "企業家職能指承擔不確定性並作出組合決策的功能，與土地、勞動、資本並列為生產要素，其報酬是利潤而非工資。",
-    "conceptEn": "企業家職能指承擔不確定性並作出組合決策的功能，與土地、勞動、資本並列為生產要素，其報酬是利潤而非工資。",
+    "conceptEn": "Entrepreneurship is the function of bearing uncertainty and making decisions on how resources are combined. It is a factor of production alongside land, labour and capital, and its reward is profit, not wages.",
     "mustKnowZh": [
       "同一批廠房與工人，由不同的人決定生產甚麼、產量多少、如何配置，結果可以是盈利或虧損。這個差異來自企業家職能。",
       "凸出的 PPF 表示多產一單位須放棄越來越多另一物，即機會成本遞增。",
       "線內生產代表存在閒置或低效資源，未達生產效率邊界。"
     ],
     "mustKnowEn": [
-      "同一批廠房與工人，由不同的人決定生產甚麼、產量多少、如何配置，結果可以是盈利或虧損。這個差異來自企業家職能。",
+      "With the same factory and workers, different people deciding what to produce, how much to produce and how to allocate resources can lead to a profit or a loss. That difference comes from entrepreneurship.",
       "A concave PPF means each extra unit costs ever more of the other good — increasing opportunity cost.",
       "Producing inside the PPF means idle or inefficient resources — short of the efficiency frontier."
     ],
     "examTipZh": "分辨四種要素時，先問報酬形式：地租、工資、利息、利潤。報酬是利潤的，便是企業家職能。",
-    "examTipEn": "分辨四種要素時，先問報酬形式：地租、工資、利息、利潤。報酬是利潤的，便是企業家職能。",
+    "examTipEn": "To distinguish the four factors, first ask what form the reward takes: rent, wages, interest or profit. If the reward is profit, it is entrepreneurship.",
     "commonTrapZh": "把企業家職能簡稱為「企業」。企業是組織，企業家職能是功能，兩者並非同一概念，混用會令答案的層次錯位。",
     "commonTrapEn": "2 inverts the fraction and gives the cost per machine; 15 and 30 are total changes rather than costs per unit. Identify which good the question asks about — the increase in that good is the denominator.",
     "source": "sensei"
@@ -56,19 +56,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "需求與供應",
     "titleEn": "Demand & Supply",
     "conceptZh": "價格改變引致沿同一條需求曲線移動，稱為需求量改變；價格以外的因素改變則令整條曲線平移，稱為需求改變。判斷準則只有一個：價格有沒有變。",
-    "conceptEn": "價格改變引致沿同一條需求曲線移動，稱為需求量改變；價格以外的因素改變則令整條曲線平移，稱為需求改變。判斷準則只有一個：價格有沒有變。",
+    "conceptEn": "A change in price causes a movement along the same demand curve, known as a change in quantity demanded; a change in a factor other than price shifts the whole curve, known as a change in demand. There is only one criterion for telling them apart: whether the price has changed.",
     "mustKnowZh": [
       "咖啡減價令銷量上升，屬沿曲線移動；市民收入普遍上升，令同一價格下買得更多，屬整條曲線右移。",
       "令 $Q_d=Q_s$：$100-P = P-20$，解得 $P^* = 60$。",
       "本身價格變動引致沿曲線移動的「需求量」變動，而非整條曲線移動。"
     ],
     "mustKnowEn": [
-      "咖啡減價令銷量上升，屬沿曲線移動；市民收入普遍上升，令同一價格下買得更多，屬整條曲線右移。",
+      "A cut in the price of coffee raising sales is a movement along the curve; a general rise in people's incomes, leading them to buy more at the same price, is a rightward shift of the whole curve.",
       "Set $Q_d=Q_s$: $100-P = P-20$, giving $P^* = 60$.",
       "A change in own price moves quantity demanded along the curve, not the whole curve."
     ],
     "examTipZh": "落筆前先問價格是否為變動的起點。是則沿曲線，否則平移。這一步判斷錯誤，後續分析會全盤相反。",
-    "examTipEn": "落筆前先問價格是否為變動的起點。是則沿曲線，否則平移。這一步判斷錯誤，後續分析會全盤相反。",
+    "examTipEn": "Before writing, first ask whether price is the starting point of the change. If it is, there is a movement along the curve; if not, the curve shifts. Getting this judgement wrong will reverse the whole of the analysis that follows.",
     "commonTrapZh": "把價格以外的因素寫成沿曲線移動，是本課題最常見的失分位，而且往往令整題連鎖出錯。",
     "commonTrapEn": "25 adds instead of multiplying.",
     "source": "sensei"
@@ -79,19 +79,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "彈性",
     "titleEn": "Elasticity",
     "conceptZh": "從量稅由買賣雙方分擔，比例取決於雙方彈性的相對大小：彈性較低的一方承擔較多，因為其調整空間較小。法例上向誰徵收並不決定實際負擔。",
-    "conceptEn": "從量稅由買賣雙方分擔，比例取決於雙方彈性的相對大小：彈性較低的一方承擔較多，因為其調整空間較小。法例上向誰徵收並不決定實際負擔。",
+    "conceptEn": "A per-unit tax is shared between buyers and sellers, in proportions that depend on the relative elasticities of the two sides: the side with the lower elasticity bears more, because it has less room to adjust. Who the law levies the tax on does not determine who actually bears the burden.",
     "mustKnowZh": [
       "香煙需求彈性低，稅項大部分由消費者承擔；某項有大量替代品的商品，需求彈性高，稅項則主要由生產者承擔。",
       "$|PED| = \\frac{\\%\\Delta Q}{\\%\\Delta P} = \\frac{20}{10} = 2$。",
       "$|PED| = \\frac{\\%\\Delta Q}{\\%\\Delta P} = \\frac{10}{20} = 0.5$。"
     ],
     "mustKnowEn": [
-      "香煙需求彈性低，稅項大部分由消費者承擔；某項有大量替代品的商品，需求彈性高，稅項則主要由生產者承擔。",
+      "The elasticity of demand for cigarettes is low, so most of the tax is borne by consumers; for a good with many substitutes, the elasticity of demand is high, so most of the tax is borne by producers.",
       "$|PED| = \\frac{\\%\\Delta Q}{\\%\\Delta P} = \\frac{20}{10} = 2$.",
       "$|PED| = \\frac{\\%\\Delta Q}{\\%\\Delta P} = \\frac{10}{20} = 0.5$."
     ],
     "examTipZh": "答題先比較雙方彈性，再推出承擔比例，最後才在圖上標示。先比較後推論，論述才有依據。",
-    "examTipEn": "答題先比較雙方彈性，再推出承擔比例，最後才在圖上標示。先比較後推論，論述才有依據。",
+    "examTipEn": "In your answer, first compare the elasticities of the two sides, then work out the proportions in which they bear the tax, and only then mark them on the diagram. Comparing first and drawing conclusions afterwards gives your argument a basis.",
     "commonTrapZh": "認為向生產者徵稅就由生產者承擔。徵收對象與最終負擔是兩回事，這正是稅項歸宿要處理的核心問題。",
     "commonTrapEn": "0.5 inverts numerator and denominator.",
     "source": "sensei"
@@ -127,19 +127,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "市場結構",
     "titleEn": "Market Structure",
     "conceptZh": "市場失靈指市場自行運作無法達致資源有效配置，主要成因包括外部性、共用品、壟斷力量與資訊不對稱。四者的機制各不相同。",
-    "conceptEn": "市場失靈指市場自行運作無法達致資源有效配置，主要成因包括外部性、共用品、壟斷力量與資訊不對稱。四者的機制各不相同。",
+    "conceptEn": "Market failure means that the market, operating on its own, cannot achieve an efficient allocation of resources. Its main causes include externalities, public goods, monopoly power and asymmetric information. The mechanism is different in each of the four cases.",
     "mustKnowZh": [
       "工廠排污屬外部成本；街燈屬共用品；獨市經營屬壟斷力量；二手車買賣中賣方比買方更清楚車況，屬資訊不對稱。",
       "完全競爭廠商眾多且產品同質，個別廠商只能接受市場價格。",
       "壟斷者限制產量、定價高於邊際成本，造成無謂損失。"
     ],
     "mustKnowEn": [
-      "工廠排污屬外部成本；街燈屬共用品；獨市經營屬壟斷力量；二手車買賣中賣方比買方更清楚車況，屬資訊不對稱。",
+      "Factory pollution is an external cost; street lights are a public good; operating as the sole seller is monopoly power; and in the sale of a second-hand car, where the seller knows the car's condition better than the buyer, there is asymmetric information.",
       "With many firms and identical products, each firm simply takes the market price.",
       "A monopolist restricts output and prices above marginal cost, creating deadweight loss."
     ],
     "examTipZh": "先指明題目屬於哪一種成因，再解釋該成因如何導致偏離有效率的產量；先分類再說明，論述才有結構。",
-    "examTipEn": "先指明題目屬於哪一種成因，再解釋該成因如何導致偏離有效率的產量；先分類再說明，論述才有結構。",
+    "examTipEn": "First state which cause the question involves, then explain how that cause leads to a departure from the efficient output; classifying first and explaining afterwards gives your argument structure.",
     "commonTrapZh": "把「價格昂貴」或「有人買不起」當成市場失靈。價格高低屬分配問題，市場失靈指的是效率問題，兩者不應混為一談。",
     "commonTrapEn": "90% is CR4 and adds all four; 40% takes only the largest firm; 32.5% averages instead of summing.",
     "source": "sensei"
@@ -150,19 +150,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "市場失靈",
     "titleEn": "Market Failure",
     "conceptZh": "市場失靈指市場自行運作無法達致資源有效配置，主要成因包括外部性、共用品、壟斷力量與資訊不對稱。四者的機制各不相同。",
-    "conceptEn": "市場失靈指市場自行運作無法達致資源有效配置，主要成因包括外部性、共用品、壟斷力量與資訊不對稱。四者的機制各不相同。",
+    "conceptEn": "Market failure means that the market, operating on its own, cannot achieve an efficient allocation of resources. Its main causes include externalities, public goods, monopoly power and asymmetric information. The mechanism is different in each of the four cases.",
     "mustKnowZh": [
       "工廠排污屬外部成本；街燈屬共用品；獨市經營屬壟斷力量；二手車買賣中賣方比買方更清楚車況，屬資訊不對稱。",
       "負外部性使私人成本低於社會成本，市場過度生產。",
       "正外部性使社會利益高於私人利益，市場供應不足，故政府常補貼。"
     ],
     "mustKnowEn": [
-      "工廠排污屬外部成本；街燈屬共用品；獨市經營屬壟斷力量；二手車買賣中賣方比買方更清楚車況，屬資訊不對稱。",
+      "Factory pollution is an external cost; street lights are a public good; operating as the sole seller is monopoly power; and in the sale of a second-hand car, where the seller knows the car's condition better than the buyer, there is asymmetric information.",
       "A negative externality makes private cost below social cost, so the market over-produces.",
       "Positive externalities make social benefit exceed private benefit, so the market under-provides — hence subsidies."
     ],
     "examTipZh": "先指明題目屬於哪一種成因，再解釋該成因如何導致偏離有效率的產量；先分類再說明，論述才有結構。",
-    "examTipEn": "先指明題目屬於哪一種成因，再解釋該成因如何導致偏離有效率的產量；先分類再說明，論述才有結構。",
+    "examTipEn": "First state which cause the question involves, then explain how that cause leads to a departure from the efficient output; classifying first and explaining afterwards gives your argument structure.",
     "commonTrapZh": "把「價格昂貴」或「有人買不起」當成市場失靈。價格高低屬分配問題，市場失靈指的是效率問題，兩者不應混為一談。",
     "commonTrapEn": "\\$40 omits the one-half and treats it as a rectangle; \\$10 and \\$4 are merely the base and the height.",
     "source": "sensei"
@@ -273,19 +273,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "貿易與市場失靈",
     "titleEn": "Trade & market failure",
     "conceptZh": "市場失靈指市場自行運作無法達致資源有效配置，主要成因包括外部性、共用品、壟斷力量與資訊不對稱。四者的機制各不相同。",
-    "conceptEn": "市場失靈指市場自行運作無法達致資源有效配置，主要成因包括外部性、共用品、壟斷力量與資訊不對稱。四者的機制各不相同。",
+    "conceptEn": "Market failure means that the market, operating on its own, cannot achieve an efficient allocation of resources. Its main causes include externalities, public goods, monopoly power and asymmetric information. The mechanism is different in each of the four cases.",
     "mustKnowZh": [
       "工廠排污屬外部成本；街燈屬共用品；獨市經營屬壟斷力量；二手車買賣中賣方比買方更清楚車況，屬資訊不對稱。",
       "機會成本：造 1 匹布——甲 = 12/6 = 2 桶酒，乙 = 4/1 = 4 桶酒 ⇒ 甲布的機會成本較低，甲有比較優勢；造 1 桶酒——甲 = 6/12 = 0.5 匹布，乙 = 1/4 = 0.25 匹布 ⇒ 乙酒的機會成本較低。",
       "稅項歸宿取決於相對彈性：彈性愈低（愈難轉移行為）的一方承擔愈重。"
     ],
     "mustKnowEn": [
-      "工廠排污屬外部成本；街燈屬共用品；獨市經營屬壟斷力量；二手車買賣中賣方比買方更清楚車況，屬資訊不對稱。",
+      "Factory pollution is an external cost; street lights are a public good; operating as the sole seller is monopoly power; and in the sale of a second-hand car, where the seller knows the car's condition better than the buyer, there is asymmetric information.",
       "Opportunity cost of 1 cloth: A = 12/6 = 2 wine; B = 4/1 = 4 wine ⇒ A’s cloth is cheaper, so A has the comparative advantage. Opportunity cost of 1 wine: A = 0.5 cloth; B = 0.25…",
       "Tax incidence depends on relative elasticity: the more inelastic side (less able to change behaviour) bears more. Demand far more inelastic than supply ⇒ consumers cannot cut…"
     ],
     "examTipZh": "先指明題目屬於哪一種成因，再解釋該成因如何導致偏離有效率的產量；先分類再說明，論述才有結構。",
-    "examTipEn": "先指明題目屬於哪一種成因，再解釋該成因如何導致偏離有效率的產量；先分類再說明，論述才有結構。",
+    "examTipEn": "First state which cause the question involves, then explain how that cause leads to a departure from the efficient output; classifying first and explaining afterwards gives your argument structure.",
     "commonTrapZh": "把「價格昂貴」或「有人買不起」當成市場失靈。價格高低屬分配問題，市場失靈指的是效率問題，兩者不應混為一談。",
     "commonTrapEn": "“A is best at everything so needn’t trade” confuses absolute with comparative advantage — specialising by opportunity cost still benefits both; the other two reverse the computation.",
     "source": "sensei"
@@ -296,19 +296,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "市場效率",
     "titleEn": "Market Efficiency",
     "conceptZh": "生產可能性曲線向外凸，反映機會成本遞增：資源並非同樣適合兩種用途，愈是把不適合的資源調過來，代價愈大。",
-    "conceptEn": "生產可能性曲線向外凸，反映機會成本遞增：資源並非同樣適合兩種用途，愈是把不適合的資源調過來，代價愈大。",
+    "conceptEn": "The production possibility curve is bowed outwards, reflecting increasing opportunity cost: resources are not equally suited to the two uses, and the more unsuitable resources are transferred across, the greater the cost.",
     "mustKnowZh": [
       "把農地逐步改為工業用地，最初調用的是產出最低的農地，其後被迫調用肥沃農地，每多一單位工業品放棄的糧食愈來愈多。",
       "消費者剩餘 = ½ × 成交量 × (最高願付價 − 市價) = ½ × 30 × (10−4) = 90 元。",
-      "均衡發生於 $Q_d = Q_s$：100 − 2P = −20 + 2P，移項得 120 = 4P，故 $P = 20$ 元。"
+      "均衡發生於 $Q_d = Q_s$：100 − 2P = −20 + 2P，移項得 120 = 4P，故 $P = 30$ 元。"
     ],
     "mustKnowEn": [
-      "把農地逐步改為工業用地，最初調用的是產出最低的農地，其後被迫調用肥沃農地，每多一單位工業品放棄的糧食愈來愈多。",
+      "As farmland is gradually converted to industrial use, the farmland with the lowest output is transferred first; later, fertile farmland has to be transferred, so each additional unit of industrial goods means giving up more and more food.",
       "CS = ½ × Q × (Pmax − P) = 90.",
-      "Equilibrium requires $Q_d = Q_s$: 100 − 2P = −20 + 2P, so 120 = 4P and $P = 20$. Substituting back into either equation gives the equilibrium quantity of 60 units, and agreement…"
+      "Equilibrium requires $Q_d = Q_s$: 100 − 2P = −20 + 2P, so 120 = 4P and $P = 30$. Substituting back into either equation gives the equilibrium quantity of 60 units, and agreement…"
     ],
     "examTipZh": "見到曲線形狀題，先答形狀反映甚麼，再答為何如此。只描述「向外凸」而不解釋資源適用性，答案缺了因由。",
-    "examTipEn": "見到曲線形狀題，先答形狀反映甚麼，再答為何如此。只描述「向外凸」而不解釋資源適用性，答案缺了因由。",
+    "examTipEn": "When you see a question on the shape of the curve, first state what the shape reflects, then explain why it is so. Merely describing it as 'bowed outwards' without explaining the suitability of resources leaves the answer without a reason.",
     "commonTrapZh": "把曲線上的點與曲線內的點混淆。曲線上代表資源用盡且有效率，曲線內代表未用盡或無效率，兩者的政策含義不同。",
     "commonTrapEn": "180 drops the ½ (treats it as a rectangle).",
     "source": "sensei"

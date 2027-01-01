@@ -17,4 +17,4 @@
 - `app/off-syllabus/`：首頁、分類頁、動態 metadata、JSON-LD。
 - `components/OffSyllabusShareButton.tsx`：分享文字/剪貼簿互動。
 - `components/AdSlot.tsx`：CLS-safe 廣告預留。
-- `app/sitemap.ts`、`public/manus-routes.json`：可索引路由清單。
+- `app/sitemap.ts`：可索引路由清單。

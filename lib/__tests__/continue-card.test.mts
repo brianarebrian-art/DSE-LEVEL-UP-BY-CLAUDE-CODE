@@ -33,12 +33,13 @@ function run(over: Partial<ActiveSession> = {}): ActiveSession {
 
 test('an unfinished run is resumed at the next question', () => {
   const t = R.pickContinueTarget(run(), 'physics', live)
-  assert.deepEqual(t, { kind: 'resume', subjectId: 'math', href: '/practice?subject=math', done: 3, total: 10 })
+  // resume=1：PracticeSession 認呢個參數自動接返同一節（唔再彈續做確認）。
+  assert.deepEqual(t, { kind: 'resume', subjectId: 'math', href: '/practice?subject=math&resume=1', done: 3, total: 10 })
 })
 
 test('the resume link rebuilds topic and weakness mode so the practice page matches', () => {
   const t = R.pickContinueTarget(run({ topicFilter: 'quadratic', mode: 'weakness' }), null, live)
-  assert.equal(t?.href, '/practice?subject=math&topic=quadratic&mode=weakness')
+  assert.equal(t?.href, '/practice?subject=math&topic=quadratic&mode=weakness&resume=1')
 })
 
 test('a revealed first question is the same attempt, not a fresh pool', () => {
@@ -49,7 +50,7 @@ test('a revealed first question is the same attempt, not a fresh pool', () => {
   assert.equal(R.isResumable(revealed, 'math', null, 'normal'), true)
   const t = R.pickContinueTarget(revealed, 'physics', live)
   assert.equal(t?.kind, 'resume')
-  assert.equal(t && 'href' in t ? t.href : '', '/practice?subject=math')
+  assert.equal(t && 'href' in t ? t.href : '', '/practice?subject=math&resume=1')
 })
 
 test('runs the practice page would not offer fall back to the last subject', () => {

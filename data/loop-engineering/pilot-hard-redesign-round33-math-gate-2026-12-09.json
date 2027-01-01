@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round33-math-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:28:16.600Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-math_quad_1",
+      "type": "mc",
+      "topicId": "quadratic_equations",
+      "topic": "二次方程",
+      "difficulty": "hard",
+      "question": "某測量模型的輸出為 y=x²+ax+b，其中 a、b 為常數。三次記錄如下：\n\n| x | -2 | 1 | 4 |\n|---|---:|---:|---:|\n| y | 3 | -3 | 9 |\n\n根據這些記錄，哪項判斷必然成立？",
+      "options": [
+        "記錄唯一確定 y=x²−x−3；兩根分別在(-2,-1)及(2,3)。",
+        "記錄不足以唯一確定 a、b，故不能判斷根的數目或範圍。",
+        "記錄唯一確定 y=x²+x−3；兩根分別在(-3,-2)及(1,2)。",
+        "記錄唯一確定 y=x²−x+3；判別式為負，沒有實根。"
+      ],
+      "correctIndex": 0,
+      "explanation": "由 x=-2、1 兩列解得 a=-1、b=-3；x=4 的記錄亦吻合。判別式為13。代入端點，f(-2)>0>f(-1)、f(2)<0<f(3)，故兩區間各有一根；二次式只有兩根。",
+      "sourceId": "math_quad_1",
+      "modelScore": 99,
+      "modelEvidence": [
+        "由兩列不同 x 值可唯一解出 a=-1、b=-3。",
+        "第三列符合所得二次式，資料彼此一致。",
+        "判別式為13，端點函數值符號變化確認兩個根的區間。",
+        "四個選項互異，正解由題內資料可自行驗證。"
+      ]
+    }
+  ],
+  "rejected": []
+}

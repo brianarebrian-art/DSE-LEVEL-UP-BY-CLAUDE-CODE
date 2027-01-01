@@ -26,9 +26,20 @@ test('account deletion lists only tables that exist', () => {
       'auth_identity_map',
       'learning_profiles',
       'learning_progress',
+      'mock_exam_attempts',
+      'mock_exam_email_logs',
+      'mock_exam_profiles',
+      'mock_exam_purchases',
+      'mock_exam_student_question_history',
+      'mock_exam_students',
+      'mock_exam_topic_performance',
+      'notes_entitlements',
       'practice_attempts',
+      'print_paper_credits',
+      'print_paper_history',
       'privacy_consents',
       'profiles',
+      'referral_codes',
       'user_progress',
       'user_sessions',
       'user_settings',
@@ -39,5 +50,5 @@ test('account deletion lists only tables that exist', () => {
 
 test('the wall data deletion date and the check date are the real ones', () => {
   assert.match(page, /2026 年 9 月 9 日由資料庫刪走/)
-  assert.match(page, /最近一次喺 2026 年 10 月 4 日對住實際代碼同實際資料庫核實過/)
+  assert.match(page, /最近一次喺 2026 年 12 月 30 日對住實際代碼核實過/)
 })

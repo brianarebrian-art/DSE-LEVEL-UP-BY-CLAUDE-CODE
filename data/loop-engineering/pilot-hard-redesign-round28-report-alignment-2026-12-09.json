@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "report-alignment-gate.v1",
+  "reportFile": "DSE_全科卷別出題形式與備考研究報告_2027(6).pdf",
+  "googleDocId": "11sGcVIIYoLcPhG1qSTD467kEyEaBzjEloJUM4oeFMM4",
+  "questionCountAuthority": 26620,
+  "items": [
+    {
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "report_subject": "數學延伸部分單元一（微積分與統計）",
+      "report_paper": "單卷傳統題",
+      "report_basis": "研究報告第42-44頁：甲部短題＋乙部長題，M/A分；現有 source 是排列與組合 MC，課題及題型均不符合。",
+      "formatEligible": false,
+      "status": "REPORT_FORMAT_BLOCKED"
+    },
+    {
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "report_subject": "數學（必修部分）",
+      "report_paper": "卷二 多項選擇題",
+      "report_basis": "研究報告第20-23頁：卷二45題MC，涵蓋條件判斷、數據足夠性等；本題為MC二次方程應用。",
+      "formatEligible": false,
+      "status": "STRUCTURAL_BLOCKED"
+    },
+    {
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "report_subject": "數學延伸部分單元二（代數與微積分）",
+      "report_paper": "單卷傳統題",
+      "report_basis": "研究報告第45-46頁：甲部短題＋乙部長題，M/A分；現有輸出是 MC，卷別格式不符合。",
+      "formatEligible": false,
+      "status": "STRUCTURAL_BLOCKED"
+    }
+  ]
+}

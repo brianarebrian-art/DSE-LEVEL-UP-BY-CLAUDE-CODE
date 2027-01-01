@@ -129,12 +129,12 @@ function ElectiveDialog({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 px-4 pb-4 pt-16 sm:items-center">
+    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/40 px-4 pb-[calc(1rem+var(--bottom-nav-h,3.5rem)+env(safe-area-inset-bottom))] pt-16 sm:items-center sm:pb-4">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="elective-dialog-title"
-        className="max-h-[calc(100dvh-5rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface-raised p-6 shadow-lg"
+        className="max-h-[calc(100dvh-5rem-var(--bottom-nav-h,3.5rem))] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface-raised p-6 shadow-lg sm:max-h-[calc(100dvh-5rem)]"
       >
         <h2 id="elective-dialog-title" ref={headingRef} tabIndex={-1} className="text-lg font-medium text-ink outline-none">
           {en ? 'Which electives has your school assigned?' : '你學校幫你揀咗邊個選修單元？'}

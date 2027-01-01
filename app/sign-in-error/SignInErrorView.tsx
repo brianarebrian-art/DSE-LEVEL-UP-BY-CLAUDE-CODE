@@ -18,8 +18,8 @@ export default function SignInErrorView() {
       <p className="mt-3 text-sm leading-relaxed text-ink-soft">{en ? copy.en : copy.zh}</p>
       <p className="mt-2 text-sm leading-relaxed text-ink-muted">
         {en
-          ? 'You can keep practising without signing in. Unsigned progress stays in this tab only; signing in syncs it across devices.'
-          : '唔使登入都用得，照樣可以做題。未登入進度只留喺呢個分頁；登入之後先會跨機同步。'}
+          ? 'Visitors get one set of 10 questions a day; sign in for unlimited practice. Unsigned progress stays in this tab only; progress syncs across devices only after you sign in and agree, and mood records are never uploaded.'
+          : '唔使登入都用得，照樣可以做題。訪客每日 1 節 10 題，登入後無限練習。未登入進度只留喺呢個分頁；登入並同意後先會跨機同步，情緒記錄唔上雲。'}
       </p>
       <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
         <Link

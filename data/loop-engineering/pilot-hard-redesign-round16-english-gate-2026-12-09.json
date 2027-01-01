@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round16-english-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:53:53.550Z",
+  "inputCount": 1,
+  "acceptedCount": 0,
+  "rejectedCount": 1,
+  "accepted": [],
+  "rejected": [
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "reasons": [
+        "topic 無法對應已註冊課題：Grammar: subject–verb agreement, tense sequence and pronoun reference"
+      ]
+    }
+  ]
+}

@@ -7,60 +7,60 @@
 
 export const BANK_UPDATED_AT: Record<string, { version: string; date: string }> = {
   "math": {
-    "version": "1924043212a6d62d",
-    "date": "2026-11-27"
+    "version": "0c59be87ffc70076",
+    "date": "2026-12-04"
   },
   "m2": {
-    "version": "c4f4211b994b4f03",
-    "date": "2026-10-23"
+    "version": "ad389819071d1c6f",
+    "date": "2026-12-04"
   },
   "m1": {
-    "version": "c817f944f7c7128d",
-    "date": "2026-10-23"
+    "version": "6d06deab8e145972",
+    "date": "2026-12-04"
   },
   "physics": {
-    "version": "e79c84ca65c58ae9",
-    "date": "2026-10-23"
+    "version": "31851ae8fa1686a7",
+    "date": "2026-12-04"
   },
   "chemistry": {
-    "version": "8cd65430c4a3bd62",
-    "date": "2026-10-09"
+    "version": "39530a01384afbde",
+    "date": "2026-12-04"
   },
   "biology": {
-    "version": "ec6952ee80ef0b0a",
-    "date": "2026-10-09"
+    "version": "c76abcba9728177e",
+    "date": "2026-12-04"
   },
   "english": {
-    "version": "03c7506362c20dc0",
-    "date": "2026-10-09"
+    "version": "15e7ee3e0fefb2bb",
+    "date": "2026-12-03"
   },
   "chinese": {
-    "version": "76af1fdb5877a87e",
-    "date": "2026-10-23"
+    "version": "0004ca979f5132e1",
+    "date": "2026-12-03"
   },
   "bafs": {
     "version": "20df67eecd94c703",
     "date": "2026-10-09"
   },
   "ict": {
-    "version": "2d7e827bdef14374",
-    "date": "2026-11-26"
+    "version": "8474815423402f54",
+    "date": "2026-12-03"
   },
   "economics": {
-    "version": "9b7f0314995579f5",
-    "date": "2026-10-09"
+    "version": "ef852bacf5386314",
+    "date": "2026-12-04"
   },
   "csd": {
-    "version": "6100ab2ab6198fdb",
-    "date": "2026-10-09"
+    "version": "ceaafa06f33b6cbf",
+    "date": "2026-12-04"
   },
   "chinese-history": {
     "version": "0bf4bd4a84037fa1",
     "date": "2026-10-09"
   },
   "history": {
-    "version": "b0820f8a2c7eb919",
-    "date": "2026-10-09"
+    "version": "dfe38ffb516f1e37",
+    "date": "2026-12-04"
   },
   "geography": {
     "version": "3efbf5ff3d211c3a",

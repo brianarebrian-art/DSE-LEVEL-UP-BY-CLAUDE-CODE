@@ -125,19 +125,25 @@ function transpile(absPath) {
   }
   throw new Error('Neither swc nor ts.transpileModule is available for transpile')
 }
+const BANK_DEPS = ['_parametric', '_builder', 'wp-r1-ids', 'wp-r1-preview-rewrites']
+function rewriteLocalImports(js) {
+  return js.replace(
+    /from ['"]\.\/(_parametric|_builder|wp-r1-ids|wp-r1-preview-rewrites)['"]/g,
+    "from './$1.mjs'",
+  )
+}
 async function loadBank(file, exportName) {
   // Shared runtime deps of a bank file; transpile them once next to the bank.
   //   _parametric — createBank / formatting helpers (every bank)
   //   _builder    — topicList, used since 2026-07-28 so each bank exports its own
-  //                 課題清單 (see the topic-coverage audit); without this the
+  //                 topic list (see the topic-coverage audit); without this the
   //                 import would dangle and every bank "failed to load".
-  for (const dep of ['_parametric', '_builder']) {
-    writeFileSync(join(TMP, `${dep}.mjs`), transpile(join(ROOT, `data/questions/${dep}.ts`)))
+  //   wp-r1-ids / wp-r1-preview-rewrites — stem patches applied at bank build.
+  //                 The temp import must see both files, or the patched banks fail to load.
+  for (const dep of BANK_DEPS) {
+    writeFileSync(join(TMP, `${dep}.mjs`), rewriteLocalImports(transpile(join(ROOT, `data/questions/${dep}.ts`))))
   }
-  const js = transpile(join(ROOT, file)).replace(
-    /from ['"]\.\/(_parametric|_builder)['"]/g,
-    "from './$1.mjs'",
-  )
+  const js = rewriteLocalImports(transpile(join(ROOT, file)))
   const out = join(TMP, file.replace(/[/.]/g, '_') + '.mjs')
   writeFileSync(out, js)
   const mod = await import('file://' + out)

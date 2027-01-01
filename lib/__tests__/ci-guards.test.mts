@@ -1,9 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { spawnSync } from 'node:child_process'
 import { validateTopLevel, loadSchema } from '../../scripts/ci/vercel-config.mjs'
 import { runGates, gates } from '../../scripts/ci/qa.mjs'
 
@@ -58,25 +57,10 @@ test('QA runs every gate and preserves nonzero exits, signals and reports', () =
   }
 })
 
-test('calm demo is only renderable in development, not production or test', () => {
-  for (const mode of ['development', 'production', 'test'] as const) {
-    const result = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', `
-      import { registerHooks } from 'node:module';
-      registerHooks({ load(url, context, nextLoad) {
-        if (url.endsWith('.css')) return { format: 'commonjs', source: '', shortCircuit: true };
-        return nextLoad(url, context);
-      }});
-      const { default: React } = await import('react');
-      globalThis.React = React;
-      const m = await import('./app/calm-demo/page.tsx');
-      const page = m.default?.default ?? m.default;
-      try {
-        const element = page();
-        if (process.env.NODE_ENV !== 'development' || !element) process.exit(1);
-      } catch (error) {
-        if (process.env.NODE_ENV === 'development' || !String(error.digest).includes('404')) throw error;
-      }
-    `], { env: { ...process.env, NODE_ENV: mode }, encoding: 'utf8' })
-    assert.equal(result.status, 0, `${mode}: ${result.stderr}`)
-  }
+test('calm demo page is removed and the old URL redirects to /relax', () => {
+  assert.equal(existsSync('app/calm-demo/page.tsx'), false)
+  assert.match(
+    readFileSync('next.config.ts', 'utf8'),
+    /source: '\/calm-demo', destination: '\/relax', permanent: true/,
+  )
 })

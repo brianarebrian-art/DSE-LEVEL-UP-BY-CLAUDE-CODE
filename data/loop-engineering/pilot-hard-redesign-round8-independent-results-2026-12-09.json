@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:38:16.907Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round8-independent-input-2026-12-09.json",
+  "count": 2,
+  "passCount": 1,
+  "rejectCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "唯一符合規則的選項是 0：review 對應複數 editors，publishes／its 對應單數 panel，has verified 符合完成先於發布及指定時態。",
+          "其餘選項各自違反一項明確規則；題目規則表令推理較直接，難度有限。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 10,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 5,
+          "total": 88
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "who 引導的關係子句指向 editors，應用複數動詞 review。",
+          "panel 被視為單一單位，主句用 publishes 和 its；規則要求完成式，故用 has verified。",
+          "四個選項均完整且可比較，只有選項 0 符合題幹列出的所有規則。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 861,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 569,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 783,
+        "prompt_tokens_details": {},
+        "total_tokens": 1644,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "P、R 通過 AND 條件；兩者 XOR 值分別為 8、19，且加 3 均不溢位。",
+          "R 的 XOR 值最大，正確選項唯一；Q 亦會因 AND 條件及溢位而不保留。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "P=13、Q=27、R=22、S=0；AND 遮罩 00100 留下 P、R。",
+          "P XOR 00101=8，加 3 得 11；R XOR 00101=19，加 3 得 22。",
+          "選項 R，19 與計算結果相符。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 738,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 464,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 768,
+        "prompt_tokens_details": {},
+        "total_tokens": 1506,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_PASS",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

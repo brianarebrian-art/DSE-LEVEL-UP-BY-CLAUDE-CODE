@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:29:33.609Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round34-math-input-2026-12-09.json",
+  "count": 1,
+  "eligibleCount": 1,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "math",
+          "topic": "quadratic_equations",
+          "difficulty": "hard",
+          "question": "設二次函數 $f(x)=ax^2+bx+c$，其中 $a>0$。已知下表列出函數值，且 $f(x)=0$ 有兩個相異實根；兩根相距 $1$，根的和小於 $4$。哪一個方程是 $f(x)=0$？\n\n| $x$ | 0 | 2 |\n|---|---:|---:|\n| $f(x)$ | 6 | 0 |",
+          "options": [
+            "$3x^2-9x+6=0$",
+            "$3x^2-12x+9=0$",
+            "$x^2-3x+2=0$",
+            "$3x^2-9x-6=0$"
+          ],
+          "correctIndex": 0,
+          "explanation": "$f(2)=0$ 表示一根為 2。另一根是 1 或 3；根和小於 4，故另一根為 1。令 $f(x)=a(x-1)(x-2)$，由 $f(0)=6$ 得 $2a=6$，所以 $a=3$。",
+          "difficultyDelta": "由直接因式分解，提升至先用表格定位根、再以根距及根和篩選，最後用函數值確定二次式係數；多步互相依賴，難度約提升10%。",
+          "originalityNote": "採用全新函數數據與根條件；未沿用原題措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 4,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由 $f(2)=0$ 可知 2 是一根；根距為 1，另一根只可能是 1 或 3。",
+          "根和小於 4 排除根 3，故兩根唯一為 1、2。",
+          "代入 $f(0)=6$ 得 $2a=6$，唯一確定 $a=3$。",
+          "四個選項互異；錯誤選項分別對應根條件誤判、漏定首項係數及常數項符號錯誤。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2676,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2048,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1398
+        },
+        "total_tokens": 4077,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

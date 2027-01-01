@@ -15,7 +15,10 @@ import {
   reflectionCard,
 } from '@/lib/generalFeedback'
 import GuestProductWriteNote from '@/components/GuestProductWriteNote'
+import ReportStatusLookup from '@/components/ReportStatusLookup'
+import SupportTicketForm from '@/components/SupportTicketForm'
 import { useLocale } from '@/lib/i18n'
+import { supportSlaText } from '@/lib/supportSla'
 
 const FEATURE_HINT: Record<FeatureId, { zh: string; en: string }> = {
   just_one_card: { zh: '一撳就做一題', en: 'One press, one question' },
@@ -181,8 +184,12 @@ export default function FeedbackClient() {
               {copyNote}
             </p>
           )}
-          <p className="mt-4 text-sm text-ink-muted">{tr('可以關閉呢頁。', 'You can close this page.')}</p>
+          <p className="mt-4 text-sm text-ink-muted">{supportSlaText(en)}</p>
+          <p className="mt-2 text-sm text-ink-muted">{tr('可以關閉呢頁。', 'You can close this page.')}</p>
         </article>
+        <div className="mt-6">
+          <ReportStatusLookup />
+        </div>
       </div>
     )
   }
@@ -190,17 +197,27 @@ export default function FeedbackClient() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
       <header className="mb-8">
-        <h1 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">{tr('匿名意見', 'Anonymous feedback')}</h1>
+        <h1 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">{tr('意見回饋', 'Feedback')}</h1>
         <p className="mt-3 text-base leading-7 text-ink-soft">
           {tr(
-            '呢頁可以唔填。想保存嚟幫我哋改進產品，請先用 Google 登入。未登入送出唔會寫入。仍然完全免費。登入唔係付費牆，亦唔會解鎖任何收費內容。保存嗰行唔會記低你嘅帳戶、電郵或者 IP。冇分數，亦唔會催你交。',
-            'This page is optional. To keep it so we can improve the product, sign in with Google first. If you are not signed in, sending writes nothing. This is still completely free. Signing in is not a paywall and unlocks no paid content. A saved row does not keep your account, email or IP. There is no score, and nothing hurries you to send it.',
+            '上面工單唔使登入，送出有回條編號。下面功能意見表可以唔填；想保存嗰部分，請先用 Google 登入，未登入送出唔會寫入。基本功能免費，冇廣告。',
+            'The ticket above needs no sign-in and gives you a reference. The feature feedback form below is optional; sign in with Google first to save that part, otherwise sending it writes nothing. Core features are free, with no ads.',
           )}
         </p>
         <p className="mt-2 text-sm leading-6 text-ink-muted">
           {tr('慢慢揀就得，冇快慢之分。', 'Take your time. There is no pace to keep.')}
         </p>
+        <p className="mt-3 rounded-xl border border-line bg-surface-sunken px-4 py-3 text-sm leading-6 text-ink-soft">{supportSlaText(en)} {tr('下面功能意見表唔會逐一回覆；要回覆或查進度，請用上面工單。懷疑題目答案錯，亦可用題目下面回報掣。', 'The feature feedback form below does not get individual replies; use the ticket above for a reply or progress. For a possible wrong answer, you can also use the report button under the question.')}</p>
       </header>
+
+      {/* 報錯回條查詢放喺表格之前：查狀態嘅學生唔使填意見先搵到入口。
+          同報錯對話框共用同一元件，狀態講法一致。 */}
+      <div className="mb-6">
+        <SupportTicketForm />
+      </div>
+      <div className="mb-10">
+        <ReportStatusLookup />
+      </div>
 
       <form
         className="space-y-10"

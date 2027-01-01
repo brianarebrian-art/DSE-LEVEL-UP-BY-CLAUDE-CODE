@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:31:41.156Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round5-independent-input-2026-12-09.json",
+  "count": 3,
+  "passCount": 1,
+  "rejectCount": 2,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "計算得總位移 173/3 m、總時間 13.0 s，唯一符合選項 0。",
+          "題目屬高中物理力學範圍，四個選項均有效且無歧義。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 91
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "第一階段加速度為 (32−8)/12 = 2 m/s²，末速 10 m/s、位移 21 m。",
+          "第二階段加速度為 −28/12 m/s²，末速 16/3 m/s、位移 46/3 m。",
+          "滑行減速度為 2/3 m/s²，所需時間 8 s、位移 64/3 m；總位移 173/3 m，超過 55 m 標線。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 616,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 315,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 932,
+        "prompt_tokens_details": {},
+        "total_tokens": 1548,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "geo_hz_1",
+      "subject": "geography",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "靠攏率為 5−(−1)=6 cm/年，沿海溝相對速度為 3−(−2)=5 cm/年，方向為東北。",
+          "震源水平距離每增加 60 km，深度增加 30 km，即每 100 km 增 50 km；深度向陸側增加支持洋板塊向陸側傾沒。",
+          "火山帶距海溝為 7×30=210 km，超出題定的 180 至 200 km；只有選項 D 全部符合。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "題目屬板塊邊界、聚合運動及俯衝帶地震與火山分布的地理課題。",
+          "選項 A、B 的靠攏率錯誤；選項 B 的沿溝方向錯誤；選項 C 的俯衝方向錯誤。",
+          "題目提供座標定義、比例尺及判讀規則，所需答案可由題幹資料和基本課程知識確認。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 845,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 473,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1249
+        },
+        "total_tokens": 2097,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_PASS",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "甲的總和是24，AND結果01001₂有兩個1，符合條件。",
+          "乙也合格，但總和只有20；丙的AND不合格，丁的總和超過31。",
+          "因此甲是合格設定中總和最大的一組，答案唯一。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 10,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 90
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "甲：11+13=24；01011 AND 01101 = 01001₂。",
+          "乙：13+7=20；01101 AND 00111 = 00101₂。",
+          "丙：25+6=31，但 AND 結果為00000₂；丁：26+14=40，超過上限。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 790,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 516,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 835,
+        "prompt_tokens_details": {},
+        "total_tokens": 1625,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

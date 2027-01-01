@@ -8,19 +8,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "二次方程",
     "titleEn": "Quadratic Equations",
     "conceptZh": "判別式 b² − 4ac 決定二次方程實根的數目，同時決定拋物線與橫軸的位置關係：大於零為兩個交點，等於零為相切，小於零為不相交。",
-    "conceptEn": "判別式 b² − 4ac 決定二次方程實根的數目，同時決定拋物線與橫軸的位置關係：大於零為兩個交點，等於零為相切，小於零為不相交。",
+    "conceptEn": "The discriminant b² − 4ac determines the number of real roots of a quadratic equation and how the parabola is positioned relative to the x-axis: greater than zero means two intersection points, equal to zero means the parabola is tangent to the axis, and less than zero means they do not intersect.",
     "mustKnowZh": [
       "x² − 2x − 2 = 0 的判別式為 12，大於零，故有兩個相異實根，圖像與橫軸有兩個交點；x² + 2x + 5 = 0 的判別式為 −16，圖像整條在橫軸之上。",
-      "因式分解為 $(x - 1)(x - 3) = 0$。",
-      "因式分解為 $(x + 1)(x - 4) = 0$。"
+      "方程可因式分解為 $(x - 1)(x - 3) = 0$，故根為 $x = 1$ 或 $x = 3$。",
+      "方程可因式分解為 $(x + 1)(x - 4) = 0$，故根為 $x = -1$ 或 $x = 4$。"
     ],
     "mustKnowEn": [
-      "x² − 2x − 2 = 0 的判別式為 12，大於零，故有兩個相異實根，圖像與橫軸有兩個交點；x² + 2x + 5 = 0 的判別式為 −16，圖像整條在橫軸之上。",
-      "Factorise as $(x - 1)(x - 3) = 0$.",
-      "Factorise as $(x + 1)(x - 4) = 0$."
+      "For x² − 2x − 2 = 0, the discriminant is 12, which is greater than zero, so there are two distinct real roots and the graph meets the x-axis at two points; for x² + 2x + 5 = 0, the discriminant is −16, and the whole graph lies above the x-axis.",
+      "The equation factorises as $(x - 1)(x - 3) = 0$, so the roots are $x = 1$ or $x = 3$.",
+      "The equation factorises as $(x + 1)(x - 4) = 0$, so the roots are $x = -1$ or $x = 4$."
     ],
     "examTipZh": "題目若問「有多少個交點」或「圖像是否與橫軸相交」，一律轉為判別式問題；兩種問法指向同一項計算。",
-    "examTipEn": "題目若問「有多少個交點」或「圖像是否與橫軸相交」，一律轉為判別式問題；兩種問法指向同一項計算。",
+    "examTipEn": "If a question asks “how many intersection points are there” or “does the graph intersect the x-axis”, always turn it into a question about the discriminant; the two wordings point to the same calculation.",
     "commonTrapZh": "未把方程整理為一般式便讀出係數。例如 3x² = 2x + 5 必須先移項成 3x² − 2x − 5 = 0，否則 b 與 c 都會取錯。",
     "commonTrapEn": "$(x - 1) = 0$ gives $x = 1$ (flip the sign as you move it across), NOT $-1$. So $x = 1$ or $x = 3$ — every distractor here is a sign trap, so check each root.",
     "source": "sensei",
@@ -32,19 +32,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "概率",
     "titleEn": "Probability",
     "conceptZh": "互斥指兩事件不能同時發生，即 P(A 且 B) 等於零；獨立指一方發生與否不影響另一方，即 P(A 且 B) 等於 P(A) 乘 P(B)。兩者是不同性質。",
-    "conceptEn": "互斥指兩事件不能同時發生，即 P(A 且 B) 等於零；獨立指一方發生與否不影響另一方，即 P(A 且 B) 等於 P(A) 乘 P(B)。兩者是不同性質。",
+    "conceptEn": "Mutually exclusive means the two events cannot happen at the same time, i.e. P(A and B) equals zero; independent means whether one happens does not affect the other, i.e. P(A and B) equals P(A) multiplied by P(B). They are different properties.",
     "mustKnowZh": [
       "擲一枚骰子，出現一點與出現二點互斥；擲兩枚骰子，第一枚出現一點與第二枚出現二點則互相獨立。",
       "「同色」＝「兩紅」或「兩藍」：$\\frac{C_3^2 + C_4^2}{C_7^2} = \\frac{3+6}{21} = \\frac{9}{21} = \\frac{3}{7}$。",
-      "$\\frac{C_4^2 + C_6^2}{C_{10}^2} = \\frac{6+15}{45} = \\frac{21}{45} = \\frac{7}{15}$。"
+      "所求概率為 $\\frac{C_4^2 + C_6^2}{C_{10}^2} = \\frac{6+15}{45} = \\frac{21}{45} = \\frac{7}{15}$。"
     ],
     "mustKnowEn": [
-      "擲一枚骰子，出現一點與出現二點互斥；擲兩枚骰子，第一枚出現一點與第二枚出現二點則互相獨立。",
+      "When rolling one die, getting a one and getting a two are mutually exclusive; when rolling two dice, getting a one on the first die and a two on the second are independent of each other.",
       "“Same colour” = “two red” or “two blue”: $\\frac{C_3^2 + C_4^2}{C_7^2} = \\frac{3+6}{21} = \\frac{9}{21} = \\frac{3}{7}$.",
-      "$\\frac{C_4^2 + C_6^2}{C_{10}^2} = \\frac{6+15}{45} = \\frac{21}{45} = \\frac{7}{15}$."
+      "The required probability is $\\frac{C_4^2 + C_6^2}{C_{10}^2} = \\frac{6+15}{45} = \\frac{21}{45} = \\frac{7}{15}$."
     ],
     "examTipZh": "判斷之前先問：兩事件可否同時發生。不可以便是互斥，可以則再檢查機率是否相乘成立。",
-    "examTipEn": "判斷之前先問：兩事件可否同時發生。不可以便是互斥，可以則再檢查機率是否相乘成立。",
+    "examTipEn": "Before deciding, first ask: can the two events happen at the same time? If not, they are mutually exclusive; if they can, then check whether the probabilities multiply as required.",
     "commonTrapZh": "把互斥當成獨立。兩個機率皆非零的互斥事件必定不獨立，因為其一發生時另一必定不發生，影響顯然存在。",
     "commonTrapEn": "$\\frac{2}{3}$ gives the red-to-blue RATIO rather than a probability; $\\frac{3}{5}$ is the probability of blue; $\\frac{5}{2}$ inverts the fraction and exceeds 1, which is already impossible for a probability.",
     "source": "sensei"
@@ -55,19 +55,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "函數與建模",
     "titleEn": "Functions & Modelling",
     "conceptZh": "把二次函數寫成 a(x − h)² + k 之後，頂點為 (h, k)。當 a 大於零時 k 為最小值，a 小於零時 k 為最大值。",
-    "conceptEn": "把二次函數寫成 a(x − h)² + k 之後，頂點為 (h, k)。當 a 大於零時 k 為最小值，a 小於零時 k 為最大值。",
+    "conceptEn": "After writing a quadratic function in the form a(x − h)² + k, the vertex is (h, k). When a is greater than zero, k is the minimum value; when a is less than zero, k is the maximum value.",
     "mustKnowZh": [
       "y = x² − 6x + 5 改寫為 y = (x − 3)² − 4，可直接讀出頂點 (3, −4)，最小值為 −4，於 x = 3 時取得。",
       "配方得 $f(x) = -(x - 2)^2 + 5$，頂點在 $x = 2$，極大值 $= 5$（即頂點的 $y$ 值，非 $x$ 值）。",
       "配方得 $f(x) = (x + 1)^2 - 4$，頂點在 $x = -1$，極小值 $= -4$（即頂點的 $y$ 值，非 $x$ 值）。"
     ],
     "mustKnowEn": [
-      "y = x² − 6x + 5 改寫為 y = (x − 3)² − 4，可直接讀出頂點 (3, −4)，最小值為 −4，於 x = 3 時取得。",
+      "Rewriting y = x² − 6x + 5 as y = (x − 3)² − 4 lets you read off the vertex (3, −4) directly; the minimum value is −4, attained at x = 3.",
       "Completing the square: $f(x) = -(x - 2)^2 + 5$, vertex at $x = 2$, maximum value $= 5$ (the vertex's $y$-value, not its $x$-value).",
       "Completing the square: $f(x) = (x + 1)^2 - 4$, vertex at $x = -1$, minimum value $= -4$ (the vertex's $y$-value, not its $x$-value)."
     ],
     "examTipZh": "凡題目問最大值、最小值或對稱軸，一律先完成平方；三個問題在完成平方之後都是直接讀出來的。",
-    "examTipEn": "凡題目問最大值、最小值或對稱軸，一律先完成平方；三個問題在完成平方之後都是直接讀出來的。",
+    "examTipEn": "Whenever a question asks for the maximum value, the minimum value or the axis of symmetry, complete the square first; after completing the square, all three can be read off directly.",
     "commonTrapZh": "把 (x − 3)² 的頂點橫坐標讀成 −3。括號內是 x 減 h，故 h 等於 3，符號在此最容易看錯。",
     "commonTrapEn": "$14$ reads $x^2$ as $2x$; $15$ omits $x$ in the linear term; $7$ differentiates instead of evaluating.",
     "source": "sensei"
@@ -78,19 +78,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "三角函數",
     "titleEn": "Trigonometry",
     "conceptZh": "改動發生在括號內則影響橫向且方向相反：y = f(x − h) 是向右移 h。改動在括號外則影響縱向且方向直觀：y = f(x) + k 是向上移 k。",
-    "conceptEn": "改動發生在括號內則影響橫向且方向相反：y = f(x − h) 是向右移 h。改動在括號外則影響縱向且方向直觀：y = f(x) + k 是向上移 k。",
+    "conceptEn": "A change inside the brackets affects the horizontal direction, and in the opposite direction: y = f(x − h) is a shift of h to the right. A change outside the brackets affects the vertical direction, in the intuitive direction: y = f(x) + k is a shift of k upwards.",
     "mustKnowZh": [
       "由 y = x² 得 y = (x − 3)²，圖像向右移三個單位；得 y = x² + 3 則向上移三個單位。兩者的移動方向不同。",
       "由 $\\sin^2\\theta + \\cos^2\\theta = 1$：$\\cos\\theta = \\sqrt{1 - \\frac{9}{25}} = \\frac{4}{5}$（銳角取正）。",
-      "$\\sin\\theta = \\sqrt{1 - \\frac{25}{169}} = \\sqrt{\\frac{144}{169}} = \\frac{12}{13}$。"
+      "由 $\\sin^2\\theta + \\cos^2\\theta = 1$ 可得 $\\sin\\theta = \\sqrt{1 - \\frac{25}{169}} = \\sqrt{\\frac{144}{169}} = \\frac{12}{13}$。"
     ],
     "mustKnowEn": [
-      "由 y = x² 得 y = (x − 3)²，圖像向右移三個單位；得 y = x² + 3 則向上移三個單位。兩者的移動方向不同。",
+      "From y = x², y = (x − 3)² shifts the graph three units to the right, while y = x² + 3 shifts it three units upwards. The two move in different directions.",
       "From $\\sin^2\\theta + \\cos^2\\theta = 1$: $\\cos\\theta = \\sqrt{1 - \\frac{9}{25}} = \\frac{4}{5}$ (positive for an acute angle).",
-      "$\\sin\\theta = \\sqrt{1 - \\frac{25}{169}} = \\sqrt{\\frac{144}{169}} = \\frac{12}{13}$."
+      "From $\\sin^2\\theta + \\cos^2\\theta = 1$, $\\sin\\theta = \\sqrt{1 - \\frac{25}{169}} = \\sqrt{\\frac{144}{169}} = \\frac{12}{13}$."
     ],
     "examTipZh": "先判斷改動在括號內還是括號外，再決定橫向或縱向；括號內一律記住方向與符號相反。",
-    "examTipEn": "先判斷改動在括號內還是括號外，再決定橫向或縱向；括號內一律記住方向與符號相反。",
+    "examTipEn": "First decide whether the change is inside or outside the brackets, then decide whether it is horizontal or vertical; for changes inside the brackets, always remember that the direction is opposite to the sign.",
     "commonTrapZh": "把 y = f(x − 3) 當成向左移。括號內的減號對應向右，這一點與直覺相反，是本課題最常見的錯誤。",
     "commonTrapEn": "$\\frac{4}{5}$ is $\\cos A$; $\\frac{3}{4}$ is $\\tan A$; $\\frac{5}{3}$ inverts the fraction.",
     "source": "sensei",
@@ -102,19 +102,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "統計",
     "titleEn": "Statistics",
     "conceptZh": "標準差量度數據相對平均數的離散程度。數值大表示分佈分散，數值小表示集中，本身不含優劣判斷。",
-    "conceptEn": "標準差量度數據相對平均數的離散程度。數值大表示分佈分散，數值小表示集中，本身不含優劣判斷。",
+    "conceptEn": "The standard deviation measures how spread out the data are about the mean. A large value means the distribution is spread out and a small value means it is concentrated; by itself it carries no judgement of good or bad.",
     "mustKnowZh": [
       "兩班平均分同為六十分，甲班標準差為五，乙班為二十。甲班成績集中，乙班則高低懸殊，兩班的教學需要並不相同。",
-      "$\\frac{4+8+6+10+7}{5} = \\frac{35}{5} = 7$。",
+      "數據的平均數為 $\\frac{4+8+6+10+7}{5} = \\frac{35}{5} = 7$。",
       "$5$ 出現 3 次，最頻繁，故眾數為 $5$。"
     ],
     "mustKnowEn": [
-      "兩班平均分同為六十分，甲班標準差為五，乙班為二十。甲班成績集中，乙班則高低懸殊，兩班的教學需要並不相同。",
-      "$\\frac{4+8+6+10+7}{5} = \\frac{35}{5} = 7$.",
+      "Two classes both have a mean mark of 60; Class A has a standard deviation of 5 and Class B has one of 20. Class A's marks are concentrated, while Class B's vary widely, so the two classes have different teaching needs.",
+      "The mean of the data is $\\frac{4+8+6+10+7}{5} = \\frac{35}{5} = 7$.",
       "$5$ appears three times (most frequent), so the mode is $5$."
     ],
     "examTipZh": "比較兩組數據時必須同時提及平均數與標準差；只講其中一項，無法說明兩組分佈的差異。",
-    "examTipEn": "比較兩組數據時必須同時提及平均數與標準差；只講其中一項，無法說明兩組分佈的差異。",
+    "examTipEn": "When comparing two sets of data, you must mention both the mean and the standard deviation; mentioning only one cannot explain how the two distributions differ.",
     "commonTrapZh": "把標準差小理解為成績好。標準差只講分散程度，一班全部不及格亦可以有很小的標準差。",
     "commonTrapEn": "$50$ is the sum without dividing; $20$ adds only the first and last; $12$ is the range.",
     "source": "sensei"
@@ -125,19 +125,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "對數與指數",
     "titleEn": "Logarithms & Exponents",
     "conceptZh": "對數把乘除轉為加減：log(ab) = log a + log b，log(a/b) = log a − log b，log(aⁿ) = n log a。加法與減法本身不能拆開。",
-    "conceptEn": "對數把乘除轉為加減：log(ab) = log a + log b，log(a/b) = log a − log b，log(aⁿ) = n log a。加法與減法本身不能拆開。",
+    "conceptEn": "Logarithms turn multiplication and division into addition and subtraction: log(ab) = log a + log b, log(a/b) = log a − log b, and log(aⁿ) = n log a. Addition and subtraction themselves cannot be split up.",
     "mustKnowZh": [
       "log(a + b) 不等於 log a + log b；(log a)/(log b) 不等於 log(a/b)；(log a)ⁿ 不等於 n log a。三者都是常見的誤寫。",
       "$2^3 = 8$，故 $\\log_2 8 = 3$。",
-      "$10^3 = 1000$，故值為 $3$。"
+      "由 $10^3 = 1000$ 可知 $\\log_{10} 1000 = 3$。"
     ],
     "mustKnowEn": [
-      "log(a + b) 不等於 log a + log b；(log a)/(log b) 不等於 log(a/b)；(log a)ⁿ 不等於 n log a。三者都是常見的誤寫。",
+      "log(a + b) is not equal to log a + log b; (log a)/(log b) is not equal to log(a/b); and (log a)ⁿ is not equal to n log a. All three are common errors in writing.",
       "$2^3 = 8$, so $\\log_2 8 = 3$.",
-      "$10^3 = 1000$, so the value is $3$."
+      "Since $10^3 = 1000$, $\\log_{10} 1000 = 3$."
     ],
     "examTipZh": "每次動用定律前，先確認括號內是乘、除還是次方。是加減便不能拆，只能先計出括號內的值。",
-    "examTipEn": "每次動用定律前，先確認括號內是乘、除還是次方。是加減便不能拆，只能先計出括號內的值。",
+    "examTipEn": "Before using a law each time, first check whether what is inside the brackets is a product, a quotient or a power. If it is a sum or a difference, it cannot be split up; you can only work out the value inside the brackets first.",
     "commonTrapZh": "把 log a − log b 與 (log a)/(log b) 混用。前者等於 log(a/b)，後者是換底公式的形式，兩者意義完全不同。",
     "commonTrapEn": "keeping $x=-2$ ignores the domain; $x = 2$ misreads the root of $(x + 2)$; $x = 8$ stops at $2^{3}$.",
     "source": "sensei"
@@ -173,19 +173,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "百分數與利率",
     "titleEn": "Percentages & Interest",
     "conceptZh": "累積頻數曲線的縱軸是累積至該點的數據數目。要讀中位數便在總數一半的位置橫向切入，再向下讀出對應數值。",
-    "conceptEn": "累積頻數曲線的縱軸是累積至該點的數據數目。要讀中位數便在總數一半的位置橫向切入，再向下讀出對應數值。",
+    "conceptEn": "The vertical axis of a cumulative frequency curve is the number of data values accumulated up to that point. To read off the median, go across from half the total, then down to read the corresponding value.",
     "mustKnowZh": [
       "四十個數據的累積頻數曲線，中位數在縱軸二十處讀出；下四分位數在十處，上四分位數在三十處。",
       "售價 $= 200 \\times (1 + 20\\%) = 200 \\times 1.20 = 240$。",
       "單利 $I = \\frac{P\\,r\\,t}{100} = \\frac{1000\\times5\\times3}{100} = 150$。"
     ],
     "mustKnowEn": [
-      "四十個數據的累積頻數曲線，中位數在縱軸二十處讀出；下四分位數在十處，上四分位數在三十處。",
+      "For a cumulative frequency curve of forty data values, the median is read off at 20 on the vertical axis; the lower quartile is at 10 and the upper quartile is at 30.",
       "Selling price $= 200 \\times (1 + 20\\%) = 200 \\times 1.20 = 240$.",
       "Simple interest $I = \\frac{P\\,r\\,t}{100} = \\frac{1000\\times5\\times3}{100} = 150$."
     ],
     "examTipZh": "先在縱軸算好要用的位置並標記，再一次過讀出三個四分位數，比逐個重新計算省時而且不易出錯。",
-    "examTipEn": "先在縱軸算好要用的位置並標記，再一次過讀出三個四分位數，比逐個重新計算省時而且不易出錯。",
+    "examTipEn": "First work out and mark the positions you need on the vertical axis, then read off all three quartiles in one go; this is quicker and less error-prone than working them out one by one again.",
     "commonTrapZh": "把累積頻數當作頻數來讀。累積頻數曲線必定不下降，若讀出「某組頻數」需要相鄰兩點相減。",
     "commonTrapEn": "$\\$190$ decreases instead.",
     "source": "sensei"
@@ -221,19 +221,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "不等式",
     "titleEn": "Inequalities",
     "conceptZh": "解二次不等式應先求出對應方程的根，再按開口方向判斷函數值在哪些區間為正或為負，而非死記符號規則。",
-    "conceptEn": "解二次不等式應先求出對應方程的根，再按開口方向判斷函數值在哪些區間為正或為負，而非死記符號規則。",
+    "conceptEn": "To solve a quadratic inequality, first find the roots of the corresponding equation, then use the direction in which the parabola opens to decide in which intervals the function values are positive or negative, rather than memorising sign rules.",
     "mustKnowZh": [
       "x² − x − 6 > 0 的根為 −2 與 3，開口向上，函數值在兩根之外為正，故解為 x < −2 或 x > 3。",
-      "移項得 $x > 3$。",
+      "解不等式時移項得 $x > 3$，故不等式的解為 $x > 3$。",
       "移項得 $2x > 8$，兩邊除以正數 $2$，不等號方向不變，$x > 4$。"
     ],
     "mustKnowEn": [
-      "x² − x − 6 > 0 的根為 −2 與 3，開口向上，函數值在兩根之外為正，故解為 x < −2 或 x > 3。",
-      "Moving the constant across gives $x > 3$.",
+      "The roots of x² − x − 6 > 0 are −2 and 3, and the parabola opens upwards, so the function values are positive outside the two roots; hence the solution is x < −2 or x > 3.",
+      "Rearranging the inequality gives $x > 3$, so the solution of the inequality is $x > 3$.",
       "Rearranging, $2x > 8$; dividing by the positive number $2$ keeps the sign, so $x > 4$."
     ],
     "examTipZh": "在草稿畫一條粗略的拋物線並標出兩根，再看題目要求高於還是低於橫軸，直接讀出區間，比背規則穩妥。",
-    "examTipEn": "在草稿畫一條粗略的拋物線並標出兩根，再看題目要求高於還是低於橫軸，直接讀出區間，比背規則穩妥。",
+    "examTipEn": "Sketch a rough parabola and mark the two roots, then see whether the question requires the part above or below the x-axis and read off the interval directly; this is more reliable than memorising rules.",
     "commonTrapZh": "把「兩根之外」與「兩根之間」調轉，或在開口向下時仍沿用開口向上的結論。開口方向必須先確定。",
     "commonTrapEn": "$-3$ changes sign when moved, so it is not $x > -3$.",
     "source": "sensei"
@@ -470,19 +470,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "指數定律",
     "titleEn": "Laws of Indices",
     "conceptZh": "對數把乘除轉為加減：log(ab) = log a + log b，log(a/b) = log a − log b，log(aⁿ) = n log a。加法與減法本身不能拆開。",
-    "conceptEn": "對數把乘除轉為加減：log(ab) = log a + log b，log(a/b) = log a − log b，log(aⁿ) = n log a。加法與減法本身不能拆開。",
+    "conceptEn": "Logarithms turn multiplication and division into addition and subtraction: log(ab) = log a + log b, log(a/b) = log a − log b, and log(aⁿ) = n log a. Addition and subtraction themselves cannot be split up.",
     "mustKnowZh": [
       "log(a + b) 不等於 log a + log b；(log a)/(log b) 不等於 log(a/b)；(log a)ⁿ 不等於 n log a。三者都是常見的誤寫。",
       "兩式相乘：$(2^x 3^x)(2^y 3^y)=108\\times 72=7776$，即 $6^{x+y}=6^5$，故 $x+y=5$。",
       "同底數相乘，指數相加：$x^{2} \\cdot x^{3} = x^{2+3} = x^{5}$。"
     ],
     "mustKnowEn": [
-      "log(a + b) 不等於 log a + log b；(log a)/(log b) 不等於 log(a/b)；(log a)ⁿ 不等於 n log a。三者都是常見的誤寫。",
+      "log(a + b) is not equal to log a + log b; (log a)/(log b) is not equal to log(a/b); and (log a)ⁿ is not equal to n log a. All three are common errors in writing.",
       "Multiplying the two equations: $(2^x 3^x)(2^y 3^y)=108\\times 72=7776$, that is $6^{x+y}=6^5$, so $x+y=5$.",
       "Same base multiplied ⇒ add exponents: $x^{5}$."
     ],
     "examTipZh": "每次動用定律前，先確認括號內是乘、除還是次方。是加減便不能拆，只能先計出括號內的值。",
-    "examTipEn": "每次動用定律前，先確認括號內是乘、除還是次方。是加減便不能拆，只能先計出括號內的值。",
+    "examTipEn": "Before using a law each time, first check whether what is inside the brackets is a product, a quotient or a power. If it is a sum or a difference, it cannot be split up; you can only work out the value inside the brackets first.",
     "commonTrapZh": "把 log a − log b 與 (log a)/(log b) 混用。前者等於 log(a/b)，後者是換底公式的形式，兩者意義完全不同。",
     "commonTrapEn": "$x^{6}$ multiplies the exponents.",
     "source": "sensei"
@@ -493,17 +493,17 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "一次函數",
     "titleEn": "Linear Functions",
     "conceptZh": "改動發生在括號內則影響橫向且方向相反：y = f(x − h) 是向右移 h。改動在括號外則影響縱向且方向直觀：y = f(x) + k 是向上移 k。",
-    "conceptEn": "改動發生在括號內則影響橫向且方向相反：y = f(x − h) 是向右移 h。改動在括號外則影響縱向且方向直觀：y = f(x) + k 是向上移 k。",
+    "conceptEn": "A change inside the brackets affects the horizontal direction, and in the opposite direction: y = f(x − h) is a shift of h to the right. A change outside the brackets affects the vertical direction, in the intuitive direction: y = f(x) + k is a shift of k upwards.",
     "mustKnowZh": [
       "由 y = x² 得 y = (x − 3)²，圖像向右移三個單位；得 y = x² + 3 則向上移三個單位。兩者的移動方向不同。",
       "代入 $x=2$：$f(2) = 2(2) + 1 = 4 + 1 = 5$。"
     ],
     "mustKnowEn": [
-      "由 y = x² 得 y = (x − 3)²，圖像向右移三個單位；得 y = x² + 3 則向上移三個單位。兩者的移動方向不同。",
+      "From y = x², y = (x − 3)² shifts the graph three units to the right, while y = x² + 3 shifts it three units upwards. The two move in different directions.",
       "Substitute $x=2$: $2(2)+1=5$."
     ],
     "examTipZh": "先判斷改動在括號內還是括號外，再決定橫向或縱向；括號內一律記住方向與符號相反。",
-    "examTipEn": "先判斷改動在括號內還是括號外，再決定橫向或縱向；括號內一律記住方向與符號相反。",
+    "examTipEn": "First decide whether the change is inside or outside the brackets, then decide whether it is horizontal or vertical; for changes inside the brackets, always remember that the direction is opposite to the sign.",
     "commonTrapZh": "把 y = f(x − 3) 當成向左移。括號內的減號對應向右，這一點與直覺相反，是本課題最常見的錯誤。",
     "commonTrapEn": "When revising “Linear Functions”, check definitions and units carefully.",
     "source": "sensei"
@@ -588,19 +588,19 @@ export const notes: Record<string, StudyNote> = {
     "titleZh": "餘式與因式定理",
     "titleEn": "Remainder & Factor Theorem",
     "conceptZh": "多項式 f(x) 除以 (x − a) 的餘式為 f(a)，此為餘式定理；當 f(a) 等於零時 (x − a) 為 f(x) 的因式，此為因式定理，即餘式定理的特例。",
-    "conceptEn": "多項式 f(x) 除以 (x − a) 的餘式為 f(a)，此為餘式定理；當 f(a) 等於零時 (x − a) 為 f(x) 的因式，此為因式定理，即餘式定理的特例。",
+    "conceptEn": "When a polynomial f(x) is divided by (x − a), the remainder is f(a); this is the remainder theorem. When f(a) equals zero, (x − a) is a factor of f(x); this is the factor theorem, a special case of the remainder theorem.",
     "mustKnowZh": [
       "f(x) = x³ − 2x² − 5x + 6，代入 f(1) = 0，故 (x − 1) 是因式，其後可用長除法或比較係數求出其餘因式。",
       "$2x^2+5x-12=(2x-3)(x+4)$，故 $(2x-3)$ 是其因式。",
       "餘式定理：餘數 $= f(1) = 1^2 - 3(1) + 1 = 1 - 3 + 1 = -1$。"
     ],
     "mustKnowEn": [
-      "f(x) = x³ − 2x² − 5x + 6，代入 f(1) = 0，故 (x − 1) 是因式，其後可用長除法或比較係數求出其餘因式。",
+      "For f(x) = x³ − 2x² − 5x + 6, substituting gives f(1) = 0, so (x − 1) is a factor; the remaining factors can then be found by long division or by comparing coefficients.",
       "$2x^2+5x-12=(2x-3)(x+4)$, so $(2x-3)$ is a factor.",
       "Remainder theorem: remainder $= f(1) = -1$."
     ],
     "examTipZh": "找因式時由 c 的因數逐個試代，通常在頭數個之內命中；命中一個之後立即降次，餘下的用二次方程處理。",
-    "examTipEn": "找因式時由 c 的因數逐個試代，通常在頭數個之內命中；命中一個之後立即降次，餘下的用二次方程處理。",
+    "examTipEn": "When looking for a factor, try substituting the factors of c one by one; you will usually hit one within the first few tries. As soon as you find one, reduce the degree at once and deal with what remains as a quadratic equation.",
     "commonTrapZh": "除以 (x + 2) 時代入 x = 2。應代入使括號為零的值，即 x = −2，符號錯誤會令整題方向偏離。",
     "commonTrapEn": "$5$ substitutes $x=-1$.",
     "source": "sensei"

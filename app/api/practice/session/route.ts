@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server'
 import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { getSyncUserId } from '@/lib/auth/server'
-import { loadSubjectQuestions } from '@/data/questions/load'
+import { loadSampledBank } from '@/lib/practice/bankCache'
 import type { MCQuestion } from '@/data/questions/types'
 import { SESSION_SIZE } from '@/lib/entitlements'
 import {
   assertNoAnswerLeak,
-  buildSession,
+  buildSessionV3,
   isPilotSubject,
   serverGradeEnabled,
   serverGradeReady,
@@ -21,19 +21,13 @@ export const dynamic = 'force-dynamic'
 export async function POST(request: Request) {
   if (!serverGradeEnabled()) {
     return NextResponse.json(
-      {
-        error: 'server_grade_disabled',
-        hint: 'Set PRACTICE_SERVER_GRADE=1 after charter 2B sign-off',
-      },
+      { error: 'server_grade_disabled' },
       { status: 503 },
     )
   }
   if (!serverGradeReady()) {
     return NextResponse.json(
-      {
-        error: 'hmac_secret_required',
-        hint: 'Set PRACTICE_SESSION_HMAC_SECRET to a random string ≥32 characters',
-      },
+      { error: 'server_grade_disabled' },
       { status: 503 },
     )
   }
@@ -66,15 +60,20 @@ export async function POST(request: Request) {
       ? Math.floor(read.value.size)
       : SESSION_SIZE
 
-  const all = await loadSubjectQuestions(subjectId)
-  const mc = all.filter((q): q is MCQuestion => q.type === 'mc')
+  // DB 內分層抽一節 MC，唔載入成科池（egress 減量 2026-12-18）。
+  const sampled = await loadSampledBank(subjectId, {
+    types: ['mc'],
+    limit: size,
+    seed: `session:${subjectId}:${Date.now()}:${Math.random()}`,
+  })
+  const mc = sampled.filter((q): q is MCQuestion => q.type === 'mc')
   if (mc.length === 0) {
     return NextResponse.json({ error: 'empty_bank' }, { status: 404 })
   }
 
-  let built: ReturnType<typeof buildSession>
+  let built: ReturnType<typeof buildSessionV3>
   try {
-    built = buildSession(subjectId, mc, size)
+    built = buildSessionV3(subjectId, mc, size)
   } catch {
     return NextResponse.json({ error: 'session_build_failed' }, { status: 500 })
   }

@@ -44,7 +44,7 @@ export default function BreathingExercise() {
         ? en ? 'Hold… (7s)' : '屏息⋯⋯（7 秒）'
         : phase === 'out'
           ? en ? 'Breathe out… (8s)' : '呼氣⋯⋯（8 秒）'
-          : en ? 'Take a break — no questions now.' : '而家唔使做題，我哋一齊唞一唞。'
+          : en ? 'Take a break. No questions now. We breathe together, step by step.' : '而家唔使做題。我哋一齊唞一唞，一步一步嚟。'
 
   const scale = phase === 'in' || phase === 'hold' ? 1.45 : 1
   const duration = phase === 'idle' ? 300 : PHASE_MS[phase]
@@ -56,7 +56,7 @@ export default function BreathingExercise() {
         {en ? '4-7-8 breathing' : '4-7-8 呼吸練習'}
       </div>
 
-      <div className="flex items-center justify-center h-40 mb-4">
+      <div className="mb-4 flex h-40 shrink-0 items-center justify-center">
         <div
           className="w-24 h-24 rounded-full bg-accent/15 border border-accent/40 flex items-center justify-center"
           style={{
@@ -78,23 +78,28 @@ export default function BreathingExercise() {
       {phase === 'idle' ? (
         <button
           onClick={() => setPhase('in')}
-          className="bg-surface-sunken hover:bg-surface-sunken text-accent border border-accent/30 font-medium px-6 py-2.5 rounded-xl transition-all"
+          className="btn-primary"
         >
           {en ? 'Start' : '開始'}
         </button>
       ) : (
         <button
           onClick={stop}
-          className="inline-flex items-center gap-2 text-ink-muted hover:text-ink-soft border border-line-strong px-6 py-2.5 rounded-xl transition-all"
+          className="btn-secondary"
         >
           <Square size={14} /> {en ? 'Stop' : '停止'}
         </button>
       )}
 
-      <p className="text-[11px] text-ink-muted mt-4 leading-relaxed">
+      <p className="mt-4 text-[13px] leading-relaxed text-ink-soft">
         {en
-          ? 'This is a simple relaxation exercise, not a medical or counselling service. If distress persists, talk to your school social worker, or call The Samaritans 24-hour hotline: 2896 0000.'
-          : '本功能只係簡單放鬆練習，並非醫療或心理輔導服務。如情緒持續困擾，請搵學校社工傾傾，或致電撒瑪利亞會 24 小時熱線 2896 0000。'}
+          ? 'This is a simple relaxation exercise, not a medical or counselling service. If distress persists, talk to your school social worker, or call:'
+          : '本功能只係簡單放鬆練習，並非醫療或心理輔導服務。如情緒持續困擾，請搵學校社工傾傾，或致電：'}
+      </p>
+      <p className="hotline-card mt-2 flex flex-wrap items-center justify-center gap-2 text-[15px] font-medium">
+        <a href="tel:28960000" className="hotline-link text-[var(--btn-primary)]">2896 0000</a>
+        <a href="tel:23820000" className="hotline-link text-[var(--btn-primary)]">2382 0000</a>
+        <a href="tel:18288" className="hotline-link text-[var(--btn-primary)]">18288</a>
       </p>
     </div>
   )

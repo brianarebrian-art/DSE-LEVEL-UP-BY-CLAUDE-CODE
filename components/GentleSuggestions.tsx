@@ -39,12 +39,12 @@ export default function GentleSuggestions() {
     <div className="bg-surface-raised border border-line rounded-2xl p-6 mb-10">
       <div className="flex items-center gap-2.5 mb-1">
         <Sparkles size={18} aria-hidden className="text-gold shrink-0" />
-        <h2 className="text-lg font-medium text-ink">{en ? 'A few suggestions' : '今日幾句建議'}</h2>
+        <h2 className="text-lg font-medium text-ink">{en ? 'One small step, if you want it' : '一小步建議，你揀'}</h2>
       </div>
       <p className="text-xs text-ink-muted mb-4 leading-relaxed">
         {en
-          ? 'Suggestions, not tasks. Swipe any of them away — nothing is deducted.'
-          : '係建議，唔係任務。唔啱就撳走佢，唔會扣任何嘢。'}
+          ? 'Suggestions, not tasks. You choose. Tap the × to dismiss any of them and nothing is deducted. Today, just one small step is enough.'
+          : '係建議，唔係任務，由你揀。唔啱就撳 × 關閉佢，唔會扣任何嘢。今日先做好這一小步就可以。'}
       </p>
 
       <ul className="space-y-2.5">
@@ -58,7 +58,7 @@ export default function GentleSuggestions() {
               {s.href && (
                 <Link
                   href={s.href}
-                  className="inline-block mt-2 text-xs text-accent hover:underline font-medium"
+                  className="inline-flex min-h-11 items-center mt-1 text-sm text-accent hover:underline font-medium"
                 >
                   {(en ? s.actionEn : s.actionZh) ?? (en ? 'Open' : '去睇睇')} →
                 </Link>
@@ -68,7 +68,7 @@ export default function GentleSuggestions() {
               onClick={() => dismiss(s.id)}
               aria-label={en ? 'Dismiss this suggestion for today' : '今日唔顯示呢條建議'}
               title={en ? 'Not today' : '今日唔啱'}
-              className="shrink-0 min-h-8 min-w-8 w-8 h-8 rounded-lg flex items-center justify-center text-ink-muted hover:text-ink-soft hover:bg-surface transition-colors"
+              className="shrink-0 min-h-11 min-w-11 w-11 h-11 rounded-lg flex items-center justify-center text-ink-muted hover:text-ink-soft hover:bg-surface transition-colors"
             >
               <X size={15} />
             </button>

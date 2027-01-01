@@ -2,6 +2,7 @@ import { completeSeoMetadata } from '@/lib/seo'
 import { redirect } from 'next/navigation'
 import { getSyncUserId } from '@/lib/auth/server'
 import SignUpPageClient from './SignUpPageClient'
+import { safeInternalPath } from '@/lib/auth/safeRedirect'
 
 // 拆殼原因見 app/about/page.tsx —— Next.js 只認 server component 嘅 `metadata`。
 export const metadata = completeSeoMetadata({
@@ -10,8 +11,10 @@ export const metadata = completeSeoMetadata({
 }, '/sign-up')
 
 // Already signed in → dashboard. getSyncUserId() = Supabase auth.users.id.
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ next?: string | string[] }> }) {
   if (await getSyncUserId()) redirect('/dashboard')
-
-  return <SignUpPageClient />
+  const params = await searchParams
+  const rawNext = Array.isArray(params.next) ? params.next[0] : params.next
+  const next = safeInternalPath(rawNext, '/dashboard?sync=ok')
+  return <SignUpPageClient next={next} />
 }
