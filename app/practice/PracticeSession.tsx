@@ -111,6 +111,7 @@ function prepareQuestion(q: PublicMc): PreparedQuestion {
   // Allowlist. Catalog fields are copied one by one so a leaked key cannot ride along.
   const stored: Question = {
     id: q.id,
+    displayId: q.displayId,
     type: 'mc',
     subject: q.subject,
     topic: q.topic,
