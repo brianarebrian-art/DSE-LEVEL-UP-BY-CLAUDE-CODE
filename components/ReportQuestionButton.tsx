@@ -239,10 +239,6 @@ export default function ReportQuestionButton({
                   ? 'Pick the kind of problem and press Send. No sign-in needed: this is an anonymous ticket. We receive only the question ID and the kind of problem, not who you are. A person reads every report; if we are wrong, the question gets fixed or withdrawn.'
                   : '揀問題類別，撳「送出」就得。唔使登入，呢個係匿名工單。我哋只會收到題號同問題類別，唔會知道你係邊個。每一份報告都有真人睇；如果證實係我哋錯，條題會改或者落架。'}
               </p>
-              <p className="mt-2 font-mono text-xs text-ink-muted">
-                {en ? 'Question ID' : '題號'}: {questionId}
-              </p>
-
               {/* 已有編號嘅學生唔使再報一次先查到。入口要喺對話框一開就見到，
                   唔可以收喺最底。查詢元件同 /feedback 共用。 */}
               <div className="mt-3">
@@ -400,7 +396,7 @@ export default function ReportQuestionButton({
                 readOnly
                 value={body}
                 rows={5}
-                className="mt-1.5 w-full rounded-lg border border-line bg-surface-sunken px-3 py-2 font-mono text-xs leading-relaxed text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                className="mt-1.5 w-full rounded-lg border border-line bg-surface-sunken px-3 py-2 text-sm leading-relaxed text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
               />
 
               <div className="mt-4 flex flex-wrap gap-2">

@@ -334,7 +334,7 @@ export default function A11yPanel() {
         aria-expanded={open}
         aria-label={en ? 'Open reading settings' : '開啟閱讀設定'}
         title={en ? 'Reading settings · text size, easy-read font, reading ruler' : '閱讀設定 · 字級、易讀字體、閱讀尺'}
-        className="a11y-fab btn-secondary no-print fixed floating-bottom floating-left z-50 !min-h-[44px] shrink-0 whitespace-nowrap text-sm"
+        className={`a11y-fab btn-secondary no-print fixed floating-bottom floating-left z-50 !min-h-[44px] shrink-0 whitespace-nowrap text-sm ${open ? 'pointer-events-none opacity-0' : ''}`}
       >
         {/* 通用無障礙圖標（/public/icons，向量重繪自用戶提供嘅參考圖 —— 原檔係實色底
             OG 圖，SVG 重繪先有真透明背景）。無障礙名稱由 button aria-label 提供。
@@ -345,7 +345,7 @@ export default function A11yPanel() {
 
       {open && (
         <div
-          className="no-print fixed floating-bottom-3 floating-panel-max-h floating-left z-50 w-72 max-w-[calc(100vw-var(--sidebar-w)-2rem)] bg-surface-sunken border border-line-strong rounded-2xl p-4 pb-8 shadow-xl"
+          className="no-print fixed floating-bottom-3 floating-panel-max-h floating-left z-[60] w-72 max-w-[calc(100vw-var(--sidebar-w)-2rem)] bg-surface-sunken border border-line-strong rounded-2xl p-4 pb-8 shadow-xl"
           role="dialog"
           aria-label={en ? 'Reading settings' : '閱讀設定'}
         >
@@ -660,8 +660,8 @@ export default function A11yPanel() {
  <span className="block text-sm">{en ? 'Focus light' : 'Focus 專注燈'}</span>
  <span className="block text-xs text-ink-muted">
                   {en
-                    ? 'Dims everything around the question. Shift + F while practising.'
-                    : '做題時周邊淡落，題目卡維持全亮。練習頁可撳 Shift + F。'}
+                    ? 'Dims everything around the question and leaves the question card bright. This switch works on a phone. Shift + F is an extra shortcut only when a keyboard is connected.'
+                    : '做題時周邊淡落，題目卡維持全亮。電話直接撳呢個掣。有鍵盤先可以用 Shift + F。'}
                 </span>
  </span>
  </span>

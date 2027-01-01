@@ -157,8 +157,8 @@ export default function TransparencyClient({
         {/* 2026-09-30（UX 循環 LOOP 12）：講清楚每題有咩、冇咩資料，冇嘅就唔標示。 */}
         <p className="text-ink-soft leading-relaxed mb-5">
           {en
-            ? 'Every question has an ID, shown under the explanation after you answer; quote it when you report a problem. Each question label backfills the syllabus version from the question record and the subject bank’s last-update date, and labels both scopes plainly: topic-level mapping, not verified question by question, and not a per-question revision date. It always says the question was not reviewed question by question by a registered teacher.'
-            : '每條題目都有題號，答完之後喺解析底部見到；報錯時引用題號就得。每題標籤會回填考綱版本（題目紀錄年份）同本科題庫最後更新日期，並標明範圍：課題層面對照、未逐題驗證，更新日期唔係逐題修訂日期。標籤會寫明未經註冊教師逐題審定，唔會用課題層面對照扮逐題紀錄。'}
+            ? 'Reporting a problem sends the question reference with the report, so you do not need to copy a code. Each question label backfills the syllabus version from the question record and the subject bank’s last-update date, and labels both scopes plainly: topic-level mapping, not verified question by question, and not a per-question revision date. It always says the question was not reviewed question by question by a registered teacher.'
+            : '報錯時會一併帶上題目編號，你唔使抄。每題標籤會回填考綱版本（題目紀錄年份）同本科題庫最後更新日期，並標明範圍：課題層面對照、未逐題驗證，更新日期唔係逐題修訂日期。標籤會寫明未經註冊教師逐題審定，唔會用課題層面對照扮逐題紀錄。'}
         </p>
         <h3 className="text-base font-medium text-ink mb-2">{en ? 'Live published inventory' : '即時已上線題數'}</h3>
         {counts !== null && (

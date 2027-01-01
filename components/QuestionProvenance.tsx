@@ -51,12 +51,7 @@ export default function QuestionProvenance({ questionId, subjectId, year, meta }
 
   return (
     <div className="mt-3 border-t border-gold/15 pt-3">
-      {/* 2026-09-30（UX 循環 LOOP 12，P1-G）：顯示題號，學生向老師或我哋提問時可以直接引用。
-          D6：考綱版本同本科題庫更新日期回填顯示並標明範圍；/transparency#provenance 有說明。 */}
-      <p className="mb-1 text-xs text-ink-muted">
-        {en ? 'Question ID ' : '題號 '}
-        <span className="font-mono select-all text-ink-soft">{questionId}</span>
-      </p>
+      {/* 題目編號只隨報錯送出，不在解釋下面印出原始 id。考綱範圍標籤仍然顯示。 */}
       {provenanceLines(meta ?? backfilledProvenance(subjectId, year, pending.length ? 'pending-fix' : machineRestored ? 'machine-recomputed' : 'machine-checked'), en).map((line) => (
         <p key={line} className="mb-0.5 text-xs leading-relaxed text-ink-muted">{line}</p>
       ))}

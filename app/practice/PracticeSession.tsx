@@ -512,12 +512,19 @@ export default function PracticeSession({
       const reduce =
         window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
         document.documentElement.classList.contains('no-motion')
-      // 內層捲動只把解析頂部帶進視窗底部一帶，下一題掣維持在欄底，已聚焦的選項盡量仍留在畫面內。
+      // 解釋卡若被欄底切走，就把卡頂捲到黏頂列之下。下一題列在捲動區外面，唔會蓋住文字。
       const scroller = el.closest('.practice-revealed-scroll')
       if (scroller instanceof HTMLElement) {
         const scrollerRect = scroller.getBoundingClientRect()
-        const delta = el.getBoundingClientRect().top - (scrollerRect.bottom - 160)
-        if (delta > 8) scroller.scrollBy({ top: delta, behavior: reduce ? 'auto' : 'smooth' })
+        const header = scroller.querySelector('.practice-sticky-head')
+        const headerH = header instanceof HTMLElement ? header.getBoundingClientRect().height : 0
+        const visibleTop = scrollerRect.top + headerH + 8
+        const visibleBottom = scrollerRect.bottom - 8
+        const elRect = el.getBoundingClientRect()
+        const fits = elRect.top >= visibleTop - 8 && elRect.bottom <= visibleBottom + 8
+        if (!fits && elRect.top > visibleTop + 8) {
+          scroller.scrollBy({ top: elRect.top - visibleTop, behavior: reduce ? 'auto' : 'smooth' })
+        }
         return
       }
       const delta = feedbackScrollDelta(el.getBoundingClientRect().top, window.innerHeight)
@@ -548,6 +555,22 @@ export default function PracticeSession({
           const isCorrect = graded.correct
           setReveal(graded)
           setAnswerState({ selectedZh: zh, isCorrect })
+          // 未撳「下一題」離開時，進行中的作答都要留低，進度頁先不會當成尚未開始。
+          // 答案放在 answers[current]，同 main 的續做格式一致。
+          saveActiveSession({
+            v: 1,
+            subjectId,
+            topicFilter: topicFilter ?? null,
+            mode,
+            questionIds: questions.map((q) => q.id),
+            answers: [...answers, { selectedZh: zh, isCorrect }].map((a) => (
+              a ? { selectedZh: a.selectedZh, isCorrect: a.isCorrect } : null
+            )),
+            current,
+            elapsed: Math.floor((Date.now() - startTime) / 1000),
+            updatedAt: Date.now(),
+          })
+          notifyProgressChanged()
           setPickedCause(null)
           setWishOpen(false)
           setHackOpen(false)
@@ -598,7 +621,7 @@ export default function PracticeSession({
         })
         .finally(() => setChecking(false))
     },
-    [answerState, currentQ, subjectId, checking, locale, current, answers.length, totalQ, countIfSignedIn],
+    [answerState, currentQ, subjectId, checking, locale, current, answers, questions, topicFilter, mode, startTime, totalQ, countIfSignedIn],
   )
 
   const confirmPending = useCallback(() => {
@@ -746,6 +769,7 @@ export default function PracticeSession({
         // 用重排之後嘅次序 —— 唔係嘅話，refresh 返嚟會見到另一條題
         questionIds: ordered.map((q) => q.id),
         answers: newAnswers.map((a) => (a ? { selectedZh: a.selectedZh, isCorrect: a.isCorrect } : null)),
+        openAnswer: null,
         current: current + 1,
         elapsed: Math.floor((Date.now() - startTime) / 1000),
         updatedAt: Date.now(),
@@ -947,6 +971,9 @@ export default function PracticeSession({
     // A mid-question sign-in stores the revealed answer at `current`.
     // Put it back on screen and keep earlier answers in the scored list.
     const onThis = at >= 0 && at < savedAnswers.length ? savedAnswers[at] : null
+    const open = resumeOffer.openAnswer && typeof resumeOffer.openAnswer.isCorrect === 'boolean'
+      ? resumeOffer.openAnswer
+      : null
     if (onThis) {
       setAnswers(savedAnswers.slice(0, at))
       setAnswerState(onThis)
@@ -960,6 +987,12 @@ export default function PracticeSession({
             ? 'The explanation could not be loaded again. Your saved result is still here.'
             : '解析暫時載入唔到。已儲存嘅結果仲在。'))
       }
+    } else if (open) {
+      setAnswers(savedAnswers)
+      setAnswerState(open)
+      setFirstAnswer(open)
+      const qid = prepared[at]?.id
+      if (qid) loggedIdsRef.current.add(qid)
     } else {
       setAnswers(savedAnswers)
       setAnswerState(null)
@@ -1038,7 +1071,8 @@ export default function PracticeSession({
   // v3.0 F1: an unfinished run is waiting (this device, or synced from another one).
   // Never auto-applied — the student chooses. Light-first tokens, no pressure language.
   if (resumeOffer) {
-    const doneCount = resumeOffer.current
+    const advanced = resumeOffer.current
+    const answeredCount = advanced + (resumeOffer.openAnswer ? 1 : 0)
     const totalCount = resumeOffer.questionIds.length
     return (
       <div className="relative z-[80] flex min-h-screen flex-col items-center justify-center bg-surface px-4 pt-16 text-ink-soft">
@@ -1049,8 +1083,8 @@ export default function PracticeSession({
           </h2>
  <p className="mb-1 text-sm leading-relaxed text-ink-muted">
             {tr(
-              `${subjectMeta ? tr(subjectMeta.name, subjectMeta.nameEn) : '練習'}・已經做咗 ${doneCount} / ${totalCount} 題`,
-              `${subjectMeta ? tr(subjectMeta.name, subjectMeta.nameEn) : 'Practice'} · ${doneCount} of ${totalCount} done`,
+              `${subjectMeta ? tr(subjectMeta.name, subjectMeta.nameEn) : '練習'}・已經答咗 ${answeredCount} / ${totalCount} 題`,
+              `${subjectMeta ? tr(subjectMeta.name, subjectMeta.nameEn) : 'Practice'} · ${answeredCount} of ${totalCount} answered`,
             )}
           </p>
  <p className="mb-6 text-xs leading-relaxed text-ink-muted">
@@ -1062,7 +1096,7 @@ export default function PracticeSession({
               onClick={acceptResume}
               className="pressable relative z-[80] min-h-12 w-full touch-manipulation rounded-[var(--radius-control)] bg-accent-strong px-6 py-3 font-medium text-on-accent hover:bg-accent-hover"
             >
-              {tr(`繼續做第 ${doneCount + 1} 題`, `Continue from question ${doneCount + 1}`)}
+              {tr(`繼續做第 ${advanced + 1} 題`, `Continue from question ${advanced + 1}`)}
             </button>
  <button
               type="button"
@@ -1164,7 +1198,7 @@ export default function PracticeSession({
             )}
             {mode === 'weakness' && (
               <span className="hidden sm:inline text-[11px] text-ink-muted">
-                {tr('盲點修復', 'Repair set')}
+                {tr('重溫練習', 'Review set')}
               </span>
             )}
             {mode === 'cause' && cause && (
@@ -1636,7 +1670,7 @@ export default function PracticeSession({
                         type="button"
                         aria-expanded={wishOpen}
                         onClick={() => setWishOpen((v) => !v)}
-                        className="mx-auto flex min-h-12 items-center gap-1 text-[11px] text-ink-muted hover:text-ink-soft"
+                        className="mx-auto flex min-h-12 items-center gap-1 text-sm text-ink-soft hover:text-ink"
                       >
                         {tr('調整下一題難度', 'Adjust next difficulty')}
                         <ChevronDown size={14} className={wishOpen ? 'rotate-180 transition-transform' : 'transition-transform'} aria-hidden />
@@ -1745,7 +1779,7 @@ export default function PracticeSession({
  </div>
 
       {/* B2: 一鍵休息 —— 反思鎖期間一樣開得，死線會一齊順延 */}
-      <RestMode open={restOpen} onClose={closeRest} />
+      <RestMode open={restOpen} timerRunning={showElapsed || timerVisible} onClose={closeRest} />
  </div>
   )
 }

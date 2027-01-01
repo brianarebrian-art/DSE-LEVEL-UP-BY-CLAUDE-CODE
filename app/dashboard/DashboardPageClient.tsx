@@ -55,6 +55,7 @@ import TodayNote from '@/components/TodayNote'
 import TrailStrip from '@/components/TrailStrip'
 import ProgressMap from '@/components/ProgressMap'
 import { SESSION_SIZE } from '@/lib/entitlements'
+import { loadActiveSession, practiceHref, sessionAnswered, type ActiveSession } from '@/lib/sessionResume'
 import { SignInBenefits, GuestStorageNote } from '@/components/SignInBenefits'
 
 function relativeTime(ts: number, d: Dictionary['dashboard']): string {
@@ -75,6 +76,7 @@ export default function DashboardPageClient() {
   const router = useRouter()
   const { version } = useSync() // re-read local progress after a cloud pull/merge
   const [stats, setStats] = useState<ProgressStats | null>(null)
+  const [guestRun, setGuestRun] = useState<ActiveSession | null>(null)
  const [topics, setTopics] = useState<TopicStatEntry[]>([])
   const [confirmReset, setConfirmReset] = useState(false)
   // F-NTM: 今晚唔溫得 — 開啟時 Dashboard 收起所有推送／計數，只顯示休息畫面
@@ -85,8 +87,14 @@ export default function DashboardPageClient() {
 
   // Read client-only progress after mount (avoids SSR hydration mismatch).
   useEffect(() => {
-    setStats(computeStats(loadAttempts()))
-    setTopics(getTopicStats())
+    const read = () => {
+      setStats(computeStats(loadAttempts()))
+      setTopics(getTopicStats())
+      setGuestRun(loadActiveSession())
+    }
+    read()
+    window.addEventListener('dse:progress-changed', read)
+    return () => window.removeEventListener('dse:progress-changed', read)
   }, [version])
 
   // 錨點（/dashboard#error-dna、#review）要等數據到咗先捲得到。
@@ -271,6 +279,46 @@ export default function DashboardPageClient() {
             </Link>
             <Link href="/notes" className="btn-text">
               {en ? 'Read subject notes' : '睇學科筆記'}
+            </Link>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  const guest = sessionAnswered(guestRun)
+  // 進行中的訪客練習不是「尚未開始」。完成一整份之後先計入總表。
+  if (stats.totalAttempts === 0 && guest.total > 0 && guestRun) {
+    const meta = getSubject(guestRun.subjectId)
+    const subjectName = meta ? (en ? meta.nameEn : meta.name) : (en ? 'Practice' : '練習')
+    const href = `${practiceHref(
+      guestRun.subjectId,
+      guestRun.topicFilter,
+      guestRun.mode === 'weakness' ? 'weakness' : 'normal',
+    )}&resume=1`
+    const fill = (template: string, values: Record<string, string | number>) =>
+      Object.entries(values).reduce((text, [key, value]) => text.replace(`{${key}}`, String(value)), template)
+    return (
+      <div className="min-h-screen px-4 py-20 bg-surface text-ink-soft">
+        <div className="max-w-md mx-auto">
+          <SyncReadyBannerGate />
+          <SyncStatus />
+          <div className="text-center">
+            <h1 className="text-3xl font-serif mb-3 text-ink">{d.title}</h1>
+            <p className="text-ink-muted mb-3">
+              {fill(d.guestLead, { subject: subjectName, n: guest.total })}
+            </p>
+            {guest.splitKnown && (
+              <p className="text-ink-soft mb-3">
+                {fill(d.guestSplit, { correct: guest.correct, missed: guest.missed })}
+              </p>
+            )}
+            <p className="text-sm text-ink-muted mb-8">{d.guestNote}</p>
+            <Link
+              href={href}
+              className="inline-flex items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-6 py-3 rounded-xl transition-[colors,transform] duration-100"
+            >
+              {d.guestCta} <ArrowRight size={16} />
             </Link>
           </div>
         </div>

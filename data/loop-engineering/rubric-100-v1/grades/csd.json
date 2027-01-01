@@ -14914,10 +14914,10 @@
     "itemType": "mc",
     "topic": "china_reform",
     "grade": "C",
-    "total": 49,
+    "total": 65,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
-      "duplicate_stem",
+      "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
@@ -14928,7 +14928,7 @@
     ],
     "dimensions": {
       "curriculumAlignment": 16,
-      "originalityCopyright": 0,
+      "originalityCopyright": 16,
       "logicAndAnswer": 14,
       "difficultyAuthenticity": 5,
       "randomization": 3,

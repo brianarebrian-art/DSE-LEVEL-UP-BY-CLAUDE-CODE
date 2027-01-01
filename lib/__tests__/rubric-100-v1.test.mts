@@ -453,7 +453,7 @@ test('課題對照能分辨必修、未見，以及 M2 的微分', () => {
 
 test('選擇題洗牌仍在練習路徑，最長選項閘沒有放寬', () => {
   assert.equal(PLATFORM_SHUFFLES_MC_DISPLAY, true)
-  assert.match(read('lib/practice/publicQuestion.ts'), /const order = shuffle\(q\.options/)
+  assert.match(read('lib/practice/publicQuestion.ts'), /shuffle\(q\.options\.map/)
   assert.match(read('scripts/qbank/_gate.mjs'), /export const SHAPE_MARGIN_LIMIT = 6/)
   const scorer = read('lib/loop-engineering/rubric-100-v1.ts')
   assert.equal(scorer.includes('classifyBaseline'), false)

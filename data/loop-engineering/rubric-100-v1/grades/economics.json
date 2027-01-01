@@ -22753,14 +22753,13 @@
     "itemType": "mc",
     "topic": "basic_concepts",
     "grade": "C",
-    "total": 63,
+    "total": 69,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
-      "positional_rationale",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -22769,8 +22768,8 @@
       "curriculumAlignment": 16,
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
-      "difficultyAuthenticity": 5,
-      "randomization": 1,
+      "difficultyAuthenticity": 6,
+      "randomization": 6,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3
@@ -22783,14 +22782,13 @@
     "itemType": "mc",
     "topic": "basic_concepts",
     "grade": "C",
-    "total": 63,
+    "total": 69,
     "reasonCodes": [
       "syllabus_topic_compulsory_unverified_depth",
       "machine_internal_check_no_register",
       "structure_complete_correctness_unverified",
       "structure_proxy_unverified_not_official_plus10",
       "display_shuffle_fixed_stem",
-      "positional_rationale",
       "sen_lexicon_clear_not_full_marks",
       "readable_unverified",
       "numbers_not_recomputed"
@@ -22799,8 +22797,8 @@
       "curriculumAlignment": 16,
       "originalityCopyright": 16,
       "logicAndAnswer": 14,
-      "difficultyAuthenticity": 5,
-      "randomization": 1,
+      "difficultyAuthenticity": 6,
+      "randomization": 6,
       "senSafety": 4,
       "uxPresence": 4,
       "dataVerifiability": 3

@@ -136,7 +136,7 @@ test('右上角按鈕在選單之外，導覽列留出空位', () => {
 
 test('練習頂欄在語言按鈕下方開始，避免蓋住題幹', () => {
   const session = read('app/practice/PracticeSession.tsx')
-  const stickyAt = session.indexOf('practice-sticky-head')
+  const stickyAt = session.indexOf('practice-sticky-head -mt-2')
   const sticky = session.slice(Math.max(0, stickyAt - 80), stickyAt + 220)
   // 語言列已入流（immersive-lang-bar 排喺 children 之前），頂欄唔再要
   // pt-14 避浮掣；sticky 本身貼頂，唔會同語言列重疊。

@@ -43,7 +43,8 @@ test('the header button opens the same panel, is a labelled pill at all widths',
 })
 
 test('the floating button hides at all widths only when the page has a header button', () => {
-  assert.match(panel, /className="a11y-fab btn-secondary no-print fixed floating-bottom floating-left z-50 !min-h-\[44px\] shrink-0 whitespace-nowrap/)
+  assert.match(panel, /a11y-fab btn-secondary no-print fixed floating-bottom floating-left z-50 !min-h-\[44px\] shrink-0 whitespace-nowrap/)
+  assert.match(panel, /open \? 'pointer-events-none opacity-0'/)
   // Unconditional (all widths): header pill is always present where rendered.
   assert.match(css, /^body:has\(\[data-a11y-trigger\]\) \.a11y-fab \{ display: none; \}$/m)
   // Phone pages with a header button, plus practice immersives (sticky A11y always on).
