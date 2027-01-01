@@ -385,7 +385,7 @@ export function reflectionCard(payload: GeneralFeedbackPayload, locale: 'zh' | '
   if (payload.comfort.note) lines.push(payload.comfort.note)
   if (payload.word_of_mouth.recommend) lines.push(WOM_RECOMMEND_LABEL[payload.word_of_mouth.recommend][zh ? 'zh' : 'en'])
   for (const id of payload.word_of_mouth.describe) {
-    if (id === 'other') continue
+    if (id === 'other' && payload.word_of_mouth.other) continue
     lines.push(WOM_DESCRIBE_LABEL[id][zh ? 'zh' : 'en'])
   }
   if (payload.word_of_mouth.other) lines.push(payload.word_of_mouth.other)

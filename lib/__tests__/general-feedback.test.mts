@@ -105,6 +105,18 @@ test('comfort and word of mouth stay optional and are not scores', () => {
   assert.match(card.text, /字太細/)
 })
 
+test('choosing other with no extra words still appears on the card', () => {
+  const parsed = parseGeneralFeedback({
+    word_of_mouth: { describe: ['other'] },
+    locale: 'zh',
+  })
+  assert.ok(parsed.ok)
+  if (!parsed.ok) return
+  const card = reflectionCard(parsed.value, 'zh')
+  assert.match(card.text, /其他（可填）/)
+  assert.doesNotMatch(card.text, /留空/)
+})
+
 test('the reflection card has no score', () => {
   const parsed = parseGeneralFeedback({
     features: { just_one_card: 'helped_a_bit', error_analysis: 'not_for_me' },
