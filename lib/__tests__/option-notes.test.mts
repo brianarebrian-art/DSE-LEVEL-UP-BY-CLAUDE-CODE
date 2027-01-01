@@ -111,7 +111,11 @@ test('every question with optionNotes: one note per option, no positional wordin
 
 test('the practice screen keeps option identity and renders the notes', () => {
   const src = read('app/practice/PracticeSession.tsx')
-  assert.match(src, /: displayOptions\(stored\)/)
-  assert.match(src, /optionId: q\.optionIds!\[i\]/)
+  // Server order is kept as-is; optionId is display position only, and the
+  // stored indices (optionIds) are never read on the client.
+  assert.match(src, /optionId: i,/)
+  assert.doesNotMatch(src, /q\.optionIds/)
+  assert.doesNotMatch(src, /displayOptions\(stored\)/)
+  assert.match(src, /o\.zh === correctText/)
   assert.equal((src.match(/<OptionNotes/g) ?? []).length, 2, 'both the right- and wrong-answer branches')
 })

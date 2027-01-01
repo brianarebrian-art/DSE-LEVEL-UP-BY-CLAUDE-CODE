@@ -37,6 +37,7 @@ test('public practice items do not carry answer keys', () => {
   assert.equal(json.includes('correctIndex'), false)
   assert.equal(json.includes('explanation'), false)
   assert.equal(json.includes('mcHack'), false)
+  assert.equal('optionIds' in pub, false, 'stored option indices must not reach the client')
   assert.equal(pub.options.length, 4)
   assert.ok(pub.options.includes('3'))
 })
