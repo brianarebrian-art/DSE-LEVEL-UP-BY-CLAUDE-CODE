@@ -39,8 +39,9 @@ test('the subject page shows the panel and per-topic lines from local data only'
   const view = readFileSync('app/subjects/[subject]/SubjectDetailView.tsx', 'utf8')
   assert.match(view, /<SubjectProgressPanel subjectId=\{meta\.id\} topics=\{topics\} tally=\{tally\} \/>/)
   assert.match(view, /evidenceLine\(topicEvidence\(tally\[topic\.id\]\), en\)/)
-  // The hook runs before the early return for inactive subjects.
-  assert.ok(view.indexOf('useSubjectTopicTally(meta.id)') < view.indexOf('if (!meta.isActive'))
+  // Local evidence remains independent of live inventory, even for unknown counts.
+  assert.match(view, /const tally = useSubjectTopicTally\(meta\.id\)/)
+  assert.match(view, /const counts = useLiveBankCounts\(\)/)
   const panel = readFileSync('components/SubjectProgressPanel.tsx', 'utf8')
   assert.doesNotMatch(panel, /localStorage\.setItem|fetch\(/)
   assert.match(panel, /min-h-12/)

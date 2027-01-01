@@ -56,7 +56,7 @@ npx tsx scripts/qbank/pipeline/prove-plus10-objective.mts
 |---|---|
 | 全庫每題結構 DF ≥ +0.4σ（docs/05 難 10% 帶） | 學生實測 `ratio_p≈0.9`（仍 UNKNOWN） |
 | 可重現腳本／JSON 數字 | `RELEASED`（仍為 0，等創辦人簽署） |
-| Overlay 已接線 loader | 官方逐題 facility 對照 |
+| Overlay 檔仍在，可用 `skipUpgradeOverlay: false` 重現 | 學生練習預設已套用該 overlay，或官方逐題 facility 對照 |
 
 ## 相關
 

@@ -9,8 +9,8 @@ export default function GuestProductWriteNote({ en }: { en: boolean }) {
     <div role="status" className="mt-2 space-y-2">
       <p className="text-sm leading-relaxed text-ink-muted">
         {en
-          ? 'This stays on this page and is not saved. To keep it so we can improve the product, sign in with Google. This is still completely free. Signing in is not a paywall and unlocks no paid content.'
-          : '呢份留喺呢一頁，未有保存。如果想留低嚟幫我哋改進產品，請用 Google 登入。仍然完全免費。登入唔係付費牆，亦唔會解鎖任何收費內容。'}
+          ? 'This stays on this page and is not saved. To keep it so we can improve the product, sign in with Google. Core features are free, with no ads. Signing in is not a paywall and unlocks no paid content.'
+          : '呢份留喺呢一頁，未有保存。如果想留低嚟幫我哋改進產品，請用 Google 登入。基本功能免費，冇廣告。登入唔係付費牆，亦唔會解鎖任何收費內容。'}
       </p>
       <Link
         href="/sign-in"

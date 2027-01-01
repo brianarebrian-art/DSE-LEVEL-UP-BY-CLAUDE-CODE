@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { RefreshCw, Quote as QuoteIcon } from 'lucide-react'
-import { quotes } from '@/data/quotes'
+import { quotes, priorityQuoteIds } from '@/data/quotes'
 import { useLocale } from '@/lib/i18n'
 
 // 方向二：每日正向金句輪播（light-first）。純本地、零成本。
@@ -27,7 +27,8 @@ export default function DailyQuote() {
 
   // 初始：當日金句（date-of-month 取模），純 client。
   useEffect(() => {
-    setIdx(new Date().getDate() % quotes.length)
+    const pid = priorityQuoteIds[new Date().getDate() % priorityQuoteIds.length]
+    setIdx(Math.max(0, quotes.findIndex((x) => x.id === pid)))
   }, [])
 
   const shuffle = useCallback(() => {
@@ -52,7 +53,8 @@ export default function DailyQuote() {
       <p className="min-h-[3.5rem] text-xl leading-relaxed text-ink">
         {q ? (en ? q.en : q.zh) : ' '}
       </p>
-      <p className="mt-3 text-sm text-ink-muted">— DSE LEVEL UP</p>
+      <p className="mt-3 text-sm text-ink-muted">{en ? '— Daisaku Ikeda' : '— 池田大作先生'}</p>
+      {q && <p className="mt-1 text-xs text-ink-muted">{en ? `Source: ${q.source}` : `出處：${q.source}`}</p>}
       <button
         onClick={shuffle}
         className="mt-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-surface-raised px-5 py-2.5 text-sm font-medium text-accent transition-all hover:bg-surface-sunken"

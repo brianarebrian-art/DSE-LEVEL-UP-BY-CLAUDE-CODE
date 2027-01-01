@@ -1,20 +1,113 @@
 [
-  {"path":"/","noindex":false},
-  {"path":"/dse-maths","noindex":false},
-  {"path":"/dse-maths/quadratic-equations","noindex":true},
-  {"path":"/dse-english","noindex":false},
-  {"path":"/dse-english/writing-format","noindex":true},
-  {"path":"/ai/practice-generator","noindex":true},
-  {"path":"/ai/study-plan","noindex":true},
-  {"path":"/ai/past-paper-explainer","noindex":true},
-  {"path":"/dse-maths/question-types/quadratic-discriminant","noindex":true},
-  {"path":"/dse-physics/motion-equations","noindex":true},
-  {"path":"/account","noindex":true},
-  {"path":"/calm-demo","status":404,"noindex":true},
-  {"path":"/dev/answer-cards","status":404,"noindex":true},
-  {"path":"/this-route-does-not-exist","status":404},
-  {"path":"/subjects/not-a-subject","status":404},
-  {"path":"/notes/not-a-subject","status":404},
-  {"path":"/cantonese/not-a-scene","status":404},
-  {"path":"/source-lab/not-a-source","status":404}
+  {
+    "noindex": false,
+    "path": "/"
+  },
+  {
+    "noindex": false,
+    "path": "/dse-maths"
+  },
+  {
+    "noindex": true,
+    "path": "/dse-maths/quadratic-equations"
+  },
+  {
+    "noindex": false,
+    "path": "/dse-english"
+  },
+  {
+    "noindex": true,
+    "path": "/dse-english/writing-format"
+  },
+  {
+    "noindex": true,
+    "path": "/practice"
+  },
+  {
+    "path": "/ai/study-plan",
+    "redirect_to": "/subjects",
+    "status": 308
+  },
+  {
+    "path": "/ai/practice-generator",
+    "redirect_to": "/practice",
+    "status": 308
+  },
+  {
+    "path": "/ai/past-paper-explainer",
+    "redirect_to": "/practice",
+    "status": 308
+  },
+  {
+    "noindex": true,
+    "path": "/dse-maths/question-types/quadratic-discriminant"
+  },
+  {
+    "noindex": true,
+    "path": "/dse-physics/motion-equations"
+  },
+  {
+    "noindex": true,
+    "path": "/account"
+  },
+  {
+    "path": "/calm-demo",
+    "redirect_to": "/relax",
+    "status": 308
+  },
+  {
+    "path": "/dev/answer-cards",
+    "redirect_to": "/",
+    "status": 308
+  },
+  {
+    "breadcrumb": false,
+    "breadcrumb_reason": "呼吸空間入口係沉浸式休息頁，頂欄已有一鍵離開同緊急熱線橫幅；加麵包屑會推低熱線同干擾入場，逐頁豁免，唔全域放寬",
+    "noindex": false,
+    "path": "/relax"
+  },
+  {
+    "breadcrumb": false,
+    "breadcrumb_reason": "全屏呼吸練習頁，練習層內已有返回同熱線；麵包屑會打斷呼吸節奏同遮擋練習畫面，逐頁豁免",
+    "noindex": false,
+    "path": "/relax/breathing"
+  },
+  {
+    "breadcrumb": false,
+    "breadcrumb_reason": "接地練習頁，layout 已常駐一鍵離開同緊急熱線橫幅；麵包屑會推低熱線，逐頁豁免",
+    "noindex": false,
+    "path": "/relax/grounding"
+  },
+  {
+    "breadcrumb": false,
+    "breadcrumb_reason": "獨處充電工具頁，layout 已常駐一鍵離開同緊急熱線橫幅；麵包屑會推低熱線，逐頁豁免",
+    "noindex": false,
+    "path": "/relax/solo"
+  },
+  {
+    "breadcrumb": false,
+    "breadcrumb_reason": "官方帳戶同求助熱線頁，layout 已常駐一鍵離開同緊急熱線橫幅；麵包屑會推低熱線，逐頁豁免",
+    "noindex": false,
+    "path": "/relax/group"
+  },
+  {
+    "path": "/this-route-does-not-exist",
+    "status": 404
+  },
+  {
+    "path": "/subjects/not-a-subject",
+    "status": 404
+  },
+  {
+    "path": "/notes/not-a-subject",
+    "status": 404
+  },
+  {
+    "path": "/cantonese/not-a-scene",
+    "status": 404
+  },
+  {
+    "path": "/source-lab/not-a-source",
+    "status": 404
+  }
 ]

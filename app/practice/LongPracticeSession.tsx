@@ -1,16 +1,20 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Brain } from 'lucide-react'
 import CauseMark from '@/components/marks/CauseMark'
 import { writtenSnippet } from '@/lib/practice/checkClient'
 import TextQuestionCard from '@/components/TextQuestionCard'
 import LongQuestionCard from '@/components/LongQuestionCard'
+import QuestionProvenance from '@/components/QuestionProvenance'
 import { EnoughTodayButton } from '@/components/PracticeSupport'
 import { A11yButton } from '@/components/A11yPanel'
 import { useLocale } from '@/lib/i18n'
+import { getSubject } from '@/data/subjects'
 import { useAuthSession } from '@/lib/auth/session'
+import { answeredBucket, trackAggregateEvent } from '@/lib/attribution'
+import { sendPracticeCount } from '@/lib/practiceCount'
 import { markGuestFreeSessionUsed } from '@/lib/guestPracticeQuota'
 import { getSeen, orderUnseenFirst, recordSeen } from '@/lib/seen'
 import { recordTopicOutcomes } from '@/lib/topicStats'
@@ -68,11 +72,17 @@ export default function LongPracticeSession({
   subjectId,
   topicFilter,
   sessionSize = DEFAULT_LONG_SESSION,
+  sessionLabel,
+  againHref,
 }: {
   bank: WrittenQuestion[]
   subjectId: string
   topicFilter: string | null
   sessionSize?: number
+  /** 頂欄 session 標籤（例如指定篇章純短答）；唔傳就用預設「長題目練習 · 自評制」。 */
+  sessionLabel?: { zh: string; en: string }
+  /** 收結「再做一組」連結；唔傳就返本科書寫卷。按篇練習要傳返同一篇同一題型。 */
+  againHref?: string
 }) {
   const { locale } = useLocale()
   const { status: authStatus } = useAuthSession()
@@ -117,6 +127,29 @@ export default function LongPracticeSession({
     markGuestFreeSessionUsed()
   }, [done, authStatus])
 
+  // 聚合量度（2026-12-21）：訪客同登入都計，只送類別。
+  const aggregateStartCounted = useRef(false)
+  const aggregateCompleteCounted = useRef(false)
+  const countStartedRef = useRef(false)
+  const countCompletedRef = useRef(false)
+  useEffect(() => {
+    if (aggregateStartCounted.current || questions.length === 0 || authStatus === 'loading') return
+    aggregateStartCounted.current = true
+    trackAggregateEvent('practice_start', { subject: subjectId, format: 'written' })
+  }, [questions.length, authStatus, subjectId])
+  useEffect(() => {
+    if (!done || countCompletedRef.current || authStatus !== 'authenticated') return
+    countCompletedRef.current = true
+    sendPracticeCount({ subject: subjectId, event: 'completed', fromResult: false, answered: questions.length, mode: 'full' })
+  }, [done, questions.length, subjectId, authStatus])
+  useEffect(() => {
+    if (!done || aggregateCompleteCounted.current) return
+    aggregateCompleteCounted.current = true
+    trackAggregateEvent('practice_complete', {
+      subject: subjectId, format: 'written', answered_bucket: answeredBucket(questions.length),
+    })
+  }, [done, questions.length, subjectId])
+
   const current = questions[idx]
 
   const advance = () => {
@@ -126,6 +159,13 @@ export default function LongPracticeSession({
   }
 
   const handleResult = (q: WrittenQuestion, level: SelfAssessment) => {
+    if (!countStartedRef.current && idx === 0 && authStatus === 'authenticated') {
+      countStartedRef.current = true
+      sendPracticeCount({ subject: subjectId, event: 'started', fromResult: false, answered: 0, mode: 'full' })
+    }
+    trackAggregateEvent('practice_question_answered', {
+      subject: subjectId, format: 'written', question_index: String(idx + 1),
+    })
     const credit = CREDIT[level] ?? 0
     // ① 課題掌握度 —— 唯一兩個寫入點之一
     recordTopicOutcomes(subjectId, [
@@ -167,7 +207,7 @@ export default function LongPracticeSession({
           </p>
  <Link
             href={`/practice?subject=${subjectId}`}
-            className="pressable inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-control)] bg-accent-strong px-5 py-2.5 font-medium text-on-accent hover:bg-accent-hover"
+            className="btn-primary pressable"
           >
             {tr('去做選擇題', 'Practise multiple choice')} <ArrowRight size={16} aria-hidden />
  </Link>
@@ -183,11 +223,11 @@ export default function LongPracticeSession({
       <div className="min-h-screen bg-surface px-4 pb-24 pt-16 text-ink sm:px-8">
  <div className="mx-auto max-w-2xl">
  <h2 className="text-2xl font-medium mb-3">
-            {tr(`你做完咗 ${assessed.length} 條長題目`, `You worked through ${assessed.length} written questions`)}
+            {tr(`你做完咗 ${assessed.length} 條書寫題`, `You worked through ${assessed.length} written questions`)}
           </h2>
  <p className="text-sm text-ink-muted leading-relaxed mb-8">
             {tr(
-              '長題目冇機器分數 —— 因為真正嘅評分準則要人先睇得懂。你嘅自評已寫入課題練習紀錄，唔會計入準確率或練習表現估算。',
+              '書寫題冇機器分數 —— 因為真正嘅評分準則要人先睇得懂。你嘅自評已寫入課題練習紀錄，唔會計入準確率或練習表現估算。',
               'There is no machine score here — a real marking scheme needs a human eye. Your self-assessment goes into your topic practice record only; it never counts towards accuracy or the practice performance estimate.',
             )}
           </p>
@@ -207,14 +247,14 @@ export default function LongPracticeSession({
 
  <div className="flex flex-wrap gap-3">
  <Link
-              href={`/practice?subject=${subjectId}&mode=long`}
-              className="min-h-12 inline-flex items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-5 py-2.5 rounded-xl transition-colors"
+              href={againHref ?? `/practice?subject=${subjectId}&mode=long`}
+              className="btn-primary"
             >
               {tr('再做一組', 'Another set')}
             </Link>
  <Link
               href="/dashboard"
-              className="min-h-12 inline-flex items-center gap-2 border border-line-strong text-ink-soft hover:text-accent hover:border-accent px-5 py-2.5 rounded-xl transition-colors"
+              className="btn-secondary"
             >
               {tr('睇返我嘅進度', 'See my progress')}
             </Link>
@@ -229,13 +269,19 @@ export default function LongPracticeSession({
     // A11yButton !inline-flex）。缺呢個 class 時，md+ 會頂欄＋FAB 雙入口開同一個 panel。
     <div className="practice-session min-h-screen bg-surface px-4 py-6 text-ink sm:px-8 sm:py-10">
       <div className="mx-auto max-w-2xl">
-        <div className="chrome-material sticky top-0 z-30 -mx-1 mb-4 flex items-center justify-between gap-2 border-b border-line px-1 pb-3 pt-14">
-          <span className="shrink-0 whitespace-nowrap text-xs text-ink-muted">
-            {tr(`第 ${idx + 1} / ${questions.length} 條`, `${idx + 1} of ${questions.length}`)}
+        <div className="chrome-material sticky top-16 z-30 -mx-1 mb-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-line px-1 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
+          <span className="flex min-w-[8.5rem] flex-1 items-center gap-2">
+            {/* 科目名同 MC 頂欄一致（2026-12-12 真機：書寫頁頂欄冇科目名）。 */}
+            <span className="min-w-[7rem] flex-1 break-normal text-[13px] font-medium leading-tight text-ink">
+              {(() => { const m = getSubject(subjectId); return m ? tr(m.name, m.nameEn) : tr('練習', 'Practice') })()}
+            </span>
+            <span className="shrink-0 whitespace-nowrap text-xs text-ink-muted">
+              {tr(`第 ${idx + 1} / ${questions.length} 條`, `${idx + 1} of ${questions.length}`)}
+            </span>
           </span>
-          <span className="flex items-center gap-2 sm:gap-3">
+          <span className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2 sm:gap-3">
             <span className="text-[11px] text-ink-muted">
-              {tr('長題目練習 · 自評制', 'Written practice · self-assessed')}
+              {sessionLabel ? tr(sessionLabel.zh, sessionLabel.en) : tr('書寫練習 · 自評制', 'Written practice · self-assessed')}
             </span>
             <EnoughTodayButton />
             {/* 手機的無障礙入口（2026-09-30 Yuna 決定 1）；!inline-flex 令桌面頂欄亦顯示。 */}
@@ -243,11 +289,13 @@ export default function LongPracticeSession({
           </span>
         </div>
 
+        <p className="mb-3 text-xs leading-relaxed text-ink-muted">{en ? 'Written self-assessment practice, not a full mock paper. Questions have not been reviewed question by question by a registered teacher.' : '書寫自評練習，唔係完整模擬卷。題目未經註冊教師逐題審定。'}</p>
         {current.type === 'long' ? (
           <LongQuestionCard key={current.id} q={current} onResult={(l) => handleResult(current, l)} />
  ) : (
  <TextQuestionCard key={current.id} q={current} onResult={(l) => handleResult(current, l)} />
         )}
+        <QuestionProvenance questionId={current.id} subjectId={subjectId} year={current.year} />
 
         {/* ③ 溫和邀請 —— 唔係強制凍結。撳「暫時唔使」一樣可以行落去。 */}
         {inviteFor && (
@@ -257,15 +305,15 @@ export default function LongPracticeSession({
               {tr('想唔想順手記低今次係邊種盲點？', 'Want to note what tripped you up?')}
             </p>
  <p className="text-xs text-ink-muted mb-3 leading-relaxed">
-              {tr('記低咗會入你嘅錯題本，之後溫書搵返會快好多。唔想記都完全冇問題。',
-                  'It goes into your error notebook so revision is faster later. Skipping is completely fine.')}
+              {tr('記低咗會入你嘅錯誤模式統計，之後溫書搵返會快好多。唔想記都完全冇問題。',
+                  'It goes into your error-pattern stats so revision is faster later. Skipping is completely fine.')}
             </p>
  <div className="grid gap-2 sm:grid-cols-3">
               {CAUSES.map((c) => (
  <button
                   key={c.key}
                   onClick={() => logCause(inviteFor, c.key)}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 text-sm border border-line-strong hover:border-accent hover:text-accent text-ink-soft rounded-xl px-3 py-2.5 transition-colors"
+                  className="btn-secondary text-sm"
                 >
                   <CauseMark cause={c.key} size="sm" />
                   {en ? c.en : c.zh}
@@ -274,7 +322,7 @@ export default function LongPracticeSession({
  </div>
  <button
               onClick={advance}
-              className="min-h-12 mt-3 text-sm text-ink-muted hover:text-accent transition-colors"
+              className="btn-text mt-3 text-sm"
             >
               {tr('暫時唔使，繼續 →', 'Skip for now →')}
             </button>

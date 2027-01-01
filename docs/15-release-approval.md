@@ -21,7 +21,7 @@
 
 | 批次 | 數量 | Loader |
 |---|---|---|
-| **全庫 overlay 升級** | **26,428** `ADVERSARIAL_PASSED` | **已接** `applyFullUpgradeOverlay` |
+| **全庫 overlay 升級** | **26,428** `ADVERSARIAL_PASSED` | 檔案仍在。2026-12-03 起學生練習預設不套用；`skipUpgradeOverlay: false` 才回滾 |
 | 早期 pilot／batch1 包 | 見 `signoff-pack-batch1*` | 已被全庫 overlay 覆蓋 |
 
 `RELEASED` 仍為 0，直至創辦人一次簽署。實證難 10% 仍未宣稱。

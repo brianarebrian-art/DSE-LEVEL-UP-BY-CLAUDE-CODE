@@ -13,6 +13,8 @@ export interface SubjectMeta {
   priority: Priority
   hasMC: boolean
   isActive: boolean
+  /** 'coming-soon' = 成科未開放：卡／科目頁／練習入口一律如實顯示未上線，唔靠題量推斷、唔寫死日期。缺省即已上線。（音樂 2026-12-12 已上線。） */
+  status?: 'live' | 'coming-soon'
   launchDate?: string // 「即將推出」預計上線日期
   description: string
   descriptionEn: string
@@ -382,9 +384,8 @@ export const subjects: SubjectMeta[] = [
     priority: 'P4',
     hasMC: true,
     isActive: true,
-    launchDate: '2027 年',
-    description: '聆聽、創作、演奏知識。',
-    descriptionEn: 'Listening, composing and performing knowledge.',
+    description: '西洋與中國音樂、指定曲目知識題（無音頻，非聆聽練習）、創作與演奏知識。',
+    descriptionEn: 'Western and Chinese music and set-work knowledge questions (no audio; not listening practice), plus composing and performing knowledge.',
     accent: 'stone',
   },
   {
@@ -433,7 +434,14 @@ export function getSubject(id: string): SubjectMeta | undefined {
  * no ads or paid tier (charter §1.3).
  */
 export function subjectMetaDescription(s: SubjectMeta): string {
+  if (s.status === 'coming-soon') {
+    return `${s.name}：${s.description}開放後會喺呢度公佈，唔好當而家有練習。`
+  }
   return `${s.name}免費 MC 練習：${s.description}每題附解析，無廣告。`
+}
+
+export function isComingSoon(s: SubjectMeta): boolean {
+  return s.status === 'coming-soon'
 }
 
 export function getActiveSubjects(): SubjectMeta[] {

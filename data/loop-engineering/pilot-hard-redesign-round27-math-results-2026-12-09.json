@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:15:12.509Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round27-math-input-2026-12-09.json",
+  "count": 3,
+  "eligibleCount": 3,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "math",
+          "topic": "quadratic_equations",
+          "difficulty": "hard",
+          "question": "小型展覽需要為長方形展示區裝上邊框，並留一段 2 米闊的出入口。方案 A 的長、闊分別為 20−x 米及 x 米，面積為 96 平方米，且 x 是較短的一邊；方案 B 所需的邊框長度已列於表中。邊框料不可拼接或補購。\n\n| 方案 | 可用邊框料 | 其他資料 |\n|---|---:|---|\n| A | 39 米 | 長、闊為 20−x 米及 x 米，面積 96 平方米 |\n| B | 36.5 米 | 扣除出入口後需 37 米邊框 |\n\n哪項判斷正確？",
+          "options": [
+            "只可採用 A；A 用後餘 1 米邊框料。",
+            "只可採用 A；A 用後餘 3 米邊框料。",
+            "只可採用 B；B 用後餘 0.5 米邊框料。",
+            "兩個方案都不可採用；A 尚欠 1 米邊框料。"
+          ],
+          "correctIndex": 0,
+          "explanation": "A 的尺寸滿足 x(20−x)=96，故 x=8（取較短邊），另一邊為12米。周長40米，扣除2米出入口需38米；39米可用，餘1米。B 的37米需求超出36.5米。",
+          "difficultyDelta": "由單一方程求根，提升至解根、判定符合尺寸的根、計算扣除出入口後的用料，並檢查兩方案的供料限制。",
+          "originalityNote": "改用展覽展示區情境、全新數據與表格；未保留原題的表述或選項形式。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由面積條件得 x²−20x+96=0，根為8及12；較短邊限定 x=8。",
+          "方案 A 周長為40米，扣除2米出入口後需38米，39米供料剩1米。",
+          "方案 B 需37米而只有36.5米，短缺0.5米，不能採用。",
+          "新題有四個互異選項，且每項均對應方案判斷或中間計算錯誤。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2913,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2216,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1423
+        },
+        "total_tokens": 4339,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m1",
+          "topic": "permutation_combination",
+          "difficulty": "hard",
+          "question": "某校要組成一隊四人小組，候選人資料如下：\n\n| 組別 | 候選人數 |\n|---|---:|\n| 甲組 | 4 |\n| 乙組 | 3 |\n| 丙組 | 3 |\n\n小組必須恰有兩名甲組成員，並至少有一名乙組及一名丙組成員。以符合這些條件的組合總數為基準，若再規定甲組的阿朗與阿晴不能同時入選，且丙組的阿欣不在候選名單內，合資格組合會減少多少個？",
+          "options": [
+            "24 個",
+            "18 個",
+            "6 個",
+            "30 個"
+          ],
+          "correctIndex": 0,
+          "explanation": "基準數為 C(4,2)×3×3=54。新限制下甲組有 5 種配對、乙組 3 種、丙組 2 種，共 30 種；減少 54−30=24 種。",
+          "difficultyDelta": "由單次組合計算提升至分辨基準、逐項套用兩項新限制，再比較前後數量。",
+          "originalityNote": "以全新校園小組情境及分組資料考查組合計數，並加入限制與前後比較；沒有明顯沿用輸入題目措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "四人中恰有兩名甲組，且乙、丙兩組各至少一人，因此兩組各選一人。",
+          "基準組合數為 C(4,2)×3×3=54。",
+          "新限制下甲組配對有 5 種，丙組可選 2 人，合計 5×3×2=30 種。",
+          "兩者相差 24；其餘三個選項分別對應未計限制效果或誤報剩餘數量。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2087,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1490,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1319
+        },
+        "total_tokens": 3409,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m2",
+          "topic": "微分法：多項式係數、駐點及極值",
+          "difficulty": "hard",
+          "question": "某模型以三次多項式 R(x) 表示數值，適用範圍為 0≤x≤5。已知資料如下：\n\n| 條件 | 資料 |\n|---|---|\n| 駐點的位置 | x=1 及 x=4 |\n| x=0 時的數值 | R(0)=3 |\n| x=1 與 x=0 的數值差 | R(1)−R(0)=11 |\n\n在整個適用範圍內，R(x) 的最大值及其所在位置是哪一項？",
+          "options": [
+            "最大值為 14，於 x=1",
+            "最大值為 11，於 x=1",
+            "最大值為 3，於 x=0",
+            "最大值為 −2，於 x=5"
+          ],
+          "correctIndex": 0,
+          "explanation": "R′(x)=a(x−1)(x−4)。由 R(1)−R(0)=a∫₀¹(x−1)(x−4)dx=11，得 a=6。故 R(x)=2x³−15x²+24x+3；比較 x=0、1、4、5 的值 3、14、−13、−2，最大值為 14。",
+          "difficultyDelta": "提升來自多項式微分、利用數值差確定係數、積分重建模型及比較駐點與端點；屬同級內的適度提升，不新增課程外技巧。",
+          "originalityNote": "全新模型設定、資料組合及選項；未沿用原題措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "三次多項式的導數為二次式，兩個駐點足以寫成比例因式形式。",
+          "定積分及給定數值差唯一確定導數比例係數。",
+          "重建函數後，已比較區間兩端及兩個駐點的函數值。",
+          "四個選項互異，並分別反映忽略基準值、駐點或端點比較等錯誤。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3574,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2934,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1310
+        },
+        "total_tokens": 4887,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

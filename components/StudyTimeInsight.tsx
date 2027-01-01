@@ -122,7 +122,7 @@ export default function StudyTimeInsight() {
           )
         })}
       </svg>
-      <p className="text-[11px] text-ink-muted mb-6">
+      <p className="text-xs text-ink-muted mb-6">
         {en
           ? 'Flat days are rest days — they are part of the rhythm, not a gap.'
           : '平嗰啲日子係休息日 —— 佢哋係節奏嘅一部分，唔係缺口。'}
@@ -180,7 +180,7 @@ export default function StudyTimeInsight() {
         </>
       )}
 
-      <p className="mt-5 text-[11px] text-ink-muted leading-relaxed">
+      <p className="mt-5 text-xs text-ink-muted leading-relaxed">
         {en
           ? 'Computed on your device from records already saved locally. Nothing extra is sent anywhere.'
           : '喺你部機上面用已經存咗喺本機嘅紀錄即時計算，唔會額外傳去任何地方。'}
@@ -192,7 +192,7 @@ export default function StudyTimeInsight() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="bg-surface-sunken border border-line rounded-xl px-3 py-3">
-      <div className="text-[11px] text-ink-muted mb-0.5">{label}</div>
+      <div className="text-xs text-ink-muted mb-0.5">{label}</div>
       <div className="text-base font-medium text-ink tabular-nums">{value}</div>
     </div>
   )

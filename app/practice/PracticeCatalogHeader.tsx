@@ -1,20 +1,24 @@
 'use client'
 
-import { Suspense } from 'react'
-import { useSearchParams } from 'next/navigation'
+import Link from 'next/link'
+import { useLocale } from '@/lib/i18n'
 
 /**
  * 練習頁上方題庫導覽。有 `?subject=` 時改為 sr-only：學生首屏見題目，
  * 內容仍留喺 DOM 畀讀屏／誠實說明；無參數時可見（揀科入口）。
  * 頁面本身維持 noindex —— 公開索引靠 /subjects。
+ *
+ * inSession 由 server page 讀 searchParams 傳入，唔再用 useSearchParams
+ * 加 Suspense：舊寫法 fallback 同完成段各 render 一份 children，原始
+ * HTML 出現兩個 H1（2026-12-22 SEO smoke）。
  */
-function CatalogBody({
+export default function PracticeCatalogHeader({
+  inSession,
   children,
 }: {
+  inSession: boolean
   children: React.ReactNode
 }) {
-  const params = useSearchParams()
-  const inSession = Boolean(params.get('subject'))
   return (
     <header
       className={
@@ -28,20 +32,37 @@ function CatalogBody({
   )
 }
 
-export default function PracticeCatalogHeader({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+
+/**
+ * 練習頁頁頭文案（2026-12-12 雙語審計）：原本寫死中文喺 server
+ * page.tsx，英文介面之下仍然中文。搬入 client component 跟 locale。
+ */
+export function PracticePageIntro() {
+  const { locale } = useLocale()
+  const en = locale === 'en'
   return (
-    <Suspense
-      fallback={
-        <header className="mx-auto max-w-4xl px-4 pt-8 pb-4 border-b border-line mb-2">
-          {children}
-        </header>
-      }
-    >
-      <CatalogBody>{children}</CatalogBody>
-    </Suspense>
+    <>
+      <h1 className="heading-balance">{en ? 'DSE practice' : 'DSE 練習'}</h1>
+      <p className="reading-pretty mt-3 text-sm leading-relaxed text-ink-soft">
+        {en
+          ? 'Master the logic, not memorised answers. A wrong answer is not failure. It is a chance for us to look clearly together: multiple-choice answers come with an instant explanation; written questions are for you to answer and self-assess against the reference answer. This is not AI marking. Today, just this small step is enough.'
+          : '掌握邏輯，唔係背答案。答錯唔係失敗，係我哋一齊睇清楚嘅機會：選擇題即時睇解析；書寫題自己寫、對照參考答案自評，唔係 AI 批改。今日先做好這一小步就可以。'}
+      </p>
+      <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-soft">
+        {en
+          ? 'Basic features are free, with no ads. Without signing in you can do one set of 10 questions every day; sign in with Google for unlimited practice; progress syncs only after you sign in and agree.'
+          : '基本功能免費，冇廣告。唔登入每日可以做 1 節 10 題練習；用 Google 登入後無限練習；登入並同意後先同步進度，情緒記錄唔上雲。'}
+      </p>
+      <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-soft">
+        {en
+          ? 'Difficulty is set by us internally. Some subjects aim a little above public-exam level and others aim close to it. None of this has been calibrated with a sample of candidates. How a set feels is only a practice reference, not a public-exam grade. One set does not define you.'
+          : '難度係我哋內部設定。部分科目以稍高過公開試水平為目標，其他科目以接近公開試水平為目標。全部未經考生樣本校準。做得順唔順，只係練習參考，唔代表公開試等級。唔使因為一節練習灰心。'}
+      </p>
+      <p className="mt-3 text-sm">
+        <Link href="/subjects" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-accent-strong">
+          {en ? 'Choose a subject. We begin together' : '去科目總覽揀科，我哋一齊開始'}
+        </Link>
+      </p>
+    </>
   )
 }

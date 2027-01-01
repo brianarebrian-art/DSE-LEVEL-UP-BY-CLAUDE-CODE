@@ -43,7 +43,7 @@ test('labels are the neutral words, with no mastery or level wording', () => {
 test('the result page shows no DSE level', () => {
   const src = readFileSync(new URL('../../app/result/ResultPageClient.tsx', import.meta.url), 'utf8')
   const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
-  assert.match(code, /getPracticePerformanceBand\(result\.score, result\.total\)/)
+  assert.match(code, /getPracticePerformanceBand\(result\.score, answeredCount\)/)
   for (const banned of [/predictGrade/, /gradeRange/, /'5\*\*'/, /🏆/, /MasteryEstimate/, /marksToNext/, /TIER_LEVEL_BANDS/, /真實水平/, /歷屆試題/]) {
     assert.doesNotMatch(code, banned, `result page still uses ${banned}`)
   }

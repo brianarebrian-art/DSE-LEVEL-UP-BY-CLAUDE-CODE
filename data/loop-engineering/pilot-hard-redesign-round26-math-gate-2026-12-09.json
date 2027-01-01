@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round26-math-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:13:48.478Z",
+  "inputCount": 3,
+  "acceptedCount": 2,
+  "rejectedCount": 1,
+  "accepted": [
+    {
+      "id": "selfrev-v2-math_quad_1",
+      "type": "mc",
+      "topicId": "quadratic_equations",
+      "topic": "二次方程",
+      "difficulty": "hard",
+      "question": "一間工作室要為長方形展示板安裝邊框。每個方案的闊度為 x 米，長度及其他資料如下。邊框只需沿周界安裝，門口位置不裝邊框；安裝後至少要剩下 0.75 米邊框。\n\n| 方案 | 長度 | 面積 | 門口闊度 | 可用邊框長度 |\n|---|---|---:|---:|---:|\n| A | 比闊度多 4 米 | 96 平方米 | 2 米 | 39 米 |\n| B | 比闊度多 6 米 | 91 平方米 | 3 米 | 36.5 米 |\n\n哪項判斷正確？",
+      "options": [
+        "只有方案 A 符合；其闊度為 8 米，安裝後剩下 1 米邊框。",
+        "只有方案 A 符合；其闊度為 8 米，安裝後剩下 0.75 米邊框。",
+        "只有方案 B 符合；其闊度為 7 米，安裝後剩下 0.5 米邊框。",
+        "方案 A 和 B 都符合；闊度分別為 8 米和 7 米，且均有足夠餘料。"
+      ],
+      "correctIndex": 0,
+      "explanation": "A：x(x+4)=96，正根為8；周界40，扣門口後需38米，剩1米，符合要求。B：x(x+6)=91，正根為7；需40−3=37米，但只有36.5米，不足。",
+      "sourceId": "math_quad_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "原題只要求解一條二次方程，沒有多方案比較或額外限制。",
+        "A 的方程為 x²+4x−96=0，正根 8；所需邊框為 38 米。",
+        "B 的方程為 x²+6x−91=0，正根 7；所需邊框為 37 米。",
+        "A 剩 1 米，達到 0.75 米要求；B 的可用長度少於所需長度。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-m1_ncr_1",
+      "type": "mc",
+      "topicId": "permutation_combination",
+      "topic": "排列與組合",
+      "difficulty": "hard",
+      "question": "某評審團須由以下人員中選出 4 人，組成時不分職位：\n\n| 組別 | 人數 |\n|---|---:|\n| 甲組 | 3 |\n| 乙組 | 4 |\n| 丙組 | 2 |\n\n評審團須至少有 1 名甲組及 1 名丙組成員。此外，指定的甲組成員阿晴與指定的乙組成員阿朗不可同時入選。共有多少種選法？",
+      "options": [
+        "56 種",
+        "66 種",
+        "77 種",
+        "88 種"
+      ],
+      "correctIndex": 1,
+      "explanation": "先計至少有甲、丙組的組合：126−15−35+1=77。若阿晴、阿朗同時入選，其餘2人須含丙組：21−10=11種。故 77−11=66 種。",
+      "sourceId": "m1_ncr_1",
+      "modelScore": 98,
+      "modelEvidence": [
+        "題目明確列出三組人數、選出人數及兩項限制。",
+        "至少有甲、丙組的選法為126−15−35+1=77。",
+        "阿晴與阿朗同選時，餘下兩人含丙組的選法為21−10=11，故答案為66。",
+        "四個選項互異，且本次未見明顯複製輸入措辭。"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "reasons": [
+        "topic 無法對應已註冊課題：微分法：多項式係數、駐點及極值"
+      ]
+    }
+  ]
+}

@@ -240,14 +240,14 @@
     },
     {
       "subject": "math",
-      "itemCount": 1631,
+      "itemCount": 1831,
       "byType": {
-        "mc": 1601,
-        "long": 30
+        "mc": 1771,
+        "long": 60
       },
       "byGrade": {
         "C": 0,
-        "unscored": 1631
+        "unscored": 1831
       }
     },
     {

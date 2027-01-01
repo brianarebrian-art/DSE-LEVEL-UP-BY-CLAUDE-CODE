@@ -2,6 +2,7 @@ import { completeSeoMetadata } from '@/lib/seo'
 import { redirect } from 'next/navigation'
 import { getSyncUserId } from '@/lib/auth/server'
 import SignInPageClient from './SignInPageClient'
+import { safeInternalPath } from '@/lib/auth/safeRedirect'
 
 export const metadata = completeSeoMetadata({
   title: '登入 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
@@ -14,12 +15,14 @@ export const metadata = completeSeoMetadata({
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string | string[] }>
+  searchParams: Promise<{ error?: string | string[]; next?: string | string[] }>
 }) {
   if (await getSyncUserId()) redirect('/dashboard')
   const params = await searchParams
   const raw = params.error
   const error = Array.isArray(raw) ? raw[0] : raw
+  const rawNext = Array.isArray(params.next) ? params.next[0] : params.next
+  const next = safeInternalPath(rawNext, '/dashboard?sync=ok')
 
-  return <SignInPageClient error={error ?? null} />
+  return <SignInPageClient error={error ?? null} next={next} />
 }

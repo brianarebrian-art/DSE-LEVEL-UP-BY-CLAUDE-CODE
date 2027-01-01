@@ -54,9 +54,11 @@ test('no page, component or copy file types a question total or a subject count'
   assert.deepEqual(hits, [])
 })
 
-test('the sharing image reads the live totals', () => {
+test('the externally cached sharing image omits volatile inventory totals', () => {
   const og = readFileSync(join(ROOT, 'app/opengraph-image.tsx'), 'utf8')
-  assert.match(og, /\$\{TOTAL_QUESTIONS\.toLocaleString\('en-US'\)\} questions, \$\{getActiveSubjects\(\)\.length\} subjects/)
+  assert.doesNotMatch(og, /TOTAL_QUESTIONS|summary\.generated|getActiveSubjects|useLiveBankCounts/)
+  assert.match(og, /Free HKDSE practice — independently rewritten questions/)
+  assert.deepEqual(literalCounts(join(ROOT, 'app/opengraph-image.tsx')), [])
 })
 
 test('negative self-test: the scan catches the numbers it was written for', () => {

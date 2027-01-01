@@ -64,7 +64,7 @@ function Black({
             }
           : undefined
       }
-      className={`inline-block rounded px-1 mx-0.5 align-middle transition-colors ${
+      className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded px-1 mx-0.5 align-middle transition-colors ${
  revealed
  ? 'bg-paper-ink/10 text-paper-warn font-semibold'
  : 'bg-paper-ink text-paper-ink cursor-pointer select-none'
@@ -72,7 +72,10 @@ function Black({
  + ' focus-visible:outline-paper-warn'
  }`}
     >
-      {children}
+      {/* 未揭開時唔好將真數字放喺 DOM 文字入面：讀屏會讀到、axe 亦會當
+          可見標籤唔符（label-content-name-mismatch，2026-12-16 axe 實測
+          aria-hidden 都唔夠）。遮住時只出空白佔位，揭開先出真數字。 */}
+      {interactive ? <span aria-hidden>{'  '}</span> : children}
     </span>
   )
 }
@@ -82,16 +85,17 @@ export default function BlindTestQuestion() {
   const en = locale === 'en'
   const tr = (zh: string, eng: string) => (en ? eng : zh)
  const [revealed, setRevealed] = useState(false)
+ const [selected, setSelected] = useState<number | null>(null)
+ const [checked, setChecked] = useState(false)
  const reveal = () => setRevealed(true)
+ const answerIndex = 0
 
  return (
- <div className="bg-paper border border-paper-warn/40 rounded-2xl p-5 sm:p-6 shadow-lg">
+ <div className="bg-paper border border-paper-warn/40 rounded-2xl p-5 sm:p-6">
       {/* Header */}
-      <div className="flex items-center justify-between mb-4">
- <span className="text-paper-warn font-extrabold tracking-wide text-sm uppercase">{tr('盲測黑題', 'Blind Test')}</span>
-        {/* 2026-10-04（審計 #9，創辦人回覆 11a）：講明係示範，唔係練習題。 */}
-        <span className="rounded-full border border-paper-ink/20 px-2 py-0.5 text-xs text-paper-muted">{tr('示範題，唔計分', 'Demo — not scored')}</span>
- </div>
+      {/* 標題由首頁 h2「試一題盲測」承載，呢度唔再重複出名。
+          2026-10-04（審計 #9，創辦人回覆 11a）：講明係示範，唔係練習題。 */}
+      <p className="mb-4 text-xs text-paper-muted">{tr('示範題，唔計分', 'Demo — not scored')}</p>
 
       {/* Figure — two tangents from an external point P to a circle.
           Coordinates come from demoTangentGeometry so A and B stay on the circle. */}
@@ -123,25 +127,37 @@ export default function BlindTestQuestion() {
         {tr('由圓外一點 P 引兩條切線，', 'From external point P two tangents are drawn; ')}
         {tr('已知 ∠APB = ', '∠APB = ')}
         <Black revealed={revealed} onReveal={reveal} label={tr('顯示被遮蓋嘅數值', 'Reveal the hidden value')}>50</Black>
-        {tr('°，C 為優弧上一點，求 ∠ACB。', '°, with C on the major arc. Find ∠ACB.')}
+        {revealed
+          ? tr('°，C 為優弧上一點，求 ∠ACB。', '°, with C on the major arc. Find ∠ACB.')
+          : tr('°（數字遮住咗），C 為優弧上一點，求 ∠ACB。', '° (number hidden), with C on the major arc. Find ∠ACB.')}
       </p>
 
-      {/* Options with the key figures redacted */}
-      <div className="grid grid-cols-2 gap-2 mb-5">
+      <p className="mb-3 text-sm leading-relaxed text-paper-ink">
+        {tr('先遮住數字練方法：揀一個答案，之後先揭曉數字同解析。可以跳過。', 'Practise the method with the numbers hidden: choose an answer, then reveal the numbers and explanation. You can skip.')}
+      </p>
+      <div className="mb-4 divide-y divide-paper-ink/15 border-y border-paper-ink/15" role="group" aria-label={tr('盲測選項', 'Blind question options')}>
         {['65', '50', '130', '25'].map((v, i) => (
- <div key={i} className="flex items-center gap-2 border border-paper-ink/20 bg-paper-ink/5 rounded-lg px-3 py-2 text-sm">
- <span className="w-5 h-5 rounded bg-paper-ink/10 text-paper-ink text-xs font-bold flex items-center justify-center">
-              {['A', 'B', 'C', 'D'][i]}
-            </span>
- <Black revealed={revealed} onReveal={reveal} label={tr('顯示被遮蓋嘅數值', 'Reveal the hidden value')}>{v}</Black><span className="text-paper-muted">°</span>
- </div>
- ))}
- </div>
-
- <p className="text-[10px] text-paper-muted text-center mt-3">
-        {tr('黑色方塊遮住數字，撳一下就可以睇。呢條係 DSE Level Up 原創示範，並非考評局試題。',
-            'The black blocks hide the numbers; tap to reveal them. This is an original DSE Level Up demo, not an HKEAA paper.')}
-      </p>
+          <button key={i} type="button" disabled={checked} aria-pressed={selected === i} onClick={() => setSelected(i)}
+            className={`flex min-h-11 w-full items-center gap-3 py-2.5 text-left text-sm text-paper-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper-warn ${selected === i ? 'font-bold' : ''}`}>
+            <span className="w-5 shrink-0 text-paper-muted">{['A', 'B', 'C', 'D'][i]}</span>
+            <span>{revealed || checked ? `${v}°` : tr('遮住咗', 'Hidden')}</span>
+            {checked && i === answerIndex && <span className="ml-auto font-semibold">{tr('答案', 'Answer')}</span>}
+            {checked && selected === i && i !== answerIndex && <span className="ml-auto">{tr('你揀咗呢個', 'Your choice')}</span>}
+          </button>
+        ))}
+      </div>
+      {!checked ? (
+        <div className="flex flex-wrap gap-3">
+          <button type="button" disabled={selected === null} onClick={() => { setChecked(true); setRevealed(true) }} className="min-h-11 rounded-lg bg-paper-ink px-4 py-2 text-sm font-semibold text-paper disabled:opacity-50">{tr('睇解析', 'See explanation')}</button>
+          <button type="button" onClick={() => { setChecked(true); setRevealed(true) }} className="min-h-11 px-3 py-2 text-sm font-medium text-paper-muted underline underline-offset-4">{tr('跳過，直接睇解析', 'Skip and see explanation')}</button>
+        </div>
+      ) : (
+        <div role="status" className="rounded-lg bg-paper-ink/5 p-4 text-sm leading-relaxed text-paper-ink">
+          <p className="font-semibold">{selected === null ? tr('跳過都得，慢慢睇。', 'Skipping is fine. Take your time.') : selected === answerIndex ? tr('揀中。', 'Chosen.') : tr('未揀中，慢慢睇。', 'Not chosen this time. Take your time.')}</p>
+          <p className="mt-2">{tr('∠APB = 50°。半徑同切線成直角，所以圓心角 ∠AOB = 130°。C 喺優弧上，∠ACB 係圓心角一半，即 65°。50° 只係重複已知角，130° 係圓心角本身，25° 係將已知角再減半，全部都唔係所求角。', '∠APB = 50°. Each radius to a tangent is perpendicular, so the central angle ∠AOB = 130°. C is on the major arc, so ∠ACB is half the central angle: 65°. 50° repeats the given angle, 130° is the central angle itself, and 25° halves the given angle; none is the angle asked for.')}</p>
+        </div>
+      )}
+      <p className="text-xs text-paper-muted text-center mt-3">{tr('呢條係 DSE Level Up 原創示範，並非考評局試題。', 'This is an original DSE Level Up demo, not an HKEAA paper.')}</p>
  </div>
   )
 }

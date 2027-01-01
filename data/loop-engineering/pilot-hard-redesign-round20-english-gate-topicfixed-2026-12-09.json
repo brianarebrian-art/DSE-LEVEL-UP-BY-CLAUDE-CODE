@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round20-english-topicfixed-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:01:56.467Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "Choose the version that is grammatically correct. Timeline: the assistants completed their check at 11:00; the editor arrived at 12:15 and approved the chart afterwards; the chart was sent to the printer only after approval.\n\nA. By the time the editor arrived, the two assistants had checked every figure. After she approved the chart, it was sent to the printer. Mina objected to removing the source note.\nB. By the time the editor arrived, the two assistants has checked every figure. After she approved the chart, it was sent to the printer. Mina objected to removing the source note.\nC. By the time the editor arrived, the two assistants had checked every figure. After she approved the chart, it sent to the printer. Mina objected to removing the source note.\nD. By the time the editor arrived, the two assistants had checked every figure. After she approved the chart, it was sent to the printer. Mina objected to remove the source note.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correctIndex": 0,
+      "explanation": "“Had checked” marks the earlier completed action; “assistants” takes “had.” The chart receives the action, so use “was sent”; “objected to” takes a gerund.",
+      "sourceId": "en_gr_3",
+      "modelScore": 96,
+      "modelEvidence": [
+        "The four choices are distinct, and each incorrect version contains a clear agreement, passive-voice or verb-form error.",
+        "The timeline explicitly places completion of the check before the editor's arrival and approval before dispatch.",
+        "The tested points are standard English grammar: agreement, past perfect, passive construction and gerund after a preposition.",
+        "The new context and wording do not visibly reproduce the source item's sentence or options."
+      ]
+    }
+  ],
+  "rejected": []
+}

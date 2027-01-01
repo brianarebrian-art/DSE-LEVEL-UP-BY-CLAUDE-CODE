@@ -1,7 +1,7 @@
 import 'server-only'
 import { getServiceSupabase } from '@/utils/supabase/server'
 import { getActiveSubjects, subjects } from '@/data/subjects'
-import { getSubjectQuestions } from '@/data/questions'
+import { readLiveBankCounts } from '@/lib/counts/server'
 import { safeLog } from '@/lib/safeLog'
 import { getFounderDeployEnv, founderAiConfigured } from '@/lib/founder/env'
 import { probeFounderOsSchema } from '@/lib/founder/schemaProbe'
@@ -30,7 +30,7 @@ export type SubjectNode = {
   name: string
   nameEn: string
   isActive: boolean
-  questionCount: number
+  questionCount: number | null
   /** 近 30 日練習節數（已登入雲端進度聚合）；冇資料 = null，唔當 0。 */
   sessions30d: number | null
 }
@@ -111,38 +111,30 @@ function dayKeyHkt(ms: number): string {
 export async function loadPlatformOverview(): Promise<PlatformOverview> {
   const updatedAt = nowIso()
   const activeSubjects = getActiveSubjects()
-  let questionTotal = 0
+  const counts = await readLiveBankCounts().catch(() => null)
   const subjectNodes: SubjectNode[] = subjects.map((s) => {
-    let count = 0
-    try {
-      count = getSubjectQuestions(s.id).length
-    } catch {
-      count = 0
-    }
-    if (s.isActive) questionTotal += count
     return {
       id: s.id,
       name: s.name,
       nameEn: s.nameEn,
       isActive: s.isActive,
-      questionCount: count,
+      questionCount: counts ? counts.subjects[s.id]?.total ?? 0 : null,
       sessions30d: null,
     }
   })
 
-  const questionBankTotal: MetricValue = {
-    state: 'ok',
-    value: questionTotal,
-    meta: meta({
+  const countMeta = meta({
       id: 'question_bank_total',
-      label: '題庫題數（活躍科目）',
-      formula: '活躍科目 getSubjectQuestions().length 合計（靜態 barrel；唔含草稿）',
+      label: '題庫題數（即時）',
+      formula: '即時題庫 published 題數聚合',
       timeRange: '即時快照',
-      source: 'data/questions',
-      sampleSize: activeSubjects.length,
-      missingRule: '科目讀取失敗計 0 題並仍列出科目',
-    }),
-  }
+      source: 'live question bank',
+      sampleSize: counts ? activeSubjects.length : null,
+      missingRule: '讀取失敗顯示無法計算；不回退靜態題数或 0',
+  })
+  const questionBankTotal: MetricValue = counts
+    ? { state: 'ok', value: counts.total, meta: countMeta }
+    : { state: 'unavailable', reason: '未能讀取即時題庫題數', meta: countMeta }
 
   let activeStudents7d: MetricValue = {
     state: 'unavailable',

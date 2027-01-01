@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:34:12.235Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round6-independent-input-2026-12-09.json",
+  "count": 2,
+  "passCount": 0,
+  "rejectCount": 2,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "初始硫酸根為 0.02535 mol；目標需生成 0.02253 mol BaSO₄。",
+          "扣除原有 0.00750 mol BaCl₂，額外所需溶液為 30.1 cm³；剩餘硫酸根為 2.82 × 10⁻³ mol。",
+          "答案唯一，四個選項格式有效，題目屬化學計量範圍。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 93
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "Na₂SO₄ 樣本溶質質量為 12.0 × 0.750 = 9.00 g；取樣中的 SO₄²⁻ 為 (9.00 ÷ 142) × (120.0 ÷ 300.0) = 0.02535 mol。",
+          "需生成的 BaSO₄ 為 4.20 ÷ 0.800 = 5.25 g，即 5.25 ÷ 233 = 0.02253 mol。",
+          "額外 BaCl₂ 為 0.02253 − (0.0150 × 0.500) = 0.01503 mol，對應體積 0.01503 ÷ 0.500 = 0.0301 dm³；剩餘 SO₄²⁻ 為 0.02535 − 0.02253 = 0.00282 mol。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 756,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 317,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1084
+        },
+        "total_tokens": 1843,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "逐筆重新計算後，只有 P 和 S 未溢位且為 4 的倍數；S 的分數較高。",
+          "四個選項均有效，正確答案唯一，題目條件清楚。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 9,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 89
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "P：AND = 4，XOR = 20，總和 24，符合保留條件。",
+          "Q：20 + 18 = 38，超過 31，溢位。",
+          "R：10 + 31 = 41，超過 31，溢位。",
+          "S：AND = 2，XOR = 26，總和 28；P、S 均為 4 的倍數，而 28 較高，故答案為記錄 S。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1160,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 865,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 935,
+        "prompt_tokens_details": {},
+        "total_tokens": 2095,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T05:14:20Z",
+  "items": [
+    {
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "topic": "quadratic_equations",
+      "topicZh": "二次方程",
+      "difficulty": "hard",
+      "year": 2023,
+      "question": "解方程 $x^2 - 4x + 3 = 0$，求 $x$ 的值。",
+      "options": [
+        "$x = 1$ 或 $x = 3$",
+        "$x = -1$ 或 $x = -3$",
+        "$x = 1$ 或 $x = -3$",
+        "$x = -1$ 或 $x = 3$"
+      ],
+      "correctIndex": 0,
+      "explanation": "因式分解為 $(x - 1)(x - 3) = 0$。陷阱：由 $(x - 1) = 0$ 移項，$x = 1$（要變號），並非 $-1$。故 $x = 1$ 或 $x = 3$ —— 四個選項全部是符號陷阱，要逐個根驗清楚。",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "round26 independent validator total 93/100，未達95，必須重做。",
+          "方案 A 的闊度為 8 米，扣除門口後需 38 米邊框，剩 1 米。",
+          "方案 B 需 37 米邊框，但只有 36.5 米，故不符合。",
+          "round27 必須完全改用全新情境、數據及選項結構。不得只做兩個方案各解一次再比較。至少三至四個互相依賴推理步驟，包含至少三個有效限制／條件及一個二次判斷或反事實比較。四個選項必須各自代表可由不同中間錯誤導出的 plausible distractor，不能靠表面字眼、長度或二選一排除。要令 independent validator 的 difficulty_realism、randomization_anti_memorization 具體達到高分。"
+        ]
+      }
+    },
+    {
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "topic": "permutation_combination",
+      "topicZh": "排列與組合",
+      "difficulty": "hard",
+      "year": 2019,
+      "question": "計算 $C^{5}_{2}$（從 $5$ 個中選 $2$ 個，不計次序）。",
+      "options": [
+        "$10$",
+        "$20$",
+        "$12$",
+        "$8$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$C^{5}_{2} = \\frac{5!}{2!(5-2)!} = 10$。",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "round26 independent validator total 88/100，未達95，必須重做。",
+          "答案為 66 種，與選項及解析一致。",
+          "甲、丙組至少各一人的計數及違規情況扣除均正確。",
+          "四個選項有效且只有一個正確答案。",
+          "round27 必須完全改用全新情境、數據及選項結構。不得只做兩個方案各解一次再比較。至少三至四個互相依賴推理步驟，包含至少三個有效限制／條件及一個二次判斷或反事實比較。四個選項必須各自代表可由不同中間錯誤導出的 plausible distractor，不能靠表面字眼、長度或二選一排除。要令 independent validator 的 difficulty_realism、randomization_anti_memorization 具體達到高分。"
+        ]
+      }
+    },
+    {
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "topic": "differentiation",
+      "topicZh": "微分法",
+      "difficulty": "hard",
+      "year": 2019,
+      "question": "求 $\\frac{d}{dx}(2x^{3})$。",
+      "options": [
+        "$6x^{2}$",
+        "$6x^{3}$",
+        "$2x^{2}$",
+        "$2x^{4}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "冪法則：$\\frac{d}{dx}(2x^{3}) = 2\\cdot3\\,x^{2} = 6x^{2}$。",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "round26 structural gate reject，題目未有資格送 validator；必須重做。",
+          "topic 無法對應已註冊課題：微分法：多項式係數、駐點及極值",
+          "round27 必須完全改用全新情境、數據及選項結構。不得只做兩個方案各解一次再比較。至少三至四個互相依賴推理步驟，包含至少三個有效限制／條件及一個二次判斷或反事實比較。四個選項必須各自代表可由不同中間錯誤導出的 plausible distractor，不能靠表面字眼、長度或二選一排除。要令 independent validator 的 difficulty_realism、randomization_anti_memorization 具體達到高分。"
+        ]
+      }
+    }
+  ]
+}

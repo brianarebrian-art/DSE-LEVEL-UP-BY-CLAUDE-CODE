@@ -47,7 +47,7 @@ export default function ContinueCard() {
 
   return (
     // data-continue-card：手機首屏有這張卡時，globals.css 收起吉祥物（UX 循環 LOOP 15）。
-    <div data-continue-card className="hero-rise mx-auto mb-6 flex max-w-md items-center gap-3 rounded-2xl border border-accent/25 bg-surface-raised p-3 pl-4 text-left shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+    <div data-continue-card className="hero-rise mx-auto mb-6 flex max-w-md items-center gap-3 rounded-2xl border border-accent/25 bg-surface-raised p-3 pl-4 text-left">
  <div className="min-w-0 flex-1">
  <p className="text-xs text-ink-muted">
           {target.kind === 'resume'
@@ -58,7 +58,7 @@ export default function ContinueCard() {
               ? 'Last time you practised'
               : '上次練緊'}
         </p>
- <p className="flex items-center gap-2 truncate text-sm font-medium text-ink">
+ <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 break-words text-sm font-medium text-ink">
           <SubjectMark subject={subject} size="sm" />
           {name}
           {target.kind === 'resume' && (

@@ -12,7 +12,17 @@
 | 披露文案定稿 | `docs/loop-engineering/disclosure-zh-hk.md`、`lib/loop-engineering/disclosure.ts` |
 | 抽樣範圍書面紀錄 | `docs/loop-engineering/week34-sample-scope-zh-hk.md` |
 
-抽樣範圍是必修數學、200 至 500 條升級草稿，只留預覽。覆核是兩人批次覆核，不是資深 HKDSE 學科教師雙審。細節以抽樣範圍紀錄為準，不要收窄成單一題量。
+抽樣範圍是必修數學、200 至 500 條升級草稿。覆核是兩人批次覆核，不是資深 HKDSE 學科教師雙審。細節以抽樣範圍紀錄為準，不要收窄成單一題量。
+
+## 2026-12-03 創辦人批准（正式練習池）
+
+三項一起進入正式站候選，合併後會影響 dselevelup.com：
+
+1. 第 5–8 星期第一批 200 條必修數學草稿，經 `data/questions/math-week58-served.ts` 進入 `loadSubjectQuestions('math')` 與 barrel。`/dev/loop-week58` 在正式環境仍回 404。這不是已驗證的 DSE+10%，兩人覆核仍未開始。
+2. #259 全庫升級 overlay 不再套用到學生練習。檔案保留。回滾是 `loadSubjectQuestions(id, { skipUpgradeOverlay: false })`。
+3. 六條已知客觀 C 級題以 `DUPLICATE_STEM` 收起：`zh_ch_106`、`zh_ch_110`、`zh_ch_112`、`zh_ch_120`、`en_gr_1`、`en_gr_2`。還原紀錄：`data/questions/archive/objective-c-known-2026-12-03.json`。沒有按首輪分級隱藏 B。
+
+練習頁與成績頁掛上 `lib/loop-engineering/disclosure.ts` 的中英句子。
 
 ## 第 1–2 星期
 

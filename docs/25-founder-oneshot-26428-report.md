@@ -8,7 +8,7 @@
 | 層次 | 數字 | 狀態 |
 |---|---:|---|
 | Live 練習題（盤點） | **26,428** | PASS |
-| **全庫確定性升級（overlay）** | **26,428／26,428** | PASS — loader 已接 overlay |
+| **全庫確定性升級（overlay）** | **26,428／26,428** | 檔案仍在。2026-12-03 起學生練習預設不套用；`skipUpgradeOverlay: false` 才回滾 |
 | **結構難 10%（docs/05 DF≥0.4σ）** | **26,428／26,428** | PASS — `docs/plus10-objective-proof.json` |
 | Lifecycle ledger | 26,428 `ADVERSARIAL_PASSED` | `source_status=CURSOR_REWRITE`；校準 `INSUFFICIENT` |
 | APPROVED／RELEASED | **0／0** | 一次簽署後先標 RELEASED |

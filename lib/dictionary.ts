@@ -9,14 +9,19 @@ const zh = {
     about: '關於我們',
     // 2026-09-30（LOOP 36）：主名稱用學生認得的「列印練習卷」，「紙筆戰士」只作頁面副題。
     paper: '列印練習卷',
-    notes: '知識凝結',
+    notes: '學科筆記',
     startPractice: '開始練習',
     // 手機底欄：刻意沿用各頁自己嘅叫法，唔另創「今日／回顧／我的」一套新詞 ——
     // 掣寫「今日」但撳落去個頁面寫「我的進度」，只會令學生要記兩套名。
     tabPractice: '練習',
     tabProgress: '進度',
     tabSaved: '收藏',
+    tabRelax: '呼吸空間',
     tabAccount: '帳戶',
+    tabNotes: '筆記',
+    tabPrint: '列印卷',
+    tabMine: '我的',
+    tabCompanion: '陪伴',
     // 漢堡／側欄次要區標題（四格以外：筆記、關於…）
     more: '更多',
   },
@@ -98,12 +103,13 @@ const zh = {
     practice: '練習',
     saved: '收藏',
     account: '帳戶',
-    notes: '知識凝結',
+    notes: '學科筆記',
     // 2026-09-30（UX 循環 LOOP 25）：「DNA」暗示系統建立了學習者模型，實際只是學生自選錯因的統計。
     errorDna: '錯誤模式',
-    // 2026-09-30（UX 循環 LOOP 21）：「等級預測」改名。它是本站練習數據的估算，不是考評局成績預測。
-    predictor: '練習表現',
     relax: '呼吸空間',
+    print: '列印卷',
+    mine: '我的',
+    companion: '陪伴',
     // 側欄組名：主要四格 ＋ 更多（次要工具）。
     groupMain: '主要',
     groupMore: '更多',
@@ -111,8 +117,10 @@ const zh = {
     // 見 components/Sidebar.tsx 註釋解釋點解換咗。
     quote: '選擇題練判斷，唔係背答案，亦唔等於成張卷。',
   },
-  // /predictor（Night Study「Grade Predictor」）。等級估算本身由 MasteryEstimate
-  // 講，呢度淨係頁面框架同兩個聚合嘅文案。
+  // 練習表現估算段（原 /predictor，2026-12-11 合併入 /dashboard，
+  // components/PracticePerformance.tsx）。等級估算本身由 MasteryEstimate
+  // 講，呢度淨係段落框架同兩個聚合嘅文案。app/predictor 未刪之前
+  // PredictorClient 亦用緊呢組鍵，唔可以喺刪頁之前拎走。
   predictor: {
     title: '練習表現估算',
     lead: '一個範圍，唔係一個承諾 —— 會跟住你練習而郁。',
@@ -131,7 +139,7 @@ const zh = {
     subjectsTitle: '各科估算',
     subjectsLead: '每科獨立計。題數未夠嗰科會直接講仲差幾多，唔會作一個數出嚟。',
     nextTitle: '下一步',
-    nextReview: '重溫你最近答錯嘅題目 —— 分界生欠嗰一兩分，通常就喺嗰度。',
+    nextReview: '重溫你最近未揀中嘅題目，下一節可以慢慢再試。',
     nextReviewCta: '去重溫',
     nextStart: '揀一科再做一節，估算就會再準少少。',
     nextStartCta: '揀科目',
@@ -167,16 +175,16 @@ const zh = {
     predictionMethod: '練習表現點計',
     accessibility: '無障礙自評',
     contact: '聯絡我們',
-    feedback: '匿名意見',
+    feedback: '意見回饋',
     disclaimerLabel: '免責聲明：',
     disclaimerBody:
       '本平台提供之試題均為獨立改寫版本，旨在協助考生練習應試技巧，並非香港考試及評核局（HKEAA）官方試題。官方歷屆試題請前往 HKEAA 網站下載。練習表現估算僅供參考，最終成績以 HKEAA 公布為準。',
-    copyright: '© 2026 DSE Level Up · 非商業用途 · 保留所有權利',
+    copyright: '© 2026 DSE Level Up · 基本功能免費，冇廣告；列印卷同付費筆記收費 · 保留所有權利',
   },
   practice: {
     progress: '第 {n} / {total} 題',
-    correct: '答啱！',
-    wrong: '答錯了——再思考一下',
+    correct: '揀中！',
+    wrong: '未揀中——慢慢睇解析',
     next: '下一題',
     seeResult: '睇結果',
     loading: '載入中…',
@@ -202,13 +210,13 @@ const zh = {
     minutesUnit: '分鐘',
   },
   home: {
-    liveBadge: '完全免費 · 選擇題練判斷，唔係成張卷',
+    liveBadge: '基本功能免費 · 選擇題練判斷，唔係成張卷',
     headline1: '身為考過 DSE 嘅中學生，',
     headline2: '我想幫你用最輕鬆嘅方法溫書',
     subhead: '選擇題只練判斷同陷阱，唔等於掌握成張卷。同一類題換咗數字再練。',
     trust1: ' 課題初步對照 2027 年課程指引',
     // 2026-09-29：原文「✓ 涵蓋全部 DSE 科目」屬過度聲稱（未涵蓋綜合科學，亦未涵蓋書寫、口試、實作卷）。
-    trust2: ' 全部功能免費',
+    trust2: ' 基本功能免費，冇廣告',
     trust3: ' 無廣告',
     ctaStart: '立即開始練習',
     ctaMethod: '了解方法論',
@@ -260,7 +268,7 @@ const zh = {
     roadmapB: ' 科路線圖',
     ctaTitle: '準備好開始？',
     ctaSub: '揀一科，即刻開始你嘅 DSE 溫習',
-    ctaNote: '所有科目嘅練習題 · 選擇題即時批改 + 練習表現估算',
+    ctaNote: '按科目揀練習題 · 選擇題即時批改 + 練習表現估算',
   },
   subjectsList: {
     title: '科目總覽',
@@ -274,7 +282,7 @@ const zh = {
     introWrittenA: '；書寫題（對照參考答案自評）每科 ',
     introWrittenB: ' 至 ',
     introWrittenC: ' 條不等。',
-    introB: '本站未有聆聽、說話、實作同校本評核練習。全部免費，無限次做。',
+    introB: '本站未有聆聽、說話、實作同校本評核練習。基本功能免費，冇廣告；訪客每日可以做 1 節 10 題練習，登入後無限練習。',
     startPractice: '開始練習',
     priorities: {
       P0: { label: '核心必爭', desc: '最多考生、最易改寫、即時批改' },
@@ -352,7 +360,7 @@ const zh = {
     subtitleA: '已活躍 ',
     subtitleB: ' 日 · 共答對 ',
     continueP: '繼續練習',
-    loginTeaserA: '進度暫存喺呢部裝置。',
+    loginTeaserA: '未登入時，今節結果同課題統計留喺呢部裝置，完整進度紀錄只留喺呢個分頁。',
     loginTeaserGoogle: 'Google 登入',
     // Nielsen H1：唔再講「開發中」——登入同步已存在；AUTH 關／未 hydrate 時只講本機暫存。
     loginTeaserB: '之後可跨裝置同步。',
@@ -466,7 +474,12 @@ const en: typeof zh = {
     tabPractice: 'Practise',
     tabProgress: 'Progress',
     tabSaved: 'Saved',
+    tabRelax: 'Breathing Space',
     tabAccount: 'Account',
+    tabNotes: 'Notes',
+    tabPrint: 'Print',
+    tabMine: 'Mine',
+    tabCompanion: 'Companion',
     more: 'More',
   },
   cantonese: {
@@ -523,8 +536,10 @@ const en: typeof zh = {
     account: 'Account',
     notes: 'Notes',
     errorDna: 'Error patterns',
-    predictor: 'Practice performance',
     relax: 'Breathing Space',
+    print: 'Print',
+    mine: 'Mine',
+    companion: 'Companion',
     groupMain: 'Main',
     groupMore: 'More',
     quote: 'Multiple-choice trains judgement, not memorised answers, and not the whole paper.',
@@ -547,7 +562,7 @@ const en: typeof zh = {
     subjectsTitle: 'Estimate by subject',
     subjectsLead: 'Each subject is worked out on its own. Where there are not enough questions yet, it says how many more — it will not make a number up.',
     nextTitle: 'Next step',
-    nextReview: 'Go back over the questions you recently got wrong — for a borderline candidate, that is usually where the missing marks are.',
+    nextReview: 'Go back over the questions you did not pick this time — you can try again slowly next session.',
     nextReviewCta: 'Review now',
     nextStart: 'One more session in any subject makes the estimate a little sharper.',
     nextStartCta: 'Choose a subject',
@@ -580,16 +595,16 @@ const en: typeof zh = {
     predictionMethod: 'How practice figures are worked out',
     accessibility: 'Accessibility',
     contact: 'Contact',
-    feedback: 'Anonymous feedback',
+    feedback: 'Feedback',
     disclaimerLabel: 'Disclaimer:',
     disclaimerBody:
       'All questions on this platform are independently rewritten versions intended to help candidates practise exam skills; they are not official HKEAA papers. Please download official past papers from the HKEAA website. Practice performance estimates are for reference only — final results are as published by the HKEAA.',
-    copyright: '© 2026 DSE Level Up · Non-commercial · All rights reserved',
+    copyright: '© 2026 DSE Level Up · Core features free, no ads; printable papers and paid notes are charged · All rights reserved',
   },
   practice: {
     progress: 'Question {n} / {total}',
     correct: 'Correct!',
-    wrong: 'Incorrect — think again',
+    wrong: 'Not the one chosen — take your time with the explanation',
     next: 'Next',
     seeResult: 'See result',
     loading: 'Loading…',
@@ -615,12 +630,12 @@ const en: typeof zh = {
     minutesUnit: 'min',
   },
   home: {
-    liveBadge: '100% free · multiple-choice judgement, not the whole paper',
+    liveBadge: 'Core features free · multiple-choice judgement, not the whole paper',
     headline1: 'As a secondary student who’s sat the DSE,',
     headline2: 'I want to help you revise the easy way',
     subhead: 'Multiple-choice only trains judgement and traps. It is not mastery of a whole paper.',
     trust1: ' Topics checked against the 2027 curriculum guides (first pass)',
-    trust2: ' Every feature free',
+    trust2: ' Core features free, no ads',
     trust3: ' No ads',
     ctaStart: 'Start practising now',
     ctaMethod: 'See the method',
@@ -669,16 +684,16 @@ const en: typeof zh = {
     roadmapB: ' subjects',
     ctaTitle: 'Ready to start?',
     ctaSub: 'Pick a subject and start your DSE revision',
-    ctaNote: 'Practice questions for every subject · instant marking for multiple choice + practice performance estimate',
+    ctaNote: 'Subject-based practice questions · instant marking for multiple choice + practice performance estimate',
   },
   subjectsList: {
     title: 'All Subjects',
-    introA: 'HKDSE Category A subjects (M1 and M2 counted separately) — all ',
+    introA: 'HKDSE Category A subjects (M1 and M2 counted separately) — ',
     introLiveA: ' subjects have multiple-choice practice',
     introWrittenA: '; written questions, self-marked against a reference answer, range from ',
     introWrittenB: ' to ',
     introWrittenC: ' per subject. ',
-    introB: 'There is no listening, speaking, practical or school-based assessment practice here. Everything is free and unlimited.',
+    introB: 'There is no listening, speaking, practical or school-based assessment practice here. Basic features are free with no ads; visitors get one set of 10 questions every day; sign in for unlimited practice.',
     startPractice: 'Start practice',
     priorities: {
       P0: { label: 'Core must-win', desc: 'Largest entry, easiest to rewrite, instant marking' },
@@ -749,7 +764,7 @@ const en: typeof zh = {
     subtitleA: 'Active for ',
     subtitleB: ' days · ',
     continueP: 'Keep practising',
-    loginTeaserA: 'Progress is stored on this device. ',
+    loginTeaserA: 'Without signing in, this session’s result and topic tallies stay on this device; the full progress log lives in this tab only. ',
     loginTeaserGoogle: 'Google sign-in',
     loginTeaserB: ' enables cross-device sync when available.',
     statRecentDays: 'Practised (last 30d)',

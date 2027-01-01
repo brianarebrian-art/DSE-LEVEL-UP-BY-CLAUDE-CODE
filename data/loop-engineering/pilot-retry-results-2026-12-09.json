@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T03:55:21.123Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-retry-input-2026-12-09.json",
+  "count": 2,
+  "eligibleCount": 0,
+  "rejectedCount": 1,
+  "errorCount": 1,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "error": "Expected ',' or '}' after property value in JSON at position 1317 (line 1 column 1318)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 1,
+      "sourceId": "csd_oc_1",
+      "subject": "csd",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "csd",
+          "topic": "hk_constitution",
+          "difficulty": "medium",
+          "question": "某學習小組整理香港特區的制度資料，記下兩點：《基本法》以國家《憲法》為制定依據，並訂明特區的制度安排。以下哪個理解最恰當？",
+          "options": [
+            "《基本法》實施後取代《憲法》，成為特區唯一的憲制依據。",
+            "《憲法》提供憲制根據，《基本法》據此訂明特區的制度安排。",
+            "《基本法》由特區自行制定，與國家《憲法》沒有制度上的承接。",
+            "《憲法》與《基本法》適用範圍完全相同，兩者並無分工。"
+          ],
+          "correctIndex": 1,
+          "explanation": "題幹指出《基本法》以《憲法》為依據並規定特區制度，因此兩者各有角色，並非互相取代或割裂。",
+          "difficultyDelta": "須結合《基本法》的制定依據及其制度功能，判斷兩者關係；比直接辨認憲制基礎多一步整合推理。",
+          "originalityNote": "採用學習小組整理資料的情境及全新選項，考查同一課程概念，未沿用原題句式。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 94
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入題目指出《憲法》與《基本法》共同構成特區憲制基礎，並指出《基本法》據《憲法》制定。",
+          "新題題幹明示制定依據及制度功能，正解可由題幹資訊推得。",
+          "四個選項互異，只有第二項同時保留兩者的憲制角色及承接關係。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2067,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1522,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 998,
+        "prompt_tokens_details": {},
+        "total_tokens": 3065,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "REJECTED",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

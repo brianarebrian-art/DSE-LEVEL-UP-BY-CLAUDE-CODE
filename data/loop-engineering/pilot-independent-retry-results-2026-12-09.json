@@ -1,0 +1,1231 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:10:57.649Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-independent-retry-input-2026-12-09.json",
+  "count": 19,
+  "eligibleCount": 16,
+  "rejectedCount": 0,
+  "errorCount": 3,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "數學",
+          "topic": "二次方程",
+          "difficulty": "medium",
+          "question": "一塊長方形展板的長比闊多 3 cm，面積是 40 cm²。展板的闊和長分別是多少？",
+          "options": [
+            "闊 5 cm，長 8 cm",
+            "闊 8 cm，長 5 cm",
+            "闊 5 cm，長 10 cm",
+            "闊 4 cm，長 10 cm"
+          ],
+          "correctIndex": 0,
+          "explanation": "設闊為 w，則 w(w+3)=40，即 (w−5)(w+8)=0。w=5 或 −8；闊不能為負，故闊 5 cm、長 8 cm。",
+          "difficultyDelta": "比直接解方程多一步：先由面積與長闊關係列方程，再根據實際情境剔除負根。",
+          "originalityNote": "改用展板尺寸情境及建模步驟，沒有明顯複製輸入題目的措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 99
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "原題考查二次方程；新題仍以二次方程求解。",
+          "列式得 w²+3w−40=0，解為 w=5 或 w=−8。",
+          "展板闊度須為正，因此只有闊 5 cm、長 8 cm 合乎條件。",
+          "四個選項互異，且採用相近格式。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1312,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 849,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1216
+        },
+        "total_tokens": 2531,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m1",
+          "topic": "permutation_combination",
+          "difficulty": "medium",
+          "question": "某活動安排從7項候選活動中選出3項同場舉行，選擇次序不計。場地規則已列明5個互不相同的三項組合不能同場，其餘組合均可。共有多少種可行安排？",
+          "options": [
+            "30 種",
+            "25 種",
+            "32 種",
+            "35 種"
+          ],
+          "correctIndex": 0,
+          "explanation": "先有 C(7,3)=35 種選法；扣除5個不同的禁用組合，得30種。",
+          "difficultyDelta": "比直接計算組合多一步：先求全部三項組合，再扣除指定數目的不同禁用組合。",
+          "originalityNote": "採用活動安排情境，改用新的選取數量、限制條件及選項；沒有明顯複製輸入措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 100
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目明示從7項中選3項且次序不計，適用組合計數。",
+          "35個三項組合中扣除5個互不相同的禁用組合，結果為30。",
+          "四個選項互不相同，且只有一個等於30。",
+          "題目未含敏感內容或私人資料，未見明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1474,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1030,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1097
+        },
+        "total_tokens": 2574,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "chemistry",
+          "topic": "mole",
+          "difficulty": "medium",
+          "question": "一份氮氣 N₂ 樣本質量為 28 g，另一份氧氣 O₂ 樣本質量為 64 g。已知 N₂ 和 O₂ 的摩爾質量分別為 28 g/mol 和 32 g/mol。氧氣樣本比氮氣樣本多多少摩爾？",
+          "options": [
+            "1.0 mol",
+            "2.0 mol",
+            "0.5 mol",
+            "3.0 mol"
+          ],
+          "correctIndex": 0,
+          "explanation": "氮氣為 28÷28＝1 mol；氧氣為 64÷32＝2 mol，相差 2−1＝1 mol。",
+          "difficultyDelta": "比原題多一步比較：先分別用 n=m/M 求兩份樣本的摩爾數，再相減求差值。",
+          "originalityNote": "改用不同氣體、數值及比較式問法，沒有明顯複製輸入題目措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入將原題主題標示為摩爾概念；新題使用摩爾質量計算摩爾數。",
+          "兩份樣本的計算結果分別為 1 mol 和 2 mol，差值唯一為 1 mol。",
+          "四個選項互異，且均以 mol 表示數值。",
+          "題目要求兩次計算及一次相減，符合 feedback 要求的額外推理步驟。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1836,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1371,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1133
+        },
+        "total_tokens": 2972,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 3,
+      "sourceId": "bio_cells_1",
+      "subject": "biology",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "biology",
+          "topic": "cells",
+          "difficulty": "medium",
+          "question": "研究員用同一種人工膜製成兩個相同小囊。實驗開始時，囊內有 P 8 單位、Q 0 單位；囊外有 P 0 單位、Q 8 單位。十分鐘後，囊內有 P 8 單位、Q 5 單位；囊外有 P 0 單位、Q 3 單位。期間沒有物質被生成或移除。以下哪項結論最受結果支持？",
+          "options": [
+            "在此條件下，Q 能由外進入內液，而 P 未見通過",
+            "在此條件下，P 能由內移到外，而 Q 未見通過",
+            "在此條件下，P 和 Q 都能在內外液之間通過",
+            "在此條件下，P 和 Q 都不能在內外液之間通過"
+          ],
+          "correctIndex": 0,
+          "explanation": "Q 在囊內增加 5 單位、囊外減少 5 單位，支持 Q 通過膜進入；P 數量不變，未見通過。",
+          "difficultyDelta": "比原題多一步資料比較：先比較內外 Q 的變化以判斷移動方向，再對照 P 的數量判斷兩種物質通過情況。",
+          "originalityNote": "改用人工膜囊的數據解讀情境，沒有沿用原題問句或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目以 Q 內外各變化 5 單位支持其向內移動。",
+          "P 的內外數量不變，題目據此限定為未見通過。",
+          "四個選項互異，只有第一項符合兩種物質的觀察。",
+          "新題改用人工膜囊數據，未明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1903,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1225,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1052
+        },
+        "total_tokens": 2958,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 4,
+      "sourceId": "bafs_env_1",
+      "subject": "bafs",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "bafs",
+          "topic": "business_env",
+          "difficulty": "medium",
+          "question": "甲公司是有限公司，股東已繳清所持股份，亦沒有為公司債務作個人擔保；乙店則由一名東主以獨資形式經營。假設兩者均欠供應商款項，哪項比較最恰當？",
+          "options": [
+            "甲的股東一般毋須以個人資產還債；乙的東主可能須以個人資產承擔債務。",
+            "甲的股東須以個人資產還債；乙的東主只須以投入資金承擔債務。",
+            "甲的股東和乙的東主都只須以投入資金承擔債務。",
+            "甲的股東和乙的東主都須以個人資產承擔債務。"
+          ],
+          "correctIndex": 0,
+          "explanation": "有限公司股東的責任一般以未繳股款為限；獨資東主則須對業務債務承擔個人責任。",
+          "difficultyDelta": "比直接辨認有限公司優勢多一步：先按已繳股款及無個人擔保判斷股東責任，再與獨資東主比較。",
+          "originalityNote": "採用新設的欠款情境及條件比較，沒有沿用原題措辭或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目提供股款已繳清及沒有個人擔保兩項條件。",
+          "題目要求比較有限公司股東與獨資東主的債務責任。",
+          "四個選項互異，只有第一項符合兩種業務形式的一般責任區分。",
+          "新題採用欠供應商款項的情境，並加入條件判斷及比較推理。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1246,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 691,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1121
+        },
+        "total_tokens": 2370,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 5,
+      "sourceId": "geo_hz_1",
+      "subject": "geography",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "地理",
+          "topic": "板塊構造與地震災害",
+          "difficulty": "medium",
+          "question": "兩段相鄰接觸帶都位於會聚板塊邊界，監測顯示兩側地面仍持續靠近。甲帶接觸面幾年內沒有滑動，但周圍地面逐漸變形；乙帶接觸面則持續緩慢滑動。哪項判斷最合理？",
+          "options": [
+            "甲帶可能受鎖定，周圍岩石逐漸變形蓄能；破裂滑動時能量會迅速釋放。",
+            "甲帶接觸面已平穩滑動，會聚位移全被即時吸收；周圍岩石不會累積明顯形變。",
+            "乙帶接觸面持續緩慢滑動，表示板塊已停止會聚；因此乙帶更可能累積應力。",
+            "兩帶地面都在靠近，表示岩石所受應力相同；兩帶地震機制不會有分別。"
+          ],
+          "correctIndex": 0,
+          "explanation": "甲帶仍會聚卻未在接觸面滑動，周圍地面變形顯示岩石受力；鎖定面破裂滑動可釋放累積能量。",
+          "difficultyDelta": "增加一步條件比較：先分辨接觸面鎖定與緩慢滑動，再以地面變形推斷應力累積及破裂釋能。",
+          "originalityNote": "採用監測兩段接觸帶的全新情境與比較式作答；選項及措辭均重新設計。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目給出會聚、甲帶未滑動及周圍地面變形等條件。",
+          "甲帶鎖定並累積形變，破裂滑動可釋放能量，符合地震機制。",
+          "四個選項互異，只有甲帶選項同時吻合題幹條件及能量釋放機制。",
+          "新題改用兩段監測資料比較，沒有沿用來源題的選項或表面結構。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2139,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1495,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1133
+        },
+        "total_tokens": 3275,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 6,
+      "sourceId": "hist_w1_1",
+      "subject": "history",
+      "error": "Unterminated string in JSON at position 420 (line 1 column 421)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 7,
+      "sourceId": "chist_pq_1",
+      "subject": "chinese-history",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "chinese-history",
+          "topic": "preqin_polity",
+          "difficulty": "medium",
+          "question": "一份周初封授簿記載：某家族獲准在新納入的河谷建立地方政權，首領由家族承接；其後須按期赴王都朝見，戰事時派兵響應。這些條款最能說明王室如何安排地方治理？",
+          "options": [
+            "讓受封家族承擔地方管治，同時以政治及軍事責任連結王室",
+            "派中央官員輪替接管各地，並撤銷受封家族的承襲權",
+            "准許各地完全自主，只須承認王室的禮儀地位",
+            "透過考試選拔地方首長，再由中央直接掌握各地軍隊"
+          ],
+          "correctIndex": 0,
+          "explanation": "家族承接首領反映地方權力交由受封者延續；朝見與出兵則把諸侯責任連到王室，故能兼顧地方治理及政治、軍事聯繫。",
+          "difficultyDelta": "由辨認制度目的提升至整合地方承襲安排與朝見、出兵責任，再推斷兩者如何連結王室與地方，多一層條件推理。",
+          "originalityNote": "採用假想封授記錄及新的提問結構，沒有明顯複製輸入措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目聚焦先秦王室與受封家族的地方治理關係。",
+          "題幹明列家族承襲、朝見及戰時派兵三項條件。",
+          "第一項同時解釋地方管治及對王室的政治、軍事聯繫。",
+          "四個選項互異，且均可由題幹條件判別。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2013,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1462,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1169
+        },
+        "total_tokens": 3185,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 8,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "ict",
+          "topic": "data_representation",
+          "difficulty": "medium",
+          "question": "某裝置先後記錄兩個無號二進位數：$10110_2$ 和 $100001_2$。後一個數比前一個數大多少？",
+          "options": [
+            "$9$",
+            "$11$",
+            "$12$",
+            "$55$"
+          ],
+          "correctIndex": 1,
+          "explanation": "$10110_2=22$，$100001_2=33$；相差 $33-22=11$。",
+          "difficultyDelta": "比單次進制轉換多一步：先分別換算兩個二進位數，再計算差值。",
+          "originalityNote": "改用裝置記錄兩個數值並比較差額；沒有明顯複製輸入題目的措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 99
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "兩個數分別換算為十進位 22 和 33，差值為 11，對應 B。",
+          "選項互不相同，且只有一個符合計算結果。",
+          "題目要求轉換兩個數值後比較，增加明確的一步推理。",
+          "內容只涉及二進位表示及整數差值。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1485,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 988,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1065
+        },
+        "total_tokens": 2553,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 9,
+      "sourceId": "ths_in_1",
+      "subject": "ths",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "ths",
+          "topic": "intro",
+          "difficulty": "medium",
+          "question": "一間網上公司將旅客的酒店住宿、旅遊巴接送和博物館入場安排在同一個預訂方案內；公司只負責配對及代訂，並不提供上述服務。按該公司的主要角色，應歸入哪一類旅遊業組成部分？",
+          "options": [
+            "交通運輸服務",
+            "住宿服務",
+            "景點及活動",
+            "旅行社／旅遊中介"
+          ],
+          "correctIndex": 3,
+          "explanation": "先分清公司只代訂、並不營運交通、住宿或博物館服務，再按其配對及安排預訂的功能，歸類為旅遊中介。",
+          "difficultyDelta": "比直接辨認不屬旅遊組成部分多一步：先從方案中分辨公司的代訂角色，再把角色配對至相應類別。",
+          "originalityNote": "改用網上代訂方案情境及角色分類，不沿用原題問法或選項組合。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題幹明示公司只配對及代訂，並不提供所列服務。",
+          "四個選項各自對應不同旅遊業組成部分，且互不相同。",
+          "正解可由公司的主要角色及選項分類直接推得。",
+          "新題改以服務方案分類，避開原題的排除式問法。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1493,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 943,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1075
+        },
+        "total_tokens": 2571,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 10,
+      "sourceId": "tl_nu_1",
+      "subject": "technology-living",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "technology-living",
+          "topic": "膳食營養素",
+          "difficulty": "medium",
+          "question": "某學生想在餐點中選一份蛋白質含量較高的食物，以配合身體生長及修補組織的需要。以下各食物的蛋白質含量按每100克標示；括號內為食用份量。哪一項提供的蛋白質最多？",
+          "options": [
+            "甲：豆腐（12克；食用150克）",
+            "乙：原味乳酪（5克；食用200克）",
+            "丙：熟飯（3克；食用250克）",
+            "丁：牛油果（2克；食用100克）"
+          ],
+          "correctIndex": 0,
+          "explanation": "組織生長及修補需要蛋白質。按份量換算，甲、乙、丙、丁分別含18、10、7.5及2克蛋白質，因此選甲。",
+          "difficultyDelta": "先由組織修補需要判定目標營養素，再按不同食用份量換算並比較蛋白質總量，比原題多一重計算推理。",
+          "originalityNote": "採用全新餐點選擇情境、資料組合及選項；只保留膳食營養素功能的課程概念。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 99
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目以組織生長及修補對應蛋白質功能。",
+          "依題內標示換算，四項份量的蛋白質為18、10、7.5及2克。",
+          "四個選項互異，只有甲的蛋白質總量最高。",
+          "新題措辭與資料呈現沒有明顯複製輸入題目。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1815,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1290,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1128
+        },
+        "total_tokens": 2946,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 11,
+      "sourceId": "hm_hc_2",
+      "subject": "health-management",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1101
+        },
+        "total_tokens": 3304,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 12,
+      "sourceId": "econ_oc_1",
+      "subject": "economics",
+      "error": "Unterminated string in JSON at position 1028 (line 1 column 1029)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 13,
+      "sourceId": "csd_oc_1",
+      "subject": "csd",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "csd",
+          "topic": "hk_constitution",
+          "difficulty": "medium",
+          "question": "某公民教育展覽要介紹香港特別行政區的憲制安排，列出以下說法：\nI. 《憲法》為設立特別行政區提供憲制依據。\nII. 全國人大依據《憲法》制定《基本法》，以規定香港特別行政區的制度。\nIII. 由於《基本法》專門適用於香港，其法律地位高於《憲法》。\n哪些說法正確？",
+          "options": [
+            "只有 I 和 II",
+            "只有 I 和 III",
+            "只有 II 和 III",
+            "I、II 和 III"
+          ],
+          "correctIndex": 0,
+          "explanation": "I、II 符合兩部法律在特區憲制安排中的作用；《基本法》並不凌駕《憲法》，故 III 錯。",
+          "difficultyDelta": "比直接辨認憲制基礎多一步：須分別判斷兩項法律的作用，並比較其法律地位；屬小幅提升。",
+          "originalityNote": "改用公民教育展覽情境及三項說法判斷，沒有沿用原題句式或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目把《憲法》依據、《基本法》的制定與制度規定，以及兩者地位分開考查。",
+          "I、II 正確，III 把《基本法》說成高於《憲法》，因此只有「I 和 II」成立。",
+          "四個選項互異，均為簡短的說法組合。",
+          "已按回饋採用 I、II、III 形式，並加入法律地位比較這一步推理。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1482,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 852,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1142
+        },
+        "total_tokens": 2627,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 14,
+      "sourceId": "dt_dp_1",
+      "subject": "design-tech",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "design-tech",
+          "topic": "design_process",
+          "difficulty": "medium",
+          "question": "美術課學生要整理12枝彩色筆和4塊橡皮，並希望物品容易取用；成品外尺寸不得超過28×18×8 cm，才能放入指定抽屜。以下哪項最適合作為這項設計任務的設計簡介？",
+          "options": [
+            "製作一個三格木盒，容納12枝彩色筆和4塊橡皮，外尺寸為28×18×8 cm。",
+            "設計一種收納方法，讓學生易於取用12枝彩色筆和4塊橡皮，成品須符合抽屜尺寸限制。",
+            "設計一種收納用品，讓學生存放盡量多的文具，不必限制成品的外部尺寸。",
+            "訪問學生並量度抽屜，記錄文具種類、數量和現有收納情況，整理所得資料。"
+          ],
+          "correctIndex": 1,
+          "explanation": "設計簡介應交代使用者需要、收納數量及尺寸限制；不應預先指定木盒方案，也不只是列出資料搜集工作。",
+          "difficultyDelta": "比直接辨認定義多一重比較：先核對使用者需要和容量，再確認尺寸限制，並排除預設方案或單純搜集資料。",
+          "originalityNote": "採用全新的美術用品收納情境、容量與抽屜尺寸，測試設計簡介的功能。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入題目考查設計簡介的作用，重寫題目仍聚焦設計過程。",
+          "題幹明列使用者、物品數量及抽屜尺寸，可直接核對設計條件。",
+          "正確選項保留需求與限制，其他選項分別預設方案、忽略限制或只做資料搜集。",
+          "四個選項互異，答案可由題幹條件及設計簡介概念判定。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2036,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1448,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1100
+        },
+        "total_tokens": 3139,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 15,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "physics",
+          "topic": "mechanics",
+          "difficulty": "medium",
+          "question": "一部質量為 4 kg 的小車在水平路面上向右受 18 N 的水平推力。路面對小車的摩擦力為 6 N，方向向左；除此以外沒有其他水平力。小車的加速度是多少？",
+          "options": [
+            "2.0 m/s²",
+            "3.0 m/s²",
+            "4.5 m/s²",
+            "6.0 m/s²"
+          ],
+          "correctIndex": 1,
+          "explanation": "向右合力為 18−6=12 N。由 F=ma，加速度為 12÷4=3.0 m/s²，方向向右。",
+          "difficultyDelta": "比原題多一步：先比較相反方向的水平力求合力，再用質量求加速度。",
+          "originalityNote": "改用小車及推力、摩擦力的全新情境，考查同一力學概念，未沿用原題表述。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 99
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目給明水平推力、摩擦力方向及其他水平力的情況。",
+          "合力為 12 N，除以 4 kg 得 3.0 m/s²。",
+          "四個選項互異且使用相同單位。",
+          "難度增量是先求合力，再求加速度。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1251,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 822,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1141
+        },
+        "total_tokens": 2395,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 16,
+      "sourceId": "zh_fc_1",
+      "subject": "chinese",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "chinese",
+          "topic": "fanwen_content",
+          "difficulty": "medium",
+          "question": "一項儒家思想指出，仁的實踐既要節制個人衝動，也要以合宜的禮節對待他人。小組討論時，你急於反駁一位同學。以下哪種做法最完整地兼顧這兩點？",
+          "options": [
+            "先等對方說完，再按次序平和地提出反駁理由",
+            "為免討論氣氛緊張，決定不再表達自己的不同看法",
+            "擔心機會稍縱即逝，立即插話但保持客氣語氣",
+            "等到輪到自己發言，再嘲諷對方的論據薄弱"
+          ],
+          "correctIndex": 0,
+          "explanation": "此做法先克制插話的衝動，再遵守輪流發言的禮節並理性回應，兼顧兩項要求。",
+          "difficultyDelta": "原題以辨認概念為主；新題須先辨識衝動，再分別判斷是否克制私意及合乎待人禮節，多一步應用推理。",
+          "originalityNote": "改用小組討論情境及兩項條件的應用判斷，未沿用原題句式或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入題目以克制私欲及合乎禮的行為說明仁。",
+          "新題要求同時判斷克制衝動和遵守發言禮節。",
+          "其餘選項各缺少其中一項，或採取相反做法。",
+          "四個選項互異，正解為第1項。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1835,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1210,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1159
+        },
+        "total_tokens": 2997,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 17,
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "ethics-religious",
+          "topic": "ethical_theories",
+          "difficulty": "medium",
+          "question": "社區中心比較兩種活動安排。調查以同一尺度記錄每位受影響者的預計感受變化，正數代表改善、負數代表變差；表中已列出所有受影響者。方案甲：4人各 +4 點，3人各 −1 點。方案乙：3人各 +5 點，4人各 −2 點。若按效益主義比較整體淨幸福，哪項安排較合適？",
+          "options": [
+            "甲，淨增13點；計入正負影響後總值較高。",
+            "乙，淨增7點；計入正負影響後總值較高。",
+            "甲，淨增16點；只計入正面影響的總值。",
+            "乙，淨增15點；只計入正面影響的總值。"
+          ],
+          "correctIndex": 0,
+          "explanation": "甲的總變化是4×4−3×1=13點；乙是3×5−4×2=7點。甲的整體淨幸福較高。",
+          "difficultyDelta": "較直接辨認理論多一步：先按受影響人數計算各組變化，再合併正負影響並比較總值。",
+          "originalityNote": "改用社區活動情境、全新數據及計算式，沒有照搬原題措辭或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目明示兩方案使用同一尺度，並涵蓋所有受影響者。",
+          "甲的淨變化為13點；乙的淨變化為7點。",
+          "先計算各組影響再比較總值，提供了明確的第二重推理。",
+          "四個選項互異，正確索引0對應甲的淨增13點。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2166,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1603,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1142
+        },
+        "total_tokens": 3311,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 18,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "English",
+          "topic": "Grammar: subject–verb agreement in main and relative clauses",
+          "difficulty": "medium",
+          "question": "Choose the sentence in which both verbs agree with their subjects.",
+          "options": [
+            "The curator, together with the volunteers who oversee the exhibits, is responsible for the final labels.",
+            "The curator, together with the volunteers who oversees the exhibits, are responsible for the final labels.",
+            "The curator, together with the volunteers who oversee the exhibits, are responsible for the final labels.",
+            "The curator, together with the volunteers who oversees the exhibits, is responsible for the final labels."
+          ],
+          "correctIndex": 0,
+          "explanation": "“Who” refers to the plural “volunteers,” so use “oversee.” The main subject is singular “curator,” so use “is.”",
+          "difficultyDelta": "Adds a second agreement decision: identify the plural antecedent in the relative clause, then keep the main verb singular despite the intervening phrase.",
+          "originalityNote": "Uses a new setting, vocabulary, sentence structure and distractors rather than retaining the source item's wording or surface structure."
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "The feedback calls for testing agreement in both a relative clause and a main clause; the new sentence does both.",
+          "“Who” refers to plural “volunteers,” while the main subject is singular “curator.”",
+          "Only option A uses “oversee” and “is” for those respective subjects.",
+          "All four options are distinct and use a new curator-and-exhibits context."
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2159,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1624,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1079
+        },
+        "total_tokens": 3241,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

@@ -59,13 +59,13 @@ export default function GuardianCredits() {
 
       {/* h2：2026-09-30 起只用於 /about，與該頁其他段落同一層級。 */}
       <h2 id="guardians-title" className="text-lg font-medium text-ink-soft mb-4">
-        🛡️ {en ? 'Guardians — with thanks' : '守護者致謝名單'}
+        {en ? 'Guardians — with thanks' : '守護者致謝名單'}
       </h2>
 
  <p className="text-sm text-ink-muted mb-6 leading-relaxed">
         {en
-          ? 'DSE Level Up is a $0-budget, non-profit project built purely to make revision easier for every Hong Kong DSE candidate. Below are the technical fellow travellers who chose to give their time to students —'
-          : 'DSE Level Up 係一個 $0 預算、純粹幫全港 DSE 考生輕鬆溫書嘅非營利專案。以下係願意為學生付出嘅技術同路人——'}
+          ? 'DSE Level Up is built to make revision easier for every Hong Kong DSE candidate. Core features are free with no ads; printable papers are paid, and paid notes are not on public sale yet. Below are the technical fellow travellers who chose to give their time to students —'
+          : 'DSE Level Up 係為咗幫全港 DSE 考生輕鬆溫書而做。基本功能免費，冇廣告；列印練習卷收費，付費筆記未公開開賣。以下係願意為學生付出嘅技術同路人——'}
       </p>
 
       {guardians.map((g) => (

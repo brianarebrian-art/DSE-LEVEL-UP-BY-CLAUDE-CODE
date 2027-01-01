@@ -6,15 +6,26 @@
 // "step 1 / step 2" labels: sentence boundaries are not a worked solution.
 // Real `steps` from the question bank keep their own order in the component.
 
+import { tokenizeMathText } from './mathTextTokens'
+
 const MIN_PIECE = 10
 
+// Mask only real formula tokens, using the same scanning tokeniser as
+// MathText. A bare regex paired the two $ of HK$480,000 and HK$170,000
+// and hid the English between them, so a full stop inside that span
+// stopped being a sentence break. Currency stays literal here, exactly
+// as it renders; literal tokens keep their raw form so unmasking is a
+// round trip.
 function maskMath(text: string): { masked: string; slots: string[] } {
   const slots: string[] = []
-  const masked = text.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+\$/g, (m) => {
-    const token = `\u0000${slots.length}\u0000`
-    slots.push(m)
-    return token
-  })
+  const masked = tokenizeMathText(text)
+    .map((tok) => {
+      if (tok.kind !== 'math') return tok.raw
+      const token = `\u0000${slots.length}\u0000`
+      slots.push(tok.raw)
+      return token
+    })
+    .join('')
   return { masked, slots }
 }
 
@@ -74,9 +85,19 @@ function pieces(text: string): string[] {
 }
 
 /** At most three short pieces up front. Anything beyond that is `rest`. */
+const PREVIEW_CHAR_BUDGET = 360
+
 export function previewSteps(text: string): { steps: string[]; rest: string[] } {
   const all = pieces(text).filter((s) => s.length > 0)
   if (all.length === 0) return { steps: [], rest: [] }
-  const n = Math.min(3, all.length)
+  // At most three pieces AND about 360 characters up front: three very long
+  // sentences used to fill several phone screens before 「下一題」 was reachable.
+  // The first piece always shows whole (never cut mid-sentence).
+  let n = 1
+  let chars = all[0].length
+  while (n < Math.min(3, all.length) && chars + all[n].length <= PREVIEW_CHAR_BUDGET) {
+    chars += all[n].length
+    n += 1
+  }
   return { steps: all.slice(0, n), rest: all.slice(n) }
 }

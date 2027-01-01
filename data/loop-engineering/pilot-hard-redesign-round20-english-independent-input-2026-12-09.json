@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "independent-input.v1",
+  "items": [
+    {
+      "id": "pilot-v20-en_gr_3",
+      "type": "mc",
+      "subject": "english",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "Choose the version that is grammatically correct. Timeline: the assistants completed their check at 11:00; the editor arrived at 12:15 and approved the chart afterwards; the chart was sent to the printer only after approval.\n\nA. By the time the editor arrived, the two assistants had checked every figure. After she approved the chart, it was sent to the printer. Mina objected to removing the source note.\nB. By the time the editor arrived, the two assistants has checked every figure. After she approved the chart, it was sent to the printer. Mina objected to removing the source note.\nC. By the time the editor arrived, the two assistants had checked every figure. After she approved the chart, it sent to the printer. Mina objected to removing the source note.\nD. By the time the editor arrived, the two assistants had checked every figure. After she approved the chart, it was sent to the printer. Mina objected to remove the source note.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correctIndex": 0,
+      "explanation": "“Had checked” marks the earlier completed action; “assistants” takes “had.” The chart receives the action, so use “was sent”; “objected to” takes a gerund.",
+      "sourceId": "en_gr_3"
+    }
+  ]
+}

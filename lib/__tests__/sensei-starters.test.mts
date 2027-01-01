@@ -22,9 +22,11 @@ test('every starter question finds its intended approved card first', () => {
   }
 })
 
-test('the page is named for what it does, says where answers come from, and keeps the AI badge', () => {
-  const src = readFileSync('app/sensei/SenseiClient.tsx', 'utf8')
-  assert.match(src, /\{en \? 'Knowledge cards' : '知識卡'\}<\/h1>/)
+test('the section is named for what it does, says where answers come from, and keeps the AI badge', () => {
+  // 知識卡查概念已併入 /notes#concept-search（components/KnowledgeCardSearch.tsx），
+  // 舊 /sensei 頁檔刪除；段標題由 h1「知識卡」降為 h2「查概念」。
+  const src = readFileSync('components/KnowledgeCardSearch.tsx', 'utf8')
+  assert.match(src, /\{en \? 'Look up a concept' : '查概念'\}<\/h2>/)
   assert.match(src, /答案只來自本站已由具名真人審核的知識卡/)
   assert.match(src, /\{en \? AI_BADGE\.en : AI_BADGE\.zh\}/, 'charter §16.B badge stays')
   assert.match(src, /isIdentityQuestion\(q\)/, 'identity check still runs first')
