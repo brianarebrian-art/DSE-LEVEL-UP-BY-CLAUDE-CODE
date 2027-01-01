@@ -3,6 +3,7 @@ import { completeSeoMetadata } from '@/lib/seo'
 import ArticleJsonLd from '@/components/Seo/ArticleJsonLd'
 import TransparencyClient from './TransparencyClient'
 import { recentWithdrawals } from '@/data/questions/repair-stats'
+import { CLOUD_MIRROR_WITHHELD } from '@/data/questions/summary.generated'
 import { getServerLocale } from '@/lib/serverLocale'
 import type { Locale } from '@/lib/dictionary'
 
@@ -32,7 +33,7 @@ export default async function Page() {
     <>
       <PageBreadcrumb path="/transparency" title={en ? 'Trust and transparency' : '信任與透明'} titleEn="Trust and transparency" />
       {/* Dated withdrawal records are not current inventory totals. */}
-      <TransparencyClient withdrawals={recentWithdrawals()} />
+      <TransparencyClient withdrawals={recentWithdrawals()} cloudMirrorWithheld={CLOUD_MIRROR_WITHHELD} />
       {/* Article 結構化資料 ＋ 頁底可見日期（日期由 lib/articleDates.ts 讀） */}
       <ArticleJsonLd route="/transparency" meta={transparencyMetadata(locale)} locale={locale} visibleHeadline={en ? 'Trust and transparency' : '信任與透明'} />
     </>

@@ -47,6 +47,10 @@ function reasonLabel(code: string, en: boolean): string {
       return en
         ? 'The stem duplicates another practice item, so it is left out of student practice. The question is kept in storage and this is not an answer error'
         : '題幹與另一條練習題重複，已從學生練習收起。題目仍留在倉庫，這不是答案錯誤'
+    case 'CLOUD_ONLY':
+      return en
+        ? 'Exists only in the cloud mirror and was never written into the official bank. Withheld from practice. The cloud row was not deleted, and this is not an answer error'
+        : '只存在於雲端鏡像，從未寫入官方題庫。已從練習收起。雲端資料行沒有刪除，這不是答案錯誤'
     default:
       return en ? 'A fault was found in the question' : '題目發現有錯'
   }
@@ -71,7 +75,14 @@ function NoRow({ children }: { children: React.ReactNode }) {
   )
 }
 
-export default function TransparencyClient({ withdrawals }: { withdrawals: WithdrawalBatch[] }) {
+export default function TransparencyClient({
+  withdrawals,
+  cloudMirrorWithheld,
+}: {
+  withdrawals: WithdrawalBatch[]
+  /** Cloud-mirror ids that were never in the official bank. Not an inventory total. */
+  cloudMirrorWithheld: number
+}) {
   const { locale } = useLocale()
   const en = locale === 'en'
   const counts = useLiveBankCounts()
@@ -171,9 +182,16 @@ export default function TransparencyClient({ withdrawals }: { withdrawals: Withd
         {counts !== null && <div className="mb-3"><BankCountScope counts={counts} /></div>}
         <p className="text-ink-muted text-sm leading-relaxed mb-5">
           {en
-            ? 'This figure comes only from the live published-bank count service. If the service is offline or unavailable, no figure is shown — never a local or generated fallback. Current withdrawn, held-topic, pending-review and program-recomputed totals are not available from this service, so no figures are shown for them. Program-recomputed items without individual review stay out of practice. Withdrawal does not always mean an answer error: reasons also include pure-recall replacement and duplicate stems.'
-            : '呢個數只取自即時已上線題庫統計。離線或服務未能提供數字時唔會顯示數字，唔會用本機或生成檔補上。服務未提供目前已收起、課題暫緩、待核同程式重算題數，所以唔展示呢啲總數。程式重算後未經逐題人手覆核嘅題目唔會放入練習。收起唔一定代表答案錯誤，亦包括替換純背誦題同重複題幹。'}
+            ? 'This figure comes only from the live published-bank count service. If the service is offline or unavailable, no figure is shown — never a local or generated fallback. Current withdrawn, held-topic, pending-review and program-recomputed totals are not available from this service, so no figures are shown for them. Program-recomputed items without individual review stay out of practice. Withdrawal does not always mean an answer error: reasons also include pure-recall replacement, duplicate stems, and items that exist only in the cloud mirror.'
+            : '呢個數只取自即時已上線題庫統計。離線或服務未能提供數字時唔會顯示數字，唔會用本機或生成檔補上。服務未提供目前已收起、課題暫緩、待核同程式重算題數，所以唔展示呢啲總數。程式重算後未經逐題人手覆核嘅題目唔會放入練習。收起唔一定代表答案錯誤，亦包括替換純背誦題、重複題幹，以及只存在於雲端鏡像的題。'}
         </p>
+        {cloudMirrorWithheld > 0 && (
+          <p className="text-ink-muted text-sm leading-relaxed mb-5">
+            {en
+              ? `${cloudMirrorWithheld.toLocaleString()} items exist only in the cloud mirror and were never written into the official bank. They are withheld from practice. They are not part of the official written or withdrawn inventory, and their cloud rows were not deleted.`
+              : `另有 ${cloudMirrorWithheld.toLocaleString()} 條只存在於雲端鏡像，從未寫入官方題庫。它們已從練習收起，不計入官方已編寫或已收起題數，雲端資料行沒有刪除。`}
+          </p>
+        )}
         {/* 最近退回紀錄（審計 #7，創辦人 2026-10-04 回覆 A7-3 A）：只列日期、原因、科目及條數，不列題目。 */}
         {withdrawals.length === 0 && (
           <>

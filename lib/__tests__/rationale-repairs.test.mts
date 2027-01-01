@@ -615,7 +615,7 @@ test('every machine-gate restore is from a computed batch recomputed in this fil
 
 test('/transparency keeps dated records without claiming generated repair totals are live', () => {
   assert.match(read('data/questions/repair-stats.ts'), /from '\.\/rationale-repairs\.json'/)
-  assert.match(read('app/transparency/page.tsx'), /<TransparencyClient withdrawals=\{recentWithdrawals\(\)\} \/>/)
+  assert.match(read('app/transparency/page.tsx'), /<TransparencyClient withdrawals=\{recentWithdrawals\(\)\} cloudMirrorWithheld=\{CLOUD_MIRROR_WITHHELD\} \/>/)
   const page = read('app/transparency/TransparencyClient.tsx')
   assert.match(page, /useLiveBankCounts\(\)/)
   assert.doesNotMatch(page, /stats\.(found|rewritten|restored)|CONTENT_STATS/)
