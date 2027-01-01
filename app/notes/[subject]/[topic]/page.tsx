@@ -2,20 +2,19 @@ import { completeSeoMetadata, breadcrumbJsonLd, articleJsonLd } from '@/lib/seo'
 import { topicNotesSeoDescription } from '@/lib/dynamicSeoDescriptions'
 import { notFound } from 'next/navigation'
 import { getActiveSubjects, getSubject } from '@/data/subjects'
-import { SUBJECT_TOPICS } from '@/data/questions/summary.generated'
-import { getStudyNote } from '@/lib/notes/studyNotes'
-import { practiceTopicPath } from '@/lib/notes/practiceLink'
+import { getSubjectStudyNotes, getStudyNote } from '@/lib/notes/studyNotes'
+import { orderedNoteTopics } from '@/lib/notes/topicOrder'
+import { noteTopicHeadline } from '@/lib/notes/noteHeadline'
 import { JsonLd } from '@/components/Seo/JsonLd'
-import NotesSubjectClient from '../NotesSubjectClient'
-import Link from 'next/link'
+import NotesTopicDetailClient from './NotesTopicDetailClient'
 
 // Structured data mirrors the bilingual visible note, independent of client locale.
 const tr = (zh: string, en: string) => `${zh} · ${en}`
 
-export function generateStaticParams() {
-  return getActiveSubjects().flatMap((s) =>
-    (SUBJECT_TOPICS[s.id] ?? []).map((t) => ({ subject: s.id, topic: t.id })),
-  )
+export async function generateStaticParams() {
+  return (await Promise.all(getActiveSubjects().map(async (s) =>
+    Object.keys(await getSubjectStudyNotes(s.id)).map((topic) => ({ subject: s.id, topic })),
+  ))).flat()
 }
 
 export async function generateMetadata({
@@ -27,7 +26,7 @@ export async function generateMetadata({
   const meta = getSubject(subject)
   const note = await getStudyNote(subject, topic)
   if (!meta || !note) notFound()
-  const title = `${note.titleZh}自學筆記 | ${meta.name} | DSE Level Up` // i18n-exempt: SEO title
+  const title = `HKDSE ${meta.name}「${note.titleZh}」自學筆記 | DSE Level Up` // i18n-exempt: SEO title
   const description = topicNotesSeoDescription({ name: meta.name, titleZh: note.titleZh })
   return completeSeoMetadata(
     { title, description },
@@ -45,9 +44,10 @@ export default async function NotesTopicPage({
   const note = await getStudyNote(subject, topic)
   if (!meta || !note) notFound()
 
+  const topics = orderedNoteTopics(subject, await getSubjectStudyNotes(subject), topic)
   const path = `/notes/${subject}/${topic}`
-  const practice = practiceTopicPath(subject, topic)
-  const h1 = `${note.titleZh}自學筆記 · ${note.titleEn} revision notes` // i18n-exempt: bilingual H1
+  // headline 同 SSR 可見 H1 同源：跟內容語言（英文／英語文學用英文），唔寫中英並列。
+  const h1 = noteTopicHeadline(subject, note.titleZh, note.titleEn)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -57,7 +57,6 @@ export default async function NotesTopicPage({
           path,
           title: h1,
           description: note.conceptZh.slice(0, 160),
-          dateModified: '2026-11-19',
         }),
         '@type': 'TechArticle',
       },
@@ -95,17 +94,16 @@ export default async function NotesTopicPage({
     <>
       <JsonLd data={jsonLd} />
       <div className="min-h-screen bg-surface text-ink-soft">
-        {/* SEO／AEO 可見正文：列印同螢幕互動版交俾 client（MathText＋QR），避免雙份。 */}
-        <header className="no-print mx-auto max-w-4xl px-4 pt-8">
-          <h1>{h1}</h1>
-          <p className="mt-2 text-sm leading-relaxed">{note.conceptZh}</p>
-          <p className="mt-2 text-sm leading-relaxed" lang="en">{note.conceptEn}</p>
-          <p className="mt-4 text-sm">
-            <Link href={practice}>開始「{note.titleZh}」練習 · Start practice</Link>
-          </p>
-        </header>
-
-        <NotesSubjectClient subjectId={subject} initialTopic={topic} />
+        {/* 詳情頁專用閱讀模板（2026-12-14）：標題＋正文即刻見，
+            課題導航收埋抽屜，次序同科目頁共用 orderedNoteTopics。
+            唔再疊頁首摘要（同核心概念逐字重複）同同科課題格。 */}
+        <NotesTopicDetailClient
+          subjectId={subject}
+          subjectNameZh={meta.name}
+          subjectNameEn={meta.nameEn}
+          note={note}
+          topics={topics}
+        />
       </div>
     </>
   )

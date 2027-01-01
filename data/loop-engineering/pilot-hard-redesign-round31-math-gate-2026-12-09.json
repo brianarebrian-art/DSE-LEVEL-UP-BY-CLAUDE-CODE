@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round31-math-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:23:50.678Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-math_quad_1",
+      "type": "mc",
+      "topicId": "quadratic_equations",
+      "topic": "二次方程",
+      "difficulty": "hard",
+      "question": "設 f(x)=ax²+bx+c，其中 a、b、c 均為整數且 a≠0。已知下表：\n\n| x | -1 | 0 | 2 |\n|---|---:|---:|---:|\n| f(x) | 2 | -1 | -1 |\n\n關於方程 f(x)=0 的根，下列哪項必然正確？",
+      "options": [
+        "兩個根皆為無理數，且一正一負。",
+        "兩個根皆為有理數，且一正一負。",
+        "兩個根皆為無理數，且皆為正數。",
+        "恰有一個整數根，另一根為無理數。"
+      ],
+      "correctIndex": 0,
+      "explanation": "由 f(0) 得 c=-1；另兩筆數據給出 a-b=3、2a+b=0，故 a=1、b=-2。判別式為 8，根皆無理；根積為 -1，故一正一負。",
+      "sourceId": "math_quad_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "三個不同 x 值及其函數值可唯一決定二次式係數。",
+        "重建得 f(x)=x²−2x−1，判別式為 8，根積為 −1。",
+        "判別式與根積足以證明根均無理且符號相反。",
+        "四個選項互異，均為對根的完整性質判斷。"
+      ]
+    }
+  ],
+  "rejected": []
+}

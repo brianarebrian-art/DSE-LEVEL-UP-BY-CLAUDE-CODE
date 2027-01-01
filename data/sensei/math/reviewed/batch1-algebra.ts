@@ -19,6 +19,9 @@ export const mathBatch1AlgebraCards: KnowledgeCard[] = [
     "example": "x² − 2x − 2 = 0 的判別式為 12，大於零，故有兩個相異實根，圖像與橫軸有兩個交點；x² + 2x + 5 = 0 的判別式為 −16，圖像整條在橫軸之上。",
     "examTechnique": "題目若問「有多少個交點」或「圖像是否與橫軸相交」，一律轉為判別式問題；兩種問法指向同一項計算。",
     "commonTrap": "未把方程整理為一般式便讀出係數。例如 3x² = 2x + 5 必須先移項成 3x² − 2x − 5 = 0，否則 b 與 c 都會取錯。",
+    "conceptEn": "The discriminant b² − 4ac determines the number of real roots of a quadratic equation and how the parabola is positioned relative to the x-axis: greater than zero means two intersection points, equal to zero means the parabola is tangent to the axis, and less than zero means they do not intersect.",
+    "exampleEn": "For x² − 2x − 2 = 0, the discriminant is 12, which is greater than zero, so there are two distinct real roots and the graph meets the x-axis at two points; for x² + 2x + 5 = 0, the discriminant is −16, and the whole graph lies above the x-axis.",
+    "examTechniqueEn": "If a question asks “how many intersection points are there” or “does the graph intersect the x-axis”, always turn it into a question about the discriminant; the two wordings point to the same calculation.",
     "keywords": [
       "判別式",
       "二次方程",
@@ -67,6 +70,9 @@ export const mathBatch1AlgebraCards: KnowledgeCard[] = [
     "example": "y = x² − 6x + 5 改寫為 y = (x − 3)² − 4，可直接讀出頂點 (3, −4)，最小值為 −4，於 x = 3 時取得。",
     "examTechnique": "凡題目問最大值、最小值或對稱軸，一律先完成平方；三個問題在完成平方之後都是直接讀出來的。",
     "commonTrap": "把 (x − 3)² 的頂點橫坐標讀成 −3。括號內是 x 減 h，故 h 等於 3，符號在此最容易看錯。",
+    "conceptEn": "After writing a quadratic function in the form a(x − h)² + k, the vertex is (h, k). When a is greater than zero, k is the minimum value; when a is less than zero, k is the maximum value.",
+    "exampleEn": "Rewriting y = x² − 6x + 5 as y = (x − 3)² − 4 lets you read off the vertex (3, −4) directly; the minimum value is −4, attained at x = 3.",
+    "examTechniqueEn": "Whenever a question asks for the maximum value, the minimum value or the axis of symmetry, complete the square first; after completing the square, all three can be read off directly.",
     "keywords": [
       "完成平方",
       "頂點",
@@ -92,6 +98,9 @@ export const mathBatch1AlgebraCards: KnowledgeCard[] = [
     "example": "x² − x − 6 > 0 的根為 −2 與 3，開口向上，函數值在兩根之外為正，故解為 x < −2 或 x > 3。",
     "examTechnique": "在草稿畫一條粗略的拋物線並標出兩根，再看題目要求高於還是低於橫軸，直接讀出區間，比背規則穩妥。",
     "commonTrap": "把「兩根之外」與「兩根之間」調轉，或在開口向下時仍沿用開口向上的結論。開口方向必須先確定。",
+    "conceptEn": "To solve a quadratic inequality, first find the roots of the corresponding equation, then use the direction in which the parabola opens to decide in which intervals the function values are positive or negative, rather than memorising sign rules.",
+    "exampleEn": "The roots of x² − x − 6 > 0 are −2 and 3, and the parabola opens upwards, so the function values are positive outside the two roots; hence the solution is x < −2 or x > 3.",
+    "examTechniqueEn": "Sketch a rough parabola and mark the two roots, then see whether the question requires the part above or below the x-axis and read off the interval directly; this is more reliable than memorising rules.",
     "keywords": [
       "二次不等式",
       "區間",
@@ -141,6 +150,9 @@ export const mathBatch1AlgebraCards: KnowledgeCard[] = [
     "example": "f(x) = x³ − 2x² − 5x + 6，代入 f(1) = 0，故 (x − 1) 是因式，其後可用長除法或比較係數求出其餘因式。",
     "examTechnique": "找因式時由 c 的因數逐個試代，通常在頭數個之內命中；命中一個之後立即降次，餘下的用二次方程處理。",
     "commonTrap": "除以 (x + 2) 時代入 x = 2。應代入使括號為零的值，即 x = −2，符號錯誤會令整題方向偏離。",
+    "conceptEn": "When a polynomial f(x) is divided by (x − a), the remainder is f(a); this is the remainder theorem. When f(a) equals zero, (x − a) is a factor of f(x); this is the factor theorem, a special case of the remainder theorem.",
+    "exampleEn": "For f(x) = x³ − 2x² − 5x + 6, substituting gives f(1) = 0, so (x − 1) is a factor; the remaining factors can then be found by long division or by comparing coefficients.",
+    "examTechniqueEn": "When looking for a factor, try substituting the factors of c one by one; you will usually hit one within the first few tries. As soon as you find one, reduce the degree at once and deal with what remains as a quadratic equation.",
     "keywords": [
       "因式定理",
       "餘式定理",
@@ -165,6 +177,9 @@ export const mathBatch1AlgebraCards: KnowledgeCard[] = [
     "example": "log(a + b) 不等於 log a + log b；(log a)/(log b) 不等於 log(a/b)；(log a)ⁿ 不等於 n log a。三者都是常見的誤寫。",
     "examTechnique": "每次動用定律前，先確認括號內是乘、除還是次方。是加減便不能拆，只能先計出括號內的值。",
     "commonTrap": "把 log a − log b 與 (log a)/(log b) 混用。前者等於 log(a/b)，後者是換底公式的形式，兩者意義完全不同。",
+    "conceptEn": "Logarithms turn multiplication and division into addition and subtraction: log(ab) = log a + log b, log(a/b) = log a − log b, and log(aⁿ) = n log a. Addition and subtraction themselves cannot be split up.",
+    "exampleEn": "log(a + b) is not equal to log a + log b; (log a)/(log b) is not equal to log(a/b); and (log a)ⁿ is not equal to n log a. All three are common errors in writing.",
+    "examTechniqueEn": "Before using a law each time, first check whether what is inside the brackets is a product, a quotient or a power. If it is a sum or a difference, it cannot be split up; you can only work out the value inside the brackets first.",
     "keywords": [
       "對數",
       "對數定律",
@@ -189,6 +204,9 @@ export const mathBatch1AlgebraCards: KnowledgeCard[] = [
     "example": "由 y = x² 得 y = (x − 3)²，圖像向右移三個單位；得 y = x² + 3 則向上移三個單位。兩者的移動方向不同。",
     "examTechnique": "先判斷改動在括號內還是括號外，再決定橫向或縱向；括號內一律記住方向與符號相反。",
     "commonTrap": "把 y = f(x − 3) 當成向左移。括號內的減號對應向右，這一點與直覺相反，是本課題最常見的錯誤。",
+    "conceptEn": "A change inside the brackets affects the horizontal direction, and in the opposite direction: y = f(x − h) is a shift of h to the right. A change outside the brackets affects the vertical direction, in the intuitive direction: y = f(x) + k is a shift of k upwards.",
+    "exampleEn": "From y = x², y = (x − 3)² shifts the graph three units to the right, while y = x² + 3 shifts it three units upwards. The two move in different directions.",
+    "examTechniqueEn": "First decide whether the change is inside or outside the brackets, then decide whether it is horizontal or vertical; for changes inside the brackets, always remember that the direction is opposite to the sign.",
     "keywords": [
       "圖像變換",
       "平移",

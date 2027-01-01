@@ -43,21 +43,29 @@ test('subject pages use the fuller search description', async () => {
   const d = S.subjectMetaDescription(math)
   assert.ok(d.startsWith(math.name), 'starts with the subject name')
   assert.ok(d.includes(math.description), 'keeps the topic list')
-  const routeMod = await import('../../app/subjects/[subject]/page.tsx')
-  const route = typeof routeMod.generateMetadata === 'function'
+  const routeMod = await import('../../app/subjects/seoCopy.ts')
+  const route = typeof routeMod.subjectPageMetadata === 'function'
     ? routeMod
     : (routeMod as unknown as { default?: typeof routeMod }).default ?? routeMod
   const descriptions = new Set<string>()
   const titles = new Set<string>()
   for (const subject of S.getActiveSubjects()) {
-    const metadata = await route.generateMetadata({ params: Promise.resolve({ subject: subject.id }) })
+    // generateMetadata 讀伺服器語言（cookies），request scope 之外驗純函數中英兩版。
+    const metadata = route.subjectPageMetadata(subject, 'zh')
     const description = metadata.description
     assert.ok(typeof description === 'string', `${subject.id}: description is present`)
     const length = Array.from(description).length
-    assert.ok(length >= 150 && length <= 160, `${subject.id}: 150–160 code points`)
+    if (subject.id === 'ethics-religious') {
+      // 創辦人 2026-12-12 確認嘅指定頁 override：短描述對準查詢詞，
+      // 明示 2027 考卷無選擇題，豁免無數字規則；長度照 65–80 字。
+      assert.equal(String(metadata.title), 'HKDSE 倫理與宗教科目練習 | 按課題練習 | DSE Level Up')
+      assert.equal(description, 'HKDSE 倫理與宗教科目練習：按課題做書寫題，並以選擇題溫習概念。2027 年此科考卷沒有選擇題，題目並非考評局官方試題，只供溫習參考。')
+    } else {
+      assert.ok(length >= 65 && length <= 80, `${subject.id}: 65–80 code points`)
+      assert.doesNotMatch(description.replace(subject.name, ''), /\d/, `${subject.id}: cached metadata must not promise a stale question count`)
+      assert.ok(description.startsWith('HKDSE '), `${subject.id}: HKDSE keyword first, no stale count`)
+    }
     assert.ok(description.includes(subject.name), `${subject.id}: correct subject name`)
-    assert.ok(description.includes(subject.description), `${subject.id}: keeps the real topic list`)
-    assert.ok(description.includes(String(Q.getSubjectQuestions(subject.id).length)), `${subject.id}: real question count`)
     assert.doesNotMatch(description, INTERNAL_NOTES, `${subject.id}: no internal planning claims`)
     assert.equal(String(metadata.alternates?.canonical), `https://www.dselevelup.com/subjects/${subject.id}`)
     assert.ok(!descriptions.has(description), `${subject.id}: description is unique`)
@@ -74,10 +82,37 @@ test('every live question has an explanation, as the search description says', (
   }
 })
 
+test('subject page metadata has an English version for every subject', async () => {
+  const routeMod = await import('../../app/subjects/seoCopy.ts')
+  const route = typeof routeMod.subjectPageMetadata === 'function'
+    ? routeMod
+    : (routeMod as unknown as { default?: typeof routeMod }).default ?? routeMod
+  const descriptions = new Set<string>()
+  const titles = new Set<string>()
+  for (const subject of S.getActiveSubjects()) {
+    const metadata = route.subjectPageMetadata(subject, 'en')
+    const description = metadata.description
+    assert.ok(typeof description === 'string', `${subject.id}: English description is present`)
+    const length = Array.from(description).length
+    assert.ok(length >= 140 && length <= 160, `${subject.id}: English description 140-160 code points, got ${length}`)
+    assert.ok(description.includes(subject.nameEn), `${subject.id}: English description names the subject`)
+    assert.doesNotMatch(description, /[\u3400-\u9fff]/, `${subject.id}: English description has no Chinese`)
+    assert.doesNotMatch(String(metadata.title), /[\u3400-\u9fff]/, `${subject.id}: English title has no Chinese`)
+    assert.ok(String(metadata.title).includes('DSE Level Up'), `${subject.id}: English title branded`)
+    assert.doesNotMatch(description, INTERNAL_NOTES, `${subject.id}: no internal planning claims`)
+    assert.equal(String(metadata.alternates?.canonical), `https://www.dselevelup.com/subjects/${subject.id}`)
+    assert.ok(!descriptions.has(description), `${subject.id}: English description is unique`)
+    assert.ok(!titles.has(String(metadata.title)), `${subject.id}: English title is unique`)
+    descriptions.add(description)
+    titles.add(String(metadata.title))
+  }
+})
+
 test('the homepage stat wall has no unsupported numbers', () => {
   const page = read('app/HomePageClient.tsx')
   const dict = read('lib/dictionary.ts')
-  assert.match(page, /const statNums = \[TOTAL_QUESTIONS, SESSION_SIZE, 0\]/)
+  assert.match(page, /const counts = useLiveBankCounts\(\)/)
+  assert.doesNotMatch(page, /TOTAL_QUESTIONS|const statNums/)
   assert.doesNotMatch(dict, /label: '年份分析|label: '核心思維框架'|Years analysed|Core thinking frameworks/)
   assert.doesNotMatch(dict, /trust2: '✓ 涵蓋全部 DSE 科目'|trust2: '✓ Every DSE subject'/)
 })
@@ -91,7 +126,8 @@ test('the homepage hero does not wait for JavaScript to become visible', () => {
   assert.match(hero, /hero-rise/)
   assert.match(read('app/globals.css'), /@keyframes hero-rise/)
   // The primary call to action comes before the alumni line and trust chips.
-  assert.ok(hero.indexOf('hero.ctaStartHref') < hero.indexOf('h.trust1'), 'CTA before trust chips')
+  assert.ok(page.indexOf('hero.ctaStartHref') < page.indexOf('h.trust1'), 'CTA before trust chips')
+  assert.doesNotMatch(hero, /h\.trust1/)
   // Size the mascot through its wrapper: an unlayered `img { height: auto }` in
   // globals.css overrides any Tailwind height class on the image itself.
   assert.doesNotMatch(hero, /<Mascot[^>]*className="[^"]*\bh-\[/)

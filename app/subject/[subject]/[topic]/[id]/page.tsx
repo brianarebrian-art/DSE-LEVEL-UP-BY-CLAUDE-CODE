@@ -32,6 +32,10 @@ export async function generateMetadata({
   if (!meta || !question) notFound()
 
   const display = explanationDisplay(id, question)
+  // Only the 12 public samples may render an answer/explanation page.
+  // Every other bank question 404s here so its correct answer cannot leak
+  // through an indexable SEO URL.
+  if (display.source !== 'public-sample' || question.topic !== topic) notFound()
   const topicName = display.topicZh || topic
   const title = `DSE ${meta.name} 題目解析 (${topicName}) | DSE Level Up` // i18n-exempt: SEO title
   const description = questionSeoDescription(meta.name, topicName) // i18n-exempt: SEO description
@@ -60,6 +64,10 @@ export default async function QuestionPage({
   if (!meta || !question) notFound()
 
   const display = explanationDisplay(id, question)
+  // Only the 12 public samples may render an answer/explanation page.
+  // Every other bank question 404s here so its correct answer cannot leak
+  // through an indexable SEO URL.
+  if (display.source !== 'public-sample' || question.topic !== topic) notFound()
   const topicName = display.topicZh || topic
   const explanationText = display.explanation || '此題目重點考察考生概念理解與細心審題能力。' // i18n-exempt: fallback
   const explanationParts = explanationText.split('\n').map((part) => part.trim()).filter(Boolean)

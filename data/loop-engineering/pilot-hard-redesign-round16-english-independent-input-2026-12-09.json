@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "independent-input.v1",
+  "items": [
+    {
+      "id": "pilot-v16-en_gr_3",
+      "type": "mc",
+      "subject": "english",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "The table records events from one afternoon. Choose the sentence that accurately reports them, using the past perfect for the task completed before the check, correct agreement with “each,” a pronoun that refers clearly to “forms,” and the simple past for the later event.\n\n| Time | Event |\n|---|---|\n| 3:10 pm | All three teams finish placing their forms in a collection tray. |\n| 3:25 pm | Ms Lee checks the forms. |\n| 4:00 pm | Ms Lee sends one report. |",
+      "options": [
+        "Each of the three teams had placed its forms in the tray before Ms Lee checked them at 3:25, and she sent the report at 4:00.",
+        "Each of the three teams have placed its forms in the tray before Ms Lee checked them at 3:25, and she sent the report at 4:00.",
+        "Each of the three teams has placed its forms in the tray before Ms Lee checked them at 3:25, and she sent the report at 4:00.",
+        "Each of the three teams had placed its forms in the tray before Ms Lee checked it at 3:25, and she sent the report at 4:00."
+      ],
+      "correctIndex": 0,
+      "explanation": "“Each” takes singular “its”; “had placed” marks the earlier task, “them” refers to plural “forms,” and “sent” fits the finished 4:00 event.",
+      "sourceId": "en_gr_3"
+    }
+  ]
+}

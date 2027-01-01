@@ -19,7 +19,7 @@ import { join } from 'node:path'
 const APP = new URL('../../app', import.meta.url).pathname
 
 /** build 標記 `ƒ` 嘅使用者頁面路由 —— 只有呢啲准有 loading.tsx。 */
-const DYNAMIC_ROUTES = new Set(['admin', 'dev/answer-cards', 'dev/long-session'])
+const DYNAMIC_ROUTES = new Set(['admin'])
 
 function walk(dir: string, rel = ''): string[] {
   const out: string[] = []
@@ -69,7 +69,7 @@ test('底欄高度只喺一個地方定義，浮動掣一律靠變數讓位', ()
   )
   // 浮動掣唔准再硬編 bottom：硬編就唔會跟住底欄郁。
   // PracticeSupport 自 2026-09-30 起冇浮動掣（lib/__tests__/hotfix-0823.test.mts 第三節鎖住）。
-  for (const f of ['A11yPanel', 'GlobalA11y', 'ReadingRuler']) {
+  for (const f of ['A11yPanel', 'ReadingRuler']) {
     const src = readFileSync(new URL(`../${f}.tsx`, import.meta.url).pathname, 'utf8')
     assert.ok(
       !/bottom-\[max\(/.test(src),
@@ -77,14 +77,25 @@ test('底欄高度只喺一個地方定義，浮動掣一律靠變數讓位', ()
     )
     assert.ok(/floating-bottom/.test(src), `${f}.tsx 冇用 .floating-bottom*`)
   }
+  // 2026-12-11 審計：情緒支援全站浮掣已移除，入口改由底欄「呼吸」格同頁腳承載。
+  // 浮掣唔准返嚟，替代入口唔准消失。
+  const sos = readFileSync(new URL('../GlobalA11y.tsx', import.meta.url).pathname, 'utf8')
+  assert.ok(!/floating-bottom|fixed/.test(sos), 'GlobalA11y 浮掣返咗嚟')
+  const bottomNav = readFileSync(new URL('../BottomNav.tsx', import.meta.url).pathname, 'utf8')
+  assert.ok(bottomNav.includes("'/relax'"), '底欄冇 /relax 呼吸入口')
+  const footer = readFileSync(new URL('../Footer.tsx', import.meta.url).pathname, 'utf8')
+  assert.ok(footer.includes('href="/relax"'), '頁腳冇 /relax 入口')
 })
 
-test('底欄四個入口指向真實路由，並且喺沉浸式模式收起', () => {
+test('底欄入口指向真實路由，全學生頁固定頂底常駐', () => {
   const src = readFileSync(new URL('../BottomNav.tsx', import.meta.url).pathname, 'utf8')
-  for (const href of ['/subjects', '/dashboard', '/bookmarks', '/account']) {
-    assert.ok(src.includes(`'${href}'`), `底欄冇 ${href}`)
-  }
-  // /bookmarks 本來喺全站導覽入面完全冇入口 —— 呢個係底欄補返嘅實際缺口，唔好又剷走。
+  // 2026-12-16 學生入口收縮（Ho 批准）：底欄固定五格
+  // 練習／筆記／列印卷／我的／陪伴，順序同漢堡主列一致。
+  const tabs = [...src.matchAll(/\{ href: '([^']+)', label:/g)].map((m) => m[1])
+  assert.deepEqual(tabs, ['/subjects', '/notes', '/paper-warrior', '/dashboard', '/relax'])
+  // /bookmarks 唔再佔底欄一格，但唔可以變孤兒頁：入口喺「我的」入面。
+  const dashboard = readFileSync(new URL('../../app/dashboard/DashboardPageClient.tsx', import.meta.url).pathname, 'utf8')
+  assert.ok(dashboard.includes('href="/bookmarks"'), '收藏入口唔見咗 —— 底欄收縮唔等於剷走入口')
   //
   // 2026-09-02：沉浸式名單由 BottomNav 搬咗入 lib/immersiveRoutes.ts，
   // 因為 AppShell（Navbar／Footer）都要用同一張。呢個斷言跟住搬，
@@ -93,10 +104,14 @@ test('底欄四個入口指向真實路由，並且喺沉浸式模式收起', ()
 
   const list = readFileSync(new URL('../../lib/immersiveRoutes.ts', import.meta.url).pathname, 'utf8')
   assert.ok(/IMMERSIVE_ROUTES/.test(list), '冇沉浸式路由名單')
-  assert.ok(/'\/practice'/.test(list), '練習頁應收起底欄，否則會食走垂直空間兼易誤撳')
+  // Ho 2026-12-14：全學生頁固定頂底，練習／呼吸／列印卷／答題紙唔喺沉浸名單
+  for (const r of ['/practice','/relax','/paper-warrior','/answer-sheet']) {
+    assert.ok(!list.includes(`'${r}'`), `${r} 唔應收起頂底欄`)
+  }
+  assert.ok(list.includes("'/founder'"), 'Founder 例外應保留')
 
   const shell = readFileSync(new URL('../AppShell.tsx', import.meta.url).pathname, 'utf8')
-  assert.ok(/isImmersiveRoute/.test(shell), 'AppShell 冇用沉浸式判斷 —— 練習頁會走返個 Navbar 出嚟')
+  assert.ok(/isImmersiveRoute/.test(shell), 'AppShell 冇用沉浸式判斷')
   assert.ok(/!immersive && navbar/.test(shell), 'AppShell 冇喺沉浸式模式收起 Navbar')
   assert.ok(/!immersive && footer/.test(shell), 'AppShell 冇喺沉浸式模式收起 Footer')
 
@@ -113,20 +128,17 @@ test('練習頁必須自己有離開路徑 —— 全屏模式冇咗 Navbar', ()
   )
 })
 
-// ── 導覽 IA：四格跨裝置同名（2026-10-30）──────────────────────────────────
-test('漢堡主列四格同底欄；筆記喺更多，沒有不考之地', () => {
+// ── 導覽 IA：五入口跨裝置同名（練習、筆記、列印卷、我的、陪伴）──────────
+test('漢堡主列五格同底欄；更多只有關於同守護者，冇空白死碼', () => {
   const src = readFileSync(new URL('../Navbar.tsx', import.meta.url).pathname, 'utf8')
   const primaryStart = src.indexOf('}[] = [', src.indexOf('const primaryLinks'))
   const primaryBlock = src.slice(primaryStart, src.indexOf('\n]', primaryStart))
   const primary = [...primaryBlock.matchAll(/href: '([^']+)'/g)].map((m) => m[1])
-  assert.deepEqual(primary, ['/subjects', '/dashboard', '/bookmarks', '/account'])
-
-  const moreStart = src.indexOf('}[] = [', src.indexOf('const moreLinks'))
-  const moreBlock = src.slice(moreStart, src.indexOf('\n]', moreStart))
-  const more = [...moreBlock.matchAll(/href: '([^']+)'/g)].map((m) => m[1])
-  assert.deepEqual(more, ['/notes'])
+  assert.deepEqual(primary, ['/subjects', '/notes', '/paper-warrior', '/dashboard', '/relax'])
+  assert.doesNotMatch(src, /moreLinks/)
+  assert.match(src, /href="\/about"/)
+  assert.match(src, /href="\/about#guardians"/)
   assert.doesNotMatch(src, /off-syllabus|offSyllabus|不考之地/)
-  assert.ok(primary.includes('/bookmarks'), '/bookmarks 又冇咗導覽入口')
 })
 
 test('頂欄控制項喺 md(768px) 出，唔係 xl(1280px)', () => {
@@ -155,5 +167,5 @@ test('底欄讓位喺頁尾，唔喺 <main>（R2-11：捲到最底頁尾最後�
   const shell = readFileSync(new URL('../AppShell.tsx', import.meta.url).pathname, 'utf8')
   const footer = readFileSync(new URL('../Footer.tsx', import.meta.url).pathname, 'utf8')
   assert.ok(!/paddingBottom: 'var\(--bottom-nav-h\)'/.test(shell), '<main> 仲有底欄讓位')
-  assert.ok(/paddingBottom: 'calc\(var\(--bottom-nav-h\) \+ env\(safe-area-inset-bottom\)\)'/.test(footer), 'Footer 冇底欄讓位')
+  assert.ok(/paddingBottom: 'calc\(var\(--bottom-nav-h\) \+ env\(safe-area-inset-bottom\) \+ 1rem\)'/.test(footer), 'Footer 冇底欄讓位')
 })

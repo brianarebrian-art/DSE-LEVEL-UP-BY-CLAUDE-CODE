@@ -18,7 +18,8 @@ import { SUBJECT_TOPICS } from '@/data/questions/summary.generated'
 // ④ `/admin`、`/sign-in`、`/sign-up`：權限／登入頁。搜尋可見性由 metadata
 //    robots noindex 控制（lib/seoPolicy.ts），不是 robots.txt Disallow ——
 //    Disallow ≠ 登入閘，亦唔代替授權。robots.ts 只 Disallow `/api/`。
-// ⑤ 任務外殼（`/practice`、`/relax`、`/paper-warrior`、`/answer-sheet`、`/waiting`、
+// ⑤ 任務外殼（`/practice` 等）刻意 noindex；`/trust`、`/community-safety` 已永久轉去 `/transparency`，故只列 `/transparency`，唔列 redirect。
+// 任務外殼（`/practice`、`/relax`、`/paper-warrior`、`/answer-sheet`、`/waiting`、
 //    `/capsule`、`/sensei`、`/ai/*`）同編輯草稿：`shouldNoIndex` —— **唔寫入**
 //    STATIC_ROUTES，避免清單同政策打架（過濾 alone 唔夠做文件）。
 //
@@ -29,7 +30,6 @@ import { ARTICLE_DATES } from '@/lib/articleDates'
 import { BANK_UPDATED_AT } from '@/data/questions/bank-dates.generated'
 import { shouldNoIndex } from '@/lib/seoPolicy'
 import { SCENE_IDS } from '@/data/cantonese'
-import { getSubjectQuestions } from '@/data/questions'
 
 const lastModifiedOf = (path: string): { lastModified?: string } => {
   const d = ARTICLE_DATES[path]
@@ -43,19 +43,24 @@ const STATIC_ROUTES: { path: string; priority: number; freq: MetadataRoute.Sitem
   { path: '/dse-english', priority: 0.9, freq: 'weekly' },
   { path: '/subjects', priority: 0.9, freq: 'weekly' },
   { path: '/notes', priority: 0.8, freq: 'weekly' },
-  { path: '/methodology', priority: 0.8, freq: 'monthly' },
+  { path: '/paper-warrior', priority: 0.9, freq: 'weekly' },
+  { path: '/feedback', priority: 0.5, freq: 'monthly' },
   { path: '/about', priority: 0.6, freq: 'monthly' },
   { path: '/transparency', priority: 0.6, freq: 'monthly' },
+  { path: '/guardians', priority: 0.6, freq: 'monthly' },
+  { path: '/accessibility', priority: 0.6, freq: 'monthly' },
   { path: '/privacy', priority: 0.6, freq: 'monthly' },
   { path: '/terms', priority: 0.5, freq: 'monthly' },
-  { path: '/community-safety', priority: 0.6, freq: 'monthly' },
-  { path: '/prediction-method', priority: 0.6, freq: 'monthly' },
-  { path: '/trust', priority: 0.7, freq: 'monthly' },
   { path: '/reading', priority: 0.6, freq: 'monthly' },
   { path: '/source-lab', priority: 0.6, freq: 'monthly' },
   { path: '/writing', priority: 0.6, freq: 'monthly' },
   { path: '/cantonese', priority: 0.4, freq: 'monthly' },
   { path: '/cantonese/learn', priority: 0.4, freq: 'monthly' },
+  { path: '/relax', priority: 0.6, freq: 'monthly' },
+  { path: '/relax/breathing', priority: 0.6, freq: 'monthly' },
+  { path: '/relax/grounding', priority: 0.6, freq: 'monthly' },
+  { path: '/relax/solo', priority: 0.5, freq: 'monthly' },
+  { path: '/relax/group', priority: 0.5, freq: 'monthly' },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -76,6 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...subjectIds.map((id) => ({
       url: `${DOMAIN}/notes/${id}`,
+      ...(BANK_UPDATED_AT[id] ? { lastModified: BANK_UPDATED_AT[id].date } : {}),
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     })),
@@ -83,6 +89,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...subjectIds.flatMap((id) =>
       (SUBJECT_TOPICS[id] ?? []).map((t) => ({
         url: `${DOMAIN}/notes/${id}/${t.id}`,
+        ...(BANK_UPDATED_AT[id] ? { lastModified: BANK_UPDATED_AT[id].date } : {}),
         changeFrequency: 'weekly' as const,
         priority: 0.65,
       })),
@@ -97,18 +104,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.4,
     })),
-    // 逐題 SEO 精解頁面（/subject/[subject]/[topic]/[id]）—— 收錄核心科目精選題以提升搜尋曝光與 >100 URLs 覆蓋
-    ...subjectIds.flatMap((subject) => {
-      const qs = getSubjectQuestions(subject)
-      // 每科挑選前 2 條核心題目進入 sitemap，總共增加 ~50 條穩定可索引路徑
-      return qs
-        .filter((q) => q.id && q.topic)
-        .slice(0, 2)
-        .map((q) => ({
-          url: `${DOMAIN}/subject/${subject}/${q.topic}/${q.id}`,
-          changeFrequency: 'monthly' as const,
-          priority: 0.5,
-        }))
-    }),
+    // 逐題 SEO 精解頁面由 /sitemap-questions.xml 專責輸出，避免主 sitemap
+    // 同專用 sitemap 重複；專用 sitemap 只列 12 題公開樣本，唔列全題庫，
+    // 以免爬蟲索引到非樣本題嘅正解同解析。
   ]
 }

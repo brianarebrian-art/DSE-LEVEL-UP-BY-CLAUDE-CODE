@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round15-physics-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:52:19.643Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-phy_fma_1",
+      "type": "mc",
+      "topicId": "mechanics",
+      "topic": "力學",
+      "difficulty": "hard",
+      "question": "一部載貨車在水平軌道上行駛。軌道阻力在整個測試期間大小不變，且始終與車的運動方向相反；卸下載荷不會對車產生水平衝量。\n\n校準時，總質量為 50 kg 的車受 80 N 水平牽引力，測得加速度為 1.2 m/s²。正式測試由靜止開始：總質量 50 kg 的車受 80 N 牽引 5 s，隨即卸下 10 kg 載荷；車速在卸載瞬間連續。之後車受 60 N 牽引 4 s，牽引力隨即停止並開始制動。卸載後的軌道阻力仍與校準時相同。制動器施加恆定反向力 B，並與軌道阻力一同減速；要求車在不超過 20 m 內停下。可選制動器的最大反向力為 75 N、80 N 或 95 N。以下哪項完整分析正確？",
+      "options": [
+        "阻力 20 N；制動開始速度 10 m/s；最低制動器力 80 N；80 N 型號恰可達標。",
+        "阻力 20 N；制動開始速度 9.2 m/s；最低制動器力 85.8 N；95 N 型號才可達標。",
+        "阻力 20 N；制動開始速度 10 m/s；最低制動器力 100 N；三款型號均未達標。",
+        "阻力 0 N；制動開始速度 14 m/s；最低制動器力 196 N；三款型號均未達標。"
+      ],
+      "correctIndex": 0,
+      "explanation": "校準得阻力為 80−50×1.2=20 N。兩段加速後速度為 6、10 m/s。停車所需減速度為 2.5 m/s²，故 B+20=40×2.5，最低 B=80 N。",
+      "sourceId": "phy_fma_1",
+      "modelScore": 98,
+      "modelEvidence": [
+        "以校準數據可得合力 60 N，故軌道阻力為 20 N。",
+        "第一段末速度為 6 m/s；卸載後質量 40 kg，第二段加速度為 1 m/s²，制動開始速度為 10 m/s。",
+        "20 m 停車要求減速度至少 2.5 m/s²，故制動器反向力至少 80 N，80 N 型號恰好符合。",
+        "新題各階段與數據均重新設計；未見明顯照搬輸入題的措辭。"
+      ]
+    }
+  ],
+  "rejected": []
+}

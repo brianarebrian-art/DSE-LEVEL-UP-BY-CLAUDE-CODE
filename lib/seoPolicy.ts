@@ -1,10 +1,10 @@
 /** Access control remains separate: this policy only controls search visibility. */
 export const NOINDEX_ROUTE_PREFIXES = [
   '/account', '/admin', '/founder', '/dev', '/sign-in', '/sign-up', '/sign-in-error',
-  '/dashboard', '/result', '/predictor', '/bookmarks', '/logic-log',
-  '/concept-net', '/review', '/exam-day', '/capsule', '/answer-sheet', '/paper-warrior',
+  '/dashboard', '/guardians/report', '/result', '/predictor', '/bookmarks', '/logic-log',
+  '/concept-net', '/review', '/exam-day', '/capsule', '/answer-sheet',
   '/practice', '/start', '/waiting', '/ai',
-  '/relax', '/sensei', '/credits',
+  '/sensei', '/credits', '/notes-pack',
 ] as const
 
 /** These four editorial drafts await the deployment/mobile release gate. */

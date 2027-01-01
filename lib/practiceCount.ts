@@ -17,6 +17,8 @@ export const PRACTICE_COUNTS_ENABLED = true
 
 export const PRACTICE_EVENTS = ['started', 'completed'] as const
 export type PracticeEvent = (typeof PRACTICE_EVENTS)[number]
+export const PRACTICE_MODES = ['full', 'just_one'] as const
+export type PracticeMode = (typeof PRACTICE_MODES)[number]
 
 /** A practice set has at most SESSION_SIZE questions today; this only bounds bad input. */
 export const MAX_ANSWERED = 100
@@ -28,6 +30,8 @@ export interface PracticeCount {
   fromResult: boolean
   /** Questions in the finished set. Always 0 for started. */
   answered: number
+  /** full = 完整一組；just_one = 只做 1 題，唔入完整完成率。舊 client 冇傳當 full。 */
+  mode: PracticeMode
 }
 
 const SUBJECT_ID = /^[a-z0-9-]{1,40}$/
@@ -38,20 +42,22 @@ export function parsePracticeCount(v: unknown): { ok: true; value: PracticeCount
   if (typeof r.subject !== 'string' || !SUBJECT_ID.test(r.subject) || !getSubject(r.subject)) return { ok: false, error: 'unknown subject' }
   if (!PRACTICE_EVENTS.includes(r.event as PracticeEvent)) return { ok: false, error: 'unknown event' }
   const event = r.event as PracticeEvent
+  const mode = r.mode === undefined ? 'full' : r.mode
+  if (!PRACTICE_MODES.includes(mode as PracticeMode)) return { ok: false, error: 'unknown mode' }
   if (event === 'started') {
     if (typeof r.fromResult !== 'boolean') return { ok: false, error: 'fromResult must be true or false' }
     if (r.answered !== undefined && r.answered !== 0) return { ok: false, error: 'a start has no answered count' }
-    return { ok: true, value: { subject: r.subject, event, fromResult: r.fromResult, answered: 0 } }
+    return { ok: true, value: { subject: r.subject, event, fromResult: r.fromResult, answered: 0, mode: mode as PracticeMode } }
   }
   if (r.fromResult !== undefined && r.fromResult !== false) return { ok: false, error: 'a finish is not from the result page' }
   const n = r.answered
   if (typeof n !== 'number' || !Number.isInteger(n) || n < 1 || n > MAX_ANSWERED) return { ok: false, error: 'answered out of range' }
-  return { ok: true, value: { subject: r.subject, event, fromResult: false, answered: n } }
+  return { ok: true, value: { subject: r.subject, event, fromResult: false, answered: n, mode: mode as PracticeMode } }
 }
 
 /** Arguments for public.bump_practice_count (the migration). */
 export function toRpcArgs(c: PracticeCount) {
-  return { p_subject: c.subject, p_event: c.event, p_from_result: c.fromResult, p_answered: c.answered }
+  return { p_subject: c.subject, p_event: c.event, p_from_result: c.fromResult, p_answered: c.answered, p_mode: c.mode }
 }
 
 // The result page marks its practise-again links, so a start can say where it came from

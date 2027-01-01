@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import CantonesePhrase from '@/components/CantonesePhrase'
 import type { CantoneseTopic } from '@/data/cantonese'
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import { topicInventory, livePracticePath, inventoryStatus } from '@/app/subjects/liveInventory'
 
 // 一個場景嘅呈現層。範圍同來源嘅理由見 app/cantonese/[sceneId]/page.tsx 檔頭。
 //
@@ -17,6 +19,8 @@ export default function SceneView({ topic }: { topic: CantoneseTopic }) {
   const { t, locale } = useLocale()
   const c = t.cantonese
   const en = locale === 'en'
+  const counts = useLiveBankCounts()
+  const inventory = topic.topicId ? topicInventory(counts, 'chinese', topic.topicId) : null
   const safety = en ? topic.safetyEn : topic.safetyZh
   const tips = en ? topic.learnEn : topic.learnZh
 
@@ -71,13 +75,25 @@ export default function SceneView({ topic }: { topic: CantoneseTopic }) {
             {topic.words.map((w) => (
  <li key={w.zh} className="rounded-xl border border-line bg-surface-raised p-3">
  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
- <span className="text-base font-medium text-ink">{w.zh}</span>
+ <span lang="yue-Hant-HK" className="text-base font-medium text-ink">{w.zh}</span>
  <span className="font-mono text-xs tracking-tight text-accent">{w.jyut}</span>
  </div>
+                {/* 英文介面：英文解先出，普通話對照加標籤；中文介面次序不變。 */}
  <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                  {w.putong}
-                  <span aria-hidden> · </span>
-                  {w.en}
+                  {en ? (
+                    <>
+                      <span lang="en">{w.en}</span>
+                      <span aria-hidden> · </span>
+                      <span lang="en" className="font-medium">{c.colPutong}: </span>
+                      <span lang="zh-Hans">{w.putong}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span lang="zh-Hans">{w.putong}</span>
+                      <span aria-hidden> · </span>
+                      <span lang="en">{w.en}</span>
+                    </>
+                  )}
                 </p>
  </li>
  ))}
@@ -112,15 +128,16 @@ export default function SceneView({ topic }: { topic: CantoneseTopic }) {
             ⚠️ 呢段【刻意留喺詳情頁】而唔係連埋列表卡一齊剷。掣本身應該喺
                「深入了解」呢一層；留住佢，日後若果真係加返綁得到課題嘅場景，
                個掣即刻返嚟，唔使有人記得返嚟補。 */}
-        {topic.topicId && (
+        {topic.topicId && inventory !== null && inventory.total > 0 && (
           <Link
-            href={`/practice?subject=chinese&topic=${topic.topicId}`}
+            href={livePracticePath('chinese', topic.topicId!, counts)}
             className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line bg-surface px-4 py-2 text-sm text-ink-soft transition-colors hover:bg-surface-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {c.practiceCta}
           </Link>
  )}
 
+ {topic.topicId && inventory === null && <p className="mt-4 text-sm text-ink-muted" role="status">{inventoryStatus(en)}</p>}
  <p className="mt-8 text-xs leading-relaxed text-ink-muted">{c.disclaimer}</p>
 
  <Link

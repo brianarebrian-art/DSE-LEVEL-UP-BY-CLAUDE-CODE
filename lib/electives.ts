@@ -98,7 +98,13 @@ export function saveElective(subject: string, sel: ElectiveSelection): void {
 export const TOPIC_SCOPE: Record<string, Record<string, { strand?: string; unit?: string }>> = {
   'ethics-religious': {
     buddhism: { unit: 'buddhism' },
+    buddhism_doctrine: { unit: 'buddhism' },
+    buddhism_history: { unit: 'buddhism' },
+    buddhism_practice: { unit: 'buddhism' },
     christianity: { unit: 'christianity' },
+    christianity_continuation: { unit: 'christianity' },
+    christianity_doctrine: { unit: 'christianity' },
+    christianity_history_development: { unit: 'christianity' },
   },
   'technology-living': {
     nutrition: { strand: 'food' },
@@ -107,8 +113,22 @@ export const TOPIC_SCOPE: Record<string, Record<string, { strand?: string; unit?
     food_science: { strand: 'food' },
     food_safety: { strand: 'food' },
     tl_nutrition_calc: { strand: 'food' },
+    consumer_behaviour_food: { strand: 'food' },
+    family_dimension_food: { strand: 'food' },
+    food_culture: { strand: 'food' },
+    food_preparation_technology: { strand: 'food' },
+    food_product_development: { strand: 'food' },
+    food_science_technology_extended: { strand: 'food' },
+    nutrition_diet_and_health: { strand: 'food' },
     fibres: { strand: 'fashion' },
     fashion: { strand: 'fashion' },
+    apparel_industry: { strand: 'fashion' },
+    consumer_behaviour_clothing: { strand: 'fashion' },
+    culture_and_fashion_design: { strand: 'fashion' },
+    family_dimension_clothing: { strand: 'fashion' },
+    fashion_design_basics: { strand: 'fashion' },
+    textiles_and_clothing_technology: { strand: 'fashion' },
+    textiles_and_textile_technology: { strand: 'fashion' },
   },
 }
 

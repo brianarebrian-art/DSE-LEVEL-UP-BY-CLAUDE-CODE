@@ -3,11 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, BookmarkX, FolderPen, Check, X } from 'lucide-react'
-import Illustration from '@/src/components/ui/Illustration'
 import Icon from '@/src/components/ui/Icon'
 import MathText from '@/components/MathText'
+import { ListRowsSkeleton } from '@/components/Skeleton'
 import ReportQuestionButton from '@/components/ReportQuestionButton'
 import { useLocale } from '@/lib/i18n'
+import { useAuthSession } from '@/lib/auth/session'
+import { useSync } from '@/components/SyncProvider'
+import { getWrongAnswerLog, type WrongAnswerEntry } from '@/lib/reverseLog'
 import { paperText } from '@/lib/localePreference'
 import { getSubject } from '@/data/subjects'
 import { isPendingReview, isWithdrawn, withdrawnReason } from '@/data/questions/hidden-topics'
@@ -16,7 +19,9 @@ import type { AnyQuestion } from '@/data/questions/types'
 import {
   DEFAULT_FOLDER,
   FOLDER_MAX_LEN,
+  addBookmark,
   getBookmarks,
+  isBookmarked,
   removeBookmark,
   renameFolder,
   type Bookmark,
@@ -39,6 +44,10 @@ interface Resolved {
 export default function BookmarksView() {
   const { locale } = useLocale()
   const en = locale === 'en'
+  const { status: authStatus } = useAuthSession()
+  const { status: syncStatus } = useSync()
+  const [wrong, setWrong] = useState<WrongAnswerEntry[]>([])
+  const [, setBmTick] = useState(0)
 
   const [rows, setRows] = useState<Resolved[] | null>(null)
   const [loadError, setLoadError] = useState(false)
@@ -89,7 +98,19 @@ export default function BookmarksView() {
 
   useEffect(() => {
     void load()
-    const onChange = () => void load()
+    const readWrong = () => {
+      // 錯題本同收藏統一喺呢頁：錯題紀錄（dse_reverse_log）登入後本來就跟帳戶
+      // 同步，而家同收藏並列，唔使去兩個地方揾。同一題只顯示最近一次。
+      const seen = new Set<string>()
+      setWrong(getWrongAnswerLog().filter((e) => {
+        const k = `${e.subjectId}|${e.questionId}`
+        if (seen.has(k)) return false
+        seen.add(k)
+        return true
+      }).slice(0, 50))
+    }
+    readWrong()
+    const onChange = () => { void load(); readWrong(); setBmTick((v) => v + 1) }
     window.addEventListener('dse-bookmarks', onChange)
     return () => window.removeEventListener('dse-bookmarks', onChange)
   }, [])
@@ -127,9 +148,26 @@ export default function BookmarksView() {
 
  <h1 className="mb-1 text-3xl font-medium text-ink">{en ? 'Saved questions' : '我嘅收藏'}</h1>
  <p className="mb-8 text-sm text-ink-muted">
-          {en
-            ? 'Only on this device unless you sign in. No counts, no ranking — just the questions you wanted to keep.'
-            : '未登入就只留喺呢部裝置。唔計數、唔排名 —— 淨係你想留低嗰啲題。'}
+          {/* 同步狀態講實話：登入＋同意私隱政策先同步；未同步成功就講明仍留本機。 */}
+          {authStatus === 'authenticated'
+            ? syncStatus === 'synced'
+              ? en
+                ? 'Signed in and synced: saved questions and wrong-question records follow your account to your other devices. No counts, no ranking — just what you wanted to revisit.'
+                : '已登入並同步：收藏同錯題紀錄會跟帳戶去你其他裝置。唔計數、唔排名 —— 淨係你想重溫嗰啲題。'
+              : syncStatus === 'syncing'
+                ? en
+                  ? 'Signed in — syncing saved questions and wrong-question records with your account now. Until it finishes, they are on this device.'
+                  : '已登入，正在同帳戶同步收藏同錯題紀錄。未完成之前，資料留喺呢部裝置。'
+                : en
+                  ? 'You are signed in, but sync has not completed yet (it needs your privacy consent and a connection), so saved questions are still only on this device for now. They will sync once both are in place.'
+                  : '你已登入，但同步未完成（要同意私隱政策同有網絡先同步到），收藏暫時仍只留喺呢部裝置。兩樣齊備就會自動同步。'
+            : authStatus === 'unauthenticated'
+              ? en
+                ? 'Not signed in: saved questions and wrong-question records live only on this device. Sign in and they will sync with your account. No counts, no ranking.'
+                : '未登入：收藏同錯題紀錄只留喺呢部裝置。登入之後會跟帳戶同步。唔計數、唔排名。'
+              : en
+                ? 'Saved questions live on this device, and sync with your account once you sign in. No counts, no ranking.'
+                : '收藏留喺呢部裝置，登入之後會跟帳戶同步。唔計數、唔排名。'}
         </p>
 
         {loadError && (
@@ -143,24 +181,29 @@ export default function BookmarksView() {
           </p>
         )}
 
-        {rows === null && !loadError && <p className="text-sm text-ink-muted">{en ? 'Loading…' : '載入中⋯'}</p>}
+        {rows === null && !loadError && (
+          <div aria-busy="true">
+            <p className="sr-only" role="status">{en ? 'Loading…' : '載入中⋯'}</p>
+            <ListRowsSkeleton />
+          </div>
+        )}
 
         {rows?.length === 0 && (
-          <div className="rounded-2xl border border-line bg-surface-raised p-8 text-center flex flex-col items-center">
-            <div className="mb-4">
-              <Illustration name="empty-state" width={144} height={112} className="text-accent" />
-            </div>
+          <div className="ds-empty rounded-2xl border border-line bg-surface-raised p-8 flex flex-col items-start">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/illustrations/mascot-waiting.svg" alt="" aria-hidden width={640} height={533} loading="lazy" className="mascot mb-4 w-56 rounded-2xl object-cover" />
+            <h2 className="mb-1 text-lg font-semibold text-ink">{en ? 'Nothing saved yet. That is fine' : '仲未收藏過，冇問題'}</h2>
             <p className="text-sm text-ink-muted max-w-sm mb-4">
               {en
-                ? 'Nothing saved yet. While practising, tap “Save” under the explanation.'
-                : '仲未收藏過。做練習嗰陣，喺解析下面撳「收藏」就得。'}
+                ? 'Nothing saved yet. That is fine. While practising, tap “Save” under any explanation you want to revisit together later.'
+                : '仲未收藏過，冇問題。做練習嗰陣，遇到想之後一齊重溫嘅解析，撳「收藏」就得。'}
             </p>
             <Link
               href="/#quick-start"
-              className="mt-2 inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent-strong px-5 py-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover"
+              className="btn-primary mt-2 w-full text-sm sm:w-auto"
             >
               <Icon name="filter" size={16} label={en ? 'Start practising' : '開始練習'} />
-              <span>{en ? 'Start practising' : '開始練習'}</span>
+              <span>{en ? 'Start one small step' : '開始一小步'}</span>
             </Link>
           </div>
         )}
@@ -195,14 +238,14 @@ export default function BookmarksView() {
  </>
  ) : (
  <>
- <h2 className="text-lg font-medium text-ink">{folder}</h2>
+ <h2 className="text-lg font-medium text-ink">{en && folder === DEFAULT_FOLDER ? 'Unsorted' : folder}</h2>
  <span className="text-xs text-ink-muted">{list.length}</span>
  <button
                     onClick={() => {
                       setRenaming(folder)
                       setDraft(folder)
                     }}
-                    aria-label={en ? `Rename folder ${folder}` : `重新命名「${folder}」`}
+                    aria-label={en ? `Rename folder ${folder === DEFAULT_FOLDER ? 'Unsorted' : folder}` : `重新命名「${folder}」`}
                     className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-line hover:text-accent"
                   >
  <FolderPen size={14} aria-hidden />
@@ -227,7 +270,7 @@ export default function BookmarksView() {
  <button
                         onClick={() => drop(bm)}
                         aria-label={en ? 'Remove from saved' : '從收藏移除'}
-                        className="min-h-11 min-w-11 shrink-0 inline-flex items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-line hover:text-ink"
+                        className="btn-icon shrink-0 text-ink-muted hover:bg-line hover:text-ink"
                       >
  <BookmarkX size={15} aria-hidden />
  </button>
@@ -298,6 +341,47 @@ export default function BookmarksView() {
  </ul>
  </section>
  ))}
+        {wrong.length > 0 && (
+          <section className="mt-12">
+            <h2 className="mb-1 text-xl font-medium text-ink">{en ? 'Wrong questions to revisit' : '錯題重溫'}</h2>
+            <p className="mb-4 text-sm text-ink-muted">
+              {en
+                ? 'Questions you got wrong, newest first — the same list that syncs with your account. Save any of them into your folders above.'
+                : '你答錯過嘅題，新到舊排 —— 同跟帳戶同步嗰份錯題紀錄係同一份。想留低嘅可以收藏入上面嘅資料夾。'}
+            </p>
+            <ul className="space-y-3">
+              {wrong.map((e) => {
+                const meta = getSubject(e.subjectId)
+                const subjectName = meta ? (en ? (meta.nameEn ?? meta.name) : meta.name) : e.subjectId
+                const saved = isBookmarked(e.subjectId, e.questionId)
+                return (
+                  <li key={`${e.subjectId}:${e.questionId}`} className="rounded-2xl border border-line bg-surface-raised p-4">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                      <span className="rounded-full border border-accent/30 bg-surface-sunken px-2 py-0.5 text-accent">{subjectName}</span>
+                      <span>{en ? (e.topicEn ?? e.topic) : e.topic}</span>
+                    </div>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+                      <Link
+                        href={`/practice?subject=${e.subjectId}${e.topicId ? `&topic=${encodeURIComponent(e.topicId)}` : ''}`}
+                        className="inline-flex min-h-11 items-center text-xs text-accent transition-colors hover:text-accent-strong"
+                      >
+                        {en ? 'Practise this topic →' : '練返呢個課題 →'}
+                      </Link>
+                      <button
+                        type="button"
+                        disabled={saved}
+                        onClick={() => addBookmark({ subjectId: e.subjectId, questionId: e.questionId, topic: e.topic })}
+                        className="inline-flex min-h-11 items-center text-xs text-accent transition-colors hover:text-accent-strong disabled:text-ink-muted"
+                      >
+                        {saved ? (en ? 'Saved' : '已收藏') : en ? 'Save to bookmarks' : '加入收藏'}
+                      </button>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        )}
  </div>
  </div>
   )

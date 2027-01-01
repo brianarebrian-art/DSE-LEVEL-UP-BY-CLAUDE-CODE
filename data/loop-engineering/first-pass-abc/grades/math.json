@@ -8254,9 +8254,9 @@
     "subject": "math",
     "itemType": "mc",
     "topic": "quadratic_equations",
-    "grade": "B",
+    "grade": "A",
     "reasonCodes": [
-      "below_typical_demand_proxy"
+      "close_to_typical_demand_proxy"
     ],
     "methodVersion": "first-pass-abc-v1"
   },
@@ -8408,9 +8408,9 @@
     "subject": "math",
     "itemType": "mc",
     "topic": "quadratic_equations",
-    "grade": "B",
+    "grade": "A",
     "reasonCodes": [
-      "below_typical_demand_proxy"
+      "close_to_typical_demand_proxy"
     ],
     "methodVersion": "first-pass-abc-v1"
   },
@@ -8573,9 +8573,9 @@
     "subject": "math",
     "itemType": "mc",
     "topic": "quadratic_equations",
-    "grade": "B",
+    "grade": "A",
     "reasonCodes": [
-      "below_typical_demand_proxy"
+      "close_to_typical_demand_proxy"
     ],
     "methodVersion": "first-pass-abc-v1"
   },
@@ -8661,9 +8661,9 @@
     "subject": "math",
     "itemType": "mc",
     "topic": "quadratic_equations",
-    "grade": "B",
+    "grade": "A",
     "reasonCodes": [
-      "below_typical_demand_proxy"
+      "close_to_typical_demand_proxy"
     ],
     "methodVersion": "first-pass-abc-v1"
   },

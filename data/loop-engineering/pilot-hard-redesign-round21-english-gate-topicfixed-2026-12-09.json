@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round21-english-topicfixed-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:02:57.704Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "A proofreader is checking a report about a review panel. The auditors arrived before the report was prepared; the panel is treated as one unit, and the panel itself will submit the report on Friday. Which version is grammatically correct in standard English?",
+      "options": [
+        "When the auditors arrived, the review panel had already checked the figures, and the final report was being prepared by its secretary. The panel, together with two external advisers, is interested in comparing the revised totals before it agrees to submit the report on Friday.",
+        "When the auditors arrived, the review panel has already checked the figures, and the final report was being prepared by its secretary. The panel, together with two external advisers, are interested in comparing the revised totals before it agrees to submit the report on Friday.",
+        "When the auditors arrived, the review panel had already checked the figures, and the final report was preparing by its secretary. The panel, together with two external advisers, is interested in compare the revised totals before it agrees to submit the report on Friday.",
+        "When the auditors arrived, the review panel had already checked the figures, and the final report was being prepared by its secretary. The panel, together with two external advisers, is interested in comparing the revised totals before it agree submitting the report on Friday."
+      ],
+      "correctIndex": 0,
+      "explanation": "The past check precedes the auditors’ arrival, so past perfect fits. The report takes passive voice; “interested in” takes a gerund; “agrees” matches singular “panel,” and “agrees” is followed by an infinitive.",
+      "sourceId": "en_gr_3",
+      "modelScore": 97,
+      "modelEvidence": [
+        "題目提供明確時間線，past perfect 的先後關係可由題幹判斷。",
+        "正確版本包含五項互相配合的語法判斷：時態、被動、動名詞、主謂一致及不定詞。",
+        "三個干擾版本各至少有兩項可辨識的語法錯誤。",
+        "四個選項均為完整版本；未見沿用來源句子措辭。"
+      ]
+    }
+  ],
+  "rejected": []
+}

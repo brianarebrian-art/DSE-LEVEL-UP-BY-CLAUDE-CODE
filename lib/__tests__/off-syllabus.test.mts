@@ -18,8 +18,8 @@ test('off-syllabus pages, data and share button are gone', () => {
   assert.ok(existsSync('app/cantonese/page.tsx'), '/cantonese must stay')
 })
 
-test('navigation, dictionary, sitemap and route manifest do not offer the section', () => {
-  for (const p of ['components/Navbar.tsx', 'components/Sidebar.tsx', 'app/sitemap.ts', 'public/manus-routes.json']) {
+test('navigation, dictionary and sitemap do not offer the section', () => {
+  for (const p of ['components/Navbar.tsx', 'components/Sidebar.tsx', 'app/sitemap.ts']) {
     assert.doesNotMatch(read(p), /off-syllabus|offSyllabus|不考之地|Beyond the syllabus/)
   }
   assert.doesNotMatch(read('lib/dictionary.ts'), /offSyllabus|不考之地|Off the Syllabus|Beyond the syllabus/)

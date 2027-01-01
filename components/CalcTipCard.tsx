@@ -34,7 +34,7 @@ export default function CalcTipCard({ topicId }: { topicId: string }) {
           {en ? tip.titleEn : tip.titleZh}
         </span>
         {isDraft && (
-          <span className="text-[10px] font-bold text-gold bg-surface-sunken border border-gold/30 rounded-full px-2 py-0.5 shrink-0">
+          <span className="text-xs font-bold text-gold bg-surface-sunken border border-gold/30 rounded-full px-2 py-0.5 shrink-0">
             ⚠️ {en ? 'DRAFT — not machine-verified' : '草稿 · 未經真機驗證'}
           </span>
  )}
@@ -73,7 +73,7 @@ export default function CalcTipCard({ topicId }: { topicId: string }) {
  <ol className="space-y-1.5">
               {tip.steps.map((s, i) => (
  <li key={i} className="flex items-start gap-2 text-ink-soft leading-relaxed">
- <span className="shrink-0 w-5 h-5 rounded bg-accent text-on-accent text-[11px] font-bold flex items-center justify-center mt-0.5">
+ <span className="shrink-0 w-5 h-5 rounded bg-accent text-on-accent text-xs font-bold flex items-center justify-center mt-0.5">
                     {i + 1}
                   </span>
                   {en ? s.en : s.zh}
@@ -95,7 +95,7 @@ export default function CalcTipCard({ topicId }: { topicId: string }) {
  </ul>
  </div>
 
- <p className="text-[11px] text-ink-muted leading-relaxed border-t border-line pt-2">
+ <p className="text-xs text-ink-muted leading-relaxed border-t border-line pt-2">
             {en
               ? 'Menu paths vary slightly between calculator revisions — verify on your own machine before the exam.'
               : '唔同機版嘅選單路徑有少少出入 —— 考試前用自己部機行一次先算數。'}

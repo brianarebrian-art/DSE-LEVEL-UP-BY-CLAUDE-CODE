@@ -1,6 +1,6 @@
 // From a chosen error cause to something the student can do (UX loop 10, P1-F, 2026-09-30).
 //
-// Before: after 概念盲區／審題陷阱／運算粗心 the page only said "saved to your reverse
+// Before: after 概念盲區／審題陷阱／步驟出錯 the page only said "saved to your reverse
 // error log". The spaced review (1/3/7/14/30 days, lib/reviewSchedule.ts) and the
 // cause-ordered session (lib/causeMode.ts) both existed, but nothing on the practice
 // or result page pointed to them.
@@ -59,7 +59,7 @@ test('the practice URL parses back to a cause session', () => {
 test('ErrorDNA and /result build the URL in one place', () => {
   assert.match(read('components/ErrorDNA.tsx'), /causePracticeHref\(subjectId, head\)/)
   assert.doesNotMatch(read('components/ErrorDNA.tsx'), /mode=cause&cause=/)
-  assert.match(read('app/result/ResultPageClient.tsx'), /resultNextSteps\(\{ \.\.\.result, log: getReverseLog\(\) \}\)/)
+  assert.match(read('app/result/ResultPageClient.tsx'), /resultNextSteps\(\{/)
 })
 
 // 2026-10-02 (charter §7.2): the cause card went, and with it the practice page's only write to

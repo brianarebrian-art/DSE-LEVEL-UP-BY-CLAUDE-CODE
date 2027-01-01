@@ -43,6 +43,9 @@ export const mathBatch1StatisticsCards: KnowledgeCard[] = [
     "example": "兩班平均分同為六十分，甲班標準差為五，乙班為二十。甲班成績集中，乙班則高低懸殊，兩班的教學需要並不相同。",
     "examTechnique": "比較兩組數據時必須同時提及平均數與標準差；只講其中一項，無法說明兩組分佈的差異。",
     "commonTrap": "把標準差小理解為成績好。標準差只講分散程度，一班全部不及格亦可以有很小的標準差。",
+    "conceptEn": "The standard deviation measures how spread out the data are about the mean. A large value means the distribution is spread out and a small value means it is concentrated; by itself it carries no judgement of good or bad.",
+    "exampleEn": "Two classes both have a mean mark of 60; Class A has a standard deviation of 5 and Class B has one of 20. Class A's marks are concentrated, while Class B's vary widely, so the two classes have different teaching needs.",
+    "examTechniqueEn": "When comparing two sets of data, you must mention both the mean and the standard deviation; mentioning only one cannot explain how the two distributions differ.",
     "keywords": [
       "標準差",
       "離散",
@@ -115,6 +118,9 @@ export const mathBatch1StatisticsCards: KnowledgeCard[] = [
     "example": "四十個數據的累積頻數曲線，中位數在縱軸二十處讀出；下四分位數在十處，上四分位數在三十處。",
     "examTechnique": "先在縱軸算好要用的位置並標記，再一次過讀出三個四分位數，比逐個重新計算省時而且不易出錯。",
     "commonTrap": "把累積頻數當作頻數來讀。累積頻數曲線必定不下降，若讀出「某組頻數」需要相鄰兩點相減。",
+    "conceptEn": "The vertical axis of a cumulative frequency curve is the number of data values accumulated up to that point. To read off the median, go across from half the total, then down to read the corresponding value.",
+    "exampleEn": "For a cumulative frequency curve of forty data values, the median is read off at 20 on the vertical axis; the lower quartile is at 10 and the upper quartile is at 30.",
+    "examTechniqueEn": "First work out and mark the positions you need on the vertical axis, then read off all three quartiles in one go; this is quicker and less error-prone than working them out one by one again.",
     "keywords": [
       "累積頻數",
       "曲線",
@@ -211,6 +217,9 @@ export const mathBatch1StatisticsCards: KnowledgeCard[] = [
     "example": "擲一枚骰子，出現一點與出現二點互斥；擲兩枚骰子，第一枚出現一點與第二枚出現二點則互相獨立。",
     "examTechnique": "判斷之前先問：兩事件可否同時發生。不可以便是互斥，可以則再檢查機率是否相乘成立。",
     "commonTrap": "把互斥當成獨立。兩個機率皆非零的互斥事件必定不獨立，因為其一發生時另一必定不發生，影響顯然存在。",
+    "conceptEn": "Mutually exclusive means the two events cannot happen at the same time, i.e. P(A and B) equals zero; independent means whether one happens does not affect the other, i.e. P(A and B) equals P(A) multiplied by P(B). They are different properties.",
+    "exampleEn": "When rolling one die, getting a one and getting a two are mutually exclusive; when rolling two dice, getting a one on the first die and a two on the second are independent of each other.",
+    "examTechniqueEn": "Before deciding, first ask: can the two events happen at the same time? If not, they are mutually exclusive; if they can, then check whether the probabilities multiply as required.",
     "keywords": [
       "互斥",
       "獨立",

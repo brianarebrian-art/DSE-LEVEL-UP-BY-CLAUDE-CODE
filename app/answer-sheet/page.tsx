@@ -1,6 +1,8 @@
 import { completeSeoMetadata } from '@/lib/seo'
+import { getServerLocale } from '@/lib/serverLocale'
 import { Suspense } from 'react'
 import AnswerSheetClient from './AnswerSheetClient'
+import { QuestionSkeleton } from '@/components/Skeleton'
 
 // 紙筆對答案 —— 由卷號（或紙上 QR）重建同一份卷，開卷即出全部答案 → 自剔 →
 // 錯因自診入 reverseLog → 成績入 dse_progress / dse_topic_stats。
@@ -12,10 +14,14 @@ import AnswerSheetClient from './AnswerSheetClient'
 // 而家補返 server 端標題與用法說明（呢啲本來就係靜態文字，唔涉個人數據），
 // fallback 亦由「…」改為有意義嘅載入提示。互動邏輯無任何改動。
 
-export const metadata = completeSeoMetadata({
-  title: '紙筆對答案 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  description: '確認做完列印練習卷後，以卷號開啟答案紙，對照正確答案、解析並自行記錄紙筆練習結果。', // i18n-exempt: zh-Hant fixed search metadata
-}, '/answer-sheet')
+export async function generateMetadata() {
+  const locale = await getServerLocale()
+  const en = locale === 'en'
+  return completeSeoMetadata({
+    title: en ? 'Paper answer sheet | DSE Level Up' : '紙筆對答案 | DSE Level Up',
+    description: en ? 'After finishing a printable practice paper, sign in with the generating account and enter the paper code to check answers and explanations.' : '確認做完列印練習卷後，以卷號開啟答案紙，對照正確答案、解析並自行記錄紙筆練習結果。',
+  }, '/answer-sheet', locale)
+}
 
 export default function AnswerSheetPage() {
   return (
@@ -33,8 +39,11 @@ export default function AnswerSheetPage() {
 
       <Suspense
         fallback={
-          <div className="mx-auto max-w-2xl px-4 py-8 text-sm text-ink-muted">
-            載入中… · Loading…{/* i18n-exempt: 雙語已並列（Suspense fallback 喺 server component 內，冇 locale） */}
+          <div aria-busy="true" className="mx-auto max-w-2xl px-4 py-8">
+            <p role="status" className="sr-only">
+              載入中… · Loading…{/* i18n-exempt: 雙語已並列（Suspense fallback 喺 server component 內，冇 locale） */}
+            </p>
+            <QuestionSkeleton />
           </div>
         }
       >

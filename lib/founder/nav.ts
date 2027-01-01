@@ -67,6 +67,7 @@ export const FOUNDER_NAV: FounderNavGroup[] = [
     items: [
       { href: '/founder/quality', label: '覆核隊列', labelEn: 'Review Queue', badgeKey: 'reviews' },
       { href: '/founder/quality/reports', label: '錯題回報', labelEn: 'Reports', badgeKey: 'reports' },
+      { href: '/founder/quality/feedback', label: '意見工單', labelEn: 'Support tickets' },
       { href: '/founder/quality/copyright', label: '版權疑慮', labelEn: 'Copyright' },
     ],
   },

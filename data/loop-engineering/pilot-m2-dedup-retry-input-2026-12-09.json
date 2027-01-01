@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "self-review-m2-dedup-retry.v1",
+  "source": "pilot-live-dedup-2026-12-09",
+  "count": 1,
+  "items": [
+    {
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "topic": "differentiation",
+      "topicZh": "微分法",
+      "difficulty": "medium",
+      "year": 2019,
+      "question": "求 $\\frac{d}{dx}(2x^{3})$。",
+      "options": [
+        "$6x^{2}$",
+        "$6x^{3}$",
+        "$2x^{2}$",
+        "$2x^{4}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "冪法則：$\\frac{d}{dx}(2x^{3}) = 2\\cdot3\\,x^{2} = 6x^{2}$。",
+      "reviewFeedback": [
+        "live bank similarity gate 命中 92%，與 live 題幹「曲線 y = x^2 + x 在 x=2 處切線斜率」高度相似。必須改用不同函數類型或不同考核要求、不同數值及不同選項設計；只換數字不合格。保持 M2 課程對應、答案唯一、總分至少 95、所有 hard gates true。"
+      ]
+    }
+  ]
+}

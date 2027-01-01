@@ -4,6 +4,7 @@
 //   count    : 43  (easy 11 / medium 22 / hard 10)
 // Do NOT hand-edit — re-run the pipeline instead. NOT yet live until wired into load.ts.
 import type { Question } from './types'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 export const mathFloorBatch1Questions: Question[] = [
   {
@@ -1383,3 +1384,4 @@ export const mathFloorBatch1Questions: Question[] = [
     "explanationEn": "Capacity behaves like volume, so its ratio is the cube of the height ratio: $5^3 : 4^3 = 125:64$. The smaller bottle therefore holds $500 \\times \\dfrac{64}{125} = 256$ mL. $400$ mL uses the height ratio directly ($500 \\times \\dfrac{4}{5}$); $320$ mL squares instead, using $\\dfrac{16}{25}$; $625$ mL reverses the ratio so that the smaller bottle holds more — any answer above $500$ mL is immediately wrong."
   }
 ]
+rewriteWpR1Bank(mathFloorBatch1Questions)

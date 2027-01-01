@@ -90,7 +90,7 @@ export default function CapsuleClient() {
  const opened = list.filter((c) => !isSealed(c, now))
 
  return (
- <div className="mx-auto max-w-2xl px-4 py-10">
+ <div className="mx-auto max-w-2xl px-4 pb-10 pt-2">
  <header className="mb-6">
  <h1 className="text-2xl font-medium text-ink">{en ? 'Time capsule' : '時間囊'}</h1>
  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
@@ -152,7 +152,7 @@ export default function CapsuleClient() {
                 {en ? o.en : o.zh}
               </button>
  ))}
- <label className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-sunken px-3 text-xs text-ink-muted">
+ <label className="inline-flex max-w-full min-h-11 items-center gap-2 rounded-full bg-surface-sunken px-3 text-xs text-ink-muted">
               {en ? 'Or a date:' : '或者揀日子：'}
               <input
                 type="date"
@@ -165,7 +165,7 @@ export default function CapsuleClient() {
                     setWhen(new Date(y, m - 1, d).getTime())
                   }
                 }}
-                className="bg-transparent text-xs text-ink-soft focus:outline-none"
+                className="min-w-0 max-w-full appearance-none bg-transparent text-xs text-ink-soft focus:outline-none"
               />
  </label>
  </div>
@@ -258,11 +258,16 @@ export default function CapsuleClient() {
       )}
 
       {list.length === 0 && (
-        <p className="rounded-2xl border border-dashed border-line-strong bg-surface-raised p-8 text-center text-sm leading-relaxed text-ink-muted">
+        <div className="rounded-2xl border border-dashed border-line-strong bg-surface-raised p-8 text-center text-sm leading-relaxed text-ink-muted">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/empty-capsule.svg" alt="" aria-hidden width={640} height={427} loading="lazy" className="mx-auto mb-4 w-60 rounded-2xl object-cover" />
+          <h2 className="mb-1 text-lg font-semibold text-ink">{en ? 'Nothing sealed yet' : '仲未封存過'}</h2>
+          <p>
           {en
             ? 'Nothing sealed yet. The one above is waiting whenever you feel like writing — there is no schedule and nothing counts.'
             : '仲未封存過任何嘢。上面嗰個等緊你，幾時想寫先寫 —— 冇時間表，亦唔會計數。'}
-        </p>
+          </p>
+        </div>
  )}
  </div>
   )

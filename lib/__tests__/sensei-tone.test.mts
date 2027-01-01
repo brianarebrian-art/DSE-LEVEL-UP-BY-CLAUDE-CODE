@@ -54,7 +54,8 @@ test('先講點答：四段齊全，只係換次序，一段都唔會少', () =>
 })
 
 test('呈現選項一律用做法命名 —— 介面唔准出現任何病名', () => {
-  const ui = read('app/sensei/SenseiClient.tsx')
+  // 知識卡介面已併入 /notes#concept-search，舊 /sensei 頁檔刪除，改掃組件。
+  const ui = read('components/KnowledgeCardSearch.tsx')
   // 註釋入面解釋「唔用病名」係好事，所以只掃註釋以外嘅字。
   const code = stripComments(ui)
   const DIAGNOSIS = /ADHD|專注力不足|抑鬱|焦慮症|自閉|讀寫障礙|強迫症|躁鬱|PTSD|dyslexia|autis|depress|anxiet/i

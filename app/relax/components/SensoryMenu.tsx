@@ -34,7 +34,7 @@ export function saveSensoryPref(p: SensoryPref): void {
 const OPTIONS: { key: keyof SensoryPref; labelZh: string; labelEn: string; hintZh: string; hintEn: string }[] = [
   { key: 'quiet', labelZh: '我想要安靜', labelEn: 'I want quiet', hintZh: '淨係文字，唔要聲音同動畫', hintEn: 'Text only — no sound or animation' },
   { key: 'sound', labelZh: '我想要聲音', labelEn: 'I want sound', hintZh: '顯示聲音清單', hintEn: 'Show the sound list' },
-  { key: 'visual', labelZh: '我想要畫面', labelEn: 'I want visuals', hintZh: '柔和漸變同動畫', hintEn: 'Soft gradients and animation' },
+  { key: 'visual', labelZh: '我想要畫面', labelEn: 'I want visuals', hintZh: '柔和畫面同動畫', hintEn: 'Soft visuals and animation' },
 ]
 
 export default function SensoryMenu({
@@ -58,8 +58,9 @@ export default function SensoryMenu({
 
   return (
     // FIX: [B9][C11] 細屏內容唔會截斷（overflow-y-auto + max-h）；dialog ARIA
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-surface/96 px-4 pb-4 pt-16">
- <div role="dialog" aria-modal="true" aria-labelledby="sensory-title" className="max-h-[calc(100dvh-6rem)] w-full max-w-md overflow-y-auto rounded-xl bg-surface-raised p-6">
+    // pt 留位俾 sticky 熱線欄（z-[120]）：彈窗唔爬上熱線，熱線任何狀態可撳。
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-surface/96 px-4 pb-4 pt-[calc(22rem+env(safe-area-inset-top))] sm:pt-[calc(21rem+env(safe-area-inset-top))]">
+ <div role="dialog" aria-modal="true" aria-labelledby="sensory-title" className="max-h-[calc(100dvh-23rem)] sm:max-h-[calc(100dvh-22rem)] w-full max-w-md overflow-y-auto rounded-xl bg-surface-raised p-6">
         {/* FIX: [A1] Buff 補給艙 → 呼吸空間 */}
         <h2 id="sensory-title" className="text-lg font-bold text-ink mb-1">{en ? 'Welcome to the Breathing Space' : '歡迎嚟到 呼吸空間'}</h2>
  <p className="text-sm text-ink-muted mb-5">{en ? 'How do you want this space to feel today? (you can pick more than one)' : '今日你想點樣感受呢個空間？（可以多選）'}</p>
@@ -94,7 +95,7 @@ export default function SensoryMenu({
         >
           {en ? 'Enter' : '入去先'}
         </button>
- <p className="text-[11px] text-ink-muted text-center mt-3">{en ? 'You can change this anytime from the main page.' : '之後隨時可以喺主頁改返。'}</p>
+ <p className="text-xs text-ink-muted text-center mt-3">{en ? 'You can change this anytime from the main page.' : '之後隨時可以喺主頁改返。'}</p>
  </div>
  </div>
   )
