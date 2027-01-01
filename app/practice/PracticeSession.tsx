@@ -22,6 +22,7 @@ import { playCorrectChime } from '@/lib/answerChime'
 // #83: 計數機貼士卡 — 解析底部折疊區（未經真機驗證嘅卡 production 唔 render）
 import CalcTipCard from '@/components/CalcTipCard'
 import QuestionProvenance from '@/components/QuestionProvenance'
+import QuestionIdBadge from '@/components/QuestionIdBadge'
 import QuestionMedia from '@/components/QuestionMedia'
 import BookmarkButton from '@/components/BookmarkButton'
 import StagedExplanation from '@/components/StagedExplanation'
@@ -1278,6 +1279,7 @@ export default function PracticeSession({
             </span>
  <DifficultyBadge difficulty={currentQ.difficulty} />
  <span className="ds-badge">{tr('未經註冊教師逐題審定', 'Not reviewed by a registered teacher')}</span>
+ <QuestionIdBadge displayId={currentQ.displayId} />
             {/* 機器閘題目為原創改寫，並無對應年份，入庫時記為 0 —— 不可以憑空填一個
                 年份充當「歷屆」（憲章 §8 禁止虛構數據），故 0 直接不顯示，
                 而非印出一個「0」。 */}
@@ -1499,7 +1501,7 @@ export default function PracticeSession({
                         />
                         {/* 揀中一樣要出來源披露 —— 兩條分支都要，否則揀中嘅學生
                             永遠見唔到，個披露就變成「淨係錯先話你知」。 */}
-                        <QuestionProvenance questionId={currentQ.id} subjectId={subjectId} year={currentQ.year} />
+                        <QuestionProvenance questionId={currentQ.id} displayId={currentQ.displayId} subjectId={subjectId} year={currentQ.year} />
  </div>
  </div>
  </div>
@@ -1572,7 +1574,7 @@ export default function PracticeSession({
  </div>
  </div>
 
- <QuestionProvenance questionId={currentQ.id} subjectId={subjectId} year={currentQ.year} />
+ <QuestionProvenance questionId={currentQ.id} displayId={currentQ.displayId} subjectId={subjectId} year={currentQ.year} />
  </div>
                 )}
 

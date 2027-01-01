@@ -147,7 +147,7 @@ function buildQuestionsQueryUrl(baseUrl: string, mapping: SubjectDbMapping): str
     const clauses = mapping.excludeTopicPrefixes.map((p) => `topic.not.like.${encodeURIComponent(p)}*`)
     url += `&and=(${clauses.join(',')})`
   }
-  return `${url}&select=id,subject,topic,type,difficulty,data&order=id.asc`
+  return `${url}&select=id,subject,topic,type,difficulty,data,display_id&order=id.asc`
 }
 
 function parseContentRangeTotal(header: string | null): number | null {
@@ -400,6 +400,24 @@ async function postRpc<T>(name: string, body: Record<string, unknown>): Promise<
   throw lastError instanceof Error ? lastError : new Error(`Supabase RPC ${name} failed`)
 }
 
+/** RPC 唔回 display_id；抽中題（≤80）補查一次，唔拉成池。失敗唔擋出題。 */
+async function fillDisplayIds(rows: RpcRow[]): Promise<RpcRow[]> {
+  if (rows.every((r) => r.display_id)) return rows
+  const baseUrl = resolveSupabaseUrl()
+  if (!baseUrl) return rows
+  const ids = [...new Set(rows.map((r) => r.id.replace(/_en$/, '')))]
+  try {
+    const url = `${baseUrl}/rest/v1/questions?select=id,display_id&id=in.(${ids.map((i) => `"${i}"`).join(',')})`
+    const res = await fetchWithTimeout(url, { headers: getHeaders(), cache: 'no-store' }, RPC_TIMEOUT_MS)
+    if (!res.ok) return rows
+    const found = (await res.json()) as { id: string; display_id: string | null }[]
+    const byId = new Map(found.map((f) => [f.id, f.display_id]))
+    return rows.map((r) => ({ ...r, display_id: r.display_id ?? byId.get(r.id.replace(/_en$/, '')) ?? null }))
+  } catch {
+    return rows
+  }
+}
+
 /** RPC 回嘅行（base＋英文配對）正規化，順序跟 RPC 嘅 sel（抽題次序）。 */
 function normalizeRpcRows(
   subjectId: string,
@@ -477,7 +495,7 @@ export async function sampleQuestionsFromSupabase(
     if (!Array.isArray(rows) || rows.length === 0) break
     const baseCount = rows.filter((r) => !r.id.endsWith('_en')).length
     for (const row of rows) seen.add(row.id.replace(/_en$/, ''))
-    for (const q of normalizeRpcRows(subjectId, rows)) {
+    for (const q of normalizeRpcRows(subjectId, await fillDisplayIds(rows))) {
       if (accepted.length >= limit) break
       if (opts.accept && !opts.accept(q)) continue
       if (!accepted.some((a) => a.id === q.id)) accepted.push(q)
@@ -506,7 +524,7 @@ export async function loadQuestionsByIdsFromSupabase(
     p_exclude_topic_prefixes: mapping.excludeTopicPrefixes ?? [],
   })
   if (!Array.isArray(rows)) return []
-  return normalizeRpcRows(subjectId, rows)
+  return normalizeRpcRows(subjectId, await fillDisplayIds(rows))
 }
 
 async function loadSubjectQuestions(

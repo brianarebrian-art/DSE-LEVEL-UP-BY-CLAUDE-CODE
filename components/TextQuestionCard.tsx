@@ -1,5 +1,6 @@
 'use client'
 
+import QuestionIdBadge from './QuestionIdBadge'
 import { useEffect, useState } from 'react'
 import { CheckCircle2, Lightbulb, Flag } from 'lucide-react'
 import MathText from '@/components/MathText'
@@ -147,6 +148,7 @@ export default function TextQuestionCard({
           {en ? 'Text answer' : '文字題'}
         </span>
  <span className="text-xs text-ink-muted">{tr(q.frameworkZh, q.frameworkEn)}</span>
+ <QuestionIdBadge displayId={q.displayId} />
  </div>
 
  <div className="text-sm sm:text-base text-ink leading-relaxed mb-4 whitespace-pre-line">

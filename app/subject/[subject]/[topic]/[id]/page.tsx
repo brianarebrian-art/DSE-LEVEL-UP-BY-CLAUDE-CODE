@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getSubject } from '@/data/subjects'
 import { getSubjectQuestions } from '@/data/questions'
-import { explanationDisplay } from '@/data/public-samples/batch-1'
+import { explanationDisplay, PUBLIC_SAMPLE_DISPLAY_IDS, type PublicSampleId } from '@/data/public-samples/batch-1'
+import QuestionIdBadge from '@/components/QuestionIdBadge'
 import { completeSeoMetadata } from '@/lib/seo'
 import { questionSeoDescription } from '@/lib/dynamicSeoDescriptions'
 import { SITE_ORIGIN } from '@/lib/site'
@@ -149,10 +150,13 @@ export default async function QuestionPage({
         className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-stone-900"
         data-explanation-source={display.source}
       >
-        <div className="mb-4 inline-flex items-center rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+        <div className="mb-4 flex items-center gap-2">
+        <div className="inline-flex items-center rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
           <span>{meta.name} · {topicName}</span>
           <span className="mx-1.5">·</span>
           <span>難度 · Difficulty：{display.difficulty || 'medium'}</span> {/* i18n-exempt: bilingual */}
+        </div>
+        <QuestionIdBadge displayId={PUBLIC_SAMPLE_DISPLAY_IDS[id as PublicSampleId]} />
         </div>
 
         <h1 className="mb-6 text-xl font-bold leading-relaxed text-stone-900 dark:text-stone-50">

@@ -16,7 +16,7 @@ const T = pick(await import('../../data/questions/types.ts'))
 
 test('the disclosure shows the question ID, the same one the report carries', () => {
   const src = read('components/QuestionProvenance.tsx')
-  assert.match(src, /\{en \? 'Question ID ' : '題號 '\}\s*<span className="font-mono select-all text-ink-soft">\{questionId\}<\/span>/)
+  assert.match(src, /displayId \?\? questionId/)
   assert.match(read('components/ReportQuestionButton.tsx'), /題號：\$\{questionId\}/)
 })
 
@@ -47,4 +47,14 @@ test('AI draft and no registered-teacher review are stated, bilingually', () => 
   const label = read('lib/questionProvenance.ts')
   assert.match(label, /AI 協作初稿，經自動檢查；未經註冊教師逐題審定/)
   assert.match(label, /AI-assisted draft, automated checks only; not reviewed question by question by a registered teacher/)
+})
+
+test('every question surface shows the unique display id top-right', () => {
+  assert.match(read('components/QuestionIdBadge.tsx'), /data-question-display-id/)
+  assert.match(read('app/practice/PracticeSession.tsx'), /QuestionIdBadge displayId=\{currentQ\.displayId\}/)
+  assert.match(read('components/LongQuestionCard.tsx'), /QuestionIdBadge displayId=\{q\.displayId\}/)
+  assert.match(read('components/TextQuestionCard.tsx'), /QuestionIdBadge displayId=\{q\.displayId\}/)
+  assert.match(read('app/paper-warrior/PaperWarriorClient.tsx'), /item\.displayId/)
+  assert.match(read('lib/practice/publicQuestion.ts'), /displayId: q\.displayId/)
+  assert.match(read('supabase/migrations/20270101230000_question_display_id.sql'), /questions_display_id_base_unique/)
 })

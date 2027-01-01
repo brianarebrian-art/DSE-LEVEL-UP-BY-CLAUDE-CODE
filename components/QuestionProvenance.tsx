@@ -43,7 +43,7 @@ import { backfilledProvenance, provenanceLines, type QuestionProvenanceMeta } fr
 const ZH_FLAGS: QualityFlag[] = ['posref']
 const EN_FLAGS: QualityFlag[] = ['posref-en']
 
-export default function QuestionProvenance({ questionId, subjectId, year, meta }: { questionId: string; subjectId?: string; year?: number; meta?: QuestionProvenanceMeta }) {
+export default function QuestionProvenance({ questionId, displayId, subjectId, year, meta }: { questionId: string; displayId?: string; subjectId?: string; year?: number; meta?: QuestionProvenanceMeta }) {
   const { locale } = useLocale()
   const en = locale === 'en'
   const pending = (FLAGGED[questionId] ?? []).filter((f) => (en ? EN_FLAGS : ZH_FLAGS).includes(f))
@@ -55,7 +55,7 @@ export default function QuestionProvenance({ questionId, subjectId, year, meta }
           D6：考綱版本同本科題庫更新日期回填顯示並標明範圍；/transparency#provenance 有說明。 */}
       <p className="mb-1 text-xs text-ink-muted">
         {en ? 'Question ID ' : '題號 '}
-        <span className="font-mono select-all text-ink-soft">{questionId}</span>
+        <span className="font-mono select-all text-ink-soft">{displayId ?? questionId}</span>
       </p>
       {provenanceLines(meta ?? backfilledProvenance(subjectId, year, pending.length ? 'pending-fix' : machineRestored ? 'machine-recomputed' : 'machine-checked'), en).map((line) => (
         <p key={line} className="mb-0.5 text-xs leading-relaxed text-ink-muted">{line}</p>
