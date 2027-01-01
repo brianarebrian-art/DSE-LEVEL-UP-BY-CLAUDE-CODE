@@ -14,6 +14,7 @@ import { A11yButton } from '@/components/A11yButton'
 import SignInNote from '@/components/SignInNote'
 import { useT, useLocale } from '@/lib/i18n'
 import { navTabForPath } from '@/lib/navActive'
+import { trackAggregateEvent } from '@/lib/attribution'
 
 // Phase 2 Task 1（Kate/Leo 2026-07-18）：light-first 清晨圖書館。純白底 + #1A1A1A 文字
 // + 青色 accent；實心青掣用 accent-strong。
@@ -137,6 +138,7 @@ export default function Navbar() {
           </Link>
           <Link
             href="/#quick-start"
+            onClick={() => trackAggregateEvent('practice_start_click', { placement: 'start_nav' })}
             className={`${pathname === '/' ? 'btn-secondary' : 'btn-primary'} pressable ml-1 shrink-0 whitespace-nowrap text-sm`}
           >
             {t.nav.startPractice}
@@ -224,7 +226,10 @@ export default function Navbar() {
             {/* 漢堡選單內容須與橫向條完全一致 —— 連目標路由亦然。 */}
             <Link
               href="/#quick-start"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                trackAggregateEvent('practice_start_click', { placement: 'start_nav' })
+                setOpen(false)
+              }}
               className="btn-primary mt-4 flex w-full text-sm"
             >
               {t.nav.startPractice}
