@@ -295,7 +295,7 @@ export default function LongPracticeSession({
  ) : (
  <TextQuestionCard key={current.id} q={current} onResult={(l) => handleResult(current, l)} />
         )}
-        <QuestionProvenance questionId={current.id} subjectId={subjectId} year={current.year} />
+        <QuestionProvenance questionId={current.id} displayId={current.displayId} subjectId={subjectId} year={current.year} />
 
         {/* ③ 溫和邀請 —— 唔係強制凍結。撳「暫時唔使」一樣可以行落去。 */}
         {inviteFor && (

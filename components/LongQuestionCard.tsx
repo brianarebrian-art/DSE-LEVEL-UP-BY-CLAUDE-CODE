@@ -1,5 +1,6 @@
 'use client'
 
+import QuestionIdBadge from './QuestionIdBadge'
 import { useEffect, useState } from 'react'
 import { ChevronDown, Flag, Clock } from 'lucide-react'
 import MathText from '@/components/MathText'
@@ -172,6 +173,7 @@ export default function LongQuestionCard({
  <span className="text-xs font-bold tracking-wide text-gold bg-surface-sunken border border-gold/30 rounded-full px-2.5 py-1">
           {en ? 'Long response' : '長題目'}
         </span>
+        <QuestionIdBadge displayId={q.displayId} />
         {q.suggestedMinutes ? (
           <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
  <Clock size={12} aria-hidden /> {en ? `~${q.suggestedMinutes} min` : `建議用時 ${q.suggestedMinutes} 分鐘`}

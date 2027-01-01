@@ -1235,8 +1235,9 @@ export default function PaperWarriorClient() {
                       <span className="font-bold">{i + 1}.</span>{' '}
                       <MathText>{pText(item.content, item.contentEn)}</MathText>
                     </div>
-                    <span className="exam-sans shrink-0 text-sm text-neutral-600">
-                      {ptr(`（${item.marks || 1} 分）`, `(${item.marks || 1} ${item.marks === 1 ? 'mark' : 'marks'})`)}
+                    <span className="exam-sans flex shrink-0 flex-col items-end gap-0.5 text-sm text-neutral-600">
+                      {item.displayId ? <span data-question-display-id={item.displayId} className="font-mono text-[11px] tracking-wide">{item.displayId}</span> : null}
+                      <span>{ptr(`（${item.marks || 1} 分）`, `(${item.marks || 1} ${item.marks === 1 ? 'mark' : 'marks'})`)}</span>
                     </span>
                   </div>
                   <QuestionMedia image={item.image} en={pen} print />
@@ -1283,11 +1284,12 @@ export default function PaperWarriorClient() {
                           <span className="font-bold">{paper.items.length + i + 1}.</span>{' '}
                           <MathText>{pText(q.content, q.contentEn)}</MathText>
                         </div>
-                        <span className="exam-sans shrink-0 text-sm text-neutral-600">
-                          {ptr(
+                        <span className="exam-sans flex shrink-0 flex-col items-end gap-0.5 text-sm text-neutral-600">
+                          {q.displayId ? <span data-question-display-id={q.displayId} className="font-mono text-[11px] tracking-wide">{q.displayId}</span> : null}
+                          <span>{ptr(
                             `（${q.marks} 分${q.suggestedMinutes ? `，建議 ${q.suggestedMinutes} 分鐘` : ''}）`,
                             `(${q.marks} marks${q.suggestedMinutes ? `, ~${q.suggestedMinutes} min` : ''})`,
-                          )}
+                          )}</span>
                         </span>
                       </div>
                       <QuestionMedia image={q.image} en={pen} print />
@@ -1456,6 +1458,7 @@ export default function PaperWarriorClient() {
                 {paper.items.map((item, i) => (
                   <li key={item.id} className="exam-q leading-relaxed">
                     <span className="font-bold">{i + 1}.</span>{' '}
+                    {item.displayId ? <span data-question-display-id={item.displayId} className="exam-sans font-mono text-[11px] tracking-wide text-neutral-600">{item.displayId}　</span> : null}
                     {item.answerIndex !== undefined && (
                       <span className="exam-sans font-medium">
                         {ptr('答案', 'Answer')} {LETTERS[item.answerIndex]}：
@@ -1478,6 +1481,7 @@ export default function PaperWarriorClient() {
                       <li key={q.id} className="exam-q-long leading-relaxed">
                         <p>
                           <span className="font-bold">{paper.items.length + i + 1}.</span>{' '}
+                          {q.displayId ? <span data-question-display-id={q.displayId} className="exam-sans font-mono text-[11px] tracking-wide text-neutral-600">{q.displayId}　</span> : null}
                           <span className="exam-sans text-sm text-neutral-600">
                             {ptr(`（${q.marks} 分）`, `(${q.marks} marks)`)}
                           </span>

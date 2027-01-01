@@ -30,6 +30,8 @@ export interface OptionNote {
 
 export interface MCQuestion {
   id: string
+  /** 獨一無二公開編號 DLU-科目-六位數，中英同號（2027-01-01）。 */
+  displayId?: string
   type: 'mc'
   subject: string
   topic: string
@@ -468,6 +470,8 @@ export interface StaffNotationSpec {
 // honesty rule in the three-in-one spec — no "AI marking / 100% accurate" claims.
 export interface TextQuestion {
   id: string
+  /** 獨一無二公開編號 DLU-科目-六位數，中英同號（2027-01-01）。 */
+  displayId?: string
   type: 'text'
   subject: string
   topic: string
@@ -539,6 +543,8 @@ export interface TextQuestion {
 // Self-assessed on a 3-level scale (full / partial / none). Never auto-graded.
 export interface LongQuestion {
   id: string
+  /** 獨一無二公開編號 DLU-科目-六位數，中英同號（2027-01-01）。 */
+  displayId?: string
   type: 'long'
   subject: string
   topic: string

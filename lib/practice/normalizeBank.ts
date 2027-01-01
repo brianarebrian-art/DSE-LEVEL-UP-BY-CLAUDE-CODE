@@ -49,6 +49,7 @@ topic: string
 type: string
 difficulty?: string | null
 data: Record<string, unknown> | null
+display_id?: string | null
 }
 
 type Raw = Record<string, unknown>
@@ -331,6 +332,7 @@ const staffNotationEn = (d.staffNotationEn && typeof d.staffNotationEn === 'obje
 
 const shared = {
 id: baseId,
+displayId: str(row.display_id ?? undefined),
 subject: frontendSubject,
 topic: row.topic,
 topicZh,

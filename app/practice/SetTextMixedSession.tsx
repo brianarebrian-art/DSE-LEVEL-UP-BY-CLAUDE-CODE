@@ -385,7 +385,7 @@ export default function SetTextMixedSession({
             onResult={(level) => handleWritten(current.q, level)}
           />
         )}
-        <QuestionProvenance questionId={current.q.id} />
+        <QuestionProvenance questionId={current.q.id} displayId={current.q.displayId} />
       </div>
     </div>
   )

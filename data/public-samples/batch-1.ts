@@ -25,6 +25,22 @@ export const PUBLIC_SAMPLE_IDS = [
 
 export type PublicSampleId = (typeof PUBLIC_SAMPLE_IDS)[number]
 
+/** SEO 樣本唔喺題庫表，編號用 900xxx 保留段，唔同題庫順序號撞。 */
+export const PUBLIC_SAMPLE_DISPLAY_IDS: Record<PublicSampleId, string> = {
+  math_quad_1: 'DLU-MATH-900001',
+  math_quad_2: 'DLU-MATH-900002',
+  m2_dpow_1: 'DLU-M2-900001',
+  m2_dpow_2: 'DLU-M2-900002',
+  m1_ncr_1: 'DLU-M1-900001',
+  m1_ncr_2: 'DLU-M1-900002',
+  phy_fma_1: 'DLU-PHY-900001',
+  phy_fma_2: 'DLU-PHY-900002',
+  chem_nmM_1: 'DLU-CHEM-900001',
+  chem_nmM_2: 'DLU-CHEM-900002',
+  ict_b2d_1: 'DLU-ICT-900001',
+  ict_b2d_2: 'DLU-ICT-900002',
+}
+
 export interface HorizontalForceDiagram {
   id: string
   ariaLabel: string

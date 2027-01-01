@@ -59,6 +59,7 @@ import type { QuestionImage } from '@/data/questions/types'
 
 export type PublicMc = {
   id: string
+  displayId?: string
   type: 'mc'
   subject: string
   topic: string
@@ -84,6 +85,7 @@ export type PublicMc = {
 
 export type PublicWritten = {
   id: string
+  displayId?: string
   type: 'text' | 'long'
   subject: string
   topic: string
@@ -198,6 +200,7 @@ export type WrittenKeyResult = {
 
 export type PublicPaperMc = {
   id: string
+  displayId?: string
   marks: number
   content: string
   contentEn?: string
@@ -226,6 +229,7 @@ export function toPublicMc(q: MCQuestion, random: () => number = Math.random): P
     : undefined
   return {
     id: q.id,
+    displayId: q.displayId,
     type: 'mc',
     subject: q.subject,
     topic: q.topic,
@@ -259,6 +263,7 @@ export function toPublicMcSeeded(q: MCQuestion, studentSeed: string): PublicMc {
     : undefined
   return {
     id: q.id,
+    displayId: q.displayId,
     type: 'mc',
     subject: q.subject,
     topic: q.topic,
@@ -337,6 +342,7 @@ export function withheldWritten(q: PublicWritten): WrittenQuestion {
 /** Bookmark lookup: stem only. No options, index, explanation, or model answer. */
 export function toStem(q: {
   id: string
+  displayId?: string
   type: string
   topic: string
   topicZh: string
@@ -348,6 +354,7 @@ export function toStem(q: {
 }) {
   return {
     id: q.id,
+    displayId: q.displayId,
     type: q.type,
     topic: q.topic,
     topicZh: q.topicZh,
@@ -361,6 +368,7 @@ export function toStem(q: {
 export function toPublicWritten(q: WrittenQuestion): PublicWritten {
   return {
     id: q.id,
+    displayId: q.displayId,
     type: q.type,
     subject: q.subject,
     topic: q.topic,
@@ -624,6 +632,7 @@ export function projectPaperMc(
 ): PublicPaperMc {
   const base: PublicPaperMc = {
     id: item.question.id,
+    displayId: item.question.displayId,
     marks: item.question.marks,
     content: item.question.content,
     contentEn: item.question.contentEn,
