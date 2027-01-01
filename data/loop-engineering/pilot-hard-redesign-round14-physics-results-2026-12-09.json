@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:50:35.303Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round14-physics-input-2026-12-09.json",
+  "count": 1,
+  "eligibleCount": 1,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "physics",
+          "topic": "mechanics",
+          "difficulty": "hard",
+          "question": "一輛載有可脫離配重的測試車在水平直軌上由靜止出發。第一階段，車連配重的總質量為 900 kg，所受合力為 1800 N，持續 4.0 s。隨後 300 kg 配重脫離；脫離時沒有衝量，配重與車離開時速度相同。第二階段，剩下的車質量為 600 kg，所受合力為 1200 N，持續 3.0 s，之後立即制動。兩種制動方案的合減速力（已包括所有阻力）分別為甲 2400 N、乙 1800 N，且保持不變。若安全區最多容許 28 m 的制動距離，以下哪項完整分析正確？",
+          "options": [
+            "先得速 8 m/s，脫載後仍為 8 m/s；再得速 14 m/s。甲、乙停距分別為 24.5 m、32.7 m，只有甲符合限制。",
+            "先得速 8 m/s，脫載後仍為 8 m/s；再得速 14 m/s。制動時仍用 900 kg，甲、乙停距分別為 36.8 m、49.0 m，兩者均不符。",
+            "忽略脫載，整程均用 900 kg；末速為 12 m/s。甲、乙停距分別為 27.0 m、36.0 m，只有甲符合限制。",
+            "先得速 8 m/s，脫載後仍為 8 m/s；再得速 14 m/s。用停距等於速率平方除以減速度，甲、乙停距分別為 49.0 m、65.3 m，兩者均不符。"
+          ],
+          "correctIndex": 0,
+          "explanation": "兩階段加速度均為 2 m/s²，故速率由 0→8→14 m/s。脫載無衝量，速率不變。制動距離 v²/(2a)：甲 24.5 m、乙 32.7 m，只有甲不超過 28 m。",
+          "difficultyDelta": "原題只需一次代入 F=ma；新題須依次求兩段運動、處理無衝量脫載、計算兩種制動距離並比較安全界線，推理步驟顯著增加。",
+          "originalityNote": "採用測試車脫載及制動方案比較的新情境，沒有沿用來源題的措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目明列兩階段合力、作用時間、各階段質量及脫載時無衝量。",
+          "以 a=F/m 求得兩階段加速度均為 2 m/s²，末速為 14 m/s。",
+          "以 v²=2as 計得甲停距 24.5 m、乙停距約 32.7 m；28 m 限制下只有甲合格。",
+          "四個選項各自呈現完整計算路徑，且均有不同推理錯誤或正確判斷。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3631,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2746,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1381
+        },
+        "total_tokens": 5015,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

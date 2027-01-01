@@ -69,3 +69,15 @@ test('the search box and the sort menu have accessible names, not just a placeho
   assert.match(view, /type="search"\s+aria-label=\{en \? 'Search subjects/)
   assert.match(view, /<select\s+aria-label=\{en \? 'Sort subjects' : '科目排序'\}/)
 })
+
+test('topic search finds real topics by Chinese, English and slug words', async () => {
+  const T = pick(await import('../../app/subjects/topicSearch.ts'))
+  const zh = T.searchTopics('圓方程')
+  assert.ok(zh.length > 0 && zh[0].topic.id === 'equations_of_circles', JSON.stringify(zh[0]))
+  const en = T.searchTopics('quadratic equations')
+  assert.ok(en.length > 0 && en[0].topic.id === 'quadratic_equations', JSON.stringify(en[0]))
+  assert.deepEqual(T.searchTopics('  '), [])
+  const view = readFileSync(join(ROOT, 'app/subjects/SubjectsView.tsx'), 'utf8')
+  assert.match(view, /searchTopics\(q\)/)
+  assert.match(view, /搜尋科目或課題/)
+})

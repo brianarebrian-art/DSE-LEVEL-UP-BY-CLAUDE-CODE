@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import type { PlatformOverview, MetricValue, SubjectNode } from '@/lib/founder/metrics'
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
 
 function MetricCard({ m, href }: { m: MetricValue; href?: string }) {
   const body = (
@@ -48,6 +49,10 @@ type CoreMode = 'star' | 'decisions' | 'season' | 'table'
 
 export default function CommandCenter({ data }: { data: PlatformOverview }) {
   const [core, setCore] = useState<CoreMode>('star')
+  const liveCounts = useLiveBankCounts()
+  const bankMetric: MetricValue = liveCounts
+    ? { state: 'ok', value: liveCounts.total, meta: data.metrics.questionBankTotal.meta }
+    : { state: 'unavailable', reason: '未能讀取即時題庫題數', meta: data.metrics.questionBankTotal.meta }
   const updatedHkt = useMemo(
     () =>
       new Date(data.updatedAt).toLocaleString('zh-HK', {
@@ -57,7 +62,9 @@ export default function CommandCenter({ data }: { data: PlatformOverview }) {
     [data.updatedAt],
   )
 
-  const activeNodes = data.subjectNodes.filter((n) => n.isActive)
+  const activeNodes = data.subjectNodes.filter((n) => n.isActive).map((n) => ({
+    ...n, questionCount: liveCounts ? liveCounts.subjects[n.id]?.total ?? 0 : null,
+  }))
   const maxSessions = Math.max(1, ...activeNodes.map((n) => n.sessions30d ?? 0))
 
   return (
@@ -79,7 +86,7 @@ export default function CommandCenter({ data }: { data: PlatformOverview }) {
           <MetricCard m={data.metrics.activeStudents7d} href="/founder/students" />
           <MetricCard m={data.metrics.newPractisers7d} href="/founder/students" />
           <MetricCard m={data.metrics.practiceSessions30d} href="/founder/students" />
-          <MetricCard m={data.metrics.questionBankTotal} href="/founder/questions" />
+          <MetricCard m={bankMetric} href="/founder/questions" />
           <MetricCard m={data.metrics.pendingQualityReviews} href="/founder/quality" />
           <MetricCard m={data.metrics.openReports} href="/founder/quality/reports" />
         </div>
@@ -133,7 +140,7 @@ export default function CommandCenter({ data }: { data: PlatformOverview }) {
                     >
                       <span className="block truncate text-[var(--fos-ink)]">{n.name}</span>
                       <span className="text-[var(--fos-faint)]">
-                        {n.questionCount} 題
+                        {n.questionCount ?? '—'} 題
                         {n.sessions30d != null ? ` · ${n.sessions30d} 節/30日` : ' · 節數未接駁'}
                       </span>
                     </Link>
@@ -176,8 +183,8 @@ export default function CommandCenter({ data }: { data: PlatformOverview }) {
                 </li>
                 <li>
                   題庫題數：
-                  {data.metrics.questionBankTotal.state === 'ok'
-                    ? data.metrics.questionBankTotal.value.toLocaleString('zh-HK')
+                  {bankMetric.state === 'ok'
+                    ? bankMetric.value.toLocaleString('zh-HK')
                     : '—'}
                 </li>
                 <li>
@@ -363,7 +370,7 @@ function SubjectTable({ nodes }: { nodes: SubjectNode[] }) {
                   {n.name}
                 </Link>
               </td>
-              <td className="py-1.5 pr-2 tabular-nums">{n.questionCount}</td>
+              <td className="py-1.5 pr-2 tabular-nums">{n.questionCount ?? '—'}</td>
               <td className="py-1.5 tabular-nums text-[var(--fos-muted)]">
                 {n.sessions30d != null ? n.sessions30d : '—'}
               </td>

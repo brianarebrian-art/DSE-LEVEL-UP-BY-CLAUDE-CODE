@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Play, Wind } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
+import SpotIcon from '@/src/components/ui/SpotIcon'
 import { loadSensoryPref } from './SensoryMenu'
 import NowPlayingBar from './NowPlayingBar'
 
@@ -177,8 +178,10 @@ export default function SoloPlayer() {
   if (quietMode) {
     return (
       <div className="text-center py-10">
- <div className="text-2xl mb-3" aria-hidden></div>
- <p className="text-ink mb-2">{en ? 'You chose quiet mode, so there’s no sound here.' : '你揀咗「安靜模式」，呢度唔會有任何聲音。'}</p>
+        <div className="mb-3 flex justify-center text-accent" aria-hidden>
+          <SpotIcon name="breath" size={32} />
+        </div>
+        <p className="text-ink mb-2">{en ? 'You chose quiet mode, so there’s no sound here.' : '你揀咗「安靜模式」，呢度唔會有任何聲音。'}</p>
         {/* FIX: [A3] 「回藥術」（遊戲術語）→「呼吸練習」；[B5] 對比度提升 */}
         <p className="text-sm text-ink-soft mb-6">{en ? 'You can try the text-only breathing exercise, or head back to the main page to change your sensory preferences.' : '可以試下純文字嘅呼吸練習，或者返主頁改返感官偏好。'}</p>
  <Link
@@ -212,8 +215,9 @@ export default function SoloPlayer() {
                 aria-pressed={on}
                 className="w-full min-h-11 flex items-center gap-3 text-left p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-xl"
               >
-                {/* 全部曲目一律用本地霓虹色塊 —— 見 YT 常數上面關於遠端縮圖嘅註解 */}
-                <span className={`w-10 h-10 rounded-lg ${t.tint} shrink-0`} aria-hidden />
+                {/* 階段 7：生成插圖代替空白色塊；唔用遠端縮圖（私隱，見 YT 註解） */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/illustrations/sound-${t.id}.svg`} alt="" aria-hidden width={640} height={427} loading="lazy" className="h-12 w-16 shrink-0 rounded-lg object-cover" />
  <span className="flex-1">
  <span className="block text-sm font-medium text-ink">{trackName}</span>
  <span className="block text-xs text-ink-muted mt-0.5">{en ? t.descEn : t.descZh}</span>
@@ -252,18 +256,18 @@ export default function SoloPlayer() {
                     {[0.5, 0.9, 0.4, 1, 0.6, 0.85, 0.45, 0.75, 0.55].map((h, i) => (
  <span
                         key={i}
-                        className="buff-eq-bar w-1.5 rounded-full bg-gradient-to-t from-accent to-subj-mist"
+                        className="buff-eq-bar w-1.5 rounded-full bg-accent"
                         style={{ height: `${h * 100}%`, animationDelay: `${i * 90}ms` }}
                       />
  ))}
  </div>
- <label className="block text-[11px] text-ink-muted mb-1">{en ? 'Volume' : '音量'} · {binauralVol}%</label>
+ <label className="block text-xs text-ink-muted mb-1">{en ? 'Volume' : '音量'} · {binauralVol}%</label>
  <input
                     type="range" min={0} max={12} step={1} value={binauralVol}
                     onChange={(e) => setVol(Number(e.target.value))}
                     aria-label={en ? 'Binaural beat volume' : '雙耳節拍音量'}
                     className="w-full accent-accent-strong rounded-full"
-                    style={{ background: 'linear-gradient(90deg,var(--color-subj-sage),var(--color-subj-rose),var(--color-subj-mist))' }}
+                    style={{ background: 'var(--color-surface-sunken)' }}
                   />
  </div>
               )}

@@ -1,8 +1,9 @@
-// Phone accessibility entry in the page header (UX loop 18; Yuna decision 1, 2026-09-30).
+// Reading-settings entry in the page header (UX loop 18; Yuna decision 1, 2026-09-30;
+// audit-fix 2026-12-12: pill button with visible label, all widths).
 //
-// The bottom-left floating button covered the bottom of the first screen on every
-// phone page. On phones it now sits in the header; the floating button hides only
-// when the page has a header button, so no page loses its accessibility entry.
+// The bottom-left floating button covered content. It now sits in the header at
+// every width with visible text; the floating button hides only when the page
+// has a header button, so no page loses its reading-settings entry.
 // The bottom-right emotional support button stays where it was.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -13,35 +14,39 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
 const panel = read('components/A11yPanel.tsx')
+// D14（2026-12-16）：掣拆去輕模組 A11yButton.tsx，面板只 re-export，
+// Navbar 唔再拖成個面板入初始 JS。行為斷言跟去新檔，唔放寬。
+const buttonFile = read('components/A11yButton.tsx')
 const css = read('app/globals.css')
 
 function buttonSource(): string {
-  const at = panel.indexOf('export function A11yButton(')
-  assert.ok(at > 0, 'A11yButton is exported from A11yPanel')
-  return panel.slice(at, panel.indexOf('\n}\n', at))
+  const at = buttonFile.indexOf('export function A11yButton(')
+  assert.ok(at > 0, 'A11yButton is exported from A11yButton.tsx')
+  return buttonFile.slice(at, buttonFile.indexOf('\n}\n', at))
 }
 
-test('the header button opens the same panel, is phone-only and 48px', () => {
+test('the header button opens the same panel, is a labelled pill at all widths', () => {
   const btn = buttonSource()
   assert.match(btn, /data-a11y-trigger/)
   assert.match(btn, /window\.dispatchEvent\(new Event\(OPEN_A11Y_EVENT\)\)/)
-  assert.match(panel, /export const OPEN_A11Y_EVENT = 'dse-open-a11y'/)
+  assert.match(buttonFile, /export const OPEN_A11Y_EVENT = 'dse-open-a11y'/)
+  assert.match(panel, /export \{ A11yButton, OPEN_A11Y_EVENT \} from '@\/components\/A11yButton'/)
   assert.match(btn, /aria-haspopup="dialog"/)
-  assert.match(btn, /aria-label=\{en \? 'Open accessibility menu' : '開啟無障礙功能選單'\}/)
+  assert.match(btn, /aria-label=\{en \? 'Open reading settings' : '開啟閱讀設定'\}/)
+  assert.match(btn, /\{en \? 'Reading settings' : '閱讀設定'\}/, 'visible label')
   const cls = btn.match(/className=\{`([^`]+)`\}/)![1]
-  for (const c of ['md:hidden', 'min-h-12', 'min-w-12']) assert.ok(cls.split(/\s+/).includes(c), c)
+  // btn-secondary 提供 pill 外觀；!min-h-[44px] 係 px 保底觸控高（≥44）。
+  for (const c of ['btn-secondary', '!min-h-[44px]', 'shrink-0', 'whitespace-nowrap']) assert.ok(cls.split(/\s+/).includes(c), c)
+  assert.ok(!cls.split(/\s+/).includes('md:hidden'), 'not phone-only')
   // The footer link still opens the panel with the same event name.
   assert.match(read('components/Footer.tsx'), /new Event\('dse-open-a11y'\)/)
 })
 
-test('the floating button hides on phones only when the page has a header button', () => {
-  assert.match(panel, /a11y-fab no-print fixed floating-bottom floating-left/)
+test('the floating button hides at all widths only when the page has a header button', () => {
+  assert.match(panel, /a11y-fab btn-secondary no-print fixed floating-bottom floating-left z-50 !min-h-\[44px\] shrink-0 whitespace-nowrap/)
   assert.match(panel, /open \? 'pointer-events-none opacity-0'/)
-  assert.match(panel, /電話直接撳呢個掣/)
-  const rule = css.match(/@media \(max-width: (\d+)px\) \{\s*body:has\(\[data-a11y-trigger\]\) \.a11y-fab \{ display: none; \}/)
-  assert.ok(rule, 'conditional rule in globals.css')
-  // Same breakpoint as md:hidden on the header button (Tailwind v4 md = 768px).
-  assert.equal(Number(rule[1]), 767)
+  // Unconditional (all widths): header pill is always present where rendered.
+  assert.match(css, /^body:has\(\[data-a11y-trigger\]\) \.a11y-fab \{ display: none; \}$/m)
   // Phone pages with a header button, plus practice immersives (sticky A11y always on).
   const hides = css.match(/[^\n{}]*\.a11y-fab[^{]*\{[^}]*display:\s*none/g) ?? []
   assert.ok(hides.length >= 1 && hides.length <= 2, `unexpected a11y-fab hide rules: ${hides.join(' | ')}`)
@@ -49,7 +54,7 @@ test('the floating button hides on phones only when the page has a header button
   assert.ok(hides.some((h) => /body:has\(\.practice-session\)/.test(h)), 'practice immersive hides the FAB')
 })
 
-test('every header students see on a phone carries the button', () => {
+test('every header students see carries the button', () => {
   const sites = {
     'components/Navbar.tsx': /<A11yButton \/>/,
     // 練習沉浸：A11y 常駐 sticky 頂欄（含桌面 !inline-flex）。
@@ -58,14 +63,14 @@ test('every header students see on a phone carries the button', () => {
   }
   for (const [file, re] of Object.entries(sites)) {
     const src = read(file)
-    assert.match(src, /import \{ A11yButton \} from '@\/components\/A11yPanel'/, file)
+    assert.match(src, /import \{ A11yButton \} from '@\/components\/(A11yPanel|A11yButton)'/, file)
     assert.match(src, re, file)
   }
   // In the practice session it sits in the sticky top row, so it stays reachable mid-question.
   const s = read('app/practice/PracticeSession.tsx')
   const sticky = s.indexOf('practice-sticky-head')
   const btn = s.indexOf('<A11yButton', sticky)
-  const headEnd = s.indexOf('</div>', s.indexOf('QuestionStatusStrip', sticky))
+  const headEnd = s.indexOf('</div>', s.indexOf('role="progressbar"', sticky))
   assert.ok(sticky > 0 && sticky < btn && btn < headEnd)
 
   // Long written session must opt into .practice-session so desktop FAB hides
@@ -85,9 +90,34 @@ test('opening from far away moves focus into the panel and back on close', () =>
   assert.match(panel, /ref=\{closeRef\}\s+onClick=\{\(\) => setOpen\(false\)\}/)
 })
 
-test('the emotional support button is untouched and stays bottom-right', () => {
+test('emotional support has no floating button; entry lives in shell navigation', () => {
   const g = read('components/GlobalA11y.tsx')
-  assert.match(g, /className="no-print fixed floating-bottom right-4 z-40/)
+  assert.doesNotMatch(g, /floating-bottom|right-4/)
+  assert.match(read('components/BottomNav.tsx'), /'\/relax'/)
+  assert.match(read('components/Footer.tsx'), /href="\/relax"/)
   assert.doesNotMatch(g, /a11y-fab|data-a11y-trigger/)
   assert.doesNotMatch(css, /body:has\(\[data-a11y-trigger\]\)[^{]*(sos|support)/i)
+})
+
+test('practice headers wrap instead of squeezing the subject name vertical (en, 2026-12-23)', () => {
+  // English header: Back + "English Language" + "Question 1 / 10" + More +
+  // "Reading settings" cannot fit one phone row. The row must wrap and the
+  // subject keeps a minimum width, so it never breaks letter by letter and
+  // the reading-settings pill is never pushed off screen.
+  const s = read('app/practice/PracticeSession.tsx')
+  assert.match(s, /flex flex-wrap items-center gap-x-2 gap-y-1\.5 text-sm/)
+  assert.match(s, /min-w-\[8\.5rem\] flex-1 break-normal/)
+  assert.doesNotMatch(s, /flex-1 break-words text-\[13px\]/)
+  assert.match(s, /whitespace-nowrap text-sm sm:text-base text-ink tabular-nums/)
+  // 2026-12-23 真機截圖（大字級）：右邊工具組本身闊過手機畫面，
+  // shrink-0 會令 Reading settings 出界截斷。工具組要自己換行。
+  assert.match(s, /ml-auto flex max-w-full flex-wrap items-center justify-end gap-1\.5/)
+  assert.doesNotMatch(s, /ml-auto flex items-center gap-1\.5 shrink-0/)
+  for (const file of ['app/practice/LongPracticeSession.tsx', 'app/practice/SetTextMixedSession.tsx']) {
+    const src = read(file)
+    assert.match(src, /flex flex-wrap items-center justify-between gap-x-2 gap-y-1\.5/, file)
+    assert.match(src, /flex min-w-\[8\.5rem\] flex-1 items-center gap-2/, file)
+    assert.match(src, /min-w-\[7rem\] flex-1 break-normal text-\[13px\]/, file)
+    assert.match(src, /ml-auto flex max-w-full flex-wrap items-center justify-end gap-2/, file)
+  }
 })

@@ -695,6 +695,18 @@
     "bafs_floor_02": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_bafs_bizenv_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_bafs_bizenv_02": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_bafs_mgmt_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "chemistry": {
@@ -1057,6 +1069,18 @@
     "chem_pt_101": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_chem_fm_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_chem_pt_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_chem_sto_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "economics": {
@@ -1351,6 +1375,18 @@
     "econ_bc4_3": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_econ_bc_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_econ_mkt_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_econ_ppf_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "english": {
@@ -1385,6 +1421,26 @@
     "floor8_p1_inf_04": {
       "date": "2026-09-29",
       "reason": "POSITIONAL_RATIONALE_REFERENCE"
+    },
+    "en_gr_1": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
+    },
+    "en_gr_2": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
+    },
+    "dlup_20261110_eng_cloze_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_eng_tenses_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_eng_wf_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "ethics-religious": {
@@ -1407,6 +1463,18 @@
     "eth_floor_18": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_er_applied_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_er_applied_02": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_er_moral_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "m1": {
@@ -1585,6 +1653,18 @@
     "m1_si_118": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_m1_explog_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_m1_inf_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_m1_perm_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "chinese": {
@@ -1631,6 +1711,202 @@
     "zh_fl_lx02": {
       "date": "2026-09-29",
       "reason": "POSITIONAL_RATIONALE_REFERENCE"
+    },
+    "zh_ch_106": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
+    },
+    "zh_ch_110": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
+    },
+    "zh_ch_112": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
+    },
+    "zh_ch_120": {
+      "date": "2026-12-03",
+      "reason": "DUPLICATE_STEM"
+    },
+    "dlup_20261110_chi_idioms_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_chi_lexis_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_chi_rhetoric_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_1_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_1_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_2_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_2_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_3_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_3_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_4_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_4_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_5_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_5_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_6_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_0_6_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_1_2_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_1_2_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_1_3_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_1_3_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_1_4_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_1_4_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_1_5_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_1_5_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_1_6_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_1_6_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_2_3_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_2_3_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_2_4_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_2_4_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_2_5_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_2_5_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_2_6_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_2_6_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_3_4_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_3_4_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_3_5_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_3_5_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_3_6_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_3_6_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_4_5_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_4_5_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_4_6_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_4_6_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_5_6_0": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "zh_cmp_5_6_1": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "biology": {
@@ -1681,6 +1957,18 @@
     "bio_floor_01": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_bio_cell_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_bio_coord_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_bio_enz_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "csd": {
@@ -1991,6 +2279,18 @@
     "floor8_csd_se_05": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_csd_sustain_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_csd_sustain_02": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_csd_sustain_03": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "geography": {
@@ -2061,6 +2361,14 @@
     "geo_floor_17": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_geo_data_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_geo_rf_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "physics": {
@@ -2075,6 +2383,18 @@
     "phy_opt_97": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_phy_heat_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_phy_opt_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_phy_pres_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "ict": {
@@ -2101,6 +2421,18 @@
     "ict_sec_87": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_ict_drep_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_ict_net_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_ict_sec_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "history": {
@@ -2119,6 +2451,18 @@
     "hist_floor_21": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_hist_cw_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_hist_dict_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_hist_hk_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "chinese-literature": {
@@ -2169,6 +2513,14 @@
     "clit_floor_37": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_clit_craft_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_clit_poet_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "ths": {
@@ -2187,6 +2539,14 @@
     "ths_su_96": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_ths_fb_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_ths_metrics_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "health-management": {
@@ -2197,6 +2557,14 @@
     "hm_floor_10": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_hm_care_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_hm_health_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "design-tech": {
@@ -2211,6 +2579,14 @@
     "dt_st_49": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_dat_materials_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_dat_process_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "visual-arts": {
@@ -2221,6 +2597,14 @@
     "floor3_va_fa_05": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_va_elements_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_va_formal_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "music": {
@@ -2251,12 +2635,28 @@
     "floor2_mus_hf_05": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_mus_chinese_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_mus_harmony_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "pe": {
     "pe_inj_79": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_pe_injuries_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_pe_physio_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "technology-living": {
@@ -2283,6 +2683,14 @@
     "tl_co_107": {
       "date": "2026-10-08",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_tl_lifecycle_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_tl_nutrition_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "math": {
@@ -2377,6 +2785,26 @@
     "math_log_11": {
       "date": "2026-10-09",
       "reason": "PURE_RECALL"
+    },
+    "math_fl_ns04": {
+      "date": "2026-11-27",
+      "reason": "DUPLICATE_STEM"
+    },
+    "mb_n1_5_2": {
+      "date": "2026-11-27",
+      "reason": "DUPLICATE_STEM"
+    },
+    "dlup_20261110_math_ineq_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_math_log_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_math_prob_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   },
   "m2": {
@@ -2507,6 +2935,42 @@
     "m2_lc_45": {
       "date": "2026-10-09",
       "reason": "PURE_RECALL"
+    },
+    "dlup_20261110_m2_bin_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_m2_ind_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_m2_vec_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    }
+  },
+  "chinese-history": {
+    "dlup_20261110_chist_inst_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_chist_prc_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    }
+  },
+  "english-literature": {
+    "dlup_20261110_elit_device_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_elit_irony_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
+    },
+    "dlup_20261110_elit_poet_01": {
+      "date": "2027-01-01",
+      "reason": "CLOUD_ONLY"
     }
   }
 }

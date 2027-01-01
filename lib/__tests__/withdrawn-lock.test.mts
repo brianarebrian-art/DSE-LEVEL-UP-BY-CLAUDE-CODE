@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
-const withdrawn = JSON.parse(read('data/questions/withdrawn.json')) as Record<string, Record<string, unknown>>
+const withdrawn = JSON.parse(read('data/questions/withdrawn.json')) as Record<string, Record<string, { reason?: string }>>
 
 const pick = <T,>(m: T): T => ((m as { default?: T }).default ?? m)
 const I = pick(await import('../../data/questions/index.ts'))
@@ -38,7 +38,10 @@ test('withdrawn questions are not in the served bank, the MC pool or the client 
     const loaded = new Set((await L.loadSubjectQuestions(subject)).map((q) => q.id))
     const raw = new Set(I.getSubjectQuestionsRaw(subject).map((q) => q.id))
     for (const { id } of entries.filter((e) => e.subject === subject)) {
-      assert.ok(raw.has(id), `${subject}/${id}: withdrawn means kept in the repo, not deleted`)
+      const cloudOnlyOutsideBank = withdrawn[subject][id]?.reason === 'CLOUD_ONLY' && !raw.has(id)
+      if (!cloudOnlyOutsideBank) {
+        assert.ok(raw.has(id), `${subject}/${id}: withdrawn means kept in the repo, not deleted`)
+      }
       assert.ok(!served.has(id), `${subject}/${id} is served`)
       assert.ok(!mc.has(id), `${subject}/${id} is in the MC pool`)
       assert.ok(!loaded.has(id), `${subject}/${id} is returned by loadSubjectQuestions`)
@@ -75,9 +78,10 @@ test('no student-facing code reads the unfiltered bank', () => {
 test('practice, "just one question", recommendations and printable papers all use the filtered loader', () => {
   // size=1 and the review/recommendation links all land on /practice, whose pool comes
   // from PracticeGate; printable papers come from Paper Warrior.
-  const filtered = /\bload(Subject(MC)?Questions|QuestionsByTopic|WrittenQuestions)\b/
-  assert.match(read('app/practice/PracticeGate.tsx'), filtered)
-  assert.match(read('app/paper-warrior/PaperWarriorClient.tsx'), filtered)
+  assert.match(read('app/practice/PracticeGate.tsx'), /\/api\/practice\/catalog/)
+  assert.match(read('app/paper-warrior/PaperWarriorClient.tsx'), /\/api\/paper\/build/)
+  assert.match(read('app/api/practice/catalog/route.ts'), /loadSampledBank/)
+  assert.match(read('lib/practice/bankCache.ts'), /loadSubjectQuestions\(subjectId\)/)
   // …and each of those helpers is built on the filtered loadSubjectQuestions.
   const load = read('data/questions/load.ts')
   assert.match(load, /loadSubjectMCQuestions[\s\S]*?return \(await loadSubjectQuestions\(subjectId\)\)/)

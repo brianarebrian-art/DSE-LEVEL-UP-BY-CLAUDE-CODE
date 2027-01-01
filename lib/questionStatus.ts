@@ -19,7 +19,7 @@ export function questionStatuses(
 }
 
 export const QUESTION_STATUS_LABEL: Record<QuestionStatus, { zh: string; en: string }> = {
-  correct: { zh: '答啱', en: 'correct' },
+  correct: { zh: '揀中', en: 'correct' },
   blindSpot: { zh: '未揀中', en: 'Not chosen' },
   current: { zh: '而家做緊', en: 'current' },
   todo: { zh: '未做', en: 'not yet' },

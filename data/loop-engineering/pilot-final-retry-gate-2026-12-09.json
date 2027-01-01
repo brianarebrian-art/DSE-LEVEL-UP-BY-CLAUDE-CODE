@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-final-retry-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:01:44.956Z",
+  "inputCount": 4,
+  "acceptedCount": 3,
+  "rejectedCount": 1,
+  "accepted": [
+    {
+      "id": "selfrev-v2-phy_fma_1",
+      "type": "mc",
+      "topicId": "mechanics",
+      "topic": "力學",
+      "difficulty": "intermediate",
+      "question": "一架質量為 4 kg 的小車在水平路面向東加速，摩擦力為 3 N、方向向西。若小車的加速度為 2 m/s² 向東，拉力是多少？",
+      "options": [
+        "5 N",
+        "8 N",
+        "11 N",
+        "14 N"
+      ],
+      "correctIndex": 2,
+      "explanation": "合力向東為 ma = 4 × 2 = 8 N。拉力須抵消 3 N 摩擦力，故拉力為 8 + 3 = 11 N。",
+      "sourceId": "phy_fma_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "題目指定加速度向東，故合力為 8 N 向東。",
+        "拉力向東且摩擦力向西，拉力需為 8 + 3 = 11 N。",
+        "四個選項互異，只有一個符合計算結果。",
+        "topic 使用已註冊 ID mechanics。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-zh_fc_1",
+      "type": "mc",
+      "topicId": "fanwen_content",
+      "topic": "指定範文・內容",
+      "difficulty": "intermediate",
+      "question": "閱讀《論仁、論孝、論君子》相關思想後，某學生在小組討論中聽到組員誤解自己的提案，正想立即打斷對方。以下哪種做法最能體現仁的修養？",
+      "options": [
+        "先按捺反駁的衝動，待組員說完，再依討論次序平和說明理由。",
+        "先忍住不滿，待組員說完，再用嘲諷語氣指出對方的錯處。",
+        "不理會討論次序，立即反駁，只求其他組員接受自己的提案。",
+        "放棄表達不同看法，以免發生爭論，讓組員自行決定方案。"
+      ],
+      "correctIndex": 0,
+      "explanation": "此做法既克制即時反駁的衝動，也依合宜的討論方式表達意見，兼顧自我修養與待人之道。",
+      "sourceId": "zh_fc_1",
+      "modelScore": 99,
+      "modelEvidence": [
+        "題目考查仁的修養及其在日常待人處事中的實踐。",
+        "正確選項同時呈現克制衝動與依合宜方式表達。",
+        "四個選項互不相同，干擾項分別偏離尊重、合宜表達或主動溝通。",
+        "新題未明顯複製輸入題幹或選項措辭。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-er_th_1",
+      "type": "mc",
+      "topicId": "ethical_theories",
+      "topic": "規範倫理學",
+      "difficulty": "intermediate",
+      "question": "社區中心要在兩個活動方案中選一個。假設所有影響都已列出、各人的幸福變化可用同一尺度比較，且兩方案的起點相同：甲方案令6人各增加3點幸福，另令2人各減少1點；乙方案令4人各增加5點，另令3人各減少2點。若按效益主義選擇，應採用哪個判斷？",
+      "options": [
+        "選甲方案，因扣除損失後淨增16點，較乙方案的14點高。",
+        "選乙方案，因未扣損失的增益總和20點，較甲方案的18點高。",
+        "選甲方案，因受益人數6人，較乙方案的4人多。",
+        "選乙方案，因單人最大增益5點，較甲方案的3點高。"
+      ],
+      "correctIndex": 0,
+      "explanation": "甲的淨變化為6×3−2×1＝16；乙為4×5−3×2＝14。效益主義按整體幸福後果比較，故選甲。",
+      "sourceId": "er_th_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "題目明確假設兩方案起點相同，且所有影響均已列出。",
+        "甲淨增16點，乙淨增14點，故最高整體幸福變化唯一為甲。",
+        "四個選項互異，錯項分別採用未扣損失、受益人數及最大個人增益作判準。",
+        "新題使用社區活動與新數據，未明顯複製輸入措辭。"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "reasons": [
+        "topic 無法對應已註冊課題：Grammar: subject–verb agreement"
+      ]
+    }
+  ]
+}

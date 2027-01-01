@@ -5,6 +5,7 @@ import { FLAGGED, type QualityFlag } from '@/data/qualityFlags'
 import { isMachineRestored } from '@/data/questions/machine-restored-ids'
 import { useLocale } from '@/lib/i18n'
 import ReportQuestionButton from './ReportQuestionButton'
+import { backfilledProvenance, provenanceLines, type QuestionProvenanceMeta } from '@/lib/questionProvenance'
 
 // 題目來源披露 —— 答完之後喺解析區底部出現。
 //
@@ -42,7 +43,7 @@ import ReportQuestionButton from './ReportQuestionButton'
 const ZH_FLAGS: QualityFlag[] = ['posref']
 const EN_FLAGS: QualityFlag[] = ['posref-en']
 
-export default function QuestionProvenance({ questionId }: { questionId: string }) {
+export default function QuestionProvenance({ questionId, subjectId, year, meta }: { questionId: string; subjectId?: string; year?: number; meta?: QuestionProvenanceMeta }) {
   const { locale } = useLocale()
   const en = locale === 'en'
   const pending = (FLAGGED[questionId] ?? []).filter((f) => (en ? EN_FLAGS : ZH_FLAGS).includes(f))
@@ -50,8 +51,11 @@ export default function QuestionProvenance({ questionId }: { questionId: string 
 
   return (
     <div className="mt-3 border-t border-gold/15 pt-3">
-      {/* 題目編號只隨報錯送出，不在解釋下面印出原始 id。 */}
-      <p className="text-[11px] text-ink-muted leading-relaxed">
+      {/* 題目編號只隨報錯送出，不在解釋下面印出原始 id。考綱範圍標籤仍然顯示。 */}
+      {provenanceLines(meta ?? backfilledProvenance(subjectId, year, pending.length ? 'pending-fix' : machineRestored ? 'machine-recomputed' : 'machine-checked'), en).map((line) => (
+        <p key={line} className="mb-0.5 text-xs leading-relaxed text-ink-muted">{line}</p>
+      ))}
+      <p className="text-xs text-ink-muted leading-relaxed">
         {/* 色點係裝飾（aria-hidden）—— 狀態由後面嘅文字表達，唔靠顏色（WCAG 1.4.1）。 */}
         <span
           aria-hidden
@@ -72,12 +76,12 @@ export default function QuestionProvenance({ questionId }: { questionId: string 
         ) : (
           <>
             <span className="text-ink-soft font-medium">
-              {en ? 'Automated checks only' : '經自動檢查'}
+              {en ? 'AI-assisted draft, automated checks only' : 'AI 協作初稿，經自動檢查'}
             </span>
             {' — '}
             {en
-              ? 'terminology and register, structure and difficulty mix, format and completeness.'
-              : '術語與書面語、結構與難度比例、格式與材料齊備。'}
+              ? 'terminology and register, structure and difficulty mix, format and completeness. No registered-teacher review.'
+              : '術語與書面語、結構與難度比例、格式與材料齊備。未經註冊教師審定。'}
           </>
         )}
         {' '}
@@ -90,7 +94,7 @@ export default function QuestionProvenance({ questionId }: { questionId: string 
         <ReportQuestionButton questionId={questionId} />
       </p>
       {machineRestored && (
-        <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
+        <p className="mt-1 text-xs leading-relaxed text-ink-muted">
           {en
             ? 'Not checked item by item. A program recomputed this item. It is left out of the default practice pool.'
             : '未人手覆核。程式重新計過呢條，預設練習唔會出呢條。'}

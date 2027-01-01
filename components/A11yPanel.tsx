@@ -7,8 +7,10 @@ import Image from 'next/image'
 import { AlignJustify, Clock, Cloud, Contrast, Lightbulb, Minus, MoveHorizontal, Plus, Ruler, Type, Volume2, Wind, X } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import OfflineBadge from '@/components/OfflineBadge'
+import { OPEN_A11Y_EVENT } from '@/components/A11yButton'
 // 第 1 週 · 引擎一：答對輕柔提示音開關（預設關閉）
 import { ANSWER_SOUND_KEY, isAnswerSoundOn, playCorrectChime } from '@/lib/answerChime'
+import { markSyncExtraChanged } from '@/lib/syncMark'
 import { QUIET_KEY } from '@/lib/quietMode'
 import {
   applyContrastMore,
@@ -29,33 +31,10 @@ const LETTER_SPACING_PREVIEW: Record<LetterSpacing, string> = {
   'extra-wide': '0.1em',
 }
 
-/** 開啟本面板的 window event。頁尾連結及頁頂按鈕都用它。 */
-export const OPEN_A11Y_EVENT = 'dse-open-a11y'
-
-// 手機頁頂的無障礙入口（2026-09-30 Yuna 決定 1，docs/ux-loop-progress.md）。
-//
-// 左下角浮動掣在手機上會蓋住每頁首屏底部的內容。頁頂一放這個按鈕，
-// globals.css 就在手機闊度收起浮動掣（`body:has([data-a11y-trigger]) .a11y-fab`）。
-// 用「有沒有這個按鈕」判斷，而不是列出路由：沒有頁頂入口的頁面（例如呼吸空間）
-// 浮動掣照舊顯示，任何頁面都不會失去無障礙入口。
-// 按鈕本身 `md:hidden`，與上面的 CSS 同一個斷點（768px），桌面維持浮動掣。
-export function A11yButton({ className = '' }: { className?: string }) {
-  const { locale } = useLocale()
-  const en = locale === 'en'
-  return (
-    <button
-      type="button"
-      data-a11y-trigger
-      onClick={() => window.dispatchEvent(new Event(OPEN_A11Y_EVENT))}
-      aria-haspopup="dialog"
-      aria-label={en ? 'Open accessibility menu' : '開啟無障礙功能選單'}
-      title={en ? 'Accessibility · text size, easy-read font, reading ruler' : '無障礙 · 字級、易讀字體、閱讀尺'}
-      className={`md:hidden inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-lg hover:bg-line transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${className}`}
-    >
- <Image src="/icons/accessibility.svg" alt="" aria-hidden width={24} height={24} className="object-contain" unoptimized />
- </button>
-  )
-}
+// D14（2026-12-16）：A11yButton 同 OPEN_A11Y_EVENT 拆去輕模組
+// components/A11yButton.tsx，Navbar 唔再拖成個面板入初始 JS。
+// 呢度 re-export 保持練習頁舊 import 唔使改。
+export { A11yButton, OPEN_A11Y_EVENT } from '@/components/A11yButton'
 
 // 全站無障礙控制面板（Leo/前端 + Emma/UDL — SEN 支援）。
 // 補回一直缺失嘅「可見開關」：GlobalA11y 只喺開機時套用已存嘅字級／易讀字體，
@@ -246,6 +225,8 @@ export default function A11yPanel() {
       document.documentElement.classList.toggle('no-motion', next)
       try {
         localStorage.setItem(NO_MOTION_KEY, next ? '1' : '0')
+      markSyncExtraChanged(NO_MOTION_KEY)
+        markSyncExtraChanged(NO_MOTION_KEY)
       } catch {
         /* ignore */
       }
@@ -261,6 +242,7 @@ export default function A11yPanel() {
       const next = !prev
       try {
         localStorage.setItem(ANSWER_SOUND_KEY, next ? '1' : '0')
+        markSyncExtraChanged(ANSWER_SOUND_KEY)
       } catch {
         /* ignore */
       }
@@ -287,6 +269,7 @@ export default function A11yPanel() {
     document.documentElement.classList.toggle('focus-light', next)
     try {
       localStorage.setItem(FOCUS_LIGHT_KEY, next ? '1' : '0')
+      markSyncExtraChanged(FOCUS_LIGHT_KEY)
     } catch {
       /* ignore */
     }
@@ -300,6 +283,7 @@ export default function A11yPanel() {
     const next = !contrastMore
     setContrastMore(next)
     applyContrastMore(next)
+    markSyncExtraChanged(CONTRAST_MORE_KEY)
     window.dispatchEvent(new Event('dse-a11y'))
   }, [contrastMore])
 
@@ -323,8 +307,9 @@ export default function A11yPanel() {
       // 遊戲化層要整層關掉。⚠️ 刻意【唔】納入上面 comfortOn 嘅推導：
       // 納入嘅話，今日已經開住舒適模式嘅學生會因為呢個 key 仲係 0 而見到總掣變「關」。
       localStorage.setItem(QUIET_KEY, next ? '1' : '0')
+      markSyncExtraChanged(QUIET_KEY)
       // 開舒適模式 = 靜音；關舒適模式【唔會】自動開聲（聲音一律要主動開啟）
-      if (next) localStorage.setItem(ANSWER_SOUND_KEY, '0')
+      if (next) { localStorage.setItem(ANSWER_SOUND_KEY, '0'); markSyncExtraChanged(ANSWER_SOUND_KEY) }
       const saved = JSON.parse(localStorage.getItem(RULER_KEY) ?? 'null')
       // 保留學生揀開嘅尺帶高度，只改 on/off
       localStorage.setItem(RULER_KEY, JSON.stringify({ on: next, hIdx: Number(saved?.hIdx) || 0 }))
@@ -347,26 +332,27 @@ export default function A11yPanel() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        aria-label={en ? 'Open accessibility menu' : '開啟無障礙功能選單'}
-        title={en ? 'Accessibility · text size, easy-read font, reading ruler' : '無障礙 · 字級、易讀字體、閱讀尺'}
-        className={`a11y-fab no-print fixed floating-bottom floating-left z-50 min-h-12 min-w-12 w-12 h-12 rounded-full bg-surface-raised border border-line-strong flex items-center justify-center hover:bg-surface-sunken transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold ${open ? 'pointer-events-none opacity-0' : ''}`}
+        aria-label={en ? 'Open reading settings' : '開啟閱讀設定'}
+        title={en ? 'Reading settings · text size, easy-read font, reading ruler' : '閱讀設定 · 字級、易讀字體、閱讀尺'}
+        className={`a11y-fab btn-secondary no-print fixed floating-bottom floating-left z-50 !min-h-[44px] shrink-0 whitespace-nowrap text-sm ${open ? 'pointer-events-none opacity-0' : ''}`}
       >
         {/* 通用無障礙圖標（/public/icons，向量重繪自用戶提供嘅參考圖 —— 原檔係實色底
             OG 圖，SVG 重繪先有真透明背景）。無障礙名稱由 button aria-label 提供。
             unoptimized：SVG 不經 next 優化器。 */}
-        <Image src="/icons/accessibility.svg" alt="" aria-hidden width={26} height={26} className="object-contain" unoptimized />
- </button>
+        <Image src="/icons/accessibility.svg" alt="" aria-hidden width={20} height={20} className="shrink-0 object-contain" unoptimized />
+        <span className="hidden whitespace-nowrap sm:inline">{en ? 'Reading settings' : '閱讀設定'}</span>
+      </button>
 
       {open && (
         <div
-          className="no-print fixed floating-bottom-3 floating-panel-max-h floating-left z-[60] w-72 max-w-[calc(100vw-var(--sidebar-w)-2rem)] bg-surface-sunken border border-line-strong rounded-2xl p-4 pb-6 shadow-xl"
+          className="no-print fixed floating-bottom-3 floating-panel-max-h floating-left z-[60] w-72 max-w-[calc(100vw-var(--sidebar-w)-2rem)] bg-surface-sunken border border-line-strong rounded-2xl p-4 pb-8 shadow-xl"
           role="dialog"
-          aria-label={en ? 'Accessibility options' : '無障礙設定'}
+          aria-label={en ? 'Reading settings' : '閱讀設定'}
         >
  <div className="flex items-center justify-between mb-3">
  <div className="flex items-center gap-2 text-ink font-bold text-sm">
  <Image src="/icons/accessibility.svg" alt="" aria-hidden width={20} height={20} className="object-contain" unoptimized />
-              {en ? 'Accessibility' : '無障礙設定'}
+              {en ? 'Reading settings' : '閱讀設定'}
             </div>
  <button
               ref={closeRef}
@@ -390,7 +376,7 @@ export default function A11yPanel() {
           >
  <span className="text-left">
  <span className="block text-sm font-bold">✨ {en ? 'Comfort mode (one tap)' : '一鍵舒適模式'}</span>
- <span className="block text-[11px] text-ink-muted">
+ <span className="block text-xs text-ink-muted">
                 {en ? 'Easy font + ruler + timer off + muted' : '易讀字體＋閱讀尺＋隱藏計時器＋靜音'}
               </span>
  </span>
@@ -487,7 +473,7 @@ export default function A11yPanel() {
 
           {/* B1 即時預覽：拖動滑桿時即刻見到疏密度，唔使閂 panel 去試 */}
           <div className="mb-4 rounded-xl border border-line-strong bg-surface-raised/60 p-3">
- <div className="text-[11px] text-ink-muted mb-1">{en ? 'Preview' : '即時預覽'}</div>
+ <div className="text-xs text-ink-muted mb-1">{en ? 'Preview' : '即時預覽'}</div>
  <p
               className="text-sm text-ink"
               style={{ lineHeight: lineH, letterSpacing: LETTER_SPACING_PREVIEW[letterSp] }}
@@ -510,7 +496,7 @@ export default function A11yPanel() {
           >
  <span className="text-left">
  <span className="block text-sm">{en ? 'Easy-read font' : '易讀字體'}</span>
- <span className="block text-[11px] text-ink-muted">{en ? 'Dyslexia-friendly' : '讀寫障礙友善'}</span>
+ <span className="block text-xs text-ink-muted">{en ? 'Dyslexia-friendly' : '讀寫障礙友善'}</span>
  </span>
  <span
               className={`text-xs font-bold px-2 py-1 rounded-full shrink-0 ${
@@ -535,7 +521,7 @@ export default function A11yPanel() {
  <Ruler size={14} className="shrink-0" aria-hidden />
  <span>
  <span className="block text-sm">{en ? 'Reading ruler' : '閱讀尺'}</span>
- <span className="block text-[11px] text-ink-muted">{en ? 'Keeps your place line by line' : '防跳行，逐行讀'}</span>
+ <span className="block text-xs text-ink-muted">{en ? 'Keeps your place line by line' : '防跳行，逐行讀'}</span>
  </span>
  </span>
  <span
@@ -561,7 +547,7 @@ export default function A11yPanel() {
  <Wind size={14} className="shrink-0" />
  <span>
  <span className="block text-sm">{en ? 'Reduce motion' : '減少動態效果'}</span>
- <span className="block text-[11px] text-ink-muted">
+ <span className="block text-xs text-ink-muted">
                   {en ? 'Stops animations without changing device settings' : '唔使改機身設定都停到動畫'}
                 </span>
  </span>
@@ -588,7 +574,7 @@ export default function A11yPanel() {
  <Clock size={14} className="shrink-0" />
  <span>
  <span className="block text-sm">{en ? 'Hide practice timer' : '隱藏練習計時器'}</span>
- <span className="block text-[11px] text-ink-muted">{en ? 'Less time pressure' : '減低時間壓力'}</span>
+ <span className="block text-xs text-ink-muted">{en ? 'Less time pressure' : '減低時間壓力'}</span>
  </span>
  </span>
  <span
@@ -614,7 +600,7 @@ export default function A11yPanel() {
  <Volume2 size={14} className="shrink-0" />
  <span>
  <span className="block text-sm">{en ? 'Gentle chime on correct' : '答對輕柔提示音'}</span>
- <span className="block text-[11px] text-ink-muted">
+ <span className="block text-xs text-ink-muted">
                   {en ? 'Off by default · never on wrong answers' : '預設關閉 · 答錯永遠無聲'}
                 </span>
  </span>
@@ -643,7 +629,7 @@ export default function A11yPanel() {
  <Cloud size={14} className="shrink-0" />
  <span>
  <span className="block text-sm">{en ? 'Sync these settings to my account' : '同步呢啲設定去我個帳戶'}</span>
- <span className="block text-[11px] text-ink-muted">
+ <span className="block text-xs text-ink-muted">
                     {en ? 'Signed in: no need to set them again on another device. Off deletes our copy.' : '登入後換部機唔使再調。閂咗會刪走伺服器上嗰份。'}
                   </span>
  </span>
@@ -672,7 +658,7 @@ export default function A11yPanel() {
  <Lightbulb size={14} className="shrink-0" />
  <span>
  <span className="block text-sm">{en ? 'Focus light' : 'Focus 專注燈'}</span>
- <span className="block text-[11px] text-ink-muted">
+ <span className="block text-xs text-ink-muted">
                   {en
                     ? 'Dims everything around the question and leaves the question card bright. This switch works on a phone. Shift + F is an extra shortcut only when a keyboard is connected.'
                     : '做題時周邊淡落，題目卡維持全亮。電話直接撳呢個掣。有鍵盤先可以用 Shift + F。'}
@@ -702,7 +688,7 @@ export default function A11yPanel() {
               <Contrast size={14} className="shrink-0" aria-hidden />
               <span>
                 <span className="block text-sm">{en ? 'Increase contrast' : '提高對比'}</span>
-                <span className="block text-[11px] text-ink-muted">
+                <span className="block text-xs text-ink-muted">
                   {en
                     ? 'Darker text and stronger accent · works with light or dark'
                     : '加深文字同主色 · 淺色／深色主題都適用'}

@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { Moon } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import { getWrongAnswerLog } from '@/lib/reverseLog'
+import SpotIcon from '@/src/components/ui/SpotIcon'
+import { trackAggregateEvent } from '@/lib/attribution'
 
 // 練習頁支援小隊（Yuna/Sarah/Emma/Leo）：
 // 1. 「易讀字體」—— BDA 風格指引推薦嘅系統無襯線堆疊（零下載）
@@ -50,7 +52,7 @@ export function EnoughTodayButton() {
       title={en ? 'Stop here for now — no guilt, pick it up next time.' : '先做到呢度 —— 收工冇罪疚，下次再嚟。'}
       className="inline-flex items-center gap-1 min-h-12 px-2 -my-2 rounded-lg text-ink-muted hover:text-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
     >
- <Moon size={13} aria-hidden /> <span className="text-[11px]">{en ? 'Stop here for now' : '先做到呢度'}</span>
+ <Moon size={13} aria-hidden /> <span className="text-xs">{en ? 'Stop here for now' : '先做到呢度'}</span>
  </button>
   )
 }
@@ -91,22 +93,25 @@ export default function PracticeSupport() {
           HOTFIX-0823 曾把這排由直排改為橫排以免遮住選項；現在整排不再浮動。 */}
       {/* F09 今日夠了 —— 零罪疚、零「你仲有 X 題未做」 */}
       {doneToday && (
-        <div className="fixed inset-0 z-[60] bg-scrim-soft backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-scrim-soft px-4 pb-4 pt-16 backdrop-blur-sm">
  <div role="dialog" aria-modal="true" aria-labelledby="enough-today-title" className="w-full max-w-sm bg-surface-raised border border-line shadow-xl rounded-2xl p-6 text-center">
- <div className="text-3xl mb-3" aria-hidden></div>
- <p id="enough-today-title" className="text-ink font-medium mb-2">{en ? 'Good work. See you next time.' : '你已經好叻，下次再戰。'}</p>
+            <div className="mb-3 flex justify-center text-accent" aria-hidden>
+              <SpotIcon name="calm-done" size={36} />
+            </div>
+            <p id="enough-today-title" className="text-ink font-medium mb-2">{en ? 'You took a step today. See you next time.' : '你今日已經行咗一步。下次我哋再一齊行。'}</p>
  <p className="text-sm text-ink-muted mb-5 leading-relaxed">
               {blindSpotsToday > 0
                 ? en
-                  ? `You noted ${blindSpotsToday} question${blindSpotsToday > 1 ? 's' : ''} to look at again.`
-                  : `今日記低咗 ${blindSpotsToday} 題，下次可以再睇。`
+                  ? `Today you understood ${blindSpotsToday} place${blindSpotsToday > 1 ? 's' : ''} where you got stuck. That understanding is value you created for yourself.`
+                  : `今日你睇清楚咗 ${blindSpotsToday} 個卡住嘅地方。呢份理解，係你為自己創造嘅價值。`
                 : en
-                  ? 'Rest is part of the plan. See you tomorrow.'
-                  : '休息一下係為咗行更遠嘅路。聽日見。'}
+                  ? 'Rest is part of learning. Take care of yourself. See you tomorrow.'
+                  : '休息係學習嘅一部分。照顧好自己，聽日見。'}
             </p>
  <div className="space-y-2">
  <Link
                 href="/dashboard"
+                onClick={() => trackAggregateEvent('practice_exit', { placement: 'enough_today' })}
                 className="block min-h-12 rounded-[10px] bg-accent-strong hover:bg-accent-hover text-on-accent text-sm px-4 py-3 transition-colors"
               >
                 {en ? 'Back to dashboard' : '返回我的進度'}
@@ -117,7 +122,7 @@ export default function PracticeSupport() {
                 onClick={() => setDoneToday(false)}
                 className="block w-full min-h-12 rounded-[10px] border border-line-strong text-ink-muted text-sm px-4 py-3 hover:text-ink-soft transition-colors"
               >
-                {en ? 'Actually, one more' : '諗返轉頭，再做多陣'}
+                {en ? 'I would like one more small step' : '我想再行一小步'}
               </button>
  </div>
  </div>

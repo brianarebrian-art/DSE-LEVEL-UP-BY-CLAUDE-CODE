@@ -36,10 +36,15 @@ const hand = inCohort('positional-handwritten')
 const isOut = (s: string, id: string) => withdrawn[s]?.[id]?.reason === 'POSITIONAL_RATIONALE_REFERENCE'
 
 // ── ① ② cohorts, recomputed from the baselines rather than read back from the log ──
-test('the machine cohort is exactly the ordinal-baseline questions outside the first 176', () => {
+test('the unrestored machine cohort is exactly the ordinal-baseline questions outside the first 176', () => {
   const fromBaseline = new Set(idsOf('scripts/qbank/posref-ordinal-baseline.json').filter((id) => !first.has(id)))
   assert.equal(first.size, 176)
-  assert.deepEqual([...machine].sort(), [...fromBaseline].sort())
+  // A restored rewrite leaves the grandfather list but stays in its cohort.
+  const stillOpen = [...machine].filter((id) => log[id]?.stage !== 'restored')
+  assert.deepEqual(stillOpen.sort(), [...fromBaseline].sort())
+  for (const id of machine) {
+    if (log[id]?.stage === 'restored') assert.equal(fromBaseline.has(id), false, `${id} was restored and must leave the grandfather list`)
+  }
   assert.equal(machine.size, 135)
 })
 
@@ -111,11 +116,12 @@ test('a human decision names a reviewer alias, a date and a reason, and only say
   }
 })
 
-test('/transparency shows the two figures separately', () => {
+test('/transparency does not present generated cohort figures as current inventory', () => {
   const page = read('app/transparency/TransparencyClient.tsx')
-  for (const k of ['k.A', 'k.B', 'k.C', 'k.total', "c['positional-first']", "c['positional-machine']", "c['positional-handwritten']"]) {
-    assert.ok(page.includes(`n(${k})`), k)
-  }
+  assert.doesNotMatch(page, /stats\.|n\(k\.|n\(c\[/)
+  assert.match(page, /useLiveBankCounts\(\)/)
+  assert.match(page, /Dated withdrawal records/)
+  assert.match(page, /not current inventory totals/)
 })
 
 // ── The classifier ─────────────────────────────────────────────────────────

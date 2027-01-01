@@ -18,11 +18,13 @@ export default function ExitBar() {
   const { locale } = useLocale()
   const en = locale === 'en'
   return (
-    <div className="flex items-center justify-between mb-2">
+    // flex-wrap：英文版「Leave the Breathing Space →」喺窄機同標誌一行擺唔落，
+    // 寧願離開連結換落第二行（仍然完整可撳），唔好擠窄／裁走。
+    <div className="flex flex-wrap items-center justify-between gap-x-3 mb-2">
       <Link
         href="/"
         aria-label={en ? 'DSE Level Up — back to home' : 'DSE Level Up — 返回主頁'}
-        className="inline-flex items-center gap-2 min-h-11 px-2 -ml-2 rounded-lg text-ink transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="btn-text -ml-2 !no-underline"
       >
         <BookOpen size={20} className="text-accent" aria-hidden />
         <span className="font-medium tracking-tight">
@@ -32,7 +34,7 @@ export default function ExitBar() {
 
       <Link
         href="/dashboard"
-        className="text-sm text-accent hover:text-accent-hover hover:underline underline-offset-4 transition-colors min-h-11 inline-flex items-center px-2"
+        className="btn-text text-sm"
       >
         {en ? 'Leave the Breathing Space →' : '離開呼吸空間 →'}
       </Link>

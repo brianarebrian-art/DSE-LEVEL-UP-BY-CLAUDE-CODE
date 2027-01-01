@@ -57,9 +57,10 @@ export function sessionAnswered(s: ActiveSession | null): {
   if (!s) return { total: 0, correct: 0, missed: 0, splitKnown: false }
   const closed = s.answers.filter((a): a is SavedAnswer => !!a && typeof a.isCorrect === 'boolean')
   const open = s.openAnswer && typeof s.openAnswer.isCorrect === 'boolean' ? s.openAnswer : null
-  const total = Math.max(0, s.current) + (open ? 1 : 0)
-  const known = closed.length + (open ? 1 : 0)
-  const correct = closed.filter((a) => a.isCorrect).length + (open?.isCorrect ? 1 : 0)
+  const openExtra = open && s.answers[s.current] == null ? open : null
+  const total = Math.max(closed.length + (openExtra ? 1 : 0), Math.max(0, s.current) + (openExtra ? 1 : 0))
+  const known = closed.length + (openExtra ? 1 : 0)
+  const correct = closed.filter((a) => a.isCorrect).length + (openExtra?.isCorrect ? 1 : 0)
   const splitKnown = total > 0 && known === total
   return { total, correct, missed: splitKnown ? total - correct : 0, splitKnown }
 }
@@ -144,8 +145,10 @@ export function isResumable(
   if (s.subjectId !== subjectId) return false
   if ((s.topicFilter ?? null) !== (topicFilter ?? null)) return false
   if (s.mode !== mode) return false
+  // current 0 with no recorded answer is a fresh pool. A revealed first question
+  // stores the answer at index 0, or in openAnswer before 「下一題」, and must resume.
   const openAnswered = !!s.openAnswer && typeof s.openAnswer.isCorrect === 'boolean'
-  if (s.current <= 0 && !openAnswered) return false // nothing done yet — a fresh pool is just as good
+  if (s.current <= 0 && !openAnswered && !s.answers.some((a) => a != null)) return false
   if (s.current >= s.questionIds.length) return false // already finished
   if (Date.now() - s.updatedAt > MAX_AGE_MS) return false
   return true
@@ -197,8 +200,15 @@ export function pickContinueTarget(
     return {
       kind: 'resume',
       subjectId: session.subjectId,
-      href: practiceHref(session.subjectId, session.topicFilter ?? null, session.mode),
-      done: session.current + (session.openAnswer && typeof session.openAnswer.isCorrect === 'boolean' ? 1 : 0),
+      href: `${practiceHref(session.subjectId, session.topicFilter ?? null, session.mode)}&resume=1`,
+      done: Math.max(
+        session.current,
+        session.answers.filter((a) => a != null).length,
+      ) + (
+        session.openAnswer && typeof session.openAnswer.isCorrect === 'boolean' && session.answers[session.current] == null
+          ? 1
+          : 0
+      ),
       total: session.questionIds.length,
     }
   }

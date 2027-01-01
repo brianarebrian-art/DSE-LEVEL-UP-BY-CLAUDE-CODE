@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T04:47:10Z",
+  "items": [
+    {
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "topic": "mechanics",
+      "topicZh": "力學",
+      "difficulty": "hard",
+      "year": 2019,
+      "question": "質量 $2\\,\\text{kg}$ 的物體受合力後加速度為 $3\\,\\text{m/s}^2$，求合力。",
+      "options": [
+        "$6\\,\\text{N}$",
+        "$5\\,\\text{N}$",
+        "$1.5\\,\\text{N}$",
+        "$12\\,\\text{N}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$F = ma = 2 \\times 3 = 6\\,\\text{N}$。",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "前兩輪計算正確但獨立 validator 只給 92/100；difficulty_realism=12/15、randomization=7/10，因為本質仍是校準後兩段直線運動。",
+          "必須真正改變題型，不可只改數字、單位、情境或加長文字。至少五個互相依賴步驟，包含至少三個受力／狀態階段、質量或外力改變、方向／摩擦判斷，最後作位置／安全界線／可行性判斷。",
+          "所有必要條件、初始狀態、力方向、轉換時刻、讀數精度及取捨條件自足；答案唯一，四選項反映不同完整推理錯誤，不能靠一個數值一眼排除。",
+          "維持 mechanics 課程範圍、原創、DSE 公平性；不得引用真實 DSE 題目或保留原題表面結構。"
+        ]
+      }
+    }
+  ]
+}

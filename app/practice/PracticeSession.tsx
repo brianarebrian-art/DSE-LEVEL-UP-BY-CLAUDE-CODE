@@ -22,30 +22,38 @@ import { playCorrectChime } from '@/lib/answerChime'
 // #83: 計數機貼士卡 — 解析底部折疊區（未經真機驗證嘅卡 production 唔 render）
 import CalcTipCard from '@/components/CalcTipCard'
 import QuestionProvenance from '@/components/QuestionProvenance'
+import QuestionMedia from '@/components/QuestionMedia'
 import BookmarkButton from '@/components/BookmarkButton'
 import StagedExplanation from '@/components/StagedExplanation'
 import OptionNotes from '@/components/OptionNotes'
 import { displayOptions, type DisplayOption } from '@/lib/optionNotes'
 import { FOCUS_LIGHT_KEY } from '@/components/GlobalA11y'
-import type { Question, Difficulty } from '@/data/questions'
+import type { Difficulty, Question } from '@/data/questions'
+import type { PublicMc, McCheckResult } from '@/lib/practice/publicQuestion'
+import { notesInSeenOrder } from '@/lib/practice/publicQuestion'
+import { fetchMcCheck } from '@/lib/practice/checkClient'
 import { getSubject } from '@/data/subjects'
 import { predictGrade } from '@/lib/grading'
 import { getPracticeCutoffs } from '@/data/cutoffs'
 import { recordAttempt } from '@/lib/progress'
 import { cameFromResult, sendPracticeCount } from '@/lib/practiceCount'
+import { markGuestFreeSessionUsed, hasUsedGuestFreeSession } from '@/lib/guestPracticeQuota'
+import { useAuthSession } from '@/lib/auth/session'
+import { answeredBucket, trackAggregateEvent } from '@/lib/attribution'
 import { getSeen, recordSeen } from '@/lib/seen'
 import { weakestTopics, recordTopicOutcomes, getTopicStats } from '@/lib/topicStats'
 // 第 2 週 · 引擎三：知識概念網（中文指定文言範文）
 import { recordConceptHits, textsInQuestion } from '@/lib/conceptNet'
 import { useLocale } from '@/lib/i18n'
-import { CheckCircle, Lightbulb, ChevronRight, ChevronLeft, Clock, Brain, Zap, ChevronDown, Sprout, MapPin, Loader2, LifeBuoy } from 'lucide-react'
+import { practiceText } from '@/lib/localePreference'
+import { CheckCircle, Lightbulb, ChevronRight, ChevronLeft, Clock, Brain, Zap, ChevronDown, Sprout, MapPin, Loader2 } from 'lucide-react'
 import CauseMark from '@/components/marks/CauseMark'
 // B2: 一鍵休息 —— 全屏呼吸遮罩，關閉時回報暫停時長畀呢度順延所有計時
 import RestMode from '@/components/RestMode'
 import PracticeMoreMenu from '@/components/PracticeMoreMenu'
 import { A11yButton } from '@/components/A11yPanel'
-import QuestionStatusStrip from '@/components/QuestionStatusStrip'
 import PracticeContextRail from '@/components/PracticeContextRail'
+import PracticeSyncInvite from '@/components/PracticeSyncInvite'
 import { questionStatuses } from '@/lib/questionStatus'
 import { feedbackScrollDelta } from '@/lib/practiceScroll'
 import { listPracticeFocusables, practiceTabDestination, slotFor, tabStopElement } from '@/lib/practiceFocusOrder'
@@ -73,6 +81,10 @@ import {
   getQuestionTimer, setQuestionTimer, remainingSeconds, isTimeUp,
   TIMER_OPTIONS, type TimerOption,
 } from '@/lib/questionTimer'
+import {
+  getSessionTimer, setSessionTimer, sessionRemainingSeconds, isSessionTimeUp,
+  SESSION_TIMER_OPTIONS, type SessionTimerOption,
+} from '@/lib/sessionTimer'
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr]
@@ -94,27 +106,61 @@ type PreparedOption = DisplayOption
 // language-independent value (never an index, and unaffected by the toggle).
 type PreparedQuestion = Question & { shuffledOptions: PreparedOption[]; correctZh: string }
 
-function prepareQuestion(q: Question): PreparedQuestion {
-  return { ...q, shuffledOptions: displayOptions(q), correctZh: q.options[q.correctIndex] }
+function prepareQuestion(q: PublicMc): PreparedQuestion {
+  // Allowlist. Catalog fields are copied one by one so a leaked key cannot ride along.
+  const stored: Question = {
+    id: q.id,
+    type: 'mc',
+    subject: q.subject,
+    topic: q.topic,
+    topicZh: q.topicZh,
+    topicEn: q.topicEn,
+    framework: q.framework,
+    frameworkZh: q.frameworkZh,
+    frameworkEn: q.frameworkEn,
+    frameworkEmoji: q.frameworkEmoji,
+    difficulty: q.difficulty,
+    year: q.year,
+    content: q.content,
+    contentEn: q.contentEn,
+    image: q.image,
+    options: q.options,
+    optionsEn: q.optionsEn,
+    correctIndex: -1,
+    explanation: '',
+    marks: q.marks,
+  }
+  // DOCX Layer 1 + Layer 5: preserve server-side deterministic per-student seeded option order
+  // when `optionIds` is supplied by /api/practice/catalog so refreshing does not jump options.
+  const shuffledOptions: DisplayOption[] =
+    Array.isArray(q.optionIds) && q.optionIds.length === q.options.length
+      ? q.options.map((zh, i) => ({
+          zh,
+          en: q.optionsEn?.[i] ?? null,
+          optionId: q.optionIds![i],
+        }))
+      : displayOptions(stored)
+  return { ...stored, shuffledOptions, correctZh: '' }
 }
 
 // 3:5:2 draw lives in lib/sessionSample.ts (same ratios, plus a family skip so
 // one template with the numbers swapped does not fill the session).
 
 function buildPool(
-  bank: Question[],
+  bank: PublicMc[],
   subjectId: string,
   topicFilter: string | null,
   sessionSize: number,
   mode: PracticeMode,
   cause: ReverseCause | null,
+  warmUp = false,
 ): PreparedQuestion[] {
   const scoped = topicFilter ? bank.filter((q) => q.topic === topicFilter) : bank
   // Serve the full 30/50/20 mix (補底/普通/拔尖) — pickByDifficulty stratifies below.
   // (Superseded the old 拔尖 hard-only serving so every tier surfaces per the mandate.)
   const base = scoped
 
-  let ordered: Question[]
+  let ordered: PublicMc[]
   if (mode === 'weakness') {
     // Repair worksheet: surface the user's weakest topics (lowest win-rate) first,
     // padded by the rest so a 20-Q run can still fill. Stratification below is
@@ -156,7 +202,15 @@ function buildPool(
   )
 
   // Stratify to the DSE 30/50/20 mix, then shuffle so difficulties aren't clustered.
-  return shuffle(pickByDifficulty(weighted, sessionSize, subjectId)).map(prepareQuestion)
+  const picked = shuffle(pickByDifficulty(weighted, sessionSize, subjectId))
+  if (warmUp && picked.length > 2) {
+    // 首節熱身：頭三題由易到難排，之後照隨機。題目集合不變，3:5:2 比例不變。
+    const rank = { easy: 0, medium: 1, hard: 2 } as const
+    const head = [...picked].sort((a, b) => rank[a.difficulty] - rank[b.difficulty]).slice(0, 3)
+    const rest = picked.filter((q) => !head.includes(q))
+    return [...head, ...rest].map(prepareQuestion)
+  }
+  return picked.map(prepareQuestion)
 }
 
 type AnswerState = { selectedZh: string; isCorrect: boolean } | null
@@ -187,6 +241,18 @@ function buildTopicResults(qs: PreparedQuestion[], ans: AnswerState[]) {
   return Object.values(map)
 }
 
+// 本機結果頁專用：分開答對／答錯／跳過。唔入 recordAttempt（上雲 schema）。
+function buildTopicBreakdown(qs: PreparedQuestion[], ans: AnswerState[]) {
+  const map: Record<string, { topic: string; correct: number; wrong: number; skipped: number }> = {}
+  qs.forEach((q, i) => {
+    if (!map[q.topicZh]) map[q.topicZh] = { topic: q.topicZh, correct: 0, wrong: 0, skipped: 0 }
+    if (!ans[i]) map[q.topicZh].skipped++
+    else if (ans[i]?.isCorrect) map[q.topicZh].correct++
+    else map[q.topicZh].wrong++
+  })
+  return Object.values(map)
+}
+
 // Per-topic outcomes keyed by topic ID (+ display label) for the weakness tally.
 function buildTopicOutcomes(qs: PreparedQuestion[], ans: AnswerState[]) {
   // labelEn 一併存低 —— 儀表板嘅英文介面先至有課題名睇（非華語考生）
@@ -195,6 +261,7 @@ function buildTopicOutcomes(qs: PreparedQuestion[], ans: AnswerState[]) {
     { topic: string; label: string; labelEn?: string; correct: number; total: number }
   > = {}
   qs.forEach((q, i) => {
+    if (!ans[i]) return // 跳過唔入弱點統計，唔當答錯
     const e =
       map[q.topic] ?? { topic: q.topic, label: q.topicZh, labelEn: q.topicEn, correct: 0, total: 0 }
     e.total++
@@ -217,13 +284,14 @@ function buildConceptRows(qs: PreparedQuestion[], ans: AnswerState[]) {
 const optionLetters = ['A', 'B', 'C', 'D']
 
 interface SessionProps {
-  bank: Question[]
+  bank: PublicMc[]
   subjectId: string
   topicFilter: string | null
   sessionSize: number
   mode?: PracticeMode
   /** With mode='cause': which self-diagnosed cause to practise. */
   cause?: ReverseCause | null
+  initialSessionTimerSeconds?: number
 }
 
 // A single practice run. This component is loaded client-only (via next/dynamic
@@ -237,12 +305,23 @@ export default function PracticeSession({
   sessionSize,
   mode = 'normal',
   cause = null,
+  initialSessionTimerSeconds,
 }: SessionProps) {
   const router = useRouter()
   const { locale, t } = useLocale()
+  const { status: authStatus } = useAuthSession()
   const subjectMeta = getSubject(subjectId)
+  const countIfSignedIn = useCallback((c: Parameters<typeof sendPracticeCount>[0]) => {
+    if (authStatus === 'authenticated') sendPracticeCount(c)
+  }, [authStatus])
 
-  const [questions, setQuestions] = useState<PreparedQuestion[]>(() => buildPool(bank, subjectId, topicFilter, sessionSize, mode, cause))
+  const [questions, setQuestions] = useState<PreparedQuestion[]>(() =>
+    buildPool(
+      bank, subjectId, topicFilter, sessionSize, mode, cause,
+      // 訪客首節（未用過試用額度、裝置上未有課題紀錄）先易後難熱身。
+      !hasUsedGuestFreeSession() && getTopicStats().length === 0,
+    ),
+  )
   // 第 3 週 · 引擎五：連續答對／答錯狀態。純 session 內存 ——
   // 唔寫 localStorage：呢個係「今日呢一刻嘅節奏」，唔應該變成一個跟住學生走嘅標籤。
   const [streak, setStreak] = useState<StreakState>(EMPTY_STREAK)
@@ -255,6 +334,10 @@ export default function PracticeSession({
   const [wishOpen, setWishOpen] = useState(false)
   const [startTime, setStartTime] = useState(() => Date.now())
  const [current, setCurrent] = useState(0)
+  // 換題捲回頂：長解析撳下一題後唔好停喺頁底成版空白。
+  useEffect(() => {
+    if (current > 0) window.scrollTo({ top: 0 })
+  }, [current])
  const [answers, setAnswers] = useState<AnswerState[]>([])
   // v3.0 F1「多裝置續做」: an unfinished run for this exact subject/topic/mode — from this
   // device, or pulled from another one via the synced snapshot. Offered as a card the
@@ -270,7 +353,18 @@ export default function PracticeSession({
   // Anonymous counts (founders' reply 40a): set when a resume is accepted; one start per set.
   const resumedRef = useRef(false)
   const startCounted = useRef(false)
+  // 聚合量度（2026-12-21）：訪客同登入都計開始／完成，只送類別。
+  const aggregateStartCounted = useRef(false)
+  const aggregateCompleteCounted = useRef(false)
   const [answerState, setAnswerState] = useState<AnswerState>(null)
+  /** Server grade for the question on screen. Empty until Check succeeds. */
+  const [reveal, setReveal] = useState<McCheckResult | null>(null)
+  const [checking, setChecking] = useState(false)
+  const [checkNote, setCheckNote] = useState<string | null>(null)
+  /** Picked, not yet checked. Reveal waits for 「檢查」. */
+  const [pendingZh, setPendingZh] = useState<string | null>(null)
+  /** First question whose explanation opened the optional sync line. */
+  const [syncAt, setSyncAt] = useState<number | null>(null)
   // Wave 2「再試一次」：畫面跟最新一揀；計分／session answers 用首次作答。
   const [firstAnswer, setFirstAnswer] = useState<AnswerState>(null)
   // 必須喺 selectOption／next 之前 declare —— React Compiler 唔准 TDZ 用 setter。
@@ -380,9 +474,21 @@ export default function PracticeSession({
   const qLeft = remainingSeconds(perQTimer, qSpent)
   const qTimeUp = timerVisible && answerState === null && isTimeUp(perQTimer, qSpent)
 
+  // ── 可選單節倒數（模擬節奏，預設關閉）──────────────────────────────────
+  // 以 elapsed（休息會順延 startTime）倒數；到零只提示一次，唔強制結束。
+  const [sessionTimer, setSessionTimerState] = useState<SessionTimerOption>(0)
+  const [sessionTimeUpDismissed, setSessionTimeUpDismissed] = useState(false)
+  useEffect(() => { setSessionTimerState((initialSessionTimerSeconds as SessionTimerOption | undefined) ?? getSessionTimer()) }, [initialSessionTimerSeconds])
+  const sessionTimerVisible = sessionTimer !== 0 && !hideTimer && !quiet
+  const sessionLeft = sessionRemainingSeconds(sessionTimer, elapsed)
+  const sessionTimeUp = sessionTimerVisible && isSessionTimeUp(sessionTimer, elapsed)
+
   const currentQ = questions[current]
   const totalQ = questions.length
-  // 2026-09-09：「下一題」原本會喺反思鎖期間扣住（要答啱追問題 ＋ 等夠 30 秒）。
+  const correctText = reveal?.correctText ?? ''
+  const shownNotes = currentQ ? notesInSeenOrder(reveal?.optionNotes, currentQ.shuffledOptions) : []
+  const shownCorrectId = reveal?.correctOptionId ?? currentQ?.shuffledOptions.find((o) => o.zh === correctText)?.optionId ?? -1
+  // 2026-09-09：「下一題」原本會喺反思鎖期間扣住（要揀中追問題 ＋ 等夠 30 秒）。
   // 鎖已剷除，所以永遠唔扣 —— 學生揀完錯因即刻睇得到解析，撳得到下一題。
 
   // UX 循環 LOOP 4（2026-09-30）：答題後把回饋帶入視線（規則及實測見 lib/practiceScroll.ts）。
@@ -433,67 +539,97 @@ export default function PracticeSession({
   const [flashIdx, setFlashIdx] = useState<number | null>(null)
  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => () => { if (flashTimer.current) clearTimeout(flashTimer.current) }, [])
+  const questionShownAtRef = useRef<number>(0)
+  useEffect(() => {
+    questionShownAtRef.current = Date.now()
+  }, [currentQ?.id])
 
   const selectOption = useCallback(
     (zh: string, idx: number) => {
-      if (answerState !== null || !currentQ) return
-      const isCorrect = zh === currentQ.correctZh
-      setAnswerState({ selectedZh: zh, isCorrect })
-      setPickedCause(null)
-      setWishOpen(false)
-      setHackOpen(false)
-      setFlashIdx(idx)
-      if (flashTimer.current) clearTimeout(flashTimer.current)
-      flashTimer.current = setTimeout(() => setFlashIdx(null), 200)
+      if (answerState !== null || !currentQ || checking) return
+      setChecking(true)
+      setCheckNote(null)
+      const durationMs = Math.max(0, Date.now() - questionShownAtRef.current)
+      void fetchMcCheck(subjectId, currentQ.id, zh, durationMs)
+        .then((graded) => {
+          const isCorrect = graded.correct
+          setReveal(graded)
+          setAnswerState({ selectedZh: zh, isCorrect })
+          // 未撳「下一題」離開時，進行中的作答都要留低，進度頁先不會當成尚未開始。
+          // 答案放在 answers[current]，同 main 的續做格式一致。
+          saveActiveSession({
+            v: 1,
+            subjectId,
+            topicFilter: topicFilter ?? null,
+            mode,
+            questionIds: questions.map((q) => q.id),
+            answers: [...answers, { selectedZh: zh, isCorrect }].map((a) => (
+              a ? { selectedZh: a.selectedZh, isCorrect: a.isCorrect } : null
+            )),
+            current,
+            elapsed: Math.floor((Date.now() - startTime) / 1000),
+            updatedAt: Date.now(),
+          })
+          notifyProgressChanged()
+          setPickedCause(null)
+          setWishOpen(false)
+          setHackOpen(false)
+          setFlashIdx(idx)
+          if (flashTimer.current) clearTimeout(flashTimer.current)
+          flashTimer.current = setTimeout(() => setFlashIdx(null), 200)
 
-      // 「再試一次」之後再揀：畫面可以重答，但進度／錯題 log 只記首次。
-      const alreadyLogged = loggedIdsRef.current.has(currentQ.id)
-      if (alreadyLogged) return
-      loggedIdsRef.current.add(currentQ.id)
-      setFirstAnswer({ selectedZh: zh, isCorrect })
-
-      // 第 3 週 · 引擎五：更新連續狀態。刻意冇任何 UI 反映呢個數 ——
-      // 「你連續答啱 3 題」睇落係鼓勵，但佢同時令中斷嗰下變成一件事，
-      // 憲章第 7 條唔准出現咁樣嘅懲罰性回饋。所以連續數永遠唔顯示。
-      setStreak((prev) => advanceStreak(prev, isCorrect))
-      // 第 1 週 · 引擎一：答對輕柔「叮」聲。設定預設關閉，playCorrectChime 內部
-      // 自行檢查，關閉時直接 return。答錯【刻意不設任何音效】——
-      // 用聲音標示答錯等於把錯誤變成一個可聽見的判決，違反憲章第 7 條。
-      if (isCorrect) playCorrectChime()
-      // Wrong answers feed due reviews, topic nudges and recommendations (founders' reply 7a,
-      // 2026-10-04). Until 2026-10-02 this was written by the cause card; no cause is asked now.
-      // Only what the student picked is kept (charter §16.E constraint 5).
-      else
-        logReverseError({
-          subjectId,
-          questionId: currentQ.id,
-          topic: currentQ.topicZh,
-          topicEn: currentQ.topicEn,
-          topicId: currentQ.topic,
-          selected: zh,
-          correct: currentQ.correctZh,
-          ts: Date.now(),
-          difficulty: currentQ.difficulty,
+          // 量度 started：提交第一題答案先計，打開頁面唔計。
+          if (!startCounted.current && current === 0 && answers.length === 0) {
+            startCounted.current = true
+            countIfSignedIn({
+              subject: subjectId,
+              event: 'started',
+              fromResult: cameFromResult(window.location.search),
+              answered: 0,
+              mode: totalQ === 1 ? 'just_one' : 'full',
+            })
+          }
+          const alreadyLogged = loggedIdsRef.current.has(currentQ.id)
+          if (alreadyLogged) return
+          loggedIdsRef.current.add(currentQ.id)
+          trackAggregateEvent('practice_question_answered', {
+            subject: subjectId, format: 'mc', question_index: String(current + 1),
+          })
+          setFirstAnswer({ selectedZh: zh, isCorrect })
+          setStreak((prev) => advanceStreak(prev, isCorrect))
+          if (isCorrect) playCorrectChime()
+          else
+            logReverseError({
+              subjectId,
+              questionId: currentQ.id,
+              topic: currentQ.topicZh,
+              topicEn: currentQ.topicEn,
+              topicId: currentQ.topic,
+              selected: zh,
+              correct: graded.correctText,
+              ts: Date.now(),
+              difficulty: currentQ.difficulty,
+            })
+          recordSpectrumAnswer(currentQ.difficulty, isCorrect)
         })
-      // F-PRG: 記入今日光譜（真實作答先記，唔靠估算）
-      recordSpectrumAnswer(currentQ.difficulty, isCorrect)
-      // 未撳「下一題」離開時，進行中的作答都要留低，進度頁先不會當成尚未開始。
-      saveActiveSession({
-        v: 1,
-        subjectId,
-        topicFilter: topicFilter ?? null,
-        mode,
-        questionIds: questions.map((q) => q.id),
-        answers: answers.map((a) => (a ? { selectedZh: a.selectedZh, isCorrect: a.isCorrect } : null)),
-        openAnswer: { selectedZh: zh, isCorrect },
-        current,
-        elapsed: Math.floor((Date.now() - startTime) / 1000),
-        updatedAt: Date.now(),
-      })
-      notifyProgressChanged()
+        .catch(() => {
+          setCheckNote(
+            locale === 'en'
+              ? 'The answer could not be checked just now. Your choice is still selected — tap Check again.'
+              : '而家對唔到答案。你揀嘅選項仲在，可以再撳檢查。',
+          )
+        })
+        .finally(() => setChecking(false))
     },
-    [answerState, currentQ, subjectId, topicFilter, mode, questions, answers, current, startTime]
+    [answerState, currentQ, subjectId, checking, locale, current, answers, questions, topicFilter, mode, startTime, totalQ, countIfSignedIn],
   )
+
+  const confirmPending = useCallback(() => {
+    if (!currentQ || answerState !== null || !pendingZh || checking) return
+    const idx = currentQ.shuffledOptions.findIndex((o) => o.zh === pendingZh)
+    if (idx < 0) return
+    selectOption(pendingZh, idx)
+  }, [currentQ, answerState, pendingZh, selectOption, checking])
 
   const next = useCallback(() => {
     const scored = firstAnswer ?? answerState
@@ -501,8 +637,17 @@ export default function PracticeSession({
     setAnswers(newAnswers)
     setAnswerState(null)
     setFirstAnswer(null)
+    setPendingZh(null)
+    setReveal(null)
+    setCheckNote(null)
 
     if (current + 1 >= totalQ) {
+      if (!aggregateCompleteCounted.current) {
+        aggregateCompleteCounted.current = true
+        trackAggregateEvent('practice_complete', {
+          subject: subjectId, format: 'mc', answered_bucket: answeredBucket(totalQ),
+        })
+      }
       const score = newAnswers.filter((a) => a?.isCorrect).length
       const subjectName = subjectMeta ? tr(subjectMeta.name, subjectMeta.nameEn) : tr('練習', 'Practice')
       const topicResults = buildTopicResults(questions, newAnswers)
@@ -520,7 +665,8 @@ export default function PracticeSession({
           subjectId, subjectName, topicFilter: topicFilter ?? null,
           score, total: 1, grade: '—', topicResults, elapsed, timestamp: Date.now(),
         })
-        sendPracticeCount({ subject: subjectId, event: 'completed', fromResult: false, answered: 1 })
+        if (authStatus !== 'authenticated') markGuestFreeSessionUsed()
+        countIfSignedIn({ subject: subjectId, event: 'completed', fromResult: false, answered: 1, mode: 'just_one' })
         recordTopicOutcomes(subjectId, buildTopicOutcomes(questions, newAnswers))
         if (subjectId === 'chinese') recordConceptHits(buildConceptRows(questions, newAnswers))
         clearActiveSession()
@@ -534,9 +680,13 @@ export default function PracticeSession({
       const grade = levelEstimateBlock(subjectId)
         ? '—'
         : predictGrade(score, getPracticeCutoffs(totalQ, subjectId), subjectId).grade
+      const answeredCount = newAnswers.filter(Boolean).length
       const resultData = {
         score,
         total: totalQ,
+        wrong: answeredCount - score,
+        skipped: totalQ - answeredCount,
+        topicBreakdown: buildTopicBreakdown(questions, newAnswers),
         subjectId,
         subjectName,
         topicFilter: topicFilter ?? null,
@@ -576,8 +726,9 @@ export default function PracticeSession({
         timestamp: Date.now(),
         difficultyResults,
       })
-      // Anonymous count (founders' reply 40a): sent before the move to /result, with keepalive.
-      sendPracticeCount({ subject: subjectId, event: 'completed', fromResult: false, answered: totalQ })
+      // Signed-in count only (Fluid CPU): guests never hit /api/practice-count.
+      if (authStatus !== 'authenticated') markGuestFreeSessionUsed()
+      countIfSignedIn({ subject: subjectId, event: 'completed', fromResult: false, answered: totalQ, mode: 'full' })
       // Update the weakness tally (powers the dashboard radar / repair worksheet).
       recordTopicOutcomes(subjectId, buildTopicOutcomes(questions, newAnswers))
       if (subjectId === 'chinese') recordConceptHits(buildConceptRows(questions, newAnswers))
@@ -625,7 +776,7 @@ export default function PracticeSession({
       })
       notifyProgressChanged()
     }
-  }, [answers, answerState, firstAnswer, current, totalQ, questions, startTime, router, subjectId, subjectMeta, topicFilter, tr, mode, streak, nextWish, currentQ])
+  }, [answers, answerState, firstAnswer, current, totalQ, questions, startTime, router, subjectId, subjectMeta, topicFilter, tr, mode, streak, nextWish, currentQ, authStatus, countIfSignedIn])
 
   // 睇到解析先算取得價值。選單／結果頁的登入說明聽呢個事件，練習中唔彈窗。
   useEffect(() => {
@@ -637,6 +788,10 @@ export default function PracticeSession({
     }
     window.dispatchEvent(new Event('dse:practice-value'))
   }, [answerState])
+
+  useEffect(() => {
+    if (answerState && syncAt === null) setSyncAt(current)
+  }, [answerState, syncAt, current])
 
   // Proceed past a question. When a server-signed lock exists, do a final server check
   // (blocks a DevTools-zeroed countdown). FAIL-OPEN: any disabled/offline/error path
@@ -656,11 +811,31 @@ export default function PracticeSession({
   const retryCurrent = useCallback(() => {
     if (answerState === null) return
     setAnswerState(null)
+    setReveal(null)
+    setCheckNote(null)
+    setPendingZh(null)
     setFlashIdx(null)
     setPickedCause(null)
     setWishOpen(false)
     setHackOpen(false)
   }, [answerState])
+
+  const checkpointAttempt = useCallback(() => {
+    if (questions.length === 0) return
+    const scored = firstAnswer ?? answerState
+    const savedAnswers = scored ? [...answers, scored] : answers
+    saveActiveSession({
+      v: 1,
+      subjectId,
+      topicFilter: topicFilter ?? null,
+      mode,
+      questionIds: questions.map((q) => q.id),
+      answers: savedAnswers.map((a) => (a ? { selectedZh: a.selectedZh, isCorrect: a.isCorrect } : null)),
+      current,
+      elapsed: Math.floor((Date.now() - startTime) / 1000),
+      updatedAt: Date.now(),
+    })
+  }, [questions, firstAnswer, answerState, answers, subjectId, topicFilter, mode, current, startTime])
 
   // ── 鍵盤快捷鍵：1–4 ／ A–D 揀選項，Enter 落下一題 ────────────────────────
   //
@@ -695,9 +870,16 @@ export default function PracticeSession({
       }
 
       if (e.key === 'Enter') {
-        // 同「下一題」掣同一個條件；休息模式開住嗰陣亦唔可以喺 modal 背後推進。
-        if (!canProceed || restOpen) return
-        if (el && /^(BUTTON|A)$/.test(el.tagName)) return // 交返畀瀏覽器原生觸發
+        // 焦點喺掣上就交返瀏覽器，避免「下一題」被攔截後跳兩題。
+        if (el && /^(BUTTON|A)$/.test(el.tagName)) return
+        // 未檢查：Enter 確認已揀的選項。已揭曉：同「下一題」同一個 canProceed。
+        if (!canProceed || restOpen) {
+          if (pendingZh && !restOpen && !canProceed) {
+            e.preventDefault()
+            confirmPending()
+          }
+          return
+        }
         e.preventDefault()
         proceed()
         return
@@ -728,11 +910,11 @@ export default function PracticeSession({
       const opt = idx >= 0 ? currentQ.shuffledOptions[idx] : undefined
       if (!opt) return
       e.preventDefault()
-      selectOption(opt.zh, idx)
+      setPendingZh(opt.zh)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [answerState, currentQ, selectOption, proceed, toggleFocusLight, canProceed, restOpen])
+  }, [answerState, currentQ, confirmPending, proceed, toggleFocusLight, canProceed, restOpen, pendingZh])
 
   // Tab：選項 → 下一題 → 解析。下一題在版面上貼住欄底，DOM 在解析之後，所以由這裡改次序。
   // 無障礙浮動掣在頁面之後，不會插進 A–D 中間。
@@ -774,7 +956,7 @@ export default function PracticeSession({
     const byId = new Map(bank.map((q) => [q.id, q]))
     const restored = resumeOffer.questionIds
       .map((id) => byId.get(id))
-      .filter((q): q is Question => Boolean(q))
+      .filter((q): q is PublicMc => Boolean(q))
     if (restored.length !== resumeOffer.questionIds.length) {
       // The bank changed under us — start clean rather than resume a mismatched set.
       clearActiveSession()
@@ -782,27 +964,65 @@ export default function PracticeSession({
       return
     }
     resumedRef.current = true // a resumed set was counted when it first started
-    setQuestions(restored.map(prepareQuestion))
-    setAnswers(resumeOffer.answers as AnswerState[])
-    setCurrent(resumeOffer.current)
-    if (resumeOffer.openAnswer && typeof resumeOffer.openAnswer.isCorrect === 'boolean') {
-      setAnswerState(resumeOffer.openAnswer)
-      setFirstAnswer(resumeOffer.openAnswer)
-      const onScreen = restored[resumeOffer.current]
-      if (onScreen) loggedIdsRef.current.add(onScreen.id)
+    const prepared = restored.map(prepareQuestion)
+    setQuestions(prepared)
+    const savedAnswers = resumeOffer.answers as AnswerState[]
+    const at = resumeOffer.current
+    // A mid-question sign-in stores the revealed answer at `current`.
+    // Put it back on screen and keep earlier answers in the scored list.
+    const onThis = at >= 0 && at < savedAnswers.length ? savedAnswers[at] : null
+    const open = resumeOffer.openAnswer && typeof resumeOffer.openAnswer.isCorrect === 'boolean'
+      ? resumeOffer.openAnswer
+      : null
+    if (onThis) {
+      setAnswers(savedAnswers.slice(0, at))
+      setAnswerState(onThis)
+      setFirstAnswer(onThis)
+      const qid = prepared[at]?.id
+      if (qid) {
+        loggedIdsRef.current.add(qid)
+        void fetchMcCheck(subjectId, qid, onThis.selectedZh)
+          .then((graded) => setReveal(graded))
+          .catch(() => setCheckNote(locale === 'en'
+            ? 'The explanation could not be loaded again. Your saved result is still here.'
+            : '解析暫時載入唔到。已儲存嘅結果仲在。'))
+      }
+    } else if (open) {
+      setAnswers(savedAnswers)
+      setAnswerState(open)
+      setFirstAnswer(open)
+      const qid = prepared[at]?.id
+      if (qid) loggedIdsRef.current.add(qid)
+    } else {
+      setAnswers(savedAnswers)
+      setAnswerState(null)
+      setFirstAnswer(null)
     }
+    setPendingZh(null)
+    setCurrent(at)
     setStartTime(Date.now() - resumeOffer.elapsed * 1000)
     setResumeOffer(null)
-  }, [resumeOffer, bank])
+  }, [resumeOffer, bank, subjectId, locale])
 
-  // Anonymous count (founders' reply 40a): one "started" per new set, once the first
-  // question is on screen. Not while a resume card is waiting, and not for a resumed set.
+  // Returning from Google sign-in (?resume=1) stays on this same 10-question attempt.
+  const autoResume = useRef(false)
   useEffect(() => {
-    if (startCounted.current || resumedRef.current || resumeOffer || questions.length === 0) return
-    if (current !== 0 || answers.length !== 0) return
-    startCounted.current = true
-    sendPracticeCount({ subject: subjectId, event: 'started', fromResult: cameFromResult(window.location.search), answered: 0 })
-  }, [resumeOffer, questions.length, current, answers.length, subjectId])
+    if (autoResume.current || !resumeOffer) return
+    if (new URLSearchParams(window.location.search).get('resume') !== '1') return
+    autoResume.current = true
+    acceptResume()
+  }, [resumeOffer, acceptResume])
+
+
+  // 聚合開始：第一題上畫面先計，訪客同登入都計；續做嗰節唔重計，
+  // 重新開始（declineResume 後 resumeOffer 清走）先計新一節。
+  useEffect(() => {
+    if (aggregateStartCounted.current || resumedRef.current || resumeOffer) return
+    if (questions.length === 0 || current !== 0 || answers.length !== 0) return
+    if (authStatus === 'loading') return
+    aggregateStartCounted.current = true
+    trackAggregateEvent('practice_start', { subject: subjectId, format: 'mc' })
+  }, [authStatus, resumeOffer, questions.length, current, answers.length, subjectId])
 
   const declineResume = useCallback(() => {
     clearActiveSession()
@@ -817,7 +1037,7 @@ export default function PracticeSession({
   // 亦冇「連續做咗幾多日」之類嘅計數（憲章 §2 禁 streak／解鎖）。
   if (justOneDone) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-surface px-4 text-ink-soft">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-surface px-4 pt-16 text-ink-soft">
  <div className="w-full max-w-md rounded-[var(--radius-card)] border border-line bg-surface-raised p-7 text-center shadow-[var(--shadow-float)]">
  <Sprout size={36} aria-hidden className="mx-auto mb-3 text-success" />
  <h2 className="mb-2 text-lg font-semibold text-ink">
@@ -855,8 +1075,8 @@ export default function PracticeSession({
     const answeredCount = advanced + (resumeOffer.openAnswer ? 1 : 0)
     const totalCount = resumeOffer.questionIds.length
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-surface px-4 text-ink-soft">
- <div className="w-full max-w-md rounded-[var(--radius-card)] border border-line bg-surface-raised p-7 text-center shadow-[var(--shadow-float)]">
+      <div className="relative z-[80] flex min-h-screen flex-col items-center justify-center bg-surface px-4 pt-16 text-ink-soft">
+ <div className="relative z-[80] w-full max-w-md rounded-[var(--radius-card)] border border-line bg-surface-raised p-7 text-center shadow-[var(--shadow-float)]">
  <MapPin size={36} aria-hidden className="mx-auto mb-3 text-accent" />
  <h2 className="mb-2 text-lg font-semibold text-ink">
             {tr('你有份未做完嘅練習', 'You have an unfinished run')}
@@ -872,14 +1092,16 @@ export default function PracticeSession({
           </p>
  <div className="flex flex-col gap-2.5">
  <button
+              type="button"
               onClick={acceptResume}
-              className="pressable min-h-12 w-full rounded-[var(--radius-control)] bg-accent-strong px-6 py-3 font-medium text-on-accent hover:bg-accent-hover"
+              className="pressable relative z-[80] min-h-12 w-full touch-manipulation rounded-[var(--radius-control)] bg-accent-strong px-6 py-3 font-medium text-on-accent hover:bg-accent-hover"
             >
               {tr(`繼續做第 ${advanced + 1} 題`, `Continue from question ${advanced + 1}`)}
             </button>
  <button
+              type="button"
               onClick={declineResume}
-              className="pressable min-h-12 w-full rounded-[var(--radius-control)] border border-line-strong bg-surface-raised px-6 py-3 text-sm text-ink-muted hover:bg-surface-sunken"
+              className="pressable relative z-[80] min-h-12 w-full touch-manipulation rounded-[var(--radius-control)] border border-line-strong bg-surface-raised px-6 py-3 text-sm text-ink-muted hover:bg-surface-sunken"
             >
               {tr('重新開始一份', 'Start a fresh one')}
             </button>
@@ -892,7 +1114,7 @@ export default function PracticeSession({
   // No questions for this subject/topic yet.
   if (totalQ === 0) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface px-4 text-center text-ink-soft">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface px-4 pt-16 text-center text-ink-soft">
  <Brain size={40} aria-hidden className="text-ink-muted" />
  <p className="max-w-sm text-ink-muted">
           {subjectMeta
@@ -900,8 +1122,8 @@ export default function PracticeSession({
             : t.practice.notLiveGeneric}
         </p>
  <Link
-          href="/subjects"
-          className="pressable inline-flex min-h-12 items-center rounded-[var(--radius-control)] border border-line-strong px-4 text-sm font-medium text-accent hover:bg-surface-sunken"
+          href="/#quick-start"
+          className="btn-secondary pressable text-sm"
         >
           {t.practice.otherSubjects}
         </Link>
@@ -912,15 +1134,40 @@ export default function PracticeSession({
   if (!currentQ) {
     return (
       <div
-        className="flex min-h-screen flex-col items-center justify-center gap-3 bg-surface px-4 text-ink-muted"
+        className="practice-session relative flex min-h-screen flex-col items-center justify-center gap-3 bg-surface px-4 text-ink-muted"
         role="status"
         aria-live="polite"
       >
- <Loader2 size={28} aria-hidden className="animate-spin text-accent motion-reduce:animate-none" />
- <span className="text-sm">{t.practice.loading}</span>
+        <div className="absolute right-3 top-16">
+          <A11yButton className="!inline-flex min-h-12" />
+        </div>
+ {/* 載入翻書姿勢（六項大改④）；舒適模式經 .mascot 收埋，文字照出 */}
+ {/* eslint-disable-next-line @next/next/no-img-element */}
+ <img src="/illustrations/mascot-loading.svg" alt="" aria-hidden width={640} height={640} className="mascot w-36 rounded-2xl object-cover" />
+ <Loader2 size={20} aria-hidden className="animate-spin text-accent motion-reduce:animate-none" />
+ <span className="max-w-sm text-center text-sm leading-relaxed">
+          {authStatus === 'unauthenticated'
+            ? tr('準備緊你嘅 1 節 10 題 — 訪客每日免費試做 1 節 10 題，登入後無限練習。', 'Preparing your set of 10 — visitors get one free set of 10 questions every day; sign in for unlimited practice.')
+            : tr('準備緊你嘅 1 節 10 題…', 'Preparing your set of 10…')}
+        </span>
  </div>
  )
  }
+
+  const progressValue = answerState ? current + 1 : current
+  // P1 進度安心：唔用假進度。未答就係 0，答完一題先郁。
+  const progressPct = totalQ <= 0 ? 0 : (progressValue / totalQ) * 100
+  const progressStatuses = questionStatuses(
+    totalQ,
+    answerState ? [...answers, answerState] : answers,
+    answerState ? Math.min(current + 1, Math.max(totalQ - 1, 0)) : current,
+  )
+  const progressChosen = progressStatuses.filter((s) => s === 'correct').length
+  const progressMissed = progressStatuses.filter((s) => s === 'blindSpot').length
+  const returnParams = new URLSearchParams({ subject: subjectId, resume: '1' })
+  if (topicFilter) returnParams.set('topic', topicFilter)
+  if (mode !== 'normal') returnParams.set('mode', mode)
+  const practiceReturn = `/practice?${returnParams.toString()}`
 
  return (
  <div ref={sessionRef} className={`practice-session min-h-screen bg-surface px-4 py-4 sm:py-10 text-ink-soft${answerState ? ' practice-session-revealed' : ''}`}>
@@ -930,18 +1177,22 @@ export default function PracticeSession({
  <div className={answerState ? 'practice-revealed-scroll' : undefined}>
 
         {/* 練習頂欄：返回｜科目｜題序；次要工具收入「更多」。判斷軌喺下面。 */}
-        <div className="focus-dim chrome-material sticky top-0 z-30 practice-sticky-head -mt-2 border-b border-line pt-2 pb-3 mb-3">
- <div className="flex flex-wrap items-center gap-2 text-sm">
+        <div className="focus-dim sticky top-16 z-30 practice-sticky-head -mt-2 border-b border-line bg-surface pt-3 pb-3 mb-3">
+ <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
  <Link
               href="/subjects"
+              onClick={() => trackAggregateEvent('practice_exit', {
+                placement: 'practice_back', subject: subjectId, format: 'mc',
+                answered_bucket: answeredBucket(answers.length + (answerState ? 1 : 0)),
+              })}
               aria-label={tr('返回科目選擇', 'Back to subject list')}
-              className="-ml-2 inline-flex items-center gap-0.5 min-h-12 pl-1 pr-2 rounded-lg text-ink-muted hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+              className="btn-text -ml-2 shrink-0 !no-underline"
             >
  <ChevronLeft size={16} aria-hidden />
- <span className="text-xs">{tr('返回', 'Back')}</span>
+ <span className="whitespace-nowrap text-xs">{tr('返回', 'Back')}</span>
  </Link>
             {subjectMeta && (
-              <span className="min-w-0 truncate text-ink-soft font-medium max-w-[42%] sm:max-w-[14rem]">
+              <span className="min-w-[8.5rem] flex-1 break-normal text-[13px] leading-tight text-ink-soft font-medium sm:text-sm">
                 {tr(subjectMeta.name, subjectMeta.nameEn)}
               </span>
             )}
@@ -959,24 +1210,20 @@ export default function PracticeSession({
                     : tr('專攻運算', 'Calculation focus')}
               </span>
  )}
- <span className="ml-auto flex items-center gap-1.5 shrink-0">
- <span className="text-sm sm:text-base text-ink tabular-nums font-medium">
+ <span className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-1.5">
+ <span className="whitespace-nowrap text-sm sm:text-base text-ink tabular-nums font-medium">
                 {t.practice.progress.replace('{n}', String(current + 1)).replace('{total}', String(totalQ))}
               </span>
+              {totalQ - current <= 2 && totalQ - current > 0 && (
+                <span className="text-xs text-ink-muted">
+                  {t.practice.almostDone.replace('{n}', String(totalQ - current))}
+                </span>
+              )}
               {showElapsed && (
                 <span className="hidden sm:inline-flex items-center gap-1 text-xs text-ink-muted">
  <Clock size={13} aria-hidden /> {formatTime(elapsed)}
                 </span>
  )}
- <button
-                type="button"
-                onClick={() => window.dispatchEvent(new Event('dse-open-sos'))}
-                aria-label={tr('情緒支援', 'Emotional support')}
-                title={tr('情緒支援', 'Emotional support')}
-                className="inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-lg text-accent hover:bg-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-              >
- <LifeBuoy size={20} aria-hidden />
- </button>
  <PracticeMoreMenu
                 en={locale === 'en'}
                 hideTimer={hideTimer}
@@ -991,25 +1238,57 @@ export default function PracticeSession({
                   setQStart(Date.now())
                   setQSpent(0)
                 }}
+                sessionTimer={sessionTimer}
+                sessionLeftLabel={sessionTimerVisible ? formatTime(sessionLeft) : null}
+                onCycleSessionTimer={() => {
+                  const i = SESSION_TIMER_OPTIONS.indexOf(sessionTimer)
+                  const nextOpt = SESSION_TIMER_OPTIONS[(i + 1) % SESSION_TIMER_OPTIONS.length]
+                  setSessionTimerState(nextOpt)
+                  setSessionTimer(nextOpt)
+                  setSessionTimeUpDismissed(false)
+                }}
                 onRest={() => setRestOpen(true)}
               />
-              {/* 無障礙入口：練習沉浸時頂欄常駐（含桌面），一撳可達。 */}
               <A11yButton className="!inline-flex" />
  </span>
  </div>
- <div className="mt-2">
- <QuestionStatusStrip
-              statuses={questionStatuses(
-                totalQ,
-                answerState ? Object.assign(answers.slice(), { [current]: answerState }) : answers,
-                current,
-              )}
-              current={current}
-              en={locale === 'en'}
-            />
- </div>
+ <div className="mt-2 px-1">
+          <div
+            className="h-2 overflow-hidden rounded-full bg-surface-sunken"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={totalQ}
+            aria-valuenow={progressValue}
+            aria-valuetext={locale === 'en'
+              ? `${progressChosen} correct, ${progressMissed} not yet, question ${current + 1} of ${totalQ}`
+              : `揀中 ${progressChosen}，未揀中 ${progressMissed}，第 ${current + 1} / ${totalQ} 題`}
+            aria-label={locale === 'en' ? 'Progress' : '進度'}
+          >
+            <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progressPct}%` }} />
+          </div>
+          {/* P1 進度安心：永遠講清第幾題、完成後下一步；唔用 streak、假進度、倒數催迫。 */}
+          {/* Goal-Gradient：剩 3 題內先講真剩餘數，幫學生睇到終點；
+              唔用假進度、唔倒數催迫，隨時停仍然成立。 */}
+          <p className={`hidden sm:block ds-progress-note${totalQ - current - 1 <= 3 && totalQ > 1 ? ' ds-progress-note-near' : ''}`}>
+            {current + 1 === totalQ && totalQ > 1
+              ? tr(
+                  `最後一題（第 ${current + 1} / ${totalQ} 題），慢慢睇。做完會去結果頁，再揀下一步。`,
+                  `Last one (question ${current + 1} of ${totalQ}) — take your time. Then you see the result and choose one next step.`,
+                )
+              : totalQ - current - 1 <= 3 && totalQ > 1
+                ? tr(
+                    `第 ${current + 1} / ${totalQ} 題，仲有 ${totalQ - current - 1} 題就完成呢節。慢慢做，可以隨時停。`,
+                    `Question ${current + 1} of ${totalQ} — ${totalQ - current - 1} to go in this set. Take your time; stop whenever you need.`,
+                  )
+                : tr(
+                    `第 ${current + 1} / ${totalQ} 題。做完呢節會去結果頁，再揀下一步。可以隨時停，唔使趕。`,
+                    `Question ${current + 1} of ${totalQ}. After this set you see the result and choose one next step. Stop whenever you need; no rush.`,
+                  )}
+          </p>
+        </div>
  </div>
 
+        <details className="mb-3 px-1 text-xs text-ink-muted"><summary className="inline-flex min-h-12 cursor-pointer items-center">{tr('本節範圍', 'Scope of this set')}</summary><p>{tr('本節係課題練習，唔係完整模擬卷，亦唔包聆聽、說話、實作或校本評核。', 'This is topic practice, not a full mock paper. It does not cover listening, speaking, practical work or school-based assessment.')}</p></details>
         {/* 2026-09-30（UX 循環 LOOP 8）：≥1024px 題目與回饋並排。1024×768 實測，題目卡只佔中間 672px、
             兩邊各約 170px 空白，答題後回饋由 y=668 開始，「下一題」在 y=1171，要捲約 500px。
             並排後回饋在題目右邊由頂開始；1023px 或以下維持單欄，行為不變。 */}
@@ -1025,28 +1304,25 @@ export default function PracticeSession({
             8 秒白等。方向感由入場方向已經帶到，離場暫時唔做。 */}
         <div key={currentQ.id} className="practice-q-card bg-surface-raised border border-line rounded-2xl p-5 sm:p-8 mb-4 ml-q-enter shadow-sm">
           {/* Meta：課題優先；難度次要。框架改入可選提示（Wave 2 brief）。 */}
-          <div className="flex items-center gap-2 flex-wrap mb-5 sm:mb-6">
- <span className="text-xs font-medium text-ink bg-surface-sunken border border-line-strong px-3 py-1 rounded-full">
+          <div className="question-meta-row">
+ <span className="ds-badge">
               {tr(currentQ.topicZh, currentQ.topicEn)}
             </span>
  <DifficultyBadge difficulty={currentQ.difficulty} />
+ <span className="ds-badge">{tr('未經註冊教師逐題審定', 'Not reviewed by a registered teacher')}</span>
             {/* 機器閘題目為原創改寫，並無對應年份，入庫時記為 0 —— 不可以憑空填一個
                 年份充當「歷屆」（憲章 §8 禁止虛構數據），故 0 直接不顯示，
                 而非印出一個「0」。 */}
-            {currentQ.year ? (
-              <span
-                className="text-xs text-ink-muted bg-surface-sunken px-3 py-1 rounded-full ml-auto"
-                title={tr('內部題庫標記，唔係考評局年份', 'An internal bank tag, not an HKEAA paper year')}
-              >
-                {tr(`內部標記 ${currentQ.year}`, `Bank tag ${currentQ.year}`)}
-              </span>
- ) : null}
+            {/* 內部題庫標記（year）唔再顯示俾學生：唔係考評局年份，顯示只會誤導。 */}
  </div>
 
           {/* 題幹維持無襯線：呢度係要逐字讀嘅正文，唔係標題（BDA）。只跟模板加大。 */}
-          <p id="practice-question" className="text-lg sm:text-xl leading-relaxed mb-5 sm:mb-8 text-ink">
- <MathText>{tr(currentQ.content, currentQ.contentEn)}</MathText>
+          {/* 練習題、選項與解析跟隨介面語言；缺少譯文時保留原文。 */}
+          <p id="practice-question" className="question-stem reading-pretty min-w-0 mb-5 sm:mb-8">
+            <MathText>{practiceText(subjectId, currentQ.content, currentQ.contentEn, locale)}</MathText>
+
  </p>
+          <QuestionMedia image={currentQ.image} en={locale === 'en'} />
 
           {answerState === null && (
             <div className="mb-5">
@@ -1063,8 +1339,8 @@ export default function PracticeSession({
               {hintOpen && (
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft rounded-xl border border-line bg-surface-sunken px-3 py-3">
                   {tr(
-                    `可以試用「${currentQ.frameworkZh}」嚟諗——唔一定啱，只係一個起步。`,
-                    `Try thinking with “${currentQ.frameworkEn}” — optional, just a starting point.`,
+                    `第一步：先用「${currentQ.frameworkZh}」呢個框架，圈出題目俾咗嘅條件，再逐個選項對返條件。提示嚟自呢條題嘅課題框架，唔會直接俾答案。`,
+                    `First step: use the “${currentQ.frameworkEn}” frame — mark the conditions the question gives, then test each option against them. This hint comes from the question’s topic frame and does not give the answer away.`,
                   )}
                 </p>
  )}
@@ -1082,34 +1358,57 @@ export default function PracticeSession({
             </p>
           )}
 
+          {/* 單節倒數到零：只提示，唔交卷、唔跳題、唔扣分；學生揀繼續或閂計時。 */}
+          {sessionTimeUp && !sessionTimeUpDismissed && (
+            <div className="blindspot-in mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gold" role="status">
+              <span>
+                {tr('呢節嘅倒數到咗。唔使趕 —— 可以慢慢做完，或者休息吓。',
+                    'Your session countdown has finished. No rush — finish at your own pace, or take a break.')}
+              </span>
+              <button type="button" onClick={() => setSessionTimeUpDismissed(true)}
+                className="inline-flex min-h-12 items-center text-accent underline underline-offset-2">
+                {tr('繼續做，唔再提', 'Keep going, no more reminders')}
+              </button>
+              <button type="button" onClick={() => { setSessionTimerState(0); setSessionTimer(0) }}
+                className="inline-flex min-h-12 items-center text-accent underline underline-offset-2">
+                {tr('閂咗倒數', 'Turn the countdown off')}
+              </button>
+            </div>
+          )}
+
           {/* Options. Real buttons: aria-pressed is the choice, aria-disabled keeps
               the text readable after reveal. Arrow keys move focus; Space or Enter selects. */}
           <div
             className="space-y-3 practice-options-stack"
             role="group"
             aria-labelledby="practice-question"
+            aria-busy={checking}
             data-practice-options
           >
             {currentQ.shuffledOptions.map((opt, idx) => {
-              const isCorrectOpt = opt.zh === currentQ.correctZh
+              const isCorrectOpt = shownCorrectId >= 0 ? opt.optionId === shownCorrectId : correctText !== '' && opt.zh === correctText
+              const isPending = answerState === null && pendingZh === opt.zh
               const isSelected = answerState !== null && opt.zh === answerState.selectedZh
               const isSelectedWrong = isSelected && !answerState.isCorrect
 
               let style =
-                'border-line-strong bg-surface-sunken cursor-pointer [@media(hover:hover)]:hover:border-accent/40 [@media(hover:hover)]:hover:bg-surface-raised'
+                'border-line-strong bg-surface-raised cursor-pointer [@media(hover:hover)]:hover:border-accent/40 [@media(hover:hover)]:hover:bg-surface-sunken'
 
-              if (answerState !== null) {
+              if (isPending) {
+                style = 'border-2 border-accent bg-accent/10 cursor-pointer shadow-sm'
+              } else if (answerState !== null) {
                 if (isCorrectOpt) {
                   // 正確：success 莫蘭迪灰綠 + icon／「答案」文字，唔單靠色。
-                  style = 'border-success bg-success/[0.10] cursor-default shadow-sm'
+                  style = 'border-2 border-success bg-success/[0.10] cursor-default shadow-sm'
                 } else if (isSelectedWrong) {
-                  // 未揀中：warning 莫蘭迪陶土 + icon／文字，唔用高飽和紅。
-                  style = 'border-warning bg-warning/[0.08] cursor-default shadow-sm'
+                  // 未揀中：金色／陶土淡底 + icon／文字，唔用高飽和紅。
+                  style = 'border-2 border-gold bg-warning/[0.08] cursor-default shadow-sm'
                 } else {
-                  style = 'border-line bg-surface-sunken cursor-default'
+                  style = 'border-line bg-surface-sunken cursor-default opacity-70'
                 }
               }
 
+              const checkingCls = checking && isPending ? ' option-checking' : ''
               const flash =
                 flashIdx === idx
                   ? answerState !== null && !answerState.isCorrect
@@ -1122,16 +1421,19 @@ export default function PracticeSession({
                   key={idx}
                   type="button"
                   data-practice-option=""
-                  aria-pressed={isSelected}
+                  aria-pressed={isSelected || isPending}
                   aria-disabled={answerState !== null}
-                  onClick={() => selectOption(opt.zh, idx)}
-                  className={`practice-option ml-press relative w-full min-h-14 sm:min-h-12 text-left flex items-start gap-3 border rounded-xl px-4 py-4 sm:py-3 transition-[colors,transform,opacity,box-shadow] duration-100 ${style}${flash}`}
+                  onClick={() => {
+                    if (answerState !== null || checking) return
+                    setPendingZh(opt.zh)
+                  }}
+                  className={`practice-option ml-press relative w-full min-h-14 sm:min-h-12 text-left flex items-center gap-3 border rounded-[var(--radius-control)] px-4 py-3 transition-[colors,transform,opacity,box-shadow] duration-100 ${style}${flash}${checkingCls}`}
                 >
- <span className="shrink-0 w-7 h-7 rounded-lg bg-surface-sunken flex items-center justify-center text-sm font-medium text-ink-muted mt-0.5">
+ <span className={`shrink-0 flex h-7 w-7 items-center justify-center rounded-lg text-sm font-bold ${isPending ? 'bg-accent text-on-accent' : 'border border-line bg-surface-sunken text-ink-muted'}`}>
                     {optionLetters[idx]}
                   </span>
- <span className="leading-relaxed text-sm sm:text-base text-ink-soft">
- <MathText>{tr(opt.zh, opt.en)}</MathText>
+ <span className="question-option-text reading-pretty min-w-0 text-ink-soft">
+ <MathText>{practiceText(subjectId, opt.zh, opt.en, locale)}</MathText>
  </span>
                   {answerState !== null && isCorrectOpt && (
                     <span className="ml-auto inline-flex items-center gap-1 shrink-0 text-xs font-medium text-ink">
@@ -1139,10 +1441,22 @@ export default function PracticeSession({
                       {tr('答案', 'Answer')}
                     </span>
                   )}
+                  {isPending && !checking && (
+                    <span className="ml-auto inline-flex items-center gap-1 shrink-0 text-xs font-semibold text-accent">
+                      <CheckCircle size={18} aria-hidden />
+                      {tr('已揀', 'Selected')}
+                    </span>
+                  )}
+                  {checking && isPending && (
+                    <span className="ml-auto inline-flex items-center gap-1 shrink-0 text-xs font-medium text-ink">
+                      <Loader2 size={16} aria-hidden className="option-checking-spin text-accent" />
+                      {tr('對緊', 'Checking')}
+                    </span>
+                  )}
                   {isSelectedWrong && (
                     <span className="ml-auto inline-flex items-center gap-1 shrink-0 text-xs font-medium text-ink">
  <Lightbulb size={18} aria-hidden className="text-warning" />
-                      {tr('未揀中', 'Not chosen')}
+                      {tr('你揀嘅', 'Your pick')}
                     </span>
  )}
  </button>
@@ -1161,7 +1475,7 @@ export default function PracticeSession({
           {/* focus-dim：快捷鍵提示係周邊 chrome；專注燈開時淡化，hover／focus-within 可還原。
               Wave 2 合併頂欄後 PracticeSession 內只剩 sticky＋右欄兩個 focus-dim，
               呢度補返第三個淡化區，令專注模式繼續收淡非題幹 UI。 */}
-          <p className="focus-dim hidden sm:block mt-3 text-[11px] text-ink-muted">
+          <p className="focus-dim hidden lg:block mt-3 text-[11px] text-ink-muted">
             {answerState === null
               ? tr('快捷鍵：1–4 或 A–D 揀答案；方向鍵移動，空白鍵或 Enter 確認', 'Shortcuts: 1–4 or A–D to answer. Arrow keys move, Space or Enter confirms')
               : tr('快捷鍵：Enter 落下一題', 'Shortcut: Enter for the next question')}
@@ -1177,17 +1491,24 @@ export default function PracticeSession({
           {answerState === null
             ? ''
             : answerState.isCorrect
-              ? tr('答啱。解析喺右邊；窄螢幕就喺下面。', 'Correct. The explanation is on the right; on a narrow screen it is below.')
-              : tr('未揀中。正確答案同解析已經標示。可以記低原因，亦可以略過。', 'Not the one chosen. The answer and explanation are shown. You can note a reason, or skip.')}
+              ? tr('揀中。解析喺右邊；窄螢幕就喺下面。', 'Correct. The explanation is on the right; on a narrow screen it is below.')
+              : tr('未揀中。正確答案同解析已經標示。可以記低原因，亦可以略過。', 'Not quite. The answer and explanation are shown. You can note a reason, or skip.')}
         </p>
 
         {/* Feedback + Next */}
         {answerState !== null && (
-          <div ref={feedbackRef} tabIndex={-1} className="animate-slide-up practice-feedback">
+          <div ref={feedbackRef} tabIndex={-1} className="animate-slide-up practice-feedback pb-28 lg:pb-0">
  <>
+                <p className="reading-pretty mb-3 min-w-0 [overflow-wrap:anywhere] text-base font-medium leading-relaxed text-ink">
+                  {tr('你選擇了「', 'You chose “')}
+                  <MathText>{locale === 'en' ? currentQ.shuffledOptions.find((o) => o.zh === answerState.selectedZh)?.en || answerState.selectedZh : answerState.selectedZh}</MathText>
+                  {correctText.trim()
+                    ? <>{tr('」。正確答案是「', '”. The answer is “')}<MathText>{locale === 'en' ? currentQ.shuffledOptions.find((o) => o.optionId === shownCorrectId)?.en || correctText : correctText}</MathText>{tr('」。', '”.')}</>
+                    : tr('」。正確答案已喺上面標示。', '”. The correct answer is marked above.')}
+                </p>
                 {answerState.isCorrect ? (
                   /* Correct — calm acknowledgement, no fanfare. */
-                  <div className="practice-explain rounded-2xl p-5 mb-4 border bg-success/[0.10] border-success/30 shadow-sm">
+                  <div className="practice-explain question-explanation rounded-2xl p-5 mb-4 border bg-success/[0.10] border-success/30">
  <div className="flex items-center gap-2 mb-2">
  <CheckCircle size={18} aria-hidden className="text-success" />
  <span className="text-success font-medium">{t.practice.correct}</span>
@@ -1198,32 +1519,38 @@ export default function PracticeSession({
  <Brain size={14} aria-hidden className="text-gold shrink-0 mt-1" />
  <div className="min-w-0 flex-1">
  <StagedExplanation
-                          text={tr(currentQ.explanation, currentQ.explanationEn)}
-                          steps={locale === 'en' ? (currentQ.stepsEn ?? currentQ.steps) : currentQ.steps}
+                          text={practiceText(subjectId, reveal?.explanation ?? '', reveal?.explanationEn, locale)}
+                          steps={locale === 'en' && reveal?.stepsEn?.length ? reveal.stepsEn : reveal?.steps}
                         />
  <OptionNotes
-                          notes={currentQ.optionNotes}
+                          notes={shownNotes}
                           options={currentQ.shuffledOptions}
-                          correctId={currentQ.correctIndex}
+                          correctId={shownCorrectId}
                           selectedZh={answerState.selectedZh}
+                          subjectId={subjectId}
                         />
-                        {/* 答啱一樣要出來源披露 —— 兩條分支都要，否則答啱嘅學生
+                        {/* 揀中一樣要出來源披露 —— 兩條分支都要，否則揀中嘅學生
                             永遠見唔到，個披露就變成「淨係錯先話你知」。 */}
-                        <QuestionProvenance questionId={currentQ.id} />
+                        <QuestionProvenance questionId={currentQ.id} subjectId={subjectId} year={currentQ.year} />
  </div>
  </div>
  </div>
                 ) : (
                   /* Wrong → the solution shows straight away (2026-10-02, charter §7.2). */
-                  <div className="practice-explain practice-miss rounded-2xl p-5 mb-4 border border-warning/30 bg-warning/[0.06] shadow-sm">
- <div className="flex items-center gap-2 mb-3">
+                  <div className="practice-explain practice-miss question-explanation rounded-2xl p-5 mb-4 border border-warning/30 bg-warning/[0.06]">
+ <div className="flex items-center gap-3 mb-3">
+ {/* 答錯陪伴姿勢（六項大改④）：只喺答完之後嘅解析出現，做緊題嗰陣唔擺，唔嘲笑 */}
+ {/* eslint-disable-next-line @next/next/no-img-element */}
+ <img src="/illustrations/mascot-companion.svg" alt="" aria-hidden width={640} height={679} loading="lazy" className="mascot w-14 shrink-0 rounded-lg object-cover" />
+ <div className="flex items-center gap-2">
  <Brain size={18} aria-hidden className="text-warning" />
- <span className="text-warning font-medium">{tr('未揀中', 'Not the one chosen')}</span>
+ <span className="text-warning font-medium">{tr('未揀中，慢慢睇', 'Not quite — take your time')}</span>
+ </div>
  </div>
  <div className="border-t border-warning/15 pt-3">
  <StagedExplanation
-                        text={tr(currentQ.explanation, currentQ.explanationEn)}
-                        steps={locale === 'en' ? (currentQ.stepsEn ?? currentQ.steps) : currentQ.steps}
+                        text={practiceText(subjectId, reveal?.explanation ?? '', reveal?.explanationEn, locale)}
+                        steps={locale === 'en' && reveal?.stepsEn?.length ? reveal.stepsEn : reveal?.steps}
                         label={
                           <span className="text-warning text-xs font-medium mr-1">
                             {tr('正解思路：', 'Reasoning: ')}
@@ -1231,10 +1558,11 @@ export default function PracticeSession({
  }
  />
  <OptionNotes
-                        notes={currentQ.optionNotes}
+                        notes={shownNotes}
                         options={currentQ.shuffledOptions}
-                        correctId={currentQ.correctIndex}
+                        correctId={shownCorrectId}
                         selectedZh={answerState.selectedZh}
+                        subjectId={subjectId}
                       />
  </div>
 
@@ -1276,12 +1604,12 @@ export default function PracticeSession({
  </div>
  </div>
 
- <QuestionProvenance questionId={currentQ.id} />
+ <QuestionProvenance questionId={currentQ.id} subjectId={subjectId} year={currentQ.year} />
  </div>
                 )}
 
                 {/* Path B — 名師速解 / MC Hack。Wave 2：可選、預設收合，唔同正解搶位。 */}
-                {currentQ.mcHack && (
+                {reveal?.mcHack && (
                   <div className="rounded-2xl mb-4 border bg-violet/[0.08] border-violet/30">
  <button
                       type="button"
@@ -1308,7 +1636,7 @@ export default function PracticeSession({
                           )}
                         </p>
  <div className="text-sm text-ink-soft leading-relaxed border-t border-violet/15 pt-3">
- <MathText>{tr(currentQ.mcHack, currentQ.mcHackEn)}</MathText>
+ <MathText>{practiceText(subjectId, reveal?.mcHack, reveal?.mcHackEn, locale)}</MathText>
  </div>
  </div>
  )}
@@ -1373,6 +1701,12 @@ export default function PracticeSession({
  </div>
  )
  })()}
+                <PracticeSyncInvite
+                  open={syncAt === current}
+                  returnPath={practiceReturn}
+                  onBeforeLeave={checkpointAttempt}
+                  questionCount={totalQ}
+                />
  </>
  </div>
         )}
@@ -1380,14 +1714,44 @@ export default function PracticeSession({
         {/* 未答題時右欄的說明（只在 lg 顯示），答題後由回饋取代，避免右欄一片空白。 */}
         {answerState === null && (
           <p className="focus-dim hidden lg:block rounded-2xl border border-dashed border-line p-6 text-sm leading-relaxed text-ink-muted">
-            {tr('揀咗答案之後，對錯同解析會喺呢邊出現，唔使捲落去。',
-                'After you choose an answer, whether it was right and the explanation appear here, without scrolling.')}
+            {tr('撳「檢查」之後，對錯同解析會喺呢邊出現，唔使捲落去。',
+                'After you tap Check, whether it was right and the explanation appear here, without scrolling.')}
           </p>
  )}
  </div>
  </div>
+        {answerState === null && (
+          <div className="practice-check-bar question-cta-row">
+            <button
+              type="button"
+              onClick={() => next()}
+              disabled={checking}
+              className="practice-retry-btn"
+              title={tr('跳過呢題，唔計揀中；之後可以喺解析同筆記再睇返', 'Skip this question — it will not count as correct')}
+            >
+              {tr('跳過呢題', 'Skip')}
+            </button>
+            <button
+              type="button"
+              onClick={confirmPending}
+              disabled={pendingZh === null || checking}
+              aria-disabled={pendingZh === null || checking}
+              aria-busy={checking}
+              className="practice-next-btn"
+            >
+              {checking
+                ? tr('對緊…', 'Checking…')
+                : pendingZh === null
+                  ? tr('先揀一個選項', 'Pick an option first')
+                  : tr('檢查', 'Check')}
+            </button>
+            {checkNote && (
+              <p role="status" className="ds-status ds-status-warning mt-2 w-full">{checkNote}</p>
+            )}
+          </div>
+        )}
         {answerState !== null && (
-          <div className="practice-next-bar">
+          <div className="practice-next-bar question-cta-row">
  <button
               type="button"
               onClick={retryCurrent}

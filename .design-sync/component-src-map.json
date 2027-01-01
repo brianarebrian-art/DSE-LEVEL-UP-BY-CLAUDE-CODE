@@ -39,7 +39,6 @@
   "Navbar": "components/Navbar.tsx",
   "NotTonightGate": "components/NotTonightGate.tsx",
   "OfflineBadge": "components/OfflineBadge.tsx",
-  "OwlMark": "components/OwlMark.tsx",
   "PersonalTimeline": "components/PersonalTimeline.tsx",
   "PracticeRankCard": "components/PracticeRankCard.tsx",
   "PracticeSupport": "components/PracticeSupport.tsx",

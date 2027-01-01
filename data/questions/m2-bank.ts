@@ -2,6 +2,7 @@ import type { Topic } from './types'
 import { topicList } from './_builder'
 import type { Question } from './types'
 import { createBank, n, type TopicMeta, type FwMeta, round, frac } from './_parametric'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 // ═══════════════════════════════════════════════════════════════════════════
 // M2 (Algebra & Calculus) — PARAMETRIC BANK (Mode A, correct-by-construction)
@@ -725,6 +726,7 @@ for (const [a, b, c, d] of [[2, 3, 1, 4], [1, 4, 3, 2]] as [number, number, numb
   }
 }
 
+rewriteWpR1Bank(bank)
 export const m2BankQuestions: Question[] = bank
 
 // ── 課題登記（2026-07-28 稽核修正）──────────────────────────────────────────

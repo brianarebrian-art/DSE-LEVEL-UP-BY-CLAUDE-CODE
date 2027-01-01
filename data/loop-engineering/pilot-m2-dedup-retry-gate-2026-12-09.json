@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-m2-dedup-retry-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:05:48.731Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-m2_dpow_1",
+      "type": "mc",
+      "topicId": "differentiation",
+      "topic": "微分法",
+      "difficulty": "intermediate",
+      "question": "設 $g(t)=(2t+1)^3$。求 $g'(2)$。",
+      "options": [
+        "$75$",
+        "$150$",
+        "$300$",
+        "$125$"
+      ],
+      "correctIndex": 1,
+      "explanation": "鏈式法則得 $g'(t)=6(2t+1)^2$，故 $g'(2)=6(5)^2=150$。",
+      "sourceId": "m2_dpow_1",
+      "modelScore": 100,
+      "modelEvidence": [
+        "按鏈式法則，$g'(t)=6(2t+1)^2$。",
+        "代入 $t=2$ 得 $g'(2)=150$，其餘選項均不相等。",
+        "四個選項互異，且均為數值答案。",
+        "新題考核複合函數求導，與輸入題的直接單項式求導要求不同。"
+      ]
+    }
+  ],
+  "rejected": []
+}

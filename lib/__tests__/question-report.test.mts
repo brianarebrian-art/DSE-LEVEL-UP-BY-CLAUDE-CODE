@@ -38,11 +38,14 @@ test('the migration matches the categories and holds nothing that identifies a s
   assert.doesNotMatch(sql, /create policy/)
 })
 
-test('the API route reads no session, IP or device, and says when the table is missing', () => {
+test('anonymous reports insert without sign-in; a missing table is still 503', () => {
   const route = strip(read('app/api/report/route.ts'))
-  assert.doesNotMatch(route, /getSyncUserId|auth\(|x-forwarded-for|x-real-ip|user-agent|cookies\(/)
+  // 匿名工單：唔查登入、唔回 401，照樣只寫題號／類別／語言。
+  assert.doesNotMatch(route, /getSyncUserId|unauthenticated|insertOnlyIfSignedIn/)
+  assert.equal(route.split('.insert(').length - 1, 1)
+  assert.doesNotMatch(route, /user_id|x-forwarded-for|x-real-ip|user-agent|cookies\(/)
   assert.match(route, /parseReport\(read\.value\)/)
-  assert.match(route, /insert\(toRow\(parsed\.value\)\)/)
+  assert.match(route, /\.insert\(toRow\(parsed\.value\)\)/)
   assert.match(route, /'PGRST205'/)
   assert.match(route, /status: missing \? 503 : 500/)
 })
@@ -51,11 +54,14 @@ test('the button sends no description and only says "received" on { ok: true }',
   const src = read('components/ReportQuestionButton.tsx')
   const body = src.match(/body: JSON\.stringify\((\{[^}]*\})\)/)![1]
   assert.equal(body, "{ questionId, category: cat, locale: en ? 'en' : 'zh' }")
+  assert.doesNotMatch(src, /setSend\('guest'\)|GuestProductWriteNote/)
+  assert.match(src, /唔使登入，呢個係匿名工單/)
+  assert.match(src, /No sign-in needed: this is an anonymous ticket/)
   assert.match(src, /setSend\(res\.ok && data\?\.ok === true \? 'sent' : 'failed'\)/)
   assert.match(src, /傳送唔到。請用下面嘅電郵寄出。/)
   assert.match(src, /呢度寫嘅字只會經你自己嘅電郵寄出，本站唔會儲存。/)
   assert.match(src, /覺得有錯？一按即查/)
-  assert.match(src, /已收到，\$\{tutorLabel\}查緊/)
+  assert.match(src, /已收到，\$\{tutorLabel\}會跟進/)
   assert.doesNotMatch(src, /AI生成替換/)
   assert.match(src, /scanInclusiveText/)
 })
@@ -70,4 +76,55 @@ test('reports have their own per-IP limit, and the privacy page explains them', 
   const privacy = read('app/privacy/PrivacyClient.tsx')
   assert.match(privacy, /'報告題目問題'/)
   assert.match(privacy, /唔會記低你嘅帳戶、IP 位址或者裝置/)
+})
+
+test('reference is an unguessable UUID and status lookup leaks nothing extra', () => {
+  const route = read('app/api/report/route.ts')
+  // 回條編號唔可以係順序數字 id：可以逐個試，摸到其他人嘅報告。
+  assert.match(route, /\.select\('reference'\)/)
+  assert.doesNotMatch(route, /\.select\('id'\)/)
+
+  const status = read('app/api/report/status/route.ts')
+  assert.match(status, /\.select\('status, created_at'\)/)
+  assert.match(status, /\.eq\('reference', ref\.toLowerCase\(\)\)/)
+  // 只回狀態同日期：唔回題號、類別或報告內容。
+  assert.doesNotMatch(status, /questionId|question_id|category/)
+  assert.match(status, /\{ status, createdAt: data\.created_at \}/)
+  // 七個資料表狀態全部有映射，未知值唔扮 received。
+  for (const db of ['open', 'queued', 'investigating', 'confirmed', 'needs_human', 'fixed', 'rejected']) {
+    assert.match(status, new RegExp(`${db}: '(received|checking|fixed|no_change)'`), db)
+  }
+  assert.doesNotMatch(status, /\?\? 'received'/)
+  assert.match(status, /error: 'unavailable'[\s\S]*503/)
+
+  const migration = read('supabase/migrations/20261214161500_question_report_reference.sql')
+  assert.match(migration, /add column if not exists reference uuid/)
+  assert.match(migration, /create unique index if not exists question_reports_reference_key/)
+  assert.doesNotMatch(migration, /create policy/)
+})
+
+test('students are told about the reference before sending and can check it in two places', () => {
+  const button = read('components/ReportQuestionButton.tsx')
+  assert.match(button, /送出之後，你會收到一個回條編號/)
+  assert.match(button, /[Aa]fter you send, you will get a reference number/)
+  assert.match(button, /複製回條編號/)
+  assert.match(button, /Copy the reference/)
+  assert.match(button, /已有回條編號？查報錯狀態/)
+  assert.match(button, /<ReportStatusLookup headingLevel=\{3\} \/>/)
+  // 冇編號返嚟要講明，唔可以留空白扮有得查。
+  assert.match(button, /今次冇回條編號，網上查唔到狀態/)
+
+  const lookup = read('components/ReportStatusLookup.tsx')
+  assert.match(lookup, /查工單／報錯狀態/)
+  assert.match(lookup, /Check ticket or report status/)
+  assert.match(lookup, /\/api\/report\/status\?ref=/)
+  assert.match(lookup, /搵唔到呢個編號。編號可能唔正確，或者未有紀錄/)
+  assert.match(lookup, /舊格式編號（純數字），網上查唔到/)
+  for (const label of ['已收到', '核查中', '已修正', '查證後不作修改']) {
+    assert.ok(lookup.includes(label), label)
+  }
+
+  const feedback = read('app/feedback/FeedbackClient.tsx')
+  assert.match(feedback, /import ReportStatusLookup/)
+  assert.ok((feedback.match(/<ReportStatusLookup \/>/g) ?? []).length >= 2)
 })
