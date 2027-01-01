@@ -15,6 +15,7 @@ import {
 import { getSubject } from '@/data/subjects'
 import { getPracticePerformanceBand, PRACTICE_BAND_LABEL } from '@/lib/practiceBand'
 import { useLocale } from '@/lib/i18n'
+import { trackAggregateEvent } from '@/lib/attribution'
 import { getTopicStats, weakestTopics, winRate, topicLabel, type TopicStatEntry } from '@/lib/topicStats'
 import RadarChart from '@/components/RadarChart'
 // 第 1 週 · 引擎二：課題掌握度圓環（純 SVG，只顯示百分比，無等級）
@@ -30,6 +31,7 @@ import GentleSuggestions from '@/components/GentleSuggestions'
 // 第 3 週 · 引擎二之二：個人進度時間軸（只同自己上一段時間比）
 import PersonalTimeline from '@/components/PersonalTimeline'
 import JustOneCard from '@/components/JustOneCard'
+import NextStepCard from '@/components/NextStepCard'
 import QuietModeToggle from '@/components/QuietModeToggle'
 import GoodTodayCard from '@/components/GoodTodayCard'
 import PracticeRankCard from '@/components/PracticeRankCard'
@@ -300,7 +302,7 @@ export default function DashboardPageClient() {
               {d.emptyBody}
             </p>
  <Link
-              href="/subjects"
+              href="/#quick-start"
               className="btn-primary w-full sm:w-auto"
             >
               {d.emptyCta} <ArrowRight size={16} />
@@ -381,12 +383,16 @@ export default function DashboardPageClient() {
             </button>
  <Link
               href="/#quick-start"
+              onClick={() => trackAggregateEvent('practice_start_click', { placement: 'start_nav' })}
               className="btn-primary whitespace-nowrap text-sm"
             >
               {d.continueP} <ArrowRight size={15} />
  </Link>
  </div>
  </div>
+
+        {/* Phase 1：今日一件事用共用 next-step 契約，唔再一律丟去快選。 */}
+        {!quiet && <NextStepCard className="mb-6" />}
 
         {/* P2 摘要先行：只留下一步需要嘅數，唔出 KPI 牆同無意義百分比。 */}
         {!quiet && (
@@ -400,9 +406,6 @@ export default function DashboardPageClient() {
                 : `你已做 ${stats.totalQuestions} 題，揀中 ${stats.totalCorrect} 題。近 30 日有 ${stats.recentActiveDays} 日練過。休息唔會抹走你做過嘅嘢。`}
             </p>
             <div className="question-cta-row mt-4">
-              <Link href="/#quick-start" className="btn-primary flex-1 text-base font-bold">
-                {en ? 'Continue practising' : '繼續練習'} <ArrowRight size={16} aria-hidden />
-              </Link>
               <button type="button" onClick={onRepair} className="btn-secondary flex-1 text-base">
                 {en ? 'Revisit one topic together' : '一齊重溫一個課題'}
               </button>

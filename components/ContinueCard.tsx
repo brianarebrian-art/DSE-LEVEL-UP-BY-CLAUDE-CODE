@@ -9,6 +9,7 @@ import { loadActiveSession, pickContinueTarget, type ContinueTarget } from '@/li
 import { loadAttempts } from '@/lib/progress'
 import { isNotTonight } from '@/lib/notTonight'
 import { getSubject } from '@/data/subjects'
+import { trackAggregateEvent } from '@/lib/attribution'
 
 // Homepage shortcut for a returning student (2026-09-29).
 //
@@ -70,6 +71,12 @@ export default function ContinueCard() {
  </div>
  <Link
         href={target.href}
+        onClick={() =>
+          trackAggregateEvent('practice_start_click', {
+            placement: 'continue',
+            subject: target.subjectId,
+          })
+        }
         className="inline-flex min-h-12 shrink-0 items-center gap-1 rounded-xl border border-line-strong bg-transparent px-4 text-sm font-medium text-ink transition-colors hover:bg-surface-sunken focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {target.kind === 'resume'

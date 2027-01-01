@@ -42,22 +42,22 @@ function MissingSubject() {
         {en ? 'Pick a subject to start' : '先揀一科再開始'}
       </h2>
       <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
-        {en
-          ? 'Practice needs a subject. Choose one from the list, or continue where you left off.'
-          : '練習要指定科目。去科目總覽揀一科，或者由「開始練習」接返上次。'}
+          {en
+            ? 'Practice needs a subject. Use Continue / start to pick up where you left off, or browse all subjects.'
+            : '練習要指定科目。用「繼續／開始練習」接返上次，或者去科目總覽揀一科。'}
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Link
-          href="/subjects"
+          href="/#quick-start"
           className="pressable inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-control)] bg-accent-strong px-5 text-sm font-medium text-on-accent hover:bg-accent-hover"
         >
-          {en ? 'All subjects' : '科目總覽'} <ArrowRight size={16} aria-hidden />
+          {en ? 'Continue / start' : '繼續／開始練習'} <ArrowRight size={16} aria-hidden />
         </Link>
         <Link
-          href="/#quick-start"
+          href="/subjects"
           className="pressable inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-control)] border border-line-strong px-5 text-sm text-ink-soft hover:bg-surface-sunken"
         >
-          {en ? 'Continue / start' : '繼續／開始練習'}
+          {en ? 'All subjects' : '科目總覽'}
         </Link>
       </div>
     </div>
