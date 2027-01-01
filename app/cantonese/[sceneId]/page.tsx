@@ -1,9 +1,10 @@
 import { completeSeoMetadata } from '@/lib/seo'
+import { getServerLocale } from '@/lib/serverLocale'
+import { cantoneseSceneSeoDescriptionEn, cantoneseSeoDescription } from '@/lib/dynamicSeoDescriptions'
 import { notFound } from 'next/navigation'
 import { SCENE_IDS, topicById } from '@/data/cantonese'
 import { SITE_ORIGIN } from '@/lib/site'
 import { JsonLd } from '@/components/Seo/JsonLd'
-import { cantoneseSeoDescription } from '@/lib/dynamicSeoDescriptions'
 import SceneView from './SceneView'
 
 // 一個場景嘅詳情頁（/cantonese/[sceneId]）。
@@ -33,10 +34,23 @@ export async function generateMetadata({ params }: { params: Promise<{ sceneId: 
   const { sceneId } = await params
   const topic = topicById(sceneId)
   if (!topic) notFound()
+  const description = cantoneseSeoDescription({ title: topic.zh, why: topic.whyZh, phraseCount: 0, wordCount: 0 }) // i18n-exempt: 中文 SEO description，topic 本身有中英欄位
+  // 2026-12-12 雙語收尾：按伺服器語言出中／英 metadata（lib/serverLocale.ts）。
+  // 英文 title 用 topic.en，description 由 cantoneseSceneSeoDescriptionEn
+  // 保證 140–160 字元、完整句子；中文 65–80 字元（2026-12-16 P3）。
+  // 讀 cookie/header 令呢版唔再
+  // 靜態預建（generateStaticParams 仍然列出場景，但 metadata 每請求計）——
+  // 根 layout 本來已經每請求 render（CSP nonce），實際成本近乎零。
+  const locale = await getServerLocale()
+  const en = locale === 'en'
   return completeSeoMetadata({
-    title: `${topic.zh}｜新來港・香港日常廣東話 | DSE Level Up`, // i18n-exempt: 靜態 SEO <title>，Next.js metadata 唔跟 client locale
-    description: cantoneseSeoDescription({ title: topic.zh, why: topic.whyZh, phraseCount: topic.phrases.length, wordCount: topic.words.length }), // i18n-exempt: 靜態 SEO meta description
-  }, `/cantonese/${topic.id}`)
+    title: en
+      ? `${topic.en} | Everyday Cantonese | DSE Level Up`
+      : `${topic.zh}｜新來港・香港日常廣東話 | DSE Level Up`, // i18n-exempt: 中文 SEO title（英文版喺上面三元）
+    description: en
+      ? cantoneseSceneSeoDescriptionEn(topic.en)
+      : description, // i18n-exempt: 中文 SEO description（英文版喺上面三元）
+  }, `/cantonese/${topic.id}`, locale)
 }
 
 export default async function ScenePage({ params }: { params: Promise<{ sceneId: string }> }) {
@@ -51,11 +65,12 @@ export default async function ScenePage({ params }: { params: Promise<{ sceneId:
         '@type': 'LearningResource',
         '@id': `${SITE_ORIGIN}/cantonese/${topic.id}#resource`,
         url: `${SITE_ORIGIN}/cantonese/${topic.id}`,
-        name: `${topic.zh} — 新來港・香港日常廣東話`, // i18n-exempt: JSON-LD，server-only
+        name: `${topic.zh} — 新來港・香港日常廣東話`, // i18n-exempt: JSON-LD 中文名，alternateName 係英文名
+        alternateName: `${topic.en} — Everyday Cantonese for newcomers`,
         description: topic.whyZh, // i18n-exempt: 同上
         learningResourceType: 'Supplementary reference',
         educationalLevel: 'Hong Kong Diploma of Secondary Education (HKDSE)',
-        inLanguage: 'zh-HK',
+        inLanguage: ['zh-HK', 'en-HK'],
         isAccessibleForFree: true,
         audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
         provider: { '@id': `${SITE_ORIGIN}/#organization` },
@@ -70,10 +85,11 @@ export default async function ScenePage({ params }: { params: Promise<{ sceneId:
           {
             '@type': 'ListItem',
             position: 2,
-            name: '香港日常廣東話', // i18n-exempt: JSON-LD，server-only
+            name: '香港日常廣東話', // i18n-exempt: JSON-LD 中文名，alternateName 係英文名
+            alternateName: 'Everyday Cantonese for newcomers',
             item: `${SITE_ORIGIN}/cantonese`,
           },
-          { '@type': 'ListItem', position: 3, name: topic.zh },
+          { '@type': 'ListItem', position: 3, name: topic.zh, alternateName: topic.en },
         ],
       },
     ],

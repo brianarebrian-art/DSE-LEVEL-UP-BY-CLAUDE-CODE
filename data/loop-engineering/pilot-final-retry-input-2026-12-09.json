@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "self-review-final-retry.v1",
+  "source": "pilot-structural-retry-gate-2026-12-09",
+  "count": 4,
+  "items": [
+    {
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "topic": "mechanics",
+      "topicZh": "力學",
+      "difficulty": "medium",
+      "year": 2019,
+      "question": "質量 $2\\,\\text{kg}$ 的物體受合力後加速度為 $3\\,\\text{m/s}^2$，求合力。",
+      "options": [
+        "$6\\,\\text{N}$",
+        "$5\\,\\text{N}$",
+        "$1.5\\,\\text{N}$",
+        "$12\\,\\text{N}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$F = ma = 2 \\times 3 = 6\\,\\text{N}$。",
+      "reviewFeedback": [
+        "只可使用以下已註冊 Physics topicId：mechanics、electricity、heat、waves、optics、radioactivity、phys_hell_mechanics、phys_hell_elec_heat、phys_hell_wave_optics、kinematics、force_motion、pressure_density、work_energy。此題關於牛頓第二定律及合力，請選最準確的現有 ID，輸出 topic 必須等於該 ID 或其註冊中文標籤。"
+      ]
+    },
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "topic": "grammar",
+      "topicZh": "Grammar",
+      "difficulty": "medium",
+      "year": 2024,
+      "question": "Identify the sentence with correct subject–verb agreement:",
+      "options": [
+        "The team of researchers has published its findings.",
+        "The team of researchers have published its findings.",
+        "The team of researchers has published their findings.",
+        "The team of researchers having published its findings."
+      ],
+      "correctIndex": 0,
+      "explanation": "Treated as a single unit, \"the team\" takes a singular verb \"has\" and singular pronoun \"its\". Mixing \"has\" with \"their\" or \"have\" with \"its\" creates inconsistency.",
+      "reviewFeedback": [
+        "上一輪輸出不是完整 JSON。必須輸出完整 strict schema JSON，唔准截斷或省略欄位。"
+      ]
+    },
+    {
+      "sourceId": "zh_fc_1",
+      "subject": "chinese",
+      "topic": "fanwen_content",
+      "topicZh": "指定範文・內容",
+      "difficulty": "medium",
+      "year": 2024,
+      "question": "《論仁、論孝、論君子》中，孔子提出「克己復禮為仁」，當中「仁」的實踐關鍵在於？",
+      "options": [
+        "約束自己、使言行合乎禮",
+        "放縱本性、隨心所欲",
+        "追求財富與地位",
+        "遠離人群獨善其身"
+      ],
+      "correctIndex": 0,
+      "explanation": "「克己復禮為仁」謂約束自己的私欲，使言行回復合乎禮的規範，便是仁；孔子強調仁須由自身做起、見諸日常的克制與實踐，而非空談或縱欲。",
+      "reviewFeedback": [
+        "上一輪總分 94，低於 95。重新設計並逐項提升分數，所有 hard gates 必須 true。"
+      ]
+    },
+    {
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "topic": "ethical_theories",
+      "topicZh": "規範倫理學",
+      "difficulty": "medium",
+      "year": 2024,
+      "question": "效益主義（Utilitarianism）判斷行為對錯的根本標準是甚麼？",
+      "options": [
+        "行為所帶來的整體後果與最大幸福",
+        "行為是否符合不可違背的義務",
+        "行為者是否具備良好品格",
+        "行為是否合乎神的誡命"
+      ],
+      "correctIndex": 0,
+      "explanation": "效益主義屬後果論，以行為帶來的整體效益（最大多數人的最大幸福）為衡量標準，而非義務、品格或誡命。",
+      "reviewFeedback": [
+        "上一輪總分 77 且 hard gate 失敗。重新設計成課程範圍內、無敏感或羞辱內容、答案唯一、四選項有效的 MC 題；未能滿足就 REJECT。"
+      ]
+    }
+  ]
+}

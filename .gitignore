@@ -58,3 +58,13 @@ skills-lock.json
 
 # Error-system Agent B ephemeral audit appends (WORM DB is migration 0034)
 .grok-investigations/_audit/
+
+# Graphify local code map (never deploy / never commit)
+graphify-out/
+.graphify/
+
+# Preview questionnaire responses (local only; never commit, never deploy)
+.data/
+
+# Local/CI diagnostics (uploaded by Actions)
+/artifacts/

@@ -63,7 +63,7 @@ const CAUSE_HINT: Record<ReverseCause, { zh: string; en: string }> = {
 const CAUSE_LABEL: Record<ReverseCause, { zh: string; en: string }> = {
   A: { zh: '概念盲區', en: 'concept blind spots' },
   B: { zh: '審題陷阱', en: 'question-reading traps' },
-  C: { zh: '運算粗心', en: 'careless slips' },
+  C: { zh: '步驟出錯', en: 'working slips' },
 }
 
 function todayStr(now: number): string {

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round23-english-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:06:28.832Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "The proofreader checked the figures against the signed record on Tuesday, after the report had been completed on Monday. Choose the version in which every sentence is grammatically correct and the events are expressed consistently with this timeline.",
+      "options": [
+        "Each of the six editors has checked the revised notice, which the team completed on Monday. After the proofreader had compared the figures with the signed record on Tuesday, she sent the file to the printer. Having found a torn chart in the packet, the proofreader replaced it with a clearer chart. The principal recommended that the caption be shortened before printing. The final notice is intended to inform families, answer common questions, and direct them to the school website.",
+        "Each of the six editors has checked the revised notice, which the team completed on Monday. After the proofreader had compared the figures with the signed record on Tuesday, she sends the file to the printer. Having found a torn chart in the packet, the proofreader replaced it with a clearer chart. The principal recommended that the caption is shortened before printing. The final notice is intended to inform families, answer common questions, and direct them to the school website.",
+        "Each of the six editors has checked the revised notice, which the team completed on Monday. After the proofreader had compared the figures with the signed record on Tuesday, she sent the file to the printer. Having found a torn chart in the packet, the chart was replaced with a clearer one. The principal recommended that the caption be shortened before printing. The final notice is intended to inform families, answering common questions, and direct them to the school website.",
+        "Each of the six editors have checked the revised notice, which the team completed on Monday. After the proofreader had compared the figures with the signed record on Tuesday, she sent the file to the printer. Having found a torn chart in the packet, the chart was replaced with a clearer one. The principal recommended that the caption be shortened before printing. The final notice is intended to inform families, answer common questions, and direct them to the school website."
+      ],
+      "correctIndex": 0,
+      "explanation": "Only the first version maintains agreement, the stated timeline, a clear participle subject, the base verb after “recommended that,” and parallel infinitives.",
+      "sourceId": "en_gr_3",
+      "modelScore": 95,
+      "modelEvidence": [
+        "Source item tests subject–verb and pronoun agreement; the rewrite targets English grammar in a distinct context.",
+        "The correct option uses singular agreement, past perfect before past simple, a clearly controlled participle, subjunctive “be,” and parallel infinitives.",
+        "Each distractor contains at least two deliberate grammar or timeline errors.",
+        "The options are four distinct complete paragraphs; the correct answer is not established by length alone."
+      ]
+    }
+  ],
+  "rejected": []
+}

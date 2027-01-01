@@ -13,12 +13,17 @@ test('navigation labels use the plain name', () => {
   assert.match(dict, /paper: 'Printable practice set',/)
 })
 
-test('the brand name appears only as the page subtitle', () => {
+test('the plain name leads and the brand name is gone from visible copy', () => {
   const pw = readFileSync('app/paper-warrior/PaperWarriorClient.tsx', 'utf8')
   const h1 = pw.slice(pw.indexOf('<h1'), pw.indexOf('</h1>'))
   assert.match(h1, /列印練習卷/)
-  assert.match(readFileSync('app/paper-warrior/page.tsx', 'utf8'), /title: '列印練習卷 \| DSE Level Up'/)
-  assert.equal((strip(pw).match(/紙筆戰士/g) ?? []).length, 1, 'once, as the subtitle')
+  const page = readFileSync('app/paper-warrior/page.tsx', 'utf8')
+  assert.match(page, /title: en \? 'HKDSE printable practice papers \| DSE Level Up' : 'HKDSE 列印練習卷[^']*\| DSE Level Up'/)
+  assert.doesNotMatch(strip(page), /紙筆戰士|Paper Warrior/, 'brand name stays out of the page title')
+  // 品牌名已由可見文案全刪，副題改平實講法；唔可以靜靜加返。
+  assert.equal((strip(pw).match(/紙筆戰士|Paper Warrior/g) ?? []).length, 0, 'brand name gone from visible copy')
+  assert.match(pw, /用紙筆，一步一步做/)
+  assert.match(pw, /Pen and paper, step by step/)
   for (const f of ['app/answer-sheet/AnswerSheetClient.tsx', 'app/subjects/SubjectsView.tsx', 'components/Footer.tsx']) {
     assert.doesNotMatch(strip(readFileSync(f, 'utf8')), /紙筆戰士|Paper Warrior/, f)
   }

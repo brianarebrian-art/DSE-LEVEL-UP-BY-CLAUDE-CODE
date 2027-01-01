@@ -1,0 +1,66 @@
+{
+  "purpose": "還原紀錄。六條題的原文仍在題庫來源檔，沒有刪除，此檔不含題幹。",
+  "decidedOn": "2026-12-03",
+  "decisionZh": "創辦人批准從正式練習目錄收起六條已知客觀 C 級題。原因沿用 DUPLICATE_STEM。這不是按首輪 A／B 分級隱藏題目，也不是已驗證的 DSE+10%。",
+  "studentFacing": false,
+  "appliedToProductionDatabase": false,
+  "withdrawFile": "data/questions/withdrawn.json",
+  "withdrawReason": "DUPLICATE_STEM",
+  "restore": "npx tsx scripts/qbank/withdraw.mts --subject <subject> --id <id> --undo，然後 npm run gen:summary。不要對正式資料庫執行 sync-questions --push，除非另有批准。",
+  "items": [
+    {
+      "id": "zh_ch_106",
+      "subject": "chinese",
+      "topic": "chars_errors",
+      "grade": "C",
+      "gradeReasons": ["duplicate_stem"],
+      "source": "data/questions/chinese.ts",
+      "sourceNote": "編號由 zh_${prefix}_${++uid} 產生，前綴 ch。來源呼叫未刪，以免其後編號移位。收起只寫入 withdrawn.json。"
+    },
+    {
+      "id": "zh_ch_110",
+      "subject": "chinese",
+      "topic": "chars_errors",
+      "grade": "C",
+      "gradeReasons": ["duplicate_stem"],
+      "source": "data/questions/chinese.ts",
+      "sourceNote": "同 zh_ch_106。來源呼叫未刪。"
+    },
+    {
+      "id": "zh_ch_112",
+      "subject": "chinese",
+      "topic": "chars_errors",
+      "grade": "C",
+      "gradeReasons": ["duplicate_stem"],
+      "source": "data/questions/chinese.ts",
+      "sourceNote": "同 zh_ch_106。來源呼叫未刪。"
+    },
+    {
+      "id": "zh_ch_120",
+      "subject": "chinese",
+      "topic": "chars_errors",
+      "grade": "C",
+      "gradeReasons": ["duplicate_stem"],
+      "source": "data/questions/chinese.ts",
+      "sourceNote": "同 zh_ch_106。來源呼叫未刪。"
+    },
+    {
+      "id": "en_gr_1",
+      "subject": "english",
+      "topic": "grammar",
+      "grade": "C",
+      "gradeReasons": ["duplicate_stem"],
+      "source": "data/questions/english.ts",
+      "sourceNote": "編號由 en_${prefix}_${++uid} 產生，前綴 gr。en_gr_1 是第一次 id('gr')。來源呼叫未刪。"
+    },
+    {
+      "id": "en_gr_2",
+      "subject": "english",
+      "topic": "grammar",
+      "grade": "C",
+      "gradeReasons": ["duplicate_stem"],
+      "source": "data/questions/english.ts",
+      "sourceNote": "en_gr_2 是第二次 id('gr')。來源呼叫未刪。鄰近的 en_gr_3 不在本清單。"
+    }
+  ]
+}

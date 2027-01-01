@@ -39,7 +39,6 @@
   "Navbar": "",
   "NotTonightGate": "  children: unknown; // ReactNode",
   "OfflineBadge": "  className?: string;",
-  "OwlMark": "  size?: number;\n  className?: string;",
   "PersonalTimeline": "",
   "PracticeRankCard": "  className?: string;",
   "PracticeSupport": "",

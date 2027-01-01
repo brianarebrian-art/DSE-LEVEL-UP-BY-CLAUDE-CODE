@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, Pencil, Check, X } from 'lucide-react'
+import { ArrowLeft, CalendarDays, Pencil, Check, X } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import {
   buildLogEntries, buildActiveDays, isConsecutive, nodeSize, nodeTone, setMoodNote,
@@ -43,8 +43,10 @@ export default function LogicLogView() {
   const [draft, setDraft] = useState('')
 
   useEffect(() => {
-    setEntries(buildLogEntries())
-    setDays(buildActiveDays())
+    const read = () => { setEntries(buildLogEntries()); setDays(buildActiveDays()) }
+    read()
+    window.addEventListener('dse:cloud-extra', read)
+    return () => window.removeEventListener('dse:cloud-extra', read)
   }, [])
 
   const saveNote = (date: string) => {
@@ -81,8 +83,8 @@ export default function LogicLogView() {
         {days.total > 0 && (
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
  <div className="rounded-2xl border border-line bg-surface-raised p-5">
- <div className="flex items-center gap-2 mb-1 text-sm text-ink-muted">
- <span aria-hidden></span>
+              <div className="flex items-center gap-2 mb-1 text-sm text-ink-muted">
+                <CalendarDays size={14} aria-hidden className="text-accent" />
                 {en ? 'This month' : '本月溫習'}
               </div>
  <p className="text-3xl sm:text-4xl font-medium text-accent leading-tight">
@@ -93,8 +95,8 @@ export default function LogicLogView() {
               </p>
  </div>
  <div className="rounded-2xl border border-line bg-surface-raised p-5">
- <div className="flex items-center gap-2 mb-1 text-sm text-ink-muted">
- <span aria-hidden></span>
+              <div className="flex items-center gap-2 mb-1 text-sm text-ink-muted">
+                <CalendarDays size={14} aria-hidden className="text-gold" />
                 {en ? 'All time' : '總共溫習'}
               </div>
  <p className="text-3xl sm:text-4xl font-medium text-gold leading-tight">
@@ -115,7 +117,7 @@ export default function LogicLogView() {
                 ? 'Finish one practice session and the first marker appears here — even a single question counts.'
                 : '做完一節練習，第一個節點就會出現——就算只做一題都算。'}
             </p>
- <Link href="/subjects" className="inline-flex items-center min-h-11 px-5 rounded-xl bg-accent-strong text-white font-medium">
+ <Link href="/#quick-start" className="inline-flex items-center min-h-11 px-5 rounded-xl bg-accent-strong text-on-accent font-medium">
               {en ? 'Start practising' : '開始練習'}
             </Link>
  </div>
@@ -128,7 +130,7 @@ export default function LogicLogView() {
                   {/* 連續日子之間的發光連接線（規格書 §模組一）。非連續就不畫，
                       空白本身就是誠實的表達，不用虛線去暗示「你斷了」。 */}
                   {linked && (
-                    <span aria-hidden className="absolute left-[7px] -top-8 h-8 w-px bg-gradient-to-b from-transparent to-accent/50" />
+                    <span aria-hidden className="absolute left-[7px] -top-8 h-8 w-px bg-accent/40" />
  )}
  <span
                     aria-hidden
@@ -181,7 +183,7 @@ export default function LogicLogView() {
                             placeholder={en ? 'e.g. finally got independent events' : '例如：終於搞懂咗獨立事件'}
                             className="flex-1 text-sm rounded-xl border border-line bg-surface-sunken px-3 py-2 text-ink"
                           />
- <button onClick={() => saveNote(e.date)} aria-label={en ? 'Save note' : '儲存備註'} className="min-h-11 min-w-11 grid place-items-center rounded-xl bg-accent-strong text-white">
+ <button onClick={() => saveNote(e.date)} aria-label={en ? 'Save note' : '儲存備註'} className="min-h-11 min-w-11 grid place-items-center rounded-xl bg-accent-strong text-on-accent">
  <Check className="w-4 h-4" />
  </button>
  <button onClick={() => setEditing(null)} aria-label={en ? 'Cancel' : '取消'} className="min-h-11 min-w-11 grid place-items-center rounded-xl border border-line text-ink-muted">

@@ -15,7 +15,9 @@ test('Organization lists the logo and only the official accounts the site links'
 })
 
 test('/about emits FAQPage from the same list the page shows', () => {
-  assert.match(read('app/about/page.tsx'), /faqPageSchema\(localiseFaq\(ABOUT_FAQS, false\)/)
+  const about = read('app/about/page.tsx')
+  assert.match(about, /faqPageSchema\(localiseFaq\(ABOUT_FAQS, en\), `\$\{SITE_ORIGIN\}\/about`, en \? 'en' : 'zh-HK'\)/)
+  assert.match(about, /<JsonLd data=\{faqJsonLd\(en\)\} \/>/)
   const c = read('components/FAQSection.tsx')
   assert.match(c, /ABOUT_FAQS\.map\(/)
   assert.doesNotMatch(c, /const FAQS/, 'a second copy of the FAQ text would drift from the structured data')
@@ -24,14 +26,34 @@ test('/about emits FAQPage from the same list the page shows', () => {
   assert.equal(schema.mainEntity.length, ABOUT_FAQS.length)
   assert.equal(schema.mainEntity[0].name, ABOUT_FAQS[0].qZh)
   assert.equal(schema.mainEntity[0].acceptedAnswer.text, ABOUT_FAQS[0].aZh)
+  const schemaEn = faqPageSchema(localiseFaq(ABOUT_FAQS, true), 'https://example.test/about', 'en')
+  assert.equal(schemaEn.mainEntity.length, ABOUT_FAQS.length)
+  assert.equal(schemaEn.mainEntity[0].name, ABOUT_FAQS[0].qEn)
+  assert.equal(schemaEn.mainEntity[0].acceptedAnswer.text, ABOUT_FAQS[0].aEn)
 })
 
-test('subject pages build the visible FAQ and FAQPage with the same function and counts', () => {
+test('homepage FAQ titles use function wording and clean text in visible copy and schema', () => {
+  const titlesZh = ABOUT_FAQS.map((f) => f.qZh)
+  const titlesEn = ABOUT_FAQS.map((f) => f.qEn)
+  assert.ok(titlesZh.includes('有咩閱讀同舒適支援？'))
+  assert.ok(titlesEn.includes('What reading and comfort support is there?'))
+  assert.ok(titlesZh.includes('點練選擇題判斷？'))
+  assert.ok(!titlesZh.some((t) => t.includes('SEN') || t.includes('\uFFFD')))
+  assert.ok(!titlesEn.some((t) => t.includes('SEN') || t.includes('\uFFFD')))
+  const schema = faqPageSchema(localiseFaq(ABOUT_FAQS, false), 'https://example.test/')
+  const schemaTitles = schema.mainEntity.map((f) => f.name)
+  assert.ok(schemaTitles.includes('有咩閱讀同舒適支援？'))
+  assert.ok(schemaTitles.includes('點練選擇題判斷？'))
+})
+
+test('cached subject FAQPage uses the same count-free answers as the visible FAQ', () => {
   const page = read('app/subjects/[subject]/page.tsx')
-  assert.match(page, /faqPageSchema\(faq,/)
-  assert.match(page, /subjectFaq\(\s*\{ id: meta\.id, name: meta\.name, nameEn: meta\.nameEn, mc: mcCount, written: writtenCount, topics \},\s*false,/)
+  assert.match(page, /faqPageSchema\(subjectGeneralFaq\(false\)/)
+  assert.doesNotMatch(page, /mcCount|writtenCount|SUBJECT_SUMMARY|readLiveBankCounts/)
   const view = read('app/subjects/[subject]/SubjectDetailView.tsx')
-  assert.match(view, /subjectFaq\(\s*\{ id: meta\.id, name: meta\.name, nameEn: meta\.nameEn, mc: typeCounts\.mc, written: writtenCount, topics \},\s*en,/)
+  assert.match(view, /subjectGeneralFaq\(en\)/)
+  assert.match(view, /inventory === null/)
+  assert.match(view, /inventory\.total/)
   assert.match(view, /faq\.map\(/)
 })
 

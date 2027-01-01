@@ -95,7 +95,7 @@ export default function MasteryRing({
       </div>
 
       <span className="mt-2 text-xs text-ink-soft leading-snug line-clamp-2">{label}</span>
-      <span className="text-[10px] text-ink-muted mt-0.5" style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <span className="text-xs text-ink-muted mt-0.5" style={{ fontVariantNumeric: 'tabular-nums' }}>
         {safeCorrect}/{safeTotal}
         {thin ? (en ? ' · small sample' : ' · 樣本仲少') : ''}
       </span>

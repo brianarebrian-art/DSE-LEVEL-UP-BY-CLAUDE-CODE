@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "hard-redesign-round5-input.v1",
+  "source": "round4 independent results",
+  "count": 5,
+  "items": [
+    {
+      "id": "selfrev-v2-phy_fma_1",
+      "type": "mc",
+      "topicId": "mechanics",
+      "topic": "力學",
+      "difficulty": "hard",
+      "question": "一部質量為 20 kg 的測試車在水平直軌上由靜止出發。全程都有大小為 10 N、方向與運動相反的滾動阻力。馬達先以 50 N 推車 4 s，隨後改以 30 N 推車 3 s；之後馬達關掉，另施加 30 N 的煞車力，直至車停下。各力保持不變，車沿直線運動。起點前方 76 m 設有一條地面標線。以下哪份計算記錄及停止位置判斷正確？",
+      "options": [
+        "兩段推進距離為 16.0 m、28.5 m；煞車距離為 30.3 m，總距離 74.8 m，停在線前。",
+        "兩段推進距離為 16.0 m、28.5 m；煞車距離為 40.3 m，總距離 84.8 m，停在線後。",
+        "兩段推進距離為 16.0 m、30.8 m；煞車距離為 39.1 m，總距離 85.9 m，停在線後。",
+        "兩段推進距離為 16.0 m、4.5 m；煞車距離為 30.3 m，總距離 50.8 m，停在線前。"
+      ],
+      "correctIndex": 0,
+      "explanation": "兩段加速度為 2、1 m/s²，末速為 11 m/s；推進共行 44.5 m。煞車合力 40 N，減速度 2 m/s²，煞車距離 30.25 m；總距離 74.75 m，小於 76 m。",
+      "sourceId": "phy_fma_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "推進第一段淨力為 40 N，加速度 2 m/s²，末速 8 m/s，路程 16 m。",
+        "第二段淨力為 20 N，加速度 1 m/s²，末速 11 m/s，路程 28.5 m。",
+        "煞車時總阻力為 40 N，減速度 2 m/s²，停止距離 30.25 m。",
+        "總停止距離 74.75 m，小於標線距離 76 m；其餘選項各有明示的計算偏差。"
+      ],
+      "subject": "physics",
+      "reviewFeedback": [
+        "第五輪定點重構：上一輪獨立分數 90/100，仍不得發布。",
+        "淨加速度依次為 2、1、−2 m/s²，三段距離合計 74.75 m，選項 A 正確。",
+        "推進末速為 11 m/s；煞車時滾動阻力仍存在，總減速力為 40 N。",
+        "各選項計算記錄清晰，只有 A 的數值及停止位置判斷正確。",
+        "加入一個必須由末速度／位移反推時間或檢查分段條件的判斷，四個選項分別對應符號、單位、分段或停止條件錯誤。",
+        "所有資料、定義、單位、限制必須在題幹明示；四個選項要對應不同中間步驟錯誤；若不能同時保證唯一答案與難度，輸出 REJECT。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-chem_nmM_1",
+      "type": "mc",
+      "topicId": "stoichiometry",
+      "topic": "化學計量",
+      "difficulty": "hard",
+      "question": "將 10.0 g 固體樣本完全溶於水，配成 250.0 cm³ 溶液；樣本中只有 Na₂SO₄ 提供 SO₄²⁻，其質量百分率為 80.0%。取其中 150.0 cm³，加入含有 20.0 cm³、0.400 mol dm⁻³ BaCl₂ 的反應容器，再加入同濃度的 BaCl₂ 溶液。反應為 BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl。假設反應完全、無副反應；生成的 BaSO₄ 中有 90.0% 可被收集。若要收集 5.00 g 乾燥 BaSO₄，還須加入多少 BaCl₂ 溶液？已知 Mᵣ(Na₂SO₄)=142、Mᵣ(BaSO₄)=233。",
+      "options": [
+        "39.6 cm³",
+        "33.6 cm³",
+        "59.6 cm³",
+        "28.2 cm³"
+      ],
+      "correctIndex": 0,
+      "explanation": "取樣含 SO₄²⁻ 0.0338 mol，足以生成 5.00÷0.90=5.56 g BaSO₄。需 BaCl₂ 共 0.0238 mol；扣除已有 0.00800 mol，另需 39.6 cm³。",
+      "sourceId": "chem_nmM_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "由 8.00 g Na₂SO₄ 得原溶液含 0.0563 mol，150.0/250.0 取樣後含 0.0338 mol。",
+        "目標需形成 5.00/0.900=5.56 g BaSO₄，即 0.0238 mol，少於取樣的硫酸根。",
+        "按 1:1 比例需 BaCl₂ 共 0.0238 mol；已有 0.00800 mol，新增體積為 39.6 cm³。",
+        "其餘選項分別對應忽略回收率、忽略已有試劑，或把收集率乘錯方向。"
+      ],
+      "subject": "chemistry",
+      "reviewFeedback": [
+        "第五輪定點重構：上一輪獨立分數 94/100，仍不得發布。",
+        "所需 BaSO₄ 生成量為 5.00÷0.90=5.56 g，對應 0.0238 mol BaCl₂。",
+        "已有 0.00800 mol BaCl₂，另需 39.6 cm³ 的 0.400 mol dm⁻³ 溶液。",
+        "取樣含 0.0338 mol Na₂SO₄，足量；四個選項中只有一個符合計算。",
+        "目前 94 分；保留沉澱產率與溶液濃度計算，再加入限制試劑或純度／過量檢查，令最後答案不能由一條比例直接得到。",
+        "所有資料、定義、單位、限制必須在題幹明示；四個選項要對應不同中間步驟錯誤；若不能同時保證唯一答案與難度，輸出 REJECT。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "An inventory note records: one sealed box holds four cards; each card names a different bird; the box is dry; and two volunteers checked all four cards and both signed the log. Which sentence reports these facts and uses correct subject–verb agreement throughout?",
+      "options": [
+        "The sealed box, which contains four cards that each name a different bird, remain dry, and the two volunteers who checked every card have signed the log.",
+        "The sealed box, which contains four cards that each names a different bird, remains dry, and the two volunteers who checked every card have signed the log.",
+        "The sealed box, which contains four cards that each name a different bird, remains dry, and the two volunteers who checked every card have signed the log.",
+        "The sealed box, which contains four cards that each name a different bird, remains dry, and the two volunteers who checked every card has signed the log."
+      ],
+      "correctIndex": 2,
+      "explanation": "“Box” takes “contains” and “remains”; plural “cards” takes “name”; plural “volunteers” takes “have.” Only option C has all four forms correct.",
+      "sourceId": "en_gr_3",
+      "modelScore": 96,
+      "modelEvidence": [
+        "題幹列明盒子、卡片、乾燥狀態及兩名志願者的紀錄。",
+        "四個選項各有四個相同位置的動詞形式，三個干擾項各含一處主謂一致錯誤。",
+        "正解中的 box 為單數、cards 與 volunteers 為複數，動詞形式可由題幹及句法核對。",
+        "新情境和措辭不同於輸入題目；本審查只判斷是否明顯複製措辭。"
+      ],
+      "subject": "english",
+      "reviewFeedback": [
+        "第五輪定點重構：上一輪獨立分數 86/100，仍不得發布。",
+        "選項 C 的主謂一致正確；其餘選項各有一處動詞形式錯誤。",
+        "題目屬英語文法範圍，且答案可由題幹及基本文法知識確認。",
+        "難度偏基礎，主要考查主謂一致，額外推理有限。",
+        "完全重寫為資料自足的兩個獨立 grammar constraints（例如 collective noun + relative clause + tense consistency），所有句子內容只使用題幹已提供的事實；禁止加入 record 未提及的新語意條件。",
+        "所有資料、定義、單位、限制必須在題幹明示；四個選項要對應不同中間步驟錯誤；若不能同時保證唯一答案與難度，輸出 REJECT。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-geo_hz_1",
+      "type": "mc",
+      "topicId": "plate_hazards",
+      "topic": "板塊與自然災害",
+      "difficulty": "hard",
+      "question": "某海溝呈南北走向，西側是洋板塊，東側是大陸板塊。GPS量得兩板塊速度分量如下；向東及向北均定為正方向。\n\n| 觀測位置 | 東向速度分量 | 北向速度分量 |\n|---|---:|---:|\n| 海溝西側洋板塊 | +4 cm/年 | +2 cm/年 |\n| 海溝東側大陸板塊 | −2 cm/年 | −1 cm/年 |\n\n由海溝向東量度的地震震源深度為：距海溝30、90、150 km處分別是18、62、108 km。火山帶位於海溝以東190 km處。\n\n本題的判讀規則：法線方向的相向速度分量相加，得出靠攏率；沿海溝的相對速度以洋板塊北向分量減去大陸板塊北向分量計算。若陸側震源隨離海溝距離增加而加深，表示洋板塊向陸側傾沒。本題設定相容的火山弧位置為海溝陸側100至250 km。哪項判斷與全部資料相符？",
+      "options": [
+        "靠攏率為2 cm/年，沿海溝相對移動向北3 cm/年；洋板塊向東俯衝，火山帶位置相容。",
+        "靠攏率為6 cm/年，沿海溝相對移動向南3 cm/年；洋板塊向東俯衝，火山帶位置相容。",
+        "靠攏率為6 cm/年，沿海溝相對移動向北3 cm/年；洋板塊向西俯衝，火山帶位置相容。",
+        "靠攏率為6 cm/年，沿海溝相對移動向北3 cm/年；洋板塊向東俯衝，火山帶位置相容。"
+      ],
+      "correctIndex": 3,
+      "explanation": "法線靠攏率為4−(−2)=6 cm/年；沿海溝相對分量為2−(−1)=3 cm/年向北。震源向陸側加深支持洋板塊向東俯衝；190 km亦在指定火山弧範圍內。",
+      "sourceId": "geo_hz_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "法線靠攏率按題內規則計算為4−(−2)=6 cm/年。",
+        "沿海溝相對速度按指定次序計算為2−(−1)=3 cm/年向北。",
+        "震源向東加深，且火山帶距離190 km落在題定範圍內。",
+        "四個選項互異，分別測試速率、沿溝方向、俯衝方向及完整判讀。"
+      ],
+      "subject": "geography",
+      "reviewFeedback": [
+        "第五輪定點重構：上一輪獨立分數 93/100，仍不得發布。",
+        "相向的東西向速度分量合計為6 cm/年，沿海溝相對速度向北3 cm/年。",
+        "震源向東加深支持洋板塊向東俯衝；火山帶190 km符合題定範圍。",
+        "只有選項D與所有資料及判讀規則相符。",
+        "保留速度向量、俯衝方向、震源深度與火山帶資料，再加入比例／距離換算或判斷哪個觀察最能支持結論；所有規則明寫。",
+        "所有資料、定義、單位、限制必須在題幹明示；四個選項要對應不同中間步驟錯誤；若不能同時保證唯一答案與難度，輸出 REJECT。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-ict_b2d_1",
+      "type": "mc",
+      "topicId": "data_representation",
+      "topic": "資料表示與處理",
+      "difficulty": "hard",
+      "question": "四筆感測記錄各含兩個 7 位元無號二進位數。系統先把每筆的兩個數相加，只有總和可存入 7 位元無號欄位（範圍 0 至 127）且是 4 的倍數時，才保留該記錄；最後選出總和最大的合格記錄。應選哪筆？\n\n| 記錄 | 數值一 | 數值二 |\n|---|---|---|\n| P | 0101101₂ | 0011011₂ |\n| Q | 0110010₂ | 0101111₂ |\n| R | 0111001₂ | 0110111₂ |\n| S | 1100001₂ | 0100011₂ |",
+      "options": [
+        "選取記錄 P；總和為 72。",
+        "選取記錄 Q；總和為 97。",
+        "選取記錄 S；總和為 132。",
+        "選取記錄 R；總和為 112。"
+      ],
+      "correctIndex": 3,
+      "explanation": "P=45+27=72、Q=50+47=97、R=57+55=112、S=97+35=132。只有 P、R 符合可存範圍及 4 的倍數條件；R 的總和較大。",
+      "sourceId": "ict_b2d_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "P、Q、R、S 的十進制總和依次為 72、97、112、132。",
+        "P、R 符合 0 至 127 範圍及 4 的倍數條件，R 的總和較大。",
+        "四個選項分別對應選錯合格記錄、忽略倍數條件、忽略欄位範圍及正確判斷。",
+        "題幹明示位元數、無號範圍、運算方式、篩選條件及最終選取準則。"
+      ],
+      "subject": "ict",
+      "reviewFeedback": [
+        "第五輪定點重構：上一輪獨立分數 90/100，仍不得發布。",
+        "四筆二進位數換算及總和均正確；只有 P、R 符合條件，最大者為 R。",
+        "四個選項有效，且只有一個正確答案。",
+        "題目屬 ICT 數據表示範圍，沒有敏感或危險內容。",
+        "保留多筆二進位換算，再加入 5-bit overflow 或 signed/unsigned 明確比較及 XOR/AND 一項已在課程內的操作；所有位元規則明寫。",
+        "所有資料、定義、單位、限制必須在題幹明示；四個選項要對應不同中間步驟錯誤；若不能同時保證唯一答案與難度，輸出 REJECT。"
+      ]
+    }
+  ]
+}

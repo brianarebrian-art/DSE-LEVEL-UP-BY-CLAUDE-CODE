@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:22:19.324Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round30-math-retry-input-2026-12-09.json",
+  "count": 1,
+  "eligibleCount": 1,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "數學",
+          "topic": "二次方程",
+          "difficulty": "hard",
+          "question": "設二次式為 \\(P(x)=x^2+ax+b\\)，其中 \\(a,b\\) 為常數。下表列出兩個輸入值及相應的 \\(P(x)\\) 值：\n\n| \\(x\\) | \\(-1\\) | \\(2\\) |\n|---|---:|---:|\n| \\(P(x)\\) | \\(10\\) | \\(-2\\) |\n\n若 \\(P(x)=0\\)，並且只接受符合 \\(x>2.5\\) 的解，應選哪個值？",
+          "options": [
+            "\\(x=1\\)",
+            "\\(x=2\\)",
+            "\\(x=4\\)",
+            "\\(x=-4\\)"
+          ],
+          "correctIndex": 2,
+          "explanation": "代入表中數值，得 \\(-a+b=9\\)、\\(2a+b=-6\\)，故 \\(a=-5,b=4\\)。因此 \\(P(x)=(x-1)(x-4)\\)，根為 1、4；只有 4 大於 2.5。",
+          "difficultyDelta": "比直接解已給定方程多出由兩筆資料求係數、解方程及套用解的限制三個相依步驟，屬適度提升。",
+          "originalityNote": "改用表格資料重建二次式並篩選解；與原題的方程、情境及選項結構不同。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 99
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由表中兩組輸入輸出可列出兩條關於係數的方程，解得唯一的二次式。",
+          "因式分解後的兩個根是 1 和 4；限制條件只保留 4。",
+          "四個選項互異，且新題沒有沿用輸入題的方程或選項措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2919,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2342,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1350
+        },
+        "total_tokens": 4272,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

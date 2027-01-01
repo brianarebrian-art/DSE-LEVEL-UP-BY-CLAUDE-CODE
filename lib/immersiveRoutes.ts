@@ -17,12 +17,10 @@
 // 冇嘅話學生會困死喺全屏狀態，只剩瀏覽器返回掣。
 // （原本仲有 '/focus'。2026-09-05 Brian 剷除「專注」功能（536397f）時漏咗清，
 //  指住一條唔存在嘅路由；2026-09-19 補清。sitemap 同 mascot 嗰兩行亦一併清走。）
+// Ho 2026-12-14：成個網站任何學生頁面固定頂部同底部。
+// 練習／呼吸／列印卷／答題紙唔再收起 Navbar／底欄。
+// 只保留 Founder OS 例外：佢自帶完整 Shell，疊學生欄會雙層遮擋。
 export const IMMERSIVE_ROUTES = [
-  '/practice',
-  '/relax',
-  '/paper-warrior',
-  '/answer-sheet',
-  // Founder OS 自帶完整 Shell；唔好再疊學生 Navbar／Sidebar／底欄。
   '/founder',
 ] as const
 

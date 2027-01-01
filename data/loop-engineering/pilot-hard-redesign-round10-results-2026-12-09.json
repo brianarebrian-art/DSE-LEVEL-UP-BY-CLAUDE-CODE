@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:41:54.255Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round10-input-2026-12-09.json",
+  "count": 2,
+  "eligibleCount": 1,
+  "rejectedCount": 0,
+  "errorCount": 1,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": null,
+      "usage": {
+        "completion_tokens": 4096,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 4096,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1170
+        },
+        "total_tokens": 5269,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 1,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "chemistry",
+          "topic": "stoichiometry",
+          "difficulty": "hard",
+          "question": "某小組測試集氣裝置能否回收到理論氫氣量至少 70%。一份含惰性物質的鎂樣本與硫酸反應：Mg + H₂SO₄ → MgSO₄ + H₂。試驗資料如下：\n\n| 資料 | 數值 |\n|---|---:|\n| 樣本質量 | 4.86 g |\n| 鎂的質量百分純度 | 80.0% |\n| 硫酸濃度 | 0.300 mol dm⁻³ |\n| 硫酸體積 | 400 cm³ |\n| 收集到的氫氣體積 | 2.16 dm³ |\n\n氣體在室溫及壓力下量度，摩爾體積為 24.0 dm³ mol⁻¹；鎂的摩爾質量為 24.3 g mol⁻¹。所有數值視為精確，且沒有副反應。限量試劑完全反應；未收集的氣體不代表未反應。哪份報告正確列出限量試劑、理論氫氣體積、收集率、未反應鎂質量，並判斷裝置是否達標？",
+          "options": [
+            "硫酸；2.88 dm³；75.0%；0.972 g；達標",
+            "鎂；3.84 dm³；56.3%；0.000 g；未達標",
+            "硫酸；2.88 dm³；75.0%；1.944 g；達標",
+            "硫酸；2.16 dm³；100%；0.972 g；達標"
+          ],
+          "correctIndex": 0,
+          "explanation": "純鎂為 3.888 g，即 0.160 mol；硫酸為 0.120 mol，故硫酸限量。理論氫氣為 2.88 dm³，收集率 75.0%。剩餘鎂為 0.040 mol，即 0.972 g；收集率達 70% 門檻。",
+          "difficultyDelta": "須先由純度求鎂的物質的量，再按方程式判定限量試劑，接着計算理論氣體量、收集率及剩餘鎂，最後依門檻作實驗設計判斷。",
+          "originalityNote": "改用鎂與硫酸的氣體收集測試，新增回收率門檻及剩餘金屬判斷，未沿用輸入題目的措辭與反應情境。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 99
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "純鎂質量為 3.888 g，即 0.160 mol；硫酸為 0.120 mol。",
+          "反應比例為 1:1，因此硫酸限量，理論氫氣為 0.120 mol。",
+          "理論體積 2.88 dm³；收集率 2.16 ÷ 2.88 = 75.0%。",
+          "剩餘鎂為 0.040 mol，即 0.972 g；75.0% 高於 70% 門檻。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3477,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2496,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 2102
+        },
+        "total_tokens": 5582,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

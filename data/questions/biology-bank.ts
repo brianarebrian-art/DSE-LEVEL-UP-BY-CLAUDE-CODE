@@ -1,5 +1,6 @@
 import type { Question } from './types'
 import { createBank, n, qty, round, type TopicMeta, type FwMeta } from './_parametric'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 // ═══════════════════════════════════════════════════════════════════════════
 // biology-bank.ts —— 生物科參數化母模板（2026-08-29）
@@ -451,4 +452,5 @@ for (const trait of ['黑毛', '高莖', '紅花', '圓粒']) {
   }
 }
 
+rewriteWpR1Bank(b.bank)
 export const biologyBank3Questions: Question[] = b.bank

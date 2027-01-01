@@ -1,0 +1,42 @@
+{
+  "work_package": "WP-PREFLIGHT-001",
+  "generatedAt": "2026-12-09T03:34:30.000Z",
+  "project": "DSE-LEVEL-UP",
+  "supabaseProjectRef": "aegekxapxgcfdrkzisis",
+  "sourceOfTruthForStudentTarget": {
+    "source": "data/questions/load.ts::loadSubjectQuestions(skipUpgradeOverlay=true)",
+    "subjects": 25,
+    "count": 26620,
+    "uniqueIds": 26620,
+    "duplicateIds": 0
+  },
+  "questionBankVersions": {
+    "rows": 25,
+    "countSum": 26620,
+    "countsMatchStudentTarget": true,
+    "note": "Per-subject counts were read from public.question_bank_versions."
+  },
+  "qualityReviews": {
+    "rows": 26645,
+    "distinctQuestionIds": 26645,
+    "approvedRows": 26645,
+    "approvedDecisions": 26645,
+    "deltaFromStudentTarget": 25,
+    "note": "This is a review catalog, not the student-serving question source."
+  },
+  "liveQuestionsTable": {
+    "rows": 360,
+    "publishedRows": 360,
+    "subjects": ["english", "history", "math", "physics"],
+    "note": "This table is a 360-row subset and is not the 26,620-question student bank."
+  },
+  "releaseStatus": "BLOCKED",
+  "blockers": [
+    "The existing full-upgrade ledger is historical 26,428 metadata and does not cover all 26,620 target IDs.",
+    "The existing deterministic upgrade is structural overlay only; empirical difficulty calibration is insufficient.",
+    "No automatic release was performed in this preflight."
+  ],
+  "databaseWrites": 0,
+  "questionDeletions": 0,
+  "deployments": 0
+}

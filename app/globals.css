@@ -63,6 +63,11 @@
   --color-accent-hover: #3E555B;
   --color-accent-soft: #7C9AA6;    /* 裝飾／圖表；唔做唯一字色 */
   --color-on-accent: #FFFFFF;
+  /* 品牌綠（2026-12-11 六項大改③）：由吉祥物 hoodie 嘅鼠尾草綠抽出、壓深至 AA。
+     淺色 #3E6B4F 落奶油三底面 5.41／6.04／5.17；深色主題覆寫 #9AB89D 落深底 8.13／7.18／6.28。
+     只准落奶油／深色底做標題裝飾線、數字同吉祥物周邊；深青／陶土實底唔用綠字（對比唔夠）。 */
+  --color-brand: #3E6B4F;
+  --color-brand-soft: #DCE8DC; /* 裝飾底襯（拱形底等），唔載字 */
   --color-line: rgba(44, 42, 41, 0.08);
   --color-line-strong: rgba(44, 42, 41, 0.16);
 
@@ -210,6 +215,8 @@
      （5.87 → 4.85），不過仍然過 AA，所以照跟色表。
      全站 44 處全部係 bg-accent-hover，零處做字色 —— 已核。 */
   --color-on-accent: var(--color-ml-on-brand);      /* #1a1917 */
+  --color-brand: #9AB89D; /* 深底 AA 8.13／7.18／6.28 */
+  --color-brand-soft: #2E3B30; /* 裝飾底襯，唔載字 */
 
   /* 規格 --border-subtle / --border-hover 原值照收。實測疊落卡面 (#252422)：
      0.06 → #312f2d，對比 1.16；0.12 → #3c3b37，對比 1.38。
@@ -468,6 +475,30 @@ body {
   overflow-wrap: break-word;
 }
 
+/* 閱讀排版（2026-12-12 audit-fix worker C）—— 只畀明確標記嘅標題／正文／
+   短標籤用，唔全站亂加：pretty 減少段尾孤字（「需要。」「值。」「可以。」
+   單獨跌落最後一行）；balance 令短標題兩行長度接近；keep-all 只用喺
+   短中文詞組／標誌，令佢哋唔喺詞中間斷。keep-all 必須配 overflow-wrap，
+   否則 200% 字級下長詞組會撐爆 320px 欄而唔係斷行。 */
+.reading-pretty { text-wrap: pretty; }
+.heading-balance { text-wrap: balance; }
+.cjk-keep { word-break: keep-all; overflow-wrap: break-word; }
+.badge-keep {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  max-width: 100%;
+  min-width: 0;
+  line-height: 1.35;
+  text-align: center;
+}
+/* 150%／200% 字級（root 24px／32px 或瀏覽器縮放）唔裁切：
+   固定 height 嘅掣改 min-height，文字長咗就自己長高；
+   flex／grid 子項准縮（min-width:0），長英文詞／URL 斷得開。 */
+.practice-next-bar .practice-next-btn, .practice-next-bar .practice-retry-btn,
+.practice-check-bar .practice-next-btn, .practice-check-bar .practice-retry-btn { height: auto; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+
+
 .katex {
   font-size: 1em;
 }
@@ -476,19 +507,21 @@ body {
    純 CSS + Intersection Observer（app/page.tsx 加 .visible）；無 GSAP/Framer。
    尊重 prefers-reduced-motion：關咗動畫嘅用戶直接顯示，唔郁。 */
 .animate-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0, 0, 0.2, 1), transform 0.7s cubic-bezier(0, 0, 0.2, 1);
+  /* 2026-12-12 第三輪真機修復：基礎樣式必須可見。舊版 opacity:0 等
+     IntersectionObserver 加 .visible，JS 一慢／停，成段內容就空白。 */
+  opacity: 1;
+  transform: none;
+  transition: opacity 420ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
   will-change: opacity, transform;
 }
 .animate-on-scroll.visible {
   opacity: 1;
   transform: translateY(0);
 }
-.stagger-1 { transition-delay: 0.08s; }
-.stagger-2 { transition-delay: 0.16s; }
-.stagger-3 { transition-delay: 0.24s; }
-.stagger-4 { transition-delay: 0.32s; }
+.stagger-1 { transition-delay: 0.05s; }
+.stagger-2 { transition-delay: 0.1s; }
+.stagger-3 { transition-delay: 0.15s; }
+.stagger-4 { transition-delay: 0.2s; }
 @media (prefers-reduced-motion: reduce) {
   .animate-on-scroll { opacity: 1; transform: none; transition: none; }
 }
@@ -500,8 +533,8 @@ body {
    A keyframe runs on first paint without JavaScript. The base style is visible,
    so `animation: none` leaves the content showing, not hidden. */
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
+  from { transform: translateY(10px); }
+  to   { transform: none; }
 }
 .hero-rise { animation: hero-rise 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .hero-rise-1 { animation-delay: 0.04s; }
@@ -515,10 +548,10 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: rgba(74, 101, 108, 0.45);
   border-radius: 3px;
 }
 
@@ -534,12 +567,12 @@ body {
    人手畫嘅 cubic-bezier 換成物理算出嚟嘅減速曲線。
    會過衝嘅彈簧曲線【冇】加入 —— 詳見下方彈簧曲線一節嘅說明。 */
 @keyframes pop-in {
-  0% { transform: scale(0.9); opacity: 0; }
+  0% { transform: scale(0.9); }
   100% { transform: scale(1); opacity: 1; }
 }
 
 @keyframes slide-up {
-  from { transform: translateY(20px); opacity: 0; }
+  from { transform: translateY(20px); }
   to { transform: translateY(0); opacity: 1; }
 }
 
@@ -582,9 +615,17 @@ body {
    flattens the dark theme into bordered white blocks with black text so the
    diagnostic report / writing draft prints legibly. Opt out with `.print-keep`.
    ─────────────────────────────────────────────────────────────────────────── */
+/* P0-3：螢幕預覽闊表可橫捲；段落頁腳只喺列印顯示。 */
+.print-table-wrap {
+  overflow-x: auto;
+}
+.exam-section-footer {
+  display: none;
+}
+
 @media print {
   /* 1 — hide site chrome & all interactive controls
-     ⚠️ `footer` 必須寫 `:not(.print-keep)`。原本淨係寫 `footer`，一併殺埋紙筆戰士
+  ⚠️ `footer` 必須寫 `:not(.print-keep)`。原本淨係寫 `footer`，一併殺埋紙筆戰士
      卷面【自己嗰個】頁腳 —— 而卷號、對答案指示、HKEAA 免責聲明全部喺入面。
      即係印出嚟嘅試卷一直冇卷號（「打返卷號重開同一份卷」喺實體紙上根本行唔通）
      亦冇免責聲明（憲章 §4 要求每頁顯示）。2026-08-14 加 QR 時用瀏覽器實測揭發。
@@ -595,6 +636,12 @@ body {
   .no-print,
   nextjs-portal {
     display: none !important;
+  }
+
+  /* 筆記 PDF 末頁 QR：只用 print media，唔好用 sm:break-before-auto（A4 闊過 sm 會清走分頁） */
+  .print-qr-break {
+    break-before: page;
+    page-break-before: always;
   }
 
   /* 2 — white A4 surface, black ink */
@@ -651,6 +698,64 @@ body {
   .paper-q {
     break-inside: avoid;
   }
+  /* P0-3 Bug 1：全站 layout padding print reset。AppShell main 嘅
+     pt-16/md:pl-20 同紙筆戰士 wrapper px-4 py-8 喺紙上會將卷面
+     推右縮窄（內容闊 180→約 150mm）；紙上邊距只由 @page 話事。 */
+  main {
+    padding: 0 !important;
+  }
+  .paper-page-wrap {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  /* P0-3：成份卷唔准食 .rounded-2xl 嘅 break-inside avoid。 */
+  .exam-paper {
+    break-inside: auto !important;
+  }
+  /* P0-3 Bug 3：長題本身可跨頁，但子題／材料／題幹要綁定，
+     橫線逐行唔切半（逐行 div，唔用單一背景圖）。 */
+  .exam-subq {
+    break-inside: avoid;
+  }
+  .exam-keep-next {
+    break-after: avoid;
+  }
+  .exam-ruled-line {
+    break-inside: avoid;
+  }
+  .exam-paper h3,
+  .exam-paper h4 {
+    break-after: avoid;
+  }
+  .exam-end {
+    break-before: avoid;
+  }
+  /* P0-3 Bug 5：表格跨頁重複表頭、行唔切半；紙上取消螢幕橫捲同
+     儲存格最小闊，唔好裁右邊。 */
+  .exam-paper table thead {
+    display: table-header-group;
+  }
+  .exam-paper table tr {
+    break-inside: avoid;
+  }
+  .print-table-wrap {
+    overflow: visible !important;
+  }
+  .print-table-wrap td span {
+    min-width: 0 !important;
+  }
+  /* Safari 唔支援 @page margin box：in-flow 段落頁腳（print 先顯示）
+     保證每大段尾都有免責；逐頁頁碼仍靠 Chrome margin box，真機未驗。 */
+  .exam-section-footer {
+    display: block !important;
+    margin-top: 1.5rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid #cbd5e1;
+    font-size: 8pt;
+    color: #64748b !important;
+    break-before: avoid;
+  }
   /* 乙部作答框：紙上一定要睇得見條虛線同界線。螢幕用嘅 border token 喺白紙上
      太淺（幾乎睇唔到），所以列印時寫死一個中灰。背景保持純白唔嘥墨。 */
   .paper-write-space {
@@ -678,11 +783,21 @@ html.no-motion *,
 html.no-motion *::before,
 html.no-motion *::after {
   animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
 html.no-motion {
   scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* 骨架屏（載入佔位）。純 CSS，零套件。
@@ -879,6 +994,10 @@ html[data-bottomnav='on'] {
 .floating-bottom {
   bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--bottom-nav-h));
 }
+/* 頁底／錨點捲動留白 >= 底欄高度（連安全區），捲到最底內容唔被底欄遮。 */
+html {
+  scroll-padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 1rem);
+}
 /* ── 左側欄讓位（2026-09-03，規格 §3.1）─────────────────────────────────
    同 --bottom-nav-h 一模一樣嘅道理，只係換成橫向。
 
@@ -953,7 +1072,7 @@ html.no-motion .mascot {
    ── 三重降級（次序由外到內）────────────────────────────────────────────
    1. `prefers-reduced-motion: reduce` —— 一切動畫靜止，只保留最終狀態。
    2. `html.font-easy`（＝一鍵舒適模式／SEN）—— 裝飾層【整層隱藏】，
-      唔係調慢。粒子、火焰、散點入場對讀寫障礙同注意力障礙用戶係干擾源。
+      唔係調慢。火焰、散點入場對讀寫障礙同注意力障礙用戶係干擾源。
    3. `[data-theme='light']` —— 霓虹裝飾層不套用。Originkit 係【暗色主題
       嘅表達】，Light 主題（kate-uiux 晨曦圖書館）維持原狀，兩者並存。
 
@@ -967,28 +1086,6 @@ html.no-motion .mascot {
    GPU 可加速，唔會觸發 layout。嚴禁改 width／height／margin／padding。
    ══════════════════════════════════════════════════════════════════════ */
 
-/* ── §2.1 粒子場（點陣流動）────────────────────────────────────────────
-   用 background-image 畫點陣、動 background-position 造流動感，
-   一個元素、零 DOM 節點。速度用變數控，連擊時由呼叫端覆寫。 */
-.particle-bg {
-  --particle-speed: 20s;
-  --particle-alpha: 0.15;
-  background-image: radial-gradient(circle, rgba(0, 245, 212, var(--particle-alpha)) 1px, transparent 1px);
-  background-size: 24px 24px;
-  animation: particle-drift var(--particle-speed) linear infinite;
-}
-@keyframes particle-drift {
-  from { background-position: 0 0; }
-  to { background-position: 24px 24px; }
-}
-/* 連擊加速（由 ComboFlame 或練習頁掛 class）。規格書 §2.1：×5 連擊 → 5s。 */
-.particle-combo-1 { --particle-speed: 12s; }
-.particle-combo-2 { --particle-speed: 8s; }
-.particle-combo-3 { --particle-speed: 5s; }
-/* 規格書 §6.3「焦慮 40s」：放慢兼調淡。原本由練習頁心情小卡（學生自己標記焦慮）觸發；
-   該卡已於 2026-10-02 刪除，現時冇觸發點。規格書明訂無自動情緒偵測，故不可改由機器觸發。 */
-.particle-calm { --particle-speed: 40s; --particle-alpha: 0.05; }
-
 /* ── §1.2 散點文字劇場 ──────────────────────────────────────────────────
    只可用於標題（hero／升級橫幅／連擊公告／Boss 擊破）。
    嚴禁用喺正文或題目內容 —— 字距動畫期間可讀性等於零。 */
@@ -996,7 +1093,7 @@ html.no-motion .mascot {
   animation: scatter-in 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 @keyframes scatter-in {
-  from { letter-spacing: 2em; opacity: 0; filter: blur(4px); }
+  from { letter-spacing: 2em; filter: blur(4px); }
   to { letter-spacing: normal; opacity: 1; filter: blur(0); }
 }
 
@@ -1014,6 +1111,21 @@ html.no-motion .mascot {
   to { opacity: 1; }
 }
 
+/* MC checking：被揀選項輕脈動邊框，慢網絡都知邊個答案對緊；唔拖慢結果。 */
+.option-checking {
+  animation: option-checking 900ms ease-in-out infinite;
+}
+@keyframes option-checking {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 35%, transparent); }
+}
+.option-checking-spin { animation: option-checking-spin 900ms linear infinite; }
+@keyframes option-checking-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .option-checking, .option-checking-spin { animation: none; }
+}
+html.font-easy .option-checking, html.font-easy .option-checking-spin { animation: none !important; }
+
 /* 舊衝擊波／脈衝已停用；保留選擇器以免殘餘 class 突然現形。 */
 .shockwave,
 .shockwave-gold,
@@ -1028,7 +1140,7 @@ html.no-motion .mascot {
   animation: blindspot-in 400ms ease-out both;
 }
 @keyframes blindspot-in {
-  from { opacity: 0; transform: translateY(4px); }
+  from { transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -1050,7 +1162,7 @@ html.no-motion .mascot {
   animation: radar-grow 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes radar-grow {
-  from { transform: scale(0.2); opacity: 0; }
+  from { transform: scale(0.2); }
   to { transform: scale(1); opacity: 1; }
 }
 
@@ -1081,7 +1193,7 @@ html.no-motion .mascot {
 
 /* ── §2.3 金屬環徽章 ────────────────────────────────────────────────────
    SVG 由 React 組件出，此處只負責轉動。 */
-.ring-rotate { animation: ring-rotate 8s linear infinite; transform-origin: center; }
+.ring-rotate { animation: ring-rotate 900ms linear infinite; transform-origin: center; }
 @keyframes ring-rotate {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -1100,9 +1212,9 @@ html.no-motion .mascot {
 
    ⚠️ 原本仲有 bounce（ζ=0.45，過衝 1.202）同 soft（ζ=0.62，過衝 1.083），
       已經剷走。點解：`components/__tests__/originkit-motion.test.mts:77`
-      逐字鎖死【全站只准一條過衝曲線，而且必須就係成就彈窗嗰條】。
+      逐字鎖死【全站過衝曲線為零條】（2026-12-11 階段 6 起，成就彈窗破例取消）。
       憲章 §8.1 雖然 2026-08-22 解禁咗遊戲化，但 P1-7-R2 呢條全站禁令
-      至今只開過一次例（§1.4 成就彈窗，CEO 拍板）。要再開，應該同上次一樣
+      曾開過一次例（§1.4 成就彈窗），2026-12-11 已取消。要再開，應該同上次一樣
       由創辦人裁決，然後連埋測試一齊改 —— 唔係喺實作度靜靜雞繞過去。
 
       （順帶一提：`linear()` 寫嘅彈簧就算過衝，舊版測試都掃唔到，
@@ -1117,18 +1229,16 @@ html.no-motion .mascot {
   --ease-spring-settle: linear(0.0000, 0.0788, 0.2360, 0.4028, 0.5508, 0.6709, 0.7636, 0.8328, 0.8831, 0.9191, 0.9444, 0.9621, 0.9743, 0.9826, 0.9883, 0.9922, 0.9948, 0.9965, 0.9977, 0.9985, 0.9990, 0.9993, 0.9996, 0.9997, 0.9998, 0.9999, 1.0000);
 }
 
-/* ── §1.4 成就彈窗（唯一獲准使用 back 曲線嘅位置）──────────────────────
-   ⚠️ globals.css 上方 P1-7-R2（Leo 2026-07-16）訂明【全站禁止 bounce／
-      elastic】，pop-in 嘅 1.1 過衝當時已刻意剷走。規格書 §1.4 要求成就彈窗
-      用 cubic-bezier(0.34,1.56,0.64,1)，正正就係被禁嗰種過衝曲線。
-      CEO 2026-08-22 拍板保留遊戲化，故此處【只為成就／升級彈窗一處】破例，
-      唔解禁全站；其餘一切過渡仍受 P1-7-R2 管轄。
-      reduced-motion 與 SEN 之下照樣殺掉（見下方降級區）。 */
+/* ── §1.4 成就彈窗 ─────────────────────────────────────────────────────
+   2026-12-11 去 AI 味（階段 6）：取消舊有 600ms back 過衝曲線
+   （cubic-bezier(0.34,1.56,0.64,1)），改為 280ms 臨界阻尼落定，
+   同全站 P1-7-R2「禁止 bounce／elastic」一致，唔再有任何破例。
+   reduced-motion 與 SEN 之下照樣殺掉（見下方降級區）。 */
 .achievement-pop {
-  animation: achievement-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: achievement-pop 280ms var(--ease-spring-settle) both;
 }
 @keyframes achievement-pop {
-  from { transform: scale(0.85); opacity: 0; }
+  from { transform: scale(0.85); }
   to { transform: scale(1); opacity: 1; }
 }
 
@@ -1148,15 +1258,17 @@ html.no-motion .mascot {
    （規格 §7.5 明文禁 Framer Motion；憲章 §5 禁新增套件）。
 
    統一物理感：一律 ease-out 系（cubic-bezier(0.25, 0.1, 0.25, 1)），
-   ⚠️【唔准】加第二條過衝曲線 —— P1-7-R2 全站禁令，
-   originkit-motion.test.mts 只准 .achievement-pop 一條，cubic-bezier
+   ⚠️【唔准】加任何過衝曲線 —— P1-7-R2 全站禁令，
+   originkit-motion.test.mts 鎖死過衝曲線為零條，cubic-bezier
    同 linear() 兩種寫法都守住。下面所有曲線第二個控制點都 ≤ 1。 */
 
 /* 題目轉場：舊題向左滑出、新題由右滑入（規格 §7.3A，400ms）。
    位移刻意細（24px）—— 規格講「暗示前後關係」，唔係做投影片。 */
 @keyframes ml-q-enter {
-  from { opacity: 0; transform: translateX(12px); }
-  to   { opacity: 1; transform: translateX(0); }
+  /* 唔准由 opacity: 0 起（2026-12-12 真機重測：主內容成版空白）。
+     動畫若停喺 from 幀，題目會成版唔見；只留位移就冇呢個風險。 */
+  from { transform: translateX(12px); }
+  to   { transform: translateX(0); }
 }
 @keyframes ml-q-leave {
   from { opacity: 1; transform: translateX(0); }
@@ -1176,14 +1288,14 @@ html.no-motion .mascot {
 
 /* 提示揭示：Accordion fade + translateY(10px)（規格 §7.3C，300ms）。 */
 @keyframes ml-reveal {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(10px); }
+  to   { transform: translateY(0); }
 }
 .ml-reveal { animation: ml-reveal 300ms cubic-bezier(0.25, 0.1, 0.25, 1) both; }
 
 /* Modal 入場：scale 0.9→1 + fade（規格 §7.3D，300ms）。 */
 @keyframes ml-modal-in {
-  from { opacity: 0; transform: scale(0.9); }
+  from { transform: scale(0.9); }
   to   { opacity: 1; transform: scale(1); }
 }
 .ml-modal-in { animation: ml-modal-in 300ms cubic-bezier(0.25, 0.1, 0.25, 1) both; }
@@ -1200,7 +1312,7 @@ html.no-motion .mascot {
 .ml-lift:hover { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(44, 42, 41, 0.12); }
 
 /* 同一基因第三次出現：輕微脈衝 scale 1→1.03→1（規格 §7.3D，1s）。
-   憲章 §7：呢個係【引起注意】，唔係懲罰 —— 幅度同答啱嘅 .pulse-correct 一致，
+   憲章 §7：呢個係【引起注意】，唔係懲罰 —— 幅度同揀中嘅 .pulse-correct 一致，
    冇震屏、冇變色、冇音效。 */
 @keyframes ml-notice {
   0%, 100% { transform: scale(1); }
@@ -1247,14 +1359,13 @@ html.font-easy .ml-lift:hover {
 }
 
 @keyframes relax-in {
-  from { opacity: 0; transform: translateY(10px); }
+  from { transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 /* ── 降級 1：Light 主題不套用霓虹裝飾層 ────────────────────────────────
    Originkit 係暗色主題嘅表達；Light（晨曦圖書館）維持原有觀感。
-   互動性組件（轉盤、環）保留，純裝飾層（粒子、火焰）關掉。 */
-:root[data-theme='light'] .particle-bg,
+   互動性組件（轉盤、環）保留，純裝飾層（火焰）關掉。 */
 :root[data-theme='light'] .combo-flame {
   background-image: none;
   box-shadow: none;
@@ -1262,7 +1373,6 @@ html.font-easy .ml-lift:hover {
 }
 
 /* ── 降級 2：SEN／一鍵舒適模式 —— 裝飾層整層隱藏，唔係調慢 ──────────── */
-html.font-easy .particle-bg,
 html.font-easy .combo-flame {
   display: none !important;
 }
@@ -1307,7 +1417,6 @@ html.font-easy .skeleton {
 
 /* ── 降級 3：prefers-reduced-motion —— 一切靜止，保留最終狀態 ────────── */
 @media (prefers-reduced-motion: reduce) {
-  .particle-bg,
   .combo-flame,
   .scatter-title,
   .achievement-pop,
@@ -1365,36 +1474,21 @@ html.font-easy .skeleton {
   section:has([data-continue-card]) .hero-mascot { display: none; }
 }
 
-/* 手機的無障礙入口在頁頂（2026-09-30，Yuna 決定 1，UX 循環 LOOP 18）。
-   頁面有頁頂按鈕（A11yButton，data-a11y-trigger）時，手機闊度收起左下角浮動掣；
-   沒有頁頂按鈕的頁面，浮動掣照舊顯示。斷點與按鈕的 md:hidden 相同（768px）。
+/* 閱讀設定入口在頁頂常駐連可見文字（全闊度，含橫向 844x390／667x375），
+   唔用浮動掣遮正文／科目掣。頁面有頁頂按鈕（A11yButton，data-a11y-trigger）時
+   收起左下角浮動掣；沒有頁頂按鈕的頁面，浮動掣照舊顯示（同樣連文字）。
    寫在 @layer 之外，蓋過 Tailwind 的 flex。 */
-@media (max-width: 767px) {
-  body:has([data-a11y-trigger]) .a11y-fab { display: none; }
-}
-
-/* 不考之地：native details 展開時只使用 opacity/transform，不影響版面流；
-   reduced-motion 用戶保留完整內容並移除動畫。 */
-.off-syllabus-card-body {
-  animation: off-syllabus-reveal 180ms ease-out both;
-  transform-origin: top center;
-}
-@keyframes off-syllabus-reveal {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .off-syllabus-card-body { animation: none; }
-}
+body:has([data-a11y-trigger]) .a11y-fab { display: none; }
 
 /* practice-revealed-p0
    練習頁答完之後：下一題貼住內容欄底部，解析同掣同一屏。
    無障礙浮動掣改到右上，唔再蓋住解析或下一題。
    只作用於 .practice-session，其他頁的左下角掣維持原位。 */
 .practice-session-revealed {
-  height: 100dvh;
-  max-height: 100dvh;
-  overflow: hidden;
+  /* 唔再鎖死 height:100dvh + overflow:hidden（2026-12-12 真機重測空白）：
+     iOS in-app browser 工具列伸縮令 dvh 變，鎖死高度會裁走主內容。
+     自然高度 + 頁面捲動，下一題 bar 照 sticky。 */
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -1413,9 +1507,13 @@ html.font-easy .skeleton {
   flex: 1 1 auto;
   min-height: 0;
   min-width: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow-x: clip;
+  /* 唔再 overflow-y:auto 自成捲動區：同上面鎖高一齊係空白嫌疑，
+     交返俾頁面捲動。 */
+  scroll-padding-top: 7.5rem;
+}
+html {
+  scroll-padding-top: 7.5rem;
 }
 .practice-option {
   min-height: 48px;
@@ -1430,7 +1528,25 @@ html.font-easy .skeleton {
   }
 }
 .practice-explain {
-  padding-bottom: 72px;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+/* Mobile feedback reads as a sheet that slides up; the sticky bar stays below it. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  html:not(.no-motion):not(.font-easy) .practice-feedback.animate-slide-up {
+    animation: practice-sheet-up 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+@keyframes practice-sheet-up {
+  from { transform: translateY(24px); }
+  to { transform: translateY(0); opacity: 1; }
+}
+@media (max-width: 1023px) {
+  .practice-feedback {
+    margin-top: 12px;
+    border-radius: 24px 24px 0 0;
+    background: color-mix(in srgb, var(--color-ml-clay) 14%, var(--color-surface));
+    padding: 14px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
 }
 .practice-miss {
   background: color-mix(in srgb, var(--color-ml-clay) 16%, var(--color-surface-raised));
@@ -1446,7 +1562,7 @@ html.font-easy .skeleton {
   flex-shrink: 0;
   margin-top: 16px;
   padding-top: 8px;
-  padding-right: 56px;
+  padding-right: 0;
   background: var(--color-surface-raised);
   border-top: 1px solid var(--color-line-strong);
 }
@@ -1494,8 +1610,8 @@ html.font-easy .skeleton {
   outline-offset: 2px;
 }
 /* 練習頁的無障礙面板跟浮動掣一樣留在右上，避免蓋住底部的下一題。 */
-body:has(.practice-session) [role="dialog"][aria-label="無障礙設定"],
-body:has(.practice-session) [role="dialog"][aria-label="Accessibility options"] {
+body:has(.practice-session) [role="dialog"][aria-label="閱讀設定"],
+body:has(.practice-session) [role="dialog"][aria-label="Reading settings"] {
   top: max(64px, calc(env(safe-area-inset-top) + 56px));
   right: 12px;
   bottom: auto;
@@ -1517,10 +1633,64 @@ body:has(.practice-session) [data-sos-fab] {
    右下情緒支援掣左緣只得 56−48＝8px（掣本身 right-4、寬 48px）。
    窄屏把右墊加到 88px，水平間距約 40px。唔抬高情緒支援掣，避免蓋住解析。
    桌面欄已置中，維持 56px。a11y 浮鈕仍由上面規則收起。 */
+.practice-check-bar {
+  position: static;
+  z-index: 20;
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 8px;
+  padding-right: 0;
+  background: var(--color-surface-raised);
+  border-top: 1px solid var(--color-line);
+}
+.practice-next-btn:disabled {
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-muted);
+  border: 1px solid var(--color-line);
+  cursor: not-allowed;
+}
+.practice-session:not(.practice-session-revealed) {
+  min-height: 100dvh;
+}
+.practice-session:not(.practice-session-revealed) > .practice-session-column {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+}
 @media (max-width: 639px) {
-  .practice-next-bar {
-    padding-right: 88px;
+  /* 真機重測（2026-12-12）：sticky 抬高嘅檢查欄遮住未捲動時嘅 C/D 選項。
+     手機檢查欄改為入流 static——永遠唔遮選項，捲到底先撳檢查。
+     但答完之後嘅「下一題」欄唔同：解析可以好長，static 會令個掣跌到
+     解析最底，學生要捲到底先去到下一題（2026-12-12 audit-fix）。
+     所以 next-bar 維持 sticky 貼底（safe-area 之上），check-bar 先 static；
+     解析底部已有 padding-bottom 讓位，sticky 欄唔會遮住解析尾。 */
+  .practice-check-bar {
+    position: static;
+    padding-right: 0;
+    margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
+  .practice-next-bar {
+    position: sticky;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  /* 320px：再試＋下一題並排，200% 字級下唔好擠爆——准換行、各自 min-width:0 */
+  .practice-next-bar, .practice-check-bar { flex-wrap: wrap; }
+  .practice-retry-btn { min-width: 0; flex: 1 1 7rem; }
+  .practice-next-btn { min-width: 0; flex: 2 1 9rem; width: auto; }
+}
+/* 練習頁唔准橫向撐爆：闊表格/長公式唔可以將主內容推離畫面（空白嫌疑之一）。 */
+.practice-session {
+  overflow-x: clip;
+  max-width: 100%;
+}
+.practice-session-column > * {
+  flex-shrink: 0;
+  min-width: 0;
 }
 /* /practice-revealed-p0 */
 
@@ -1583,7 +1753,7 @@ body:has(.practice-session) [data-sos-fab] {
 }
 :root[data-theme='cyber'] {
   --color-surface: #1a1917;
-  --color-surface-raised: #252422;
+  --color-surface-raised: #2a2825; /* 卡對底 1.13→1.20:1，深色卡層次（2026-12-16） */
   --color-surface-sunken: #2f2e2c;
   --color-ink: #f0e8dc;
   --color-ink-soft: #c1bab0;
@@ -1616,7 +1786,7 @@ body:has(.practice-session) [data-sos-fab] {
   --color-rose: #c49a9a;
   --color-rose-strong: #b89191;
   --color-ml-canvas: #1a1917;
-  --color-ml-surface: #252422;
+  --color-ml-surface: #2a2825;
   --color-ml-muted: #2f2e2c;
   --color-ml-ink: #f0e8dc;
   --color-ml-ink-soft: #a8a095;
@@ -1635,23 +1805,58 @@ body:has(.practice-session) [data-sos-fab] {
   --color-chart-6: #918a7e;
 }
 
-/* Material chrome helpers */
+/* Material chrome helpers — Apple-inspired translucent glass with subtle boundary */
 .chrome-material {
-  background: var(--color-material);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  /* 實色底（2026-12-12 真機實測：半透明令捲動文字透出重疊） */
+  background: var(--color-surface-raised);
+  box-shadow: 0 1px 0 rgba(44, 42, 41, 0.05);
 }
 @media (prefers-reduced-transparency: reduce) {
   .chrome-material {
     background: var(--color-surface-raised);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+/* Apple-inspired sleek card elevation and focus treatments */
+.apple-card {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 8px -2px rgba(44, 42, 41, 0.05), 0 1px 2px rgba(44, 42, 41, 0.03);
+  transition: transform var(--duration-ui) var(--ease-out), box-shadow var(--duration-ui) var(--ease-out), border-color var(--duration-ui) var(--ease-out);
+}
+.apple-card:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: 0 8px 24px -4px rgba(44, 42, 41, 0.08), 0 2px 6px rgba(44, 42, 41, 0.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .apple-card {
+    transition: none;
   }
 }
 
 /* Press feedback — instant on :active */
 .pressable {
   transition: transform var(--duration-press) var(--ease-out), background-color var(--duration-ui) var(--ease-out);
+}
+/* 2026-12-12 第三輪真機修復：按鈕點擊／觸控唔可以俾雙擊縮放手勢判定食咗。
+   touch-action: manipulation 令瀏覽器即刻派 click，唔等雙擊判定；
+   連結本身正常、按鈕無反應正係呢類手勢攔截嘅症狀。 */
+button,
+a,
+[role='button'],
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled) {
+  cursor: pointer;
 }
 .pressable:active {
   transform: scale(0.97);
@@ -1751,3 +1956,778 @@ html[data-contrast='more'][data-theme='cyber'] {
 .chart-series-4 { stroke: var(--color-chart-4); fill: var(--color-chart-4); stroke-dasharray: 8 3 2 3; }
 .chart-series-5 { stroke: var(--color-chart-5); fill: var(--color-chart-5); stroke-dasharray: 1 2; }
 .chart-series-6 { stroke: var(--color-chart-6); fill: var(--color-chart-6); stroke-dasharray: 4 2 1 2; }
+
+/* 筆記列印 QR 卡：手機螢幕隱藏（掃自己部機冇意思），列印同平板以上照顯示 */
+@media screen and (max-width: 639px) {
+  .notes-qr-card { display: none; }
+}
+
+/* ── 知識凝結筆記列印（模板 v2）────────────────────────────────────────
+   螢幕唔顯示列印頁眉／頁腳；列印時筆記變印刷版：白底黑字、重點框
+   唔跨頁斷、頁眉科目課題、頁腳聲明。題庫部分由 .no-print 分開。 */
+.notes-print-header,
+.notes-print-footer {
+  display: none;
+}
+@media print {
+  .notes-sheet {
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  .notes-print-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid #94a3b8;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+    font-size: 9pt;
+    color: #475569 !important;
+  }
+  .notes-print-footer {
+    display: block;
+    border-top: 1px solid #94a3b8;
+    padding-top: 0.4rem;
+    margin-top: 1.5rem;
+    font-size: 9pt;
+    color: #475569 !important;
+  }
+  .notes-keep {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .notes-sheet h3,
+  .notes-sheet h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
+
+/* ── 練習載入吉祥物（2026-12-12）──────────────────────────────────────────
+   等待感設計：貓頭鷹輕輕彈跳＋搖擺（翻書感），影子跟住縮放，三粒點輪流跳，
+   小貼士換句時輕輕浮入。全部只郁 transform（貼士另加 opacity，但由 0.4 起，
+   入場即刻可見 —— opacity 由 0 入場曾經造成兩次空白事故，唔好重蹈）。
+   幅度刻意細（≤6px、≤2deg）：陪伴感，唔係表演；對前庭敏感用戶友善啲。
+   週期 1.2s：影子 opacity 一週三個峰，0.9s 會計出 3.33 閃/秒過 WCAG 2.3.1
+   上限；1.2s 係 2.5 閃/秒，吉祥物、影子、三粒點保持同步。
+   prefers-reduced-motion 全停並保留靜止最終狀態；舒適模式（html.no-motion）
+   經上面嘅 .mascot 規則整隻收埋吉祥物，通用選擇器亦會停晒其餘動畫。 */
+@keyframes loading-mascot-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.6deg); }
+  30%      { transform: translateY(-6px) rotate(1.2deg); }
+  55%      { transform: translateY(-2px) rotate(2deg); }
+  75%      { transform: translateY(-5px) rotate(-0.6deg); }
+}
+.loading-mascot-bob {
+  animation: loading-mascot-bob 1.2s ease-in-out infinite;
+  transform-origin: 50% 85%;
+  will-change: transform;
+}
+@keyframes loading-mascot-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.55; }
+  30%      { transform: scaleX(0.82); opacity: 0.38; }
+  55%      { transform: scaleX(0.92); opacity: 0.46; }
+  75%      { transform: scaleX(0.85); opacity: 0.4; }
+}
+.loading-mascot-shadow {
+  animation: loading-mascot-shadow 1.2s ease-in-out infinite;
+}
+@keyframes loading-dot-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  40%      { transform: translateY(-4px); opacity: 1; }
+}
+.loading-dot {
+  animation: loading-dot-bounce 1.2s ease-in-out infinite;
+}
+@keyframes loading-tip-in {
+  from { opacity: 0.4; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.loading-tip {
+  animation: loading-tip-in 0.45s ease-out;
+}
+/* 唔做假進度：不定式滑動只表示處理緊，寬度唔代表完成百分比。 */
+.loading-progress-fill {
+  animation: loading-indeterminate 1.2s ease-in-out infinite;
+}
+@keyframes loading-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-mascot-bob,
+  .loading-mascot-shadow,
+  .loading-dot,
+  .loading-tip {
+    animation: none;
+  }
+  .loading-progress-fill {
+    animation: none;
+  }
+}
+
+/* ══ 按鈕位置重新設計（2026-12-13，Ho 指示）═══════════════════════════════
+   一頁一個主 CTA：deep teal 實心。次要邊框、文字、危險分清。
+   觸控尺寸全部寫死 px —— 字級縮到 12px 時 rem 會縮，px 保底唔會。
+   圓角 10px，唔膠囊堆疊。focus-visible 3px。相鄰掣間距最少 8px。
+   熱線 2896 0000／2382 0000／18288 唔俾 sticky／toast／浮掣遮。 */
+:root {
+  --btn-primary: #0e4f4a;
+  --btn-primary-hover: #0b403c;
+  --btn-primary-active: #08332f;
+  --btn-danger: #b42318;
+  --btn-danger-hover: #912018;
+  --btn-focus: #b44a2b;
+  --btn-radius: 10px;
+  --bottom-nav-h: 56px;
+}
+html[data-bottomnav='on'] { --bottom-nav-h: 56px; }
+@media (min-width: 768px) { html[data-bottomnav='on'] { --bottom-nav-h: 0px; } }
+
+/* rem 觸控工具類 px 保底：12px 字級時 min-h-11 原本只剩 33px */
+.min-h-11 { min-height: 44px !important; }
+.min-h-12 { min-height: 48px !important; }
+.min-h-14 { min-height: 56px !important; }
+.min-h-16 { min-height: 64px !important; }
+.min-w-11 { min-width: 44px !important; }
+button.h-11, a.h-11, button.h-12, a.h-12 { min-height: 44px; }
+button.min-h-9, a.min-h-9, button.min-h-10, a.min-h-10 { min-height: 44px !important; }
+input.min-h-11, select.min-h-11, textarea.min-h-11 { min-height: 44px !important; }
+
+/* focus-visible 全站 3px（唔移除 outline） */
+:where(button, a[href], input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--btn-focus) !important;
+  outline-offset: 2px;
+}
+/* 膠囊掣收返 10px 圓角（開關 switch 除外，佢唔係按鈕堆疊） */
+button.rounded-full:not([role='switch']), a.rounded-full { border-radius: var(--btn-radius) !important; }
+
+/* 四級按鈕元件 */
+.btn-primary, .btn-secondary, .btn-text, .btn-danger, .btn-danger-confirm, .btn-icon {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: var(--btn-radius); font-weight: 600; line-height: 1.25;
+  text-align: center; touch-action: manipulation; cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn-primary {
+  min-height: 52px; padding: 10px 20px; border: 1px solid var(--btn-primary);
+  background: var(--btn-primary); color: #ffffff;
+}
+.btn-primary:hover { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); }
+.btn-primary:active { background: var(--btn-primary-active); }
+.btn-secondary {
+  min-height: 48px; padding: 9px 16px; border: 1px solid var(--btn-primary);
+  background: var(--color-surface-raised); color: var(--btn-primary);
+}
+.btn-secondary:hover { background: var(--color-surface-sunken); }
+.btn-text {
+  min-height: 44px; min-width: 44px; padding: 8px 12px; border: 0;
+  background: transparent; color: var(--btn-primary); text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.btn-danger {
+  min-height: 48px; padding: 9px 16px; border: 1px solid var(--btn-danger);
+  background: var(--color-surface-raised); color: var(--btn-danger);
+}
+.btn-danger:hover { background: var(--color-surface-sunken); }
+.btn-danger-confirm {
+  min-height: 48px; padding: 9px 16px; border: 1px solid var(--btn-danger);
+  background: var(--btn-danger); color: #ffffff;
+}
+.btn-danger-confirm:hover { background: var(--btn-danger-hover); }
+.btn-icon { min-height: 44px; min-width: 44px; padding: 8px; border: 0; background: transparent; color: var(--btn-primary); }
+.btn-primary:disabled, .btn-secondary:disabled, .btn-danger:disabled, .btn-danger-confirm:disabled {
+  cursor: not-allowed; opacity: 0.65;
+}
+@media (min-width: 1024px) {
+  .btn-primary { min-height: 48px; }
+  .btn-secondary, .btn-danger, .btn-danger-confirm { min-height: 44px; }
+}
+/* 主次並排間距 */
+.btn-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+
+/* 練習底欄：左次要、右主 CTA，位置固定，safe-area，實色唔遮內容尾 */
+.practice-next-bar, .practice-check-bar {
+  gap: 12px;
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--color-surface-raised);
+}
+.practice-next-bar { bottom: 0; }
+.practice-retry-btn {
+  order: 1; min-height: 52px; height: auto; border-radius: var(--btn-radius);
+  border: 1px solid var(--btn-primary); background: var(--color-surface-raised);
+  color: var(--btn-primary); font-weight: 600; padding: 10px 16px;
+}
+.practice-next-btn {
+  order: 2; min-height: 52px; height: auto; border-radius: var(--btn-radius);
+  border: 1px solid var(--btn-primary); background: var(--btn-primary);
+  color: #ffffff; font-weight: 600; padding: 10px 20px;
+}
+.practice-next-btn:hover { background: var(--btn-primary-hover); }
+.practice-next-btn:disabled {
+  background: var(--color-surface-sunken); color: var(--color-ink-muted);
+  border-color: var(--color-line-strong);
+}
+.practice-explain { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 639px) {
+  .practice-next-bar { bottom: 0; margin-bottom: 0; }
+  .practice-check-bar { margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* 熱線：每條最少 44x44px，捲到最底完整可見，浮掣／toast 讓位 */
+.hotline-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 8px 10px;
+  font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}
+.hotline-card, .hotline-bar { scroll-margin-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 24px); }
+body:has(.hotline-card) .a11y-fab,
+body:has(.hotline-bar) .a11y-fab {
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--bottom-nav-h) + 88px);
+}
+[data-sonner-toaster], .toast-region {
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 16px) !important;
+}
+
+/* 沉浸頁語言列：入流唔浮，唔壓閱讀設定／內容／熱線 */
+.immersive-lang-bar {
+  display: flex; justify-content: flex-end; gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 0;
+}
+
+
+/* ══ Design pass 2026-12-13 (branch design-pass-20261213) ════════════════
+   Flat, plain, hand-made. Rules applied site-wide:
+   - No gradients in UI. No decorative shadow. Separation = 1px line.
+   - Two font families only: Noto Sans TC (UI/body) + Noto Serif TC
+     (display titles). OpenDyslexic stays opt-in accessibility only.
+   - One primary colour: deep teal. Cream ground. Terracotta is a small
+     accent only (rule line, focus ring) — never a second primary.
+   - Titles large and heavy. Text enters line by line, under 1s total.
+   - Emil Kowalski motion: strong ease-out, press scale 0.97, hover only
+     on hover-capable pointers, specific properties (never transition:all
+     from this layer), UI motion 120–450ms.
+   - Mobile: no horizontal overflow, safe-area bottom padding, 44px taps
+     (already enforced above), hotline clearance rules above unchanged.
+   Brand truths unchanged: core free, no ads, no personalised plan,
+   bilingual UI. No question-bank / pricing / payment logic touched. */
+:root {
+  --color-surface: #f6f1e7;          /* cream */
+  --color-surface-raised: #fffdf8;
+  --color-surface-sunken: #efe7d8;
+  --color-accent: #0e4f4a;           /* the one primary: deep teal */
+  --color-accent-strong: #0e4f4a;
+  --color-accent-hover: #0b403c;
+  --color-accent-soft: #5f8a84;      /* decorative only, never sole text */
+  --color-on-accent: #ffffff;
+  --color-brand: #0e4f4a;
+  --color-brand-soft: #e3ece7;
+  --color-terracotta: #b44a2b;       /* small accent only */
+  --color-ml-canvas: #f6f1e7;
+  --color-ml-surface: #fffdf8;
+  --color-ml-muted: #efe7d8;
+  --color-ml-sage: #0e4f4a;
+  --color-chart-1: #0e4f4a;
+  --color-info: #0e4f4a;
+  --color-info-strong: #0b403c;
+  --color-violet: #0e4f4a;
+  --color-violet-strong: #0b403c;
+  --shadow-float: none;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 140ms;
+  --duration-ui: 200ms;
+  --duration-panel: 320ms;
+  --font-serif: var(--font-display), 'Noto Serif TC', 'Songti TC', serif;
+  --font-sans: var(--font-noto), 'Noto Sans TC', 'PingFang HK', sans-serif;
+}
+:root[data-theme='cyber'] {
+  --color-accent: #8fc1b8;
+  --color-accent-strong: #8fc1b8;
+  --color-accent-hover: #a8d2c9;
+  --color-accent-soft: #5f8a84;
+  --color-on-accent: #10201d;
+  --color-brand: #8fc1b8;
+  --color-brand-soft: #22332f;
+  --color-terracotta: #d98a68;
+  --color-ml-sage: #8fc1b8;
+  --color-chart-1: #8fc1b8;
+  --color-info: #8fc1b8;
+  --color-info-strong: #a8d2c9;
+  --color-violet: #8fc1b8;
+  --color-violet-strong: #a8d2c9;
+  --shadow-float: none;
+}
+
+/* Flat: kill decorative elevation everywhere; borders do the separating.
+   Inset active indicators (bottom nav) are not elevation and stay. */
+.shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl,
+.apple-card, .apple-card:hover, .chrome-material, .ml-lift:hover {
+  box-shadow: none !important;
+}
+.apple-card:hover { transform: none; border-color: var(--color-line-strong); }
+.ml-lift { transition: border-color 200ms var(--ease-out); }
+.ml-lift:hover { transform: none; border-color: var(--color-line-strong); }
+
+/* Titles: big, heavy, serif display. Body stays sans. */
+h1, .font-serif { font-family: var(--font-serif); }
+h1 { font-weight: 900; letter-spacing: 0; text-wrap: balance; }
+h2 { font-weight: 700; text-wrap: balance; }
+
+/* Line-by-line entrance. Base state is visible: if animation is off
+   (reduced motion / no-motion), text simply shows. Total < 700ms. */
+@keyframes hero-line-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-line { animation: hero-line-in 450ms var(--ease-out) both; }
+.hero-line-2 { animation-delay: 70ms; }
+.hero-line-3 { animation-delay: 140ms; }
+.hero-line-4 { animation-delay: 210ms; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-line { animation: none; }
+}
+html.no-motion .hero-line { animation: none !important; }
+
+/* Buttons: instant press feedback, specific properties only. */
+.btn-primary, .btn-secondary, .btn-text, .btn-danger,
+.btn-danger-confirm, .btn-icon, .pressable {
+  transition: transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-ui) var(--ease-out),
+    border-color var(--duration-ui) var(--ease-out),
+    color var(--duration-ui) var(--ease-out);
+}
+.btn-primary:active, .btn-secondary:active, .btn-danger:active,
+.btn-danger-confirm:active, .btn-icon:active {
+  transform: scale(0.97);
+}
+@media (hover: none) {
+  .btn-primary:hover { background: var(--btn-primary); }
+  .btn-secondary:hover, .btn-danger:hover { background: var(--color-surface-raised); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:active, .btn-secondary:active, .btn-danger:active,
+  .btn-danger-confirm:active, .btn-icon:active { transform: none; }
+}
+
+/* Menu / chrome: flat solid, one hairline. No glass, no blur. */
+nav, .chrome-material {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Mobile tidy: nothing pushes sideways; content clears bottom nav. */
+html, body { overflow-x: clip; }
+@media (max-width: 767px) {
+  body { padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)); }
+  h1 { line-height: 1.15; }
+  img, video, svg { max-width: 100%; }
+}
+
+/* ══ 全站固定頂／底欄（Ho 2026-12-14）═══════════════════════════════
+   Navbar fixed top-0、BottomNav fixed bottom-0（手機）全學生頁常駐，
+   包括練習／呼吸／列印卷／答題紙。內容靠 AppShell pt-16 +
+   pb-[bottom-nav] 讓位；呢度補三樣：
+   1. 錨點捲動唔俾頂欄遮（scroll-padding-top）。
+   2. 練習下一題／檢查欄 sticky 抬到固定底欄之上，唔俾底欄遮掣。
+   3. 熱線卡捲到底完整露出（scroll-margin 已有，再加 padding 保底）。 */
+html { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px) + 12px); }
+.practice-next-bar {
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
+}
+@media (max-width: 639px) {
+  .practice-next-bar {
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
+    margin-bottom: 0;
+  }
+  .practice-check-bar {
+    margin-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+}
+.hotline-card, .hotline-bar {
+  scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px) + 12px);
+}
+@media print {
+  nav.fixed, .no-print { display: none !important; }
+}
+/* 練習自家 sticky 頂欄讓位全站固定 Navbar，唔俾遮住題號／離開掣 */
+.practice-sticky-head,
+.practice-session .chrome-material.sticky {
+  top: calc(64px + env(safe-area-inset-top, 0px)) !important;
+}
+/* 呼吸頁熱線 sticky bar 抬到固定底欄之上，熱線同底欄同時可見可撳 */
+.hotline-bar {
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* ══ 深色對比修復 + 底部 IG 動態（Ho 2026-12-14）══════════════════════
+   根因：--btn-primary 只喺 :root 定義深青 #0e4f4a，深色主題冇覆寫。
+   次要／文字／圖示掣、熱線連結、底部選中格全部用佢做字色，
+   落深底 #252422 只有 1.65:1，近乎隱形。主掣白字雖清楚，
+   但深青底同深色頁底融埋，掣邊界睇唔出。
+   修法：深色實心掣改淺青填色 + 深字（同 accent 方向一致），
+   正文／輔助字整體調亮一階，邊線加深，危險色調亮。
+   對比（最差底 #2f2e2c）：ink #f5efe4 11.9、ink-soft #e3ddd2 10.0、
+   ink-muted #c9c2b8 7.7、btn-primary #8fc1b8 6.8（落卡面 7.8）、
+   深字 on 淺青 8.4、danger #f0a08e 6.5。全部過 AA 正文 4.5。 */
+:root[data-theme='cyber'] {
+  --btn-primary: #8fc1b8;
+  --btn-primary-hover: #a8d2c9;
+  --btn-primary-active: #c2e2da;
+  --btn-danger: #f0a08e;
+  --btn-danger-hover: #f7bda9;
+  --btn-focus: #f0b090;
+  --color-ink: #f5efe4;
+  --color-ink-soft: #e3ddd2;
+  --color-ink-muted: #c9c2b8;
+  --color-ink-faint: #a8a095;
+  --color-ml-ink: #f5efe4;
+  --color-ml-ink-soft: #c9c2b8;
+  --color-line: rgba(240, 232, 220, 0.18);
+  --color-line-strong: rgba(240, 232, 220, 0.36);
+}
+/* 淺填色掣配深字：白字落淺青只有約 1.9:1，必須覆寫寫死嘅 #fff */
+:root[data-theme='cyber'] .btn-primary,
+:root[data-theme='cyber'] .practice-next-btn {
+  color: #10201d;
+}
+:root[data-theme='cyber'] .practice-next-btn:disabled {
+  color: var(--color-ink-muted);
+  background: var(--color-surface-sunken);
+  border-color: var(--color-line-strong);
+  opacity: 1;
+}
+:root[data-theme='cyber'] .btn-danger-confirm {
+  color: #2a130d;
+}
+:root[data-theme='cyber'] .btn-secondary,
+:root[data-theme='cyber'] .practice-retry-btn {
+  border-color: var(--btn-primary);
+  color: var(--btn-primary);
+}
+:root[data-theme='cyber'] .btn-primary:disabled,
+:root[data-theme='cyber'] .btn-secondary:disabled,
+:root[data-theme='cyber'] .btn-danger:disabled,
+:root[data-theme='cyber'] .btn-danger-confirm:disabled {
+  opacity: 0.75;
+}
+/* 深色 placeholder／停用字唔好沉底 */
+:root[data-theme='cyber'] ::placeholder { color: #b8b0a4; opacity: 1; }
+
+/* ── 底部導航 IG 式動態反饋 ──────────────────────────────────────────
+   按下：icon 即刻縮到 0.82（觸感回饋，唔等跳頁）；
+   放手／選中：彈回 1.08 並微微上移，臨界阻尼落定，唔過衝（P1-7-R2）；
+   選中格 icon 有藥丸底襯 + 填色，標籤加粗變主色。
+   只郁 transform／background，唔郁版面；reduced-motion 全停。 */
+.bottom-tab {
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms var(--ease-out);
+}
+.bottom-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 14px;
+  border-radius: 999px;
+  transition: transform 220ms var(--ease-out),
+    background-color 180ms var(--ease-out);
+  will-change: transform;
+}
+.bottom-tab:active .bottom-tab-icon {
+  transform: scale(0.82);
+  transition-duration: 90ms;
+}
+.bottom-tab[aria-current='page'] .bottom-tab-icon {
+  transform: translateY(-1px) scale(1.08);
+  background: var(--color-brand-soft);
+}
+.bottom-tab[aria-current='page']:active .bottom-tab-icon {
+  transform: translateY(-1px) scale(0.88);
+  transition-duration: 90ms;
+}
+.bottom-tab-label {
+  transition: transform 220ms var(--ease-out);
+}
+.bottom-tab:active .bottom-tab-label { transform: scale(0.94); }
+@media (prefers-reduced-motion: reduce) {
+  .bottom-tab-icon, .bottom-tab-label { transition: none; }
+  .bottom-tab:active .bottom-tab-icon,
+  .bottom-tab[aria-current='page'] .bottom-tab-icon,
+  .bottom-tab:active .bottom-tab-label { transform: none; }
+}
+html.no-motion .bottom-tab-icon,
+html.no-motion .bottom-tab-label { transition: none !important; }
+html.no-motion .bottom-tab:active .bottom-tab-icon { transform: none !important; }
+
+/* P0 UI/UX 2026-12-15：手機輸入唔自動放大、灰掣有游標提示 */
+@media (max-width: 640px) {
+  input, select, textarea { font-size: max(16px, 1em); }
+}
+button:disabled { cursor: not-allowed; }
+
+/* ══ P1+P2 UI/UX 2026-12-15（何善恒 Brian 批准）═══════════════════════════
+   輕量 design system：只抽真係重複嘅嘢（題幹／選項／解釋／badge／狀態／
+   bottom sheet），唔預先起完整組件庫。語意色沿用 tokens-clear 嘅
+   success／warning／error／info，組件唔直接寫 hex。
+   動畫只做 150–400ms 回饋；題目區保持靜（淡入，唔滑動）；reduced motion 全停。
+   紅線不變：基本功能免費冇廣告、無個人化計劃、唔保證成績、人本精神。 */
+:root {
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-radius-control: 10px;
+  --ds-radius-card: 16px;
+  --ds-duration-feedback: 180ms;
+  --ds-duration-panel: 280ms;
+  --duration-press: 150ms;
+}
+
+/* 題目閱讀層次：題幹最大、選項次之、解釋再細一階；全部左對齊，
+   用留白分組，少邊框。長題唔置中、唔兩端對齊，掃讀唔攰。 */
+.question-stem {
+  text-align: left;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  font-weight: 500;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 640px) {
+  .question-stem { font-size: 1.25rem; line-height: 1.8; }
+}
+.question-option-text {
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.question-explanation {
+  text-align: left;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.question-explanation :where(p, li) { margin-block: var(--ds-space-2); }
+.question-meta-row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: var(--ds-space-2); margin-bottom: var(--ds-space-5);
+}
+.question-cta-row {
+  display: flex; flex-wrap: wrap; align-items: stretch;
+  gap: var(--ds-space-3);
+}
+.question-cta-row > * { min-height: 52px; }
+
+/* Badge：同一款，狀態唔只靠顏色（文字本身講明）。 */
+.ds-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 28px; padding: 3px 10px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font-size: 0.75rem; font-weight: 600; line-height: 1.35;
+}
+.ds-badge-success { border-color: var(--color-success); color: var(--color-success-strong); }
+.ds-badge-warning { border-color: var(--color-warning); color: var(--color-warning-strong); }
+.ds-badge-error { border-color: var(--color-error); color: var(--color-error-strong); }
+.ds-badge-info { border-color: var(--color-info); color: var(--color-info-strong); }
+
+/* 狀態訊息：載入／成功／錯誤／資訊同一版式，左色條加文字，唔只靠顏色。 */
+.ds-status {
+  border: 1px solid var(--color-line);
+  border-left: 4px solid var(--color-info);
+  border-radius: var(--ds-radius-control);
+  background: var(--color-surface-raised);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  color: var(--color-ink-soft);
+  font-size: 0.875rem; line-height: 1.65; text-align: left;
+}
+.ds-status-success { border-left-color: var(--color-success); }
+.ds-status-warning { border-left-color: var(--color-warning); }
+.ds-status-error { border-left-color: var(--color-error); }
+.ds-status-loading { border-left-color: var(--color-info); }
+
+/* 空狀態：一個主下一步，唔堆入口。 */
+.ds-empty {
+  text-align: left;
+  padding: var(--ds-space-5) 0;
+}
+.ds-empty > :first-child { margin-top: 0; }
+
+/* 進度安心行：講清第幾題同完成後下一步，唔用 streak／假進度／倒數。 */
+.ds-progress-note {
+  margin-top: var(--ds-space-2);
+  font-size: 0.8125rem; line-height: 1.6;
+  color: var(--color-ink-muted); text-align: left;
+}
+
+/* Bottom sheet：次要流程（篩選、工具、確認）手機由底部出，
+   近拇指、可撳遮罩／Esc 關、留 safe-area 同底欄位。
+   長答同列印設定唔用 sheet，維持全頁防遺失。 */
+.ds-sheet-backdrop {
+  position: fixed; inset: 0; z-index: 130;
+  background: var(--color-scrim-soft);
+  border: 0; padding: 0; cursor: pointer;
+}
+.ds-bottom-sheet {
+  position: fixed; left: 0; right: 0; z-index: 131;
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+  max-height: min(78dvh, 640px); overflow-y: auto;
+  border: 1px solid var(--color-line-strong); border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--color-surface-raised);
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-5);
+  animation: ds-sheet-in var(--ds-duration-panel) var(--ease-out) both;
+}
+.ds-bottom-sheet::before {
+  content: ""; display: block; width: 44px; height: 4px;
+  margin: 2px auto var(--ds-space-3); border-radius: 999px;
+  background: var(--color-line-strong);
+}
+@keyframes ds-sheet-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (min-width: 640px) {
+  .ds-bottom-sheet {
+    left: 50%; right: auto; width: min(480px, calc(100vw - 32px));
+    transform: translateX(-50%);
+    border-radius: 20px; border-bottom: 1px solid var(--color-line-strong);
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 16px);
+    animation: ds-sheet-in-desktop var(--ds-duration-panel) var(--ease-out) both;
+  }
+  @keyframes ds-sheet-in-desktop {
+    from { opacity: 0; transform: translate(-50%, 12px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+}
+
+/* 題目區靜：換題只淡入 200ms，唔滑動、唔彈跳，唔搶閱讀。 */
+.practice-q-card.ml-q-enter { animation: ds-question-in 200ms ease-out both; }
+@keyframes ds-question-in {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+/* 首頁逐行入場收返入 400ms 內（原本 450ms＋延遲）。 */
+.hero-line { animation-duration: 300ms; }
+.hero-line-2 { animation-delay: 40ms; }
+.hero-line-3 { animation-delay: 80ms; }
+.hero-line-4 { animation-delay: 120ms; }
+.loading-tip { animation-duration: 300ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-bottom-sheet, .practice-q-card.ml-q-enter, .hero-line, .loading-tip {
+    animation: none !important;
+  }
+  .ds-bottom-sheet { transform: none; }
+}
+@media (min-width: 640px) and (prefers-reduced-motion: reduce) {
+  .ds-bottom-sheet { transform: translateX(-50%); }
+}
+html.no-motion .ds-bottom-sheet,
+html.no-motion .practice-q-card.ml-q-enter { animation: none !important; }
+
+/* ══ UX 九定律層（Ho 批准，2026-12-16，本地未 push）══════════════
+   Jakob 熟悉慣例／Hick 減選擇／Fitts 大目標近拇指／Von Restorff
+   一個主行動最突出／Doherty 即時回饋／Miller 分組／Goal-Gradient
+   真進度／Aesthetic 精緻／Peak-End 好收尾。唔做假進度、唔做個人化計劃。 */
+
+/* Jakob：內文連結一眼認到係連結；輸入框 16px 防 iOS 自動放大。 */
+main p a:not(.btn-primary):not(.btn-secondary):not(.btn-text) {
+  text-decoration: underline; text-underline-offset: 3px;
+}
+input, select, textarea { font-size: max(16px, 1em); }
+button:not(:disabled), [role="button"] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/* Fitts：手機文字掣同表單控件一律至少 48px 高，唔使瞄準。 */
+@media (max-width: 767px) {
+  .btn-text { min-height: 48px; }
+  input:not([type="checkbox"]):not([type="radio"]), select { min-height: 48px; }
+  .bottom-tab { min-height: 60px; }
+}
+
+/* Von Restorff：全頁只有主行動用實色品牌綠；次要掣退做中性描邊，
+   學生掃一眼就知撳邊個。危險掣維持紅，唔同主行動爭。 */
+.btn-primary { font-weight: 700; box-shadow: 0 2px 10px rgb(14 79 74 / 0.22); }
+.btn-secondary {
+  border-color: var(--color-line-strong);
+  color: var(--color-ink);
+}
+.btn-secondary:hover { border-color: var(--btn-primary); color: var(--btn-primary); }
+@media (hover: none) { .btn-secondary:hover { border-color: var(--color-line-strong); color: var(--color-ink); } }
+
+/* Doherty：撳落即刻有反應（60ms 內），唔等網絡先知撳中咗；
+   處理中狀態講明忙緊，唔俾人重複撳。 */
+* { -webkit-tap-highlight-color: transparent; }
+.btn-primary:active, .btn-secondary:active, .btn-text:active,
+.pressable:active, .bottom-tab:active { transition-duration: 60ms; }
+[aria-busy="true"] { cursor: progress; }
+button[aria-busy="true"]:disabled { opacity: 0.75; }
+
+/* Miller＋Hick：首頁三步分組，一行講清成個流程，唔使記、唔使估。 */
+.ux-steps {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  list-style: none; margin: 0 0 12px; padding: 0;
+}
+.ux-steps li {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 4px 10px 4px 4px;
+  border: 1px solid var(--color-line); border-radius: 999px;
+  background: var(--color-surface-raised);
+  color: var(--color-ink-soft); font-size: 0.8125rem; font-weight: 600;
+}
+.ux-steps b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 999px;
+  background: var(--btn-primary); color: #fff; font-size: 0.75rem;
+}
+
+/* Goal-Gradient：接近完成先加權顯示，數字係真剩餘題數，唔催迫。 */
+.ds-progress-note-near { color: var(--color-ink); font-weight: 600; }
+
+/* Aesthetic-Usability：標題唔留孤字、內文唔留孤行，選取色跟品牌。 */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: rgb(14 79 74 / 0.18); }
+
+/* Peak-End：結果頁最後一格係溫暖收尾，唔係推銷、唔係催再做。 */
+.ux-peak-end {
+  border: 1px solid var(--color-line); border-radius: var(--radius-card, 16px);
+  background: var(--color-surface-sunken);
+  padding: 20px; text-align: left;
+}
+
+/* P0 題目附圖（2026-12-17）：原創 SVG 經 <img> 載入墨線係黑色。
+   theme=auto 喺深色（cyber）主題反相，黑線變白、強調色以 hue-rotate 大致保留，
+   容器底色同步轉深；theme=light 同列印永遠淺底黑線。 */
+:root[data-theme='cyber'] .question-media:has(.question-media-img[data-theme-mode='auto']) > button {
+  background: #16211f;
+}
+:root[data-theme='cyber'] .question-media-img[data-theme-mode='auto'] {
+  filter: invert(1) hue-rotate(180deg);
+}
+@media print {
+  .question-media > button {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+  .question-media-img {
+    filter: none !important;
+    max-height: 110mm;
+  }
+  .question-media-dialog {
+    display: none !important;
+  }
+}
+
+.question-media-dialog::backdrop { background: rgb(0 0 0 / 0.85); }
+
+input[type="search"]::-webkit-search-cancel-button { display: none; }

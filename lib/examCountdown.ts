@@ -3,8 +3,9 @@
 // 以前倒數橫額在首頁頂常駐，每個訪客一打開網站就先見到「距 N 日」。對未有需要的學生，
 // 這是一重沒有要求過的壓力。改為預設關閉，在「帳戶」頁開關。
 //
-// 只存在這部機（localStorage），不上雲：不屬於 lib/settingsSync.ts 的同步鍵，
-// 信任中心列出的同步數目不變。
+// 2026-12-20 起登入＋同意後經 user_progress 快照同步（lib/syncExtra.ts）。
+import { markSyncExtraChanged } from '@/lib/syncMark'
+
 export const EXAM_COUNTDOWN_KEY = 'dse_exam_countdown'
 export const EXAM_COUNTDOWN_EVENT = 'dse-exam-countdown'
 
@@ -23,6 +24,7 @@ export function setExamCountdown(on: boolean): boolean {
   } catch {
     // Storage blocked: the setting simply does not stick; the banner stays off.
   }
+  markSyncExtraChanged(EXAM_COUNTDOWN_KEY)
   window.dispatchEvent(new Event(EXAM_COUNTDOWN_EVENT))
   return isExamCountdownOn()
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round19-english-topicfixed-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:00:57.757Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "A museum is preparing a display. Choose the version in which every grammatical choice fits the timeline and the sentence structure.",
+      "options": [
+        "Before the archive reopened in May, the collection of letters that were donated the previous winter had been catalogued, and each label was checked against the register before it was displayed.",
+        "Before the archive reopened in May, the collection of letters that were donated the previous winter were catalogued, and each label was checked against the register before it was displayed.",
+        "Before the archive reopened in May, the collection of letters that was donated the previous winter had been catalogued, and each label was checked against the register before it was displayed.",
+        "Before the archive reopened in May, the collection of letters that were donated the previous winter had been catalogued, and each label were checked against the register before they was displayed."
+      ],
+      "correctIndex": 0,
+      "explanation": "“Collection” is singular; “that” refers to plural “letters”; past perfect passive marks cataloguing before reopening. “Each label” is singular, so “was checked” and “it was displayed” agree.",
+      "sourceId": "en_gr_3",
+      "modelScore": 95,
+      "modelEvidence": [
+        "正解的時間線由「Before ... reopened」及 past perfect passive 清楚表達。",
+        "正解中 “that” 指向複數 “letters”；“collection”及 “each label” 均作單數處理。",
+        "其餘選項分別在主詞一致、關係代詞一致或 each 後動詞及代詞一致上出錯。",
+        "四個選項均為完整 proofreading 版本，主題安全且未複製來源措辭。"
+      ]
+    }
+  ],
+  "rejected": []
+}

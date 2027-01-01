@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
-  CalendarCheck, Target, BookOpen, TrendingUp, ArrowRight, RotateCcw, Sparkles, Coins, Crosshair,
+  ArrowRight, RotateCcw, Sparkles, Coins,
   Bookmark, Moon, Leaf, Wrench, Network, CloudSun, Wind, ChartColumnIncreasing, Route } from 'lucide-react'
 import {
   loadAttempts,
@@ -22,6 +22,8 @@ import MasteryRing from '@/components/MasteryRing'
 import SyncStatus from '@/components/SyncStatus'
 import SyncReadyBannerGate from '@/components/SyncReadyBannerGate'
 import ErrorDNA from '@/components/ErrorDNA'
+// Stage 3 merge (2026-12-11): former /predictor sections, now on this page.
+import PracticePerformance from '@/components/PracticePerformance'
 import DailyPlan from '@/components/DailyPlan'
 // 第 2 週 · 引擎四：今日學習光譜（溫柔每日建議，每日最多 3 條，逐條可撳走）
 import GentleSuggestions from '@/components/GentleSuggestions'
@@ -49,9 +51,9 @@ import TodayNote from '@/components/TodayNote'
 // SPEC-GAMIFY-P1 §MVP P0：儀表板頂部「最近足跡」橫向列 + 邏輯家園入口。
 // 兩者都由既有 localStorage 導出，練習頁零改動（見 lib/logicLog.ts 檔首）。
 import TrailStrip from '@/components/TrailStrip'
-import Mascot from '@/components/Mascot'
+import ProgressMap from '@/components/ProgressMap'
 import { SESSION_SIZE } from '@/lib/entitlements'
-import { IG_GROUP_ENTRY_NOTE } from '@/lib/site'
+import { SignInBenefits, GuestStorageNote } from '@/components/SignInBenefits'
 
 function relativeTime(ts: number, d: Dictionary['dashboard']): string {
   const diff = Date.now() - ts
@@ -87,7 +89,7 @@ export default function DashboardPageClient() {
 
   // 錨點（/dashboard#error-dna、#review）要等數據到咗先捲得到。
   // 首次 render 係骨架屏，Next 處理 hash 嗰一刻目標 section 仲未存在 ——
-  // 唔補呢一步，由側欄或者 /predictor 撳過嚟，會停喺頁頂而唔會有任何錯誤。
+  // 唔補呢一步，由側欄或者本頁「練習表現」卡撳過嚟，會停喺頁頂而唔會有任何錯誤。
   //
   // 捲一次都唔夠：上面十幾個組件各自喺自己嘅 effect 讀 localStorage，陸續出現，
   // 會將目標推落去（實測捲完之後仲差 2,512px）。所以每格重新對準，連續 5 格
@@ -213,11 +215,65 @@ export default function DashboardPageClient() {
     )
   }
 
-  const accuracyPct = Math.round(stats.overallAccuracy * 100)
   // A subject's name in the active locale (falls back to the stored name).
   const subjName = (subjectId: string, stored: string) => {
     const meta = getSubject(subjectId)
     return meta ? (en ? meta.nameEn : meta.name) : stored
+  }
+
+  // 訪客／刷新後：完整進度紀錄只留喺分頁記憶體（lib/progress），刷新就冇，
+  // 但課題統計留喺呢部裝置（lib/topicStats），科目頁亦係讀呢份。
+  // 兩邊要一致：做過題就顯示真數字，唔好扮「未開始練習」。
+  const deviceDone = topics.reduce((sum, e) => sum + e.total, 0)
+  const deviceCorrect = topics.reduce((sum, e) => sum + Math.max(0, e.total - e.wrong), 0)
+  if (stats.totalAttempts === 0 && deviceDone > 0) {
+    const bySubject = new Map<string, { done: number; correct: number }>()
+    for (const e of topics) {
+      const cur = bySubject.get(e.subjectId) ?? { done: 0, correct: 0 }
+      cur.done += e.total
+      cur.correct += Math.max(0, e.total - e.wrong)
+      bySubject.set(e.subjectId, cur)
+    }
+    return (
+      <div className="min-h-screen px-4 py-12 bg-surface text-ink-soft">
+        <div className="max-w-md mx-auto">
+          <SyncReadyBannerGate />
+          <SyncStatus />
+          <h1 className="text-3xl font-serif mb-3 text-ink">{d.title}</h1>
+          <p className="text-ink-muted mb-6">
+            {en
+              ? `You have done ${deviceDone} questions on this device, with ${deviceCorrect} correct. Your next step is below.`
+              : `你喺呢部裝置已做 ${deviceDone} 題，揀中 ${deviceCorrect} 題。下一步喺下面。`}
+          </p>
+          <ul className="mb-8 space-y-2">
+            {[...bySubject.entries()].map(([subjectId, v]) => (
+              <li key={subjectId} className="flex items-center justify-between rounded-2xl border border-line bg-surface-raised px-5 py-4 text-sm">
+                <span className="font-medium text-ink">{subjName(subjectId, subjectId)}</span>
+                <span className="text-ink-muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                  {en ? `${v.correct}/${v.done} correct` : `揀中 ${v.correct}/${v.done} 題`}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/sign-in"
+            className="btn-primary"
+          >
+            {en ? 'Sign in to keep practising for free' : '登入免費繼續'} <ArrowRight size={16} />
+          </Link>
+          <SignInBenefits en={en} className="mt-6" />
+          <GuestStorageNote en={en} className="mt-4" />
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <Link href="/result" className="btn-text">
+              {en ? 'See this session’s result' : '睇返今節結果'}
+            </Link>
+            <Link href="/notes" className="btn-text">
+              {en ? 'Read subject notes' : '睇學科筆記'}
+            </Link>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   // Empty state — no practice yet.
@@ -228,7 +284,7 @@ export default function DashboardPageClient() {
           {/* Even with zero history, let new users bind Google to sync */}
           <SyncReadyBannerGate />
  <SyncStatus />
- <div className="text-center">
+ <div className="ds-empty text-left">
             {/* 2026-09-03：📊 換成吉祥物（捧杯、瞇眼笑）。
                 呢個係「你仲未開始練習」嘅空狀態 —— 即係新用戶第一次入到嚟
                 見到嗰版。一個圖表 emoji 喺呢一刻讀落係「你冇數據」；
@@ -236,7 +292,8 @@ export default function DashboardPageClient() {
                 只擺喺空狀態：有數據嗰個分支係做緊嘢嘅版面，
                 而且兩個分支互斥，所以成版永遠最多一隻（規則①）。 */}
             <div className="mb-6 flex justify-center">
- <Mascot pose="mug" height={148} />
+ {/* eslint-disable-next-line @next/next/no-img-element */}
+ <img src="/illustrations/mascot-waiting.svg" alt="" aria-hidden width={640} height={533} loading="lazy" className="mascot w-52 rounded-2xl object-cover" />
  </div>
  <h1 className="text-3xl font-serif mb-3 text-ink">{d.title}</h1>
  <p className="text-ink-muted mb-8">
@@ -244,24 +301,12 @@ export default function DashboardPageClient() {
             </p>
  <Link
               href="/subjects"
-              className="inline-flex items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-6 py-3 rounded-xl transition-[colors,transform] duration-100"
+              className="btn-primary w-full sm:w-auto"
             >
               {d.emptyCta} <ArrowRight size={16} />
  </Link>
  </div>
-          {/* C6：對住「開始第一份練習」都撳唔落手嗰個，先係最需要呢個入口嗰個 */}
-          <JustOneCard stack className="mt-8 text-left" />
-          <Link
-            href="/review/trace"
-            className="mt-4 block rounded-2xl border border-line bg-surface-raised px-5 py-4 text-left text-sm text-ink"
-          >
-            <span className="font-medium">{en ? 'Prerequisite trace' : '先備回溯'}</span>
-            <span className="mt-1 block text-xs text-ink-muted">
-              {en
-                ? 'A step that does not land walks back two layers.'
-                : '答不上的一步會回溯兩層先備。'}
-            </span>
-          </Link>
+          {/* 空狀態只留一個主下一步（揀科目開始）；其他入口等有紀錄先出現。 */}
 
           {/* 空狀態【必須】有呢張卡 —— 一題都未做過嗰個學生，正正最需要聽到
               「你有嚟過已經算數」。只放喺有數據嗰個分支等於淨係恭喜已經做緊嘅人。 */}
@@ -280,8 +325,6 @@ export default function DashboardPageClient() {
   // 上限 8 個係為咗唔好一次過鋪成一版數字牆 —— 資訊過載本身就係壓力源。
   const masteryTopics = [...topics].sort((a, b) => b.total - a.total).slice(0, 8)
 
-  // ROI: topics the user has a solid grip on (≥70% win rate over a real sample).
-  const conquered = topics.filter((e) => e.total >= 4 && winRate(e) >= 0.7).length
   const onRepair = () => {
     // Free for everyone: target the subject of the single weakest topic
     // (fallback: most-practised).
@@ -290,22 +333,14 @@ export default function DashboardPageClient() {
     if (sid) router.push(`/practice?subject=${sid}&mode=weakness`)
   }
 
-  // 統計徽章：第一格顯示「近 30 日練習日數」，而非「連續打卡」。
-  // 連續計數中斷一日即歸零，等同宣告過往努力作廢，屬壓力來源（憲章 §7 大愛設計）；
-  // 窗口計數則休息一日只少一，習慣回饋仍在。火焰符號與橙色早前已按憲章 §8 移除。
-  const statCards = [
-    { icon: CalendarCheck, label: d.statRecentDays, value: `${stats.recentActiveDays}`, unit: d.statRecentDaysUnit, accent: 'text-accent' },
-    { icon: BookOpen, label: d.statQuestions, value: `${stats.totalQuestions}`, unit: d.statQuestionsUnit, accent: 'text-accent' },
-    { icon: Target, label: d.statAccuracy, value: `${accuracyPct}`, unit: '%', accent: 'text-accent' },
-    { icon: TrendingUp, label: d.statAttempts, value: `${stats.totalAttempts}`, unit: d.statAttemptsUnit, accent: 'text-gold' },
-  ]
+  // P2 數據頁摘要先行：唔再出 KPI 牆同無意義百分比，只留下一步需要嘅數。
 
   return (
     <div className="min-h-screen px-4 py-12 bg-surface text-ink-soft">
  <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-end justify-between mb-8 gap-4 flex-wrap">
- <div>
+ <div className="min-w-0 flex-1 basis-48">
  <h1 className="text-3xl sm:text-4xl font-serif mb-1 text-ink">{d.title}</h1>
             {!quiet && (
               <p className="text-ink-muted text-sm">
@@ -324,7 +359,7 @@ export default function DashboardPageClient() {
                 擺喺呢度而唔係 Navbar：Navbar 橫向已迫到盡（見該檔實測寬度）。 */}
             <Link
               href="/exam-day"
-              className="inline-flex items-center gap-2 bg-surface-raised border border-line-strong text-ink-soft hover:text-ink hover:border-accent/40 px-4 py-2.5 rounded-xl transition-colors text-sm min-h-11"
+              className="inline-flex whitespace-nowrap items-center gap-2 bg-surface-raised border border-line-strong text-ink-soft hover:text-ink hover:border-accent/40 px-4 py-2.5 rounded-xl transition-colors text-sm min-h-11"
             >
  <CloudSun size={15} aria-hidden /> {en ? 'Exam-day brief' : '考試日管家'}
             </Link>
@@ -332,7 +367,7 @@ export default function DashboardPageClient() {
                 Navbar 檔頭實測寬度），第 8 條會喺 1280px 斷點爆版。 */}
             <Link
               href="/bookmarks"
-              className="inline-flex items-center gap-2 bg-surface-raised hover:bg-surface-sunken border border-line-strong text-ink-soft px-4 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm min-h-11"
+              className="inline-flex whitespace-nowrap items-center gap-2 bg-surface-raised hover:bg-surface-sunken border border-line-strong text-ink-soft px-4 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm min-h-11"
             >
  <Bookmark size={15} aria-hidden /> {en ? 'Saved' : '收藏'}
             </Link>
@@ -340,21 +375,50 @@ export default function DashboardPageClient() {
             <button
               onClick={() => setNotTonight(true)}
               title={en ? 'Hide all nudges and counters until 04:00' : '收起所有題目推送同計數，到 04:00 自動恢復'}
-              className="inline-flex items-center gap-2 bg-surface-raised hover:bg-surface-sunken border border-line-strong text-accent px-4 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm min-h-11"
+              className="inline-flex whitespace-nowrap items-center gap-2 bg-surface-raised hover:bg-surface-sunken border border-line-strong text-accent px-4 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm min-h-11"
             >
  <Moon size={15} aria-hidden /> {en ? 'Not tonight' : '今晚唔溫得'}
             </button>
  <Link
-              href="/subjects"
-              className="inline-flex min-h-11 items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-5 py-2.5 rounded-xl transition-[colors,transform] duration-100 text-sm"
+              href="/#quick-start"
+              className="btn-primary whitespace-nowrap text-sm"
             >
               {d.continueP} <ArrowRight size={15} />
  </Link>
  </div>
  </div>
 
-        {/* Quiet mode toggle (lib/quietMode.ts), placed before the stat cards so a
-            student can hide the numbers before seeing them (UX audit B5 (b)). */}
+        {/* P2 摘要先行：只留下一步需要嘅數，唔出 KPI 牆同無意義百分比。 */}
+        {!quiet && (
+          <section aria-labelledby="dashboard-summary" className="mb-8 rounded-2xl border border-line bg-surface-raised p-5 text-left">
+            <h2 id="dashboard-summary" className="font-serif text-lg font-bold text-ink">
+              {en ? 'Where you are, and one next step' : '你去到邊，同下一步'}
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-ink-soft">
+              {en
+                ? `You have done ${stats.totalQuestions} questions, with ${stats.totalCorrect} correct. You practised on ${stats.recentActiveDays} of the last 30 days. Rest days do not erase what you did.`
+                : `你已做 ${stats.totalQuestions} 題，揀中 ${stats.totalCorrect} 題。近 30 日有 ${stats.recentActiveDays} 日練過。休息唔會抹走你做過嘅嘢。`}
+            </p>
+            <div className="question-cta-row mt-4">
+              <Link href="/#quick-start" className="btn-primary flex-1 text-base font-bold">
+                {en ? 'Continue practising' : '繼續練習'} <ArrowRight size={16} aria-hidden />
+              </Link>
+              <button type="button" onClick={onRepair} className="btn-secondary flex-1 text-base">
+                {en ? 'Revisit one topic together' : '一齊重溫一個課題'}
+              </button>
+            </div>
+            <p className="ds-progress-note">
+              {en
+                ? 'Detailed records are below. You do not need to read them all to take the next step.'
+                : '詳細紀錄喺下面。唔使睇晒，先行下一步都得。'}
+            </p>
+          </section>
+        )}
+
+        {/* Quiet mode toggle (lib/quietMode.ts), placed before the detailed
+            records so a student can hide numbers first (UX audit B5 (b)). */}
+        {!quiet && <ProgressMap />}
+
         <QuietModeToggle />
 
         {/* Cross-device sync status (replaces the old on-device teaser) */}
@@ -366,28 +430,12 @@ export default function DashboardPageClient() {
             冇提示時組件自行回傳 null，唔會留低空殼。 */}
         <TodayNote className="mb-10" />
 
-        {/* Stat cards, hidden in quiet mode */}
-        {!quiet && (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
-            {statCards.map((c) => (
- <div key={c.label} className="bg-surface-raised border border-line rounded-2xl p-5">
- <c.icon size={18} className={`${c.accent} mb-3`} />
- <div className="text-2xl font-medium text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                  {c.value}
-                  <span className="text-sm text-ink-muted font-normal ml-1">{c.unit}</span>
- </div>
- <div className="text-xs text-ink-muted mt-1">{c.label}</div>
- </div>
- ))}
- </div>
-        )}
-
         {/* 今日節奏（Night Study 模板「Today's rhythm」）。
             模板嘅 dashboard 畫咗五格，其餘四格呢頁本身已經有（近 30 日統計卡、
             DailyPlan、錯題 DNA、逐科表現）—— 再畫一次就係同一批數據出兩次。
             真係缺嘅得呢一格。模板第一行係 Focus Mode，Brian 2026-09-05 已剷除
-            （536397f），換成等級預測：/predictor 除咗側欄之外本來冇任何入口，
-            而側欄喺 1024px 以下唔出。 */}
+            （536397f），換成練習表現入口。2026-12-11 階段 3 合併：/predictor
+            嘅表現段搬咗入本頁（#practice-performance），呢格改做頁內錨點。 */}
         <section className="mb-10 rounded-2xl border border-line bg-surface-raised p-5">
  <h2 className="mb-4 font-serif text-lg text-ink">{en ? "Today's rhythm" : '今日節奏'}</h2>
  <div className="space-y-3">
@@ -396,15 +444,15 @@ export default function DashboardPageClient() {
                 href: '/relax',
                 Icon: Wind,
                 title: en ? 'Breathing Space' : '呼吸空間',
-                body: en ? 'Reset your mind, breathe, recharge.' : '停一停，呼吸，回一回氣。',
+                body: en ? 'Pause, breathe, and take care of yourself. Rest is part of learning.' : '停一停，呼吸，照顧好自己。休息係學習嘅一部分。',
                 cta: en ? 'Breathe' : '去唞',
                 tone: 'bg-violet/15 text-violet-strong',
               },
               {
-                href: '/predictor',
+                href: '#practice-performance',
                 Icon: ChartColumnIncreasing,
-                title: t.sidebar.predictor,
-                body: en ? 'A range from practice on this site, not an official grade.' : '按你喺本站嘅練習計一個範圍，唔係官方等級。',
+                title: en ? 'Practice estimate (not an official grade)' : '練習表現估算（唔係官方等級）',
+                body: en ? 'A range, not a label and not a promise, per subject.' : '每科一個範圍，唔係標籤，唔係承諾。',
                 cta: en ? 'Have a look' : '睇吓',
                 tone: 'bg-accent/15 text-accent',
               },
@@ -460,7 +508,7 @@ export default function DashboardPageClient() {
         <DailyPlan />
 
         {/* F-REV: 錯題重溫智能排程（艾賓浩斯 1/3/7/14/30 日，本地數據）
-            id 係 /predictor「下一步」嘅錨點。scroll-mt 避開 fixed Navbar（h-16）。 */}
+            id 係本頁「練習表現估算」段「下一步」嘅錨點。scroll-mt 避開 fixed Navbar（h-16）。 */}
         <div id="review" className="mb-10 scroll-mt-20">
  <ReviewScheduler />
  </div>
@@ -470,32 +518,14 @@ export default function DashboardPageClient() {
         <div className="bg-surface-raised border border-line rounded-2xl p-6 mb-10">
  <div className="flex items-start justify-between gap-3 mb-5 flex-wrap">
  <div>
- <div className="text-xs text-ink-muted mb-1">{en ? 'Efficiency ROI' : '高效溫習 ROI'}</div>
+ <div className="text-xs text-ink-muted mb-1">{en ? 'Your growth, in your own record' : '你嘅成長，只睇你自己嘅紀錄'}</div>
  <div className="text-xl font-medium text-ink">
-                {en ? 'Every drill, a real return' : '每一卷，都係實打實嘅回報'}
+                {en ? 'Each small step becomes understanding you created' : '每一小步，都變成你自己創造嘅理解'}
               </div>
  </div>
  <span className="inline-flex items-center gap-1.5 text-xs text-accent bg-surface-sunken border border-accent/20 px-3 py-1.5 rounded-full">
- <Coins size={13} /> {en ? '100% free · no tutoring fees' : '完全免費 · 慳返補習費'}
+ <Coins size={13} /> {en ? 'Core features free, no ads · we learn together' : '基本功能免費，冇廣告 · 我哋一齊學'}
             </span>
- </div>
-
- <div className="grid grid-cols-3 gap-3 mb-6">
- <div className="bg-surface-sunken rounded-xl p-4 text-center">
- <Crosshair size={16} className="text-gold mx-auto mb-2" />
- <div className="text-2xl font-medium text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>{conquered}</div>
- <div className="text-[11px] text-ink-muted mt-1">{en ? 'Blind spots conquered' : '攻克思維盲點'}</div>
- </div>
- <div className="bg-surface-sunken rounded-xl p-4 text-center">
- <BookOpen size={16} className="text-accent mx-auto mb-2" />
- <div className="text-2xl font-medium text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>{stats.totalQuestions}</div>
- <div className="text-[11px] text-ink-muted mt-1">{en ? 'Questions drilled' : '已操練題數'}</div>
- </div>
- <div className="bg-surface-sunken rounded-xl p-4 text-center">
- <CalendarCheck size={16} className="text-accent mx-auto mb-2" />
- <div className="text-2xl font-medium text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>{stats.activeDays}</div>
- <div className="text-[11px] text-ink-muted mt-1">{en ? 'Days invested' : '自主溫習日數'}</div>
- </div>
  </div>
 
  <div className="grid sm:grid-cols-2 gap-6 items-center">
@@ -505,26 +535,26 @@ export default function DashboardPageClient() {
  ) : (
  <div className="text-center text-sm text-ink-muted py-12">
                   {en
-                    ? 'Practise a few more topics to unlock your ability radar.'
-                    : '再操多幾個唔同課題，就會解鎖你嘅能力雷達圖。'}
+                    ? 'Practise a few more topics, step by step, and this picture of your learning will grow with you.'
+                    : '一步一步再練幾個課題，呢幅學習圖會陪你慢慢成長。'}
                 </div>
  )}
  </div>
  <div className="text-center sm:text-left">
  <h3 className="mb-1 flex items-center gap-2 text-lg font-medium text-ink">
  <Wrench size={17} aria-hidden className="shrink-0 text-ink-muted" />
-                {en ? 'Blind-spot Repair Worksheet' : '盲點修復卷'}
+                {en ? 'One topic to revisit together' : '一齊重溫一個課題'}
               </h3>
  <p className="text-sm text-ink-muted mb-4">
                 {en
-                  ? `Auto-build a ${SESSION_SIZE}-question drill from your lowest win-rate topics.`
-                  : `自動由你勝率最低嘅課題，砌一份 ${SESSION_SIZE} 題專屬特訓卷。`}
+                  ? `Build a ${SESSION_SIZE}-question set from a topic that has been hard lately. Hard does not mean you cannot. We look at it together, one question at a time.`
+                  : `由最近比較難嘅課題，砌一份 ${SESSION_SIZE} 題練習。難唔代表你唔得，我哋一齊一題一題睇。`}
               </p>
  <button
                 onClick={onRepair}
-                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-medium px-5 py-3 rounded-xl transition-[colors,transform] duration-100"
+                className="btn-secondary"
               >
- <Sparkles size={16} /> {en ? 'Generate repair worksheet' : '一鍵生成：專屬盲點修復卷'}
+ <Sparkles size={16} /> {en ? 'Start with this topic' : '由呢個課題開始'}
               </button>
  </div>
  </div>
@@ -559,7 +589,7 @@ export default function DashboardPageClient() {
  ))}
  </div>
               {/* 規格書 §4.3：唔出「未完成」標記，用「持續進步中」代替 */}
-              <p className="text-[11px] text-ink-muted mt-5 text-center leading-relaxed">
+              <p className="text-xs text-ink-muted mt-5 text-center leading-relaxed">
                 {en
                   ? 'Still growing — every attempt moves a ring.'
                   : '持續進步中 —— 每答一題，就有一個圓環會郁。'}
@@ -625,6 +655,12 @@ export default function DashboardPageClient() {
         {/* 第 3 週 · 引擎二之二：個人進度時間軸。擺喺課題掌握度同錯題指紋之間 ——
             掌握度講「而家點」，時間軸講「同上一段時間比點」，錯題指紋講「點解」。 */}
         <PersonalTimeline />
+
+        {/* 階段 3 合併（2026-12-11）：原 /predictor「練習表現估算」段搬入本頁。
+            擺喺時間軸之後、完整錯誤模式之前 —— 先摘要（逐週正確率／錯因分佈／
+            各科估算／下一步），再落完整版；唔推低上面嘅今日行動卡。
+            quiet mode 收起數字（同統計卡同一原則，UX audit B5 (b)）。 */}
+        {!quiet && <PracticePerformance refreshKey={version} />}
 
         {/* 錯題 DNA 兩件（分佈 ＋ 30 日雷達）包埋一齊，做側欄「錯題 DNA」嘅落腳點。
             冇另開 /error-dna：Brian 2026-09-05 將「溫書地圖」合併返進度頁（536397f），
@@ -722,34 +758,6 @@ export default function DashboardPageClient() {
  )
  })}
  </div>
-
-        {/* 社群卡：IG Group 影子溫書室（學生自發管理，唔係官方 — /relax/group 有清楚聲明） */}
-        <Link
-          href="/relax/group"
-          className="group block bg-surface-raised hover:bg-surface-sunken border border-line rounded-2xl p-5 mb-10 transition-[colors,transform] duration-100"
-        >
- <div className="flex items-center justify-between gap-4">
- <div className="flex items-center gap-4">
- <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0"
-                style={{ background: 'linear-gradient(135deg, #833AB4, #FD1D1D, #F77737)' }}
-                aria-hidden
-              >
- 
- </div>
- <div>
- <div className="text-sm font-medium text-ink">{en ? 'Shadow Study Room' : '影子溫書室'}</div>
- <div className="text-xs text-ink-muted mt-0.5">
-                  {en ? 'IG Group · run by fellow students' : 'IG Group · 同路人管理'}
-                </div>
- <div className="text-xs text-ink-muted mt-0.5">{en ? IG_GROUP_ENTRY_NOTE.en : IG_GROUP_ENTRY_NOTE.zh}</div>
- </div>
- </div>
- <span className="text-xs text-rose shrink-0 group-hover:translate-x-0.5 transition-transform">
-              {en ? 'Join the chat →' : '加入傾偈 →'}
-            </span>
- </div>
- </Link>
 
         {/* Reset */}
         <div className="text-center">

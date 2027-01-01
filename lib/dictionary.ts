@@ -9,46 +9,32 @@ const zh = {
     about: '關於我們',
     // 2026-09-30（LOOP 36）：主名稱用學生認得的「列印練習卷」，「紙筆戰士」只作頁面副題。
     paper: '列印練習卷',
-    notes: '知識凝結',
-    // 2026-09-26 Yuna：非 DSE 考核範圍嘅內容集中喺呢度，入口只喺三橫選單同側欄。
-    offSyllabus: '不考之地',
+    notes: '學科筆記',
     startPractice: '開始練習',
     // 手機底欄：刻意沿用各頁自己嘅叫法，唔另創「今日／回顧／我的」一套新詞 ——
     // 掣寫「今日」但撳落去個頁面寫「我的進度」，只會令學生要記兩套名。
     tabPractice: '練習',
     tabProgress: '進度',
     tabSaved: '收藏',
+    tabRelax: '呼吸空間',
     tabAccount: '帳戶',
-    // 漢堡／側欄次要區標題（四格以外：筆記、不考之地、關於…）
+    tabNotes: '筆記',
+    tabPrint: '列印卷',
+    tabMine: '我的',
+    tabCompanion: '陪伴',
+    // 漢堡／側欄次要區標題（四格以外：筆記、關於…）
     more: '更多',
   },
   // 前／後頁導航（PageNav）。目的地名一律沿用上面 nav 嘅叫法 —— 同底欄、
   // 側欄同一個原則：掣寫一個名、頁寫另一個名，學生就要記兩套。
   // 呢度只補一個 nav 冇嘅 `home`，其餘全部由 lib/pageOrder 對應返上面。
-  // 不考之地（/off-syllabus）。2026-09-26 Yuna 定名同標語。
-  offSyllabus: {
-    tagline: '純粹為樂趣而學',
-    lead: '呢度嘅嘢唔屬任何 DSE 科目，亦唔會喺考試出現。唔計分、唔記進度，想睇就睇。',
-    // 話題卡（data/offSyllabus）。卡片內容本身係廣東話，只有呢啲標題跟語言切換。
-    cardsTitle: '話題卡',
-    cardsLead: '十個範疇，揀一個開始睇。唔使記、唔使答，睇完可以同朋友吹下水。',
-    cardsUnit: ' 張卡',
-    life: '生活點用？',
-    scene: '場景',
-    dialogue: '地道對白',
-    explain: '解密',
-    trivia: '不考冷知識',
-    chat: '今日吹水話題',
-    aiNote: '話題卡由 AI 協助撰寫，冷知識未經專家逐張核對；如發現錯漏，請以可靠資料為準。',
-    enNote: '',
-  },
   // 新來港學生支援頁（/cantonese）。
   //
   // ⚠️ 2026-09-19 範圍改過兩次。呢段註釋原本寫住「地鐵用語、問路、買嘢呢類
   //    生活求生粵語唔屬於呢度」，而家係【十六個全部日常生活場景】，並且由 Claude Code 校對後直接出街。
   //    舊句留喺度會變成一段同內容直接打架嘅條文 —— 憲章 §8.1 記低過呢個模式，
   //    所以改寫而唔係擺喺度當佢仲啱。
-  //    範圍本身仲未喺 docs/charter.md 調和，詳見 data/cantonese.ts 檔頭。
+  //    範圍見憲章 §1 第 2.1 點（2026-11-20）：非考試趣味區已刪，本頁仍是獨立路由。
   // ⚠️ 亦【唔會】出現卷三／卷四，或者任何 DSE 卷別 —— 呢個唔屬中文科。
   //    喺一版教買衫搭車嘅頁度講卷別，只會令人以為呢度係試前溫習。
   cantonese: {
@@ -107,10 +93,6 @@ const zh = {
       repeat: '請人重複',
       close: '收尾・道謝',
     },
-    // 「不考之地」（/off-syllabus）入面嘅卡。2026-09-26 前係首頁當眼卡，已移走。
-    homeTitle: '新來港・香港日常廣東話',
-    homeLead: '香港人平時講嘅嘢，同書本教嘅唔同。返學、食飯、搭車、打風、睇醫生、約人打波 —— 十六個場景，每句附粵拼、普通話同英文，仲有點樣學嘅方法。',
-    homeCta: '立即學習',
   },
   // 左側導航欄（規格 §3.1）。項目名一律沿用目的地本身嘅叫法 ——
   // 同底欄同一個原則：掣寫一個名、頁寫另一個名，學生要記兩套。
@@ -121,23 +103,24 @@ const zh = {
     practice: '練習',
     saved: '收藏',
     account: '帳戶',
-    notes: '知識凝結',
+    notes: '學科筆記',
     // 2026-09-30（UX 循環 LOOP 25）：「DNA」暗示系統建立了學習者模型，實際只是學生自選錯因的統計。
     errorDna: '錯誤模式',
-    // 2026-09-30（UX 循環 LOOP 21）：「等級預測」改名。它是本站練習數據的估算，不是考評局成績預測。
-    // 2026-11-10：側欄短名「練習表現」仍易被讀成官方成績，改到連括號都講明唔係官方等級。
-    predictor: '練習表現估算（唔係官方等級）',
     relax: '呼吸空間',
-    offSyllabus: '不考之地',
-    // 側欄組名：主要四格 ＋ 更多（次要工具）＋ 不考之地獨立尾組。
+    print: '列印卷',
+    mine: '我的',
+    companion: '陪伴',
+    // 側欄組名：主要四格 ＋ 更多（次要工具）。
     groupMain: '主要',
     groupMore: '更多',
     // 憲章 §9 金句。規格原本擺「Slow is smooth, smooth is fast. — Navy SEALs」，
     // 見 components/Sidebar.tsx 註釋解釋點解換咗。
     quote: '選擇題練判斷，唔係背答案，亦唔等於成張卷。',
   },
-  // /predictor（Night Study「Grade Predictor」）。等級估算本身由 MasteryEstimate
-  // 講，呢度淨係頁面框架同兩個聚合嘅文案。
+  // 練習表現估算段（原 /predictor，2026-12-11 合併入 /dashboard，
+  // components/PracticePerformance.tsx）。等級估算本身由 MasteryEstimate
+  // 講，呢度淨係段落框架同兩個聚合嘅文案。app/predictor 未刪之前
+  // PredictorClient 亦用緊呢組鍵，唔可以喺刪頁之前拎走。
   predictor: {
     title: '練習表現估算',
     lead: '一個範圍，唔係一個承諾 —— 會跟住你練習而郁。',
@@ -156,7 +139,7 @@ const zh = {
     subjectsTitle: '各科估算',
     subjectsLead: '每科獨立計。題數未夠嗰科會直接講仲差幾多，唔會作一個數出嚟。',
     nextTitle: '下一步',
-    nextReview: '重溫你最近答錯嘅題目 —— 分界生欠嗰一兩分，通常就喺嗰度。',
+    nextReview: '重溫你最近未揀中嘅題目，下一節可以慢慢再試。',
     nextReviewCta: '去重溫',
     nextStart: '揀一科再做一節，估算就會再準少少。',
     nextStartCta: '揀科目',
@@ -192,16 +175,16 @@ const zh = {
     predictionMethod: '練習表現點計',
     accessibility: '無障礙自評',
     contact: '聯絡我們',
-    feedback: '匿名意見',
+    feedback: '意見回饋',
     disclaimerLabel: '免責聲明：',
     disclaimerBody:
       '本平台提供之試題均為獨立改寫版本，旨在協助考生練習應試技巧，並非香港考試及評核局（HKEAA）官方試題。官方歷屆試題請前往 HKEAA 網站下載。練習表現估算僅供參考，最終成績以 HKEAA 公布為準。',
-    copyright: '© 2026 DSE Level Up · 非商業用途 · 保留所有權利',
+    copyright: '© 2026 DSE Level Up · 基本功能免費，冇廣告；列印卷同付費筆記收費 · 保留所有權利',
   },
   practice: {
     progress: '第 {n} / {total} 題',
-    correct: '答啱！',
-    wrong: '答錯了——再思考一下',
+    correct: '揀中！',
+    wrong: '未揀中——慢慢睇解析',
     next: '下一題',
     seeResult: '睇結果',
     loading: '載入中…',
@@ -227,13 +210,13 @@ const zh = {
     minutesUnit: '分鐘',
   },
   home: {
-    liveBadge: '完全免費 · 選擇題練判斷，唔係成張卷',
+    liveBadge: '基本功能免費 · 選擇題練判斷，唔係成張卷',
     headline1: '身為考過 DSE 嘅中學生，',
     headline2: '我想幫你用最輕鬆嘅方法溫書',
     subhead: '選擇題只練判斷同陷阱，唔等於掌握成張卷。同一類題換咗數字再練。',
     trust1: ' 課題初步對照 2027 年課程指引',
     // 2026-09-29：原文「✓ 涵蓋全部 DSE 科目」屬過度聲稱（未涵蓋綜合科學，亦未涵蓋書寫、口試、實作卷）。
-    trust2: ' 全部功能免費',
+    trust2: ' 基本功能免費，冇廣告',
     trust3: ' 無廣告',
     ctaStart: '立即開始練習',
     ctaMethod: '了解方法論',
@@ -285,7 +268,7 @@ const zh = {
     roadmapB: ' 科路線圖',
     ctaTitle: '準備好開始？',
     ctaSub: '揀一科，即刻開始你嘅 DSE 溫習',
-    ctaNote: '所有科目嘅練習題 · 選擇題即時批改 + 練習表現估算',
+    ctaNote: '按科目揀練習題 · 選擇題即時批改 + 練習表現估算',
   },
   subjectsList: {
     title: '科目總覽',
@@ -299,7 +282,7 @@ const zh = {
     introWrittenA: '；書寫題（對照參考答案自評）每科 ',
     introWrittenB: ' 至 ',
     introWrittenC: ' 條不等。',
-    introB: '本站未有聆聽、說話、實作同校本評核練習。全部免費，無限次做。',
+    introB: '本站未有聆聽、說話、實作同校本評核練習。基本功能免費，冇廣告；訪客每日可以做 1 節 10 題練習，登入後無限練習。',
     startPractice: '開始練習',
     priorities: {
       P0: { label: '核心必爭', desc: '最多考生、最易改寫、即時批改' },
@@ -377,7 +360,7 @@ const zh = {
     subtitleA: '已活躍 ',
     subtitleB: ' 日 · 共答對 ',
     continueP: '繼續練習',
-    loginTeaserA: '進度暫存喺呢部裝置。',
+    loginTeaserA: '未登入時，今節結果同課題統計留喺呢部裝置，完整進度紀錄只留喺呢個分頁。',
     loginTeaserGoogle: 'Google 登入',
     // Nielsen H1：唔再講「開發中」——登入同步已存在；AUTH 關／未 hydrate 時只講本機暫存。
     loginTeaserB: '之後可跨裝置同步。',
@@ -487,28 +470,17 @@ const en: typeof zh = {
     about: 'About',
     paper: 'Printable practice set',
     notes: 'Notes',
-    offSyllabus: 'Off the Syllabus',
     startPractice: 'Start Practice',
     tabPractice: 'Practise',
     tabProgress: 'Progress',
     tabSaved: 'Saved',
+    tabRelax: 'Breathing Space',
     tabAccount: 'Account',
+    tabNotes: 'Notes',
+    tabPrint: 'Print',
+    tabMine: 'Mine',
+    tabCompanion: 'Companion',
     more: 'More',
-  },
-  offSyllabus: {
-    tagline: 'Learning just for fun',
-    lead: 'Nothing here belongs to a DSE subject or turns up in an exam. No scores, no progress tracking. Browse as you like.',
-    cardsTitle: 'Topic cards',
-    cardsLead: 'Ten themes. Pick one and browse. Nothing to remember, nothing to answer.',
-    cardsUnit: ' cards',
-    life: 'In real life',
-    scene: 'Scene',
-    dialogue: 'What people say',
-    explain: 'What it means',
-    trivia: 'Fun fact (not on any exam)',
-    chat: 'Chat starter',
-    aiNote: 'These cards were written with AI help, and the fun facts have not been checked one by one by an expert. If something looks wrong, trust a reliable source.',
-    enNote: 'The cards are written in Cantonese.',
   },
   cantonese: {
     title: 'New to Hong Kong — everyday Cantonese',
@@ -555,10 +527,6 @@ const en: typeof zh = {
       repeat: 'Asking to repeat',
       close: 'Closing · thanks',
     },
-    homeTitle: 'New to Hong Kong — everyday Cantonese',
-    homeLead:
-      'What people here actually say differs from what the textbook teaches. School, eating, getting around, typhoons, the doctor, making plans — sixteen situations, each line with Jyutping, Putonghua and English, plus how to learn it.',
-    homeCta: 'Start learning',
   },
   sidebar: {
     tagline: 'Study Smarter, Not Harder',
@@ -568,9 +536,10 @@ const en: typeof zh = {
     account: 'Account',
     notes: 'Notes',
     errorDna: 'Error patterns',
-    predictor: 'Practice estimate (not an official grade)',
     relax: 'Breathing Space',
-    offSyllabus: 'Off the Syllabus',
+    print: 'Print',
+    mine: 'Mine',
+    companion: 'Companion',
     groupMain: 'Main',
     groupMore: 'More',
     quote: 'Multiple-choice trains judgement, not memorised answers, and not the whole paper.',
@@ -593,7 +562,7 @@ const en: typeof zh = {
     subjectsTitle: 'Estimate by subject',
     subjectsLead: 'Each subject is worked out on its own. Where there are not enough questions yet, it says how many more — it will not make a number up.',
     nextTitle: 'Next step',
-    nextReview: 'Go back over the questions you recently got wrong — for a borderline candidate, that is usually where the missing marks are.',
+    nextReview: 'Go back over the questions you did not pick this time — you can try again slowly next session.',
     nextReviewCta: 'Review now',
     nextStart: 'One more session in any subject makes the estimate a little sharper.',
     nextStartCta: 'Choose a subject',
@@ -626,16 +595,16 @@ const en: typeof zh = {
     predictionMethod: 'How practice figures are worked out',
     accessibility: 'Accessibility',
     contact: 'Contact',
-    feedback: 'Anonymous feedback',
+    feedback: 'Feedback',
     disclaimerLabel: 'Disclaimer:',
     disclaimerBody:
       'All questions on this platform are independently rewritten versions intended to help candidates practise exam skills; they are not official HKEAA papers. Please download official past papers from the HKEAA website. Practice performance estimates are for reference only — final results are as published by the HKEAA.',
-    copyright: '© 2026 DSE Level Up · Non-commercial · All rights reserved',
+    copyright: '© 2026 DSE Level Up · Core features free, no ads; printable papers and paid notes are charged · All rights reserved',
   },
   practice: {
     progress: 'Question {n} / {total}',
     correct: 'Correct!',
-    wrong: 'Incorrect — think again',
+    wrong: 'Not the one chosen — take your time with the explanation',
     next: 'Next',
     seeResult: 'See result',
     loading: 'Loading…',
@@ -661,12 +630,12 @@ const en: typeof zh = {
     minutesUnit: 'min',
   },
   home: {
-    liveBadge: '100% free · multiple-choice judgement, not the whole paper',
+    liveBadge: 'Core features free · multiple-choice judgement, not the whole paper',
     headline1: 'As a secondary student who’s sat the DSE,',
     headline2: 'I want to help you revise the easy way',
     subhead: 'Multiple-choice only trains judgement and traps. It is not mastery of a whole paper.',
     trust1: ' Topics checked against the 2027 curriculum guides (first pass)',
-    trust2: ' Every feature free',
+    trust2: ' Core features free, no ads',
     trust3: ' No ads',
     ctaStart: 'Start practising now',
     ctaMethod: 'See the method',
@@ -715,16 +684,16 @@ const en: typeof zh = {
     roadmapB: ' subjects',
     ctaTitle: 'Ready to start?',
     ctaSub: 'Pick a subject and start your DSE revision',
-    ctaNote: 'Practice questions for every subject · instant marking for multiple choice + practice performance estimate',
+    ctaNote: 'Subject-based practice questions · instant marking for multiple choice + practice performance estimate',
   },
   subjectsList: {
     title: 'All Subjects',
-    introA: 'HKDSE Category A subjects (M1 and M2 counted separately) — all ',
+    introA: 'HKDSE Category A subjects (M1 and M2 counted separately) — ',
     introLiveA: ' subjects have multiple-choice practice',
     introWrittenA: '; written questions, self-marked against a reference answer, range from ',
     introWrittenB: ' to ',
     introWrittenC: ' per subject. ',
-    introB: 'There is no listening, speaking, practical or school-based assessment practice here. Everything is free and unlimited.',
+    introB: 'There is no listening, speaking, practical or school-based assessment practice here. Basic features are free with no ads; visitors get one set of 10 questions every day; sign in for unlimited practice.',
     startPractice: 'Start practice',
     priorities: {
       P0: { label: 'Core must-win', desc: 'Largest entry, easiest to rewrite, instant marking' },
@@ -795,7 +764,7 @@ const en: typeof zh = {
     subtitleA: 'Active for ',
     subtitleB: ' days · ',
     continueP: 'Keep practising',
-    loginTeaserA: 'Progress is stored on this device. ',
+    loginTeaserA: 'Without signing in, this session’s result and topic tallies stay on this device; the full progress log lives in this tab only. ',
     loginTeaserGoogle: 'Google sign-in',
     loginTeaserB: ' enables cross-device sync when available.',
     statRecentDays: 'Practised (last 30d)',
