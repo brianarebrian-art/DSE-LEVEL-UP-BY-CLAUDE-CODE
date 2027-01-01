@@ -368,8 +368,8 @@ export default function HomePage() {
           {counts !== null && <div className="mt-2"><BankCountScope counts={counts} /></div>}
           <p className="reading-pretty mt-3 text-sm leading-relaxed text-ink-muted">
             {en
-              ? 'Questions go live after automated checks and have not been reviewed by registered teachers. Withdrawn questions are not necessarily answer errors: reasons include replaced pure-recall items and duplicate stems. Program-recomputed items without individual review are kept out of practice.'
-              : '題目經自動檢查上線，未經註冊教師審定。收起原因不一定係答案錯誤，亦包括已換走的純背誦題同重複題幹。由程式重算、未經逐題人手覆核嘅題目唔會放入練習。'}
+              ? 'Questions go live after automated checks and have not been reviewed by registered teachers. Withdrawn questions are not necessarily answer errors: reasons include replaced pure-recall items, duplicate stems, and items that exist only in the cloud mirror and were never written into the official bank. Program-recomputed items without individual review are kept out of practice.'
+              : '題目經自動檢查上線，未經註冊教師審定。收起原因不一定係答案錯誤，亦包括已換走的純背誦題、重複題幹，以及只存在於雲端鏡像而從未寫入官方題庫的題。由程式重算、未經逐題人手覆核嘅題目唔會放入練習。'}
           </p>
           <p className="reading-pretty mt-3 text-xs leading-relaxed text-ink-muted">
             {h.trust1.trim()}

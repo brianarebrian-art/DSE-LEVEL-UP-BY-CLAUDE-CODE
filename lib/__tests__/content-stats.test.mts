@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
 const { getSubjectQuestions, getSubjectQuestionsRaw } = await import('../../data/questions/index.ts')
-const { CONTENT_STATS, TOTAL_QUESTIONS } = await import('../../data/questions/summary.generated.ts')
+const { CLOUD_MIRROR_WITHHELD, CONTENT_STATS, TOTAL_QUESTIONS } = await import('../../data/questions/summary.generated.ts')
 const ht: any = await import('../../data/questions/hidden-topics.ts')
 const HT = ht.default?.contentStatus ? ht.default : ht
 const { subjects } = await import('../../data/subjects.ts')
@@ -55,6 +55,7 @@ test('the homepage count of questions withdrawn for a fault leaves out non-fault
   assert.ok(recall >= 100, 'the 2026-10-09 pure-recall withdrawals are counted')
   assert.equal(HT.countsAsWithdrawnFault('DUPLICATE_STEM'), false)
   assert.equal(HT.countsAsWithdrawnFault('PURE_RECALL'), false)
+  assert.equal(HT.countsAsWithdrawnFault('CLOUD_ONLY'), false)
   assert.equal(HT.countsAsWithdrawnFault('IMPOSSIBLE_PREMISE'), true)
 })
 
@@ -81,6 +82,24 @@ test('pending review is exactly the class C list the positional check could not 
     })).sort()
   assert.deepEqual(got, want, 'run scripts/qbank/classify-posref.mts --write')
   assert.equal(CONTENT_STATS.pendingReview, want.length)
+})
+
+test('CLOUD_ONLY ids stay outside the official bank and the fault count', () => {
+  const withdrawn = JSON.parse(read('data/questions/withdrawn.json')) as Record<string, Record<string, { reason: string }>>
+  let n = 0
+  for (const [subject, byId] of Object.entries(withdrawn)) {
+    const raw = new Set(getSubjectQuestionsRaw(subject).map((q) => q.id))
+    const served = new Set(getSubjectQuestions(subject).map((q) => q.id))
+    for (const [id, entry] of Object.entries(byId)) {
+      if (entry.reason !== 'CLOUD_ONLY') continue
+      n++
+      assert.equal(raw.has(id), false, `${subject}/${id} is in the source bank`)
+      assert.equal(served.has(id), false, `${subject}/${id} is served`)
+    }
+  }
+  assert.equal(n, 107)
+  assert.equal(CLOUD_MIRROR_WITHHELD, n)
+  assert.equal(CONTENT_STATS.published, TOTAL_QUESTIONS)
 })
 
 test('transparency shows only the live published total and omits unavailable status totals', () => {

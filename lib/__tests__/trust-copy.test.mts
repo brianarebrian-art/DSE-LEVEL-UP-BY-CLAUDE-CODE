@@ -33,8 +33,8 @@ test('the trust copy states curriculum and review status, and says first pass', 
   assert.match(home, /條已上線改寫題目/)
   assert.match(home, /題目經自動檢查上線，未經註冊教師審定。/)
   assert.match(home, /收起原因不一定係答案錯誤/)
-  assert.match(home, /已換走的純背誦題同重複題幹/)
-  assert.match(home, /not necessarily answer errors: reasons include replaced pure-recall items and duplicate stems/)
+  assert.match(home, /已換走的純背誦題、重複題幹，以及只存在於雲端鏡像而從未寫入官方題庫的題/)
+  assert.match(home, /not necessarily answer errors: reasons include replaced pure-recall items, duplicate stems, and items that exist only in the cloud mirror and were never written into the official bank/)
   assert.doesNotMatch(home, /CONTENT_STATS|WITHDRAWN_FOR_FAULT/)
   assert.doesNotMatch(home, /其餘係純背誦題，已經換走|the rest were pure recall and have been replaced/)
   // Link 可跨行；prefetch={false} 可夾喺 href 同 className 之間。
