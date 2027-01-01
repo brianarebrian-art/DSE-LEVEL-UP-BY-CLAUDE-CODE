@@ -19,6 +19,7 @@ import { subjectGeneralFaq } from '../seoCopy'
 import { answerLanguageLabel } from '@/lib/localePreference'
 import { BANK_UPDATED_AT } from '@/data/questions/bank-dates.generated'
 import SetTextPracticeSection from './SetTextPracticeSection'
+import CoverageCard from '@/components/gap-repair/CoverageCard'
 import { trackAggregateEvent } from '@/lib/attribution'
 
 export default function SubjectDetailView({ meta, topicLabels }: { meta: SubjectMeta; topicLabels: TopicLabel[] }) {
@@ -213,6 +214,8 @@ export default function SubjectDetailView({ meta, topicLabels }: { meta: Subject
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">{notPractised}</p>
  )}
  </div>
+
+ {!comingSoon && <CoverageCard subject={meta.id} />}
 
  {!comingSoon && <ElectiveSelector subject={meta.id} />}
 
