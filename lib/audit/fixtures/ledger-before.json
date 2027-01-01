@@ -1,0 +1,12 @@
+{
+  "fixture": true,
+  "expected_before_by_subject": {
+    "geography": 4,
+    "chinese": 1
+  },
+  "examined_topics_2027": [
+    "geography::coasts",
+    "geography::sustainable-city",
+    "chinese::argument"
+  ]
+}

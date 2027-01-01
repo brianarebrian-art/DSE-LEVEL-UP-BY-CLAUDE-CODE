@@ -1089,7 +1089,7 @@ export default function PracticeSession({
             : t.practice.notLiveGeneric}
         </p>
  <Link
-          href="/subjects"
+          href="/#quick-start"
           className="btn-secondary pressable text-sm"
         >
           {t.practice.otherSubjects}
@@ -1181,6 +1181,11 @@ export default function PracticeSession({
  <span className="whitespace-nowrap text-sm sm:text-base text-ink tabular-nums font-medium">
                 {t.practice.progress.replace('{n}', String(current + 1)).replace('{total}', String(totalQ))}
               </span>
+              {totalQ - current <= 2 && totalQ - current > 0 && (
+                <span className="text-xs text-ink-muted">
+                  {t.practice.almostDone.replace('{n}', String(totalQ - current))}
+                </span>
+              )}
               {showElapsed && (
                 <span className="hidden sm:inline-flex items-center gap-1 text-xs text-ink-muted">
  <Clock size={13} aria-hidden /> {formatTime(elapsed)}

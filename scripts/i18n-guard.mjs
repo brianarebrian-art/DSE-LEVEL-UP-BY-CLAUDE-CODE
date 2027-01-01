@@ -10,7 +10,7 @@
  * 用法：node scripts/i18n-guard.mjs
  * 退出碼：發現漏譯 = 1（可用作 CI／qa 閘）；乾淨 = 0。
  *
- * 偵測範圍：app/ + components/ 下所有 .tsx（略過 founder/：創辦人內部中文單語）。
+ * 偵測範圍：app/ + components/ 下所有 .tsx（略過 founder/ 同 research/：內部中文單語）。
  * 會先剝走註解（大量中文註解係正常，唔算漏譯）。
  * 已配對（略過）嘅構造，逐項驗證，唔係成檔豁免：
  *   - tr(zh, en) / ptr(zh, en) 雙參數呼叫：解析成個呼叫（可跨行），第二參數
@@ -31,7 +31,9 @@ import path from 'node:path'
 const ROOTS = ['app', 'components']
 // Founder OS（app/founder、components/founder）係創辦人內部指揮台，中文單語設計，
 // 同 /admin 一樣唔跟學生端 locale；page-metadata 亦批量豁免 founder 子頁。唔當漏譯。
-const SKIP_PATH = /(^|[/\\])founder([/\\]|$)/
+// 用戶研究（app/research、components/research）規格係繁體中文（香港），
+// 工作台同填卷都唔跟學生語言掣。唔當漏譯。
+const SKIP_PATH = /(^|[/\\])(founder|research)([/\\]|$)/
 // 只認 CJK 表意字（統一表意文字 + 擴展A）。全形標點／分隔符係語言中立排版，
 // 唔係未譯內容；一句中文就算拆行，表意字嗰行仍然會被捉到。
 const IDEOGRAPH = /[㐀-鿿]/

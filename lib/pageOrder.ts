@@ -47,6 +47,14 @@ export const EXCLUDED: Record<string, string> = {
   '/admin': '管理後台，唔應該有學生導航',
   '/admin/quality': '管理品質後台，有權限守衛，不屬學生導航',
   '/admin/blueprint': '管理藍圖本機閘，有權限守衛，不屬學生導航',
+  '/dev/rubric-100-grades': '100 分預覽分級，正式環境回 404，不屬學生導航',
+  '/local-audit': '本地審核進度預覽，不屬學生瀏覽循環，亦唔加前／後頁導航',
+  '/local-forms': '本地題型預覽，不屬學生瀏覽循環，亦唔加前／後頁導航',
+  '/dev/research': '匿名問卷預覽，正式環境回 404，不屬學生導航，不收集個人資料',
+  '/dev/research/review': '創辦人檢視預覽回應，正式環境回 404，不屬學生導航',
+  '/dev/research/review/[id]': '單份預覽回應，正式環境回 404，不屬學生導航',
+  '/dev/research/s/[surveyId]': '匿名問卷連結，正式環境回 404，不屬學生導航',
+  '/dev/research/s/[surveyId]/thanks': '預覽問卷收到頁，正式環境回 404，不屬學生導航',
 
   // 流程中途，有自己嘅去向
   '/(auth)/sign-in': '登入流程，中途插入循環會令人半路走咗',

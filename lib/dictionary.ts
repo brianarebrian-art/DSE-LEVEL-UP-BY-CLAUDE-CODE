@@ -183,6 +183,7 @@ const zh = {
   },
   practice: {
     progress: '第 {n} / {total} 題',
+    almostDone: '仲有 {n} 題就完成呢一節',
     correct: '揀中！',
     wrong: '未揀中——慢慢睇解析',
     next: '下一題',
@@ -190,7 +191,7 @@ const zh = {
     loading: '載入中…',
     notLive: '{subject} 嘅練習仲未上線。',
     notLiveGeneric: '呢個練習仲未上線。',
-    otherSubjects: '睇下其他科目 →',
+    otherSubjects: '繼續／開始練習 →',
   },
   auth: {
     signIn: 'Google 登入',
@@ -603,6 +604,7 @@ const en: typeof zh = {
   },
   practice: {
     progress: 'Question {n} / {total}',
+    almostDone: '{n} left to finish this set',
     correct: 'Correct!',
     wrong: 'Not the one chosen — take your time with the explanation',
     next: 'Next',
@@ -610,7 +612,7 @@ const en: typeof zh = {
     loading: 'Loading…',
     notLive: '{subject} practice is not live yet.',
     notLiveGeneric: 'This practice is not live yet.',
-    otherSubjects: 'Browse other subjects →',
+    otherSubjects: 'Continue / start →',
   },
   auth: {
     signIn: 'Sign in with Google',

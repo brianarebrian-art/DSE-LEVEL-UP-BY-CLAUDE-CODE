@@ -285,6 +285,12 @@ function BankLoadError({
           {en ? 'Try again' : '再試一次'}
         </button>
         <Link
+          href="/#quick-start"
+          className="inline-flex min-h-11 touch-manipulation items-center justify-center rounded-xl border border-line-strong px-5 text-sm font-medium text-ink hover:bg-surface-sunken"
+        >
+          {en ? 'Continue / start' : '繼續／開始練習'}
+        </Link>
+        <Link
           href="/subjects"
           className="inline-flex min-h-11 touch-manipulation items-center justify-center rounded-xl border border-line-strong px-5 text-sm font-medium text-ink hover:bg-surface-sunken"
         >

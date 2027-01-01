@@ -74,6 +74,9 @@ const PLACEMENTS = new Set([
   'result',
   'subjects_header',
   'home_print',
+  'dashboard_next',
+  'start_nav',
+  'continue',
 ])
 
 const FORMATS = new Set(['mc', 'written', 'mixed'])

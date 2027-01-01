@@ -3506,3 +3506,9 @@ export const CONTENT_STATS = {
  * （題幹重複的客觀 C 級題，題目仍在倉庫）。透明度頁仍列出全部收起。
  */
 export const WITHDRAWN_FOR_FAULT = 461
+
+/**
+ * 只存在於雲端鏡像、從未寫入官方題庫的題數。不計入 CONTENT_STATS，
+ * 也不改變 BANK_VERSION。練習會收起這些題；雲端資料行沒有刪除。
+ */
+export const CLOUD_MIRROR_WITHHELD = 107

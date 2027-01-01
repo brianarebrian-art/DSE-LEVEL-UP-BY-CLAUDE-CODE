@@ -40,10 +40,11 @@ const { subjects } = await import(join(ROOT, 'data/subjects.ts')) as {
   subjects: { id: string; isActive?: boolean }[]
 }
 
-const { contentStatus, countsAsWithdrawnFault, withdrawnReason } = await import(join(ROOT, 'data/questions/hidden-topics.ts')) as {
+const { contentStatus, countsAsWithdrawnFault, withdrawnReason, WITHDRAWN } = await import(join(ROOT, 'data/questions/hidden-topics.ts')) as {
   contentStatus: (subjectId: string, q: { id: string; topic: string }) => 'published' | 'withdrawn' | 'withheld_topic' | 'pending_review' | 'machine_restored'
   countsAsWithdrawnFault: (reason: string | null) => boolean
   withdrawnReason: (subjectId: string, id: string) => string | null
+  WITHDRAWN: Readonly<Record<string, Readonly<Record<string, { reason: string }>>>>
 }
 const { versionOf } = await import(join(ROOT, 'scripts/qbank/bank-version.mts')) as {
   versionOf: (qs: Record<string, unknown>[]) => string
@@ -105,6 +106,16 @@ for (const s of active) {
   }
 }
 
+// Ids that exist only in the cloud mirror. They are not authored questions, so
+// they stay out of CONTENT_STATS and out of the version hash.
+let cloudMirrorWithheld = 0
+for (const [subject, byId] of Object.entries(WITHDRAWN)) {
+  const rawIds = new Set(idx.getSubjectQuestionsRaw(subject).map((q) => q.id))
+  for (const [id, entry] of Object.entries(byId)) {
+    if (entry.reason === 'CLOUD_ONLY' && !rawIds.has(id)) cloudMirrorWithheld++
+  }
+}
+
 // ⚠️ 呢個檔【產生出嚟】—— 檔頭文案受 term-guard 管（同 load.ts 一樣位於
 // data/questions/ 之下），所以下面嘅字一律用書面語。
 const out = `// ⚠️ 本檔由 scripts/gen-question-summary.mts 產生 —— 請勿手動修改。
@@ -150,6 +161,12 @@ export const CONTENT_STATS = ${JSON.stringify(stats, null, 2)} as const
  * （題幹重複的客觀 C 級題，題目仍在倉庫）。透明度頁仍列出全部收起。
  */
 export const WITHDRAWN_FOR_FAULT = ${withdrawnForFault}
+
+/**
+ * 只存在於雲端鏡像、從未寫入官方題庫的題數。不計入 CONTENT_STATS，
+ * 也不改變 BANK_VERSION。練習會收起這些題；雲端資料行沒有刪除。
+ */
+export const CLOUD_MIRROR_WITHHELD = ${cloudMirrorWithheld}
 `
 
 const dest = join(ROOT, 'data/questions/summary.generated.ts')
