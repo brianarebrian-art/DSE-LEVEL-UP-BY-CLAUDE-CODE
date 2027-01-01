@@ -223,6 +223,9 @@ export default async function AdminPage() {
             <a href="/admin/quality" className="rounded-lg border border-accent/40 bg-accent/5 px-3 py-2 text-sm font-medium text-accent hover:bg-accent/10">
               開啟逐題質素覆核工作台 · Open question quality review{/* i18n-exempt: actual bilingual static link */}
             </a>
+            <a href="/admin/reports" className="rounded-lg border border-accent/40 bg-accent/5 px-3 py-2 text-sm font-medium text-accent hover:bg-accent/10">
+              開啟題目回報 triage · Open question report triage{/* i18n-exempt: actual bilingual static link */}
+            </a>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <StatCard label="全站 Live 題數" /* i18n-exempt: admin */ value={liveTotal.toLocaleString()} className="text-accent" />

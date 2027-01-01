@@ -17,7 +17,7 @@ export const BANK_VERSION: Record<string, string> = {
   "english": "03c7506362c20dc0",
   "chinese": "76af1fdb5877a87e",
   "bafs": "20df67eecd94c703",
-  "ict": "858717b5a1a19f0c",
+  "ict": "4f6e4e2a13c6e5a1",
   "economics": "9b7f0314995579f5",
   "csd": "6100ab2ab6198fdb",
   "chinese-history": "0bf4bd4a84037fa1",

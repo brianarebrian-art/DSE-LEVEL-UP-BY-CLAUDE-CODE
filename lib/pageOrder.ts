@@ -49,6 +49,7 @@ export const EXCLUDED: Record<string, string> = {
   // 唔係畀學生嘅
   '/admin': '管理後台，唔應該有學生導航',
   '/admin/quality': '管理品質後台，有權限守衛，不屬學生導航',
+  '/admin/reports': '題目回報 triage 後台，有權限守衛，不屬學生導航',
   '/dev/answer-cards': '開發工具頁',
   '/dev/long-session': '開發工具頁',
   '/sentry-example-page': '開發時確認 Sentry。production 回 404，不屬於學生導航',
@@ -56,6 +57,9 @@ export const EXCLUDED: Record<string, string> = {
   // 流程中途，有自己嘅去向
   '/(auth)/sign-in': '登入流程，中途插入循環會令人半路走咗',
   '/(auth)/sign-up': '註冊流程，同上',
+  '/(auth)/forgot-password': '重設密碼流程，同上',
+  '/(auth)/magic-link': '電郵登入連結流程，同上',
+  '/(auth)/reset-password': '電郵重設連結落腳頁，同上',
   '/result': '一節練習嘅終點頁，本身已經帶住下一步',
   '/start': '「開始練習」中轉頁，按本機紀錄即時轉去練習或科目列表，本身冇內容',
   '/sign-in-error': '登入失敗落腳頁（auth.ts pages.error），本身帶住返去練習的連結',
