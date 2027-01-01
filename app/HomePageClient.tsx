@@ -18,6 +18,7 @@ import { useLocale } from '@/lib/i18n'
 import { getCurrentSeason } from '@/utils/season'
 import { getSeasonalHero } from '@/data/heroContent'
 import Mascot from '@/components/Mascot'
+import BlindTestQuestion from '@/components/BlindTestQuestion'
 
 const activeSubjects = getActiveSubjects()
 const quickSubjects = quickStartSubjects()
@@ -174,6 +175,21 @@ export default function HomePage() {
             {en ? 'Sources & checks' : '題庫來源同核對'}
             <ArrowRight size={14} aria-hidden />
           </Link>
+        </div>
+      </section>
+
+      {/* ── 盲測黑題 —— 示範「數字會變、邏輯唔變」；唔計分 ── */}
+      <section className="bg-surface-raised px-4 py-12">
+        <div className="mx-auto max-w-md">
+          <h2 className="mb-2 text-center text-2xl font-medium text-ink">
+            {en ? 'Can you see through the trap?' : '你睇唔睇穿到陷阱？'}
+          </h2>
+          <p className="mb-6 text-center text-sm text-ink-muted">
+            {en
+              ? 'Numbers blacked out — only the logic remains. See through it, don’t memorise.'
+              : '數字全部塗黑，淨返邏輯。睇穿佢，唔使死記硬背。'}
+          </p>
+          <BlindTestQuestion />
         </div>
       </section>
 
