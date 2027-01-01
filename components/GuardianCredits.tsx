@@ -110,6 +110,22 @@ export default function GuardianCredits() {
           ? 'If you have found a bug, a vulnerability or anything that worries you security-wise, do get in touch. We have no bug bounty, no cash prize and no swag — but we would like to offer you one thing: a permanent, public place on this Guardians list.'
           : '如果你都發現咗 Bug、漏洞，或者有安全疑慮，歡迎 DM 我哋。我哋冇 Bug Bounty、冇獎金、冇禮品，但想送你一份心意：永久公開嘅「守護者致謝名單」。'}
       </p>
+
+      <p className="text-sm text-ink-muted leading-relaxed mt-4">
+        {en ? (
+          <>
+            Found a problem with a question? Email us at{' '}
+            <a href="mailto:dselevelup@gmail.com" className="text-accent hover:underline">dselevelup@gmail.com</a>{' '}
+            with the question number shown at the top right. If we confirm the problem and fix it, we will add you to the Guardian thank-you list with your consent.
+          </>
+        ) : (
+          <>
+            發現題目有問題，可以電郵我哋：
+            <a href="mailto:dselevelup@gmail.com" className="text-accent hover:underline">dselevelup@gmail.com</a>
+            。請附題目右上角編號，講明邊度有問題。我哋內部確認係真問題，修好之後，經你同意，會登上守護者致謝名單。
+          </>
+        )}
+      </p>
  </div>
   )
 }
