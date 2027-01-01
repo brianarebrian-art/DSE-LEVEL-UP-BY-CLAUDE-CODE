@@ -125,4 +125,11 @@ describe('assertNoAnswerLeak metadata keys', () => {
       1,
     )
   })
+
+  it('flags optionIds in a pre-answer payload', () => {
+    assert.equal(
+      assertNoAnswerLeak({ questions: [{ id: 'q1', optionIds: [2, 0, 1, 3] }] }).length,
+      1,
+    )
+  })
 })

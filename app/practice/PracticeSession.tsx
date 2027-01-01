@@ -26,7 +26,7 @@ import QuestionMedia from '@/components/QuestionMedia'
 import BookmarkButton from '@/components/BookmarkButton'
 import StagedExplanation from '@/components/StagedExplanation'
 import OptionNotes from '@/components/OptionNotes'
-import { displayOptions, type DisplayOption } from '@/lib/optionNotes'
+import type { DisplayOption } from '@/lib/optionNotes'
 import { FOCUS_LIGHT_KEY } from '@/components/GlobalA11y'
 import type { Difficulty, Question } from '@/data/questions'
 import type { PublicMc, McCheckResult } from '@/lib/practice/publicQuestion'
@@ -96,9 +96,9 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 // An option carries both languages so the display can switch 中/EN while grading
-// stays anchored to the (always-present) Chinese text. Since 2026-09-29 it also
-// carries `optionId`, its stored index, so per-option notes follow it through the
-// shuffle (lib/optionNotes.ts).
+// stays anchored to the (always-present) Chinese text. `optionId` here is only
+// the display position: the server never sends stored indices, and per-option
+// notes are matched by option text after answering (notesInSeenOrder).
 type PreparedOption = DisplayOption
 
 // A question prepared for display: options shuffled as zh/en pairs, with the
@@ -130,16 +130,13 @@ function prepareQuestion(q: PublicMc): PreparedQuestion {
     explanation: '',
     marks: q.marks,
   }
-  // DOCX Layer 1 + Layer 5: preserve server-side deterministic per-student seeded option order
-  // when `optionIds` is supplied by /api/practice/catalog so refreshing does not jump options.
-  const shuffledOptions: DisplayOption[] =
-    Array.isArray(q.optionIds) && q.optionIds.length === q.options.length
-      ? q.options.map((zh, i) => ({
-          zh,
-          en: q.optionsEn?.[i] ?? null,
-          optionId: q.optionIds![i],
-        }))
-      : displayOptions(stored)
+  // Server already shuffled (seeded per student, so refreshing does not jump
+  // options). Keep that order as-is; optionId is the display position only.
+  const shuffledOptions: DisplayOption[] = q.options.map((zh, i) => ({
+    zh,
+    en: q.optionsEn?.[i] ?? null,
+    optionId: i,
+  }))
   return { ...stored, shuffledOptions, correctZh: '' }
 }
 
@@ -487,7 +484,12 @@ export default function PracticeSession({
   const totalQ = questions.length
   const correctText = reveal?.correctText ?? ''
   const shownNotes = currentQ ? notesInSeenOrder(reveal?.optionNotes, currentQ.shuffledOptions) : []
-  const shownCorrectId = reveal?.correctOptionId ?? currentQ?.shuffledOptions.find((o) => o.zh === correctText)?.optionId ?? -1
+  // Highlight by correct option text, not stored index (never sent pre-answer).
+  // optionId is display position, so this also feeds OptionNotes correctly.
+  const shownCorrectId =
+    correctText !== ''
+      ? currentQ?.shuffledOptions.find((o) => o.zh === correctText)?.optionId ?? -1
+      : -1
   // 2026-09-09：「下一題」原本會喺反思鎖期間扣住（要揀中追問題 ＋ 等夠 30 秒）。
   // 鎖已剷除，所以永遠唔扣 —— 學生揀完錯因即刻睇得到解析，撳得到下一題。
 

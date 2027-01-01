@@ -109,10 +109,10 @@ export default function ConceptNetView() {
  <p className="text-sm text-ink-soft leading-relaxed mb-2">
  <MathText>{q.content as string}</MathText>
  </p>
- <p className="text-xs text-ink-muted leading-relaxed">
- <span className="text-gold"> </span>
- <MathText>{q.explanation as string}</MathText>
- </p>
+ <details className="text-xs text-ink-muted leading-relaxed">
+ <summary className="cursor-pointer text-ink-soft hover:text-ink">{en ? 'Show explanation' : '睇解析'}</summary>
+ <p className="mt-1"><MathText>{q.explanation as string}</MathText></p>
+ </details>
  </div>
  ))}
  </div>

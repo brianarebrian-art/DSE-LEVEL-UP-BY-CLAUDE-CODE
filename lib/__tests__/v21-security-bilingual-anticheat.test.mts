@@ -20,7 +20,7 @@ import {
   seededOptionOrder,
   selectAntiCheatSlice,
 } from '../practice/antiCheat.ts'
-import { checkMc, toPublicMcSeeded } from '../practice/publicQuestion.ts'
+import { checkMc, toPublicMc, toPublicMcSeeded } from '../practice/publicQuestion.ts'
 // supabaseBank 頂層 import 'server-only'（用 service role key，唔准入 client bundle）。
 // 測試環境唔係 react-server 條件，直接 static import 會成檔載入失敗。
 // 唔好刪 supabaseBank 嘅 server-only guard 嚟就測試。
@@ -198,14 +198,17 @@ test('DOCX Layer 1 + Layer 5: seededOptionOrder is deterministic per student and
   const posCounts = [0, 0, 0, 0]
   for (let i = 0; i < 400; i++) {
     const pub = toPublicMcSeeded(SAMPLE_MC, `u:student-${i}`)
-    assert.ok(Array.isArray(pub.optionIds) && pub.optionIds.length === 4)
-    const correctPos = pub.optionIds!.indexOf(SAMPLE_MC.correctIndex)
+    assert.equal('optionIds' in pub, false, 'stored option indices must not reach the client')
+    assert.equal(pub.options.length, 4)
+    assert.deepEqual([...pub.options].sort(), [...SAMPLE_MC.options].sort())
+    const correctPos = pub.options.indexOf(SAMPLE_MC.options[SAMPLE_MC.correctIndex])
     assert.ok(correctPos >= 0 && correctPos < 4)
     posCounts[correctPos]++
   }
   for (const c of posCounts) {
     assert.ok(c >= 65 && c <= 135, `Expected near-uniform ~25% spread, got ${JSON.stringify(posCounts)}`)
   }
+  assert.equal('optionIds' in toPublicMc(SAMPLE_MC, () => 0.5), false)
 })
 
 test('DOCX Layer 4 + Anti-Scraping: selectAntiCheatSlice caps slice size, stratifies topics, and respects cooldown excludeIds', () => {

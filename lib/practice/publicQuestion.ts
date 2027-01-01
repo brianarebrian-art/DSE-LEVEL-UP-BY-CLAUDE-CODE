@@ -78,8 +78,8 @@ export type PublicMc = {
   /** Already shuffled. Index 0 is not the stored correct option. */
   options: string[]
   optionsEn?: string[]
-  /** Canonical stored option indices matching the shuffled `options` order (DOCX Layer 1 & 5). */
-  optionIds?: number[]
+  // Stored option indices are not sent: they would reveal each option's
+  // original position. Display order is the shuffled `options` order itself.
 }
 
 export type PublicWritten = {
@@ -245,7 +245,6 @@ export function toPublicMc(q: MCQuestion, random: () => number = Math.random): P
     image: sanitizeQuestionImage(q.image),
     options: order.map((i) => q.options[i]),
     optionsEn,
-    optionIds: order,
   }
 }
 
@@ -279,7 +278,6 @@ export function toPublicMcSeeded(q: MCQuestion, studentSeed: string): PublicMc {
     image: sanitizeQuestionImage(q.image),
     options: order.map((i) => q.options[i]),
     optionsEn,
-    optionIds: order,
   }
 }
 
