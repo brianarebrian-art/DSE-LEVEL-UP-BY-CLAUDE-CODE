@@ -22,8 +22,11 @@
 // (data/questions/hidden-topics.ts). The question file is not touched, so a
 // withdrawal is always reversible and leaves a record of why.
 //
-// Afterwards: npm run gen:summary, commit, deploy, then
-// npx tsx scripts/qbank/sync-questions.mts --push
+// Afterwards, for a question that is in the source bank: npm run gen:summary,
+// commit, deploy, then sync-questions --push.
+// CLOUD_ONLY is the exception: the id is not in the source bank, so the script
+// may record it anyway. Do not run sync-questions --push for that reason, and
+// do not delete the cloud row. Rollback is --undo.
 // ============================================================================
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -52,11 +55,16 @@ const data = JSON.parse(readFileSync(FILE, 'utf8')) as Record<string, Record<str
 const targets = list
   ? (JSON.parse(readFileSync(list, 'utf8')) as string[]).map((k) => { const [s, ...rest] = k.split('/'); return { subject: s, id: rest.join('/') } })
   : [{ subject: subject!, id: id! }]
+const inSource = (subjectId: string, qid: string) =>
+  idx.getSubjectQuestionsRaw(subjectId).some((q) => q.id === qid)
 for (const t of targets) {
-  if (!idx.getSubjectQuestionsRaw(t.subject).some((q) => q.id === t.id)) {
-    console.error(`✗ ${t.subject} has no question ${t.id}`)
-    process.exit(1)
-  }
+  if (inSource(t.subject, t.id)) continue
+  const existingReason = data[t.subject]?.[t.id]?.reason
+  const cloudOnlyWrite = !undo && reason === 'CLOUD_ONLY'
+  const cloudOnlyUndo = undo && existingReason === 'CLOUD_ONLY'
+  if (cloudOnlyWrite || cloudOnlyUndo) continue
+  console.error(`✗ ${t.subject} has no question ${t.id}`)
+  process.exit(1)
 }
 
 if (undo) {
@@ -78,4 +86,8 @@ if (undo) {
   console.log(`  already withdrawn, skipped: ${already.length}${already.length ? ` (${already.slice(0, 5).join(', ')}${already.length > 5 ? ', …' : ''})` : ''}`)
 }
 writeFileSync(FILE, JSON.stringify(data, null, 2) + '\n')
-console.log('Next: npm run gen:summary, commit and deploy, then sync-questions --push.')
+if (reason === 'CLOUD_ONLY' || (undo && subject && id && !inSource(subject, id))) {
+  console.log('Next: npm run gen:summary, commit and deploy. Do not run sync-questions --push. Do not delete cloud rows.')
+} else {
+  console.log('Next: npm run gen:summary, commit and deploy, then sync-questions --push.')
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round7-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:35:50.448Z",
+  "inputCount": 4,
+  "acceptedCount": 0,
+  "rejectedCount": 4,
+  "accepted": [],
+  "rejected": [
+    {
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "reasons": [
+        "topic 無法對應已註冊課題：直線運動：分段等加速度運動"
+      ]
+    },
+    {
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "reasons": [
+        "topic 無法對應已註冊課題：化學計量：限量試劑、產率及過量試劑"
+      ]
+    },
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    }
+  ]
+}

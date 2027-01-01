@@ -5,41 +5,34 @@ import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import {
   BookOpen,
-  TrendingUp,
-  Bookmark,
+  Printer,
   UserRound,
   NotebookPen,
-  Dna,
-  ChartColumnIncreasing,
   Leaf,
-  Compass,
 } from 'lucide-react'
 import { useT, useLocale } from '@/lib/i18n'
 import { isImmersiveRoute } from '@/lib/immersiveRoutes'
+import { navTabForPath } from '@/lib/navActive'
 
-/** Morandi shell: narrow left rail — four primary tabs match BottomNav. */
+/** Morandi shell: narrow left rail — five primary tabs match BottomNav
+ * （練習、筆記、列印卷、我的、陪伴）。2026-12-16 P3：移除空白「更多」組
+ * （MORE=[] 仍渲染標題同分隔線，學生見到一格空白）。 */
 const PRIMARY = [
   { href: '/subjects', key: 'practice' as const, Icon: BookOpen, exact: false },
-  { href: '/dashboard', key: 'progress' as const, Icon: TrendingUp, exact: true },
-  { href: '/bookmarks', key: 'saved' as const, Icon: Bookmark, exact: false },
-  { href: '/account', key: 'account' as const, Icon: UserRound, exact: false },
-]
-
-const MORE = [
   { href: '/notes', key: 'notes' as const, Icon: NotebookPen, exact: false },
-  { href: '/dashboard#error-dna', key: 'errorDna' as const, Icon: Dna, exact: true },
-  { href: '/predictor', key: 'predictor' as const, Icon: ChartColumnIncreasing, exact: false },
-  { href: '/relax', key: 'relax' as const, Icon: Leaf, exact: false },
-  { href: '/off-syllabus', key: 'offSyllabus' as const, Icon: Compass, exact: false },
+  { href: '/paper-warrior', key: 'print' as const, Icon: Printer, exact: false },
+  { href: '/dashboard', key: 'mine' as const, Icon: UserRound, exact: false },
+  { href: '/relax', key: 'companion' as const, Icon: Leaf, exact: false },
 ]
 
 const SIDEBAR_PREFETCH_OFF: ReadonlySet<string> = new Set(
-  [...PRIMARY, ...MORE].map((i) => i.href).filter((href) => href !== '/subjects'),
+  [...PRIMARY].map((i) => i.href).filter((href) => href !== '/subjects'),
 )
 
 function isActive(pathname: string, href: string, exact: boolean): boolean {
   if (href.includes('#')) return false
-  return exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`)
+  if (exact) return pathname === href
+  return navTabForPath(pathname) === href
 }
 
 export default function Sidebar() {
@@ -59,7 +52,7 @@ export default function Sidebar() {
   if (hidden) return null
 
   const linkClass = (active: boolean) =>
-    `pressable flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] px-1 text-[10px] font-medium transition-colors xl:flex-row xl:justify-start xl:gap-3 xl:px-3 xl:text-[15px] ${
+    `pressable flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 text-xs font-medium transition-colors xl:flex-row xl:justify-start xl:gap-3 xl:px-3 xl:text-[15px] ${
       active
         ? 'bg-accent/12 text-accent'
         : 'text-ink-muted hover:bg-surface-sunken hover:text-ink'
@@ -72,18 +65,24 @@ export default function Sidebar() {
     >
       <Link
         href="/"
-        className="flex min-h-16 flex-col items-center justify-center border-b border-line px-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent xl:items-start xl:px-5"
+        aria-label="DSE Level Up"
+        className="flex min-h-16 items-center justify-center border-b border-line px-1.5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent xl:justify-start xl:gap-2.5 xl:px-5 xl:text-left"
       >
-        <span className="text-[11px] font-semibold tracking-wide text-accent xl:text-sm">DSE</span>
-        <span className="hidden text-sm font-semibold text-ink xl:inline">Level Up</span>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static local logo, fixed 36px size */}
+        <img src="/icons/logo-owl.png" alt="" aria-hidden width={36} height={36} className="h-9 w-9 shrink-0 rounded-[10px]" />
+        <span className="hidden max-w-full text-sm font-semibold leading-tight text-ink xl:block">
+          <span className="text-accent">DSE</span>
+          {' '}
+          <span>Level{'\u00A0'}Up</span>
+        </span>
       </Link>
 
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-2 py-4 xl:px-3">
         <div role="group" aria-label={en ? 'Main' : '主要'}>
-          <p className="mb-1 hidden px-2 text-[11px] font-medium uppercase tracking-wider text-ink-muted xl:block">
+          <p className="mb-1 hidden px-2 text-xs font-medium uppercase tracking-wider text-ink-muted xl:block">
             {t.sidebar.groupMain}
           </p>
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-2">
             {PRIMARY.map(({ href, key, Icon, exact }) => {
               const active = isActive(pathname, href, exact)
               return (
@@ -104,30 +103,6 @@ export default function Sidebar() {
           </ul>
         </div>
 
-        <div role="group" aria-label={t.sidebar.groupMore} className="border-t border-line pt-3">
-          <p className="mb-1 hidden px-2 text-[11px] font-medium uppercase tracking-wider text-ink-muted xl:block">
-            {t.sidebar.groupMore}
-          </p>
-          <ul className="flex flex-col gap-1">
-            {MORE.map(({ href, key, Icon, exact }) => {
-              const active = isActive(pathname, href, exact)
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    prefetch={SIDEBAR_PREFETCH_OFF.has(href) ? false : undefined}
-                    aria-current={active ? 'page' : undefined}
-                    title={t.sidebar[key]}
-                    className={linkClass(active)}
-                  >
-                    <Icon size={20} strokeWidth={active ? 2.2 : 1.75} aria-hidden className="shrink-0" />
-                    <span className="sr-only xl:not-sr-only xl:truncate">{t.sidebar[key]}</span>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
       </div>
     </nav>
   )

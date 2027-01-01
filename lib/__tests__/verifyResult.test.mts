@@ -52,7 +52,7 @@ test('前後左右空白唔影響判分', () => {
 })
 
 test('【核心】答案庫冇嘅題目 id 唔會當答錯 —— 分開報 unknownIds', () => {
-  // 當成答錯就會誣衊一個其實答啱咗、只係揸緊舊 bundle 嘅學生。
+  // 當成答錯就會誣衊一個其實揀中、只係揸緊舊 bundle 嘅學生。
   const r = regrade(
     [
       { questionId: 'q1', selectedZh: '正解一' },
@@ -154,7 +154,7 @@ test('【迴歸】correctZh 唔係儲存欄位 —— 正解一定要由 options
   }
 })
 
-test('用真題庫嘅導出方式重批，答啱得分、答錯唔得分', async () => {
+test('用真題庫嘅導出方式重批，揀中得分、答錯唔得分', async () => {
   const m = (await import('../../data/questions/economics.ts')) as Record<string, unknown>
   const qs = (m.economicsQuestions as { id: string; type?: string; options: string[]; correctIndex: number }[])
     .filter((q) => q.type === 'mc')

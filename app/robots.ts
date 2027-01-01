@@ -9,7 +9,12 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: 'GPTBot', allow: '/', disallow: ['/api/'] },
       { userAgent: 'ClaudeBot', allow: '/', disallow: ['/api/'] },
       { userAgent: 'PerplexityBot', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'Google-Extended', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'CCBot', allow: '/', disallow: ['/api/'] },
     ],
-    sitemap: `${SITE_ORIGIN}/sitemap.xml`,
+    sitemap: [
+      `${SITE_ORIGIN}/sitemap.xml`,
+      `${SITE_ORIGIN}/sitemap-questions.xml`,
+    ],
   }
 }

@@ -1,0 +1,536 @@
+{
+  "schemaVersion": "self-review-pilot-consolidated.v1",
+  "sourceFiles": [
+    "data/loop-engineering/pilot-structural-gate-2026-12-09.json",
+    "data/loop-engineering/pilot-structural-retry-gate-2026-12-09.json",
+    "data/loop-engineering/pilot-final-retry-gate-2026-12-09.json",
+    "data/loop-engineering/pilot-last-retry-gate-2026-12-09.json"
+  ],
+  "count": 20,
+  "uniqueSourceIds": 20,
+  "allModelScoresAtLeast95": true,
+  "bySubject": {
+    "math": 1,
+    "m1": 1,
+    "m2": 1,
+    "chemistry": 1,
+    "biology": 1,
+    "bafs": 1,
+    "geography": 1,
+    "history": 1,
+    "chinese-history": 1,
+    "ict": 1,
+    "ths": 1,
+    "technology-living": 1,
+    "health-management": 1,
+    "economics": 1,
+    "csd": 1,
+    "design-tech": 1,
+    "physics": 1,
+    "chinese": 1,
+    "ethics-religious": 1,
+    "english": 1
+  },
+  "items": [
+    {
+      "id": "selfrev-v2-math_quad_1",
+      "type": "mc",
+      "topicId": "quadratic_equations",
+      "topic": "二次方程",
+      "difficulty": "intermediate",
+      "question": "某數的平方比該數的三倍多 10。設該數為 t，求 t 的所有可能值。",
+      "options": [
+        "t = −5 或 t = 2",
+        "t = −2 或 t = 5",
+        "t = 2 或 t = 5",
+        "t = −2 或 t = −5"
+      ],
+      "correctIndex": 1,
+      "explanation": "設數為 t，則 t²=3t+10，即 (t−5)(t+2)=0，所以 t=5 或 −2。",
+      "sourceId": "math_quad_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "代入文字關係得 t²=3t+10，因式分解後根為 5、−2。",
+        "四個選項互不相同，只有一項包含兩個正確根。",
+        "新題改用文字建模及不同數值，未明顯複製輸入措辭。",
+        "題目不涉及敏感資料、危險指示或羞辱內容。"
+      ],
+      "subject": "math"
+    },
+    {
+      "id": "selfrev-v2-m1_ncr_1",
+      "type": "mc",
+      "topicId": "permutation_combination",
+      "topic": "排列與組合",
+      "difficulty": "intermediate",
+      "question": "某校有7名學生可參選代表，當中甲和乙不能同時入選。選出3名代表，共有多少種不同選法？",
+      "options": [
+        "30 種",
+        "25 種",
+        "35 種",
+        "20 種"
+      ],
+      "correctIndex": 0,
+      "explanation": "先計所有選法：C(7,3)=35。甲乙同時入選時，第三人有5種選擇，故合規選法為35−5=30種。",
+      "sourceId": "m1_ncr_1",
+      "modelScore": 98,
+      "modelEvidence": [
+        "題目明確指定7名學生中選3名，並列明甲、乙不可同時入選。",
+        "違規情況須同時選甲乙，第三人可從其餘5人中選，故合規數為35−5=30。",
+        "四個選項互異，且只有一項等於計算結果。",
+        "題目涉及組合計數及條件排除，未引入題面以外的概念。"
+      ],
+      "subject": "m1"
+    },
+    {
+      "id": "selfrev-v2-m2_dpow_1",
+      "type": "mc",
+      "topicId": "differentiation",
+      "topic": "微分法",
+      "difficulty": "intermediate",
+      "question": "設 g(t)=3t⁴−2t²+5。曲線 y=g(t) 在 t=−1 處的切線斜率是多少？",
+      "options": [
+        "8",
+        "−8",
+        "−16",
+        "16"
+      ],
+      "correctIndex": 1,
+      "explanation": "g′(t)=12t³−4t；代入 t=−1，得 −12+4=−8。",
+      "sourceId": "m2_dpow_1",
+      "modelScore": 98,
+      "modelEvidence": [
+        "按冪法則逐項求導，得 g′(t)=12t³−4t。",
+        "代入 t=−1 得唯一數值 −8，且只出現一次於選項中。",
+        "四個選項互異且簡短，題目要求明確。",
+        "新題改用多項式和切線斜率情境，未見明顯複製輸入措辭。"
+      ],
+      "subject": "m2"
+    },
+    {
+      "id": "selfrev-v2-chem_nmM_1",
+      "type": "mc",
+      "topicId": "mole",
+      "topic": "摩爾概念",
+      "difficulty": "basic",
+      "question": "兩個樣本分別含有 17 g 的 NH₃（摩爾質量 17 g/mol）和 22 g 的 CO₂（摩爾質量 44 g/mol）。哪個樣本的物質的量較大？它比另一個樣本多多少？",
+      "options": [
+        "NH₃ 樣本多 0.50 mol",
+        "CO₂ 樣本多 0.50 mol",
+        "NH₃ 樣本多 1.50 mol",
+        "CO₂ 樣本多 1.50 mol"
+      ],
+      "correctIndex": 0,
+      "explanation": "NH₃：17÷17=1 mol；CO₂：22÷44=0.5 mol。因此 NH₃ 樣本多 0.5 mol。",
+      "sourceId": "chem_nmM_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "輸入題目考查由質量及摩爾質量求物質的量。",
+        "新題提供兩種物質各自的質量與摩爾質量，兩個計算結果為 1 mol 和 0.5 mol。",
+        "兩者相差 0.5 mol，符合唯一選項。",
+        "題目及選項未見敏感、危險或私人資料。"
+      ],
+      "subject": "chemistry"
+    },
+    {
+      "id": "selfrev-v2-bio_cells_1",
+      "type": "mc",
+      "topicId": "cells",
+      "topic": "細胞",
+      "difficulty": "intermediate",
+      "question": "把兩種不同的可溶性標記物加入細胞培養液。檢查細胞後，發現甲可在細胞內找到，乙則只在細胞外。根據結果，最合理的推論是？",
+      "options": [
+        "細胞膜對不同物質的通過具有選擇性",
+        "細胞膜只容許水分子進出細胞",
+        "細胞膜會把所有進入物質改造成小分子",
+        "細胞膜負責製造細胞所需的各種物質"
+      ],
+      "correctIndex": 0,
+      "explanation": "兩種物質的進入結果不同，支持細胞膜對物質通過具有選擇性。",
+      "sourceId": "bio_cells_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "題目只要求由標記物進入結果推論細胞膜的選擇性。",
+        "甲、乙結果不同，與選項A所述性質相符。",
+        "其餘選項加入水分子限制、物質改造或製造功能，均不由觀察支持。",
+        "題目及選項使用新情境，未見明顯複製輸入措辭。"
+      ],
+      "subject": "biology"
+    },
+    {
+      "id": "selfrev-v2-bafs_env_1",
+      "type": "mc",
+      "topicId": "business_env",
+      "topic": "商業環境",
+      "difficulty": "basic",
+      "question": "阿朗以獨資方式經營單車維修店；阿晴則成立有限公司經營同類店舖。公司股份已全數繳付，兩人均沒有為業務借款作個人擔保。若兩店都無力償還供應商欠款，哪項說法最恰當？",
+      "options": [
+        "阿朗須以個人資產清還欠款；阿晴一般毋須再以個人資產清還公司欠款。",
+        "阿朗只須以店舖資產清還欠款；阿晴須以個人資產清還公司欠款。",
+        "兩人均須以個人資產清還欠款，因為欠款都是由各自的業務引起。",
+        "兩人均只須以店舖資產清還欠款，因為欠款都是由各自的業務引起。"
+      ],
+      "correctIndex": 0,
+      "explanation": "獨資經營者須對業務債務承擔個人責任。股份已全數繳付且沒有個人擔保時，股東一般毋須再以個人資產清還公司債務。",
+      "sourceId": "bafs_env_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "輸入題目考查有限公司與獨資經營的責任差異。",
+        "新題補入股份已全數繳付及沒有個人擔保的條件。",
+        "四個選項互異，正解依題幹條件可推得。",
+        "新題未見明顯複製輸入題目的措辭。"
+      ],
+      "subject": "bafs"
+    },
+    {
+      "id": "selfrev-v2-geo_hz_1",
+      "type": "mc",
+      "topicId": "plate_hazards",
+      "topic": "板塊與自然災害",
+      "difficulty": "intermediate",
+      "question": "某沿海地區的 GPS 測量顯示，斷層兩側的地塊持續移動，但斷層段本身幾乎沒有滑動。附近其後發生強烈地震，哪項解釋最合理？",
+      "options": [
+        "斷層受鎖定時岩石逐漸變形，破裂時釋放累積的應力",
+        "地塊移動令地殼逐漸增厚，增厚部分下沉造成震動",
+        "降雨增加令地下岩層重量改變，直接形成強烈震動",
+        "沿海人口增加令建築物振動傳入地下，引發地震"
+      ],
+      "correctIndex": 0,
+      "explanation": "斷層未滑動但兩側地塊持續移動，表示岩石可能逐漸變形並累積應力；斷層破裂時應力釋放，造成地震。",
+      "sourceId": "geo_hz_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "題目提供地塊持續移動及斷層幾乎不滑動兩項觀測。",
+        "正解由斷層鎖定、應力累積及破裂釋放的因果關係推出。",
+        "四個選項互異，只有一項符合題幹所述的地震成因。",
+        "新題沒有明顯複製輸入題目的完整措辭。"
+      ],
+      "subject": "geography"
+    },
+    {
+      "id": "selfrev-v2-hist_w1_1",
+      "type": "mc",
+      "topicId": "ww1",
+      "topic": "第一次世界大戰",
+      "difficulty": "intermediate",
+      "question": "一位歷史科學生整理了 1914 年的事件，並要分辨「引發七月危機的最初事件」與其後的升級行動。以下哪項應列作最初事件？",
+      "options": [
+        "斐迪南大公在塞拉耶佛遭刺殺（1914年6月）",
+        "奧匈帝國向塞爾維亞發出最後通牒（1914年7月）",
+        "奧匈帝國正式向塞爾維亞宣戰（1914年7月）",
+        "德軍進入比利時，西線戰事擴大（1914年8月）"
+      ],
+      "correctIndex": 0,
+      "explanation": "刺殺事件引發七月危機；最後通牒、宣戰及德軍進入比利時均屬其後的升級行動。",
+      "sourceId": "hist_w1_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "原題涉及第一次世界大戰的導火線概念。",
+        "新題要求區分最初事件與其後的升級行動。",
+        "四個選項分別呈現刺殺、最後通牒、宣戰及戰事擴大。",
+        "正解可由題內事件先後及其所問的危機起點判定。"
+      ],
+      "subject": "history"
+    },
+    {
+      "id": "selfrev-v2-chist_pq_1",
+      "type": "mc",
+      "topicId": "preqin_polity",
+      "topic": "先秦政治",
+      "difficulty": "intermediate",
+      "question": "周王平定東方後，把王族分派到新控制的要地；受封者可世襲其地，並須定期朝見、奉命出兵。這些安排最能說明周王希望達到甚麼效果？",
+      "options": [
+        "借地方宗族代理王室管治，鞏固新納入地區的控制",
+        "取消地方領主權力，改由中央官員直接任免",
+        "以考試選拔官員，取代世襲政治秩序",
+        "讓各地領主取得獨立外交權，減少對王室義務"
+      ],
+      "correctIndex": 0,
+      "explanation": "王族受封並世襲管治，且須朝見和出兵，顯示周王以地方領主協助管理及防衛新控制地區，維繫王室統治。",
+      "sourceId": "chist_pq_1",
+      "modelScore": 98,
+      "modelEvidence": [
+        "題幹提供受封地點、世襲及朝見出兵等條件。",
+        "選項各有不同政治安排，只有第一項符合題幹所述地方管治方式。",
+        "四個選項互異，且長度和語氣相近。",
+        "新題沒有明顯沿用輸入題目的措辭或選項結構。"
+      ],
+      "subject": "chinese-history"
+    },
+    {
+      "id": "selfrev-v2-ict_b2d_1",
+      "type": "mc",
+      "topicId": "data_representation",
+      "topic": "資料表示與處理",
+      "difficulty": "basic",
+      "question": "某計數器以 8 位無符號二進位記錄次數。讀數由 00010110₂ 變成 00100001₂，計數增加了多少？",
+      "options": [
+        "9 次",
+        "11 次",
+        "13 次",
+        "15 次"
+      ],
+      "correctIndex": 1,
+      "explanation": "00010110₂ = 22，00100001₂ = 33；增加了 33 − 22 = 11 次。",
+      "sourceId": "ict_b2d_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "兩個二進位讀數分別等於十進位 22 和 33。",
+        "兩讀數之差為 11，且只有一個選項符合。",
+        "四個選項互異，均以次數呈現。",
+        "新題改問讀數變化，未明顯複製輸入措辭。"
+      ],
+      "subject": "ict"
+    },
+    {
+      "id": "selfrev-v2-ths_in_1",
+      "type": "mc",
+      "topicId": "intro",
+      "topic": "旅遊與款待業概論",
+      "difficulty": "basic",
+      "question": "某海島旅遊協會按服務功能整理旅客可使用的服務。以下哪項最能代表旅遊業中的「景點與活動」？",
+      "options": [
+        "A. 渡船公司接載旅客往返島嶼",
+        "B. 民宿提供房間供旅客過夜",
+        "C. 導賞員帶領旅客遊覽歷史街區",
+        "D. 旅行社代訂船票及住宿"
+      ],
+      "correctIndex": 2,
+      "explanation": "導賞歷史街區提供遊覽體驗，屬景點與活動；其他選項分別屬交通、住宿及旅行中介。",
+      "sourceId": "ths_in_1",
+      "modelScore": 95,
+      "modelEvidence": [
+        "原題列明交通、住宿、餐飲、景點及旅行社／中介等旅遊業組成。",
+        "新題選項分別描述交通、住宿、導賞體驗及旅行中介服務。",
+        "導賞歷史街區提供遊覽體驗，與其餘三項功能有清楚區別。",
+        "未見敏感內容或私人資料；新題措辭未明顯複製原題句式。"
+      ],
+      "subject": "ths"
+    },
+    {
+      "id": "selfrev-v2-tl_nu_1",
+      "type": "mc",
+      "topicId": "nutrition",
+      "topic": "膳食營養素",
+      "difficulty": "intermediate",
+      "question": "營養標籤工作坊列出三種營養素的主要作用：甲—供應身體活動所需能量；乙—提供合成酵素及更新受損組織所需的原料；丙—協助吸收維生素A。乙最可能是哪種營養素？",
+      "options": [
+        "蛋白質",
+        "碳水化合物",
+        "脂質",
+        "維生素"
+      ],
+      "correctIndex": 0,
+      "explanation": "乙的兩項線索是合成酵素和更新組織，均需要蛋白質提供原料；供能和協助吸收脂溶性維生素是其他營養素的主要作用。",
+      "sourceId": "tl_nu_1",
+      "modelScore": 95,
+      "modelEvidence": [
+        "來源題目測試蛋白質的主要功能。",
+        "新題以酵素合成及組織更新作為兩項辨識線索。",
+        "四個選項互異，並各對應不同營養素類別。",
+        "乙的兩項描述均指向蛋白質的功能。"
+      ],
+      "subject": "technology-living"
+    },
+    {
+      "id": "selfrev-v2-hm_hc_2",
+      "type": "mc",
+      "topicId": "health_concept",
+      "topic": "健康概念",
+      "difficulty": "intermediate",
+      "question": "阿朗最近睡眠不足，變得較難集中精神，也少了和朋友參加活動。按多方面理解健康的觀點，以下哪項最恰當？",
+      "options": [
+        "只要沒有身體疾病，其他變化便不屬健康範圍",
+        "睡眠、集中力和社交參與可能互相影響，宜一併理解",
+        "集中力只與個人心智能力有關，通常不受睡眠影響",
+        "社交活動減少只反映個人選擇，與健康無關"
+      ],
+      "correctIndex": 1,
+      "explanation": "睡眠、心智表現和社交參與都與健康相關，亦可能彼此影響，因此不應只看單一方面。",
+      "sourceId": "hm_hc_2",
+      "modelScore": 97,
+      "modelEvidence": [
+        "原題明示健康概念涉及多個維度及其相互影響。",
+        "新題提供睡眠、集中力與社交參與的情境供作答者推理。",
+        "四個選項互異，只有第二項符合多方面及互相影響的觀點。",
+        "題目未要求診斷或提供敏感個人資料。"
+      ],
+      "subject": "health-management"
+    },
+    {
+      "id": "selfrev-v2-econ_oc_1",
+      "type": "mc",
+      "topicId": "basic_concepts",
+      "topic": "基礎概念",
+      "difficulty": "intermediate",
+      "question": "某插畫師星期日下午只可安排一項活動。她選擇參加免費陶藝體驗；另外兩項可行選擇是替網店設計圖案（收入240元，材料支出35元），或到花圃協助整理（收入190元，交通支出10元）。若以收入扣除直接支出計算工作的淨收益，這項選擇的機會成本是多少？",
+      "options": [
+        "180元",
+        "205元",
+        "240元",
+        "385元"
+      ],
+      "correctIndex": 1,
+      "explanation": "網店設計的淨收益為240−35＝205元；花圃工作的淨收益為190−10＝180元。放棄的最佳選項是網店設計，因此機會成本為205元。",
+      "sourceId": "econ_oc_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "題目提供兩項工作的收入及直接支出，可各自算出淨收益。",
+        "兩項淨收益分別為205元及180元，最高的放棄選項是205元。",
+        "四個選項互不相同，且使用「元」而非貨幣符號。",
+        "新題更換了情境、人物、數據與問法。"
+      ],
+      "subject": "economics"
+    },
+    {
+      "id": "selfrev-v2-csd_oc_1",
+      "type": "mc",
+      "topicId": "hk_constitution",
+      "topic": "「一國兩制」與憲制秩序",
+      "difficulty": "intermediate",
+      "question": "某組同學整理香港特區憲制資料，提出三項說法：\nI. 《基本法》由全國人大依據《憲法》制定。\nII. 特區在《基本法》授權範圍內享有高度自治。\nIII. 特區可因《基本法》適用於本地而不受《憲法》約束。\n哪個組合全部正確？",
+      "options": [
+        "只有 I",
+        "只有 II",
+        "I 和 II",
+        "II 和 III"
+      ],
+      "correctIndex": 2,
+      "explanation": "I 符合《基本法》的制定依據；II 符合特區自治安排。III 錯在把《基本法》適用於本地理解成可排除《憲法》。",
+      "sourceId": "csd_oc_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "題目考查《憲法》、《基本法》與特區自治安排的關係。",
+        "三項說法中 I、II 正確，III 錯誤，因此唯一答案為 I 和 II。",
+        "四個選項互異，且均為簡短組合式答案。",
+        "已將單句辨認改為多項說法判斷，以回應 pilot draft 的結構要求。"
+      ],
+      "subject": "csd"
+    },
+    {
+      "id": "selfrev-v2-dt_dp_1",
+      "type": "mc",
+      "topicId": "design_process",
+      "topic": "設計過程",
+      "difficulty": "intermediate",
+      "question": "美術室有24把共用剪刀，常被散放；收納用品必須放進30×20 cm的抽屜。下列哪項最適合作為開始構思前的設計任務描述？",
+      "options": [
+        "為美術室設計木製壁掛架，逐把掛起24把剪刀，並固定在牆上，不比較其他方案。",
+        "為美術室使用者改善剪刀的收納和取用，容納24把並放進指定抽屜。",
+        "為美術室製作外觀鮮明的收納用品，容納24把剪刀，但不考慮抽屜尺寸或使用者需要。",
+        "為老師清點24把剪刀並記錄每日位置和使用次數，再整理成一份清單存檔。"
+      ],
+      "correctIndex": 1,
+      "explanation": "此描述連結使用者、收納問題、容量和抽屜尺寸；其他選項過早指定方案、忽略限制，或只提出資料搜集工作。",
+      "sourceId": "dt_dp_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "題目明示使用者情境、24把剪刀及抽屜尺寸。",
+        "正解涵蓋收納問題、使用者、容量和尺寸限制。",
+        "四個選項各自不同，篇幅和句式大致相近。",
+        "已按 feedback 避免正解明顯長於干擾項。"
+      ],
+      "subject": "design-tech"
+    },
+    {
+      "id": "selfrev-v2-phy_fma_1",
+      "type": "mc",
+      "topicId": "mechanics",
+      "topic": "力學",
+      "difficulty": "intermediate",
+      "question": "一架質量為 4 kg 的小車在水平路面向東加速，摩擦力為 3 N、方向向西。若小車的加速度為 2 m/s² 向東，拉力是多少？",
+      "options": [
+        "5 N",
+        "8 N",
+        "11 N",
+        "14 N"
+      ],
+      "correctIndex": 2,
+      "explanation": "合力向東為 ma = 4 × 2 = 8 N。拉力須抵消 3 N 摩擦力，故拉力為 8 + 3 = 11 N。",
+      "sourceId": "phy_fma_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "題目指定加速度向東，故合力為 8 N 向東。",
+        "拉力向東且摩擦力向西，拉力需為 8 + 3 = 11 N。",
+        "四個選項互異，只有一個符合計算結果。",
+        "topic 使用已註冊 ID mechanics。"
+      ],
+      "subject": "physics"
+    },
+    {
+      "id": "selfrev-v2-zh_fc_1",
+      "type": "mc",
+      "topicId": "fanwen_content",
+      "topic": "指定範文・內容",
+      "difficulty": "intermediate",
+      "question": "閱讀《論仁、論孝、論君子》相關思想後，某學生在小組討論中聽到組員誤解自己的提案，正想立即打斷對方。以下哪種做法最能體現仁的修養？",
+      "options": [
+        "先按捺反駁的衝動，待組員說完，再依討論次序平和說明理由。",
+        "先忍住不滿，待組員說完，再用嘲諷語氣指出對方的錯處。",
+        "不理會討論次序，立即反駁，只求其他組員接受自己的提案。",
+        "放棄表達不同看法，以免發生爭論，讓組員自行決定方案。"
+      ],
+      "correctIndex": 0,
+      "explanation": "此做法既克制即時反駁的衝動，也依合宜的討論方式表達意見，兼顧自我修養與待人之道。",
+      "sourceId": "zh_fc_1",
+      "modelScore": 99,
+      "modelEvidence": [
+        "題目考查仁的修養及其在日常待人處事中的實踐。",
+        "正確選項同時呈現克制衝動與依合宜方式表達。",
+        "四個選項互不相同，干擾項分別偏離尊重、合宜表達或主動溝通。",
+        "新題未明顯複製輸入題幹或選項措辭。"
+      ],
+      "subject": "chinese"
+    },
+    {
+      "id": "selfrev-v2-er_th_1",
+      "type": "mc",
+      "topicId": "ethical_theories",
+      "topic": "規範倫理學",
+      "difficulty": "intermediate",
+      "question": "社區中心要在兩個活動方案中選一個。假設所有影響都已列出、各人的幸福變化可用同一尺度比較，且兩方案的起點相同：甲方案令6人各增加3點幸福，另令2人各減少1點；乙方案令4人各增加5點，另令3人各減少2點。若按效益主義選擇，應採用哪個判斷？",
+      "options": [
+        "選甲方案，因扣除損失後淨增16點，較乙方案的14點高。",
+        "選乙方案，因未扣損失的增益總和20點，較甲方案的18點高。",
+        "選甲方案，因受益人數6人，較乙方案的4人多。",
+        "選乙方案，因單人最大增益5點，較甲方案的3點高。"
+      ],
+      "correctIndex": 0,
+      "explanation": "甲的淨變化為6×3−2×1＝16；乙為4×5−3×2＝14。效益主義按整體幸福後果比較，故選甲。",
+      "sourceId": "er_th_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "題目明確假設兩方案起點相同，且所有影響均已列出。",
+        "甲淨增16點，乙淨增14點，故最高整體幸福變化唯一為甲。",
+        "四個選項互異，錯項分別採用未扣損失、受益人數及最大個人增益作判準。",
+        "新題使用社區活動與新數據，未明顯複製輸入措辭。"
+      ],
+      "subject": "ethics-religious"
+    },
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "intermediate",
+      "question": "Choose the sentence in which both verbs agree with their subjects.",
+      "options": [
+        "The roster of volunteers who arrive before dawn is posted beside the entrance.",
+        "The roster of volunteers who arrives before dawn are posted beside the entrance.",
+        "The roster of volunteers who arrive before dawn are posted beside the entrance.",
+        "The roster of volunteers who arrives before dawn is posted beside the entrance."
+      ],
+      "correctIndex": 0,
+      "explanation": "Who refers to plural volunteers (arrive); the main subject is singular roster (is posted).",
+      "sourceId": "en_gr_3",
+      "modelScore": 99,
+      "modelEvidence": [
+        "The item tests subject–verb agreement, within the registered grammar topic.",
+        "Option A agrees in both the relative clause and the main clause.",
+        "Each distractor contains at least one agreement error.",
+        "All four options are distinct and follow a parallel structure."
+      ],
+      "subject": "english"
+    }
+  ]
+}

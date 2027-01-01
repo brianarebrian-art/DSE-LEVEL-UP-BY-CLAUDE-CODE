@@ -27,6 +27,17 @@ test('exact byte limit still accepts a valid body; one byte over rejects', async
   assert.equal((await R.readJsonLimited(req(exact + ' '), 10)).status, 413)
 })
 
+test('raw body helper preserves signed bytes and enforces actual size ceiling', async () => {
+  const bytes = new Uint8Array([0x7b, 0x22, 0x78, 0x22, 0x3a, 0x31, 0x7d])
+  const raw = await R.readRawBodyLimited(new Request('http://x/webhook', { method: 'POST', body: bytes }), bytes.byteLength)
+  assert.equal(raw.ok, true)
+  if (raw.ok) assert.deepEqual(raw.value, bytes)
+
+  const oversized = await R.readRawBodyLimited(req('x'.repeat(101)), 100)
+  assert.equal(oversized.ok, false)
+  if (!oversized.ok) assert.equal(oversized.status, 413)
+})
+
 test('lying Content-Length understates size — actual bytes still enforce the ceiling', async () => {
   const big = JSON.stringify({ a: 'x'.repeat(200) })
   const r = await R.readJsonLimited(req(big, { 'content-length': '10' }), 100)
@@ -83,7 +94,16 @@ test('no API route reads a request body without the ceiling', () => {
   for (const f of routes('app/api')) {
     const src = readFileSync(f, 'utf8')
     assert.doesNotMatch(src, /\b(req|request)\.(json|text|arrayBuffer|formData)\(\)/, f)
-    if (/readJsonLimited\(/.test(src)) assert.match(src, /BODY_LIMIT\.(progress|small)/, f)
+    if (/readJsonLimited\(/.test(src)) {
+      if (/BODY_LIMIT\.(progress|small)/.test(src)) continue
+      // 例外：support-ticket 要收截圖，本地 BODY_MAX 上限。必須係寫死數字式、
+      // 真係傳入 readJsonLimited，而且唔大過 2 MiB，唔准用變數偷偷放大。
+      const def = src.match(/const BODY_MAX = ([0-9_]+(?: \* [0-9_]+)*)/)
+      assert.ok(def, `${f}: readJsonLimited 必須用 BODY_LIMIT 或寫死 BODY_MAX`)
+      const bytes = def[1].split(' * ').reduce((n, x) => n * Number(x.replaceAll('_', '')), 1)
+      assert.ok(bytes > 0 && bytes <= 2 * 1024 * 1024, `${f}: BODY_MAX=${bytes} 超出 2 MiB 上限`)
+      assert.match(src, /readJsonLimited\([^)]*, BODY_MAX\)/, f)
+    }
   }
 })
 

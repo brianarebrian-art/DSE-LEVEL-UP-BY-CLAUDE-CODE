@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "independent-input.v1",
+  "items": [
+    {
+      "id": "pilot-v33-math_quad_1",
+      "type": "mc",
+      "subject": "math",
+      "topicId": "quadratic_equations",
+      "topic": "quadratic_equations",
+      "difficulty": "hard",
+      "question": "某測量模型的輸出為 y=x²+ax+b，其中 a、b 為常數。三次記錄如下：\n\n| x | -2 | 1 | 4 |\n|---|---:|---:|---:|\n| y | 3 | -3 | 9 |\n\n根據這些記錄，哪項判斷必然成立？",
+      "options": [
+        "記錄唯一確定 y=x²−x−3；兩根分別在(-2,-1)及(2,3)。",
+        "記錄不足以唯一確定 a、b，故不能判斷根的數目或範圍。",
+        "記錄唯一確定 y=x²+x−3；兩根分別在(-3,-2)及(1,2)。",
+        "記錄唯一確定 y=x²−x+3；判別式為負，沒有實根。"
+      ],
+      "correctIndex": 0,
+      "explanation": "由 x=-2、1 兩列解得 a=-1、b=-3；x=4 的記錄亦吻合。判別式為13。代入端點，f(-2)>0>f(-1)、f(2)<0<f(3)，故兩區間各有一根；二次式只有兩根。",
+      "sourceId": "math_quad_1",
+      "reportBasis": "研究報告第20-23頁：數學必修卷二多項選擇題。"
+    }
+  ]
+}

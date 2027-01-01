@@ -25,7 +25,7 @@ function SourceLine({ src, en }: { src: SourceRef; en: boolean }) {
 
   if (src.pending) {
     return (
-      <div className="mt-2 flex items-start gap-1.5 text-[11px] text-ink-muted">
+      <div className="mt-2 flex items-start gap-1.5 text-xs text-ink-muted">
         <AlertTriangle size={12} className="shrink-0 mt-0.5 text-gold" />
         <span>
           <span className="font-medium text-ink-soft">{en ? 'Source pending' : '來源待查'}</span>
@@ -41,7 +41,7 @@ function SourceLine({ src, en }: { src: SourceRef; en: boolean }) {
   }
 
   return (
-    <div className="mt-2 flex items-center gap-2 flex-wrap text-[11px] text-ink-muted">
+    <div className="mt-2 flex items-center gap-2 flex-wrap text-xs text-ink-muted">
       <span className="font-medium text-ink-soft border border-line rounded-full px-2 py-0.5">
         {en ? label.en : label.zh}
       </span>
@@ -109,7 +109,7 @@ export default function SourceLabClient({ entry }: { entry: SourceLabEntry }) {
                 }`}
               >
                 {en ? t.enLabel : t.zh}
-                <span className="ml-1.5 text-[11px] text-ink-muted">{t.count}</span>
+                <span className="ml-1.5 text-xs text-ink-muted">{t.count}</span>
               </button>
             )
           })}
@@ -205,7 +205,7 @@ export default function SourceLabClient({ entry }: { entry: SourceLabEntry }) {
           <ArrowRight size={16} className="text-ink-muted group-hover:text-accent shrink-0 group-hover:translate-x-0.5 transition-all" />
         </Link>
 
-        <p className="mt-8 text-[11px] text-ink-muted leading-relaxed">
+        <p className="mt-8 text-xs text-ink-muted leading-relaxed">
           {en
             ? 'Interpretations and positions are presented as recorded, and do not represent the platform’s own view. Verify every citation before using it in an assessed answer.'
             : '詮釋與立場均按文獻所載陳列，不代表本平台立場。任何引用在用於評核答卷之前，請自行核實。'}

@@ -2,7 +2,8 @@
 --
 -- /feedback 送出嘅情景選擇，同學生自願寫低嘅短句。
 -- 欄位只有 id、payload、created_at。冇 user_id、電郵、IP、cookie、裝置。
--- 寫入只經 app/api/feedback-general/route.ts（server-only service role，唔讀 session）。
+-- 寫入只經 app/api/feedback-general/route.ts（server-only service role）。
+-- 未登入由 API 回 401；列入面仍然冇身份欄。
 -- anon、authenticated、public 無任何權限，RLS 開啟且不設 policy，同 0022 session_feedback。
 
 create table if not exists public.general_feedback (

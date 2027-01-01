@@ -46,7 +46,9 @@ test('the transparency page reports withdrawn questions instead of claiming zero
   const page = read('app/transparency/TransparencyClient.tsx')
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
     .replace(/^\s*\/\/.*$/gm, '')
-  assert.match(page, /WITHDRAWN_COUNT/)
+  assert.match(page, /Dated withdrawal records/)
+  assert.match(page, /Current withdrawn, held-topic, pending-review and program-recomputed totals are not available/)
+  assert.doesNotMatch(page, /WITHDRAWN_COUNT|CONTENT_STATS/)
   assert.doesNotMatch(page, /我哋選擇攤出嚟，而唔係收埋|We show them instead of hiding them/)
 })
 

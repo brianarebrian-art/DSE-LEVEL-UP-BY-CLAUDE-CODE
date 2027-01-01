@@ -21,7 +21,8 @@ function linkTagContaining(src: string, hrefNeedle: string): string | null {
 }
 
 test('homepage secondary info links disable prefetch', () => {
-  for (const href of ['"/transparency"', '"/trust"']) {
+  // /trust 已併入 /transparency（2026-12-11），首頁兩條信任連結都指新頁。
+  for (const href of ['"/transparency"']) {
     const tag = linkTagContaining(home, href)
     assert.ok(tag, `missing Link ${href}`)
     assert.match(tag!, /prefetch=\{false\}/, href)
@@ -32,18 +33,16 @@ test('homepage secondary info links disable prefetch', () => {
 })
 
 test('homepage primary practice CTAs keep default prefetch (no prefetch={false})', () => {
-  const qs = home.slice(home.indexOf('function QuickStartGrid'), home.indexOf('export default function HomePage'))
-  assert.match(qs, /href=\{quickStartHref\(s\.id\)\}/)
+  const qs = home.slice(home.indexOf('function QuickStartGrid'), home.indexOf('function PracticeDemo'))
+  assert.match(qs, /href=\{withAttribution\(quickStartHref\(s\.id\), search\)\}/)
   assert.doesNotMatch(qs, /prefetch=\{false\}/, 'quick-start must stay prefetchable')
 
-  const startCta = linkTagContaining(home, 'hero.ctaStartHref')
+  // Hero 主 CTA 直接連 /subjects（開始練習），唔經 hero.ctaStartHref。
+  const startCta = linkTagContaining(home, "withAttribution('/subjects', search)")
   assert.ok(startCta)
   assert.doesNotMatch(startCta!, /prefetch=\{false\}/)
-
-  // Phase 4 首頁收斂後唔再喺首屏鋪科目卡；主練習入口係 QuickStart + /subjects。
-  const plain = [...home.matchAll(/<Link\b[\s\S]*?>/g)].filter((m) => /href="\/subjects"/.test(m[0]))
-  assert.ok(plain.length >= 1, 'expected /subjects Links')
-  for (const m of plain) assert.doesNotMatch(m[0], /prefetch=\{false\}/)
+  const heroContent = readFileSync('data/heroContent.ts', 'utf8')
+  assert.match(heroContent, /ctaStartHref: '\/subjects'/)
 })
 
 test('ContinueCard (primary resume CTA) does not disable prefetch', () => {
@@ -53,7 +52,8 @@ test('ContinueCard (primary resume CTA) does not disable prefetch', () => {
 
 test('shell nav: secondary routes set prefetch false; practice entries do not', () => {
   assert.match(nav, /NAV_PREFETCH_OFF = new Set\(\[/)
-  for (const href of ['/dashboard', '/bookmarks', '/account', '/notes', '/off-syllabus', '/about', '/credits']) {
+  // /credits 已併入 /about#guardians，NAV_PREFETCH_OFF 唔再有舊路由。
+  for (const href of ['/dashboard', '/bookmarks', '/account', '/notes', '/about']) {
     assert.match(nav, new RegExp(`'${href}'`))
   }
   assert.match(nav, /prefetch=\{NAV_PREFETCH_OFF\.has\(l\.href\) \? false : undefined\}/)
@@ -61,12 +61,12 @@ test('shell nav: secondary routes set prefetch false; practice entries do not', 
   const offBlock = nav.slice(nav.indexOf('NAV_PREFETCH_OFF = new Set(['), nav.indexOf('])', nav.indexOf('NAV_PREFETCH_OFF = new Set([')) + 2)
   assert.doesNotMatch(offBlock, /'\/subjects'/)
 
-  const startTags = [...nav.matchAll(/<Link\b[\s\S]*?>/g)].filter((m) => m[0].includes('"/start"'))
+  const startTags = [...nav.matchAll(/<Link\b[\s\S]*?>/g)].filter((m) => m[0].includes('"/#quick-start"'))
   assert.ok(startTags.length >= 1)
   for (const m of startTags) assert.doesNotMatch(m[0], /prefetch=\{false\}/)
 
   assert.match(nav, /href="\/about"\s+prefetch=\{false\}/)
-  assert.match(nav, /href="\/credits"\s+prefetch=\{false\}/)
+  assert.match(nav, /href="\/about#guardians"\s+prefetch=\{false\}/)
 })
 
 test('sidebar and bottom nav secondary routes disable prefetch; /subjects stays default', () => {
@@ -75,7 +75,9 @@ test('sidebar and bottom nav secondary routes disable prefetch; /subjects stays 
   assert.match(side, /href !== '\/subjects'/)
   assert.match(side, /prefetch=\{SIDEBAR_PREFETCH_OFF\.has\(href\) \? false : undefined\}/)
 
-  assert.match(bottom, /BOTTOM_PREFETCH_OFF = new Set\(\['\/dashboard', '\/bookmarks', '\/account'\]\)/)
+  // 入口收縮後底欄五格：練習／筆記／列印卷／我的／陪伴。除 /subjects 外全部唔 prefetch，同側欄一致。
+  assert.match(bottom, /BOTTOM_PREFETCH_OFF = new Set\(\['\/dashboard', '\/notes', '\/paper-warrior', '\/relax'\]\)/)
+  assert.doesNotMatch(bottom, /BOTTOM_PREFETCH_OFF[^)]*'\/subjects'/)
   assert.match(bottom, /prefetch=\{BOTTOM_PREFETCH_OFF\.has\(href\) \? false : undefined\}/)
 })
 

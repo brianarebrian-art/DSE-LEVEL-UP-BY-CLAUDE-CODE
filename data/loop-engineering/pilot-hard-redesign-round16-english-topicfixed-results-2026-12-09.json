@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:53:44.180Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round16-english-input-2026-12-09.json",
+  "count": 1,
+  "eligibleCount": 1,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "English",
+          "topic": "grammar",
+          "difficulty": "hard",
+          "question": "The table records events from one afternoon. Choose the sentence that accurately reports them, using the past perfect for the task completed before the check, correct agreement with “each,” a pronoun that refers clearly to “forms,” and the simple past for the later event.\n\n| Time | Event |\n|---|---|\n| 3:10 pm | All three teams finish placing their forms in a collection tray. |\n| 3:25 pm | Ms Lee checks the forms. |\n| 4:00 pm | Ms Lee sends one report. |",
+          "options": [
+            "Each of the three teams had placed its forms in the tray before Ms Lee checked them at 3:25, and she sent the report at 4:00.",
+            "Each of the three teams have placed its forms in the tray before Ms Lee checked them at 3:25, and she sent the report at 4:00.",
+            "Each of the three teams has placed its forms in the tray before Ms Lee checked them at 3:25, and she sent the report at 4:00.",
+            "Each of the three teams had placed its forms in the tray before Ms Lee checked it at 3:25, and she sent the report at 4:00."
+          ],
+          "correctIndex": 0,
+          "explanation": "“Each” takes singular “its”; “had placed” marks the earlier task, “them” refers to plural “forms,” and “sent” fits the finished 4:00 event.",
+          "difficultyDelta": "較原題多一步以上：須核對時間先後、each 的一致關係，以及代詞指向；提升約10%。",
+          "originalityNote": "採用全新時間表與工作情境，沒有沿用原題句式或選項。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題幹表格明確列出三項事件及先後時間。",
+          "正解同時符合 each 的單數一致、過去完成式及代詞指涉。",
+          "四個選項互異，干擾項各有可辨識的語法或時態問題。",
+          "本次只根據輸入內容及語法推理審查，未聲稱外部查證。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2549,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1931,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1259
+        },
+        "total_tokens": 3811,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

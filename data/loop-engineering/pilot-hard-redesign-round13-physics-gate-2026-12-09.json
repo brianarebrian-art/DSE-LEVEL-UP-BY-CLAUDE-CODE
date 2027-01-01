@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round13-physics-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:49:14.315Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-phy_fma_1",
+      "type": "mc",
+      "topicId": "mechanics",
+      "topic": "力學",
+      "difficulty": "hard",
+      "question": "一輛載貨車沿水平直軌向右行駛，向右為正方向。忽略空氣阻力，各段內所列的力保持不變；摩擦力在車向右運動時均向左。車由 x = 0、靜止開始，資料如下：\n\n時間 | 車與貨物總質量 | 其他水平力 | 摩擦力\n0–4 s | 4 kg | 18 N 向右 | 2 N 向左\n4–7 s | 6 kg | 18 N 向右 | 6 N 向左\n7–12 s | 6 kg | 6 N 向左 | 6 N 向左\n\n在 t = 4 s，將一件已與車同速的貨物固定上車，車的水平速度不突變。t = 12 s 開始緊急制動，另施加 24 N 向左的制動力；此時摩擦力仍為 6 N 向左，直至車停下。若車必須在 x = 190 m 或之前完全停下，判斷能否達標及其停下位置。假設車在所述時段內一直向右運動，直至制動停下。",
+      "options": [
+        "停在 x = 188.4 m；可達標，尚餘 1.6 m",
+        "停在 x = 192.0 m；未達標，超出 2.0 m",
+        "停在 x = 215.4 m；未達標，超出 25.4 m",
+        "停在 x = 243.0 m；未達標，超出 53.0 m"
+      ],
+      "correctIndex": 0,
+      "explanation": "三段末速依次為16、22、12 m/s；位移為32、57、85 m，故制動前x=174 m。制動減速度=(24+6)/6=5 m/s²，停距=12²/(2×5)=14.4 m，停在188.4 m，符合界線。",
+      "sourceId": "phy_fma_1",
+      "modelScore": 99,
+      "modelEvidence": [
+        "按各段所列水平力及質量計算，速度依次為16、22、12 m/s。",
+        "三段位移合計174 m；制動合力30 N，停止距離為14.4 m。",
+        "所得停車位置188.4 m，小於190 m；四個選項數值互異。",
+        "題目提供各段質量、力、時長、速度連續條件及位置界線。"
+      ]
+    }
+  ],
+  "rejected": []
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:06:17.085Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round23-english-input-2026-12-09.json",
+  "count": 1,
+  "eligibleCount": 1,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "english",
+          "topic": "grammar",
+          "difficulty": "hard",
+          "question": "The proofreader checked the figures against the signed record on Tuesday, after the report had been completed on Monday. Choose the version in which every sentence is grammatically correct and the events are expressed consistently with this timeline.",
+          "options": [
+            "Each of the six editors has checked the revised notice, which the team completed on Monday. After the proofreader had compared the figures with the signed record on Tuesday, she sent the file to the printer. Having found a torn chart in the packet, the proofreader replaced it with a clearer chart. The principal recommended that the caption be shortened before printing. The final notice is intended to inform families, answer common questions, and direct them to the school website.",
+            "Each of the six editors has checked the revised notice, which the team completed on Monday. After the proofreader had compared the figures with the signed record on Tuesday, she sends the file to the printer. Having found a torn chart in the packet, the proofreader replaced it with a clearer chart. The principal recommended that the caption is shortened before printing. The final notice is intended to inform families, answer common questions, and direct them to the school website.",
+            "Each of the six editors has checked the revised notice, which the team completed on Monday. After the proofreader had compared the figures with the signed record on Tuesday, she sent the file to the printer. Having found a torn chart in the packet, the chart was replaced with a clearer one. The principal recommended that the caption be shortened before printing. The final notice is intended to inform families, answering common questions, and direct them to the school website.",
+            "Each of the six editors have checked the revised notice, which the team completed on Monday. After the proofreader had compared the figures with the signed record on Tuesday, she sent the file to the printer. Having found a torn chart in the packet, the chart was replaced with a clearer one. The principal recommended that the caption be shortened before printing. The final notice is intended to inform families, answer common questions, and direct them to the school website."
+          ],
+          "correctIndex": 0,
+          "explanation": "Only the first version maintains agreement, the stated timeline, a clear participle subject, the base verb after “recommended that,” and parallel infinitives.",
+          "difficultyDelta": "The source tests agreement in one sentence. This version requires checking five grammar features across a timeline-linked paragraph and distinguishing multiple errors in each distractor.",
+          "originalityNote": "Uses a new school-notice proofreading scenario, sentence structure, and distractors; it does not reproduce the source wording."
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 18,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 95
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "Source item tests subject–verb and pronoun agreement; the rewrite targets English grammar in a distinct context.",
+          "The correct option uses singular agreement, past perfect before past simple, a clearly controlled participle, subjunctive “be,” and parallel infinitives.",
+          "Each distractor contains at least two deliberate grammar or timeline errors.",
+          "The options are four distinct complete paragraphs; the correct answer is not established by length alone."
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1630,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 886,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1333
+        },
+        "total_tokens": 2966,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

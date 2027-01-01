@@ -47,9 +47,13 @@ export function subjectSearchScore(query: string, s: SubjectMeta): number {
 /** Matching subjects, best match first. An empty query returns the list unchanged. */
 export function searchSubjects(list: readonly SubjectMeta[], query: string): SubjectMeta[] {
   if (!normalise(query)) return [...list]
-  return list
+  const scored = list
     .map((s, i) => ({ s, i, score: subjectSearchScore(query, s) }))
     .filter((x) => x.score >= FUZZY_THRESHOLD)
     .sort((a, b) => b.score - a.score || a.i - b.i)
-    .map((x) => x.s)
+  // 查詢正正係某科簡稱／別名（score 1，例如「會計」＝企會財別名）時，
+  // 只回完全吻合嗰啲：唔好俾單字重疊嘅模糊分拉埋無關科目入嚟
+  // （「會計」曾因共用「計」字誤配「設計」別名嘅設計與應用科技，0.40 分）。
+  const exact = scored.filter((x) => x.score >= 1)
+  return (exact.length ? exact : scored).map((x) => x.s)
 }

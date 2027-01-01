@@ -8,6 +8,7 @@
 // 冇伺服器表 —— question_events 2026-07-14 已剷，亦係隱私紅線。
 
 import { getWrongAnswerLog, type ReverseCause } from '@/lib/reverseLog'
+import { markSyncExtraChanged } from '@/lib/syncMark'
 
 /** 錯誤之後第 N 日到期重溫。 */
 export const INTERVALS = [1, 3, 7, 14, 30] as const
@@ -57,6 +58,7 @@ export function markReviewDone(questionId: string): void {
     const done = loadReviewDone()
     done[questionId] = todayStr()
     localStorage.setItem(REVIEW_DONE_KEY, JSON.stringify(done))
+    markSyncExtraChanged(REVIEW_DONE_KEY)
   } catch {
     /* ignore */
   }

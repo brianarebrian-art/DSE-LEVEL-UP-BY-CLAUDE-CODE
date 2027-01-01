@@ -37,27 +37,35 @@ export const PAGE_ORDER = [
 /**
  * 刻意唔畀 PageNav 嘅 route，每條都要寫低理由。
  *
- * ⚠️ 全螢幕任務模式（/practice、/relax、/paper-warrior、/answer-sheet…）
- *    【唔喺呢度列】—— 佢哋由 `lib/immersiveRoutes.ts` 嘅 IMMERSIVE_ROUTES
- *    自動推導。抄多一份落嚟，兩張表遲早會分叉，而分叉嗰日冇人會知。
- *
- *    佢哋被排除嘅理由亦唔係「順手」：immersiveRoutes.ts 檔頭寫明全屏係為咗
- *    「唔好將『隨時可以走去第二度』呢個念頭一路擺喺眼前」。喺練習頁底部加
- *    一條前／後頁掣，就係將嗰個念頭原封不動擺返落去。
+ * ⚠️ 2026-12-14 起全站學生頁固定頂欄／底欄，IMMERSIVE_ROUTES 只剩
+ *    /founder（自帶 Shell）。練習／列印／呼吸空間等頁唔再靠 immersive
+ *    自動豁免，要喺下面逐條 EXCLUDED 寫明理由：做題同陪伴頁底部加前／後
+ *    頁掣，會將「隨時可以走去第二度」嘅念頭擺返喺學生眼前。
  */
 export const EXCLUDED: Record<string, string> = {
   // 唔係畀學生嘅
   '/admin': '管理後台，唔應該有學生導航',
   '/admin/quality': '管理品質後台，有權限守衛，不屬學生導航',
+  '/calm-demo': '僅 development 可用的 UI 示範，production／preview 回 404，不屬學生導航',
   '/dev/answer-cards': '開發工具頁',
   '/dev/long-session': '開發工具頁',
+  '/dev/loop-disclosure': '披露文案預覽，正式環境回 404，不屬學生導航',
+  '/dev/loop-week58': '第 5–8 星期升級草稿預覽，正式環境回 404，學生練習不經此頁',
+  '/dev/first-pass-grades': '首輪分級預覽，正式環境回 404，不屬學生導航',
+  '/dev/rubric-100-grades': '100 分預覽分級，正式環境回 404，不屬學生導航',
   '/sentry-example-page': '開發時確認 Sentry。production 回 404，不屬於學生導航',
+  '/local-audit': '本地審核進度預覽，不屬學生瀏覽循環，亦唔加前／後頁導航',
+  '/local-forms': '本地題型預覽，不屬學生瀏覽循環，亦唔加前／後頁導航',
+  '/dev/research': '匿名問卷預覽，正式環境回 404，不屬學生導航，不收集個人資料',
+  '/dev/research/review': '創辦人檢視預覽回應，正式環境回 404，不屬學生導航',
+  '/dev/research/review/[id]': '單份預覽回應，正式環境回 404，不屬學生導航',
+  '/dev/research/s/[surveyId]': '匿名問卷連結，正式環境回 404，不屬學生導航',
+  '/dev/research/s/[surveyId]/thanks': '預覽問卷收到頁，正式環境回 404，不屬學生導航',
 
   // 流程中途，有自己嘅去向
   '/(auth)/sign-in': '登入流程，中途插入循環會令人半路走咗',
   '/(auth)/sign-up': '註冊流程，同上',
   '/result': '一節練習嘅終點頁，本身已經帶住下一步',
-  '/start': '「開始練習」中轉頁，按本機紀錄即時轉去練習或科目列表，本身冇內容',
   '/sign-in-error': '登入失敗落腳頁（auth.ts pages.error），本身帶住返去練習的連結',
   '/waiting': '情緒支援落腳頁，唔應該喺呢度催人去下一頁',
 
@@ -65,41 +73,32 @@ export const EXCLUDED: Record<string, string> = {
   '/cantonese/[sceneId]': '動態詳情頁，返回路徑係返 /cantonese',
   '/cantonese/learn': '廣東話學習方法頁，由 /cantonese 入，返回路徑係返 /cantonese',
   '/notes/[subject]': '動態詳情頁，返回路徑係返 /notes',
+  '/notes/[subject]/[topic]': '課題筆記詳情，由科目筆記進入，內建麵包屑返回上層與練習入口',
   '/source-lab/[id]': '動態詳情頁，返回路徑係返 /source-lab',
   '/subjects/[subject]': '動態詳情頁，返回路徑係返 /subjects',
   '/subject/[subject]/[topic]/[id]': '動態題目詳解頁，由搜尋引擎或分享進入，內建麵包屑導航與練習入口',
 
   // Footer 資訊／法務頁：由 Footer 直達，唔屬瀏覽循環
   '/about': 'Footer 資訊頁',
-  '/community-safety': 'Footer 資訊頁',
-  '/methodology': 'Footer 資訊頁',
-  '/prediction-method': 'Footer 資訊頁',
+  '/guardians': 'Footer 資訊頁（家長指南）',
   '/privacy': 'Footer 法務頁',
   '/terms': 'Footer 法務頁',
   '/transparency': 'Footer 資訊頁',
-  '/trust': 'Footer 資訊頁',
-  '/credits': 'Footer 資訊頁',
   '/feedback': 'Footer 資訊頁：匿名意見，由頁尾進入，唔屬主瀏覽循環',
 
   // 支線功能頁：由 /subjects 或各自入口入，唔喺主循環
   //
-  // ⚠️ /cantonese 刻意【唔入】PAGE_ORDER。本檔開頭寫明循環嗰六條係
-  //    Navbar ∩ BottomNav ∩ Sidebar 嘅交集，而 /cantonese 唔喺任何一條
-  //    持久導航入面。為咗一個新頁破自己一日前先寫低嘅規則，個規則就變裝飾。
-  //    2026-09-26 起入口改為「不考之地」（/off-syllabus），首頁當眼卡已移走。
-  //    入口唔擺科目總覽，因為新來港支援唔屬於任何一科。
-  '/cantonese': '新來港日常廣東話（業餘班·非正規生活支援），由 /off-syllabus 入，唔屬任何科目',
-  // 2026-09-26 Yuna：非 DSE 範圍內容嘅集合頁，入口喺三橫選單同側欄最尾，刻意唔入循環。
-  '/off-syllabus': '不考之地：非 DSE 考核範圍內容，由三橫選單及側欄入，唔屬主循環',
-  '/off-syllabus/[category]': '動態詳情頁（話題卡範疇），返回路徑係返 /off-syllabus',
+  // /cantonese 刻意不入 PAGE_ORDER。本檔開頭寫明循環是
+  // Navbar、BottomNav、Sidebar 的交集，而 /cantonese 不在任何一條持久導航內。
+  // 2026-09-26 曾由「不考之地」進入；2026-11-20 創辦人刪除該區。
+  // 頁面保留，但不放首頁當眼卡，頁內不再連回已刪除的區。
+  '/cantonese': '新來港日常廣東話（業餘班、非正規生活支援）。獨立路由，不屬任何科目，不放首頁當眼位置',
   '/capsule': '支線功能頁',
   '/concept-net': '支線功能頁',
   '/review/trace': '先備回溯練習，由進度頁進入，不加入主循環',
   '/exam-day': '支線功能頁',
   '/logic-log': '支線功能頁',
-  '/predictor': '支線功能頁，由側欄「練習表現」入；個人化內容，同 /dashboard 一樣唔入 sitemap',
   '/reading': '支線功能頁',
-  '/sensei': '支線功能頁',
   '/source-lab': '支線功能頁',
   '/writing': '支線功能頁',
   '/dse-maths': '教學科目入口，由首頁學習導覽進入，使用課題連結而非個人進度循環',
@@ -108,9 +107,19 @@ export const EXCLUDED: Record<string, string> = {
   '/dse-english/writing-format': '固定語言教學稿，使用麵包屑、相關技能及自評入口',
   '/dse-maths/question-types/quadratic-discriminant': '原創題型解析稿，返回數學筆記及相關練習',
   '/dse-physics/motion-equations': '物理教學稿，使用麵包屑、相關筆記及科目練習入口',
-  '/ai/practice-generator': '功能受阻的題庫指南，只有真實題庫 CTA，不進個人進度循環',
-  '/ai/study-plan': '手動規劃指南，未提供 AI 工具，使用相關教學及練習連結',
-  '/ai/past-paper-explainer': '原創拆題指南，未提供上傳或生成工具，使用相关概念連結',
+  // 主流程／陪伴頁（2026-12-22 分類）：唔加前／後頁導航打擾
+  '/practice': '練習主流程，做題中唔加前／後頁導航打擾',
+  '/paper-warrior': '列印練習卷主流程，組卷同付款中途唔加前／後頁導航打擾',
+  '/answer-sheet': '紙筆對答案流程頁，由卷號入，對答案中途唔加前／後頁導航打擾',
+  '/notes-pack': '已合併入 /notes 嘅轉址頁，保留舊連結，本身唔渲染內容',
+  '/notes-pack/my': '已購筆記頁，由結帳成功或筆記頁入，屬交易流程唔入瀏覽循環',
+  '/guardians/report': '家長月度報告（noindex），由家長指南入，唔屬學生瀏覽循環',
+  '/accessibility': 'Footer 資訊頁（無障礙說明），由頁尾直達，唔屬瀏覽循環',
+  '/relax': '呼吸空間陪伴頁，唔喺呢度催人去下一頁',
+  '/relax/breathing': '呼吸練習陪伴子頁，唔加前／後頁導航打擾',
+  '/relax/grounding': '接地練習陪伴子頁，唔加前／後頁導航打擾',
+  '/relax/solo': '獨處充電陪伴子頁，唔加前／後頁導航打擾',
+  '/relax/group': '官方帳戶同熱線深連結落腳頁，站外群組連結已移除，唔屬瀏覽循環',
 }
 
 export type OrderedRoute = (typeof PAGE_ORDER)[number]
@@ -133,7 +142,7 @@ export function orderIndex(pathname: string | null): number {
  * scripts/guard-nav.mjs 照舊要求每條 route 分類。
  */
 export interface IntentLink { href: string; zh: string; en: string }
-const PRACTISE: IntentLink = { href: '/start', zh: '繼續練習', en: 'Keep practising' }
+const PRACTISE: IntentLink = { href: '/#quick-start', zh: '繼續練習', en: 'Keep practising' }
 export const INTENT_LINKS: Record<(typeof PAGE_ORDER)[number], readonly [IntentLink, IntentLink]> = {
   '/': [PRACTISE, { href: '/subjects', zh: '揀其他科目', en: 'Choose another subject' }],
   '/subjects': [PRACTISE, { href: '/bookmarks', zh: '查看錯題', en: 'Review saved questions' }],

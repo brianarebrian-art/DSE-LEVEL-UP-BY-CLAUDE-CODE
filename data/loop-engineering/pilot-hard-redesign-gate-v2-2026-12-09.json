@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-results-v2-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:23:33.313Z",
+  "inputCount": 16,
+  "acceptedCount": 0,
+  "rejectedCount": 16,
+  "accepted": [],
+  "rejected": [
+    {
+      "sourceId": "math_quad_1",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "m1_ncr_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：排列與組合"
+      ]
+    },
+    {
+      "sourceId": "m2_dpow_1",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "phy_fma_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：力學"
+      ]
+    },
+    {
+      "sourceId": "chem_nmM_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：摩爾概念、限量試劑與氣體體積"
+      ]
+    },
+    {
+      "sourceId": "en_gr_3",
+      "reasons": [
+        "topic 無法對應已註冊課題：Subject–verb agreement"
+      ]
+    },
+    {
+      "sourceId": "bafs_env_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：商業環境：企業形式與債務責任"
+      ]
+    },
+    {
+      "sourceId": "geo_hz_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：板塊與自然災害"
+      ]
+    },
+    {
+      "sourceId": "hist_w1_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：第一次世界大戰的爆發與戰事擴大"
+      ]
+    },
+    {
+      "sourceId": "chist_pq_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：先秦政治"
+      ]
+    },
+    {
+      "sourceId": "ict_b2d_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：資料表示與處理"
+      ]
+    },
+    {
+      "sourceId": "ths_in_1",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "csd_oc_1",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "er_th_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：規範倫理學：效用計算與決策"
+      ]
+    },
+    {
+      "sourceId": "tl_nu_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：膳食營養素"
+      ]
+    },
+    {
+      "sourceId": "hm_hc_2",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    }
+  ]
+}

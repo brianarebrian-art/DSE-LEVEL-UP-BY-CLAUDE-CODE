@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-last-retry-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:02:32.795Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "intermediate",
+      "question": "Choose the sentence in which both verbs agree with their subjects.",
+      "options": [
+        "The roster of volunteers who arrive before dawn is posted beside the entrance.",
+        "The roster of volunteers who arrives before dawn are posted beside the entrance.",
+        "The roster of volunteers who arrive before dawn are posted beside the entrance.",
+        "The roster of volunteers who arrives before dawn is posted beside the entrance."
+      ],
+      "correctIndex": 0,
+      "explanation": "Who refers to plural volunteers (arrive); the main subject is singular roster (is posted).",
+      "sourceId": "en_gr_3",
+      "modelScore": 99,
+      "modelEvidence": [
+        "The item tests subject–verb agreement, within the registered grammar topic.",
+        "Option A agrees in both the relative clause and the main clause.",
+        "Each distractor contains at least one agreement error.",
+        "All four options are distinct and follow a parallel structure."
+      ]
+    }
+  ],
+  "rejected": []
+}

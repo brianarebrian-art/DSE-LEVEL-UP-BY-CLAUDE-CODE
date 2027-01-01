@@ -1,7 +1,9 @@
 'use client'
 
 // 題目收藏夾（#106，同時覆蓋 #23 範文金句收藏、#63 經濟術語閃卡的收藏需求）。
-// 純 localStorage、可分類、有上限、best-effort（永不向 UI 拋錯）。
+// 本機 localStorage 為即時真相；登入＋同意私隱政策後，經 lib/sync.ts 嘅
+// user_progress 快照通道跟帳戶同步（2026-12-16 何善恒 Brian 批准審計修復）。
+// 未登入只留本機。刪除留 tombstone，否則另一部機嘅舊副本會令已刪收藏復活。
 //
 // 設計取態 ——
 //   ✓ 只存【指標】（科目 + 題目 id + 課題標籤），唔存題目全文：題庫改咗版本
@@ -15,6 +17,8 @@
 // 搵唔返嘅 id，本模組唔做題庫查詢 —— 保持零 import、可喺任何組件安全呼叫。
 
 const KEY = 'dse_bookmarks'
+/** 刪除墓碑（本機記帳，隨快照上雲；唔係獨立 cloud key）。 */
+export const BOOKMARK_TOMBSTONES_KEY = 'dse_bookmarks_deleted'
 const CAP = 300
 export const DEFAULT_FOLDER = '未分類'
 export const FOLDER_MAX_LEN = 20
@@ -42,12 +46,30 @@ function read(): Bookmark[] {
   }
 }
 
+export interface BookmarkTombstone { subjectId: string; questionId: string; ts: number }
+
+export function getBookmarkTombstones(): BookmarkTombstone[] {
+  if (typeof window === 'undefined') return []
+  try {
+    const raw = JSON.parse(localStorage.getItem(BOOKMARK_TOMBSTONES_KEY) ?? '[]')
+    if (!Array.isArray(raw)) return []
+    return raw.filter((t): t is BookmarkTombstone =>
+      !!t && typeof t.subjectId === 'string' && typeof t.questionId === 'string' && typeof t.ts === 'number')
+  } catch { return [] }
+}
+
+function writeTombstones(list: BookmarkTombstone[]): void {
+  try { localStorage.setItem(BOOKMARK_TOMBSTONES_KEY, JSON.stringify(list.slice(0, CAP))) } catch { /* best-effort */ }
+}
+
 function write(list: Bookmark[]): void {
   try {
     localStorage.setItem(KEY, JSON.stringify(list.slice(0, CAP)))
     // 同一頁可能有多個組件同時顯示收藏狀態（題目卡 + 導航列計數）。
     // localStorage 的 storage 事件唔會喺同一個分頁觸發，故此自派一個事件。
-    window.dispatchEvent(new Event('dse-bookmarks'))
+    // detail.local=true 表示本機改動，SyncProvider 先至排程上傳；雲端合併寫入
+    // 用普通事件（lib/sync.ts applyLocal），唔會觸發無謂再上傳。
+    window.dispatchEvent(new CustomEvent('dse-bookmarks', { detail: { local: true } }))
   } catch {
     /* 配額滿或私隱模式：靜靜失敗，唔可以因為收藏唔到而擋住做題 */
   }
@@ -64,10 +86,13 @@ export function isBookmarked(subjectId: string, questionId: string): boolean {
 /** 加入收藏。已存在則只更新資料夾（等於「改分類」），唔會產生重複。 */
 export function addBookmark(b: Omit<Bookmark, 'ts' | 'folder'> & { folder?: string }): void {
   const folder = (b.folder ?? DEFAULT_FOLDER).trim().slice(0, FOLDER_MAX_LEN) || DEFAULT_FOLDER
+  writeTombstones(getBookmarkTombstones().filter(
+    (t) => !(t.subjectId === b.subjectId && t.questionId === b.questionId)))
   const list = read()
   const existing = list.find((x) => x.subjectId === b.subjectId && x.questionId === b.questionId)
   if (existing) {
     existing.folder = folder
+    existing.ts = Date.now() // 合併時以較新者為準，改分類先唔會被舊副本蓋返
     write(list)
     return
   }
@@ -76,6 +101,9 @@ export function addBookmark(b: Omit<Bookmark, 'ts' | 'folder'> & { folder?: stri
 }
 
 export function removeBookmark(subjectId: string, questionId: string): void {
+  const rest = getBookmarkTombstones().filter(
+    (t) => !(t.subjectId === subjectId && t.questionId === questionId))
+  writeTombstones([{ subjectId, questionId, ts: Date.now() }, ...rest])
   write(read().filter((b) => !(b.subjectId === subjectId && b.questionId === questionId)))
 }
 
@@ -102,6 +130,7 @@ export function renameFolder(from: string, to: string): void {
   const name = to.trim().slice(0, FOLDER_MAX_LEN)
   if (!name || name === from) return
   const list = read()
-  for (const b of list) if (b.folder === from) b.folder = name
+  const now = Date.now()
+  for (const b of list) if (b.folder === from) { b.folder = name; b.ts = now }
   write(list)
 }

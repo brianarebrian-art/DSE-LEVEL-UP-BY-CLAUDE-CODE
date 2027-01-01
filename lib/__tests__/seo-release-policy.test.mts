@@ -30,7 +30,7 @@ test('metadata uses the explicit production origin and complete sharing fields',
 })
 
 test('private, test, personalised and incomplete pages cannot inherit index=true', () => {
-  for (const path of ['/account', '/admin', '/admin/quality', '/founder', '/founder/questions', '/dev/answer-cards', '/dashboard', '/result', '/practice', '/ai/practice-generator', ...EDITORIAL_DRAFT_ROUTES]) {
+  for (const path of ['/account', '/admin', '/admin/quality', '/founder', '/founder/questions', '/research', '/research/admin', '/research/s/sv-practice-flow', '/dev/answer-cards', '/dashboard', '/result', '/practice', '/ai/practice-generator', ...EDITORIAL_DRAFT_ROUTES]) {
     assert.equal(shouldNoIndex(path), true, path)
     assert.deepEqual(policy(createSeoMetadata({ ...input, path })), { index: false, googleIndex: false })
   }
@@ -94,7 +94,7 @@ test('STATIC_ROUTES must not list noindex paths (avoids maintainer traps)', asyn
 })
 
 test('robots permits reading page noindex, CSS, JS and images', () => {
-  assert.equal(robots().sitemap, SITE_ORIGIN + '/sitemap.xml')
+  assert.deepEqual(robots().sitemap, [SITE_ORIGIN + '/sitemap.xml', SITE_ORIGIN + '/sitemap-questions.xml'])
   const rules = robots().rules
   assert.ok(Array.isArray(rules))
   for (const rule of rules) assert.deepEqual(rule.disallow, ['/api/'])

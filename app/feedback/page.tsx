@@ -1,16 +1,24 @@
 import { PageBreadcrumb } from '@/components/Seo/SeoNavigation'
 import { completeSeoMetadata } from '@/lib/seo'
+import { getServerLocale } from '@/lib/serverLocale'
 import FeedbackClient from './FeedbackClient'
 
-export const metadata = completeSeoMetadata({
-  title: '匿名意見 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  description: '匿名意見頁，可以唔填。用情景選擇話我哋知邊啲功能有幫助，包括只做一題、錯因分析、專注燈、安靜模式、考試急症室同無障礙，亦可以講一個「原來係咁」嘅瞬間。唔記帳戶、電郵或 IP，送出後冇分數。', // i18n-exempt: zh-Hant fixed search metadata
-}, '/feedback')
+// 2026-12-16 P3 SEO：metadata 中英雙版同步，中文 description 65–80 字元、
+// HKDSE 關鍵字前置；介面口語不變。拆殼原因見 app/about/page.tsx。
+export async function generateMetadata() {
+  const locale = await getServerLocale()
+  const en = locale === 'en'
+  return completeSeoMetadata({
+    title: en ? 'Feedback | HKDSE practice platform | DSE Level Up' : '意見回饋｜HKDSE 文憑試練習平台 | DSE Level Up', // i18n-exempt: 中文 SEO title（英文版喺三元前半）
+    description: en ? 'HKDSE practice platform feedback: report a question error or suggest an improvement. Saved only after sign-in, without account, email or IP recorded.' : 'HKDSE 文憑試練習平台意見回饋：報告題目錯誤或提出改善建議。意見可不填寫，登入後才保存，內容不記錄帳戶、電郵或 IP，送出後沒有分數。', // i18n-exempt: 中文 SEO description（英文版喺三元前半）
+  }, '/feedback', locale)
+}
 
-export default function FeedbackPage() {
+export default async function Page() {
+  const en = (await getServerLocale()) === 'en'
   return (
     <div className="min-h-screen bg-surface text-ink">
-      <PageBreadcrumb path="/feedback" title={String(metadata.title).replace(/\s*\|\s*DSE Level Up$/, '')} />
+      <PageBreadcrumb path="/feedback" title={en ? 'Feedback' : '意見回饋'} titleEn="Feedback" />
       <FeedbackClient />
     </div>
   )

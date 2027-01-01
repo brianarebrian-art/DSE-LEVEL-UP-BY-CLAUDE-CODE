@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:23:36.037Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round31-math-input-2026-12-09.json",
+  "count": 1,
+  "eligibleCount": 1,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "數學",
+          "topic": "二次方程",
+          "difficulty": "hard",
+          "question": "設 f(x)=ax²+bx+c，其中 a、b、c 均為整數且 a≠0。已知下表：\n\n| x | -1 | 0 | 2 |\n|---|---:|---:|---:|\n| f(x) | 2 | -1 | -1 |\n\n關於方程 f(x)=0 的根，下列哪項必然正確？",
+          "options": [
+            "兩個根皆為無理數，且一正一負。",
+            "兩個根皆為有理數，且一正一負。",
+            "兩個根皆為無理數，且皆為正數。",
+            "恰有一個整數根，另一根為無理數。"
+          ],
+          "correctIndex": 0,
+          "explanation": "由 f(0) 得 c=-1；另兩筆數據給出 a-b=3、2a+b=0，故 a=1、b=-2。判別式為 8，根皆無理；根積為 -1，故一正一負。",
+          "difficultyDelta": "原題只需因式分解；新題須由三筆數據重建係數，再用判別式及根積判斷根的性質，難度約高10%，仍適合卷二作答。",
+          "originalityNote": "採用全新數據表及判斷任務，只保留二次方程概念，未照搬原題措辭或結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "三個不同 x 值及其函數值可唯一決定二次式係數。",
+          "重建得 f(x)=x²−2x−1，判別式為 8，根積為 −1。",
+          "判別式與根積足以證明根均無理且符號相反。",
+          "四個選項互異，均為對根的完整性質判斷。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2555,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1980,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1487
+        },
+        "total_tokens": 4045,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}
