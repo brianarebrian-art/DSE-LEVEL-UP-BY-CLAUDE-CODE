@@ -2,6 +2,7 @@ import type { Question, Topic } from './types'
 import { makeQ, topicList, rnd, type Pair, type TopicMeta, type FwMeta } from './_builder'
 import { economicsHellQuestions, economicsHellTopics } from './economics-hell'
 import { economicsBankTopics } from './economics-bank'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 // HKDSE Economics (Micro + Macro) — 120 bilingual, application/analysis level.
 const q = makeQ('economics')
@@ -880,6 +881,7 @@ export const economicsQuestions: Question[] = [
   ...basic, ...ppf, ...ds, ...elas, ...firm, ...structure, ...failure, ...macro, ...trade,
   ...economicsHellQuestions, // multi-step calculation/analysis hell set (5★★)
 ]
+rewriteWpR1Bank(economicsQuestions)
 
 export const economicsTopics: Topic[] = topicList([
   { topic: T.basic, fw: FW.scarcity, count: basic.length },

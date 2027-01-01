@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T05:03:00Z",
+  "items": [
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "topic": "grammar",
+      "topicZh": "Grammar",
+      "difficulty": "hard",
+      "year": 2024,
+      "question": "Identify the sentence with correct subject–verb agreement:",
+      "options": [
+        "The team of researchers has published its findings.",
+        "The team of researchers have published its findings.",
+        "The team of researchers has published their findings.",
+        "The team of researchers having published its findings."
+      ],
+      "correctIndex": 0,
+      "explanation": "Treated as a single unit, \"the team\" takes a singular verb \"has\" and singular pronoun \"its\". Mixing \"has\" with \"their\" or \"have\" with \"its\" creates inconsistency.",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "第廿輪獨立 validator=92；hard gates 全過，但 difficulty=11、randomization=8。B/C/D 各只有一個明顯錯誤，容易靠表面排除。",
+          "第廿一輪要有五個互相依賴、上下文唯一的語法決策，涵蓋明確主謂一致、過去完成時、被動語態、介詞後動名詞及不定詞結構。",
+          "四個完整 proofreading 版本；每個錯誤選項必須同時有至少兩個細微但可驗證的語法錯誤，不能只改一個位置。",
+          "避免 relative-clause 先行詞歧義、避免有爭議的 neither/nor；時間線及所有先行詞寫清楚。答案唯一，保持 standard English grammar、原創、公平。"
+        ]
+      }
+    }
+  ]
+}

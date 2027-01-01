@@ -48,7 +48,7 @@ const T = {
   bToday: '今日', // i18n-exempt: admin 內部工具，中文單語
   bWeek: '本週', // i18n-exempt: admin 內部工具，中文單語
   bMonth: '本月', // i18n-exempt: admin 內部工具，中文單語
-  colCorrect: '答啱', // i18n-exempt: admin 內部工具，中文單語
+  colCorrect: '揀中', // i18n-exempt: admin 內部工具，中文單語
   weakTitle: '錯得最多嘅課題', // i18n-exempt: admin 內部工具，中文單語
   weakNote:
     '全站聚合，唔綁任何用戶身份 —— 量度嘅係題庫，唔係學生。至少答過 20 題嘅課題先上榜。', // i18n-exempt: admin 內部工具，中文單語

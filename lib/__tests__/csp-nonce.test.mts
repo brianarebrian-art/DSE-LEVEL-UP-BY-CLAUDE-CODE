@@ -71,5 +71,12 @@ test('no route opts back into static rendering', () => {
     }
   }
   walk('app')
-  assert.deepEqual(offenders, [])
+  // sitemap-questions.xml 係 XML route handler，唔係 HTML、無 script，proxy matcher
+  // 本身排除副檔名路徑，唔經 nonce 流程；靜態化正確。豁免只限呢一檔，
+  // 並鎖住佢唔准借豁免出 HTML。
+  const STATIC_OK = new Set(['app/sitemap-questions.xml/route.ts'])
+  assert.deepEqual(offenders.filter((p) => !STATIC_OK.has(p)), [])
+  const sitemapQuestions = read('app/sitemap-questions.xml/route.ts')
+  assert.match(sitemapQuestions, /application\/xml/)
+  assert.doesNotMatch(sitemapQuestions, /<script|text\/html/)
 })

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round7-topicfixed-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:36:00.371Z",
+  "inputCount": 4,
+  "acceptedCount": 2,
+  "rejectedCount": 2,
+  "accepted": [
+    {
+      "id": "selfrev-v2-phy_fma_1",
+      "type": "mc",
+      "topicId": "mechanics",
+      "topic": "力學",
+      "difficulty": "hard",
+      "question": "一輛小車沿一直線運動，以起點 O 為原點、向右為正方向。於 t=0 時，小車速度為 +3.0 m/s。各時段的運動如下：\n\n時間：0–4 s；加速度：+1.5 m/s²\n時間：4–7 s；加速度：−2.0 m/s²\n時間：7–9 s；加速度：固定但未知\n\n小車於 t=9 s 的位置為 x=+30 m。求它在 t=9 s 的速度。",
+      "options": [
+        "+15 m/s",
+        "−9 m/s",
+        "+3 m/s",
+        "−15 m/s"
+      ],
+      "correctIndex": 3,
+      "explanation": "首段末速為 9 m/s、位移 24 m；次段末速為 3 m/s、位移 18 m，故 x(7)=42 m。末段位移 −12 m：−12=3×2+½a×4，得 a=−9 m/s²，故 v(9)=3−9×2=−15 m/s。",
+      "sourceId": "phy_fma_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "輸入只提供服務錯誤及分段運動要求，沒有可比較的原題題幹。",
+        "題幹列明初速、三段時間、已知加速度及終點位置。",
+        "按等加速度關係逐段計算，末段加速度為 −9 m/s²，末速度唯一為 −15 m/s。",
+        "四個選項互異，分別涵蓋速度方向、加速度與速度混淆，以及忽略末段等錯誤。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-chem_nmM_1",
+      "type": "mc",
+      "topicId": "stoichiometry",
+      "topic": "化學計量",
+      "difficulty": "hard",
+      "question": "一份 5.30 g 固體混合物含有質量百分率為 90.0% 的 Na₂CO₃，其餘為不與酸反應的惰性物質。將混合物與 80.0 cm³、濃度為 1.00 mol dm⁻³ 的 HCl 溶液反應。反應方程式為 Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂。假設限量試劑完全反應，過量試劑不反應；CO₂ 的收集率為 80.0%，而收集率只影響收集到的 CO₂ 量，不影響試劑消耗。已知 Mᵣ(Na₂CO₃)=106、Mᵣ(CO₂)=44.0。求收集到的 CO₂ 質量（g）及反應後剩餘 Na₂CO₃ 的物質的量（mol）。",
+      "options": [
+        "1.41 g；5.00 × 10⁻³ mol",
+        "1.76 g；5.00 × 10⁻³ mol",
+        "1.41 g；0 mol",
+        "1.76 g；0 mol"
+      ],
+      "correctIndex": 0,
+      "explanation": "純 Na₂CO₃ 為 0.0450 mol；HCl 為 0.0800 mol，故 HCl 限量，反應 0.0400 mol Na₂CO₃。剩餘 0.00500 mol；收集 CO₂ 為 0.0400×0.800×44.0=1.41 g。",
+      "sourceId": "chem_nmM_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "5.30 g 樣本含 Na₂CO₃ 4.77 g，即 0.0450 mol。",
+        "HCl 為 0.0800 mol；依反應比例可反應 0.0400 mol Na₂CO₃，故 Na₂CO₃ 過量。",
+        "過量 Na₂CO₃ 剩 0.00500 mol；按 80.0% 收集率，CO₂ 質量為 1.41 g。",
+        "四個選項互異，僅第一項同時符合產率及過量試劑計算。"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    }
+  ]
+}

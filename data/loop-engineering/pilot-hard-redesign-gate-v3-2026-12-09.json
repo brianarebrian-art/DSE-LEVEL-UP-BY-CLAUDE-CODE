@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-results-v3-topicfixed-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:24:00.307Z",
+  "inputCount": 16,
+  "acceptedCount": 0,
+  "rejectedCount": 16,
+  "accepted": [],
+  "rejected": [
+    {
+      "sourceId": "math_quad_1",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "m1_ncr_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：permutation_combination"
+      ]
+    },
+    {
+      "sourceId": "m2_dpow_1",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "phy_fma_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：mechanics"
+      ]
+    },
+    {
+      "sourceId": "chem_nmM_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：stoichiometry"
+      ]
+    },
+    {
+      "sourceId": "en_gr_3",
+      "reasons": [
+        "topic 無法對應已註冊課題：grammar"
+      ]
+    },
+    {
+      "sourceId": "bafs_env_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：business_env"
+      ]
+    },
+    {
+      "sourceId": "geo_hz_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：plate_hazards"
+      ]
+    },
+    {
+      "sourceId": "hist_w1_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：ww1"
+      ]
+    },
+    {
+      "sourceId": "chist_pq_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：preqin_polity"
+      ]
+    },
+    {
+      "sourceId": "ict_b2d_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：data_representation"
+      ]
+    },
+    {
+      "sourceId": "ths_in_1",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "csd_oc_1",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    },
+    {
+      "sourceId": "er_th_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：ethical_theories"
+      ]
+    },
+    {
+      "sourceId": "tl_nu_1",
+      "reasons": [
+        "topic 無法對應已註冊課題：nutrition"
+      ]
+    },
+    {
+      "sourceId": "hm_hc_2",
+      "reasons": [
+        "不是 pilot eligible draft；不進 structural gate"
+      ]
+    }
+  ]
+}

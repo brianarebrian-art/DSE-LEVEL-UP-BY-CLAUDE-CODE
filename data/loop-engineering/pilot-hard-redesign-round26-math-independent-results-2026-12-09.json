@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:14:00.737Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round26-math-independent-input-2026-12-09.json",
+  "count": 2,
+  "passCount": 0,
+  "rejectCount": 2,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "方案 A 的闊度為 8 米，扣除門口後需 38 米邊框，剩 1 米。",
+          "方案 B 需 37 米邊框，但只有 36.5 米，故不符合。"
+        ],
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 11,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 93
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "A：x(x+4)=96，正根為 8；周界為 40 米，扣除 2 米門口後需 38 米。",
+          "B：x(x+6)=91，正根為 7；周界為 40 米，扣除 3 米門口後需 37 米。",
+          "只有選項 0 符合題幹的餘料要求。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 703,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 425,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 912,
+        "prompt_tokens_details": {},
+        "total_tokens": 1615,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "答案為 66 種，與選項及解析一致。",
+          "甲、丙組至少各一人的計數及違規情況扣除均正確。",
+          "四個選項有效且只有一個正確答案。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 4,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 88
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "至少有甲、丙組的選法為 126−15−35+1=77。",
+          "阿晴與阿朗同時入選時，餘下兩人須至少一名丙組，選法為 21−10=11。",
+          "因此有效選法為 77−11=66。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 773,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 516,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 748,
+        "prompt_tokens_details": {},
+        "total_tokens": 1521,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

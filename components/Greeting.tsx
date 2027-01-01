@@ -35,7 +35,7 @@ export default function Greeting() {
  const Icon = isNightSlot(slot) ? Moon : Sun
 
  return (
- <p className="flex items-center gap-2 text-sm text-ink-muted">
+ <p className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm text-ink-muted">
  <span>{t.greeting[slot]}</span>
  <Icon size={15} strokeWidth={1.5} aria-hidden className="text-ink-faint" />
  </p>

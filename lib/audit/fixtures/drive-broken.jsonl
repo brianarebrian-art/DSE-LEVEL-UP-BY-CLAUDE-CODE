@@ -1,0 +1,5 @@
+{"subject":"geography","path":"FIXTURE/geography/2023","filename":"p1.pdf","size_bytes":1200,"year_signal":2023,"paper_signal":"P1","doc_type":"P","page_count":12,"text_state":"text_layer","final_state":"clear","unverified_reason":null,"temp_deleted":false}
+{"subject":"geography","path":"FIXTURE/geography/2023","filename":"bad.pdf","size_bytes":10,"year_signal":"2023","paper_signal":"P1","doc_type":"P","page_count":1,"text_state":"text_layer","final_state":"clear","unverified_reason":null,"temp_deleted":false}
+not-json
+{"subject":"geography","path":"FIXTURE/geography/2023","filename":"extra.pdf","size_bytes":10,"year_signal":2023,"paper_signal":"P1","doc_type":"P","page_count":1,"text_state":"text_layer","final_state":"clear","unverified_reason":null,"temp_deleted":false,"copied_text":"no"}
+{"subject":"geography","path":"FIXTURE/geography/2023","filename":"p1.pdf","size_bytes":1200,"year_signal":2023,"paper_signal":"P1","doc_type":"P","page_count":12,"text_state":"text_layer","final_state":"clear","unverified_reason":null,"temp_deleted":false}

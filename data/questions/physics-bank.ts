@@ -2,6 +2,7 @@ import type { Topic } from './types'
 import { topicList } from './_builder'
 import type { Question } from './types'
 import { createBank, n, round, type TopicMeta, type FwMeta } from './_parametric'
+import { rewriteWpR1Bank } from './wp-r1-preview-rewrites'
 
 // ═══════════════════════════════════════════════════════════════════════════
 // PHYSICS — PARAMETRIC BANK (Mode A, correct-by-construction, 3-tier)
@@ -693,6 +694,7 @@ for (const A0 of [800, 1000, 1200, 1600, 2000, 3200]) {
   }
 })
 
+rewriteWpR1Bank(bank)
 export const physicsBankQuestions: Question[] = bank
 
 // ── 課題登記（2026-07-28 稽核修正）──────────────────────────────────────────

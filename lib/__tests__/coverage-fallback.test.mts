@@ -10,9 +10,12 @@ const code = (p: string) =>
   readFileSync(p, 'utf8').replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
 
 test('subject cards and summaries use the neutral fallback', () => {
+  // 中性講法而家喺 dictionary introB（全站層面，唔逐科標示），科目頁有顯示。
   const cards = code('app/subjects/SubjectsView.tsx')
-  assert.match(cards, /部分考核形式未於本站提供/)
-  assert.match(cards, /some assessment components are not offered here/)
+  assert.match(cards, /tl\.introB/)
+  const dict = code('lib/dictionary.ts')
+  assert.match(dict, /本站未有聆聽、說話、實作同校本評核練習/)
+  assert.match(dict, /There is no listening, speaking, practical or school-based assessment practice here/)
   for (const f of ['app/subjects/SubjectsView.tsx', 'app/subjects/page.tsx', 'lib/dictionary.ts']) {
     const s = code(f)
     assert.doesNotMatch(s, /口試、實作：未涵蓋|書寫、口試同實作題型未涵蓋|書寫、口試及實作題型暫未涵蓋|oral \/ practical: not covered/, f)

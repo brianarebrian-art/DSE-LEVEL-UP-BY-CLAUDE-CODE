@@ -17,13 +17,9 @@
   --fos-grid: rgba(34, 211, 238, 0.05);
   color: var(--fos-ink);
   background-color: var(--fos-bg);
-  background-image:
-    linear-gradient(var(--fos-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--fos-grid) 1px, transparent 1px),
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.12), transparent 55%);
-  background-size: 48px 48px, 48px 48px, auto;
+  background-image: none;
   min-height: 100dvh;
-  font-family: 'IBM Plex Sans', 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+  font-family: 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
 }
 
 [data-founder-os] *:focus-visible {
@@ -85,12 +81,9 @@
   aspect-ratio: 1;
   border-radius: 50%;
   margin-inline: auto;
-  background:
-    radial-gradient(circle at 35% 30%, rgba(34, 211, 238, 0.45), transparent 45%),
-    radial-gradient(circle at 65% 70%, rgba(167, 139, 250, 0.35), transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(11, 25, 43, 0.9), #050d18 70%);
+  background: #0b192b;
   border: 1px solid var(--fos-border);
-  box-shadow: 0 0 40px rgba(34, 211, 238, 0.15);
+  box-shadow: none;
   position: relative;
 }
 

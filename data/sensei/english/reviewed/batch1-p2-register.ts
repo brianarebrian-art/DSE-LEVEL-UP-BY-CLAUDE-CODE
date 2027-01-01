@@ -19,6 +19,9 @@ export const englishBatch1P2RegisterCards: KnowledgeCard[] = [
     "example": "同一件事寫給校長是 \"I would be grateful if you could consider\"，寫給同學則是 \"Do you think we could try\"。內容一樣，距離不同。",
     "examTechnique": "落筆前把題目中的收件人與身分圈出，並寫下一個形容詞（formal / semi-formal / informal），全篇按這個標準檢查。",
     "commonTrap": "全篇維持同一種語氣卻與收件人不符，例如寫給機構的投訴信用上 \"That's so annoying\"。錯不在英文本身，在對象判斷。",
+    "conceptEn": "Register is determined by three things: who the reader is, what the purpose of the writing is, and how close the relationship between writer and reader is. The question usually states these already; candidates simply skip over them.",
+    "exampleEn": "The same request addressed to the principal becomes \"I would be grateful if you could consider\", whereas addressed to a fellow student it becomes \"Do you think we could try\". The content is the same; the distance is different.",
+    "examTechniqueEn": "Before you start writing, circle the recipient and their identity in the question, and note down one adjective (formal / semi-formal / informal); check the whole piece against that standard.",
     "keywords": [
       "register",
       "tone",
@@ -69,6 +72,9 @@ export const englishBatch1P2RegisterCards: KnowledgeCard[] = [
     "example": "put off / postpone、find out / discover、look into / investigate、cut down on / reduce。左邊適合對話，右邊適合正式書信。",
     "examTechnique": "先按內容寫完初稿，再挑三至五個關鍵動詞按場合替換。全篇硬換反而生硬，關鍵位置換掉已足夠。",
     "commonTrap": "以為愈冷僻的字愈正式，於是把 \"ask\" 換成罕用同義詞。用錯搭配比用簡單字更影響表達。",
+    "conceptEn": "Phrasal verbs generally belong to spoken register, whereas formal writing usually uses single-word verbs instead. The two are similar in meaning; the difference lies in the occasion, not in which one is \"better\".",
+    "exampleEn": "Common pairs include put off / postpone, find out / discover, look into / investigate and cut down on / reduce. The forms on the left suit conversation, while those on the right suit formal letters.",
+    "examTechniqueEn": "First draft the piece for content, then replace three to five key verbs to suit the occasion. Forcing replacements throughout makes the writing stilted; changing the key positions is enough.",
     "keywords": [
       "phrasal verbs",
       "formal",
@@ -117,6 +123,9 @@ export const englishBatch1P2RegisterCards: KnowledgeCard[] = [
     "example": "不知道收件人姓名時用 Dear Sir/Madam；知道姓名則用 Dear Ms Wong，結尾相應改為 Yours sincerely。",
     "examTechnique": "寫完後先檢查這一組配對，只需數秒。它與內容互相獨立，即使內容出色，配錯仍然是明顯的失誤。",
     "commonTrap": "把電郵格式套用在書信上，或在正式書信中省略稱呼直接入正文。文體要求甚麼格式，題目通常已經指明。",
+    "conceptEn": "In a formal letter, the salutation and the sign-off must match: Dear Sir/Madam pairs with Yours faithfully, and Dear Mr Chan pairs with Yours sincerely. A mismatch is a matter of format, unrelated to content.",
+    "exampleEn": "Use Dear Sir/Madam when you do not know the recipient's name; when you do know the name, use Dear Ms Wong, and change the sign-off accordingly to Yours sincerely.",
+    "examTechniqueEn": "After writing, check this pairing first; it takes only a few seconds. It is independent of content, so even with excellent content, a mismatched pairing is still an obvious error.",
     "keywords": [
       "letter",
       "email",

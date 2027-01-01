@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round22-english-topicfixed-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:03:59.189Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "An editor is checking a sentence for a formal report. The checklist requires (1) correct agreement with a quantity phrase, (2) the base verb after “recommended that”, and (3) parallel grammatical forms after “both … and”. Which version meets all three requirements?",
+      "options": [
+        "The number of applications that the panel reviewed was lower than expected; after comparing the totals, the chair recommended that the report include both the rejection rate and the reasons for delay.",
+        "The number of applications that the panel reviewed were lower than expected; after comparing the totals, the chair recommended that the report includes both the rejection rate and explaining the reasons for delay.",
+        "A number of applications that the panel reviewed was lower than expected; after comparing the totals, the chair recommended that the report include both the rejection rate and to explain the reasons for delay.",
+        "The number of applications that the panel reviewed was lower than expected; having compared the totals, the recommendation was that the report includes both the rejection rate and the reasons for delay."
+      ],
+      "correctIndex": 0,
+      "explanation": "“The number” is singular, so it takes “was”; “recommended that” takes the base verb “include”; and “the rejection rate” parallels “the reasons.” The other versions each violate at least two checklist rules.",
+      "sourceId": "en_gr_3",
+      "modelScore": 96,
+      "modelEvidence": [
+        "The checklist explicitly requires agreement, the base verb after “recommended that”, and parallel forms.",
+        "Option 0 uses singular “was”, base-form “include”, and parallel noun phrases.",
+        "Each distractor contains at least two violations of the stated checklist.",
+        "All four choices are complete sentences in a neutral report-writing context."
+      ]
+    }
+  ],
+  "rejected": []
+}

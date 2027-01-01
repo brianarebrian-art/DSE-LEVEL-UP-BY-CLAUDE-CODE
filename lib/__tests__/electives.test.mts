@@ -12,10 +12,22 @@ const fmt: any = await import('../../data/dse-paper-formats.ts')
 const { PAPER_STRUCTURE } = fmt.default?.PAPER_STRUCTURE ? fmt.default : fmt
 const sum: any = await import('../../data/questions/summary.generated.ts')
 const { SUBJECT_TOPICS } = sum.default?.SUBJECT_TOPICS ? sum.default : sum
+const cat: any = await import('../../app/subjects/topicCatalog.ts')
+const { TOPIC_LABELS } = cat.default?.TOPIC_LABELS ? cat.default : cat
 
 test('every mapped topic exists, and maps to a real strand or unit', () => {
   for (const [subject, topics] of Object.entries<Record<string, { strand?: string; unit?: string }>>(E.TOPIC_SCOPE)) {
-    const registered = new Set(SUBJECT_TOPICS[subject].map((t: { id: string }) => t.id))
+    // 課題 id 有兩個註冊來源，兩個都係真題 topic：
+    // summary.generated 係本地題庫課題（buddhism、nutrition…）；
+    // topicCatalog 對齊 Supabase DB distinct topic（buddhism_doctrine、
+    // nutrition_diet_and_health…，見 topicCatalog 檔頭）。
+    // PracticeGate 用 DB 題目嘅 q.topic 篩選修，所以 TOPIC_SCOPE 要同時
+    // 覆蓋兩套 id；只認 summary 會誤報 DB 課題「未註冊」，
+    // 刪走佢哋反而令選修過濾漏篩 DB 題目。
+    const registered = new Set([
+      ...SUBJECT_TOPICS[subject].map((t: { id: string }) => t.id),
+      ...(TOPIC_LABELS[subject] ?? []).map((t: { id: string }) => t.id),
+    ])
     const rules = PAPER_STRUCTURE[subject].electives ?? []
     const strands = new Set(rules.filter((r: any) => r.kind === 'strand').flatMap((r: any) => r.units.map((u: any) => u.id)))
     const units = new Set(rules.filter((r: any) => r.kind === 'units').flatMap((r: any) => r.units.map((u: any) => u.id)))
@@ -48,6 +60,11 @@ test('a selection is complete only when it satisfies the rule', () => {
 test('practice scope follows the choice, and leaves unmapped topics alone', () => {
   const ers = { units: ['christianity'] }
   assert.equal(E.isTopicInScope('ethics-religious', 'buddhism', ers), false)
+  // DB 細分課題同樣要篩走，唔可以只篩本地題庫嘅 buddhism。
+  for (const t of ['buddhism_doctrine', 'buddhism_history', 'buddhism_practice']) {
+    assert.equal(E.isTopicInScope('ethics-religious', t, ers), false, `${t} 應跟佛教選修篩走`)
+  }
+  assert.equal(E.isTopicInScope('ethics-religious', 'christianity_doctrine', ers), true)
   assert.equal(E.isTopicInScope('ethics-religious', 'christianity', ers), true)
   assert.equal(E.isTopicInScope('ethics-religious', 'ethical_theories', ers), true, 'compulsory topic stays')
 

@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T03:51:08.930Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-input-2026-12-09.json",
+  "count": 20,
+  "eligibleCount": 18,
+  "rejectedCount": 0,
+  "errorCount": 2,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "math",
+          "topic": "quadratic_equations",
+          "difficulty": "medium",
+          "question": "某數的平方比該數的三倍多 10。設該數為 t，求 t 的所有可能值。",
+          "options": [
+            "t = −5 或 t = 2",
+            "t = −2 或 t = 5",
+            "t = 2 或 t = 5",
+            "t = −2 或 t = −5"
+          ],
+          "correctIndex": 1,
+          "explanation": "設數為 t，則 t²=3t+10，即 (t−5)(t+2)=0，所以 t=5 或 −2。",
+          "difficultyDelta": "比原題多一步把文字關係列成方程，再整理並因式分解；增量是建模推理，根仍可用常見整數因數求出。",
+          "originalityNote": "採用全新的文字情境、數值與選項；只保留二次方程求根概念。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "代入文字關係得 t²=3t+10，因式分解後根為 5、−2。",
+          "四個選項互不相同，只有一項包含兩個正確根。",
+          "新題改用文字建模及不同數值，未明顯複製輸入措辭。",
+          "題目不涉及敏感資料、危險指示或羞辱內容。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1548,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1110,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1038
+        },
+        "total_tokens": 2589,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m1",
+          "topic": "permutation_combination",
+          "difficulty": "medium",
+          "question": "某校有7名學生可參選代表，當中甲和乙不能同時入選。選出3名代表，共有多少種不同選法？",
+          "options": [
+            "30 種",
+            "25 種",
+            "35 種",
+            "20 種"
+          ],
+          "correctIndex": 0,
+          "explanation": "先計所有選法：C(7,3)=35。甲乙同時入選時，第三人有5種選擇，故合規選法為35−5=30種。",
+          "difficultyDelta": "比直接計算組合多一步：先計全部選法，再扣除違反條件的選法，約提升一成難度。",
+          "originalityNote": "改用學生代表選拔及互斥條件，沒有明顯複製輸入措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目明確指定7名學生中選3名，並列明甲、乙不可同時入選。",
+          "違規情況須同時選甲乙，第三人可從其餘5人中選，故合規數為35−5=30。",
+          "四個選項互異，且只有一項等於計算結果。",
+          "題目涉及組合計數及條件排除，未引入題面以外的概念。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1093,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 659,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 938,
+        "prompt_tokens_details": {},
+        "total_tokens": 2031,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "M2",
+          "topic": "微分法",
+          "difficulty": "medium",
+          "question": "設 g(t)=3t⁴−2t²+5。曲線 y=g(t) 在 t=−1 處的切線斜率是多少？",
+          "options": [
+            "8",
+            "−8",
+            "−16",
+            "16"
+          ],
+          "correctIndex": 1,
+          "explanation": "g′(t)=12t³−4t；代入 t=−1，得 −12+4=−8。",
+          "difficultyDelta": "相比直接求單項導數，需先對多項式逐項求導，再代入負值並處理符號；增加一個推理步驟，屬約10%的小幅提升。",
+          "originalityNote": "改用全新多項式及切線斜率情境，並以負數代入作答；沒有明顯沿用輸入題目措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "按冪法則逐項求導，得 g′(t)=12t³−4t。",
+          "代入 t=−1 得唯一數值 −8，且只出現一次於選項中。",
+          "四個選項互異且簡短，題目要求明確。",
+          "新題改用多項式和切線斜率情境，未見明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1125,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 693,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 952,
+        "prompt_tokens_details": {},
+        "total_tokens": 2077,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 3,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "physics",
+          "topic": "力學：牛頓第二定律與合力",
+          "difficulty": "medium",
+          "question": "一輛質量為 $4\\,\\text{kg}$ 的小車在光滑水平軌道上向東加速，水平作用力只有一個大小為 $18\\,\\text{N}$ 的向東拉力和一個未知的向西作用力。若小車的加速度為 $2\\,\\text{m/s}^2$ 向東，未知作用力的大小是多少？",
+          "options": [
+            "$10\\,\\text{N}$",
+            "$8\\,\\text{N}$",
+            "$18\\,\\text{N}$",
+            "$26\\,\\text{N}$"
+          ],
+          "correctIndex": 0,
+          "explanation": "合力為 $ma=4\\times2=8\\,\\text{N}$ 向東，因此 $18-F=8$，得 $F=10\\,\\text{N}$。",
+          "difficultyDelta": "在運用 $F=ma$ 求出合力後，還須比較相反方向的作用力並解出未知力；原題只需一次乘法。",
+          "originalityNote": "改用小車及相反方向的力，並以未知力作答；未沿用原題措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入原題考查以質量和加速度求合力。",
+          "新題列明水平作用力及方向，合力可由 $ma$ 計算。",
+          "由 $18-F=4\\times2$ 可唯一求得 $F=10\\,\\text{N}$。",
+          "新題措辭與情境不同；版權 gate 僅判斷是否明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1152,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 623,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 967,
+        "prompt_tokens_details": {},
+        "total_tokens": 2119,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 4,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "化學",
+          "topic": "摩爾概念",
+          "difficulty": "easy",
+          "question": "兩個樣本分別含有 17 g 的 NH₃（摩爾質量 17 g/mol）和 22 g 的 CO₂（摩爾質量 44 g/mol）。哪個樣本的物質的量較大？它比另一個樣本多多少？",
+          "options": [
+            "NH₃ 樣本多 0.50 mol",
+            "CO₂ 樣本多 0.50 mol",
+            "NH₃ 樣本多 1.50 mol",
+            "CO₂ 樣本多 1.50 mol"
+          ],
+          "correctIndex": 0,
+          "explanation": "NH₃：17÷17=1 mol；CO₂：22÷44=0.5 mol。因此 NH₃ 樣本多 0.5 mol。",
+          "difficultyDelta": "比原題多一步：先分別用質量除以摩爾質量求出兩個樣本的物質的量，再比較差值。",
+          "originalityNote": "改用兩種氣體樣本及全新數值，並要求比較；未照搬輸入題目的措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入題目考查由質量及摩爾質量求物質的量。",
+          "新題提供兩種物質各自的質量與摩爾質量，兩個計算結果為 1 mol 和 0.5 mol。",
+          "兩者相差 0.5 mol，符合唯一選項。",
+          "題目及選項未見敏感、危險或私人資料。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1006,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 516,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 975,
+        "prompt_tokens_details": {},
+        "total_tokens": 1981,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 5,
+      "sourceId": "bio_cells_1",
+      "subject": "biology",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "biology",
+          "topic": "細胞",
+          "difficulty": "medium",
+          "question": "把兩種不同的可溶性標記物加入細胞培養液。檢查細胞後，發現甲可在細胞內找到，乙則只在細胞外。根據結果，最合理的推論是？",
+          "options": [
+            "細胞膜對不同物質的通過具有選擇性",
+            "細胞膜只容許水分子進出細胞",
+            "細胞膜會把所有進入物質改造成小分子",
+            "細胞膜負責製造細胞所需的各種物質"
+          ],
+          "correctIndex": 0,
+          "explanation": "兩種物質的進入結果不同，支持細胞膜對物質通過具有選擇性。",
+          "difficultyDelta": "由直接辨認細胞膜功能，提升至比較兩種標記物的進入結果，再推論其共同特性。",
+          "originalityNote": "採用全新的培養觀察情境及推論式問法，沒有明顯複製輸入措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目只要求由標記物進入結果推論細胞膜的選擇性。",
+          "甲、乙結果不同，與選項A所述性質相符。",
+          "其餘選項加入水分子限制、物質改造或製造功能，均不由觀察支持。",
+          "題目及選項使用新情境，未見明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1469,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 999,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 906,
+        "prompt_tokens_details": {},
+        "total_tokens": 2375,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 6,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 953,
+        "prompt_tokens_details": {},
+        "total_tokens": 3153,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 7,
+      "sourceId": "zh_fc_1",
+      "subject": "chinese",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "中文",
+          "topic": "指定範文・內容（《論仁、論孝、論君子》）",
+          "difficulty": "medium",
+          "question": "一次小組討論中，某同學忍住打斷別人的衝動，待對方說完後，才用合宜的方式提出不同看法。以下哪項最能以《論仁、論孝、論君子》的相關思想理解他的做法？",
+          "options": [
+            "先調整自己的衝動，再以合宜方式表達意見",
+            "先收起自己的看法，再完全跟從多數人的決定",
+            "先宣洩自己的不滿，再要求別人接受其立場",
+            "先維持表面禮貌，再避免處理實際的分歧"
+          ],
+          "correctIndex": 0,
+          "explanation": "他先克制衝動，再以合宜方式待人；重點不是盲從、宣洩，或只重表面禮節。",
+          "difficultyDelta": "比原題多一步情境應用，並須分辨自我調節與盲從、宣洩或表面守禮。",
+          "originalityNote": "改用小組討論情境考查概念應用，未沿用輸入題目的措辭或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目考查所給範文中自我約束及合宜行事的思想。",
+          "情境提供先克制衝動、後合宜表達的明確線索。",
+          "四個選項互異，只有第一項同時符合情境與所考概念。",
+          "新題未明顯複製輸入題目的措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1295,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 787,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 1016,
+        "prompt_tokens_details": {},
+        "total_tokens": 2311,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 8,
+      "sourceId": "bafs_env_1",
+      "subject": "bafs",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "BAFS",
+          "topic": "business_env",
+          "difficulty": "easy",
+          "question": "阿朗以獨資方式經營單車維修店；阿晴則成立有限公司經營同類店舖。公司股份已全數繳付，兩人均沒有為業務借款作個人擔保。若兩店都無力償還供應商欠款，哪項說法最恰當？",
+          "options": [
+            "阿朗須以個人資產清還欠款；阿晴一般毋須再以個人資產清還公司欠款。",
+            "阿朗只須以店舖資產清還欠款；阿晴須以個人資產清還公司欠款。",
+            "兩人均須以個人資產清還欠款，因為欠款都是由各自的業務引起。",
+            "兩人均只須以店舖資產清還欠款，因為欠款都是由各自的業務引起。"
+          ],
+          "correctIndex": 0,
+          "explanation": "獨資經營者須對業務債務承擔個人責任。股份已全數繳付且沒有個人擔保時，股東一般毋須再以個人資產清還公司債務。",
+          "difficultyDelta": "比直接辨認責任特點多一步情境應用：須比較兩種業務形式，並留意股份已繳足及沒有個人擔保的條件。",
+          "originalityNote": "採用全新店舖情境和欠款比較，沒有照搬輸入題目的問法或選項措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入題目考查有限公司與獨資經營的責任差異。",
+          "新題補入股份已全數繳付及沒有個人擔保的條件。",
+          "四個選項互異，正解依題幹條件可推得。",
+          "新題未見明顯複製輸入題目的措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1423,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 839,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 951,
+        "prompt_tokens_details": {},
+        "total_tokens": 2374,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 9,
+      "sourceId": "econ_oc_1",
+      "subject": "economics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "economics",
+          "topic": "basic_concepts",
+          "difficulty": "medium",
+          "question": "阿朗星期日上午有一段四小時空檔，只能選一項活動；每項活動均佔用這段時間。他可免費參觀展覽、到花店協助（收入 HK$250，交通費 HK$40），或替鄰居照顧植物（收入 HK$220，交通費 HK$30）。若他選擇參觀展覽，並以另兩項活動可帶來的淨收入衡量機會成本，是多少？",
+          "options": [
+            "HK$210",
+            "HK$190",
+            "HK$40",
+            "HK$470"
+          ],
+          "correctIndex": 0,
+          "explanation": "花店活動的淨收入為 HK$250 − HK$40 = HK$210；照顧植物的淨收入為 HK$220 − HK$30 = HK$190。放棄的選項中，較高的淨收入是 HK$210。",
+          "difficultyDelta": "較原題約高一成：須先扣除兩項替代活動的交通費，再比較淨收入以找出較佳替代選項。",
+          "originalityNote": "採用全新人物、活動、金額及題目結構；只保留機會成本的課程概念。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "輸入題目考查機會成本，即放棄的替代選項中價值最高者。",
+          "新題明列兩項替代活動的收入及交通費，淨收入分別為 HK$210 和 HK$190。",
+          "四個選項互異，且 HK$210 是較高的替代活動淨收入。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1731,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1231,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 1026,
+        "prompt_tokens_details": {},
+        "total_tokens": 2757,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 10,
+      "sourceId": "geo_hz_1",
+      "subject": "geography",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "地理",
+          "topic": "板塊與自然災害",
+          "difficulty": "medium",
+          "question": "某沿海地區的 GPS 測量顯示，斷層兩側的地塊持續移動，但斷層段本身幾乎沒有滑動。附近其後發生強烈地震，哪項解釋最合理？",
+          "options": [
+            "斷層受鎖定時岩石逐漸變形，破裂時釋放累積的應力",
+            "地塊移動令地殼逐漸增厚，增厚部分下沉造成震動",
+            "降雨增加令地下岩層重量改變，直接形成強烈震動",
+            "沿海人口增加令建築物振動傳入地下，引發地震"
+          ],
+          "correctIndex": 0,
+          "explanation": "斷層未滑動但兩側地塊持續移動，表示岩石可能逐漸變形並累積應力；斷層破裂時應力釋放，造成地震。",
+          "difficultyDelta": "比原題多一步推理：需結合地塊持續移動與斷層幾乎不滑動，推斷應力累積後釋放。",
+          "originalityNote": "改用 GPS 觀測斷層的情境及因果推理，沒有沿用原題的提問結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目提供地塊持續移動及斷層幾乎不滑動兩項觀測。",
+          "正解由斷層鎖定、應力累積及破裂釋放的因果關係推出。",
+          "四個選項互異，只有一項符合題幹所述的地震成因。",
+          "新題沒有明顯複製輸入題目的完整措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1593,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 937,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 961,
+        "prompt_tokens_details": {},
+        "total_tokens": 2554,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 11,
+      "sourceId": "hist_w1_1",
+      "subject": "history",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "history",
+          "topic": "第一次世界大戰",
+          "difficulty": "medium",
+          "question": "一位歷史科學生整理了 1914 年的事件，並要分辨「引發七月危機的最初事件」與其後的升級行動。以下哪項應列作最初事件？",
+          "options": [
+            "斐迪南大公在塞拉耶佛遭刺殺（1914年6月）",
+            "奧匈帝國向塞爾維亞發出最後通牒（1914年7月）",
+            "奧匈帝國正式向塞爾維亞宣戰（1914年7月）",
+            "德軍進入比利時，西線戰事擴大（1914年8月）"
+          ],
+          "correctIndex": 0,
+          "explanation": "刺殺事件引發七月危機；最後通牒、宣戰及德軍進入比利時均屬其後的升級行動。",
+          "difficultyDelta": "比原題多一步判斷：要從一連串事件中分辨危機的起點與其後的升級行動。",
+          "originalityNote": "以事件分類及時間線作全新題型，沒有沿用原題問句或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "原題涉及第一次世界大戰的導火線概念。",
+          "新題要求區分最初事件與其後的升級行動。",
+          "四個選項分別呈現刺殺、最後通牒、宣戰及戰事擴大。",
+          "正解可由題內事件先後及其所問的危機起點判定。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1448,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 953,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 943,
+        "prompt_tokens_details": {},
+        "total_tokens": 2391,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 12,
+      "sourceId": "chist_pq_1",
+      "subject": "chinese-history",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "chinese-history",
+          "topic": "preqin_polity",
+          "difficulty": "medium",
+          "question": "周王平定東方後，把王族分派到新控制的要地；受封者可世襲其地，並須定期朝見、奉命出兵。這些安排最能說明周王希望達到甚麼效果？",
+          "options": [
+            "借地方宗族代理王室管治，鞏固新納入地區的控制",
+            "取消地方領主權力，改由中央官員直接任免",
+            "以考試選拔官員，取代世襲政治秩序",
+            "讓各地領主取得獨立外交權，減少對王室義務"
+          ],
+          "correctIndex": 0,
+          "explanation": "王族受封並世襲管治，且須朝見和出兵，顯示周王以地方領主協助管理及防衛新控制地區，維繫王室統治。",
+          "difficultyDelta": "比直接辨認制度目的多一步：須結合受封地點、世襲安排和朝見出兵義務推斷政治作用。",
+          "originalityNote": "採用新設情境及不同選項結構，考查相同課程概念，沒有明顯複製輸入措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題幹提供受封地點、世襲及朝見出兵等條件。",
+          "選項各有不同政治安排，只有第一項符合題幹所述地方管治方式。",
+          "四個選項互異，且長度和語氣相近。",
+          "新題沒有明顯沿用輸入題目的措辭或選項結構。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1358,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 743,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 1008,
+        "prompt_tokens_details": {},
+        "total_tokens": 2366,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 13,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "ICT",
+          "topic": "資料表示與處理",
+          "difficulty": "easy",
+          "question": "某計數器以 8 位無符號二進位記錄次數。讀數由 00010110₂ 變成 00100001₂，計數增加了多少？",
+          "options": [
+            "9 次",
+            "11 次",
+            "13 次",
+            "15 次"
+          ],
+          "correctIndex": 1,
+          "explanation": "00010110₂ = 22，00100001₂ = 33；增加了 33 − 22 = 11 次。",
+          "difficultyDelta": "由單次二進位轉換提升至兩次轉換後比較並相減，多一步運算推理。",
+          "originalityNote": "改用計數器情境，並要求比較兩個讀數；沒有沿用原題的直接轉換問法。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "兩個二進位讀數分別等於十進位 22 和 33。",
+          "兩讀數之差為 11，且只有一個選項符合。",
+          "四個選項互異，均以次數呈現。",
+          "新題改問讀數變化，未明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1080,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 690,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 922,
+        "prompt_tokens_details": {},
+        "total_tokens": 2002,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 14,
+      "sourceId": "ths_in_1",
+      "subject": "ths",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "ths",
+          "topic": "intro",
+          "difficulty": "easy",
+          "question": "某海島旅遊協會按服務功能整理旅客可使用的服務。以下哪項最能代表旅遊業中的「景點與活動」？",
+          "options": [
+            "A. 渡船公司接載旅客往返島嶼",
+            "B. 民宿提供房間供旅客過夜",
+            "C. 導賞員帶領旅客遊覽歷史街區",
+            "D. 旅行社代訂船票及住宿"
+          ],
+          "correctIndex": 2,
+          "explanation": "導賞歷史街區提供遊覽體驗，屬景點與活動；其他選項分別屬交通、住宿及旅行中介。",
+          "difficultyDelta": "比直接辨認不屬旅遊業的行業多一步：要按服務功能分類，再配對旅遊業組成部分。",
+          "originalityNote": "改用海島旅遊服務分類情境及功能型選項，未明顯複製原題措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 95
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "原題列明交通、住宿、餐飲、景點及旅行社／中介等旅遊業組成。",
+          "新題選項分別描述交通、住宿、導賞體驗及旅行中介服務。",
+          "導賞歷史街區提供遊覽體驗，與其餘三項功能有清楚區別。",
+          "未見敏感內容或私人資料；新題措辭未明顯複製原題句式。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1851,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1383,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 929,
+        "prompt_tokens_details": {},
+        "total_tokens": 2780,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 15,
+      "sourceId": "csd_oc_1",
+      "subject": "csd",
+      "error": "Unexpected end of JSON input",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 16,
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "倫理與宗教",
+          "topic": "規範倫理學／效益主義",
+          "difficulty": "medium",
+          "question": "某校比較四個活動方案。題目假設每名受影響學生的效益分數可直接相加，正分代表受益、負分代表受損；各方案的受益與受損學生互不重疊，其他學生不受影響。按效益主義，應選哪個方案？",
+          "options": [
+            "方案甲：4人各得5分，2人各失2分",
+            "方案乙：6人各得3分，1人失1分",
+            "方案丙：3人各得6分，2人各失2分",
+            "方案丁：5人各得4分，1人失2分"
+          ],
+          "correctIndex": 3,
+          "explanation": "相加各方案的效益分數：甲16、乙17、丙14、丁18。丁的總效益最高，因此按題設的效益主義標準應選方案丁。",
+          "difficultyDelta": "比原題多一步應用與計算：分別合計各方案的受益及受損分數，再比較總效益。",
+          "originalityNote": "改用校園方案比較及全新數字，考查同一規範倫理概念，未沿用原題句式或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "原題考查效益主義以整體後果及最大幸福作判準。",
+          "新題明確規定效益分數可相加，並說明未受影響者計為零。",
+          "按題中數字計算，四方案總分依次為16、17、14、18。",
+          "新題以不同情境、數字及作答結構呈現概念。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1621,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1088,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 987,
+        "prompt_tokens_details": {},
+        "total_tokens": 2608,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 17,
+      "sourceId": "tl_nu_1",
+      "subject": "technology-living",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "technology-living",
+          "topic": "膳食營養素",
+          "difficulty": "medium",
+          "question": "營養標籤工作坊列出三種營養素的主要作用：甲—供應身體活動所需能量；乙—提供合成酵素及更新受損組織所需的原料；丙—協助吸收維生素A。乙最可能是哪種營養素？",
+          "options": [
+            "蛋白質",
+            "碳水化合物",
+            "脂質",
+            "維生素"
+          ],
+          "correctIndex": 0,
+          "explanation": "乙的兩項線索是合成酵素和更新組織，均需要蛋白質提供原料；供能和協助吸收脂溶性維生素是其他營養素的主要作用。",
+          "difficultyDelta": "由回憶一項功能，提升至比較不同營養素的作用，並結合酵素合成和組織更新兩項線索。",
+          "originalityNote": "改用營養標籤分類情境及不同選項；未明顯複製來源題目措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 95
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "來源題目測試蛋白質的主要功能。",
+          "新題以酵素合成及組織更新作為兩項辨識線索。",
+          "四個選項互異，並各對應不同營養素類別。",
+          "乙的兩項描述均指向蛋白質的功能。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1725,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1269,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 986,
+        "prompt_tokens_details": {},
+        "total_tokens": 2711,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 18,
+      "sourceId": "dt_dp_1",
+      "subject": "design-tech",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "design-tech",
+          "topic": "design_process",
+          "difficulty": "medium",
+          "question": "某閱讀活動需要一個收集還書的容器。設計簡介指出：不同年齡的訪客都應容易使用；容器須至少盛載24本書，並能通過闊55厘米的門。以下哪項最恰當地把簡介轉化為設計準則？",
+          "options": [
+            "把方便不同年齡訪客使用列作目標，並以容量不少於24本、闊度不逾55厘米作準則；暫不指定外形。",
+            "把容器定為有輪子的木箱，並以是否易推動作唯一準則；容量和闊度留待製作後處理。",
+            "把容器定為正好盛載24本書，並要求闊度至少55厘米；按這兩項要求選擇材料。",
+            "把活動宣傳和入場安排列作主要目標，再決定容器是否需要方便不同年齡的人使用。"
+          ],
+          "correctIndex": 0,
+          "explanation": "設計簡介提供使用目標及容量、尺寸限制；準則應保留其方向和數值，並避免過早限定方案。",
+          "difficultyDelta": "比直接辨認設計簡介的作用多一步：從情境抽取目標與兩項限制，並辨別限制方向及避免過早定案。",
+          "originalityNote": "採用全新閱讀活動情境及數值；未見明顯複製輸入措辭，此判斷不構成法律意見。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 95
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題幹明確給出使用目標、最低容量及門闊限制。",
+          "正確選項保留「不少於」及「不逾」的限制方向，且不預設產品形式。",
+          "其餘選項分別過早指定方案、顛倒限制或偏離設計目標。",
+          "四個選項互異，並未見明顯沿用輸入題目措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1478,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 889,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 937,
+        "prompt_tokens_details": {},
+        "total_tokens": 2415,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 19,
+      "sourceId": "hm_hc_2",
+      "subject": "health-management",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "health-management",
+          "topic": "health_concept",
+          "difficulty": "medium",
+          "question": "阿朗最近睡眠不足，變得較難集中精神，也少了和朋友參加活動。按多方面理解健康的觀點，以下哪項最恰當？",
+          "options": [
+            "只要沒有身體疾病，其他變化便不屬健康範圍",
+            "睡眠、集中力和社交參與可能互相影響，宜一併理解",
+            "集中力只與個人心智能力有關，通常不受睡眠影響",
+            "社交活動減少只反映個人選擇，與健康無關"
+          ],
+          "correctIndex": 1,
+          "explanation": "睡眠、心智表現和社交參與都與健康相關，亦可能彼此影響，因此不應只看單一方面。",
+          "difficultyDelta": "由辨認健康包含多個維度，提升至須從情境辨認不同維度及其可能的相互影響，多一步推理。",
+          "originalityNote": "改用睡眠與日常參與的全新情境，並以應用推理取代原題的直接列舉形式。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "原題明示健康概念涉及多個維度及其相互影響。",
+          "新題提供睡眠、集中力與社交參與的情境供作答者推理。",
+          "四個選項互異，只有第二項符合多方面及互相影響的觀點。",
+          "題目未要求診斷或提供敏感個人資料。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1130,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 653,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 940,
+        "prompt_tokens_details": {},
+        "total_tokens": 2070,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

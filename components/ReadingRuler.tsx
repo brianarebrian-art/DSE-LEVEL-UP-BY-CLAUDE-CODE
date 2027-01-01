@@ -73,7 +73,7 @@ export default function ReadingRuler() {
   return (
     <>
       {on && (
-        <div className="fixed inset-0 z-40 pointer-events-none" aria-hidden>
+        <div className="no-print fixed inset-0 z-40 pointer-events-none" aria-hidden>
           {/* 帶外上下輕微調暗，中間清晰帶以幼邊框標示 */}
           <div className="absolute left-0 right-0 top-0 bg-slate-950/35" style={{ height: top }} />
           <div
