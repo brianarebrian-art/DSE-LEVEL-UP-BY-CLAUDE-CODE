@@ -66,7 +66,7 @@ function Builder({ surveyId }: { surveyId: string }) {
       return
     }
     setNameError('')
-    save(() => ({ ...survey!, status }))
+    save((current) => ({ ...current, status }))
   }
 
   const path = `/research/s/${survey.id}${survey.status === 'published' ? '' : '?preview=1'}`
@@ -101,25 +101,25 @@ function Builder({ surveyId }: { surveyId: string }) {
         <div className="grid gap-3">
           <div>
             <FieldLabel htmlFor="survey-name">名稱</FieldLabel>
-            <TextInput id="survey-name" value={survey.name} autoComplete="off" aria-invalid={nameError ? true : undefined} aria-describedby={nameError ? 'survey-name-error' : undefined} onChange={(event) => { setNameError(''); save(() => ({ ...survey, name: event.target.value })) }} />
+            <TextInput id="survey-name" value={survey.name} autoComplete="off" aria-invalid={nameError ? true : undefined} aria-describedby={nameError ? 'survey-name-error' : undefined} onChange={(event) => { setNameError(''); save((current) => ({ ...current, name: event.target.value })) }} />
             {nameError ? <p id="survey-name-error" className="mt-1 text-sm font-medium text-error">{nameError}</p> : null}
           </div>
           <div>
             <FieldLabel htmlFor="survey-description">說明</FieldLabel>
-            <TextArea id="survey-description" value={survey.description} onChange={(event) => save(() => ({ ...survey, description: event.target.value }))} />
+            <TextArea id="survey-description" value={survey.description} onChange={(event) => save((current) => ({ ...current, description: event.target.value }))} />
           </div>
           <div>
             <FieldLabel htmlFor="survey-purpose">測試目的</FieldLabel>
-            <TextArea id="survey-purpose" value={survey.purpose} onChange={(event) => save(() => ({ ...survey, purpose: event.target.value }))} />
+            <TextArea id="survey-purpose" value={survey.purpose} onChange={(event) => save((current) => ({ ...current, purpose: event.target.value }))} />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <FieldLabel htmlFor="survey-start">開始日期</FieldLabel>
-              <TextInput id="survey-start" type="date" value={survey.startsOn} onChange={(event) => save(() => ({ ...survey, startsOn: event.target.value }))} />
+              <TextInput id="survey-start" type="date" value={survey.startsOn} onChange={(event) => save((current) => ({ ...current, startsOn: event.target.value }))} />
             </div>
             <div>
               <FieldLabel htmlFor="survey-end">結束日期</FieldLabel>
-              <TextInput id="survey-end" type="date" value={survey.endsOn} onChange={(event) => save(() => ({ ...survey, endsOn: event.target.value }))} />
+              <TextInput id="survey-end" type="date" value={survey.endsOn} onChange={(event) => save((current) => ({ ...current, endsOn: event.target.value }))} />
             </div>
           </div>
           <p className="text-sm text-ink-muted">日期欄跟瀏覽器本身嘅日期格式。</p>

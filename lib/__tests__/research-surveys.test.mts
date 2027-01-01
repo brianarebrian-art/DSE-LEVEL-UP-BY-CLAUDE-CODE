@@ -5,10 +5,11 @@ import { join } from 'node:path'
 
 const { isResearchRouteHidden } = await import('../research/availability.ts')
 const { seedStore } = await import('../research/seed.ts')
-const { parseStore } = await import('../research/storage.ts')
+const { applyBrowserStoreUpdate, parseStore, STORE_KEY } = await import('../research/storage.ts')
 const { susScore } = await import('../research/sus.ts')
 const {
   aggregate,
+  compatibleDraftAnswers,
   filterResponses,
   npsIndex,
   prioritySuggestions,
@@ -119,4 +120,64 @@ test('研究導覽每一項都有頁面', () => {
   for (const item of RESEARCH_NAV) {
     assert.equal(existsSync(join('app', item.href.replace(/^\//, ''), 'page.tsx')), true, item.href)
   }
+})
+
+test('草稿答案題型對唔上時會丟棄，輸入欄仍然跟住而家嘅題型顯示', () => {
+  const store = seedStore()
+  const survey = store.surveys[0]
+  const question = survey.questions[0]
+  assert.ok(question)
+  const staleText = compatibleDraftAnswers(survey.questions, { [question.id]: { type: 'text', text: '舊草稿' } })
+  const staleSingle = compatibleDraftAnswers(survey.questions, { [question.id]: { type: 'single', optionId: 'x' } })
+  if (question.type === 'text') {
+    assert.equal(staleText[question.id]?.type, 'text')
+    assert.equal(staleSingle[question.id], undefined)
+  } else if (question.type === 'single') {
+    assert.equal(staleText[question.id], undefined)
+    assert.equal(staleSingle[question.id]?.type, 'single')
+  } else {
+    assert.equal(staleText[question.id], undefined)
+    assert.equal(staleSingle[question.id], undefined)
+  }
+  const field = readFileSync('components/research/QuestionField.tsx', 'utf8')
+  assert.doesNotMatch(field, /value == null \|\| value\.type ===/)
+  assert.match(readFileSync('components/research/RespondentForm.tsx', 'utf8'), /compatibleDraftAnswers/)
+})
+
+function withStorage(init: Record<string, string>, fn: () => void) {
+  const map = new Map(Object.entries(init))
+  const prev = (globalThis as { localStorage?: unknown }).localStorage
+  ;(globalThis as { localStorage?: unknown }).localStorage = {
+    getItem: (key: string) => (map.has(key) ? map.get(key)! : null),
+    setItem: (key: string, value: string) => { map.set(key, String(value)) },
+    removeItem: (key: string) => { map.delete(key) },
+  }
+  try { fn() } finally { (globalThis as { localStorage?: unknown }).localStorage = prev }
+}
+
+test('寫入研究資料會先讀最新 localStorage，唔好用舊快照蓋過另一分頁', () => {
+  const store = seedStore()
+  const extra = {
+    ...store.responses[0],
+    id: 'rp-from-other-tab',
+    respondentCode: 'R-9999' as const,
+  }
+  withStorage({ [STORE_KEY]: JSON.stringify(store) }, () => {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      ...store,
+      responses: [extra, ...store.responses],
+    }))
+    const result = applyBrowserStoreUpdate((current) => ({
+      ...current,
+      settings: { ...current.settings, density: 'compact' },
+    }))
+    assert.equal(result.ok, true)
+    if (!result.ok) return
+    assert.equal(result.store.responses[0]?.id, 'rp-from-other-tab')
+    assert.equal(result.store.settings.density, 'compact')
+    assert.equal(result.store.responses.length, store.responses.length + 1)
+  })
+  const provider = readFileSync('components/research/ResearchProvider.tsx', 'utf8')
+  assert.match(provider, /applyBrowserStoreUpdate/)
+  assert.match(provider, /addEventListener\('storage'/)
 })

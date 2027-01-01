@@ -102,6 +102,20 @@ export function writeBrowserStore(store: ResearchStore): void {
   localStorage.setItem(STORE_KEY, JSON.stringify(store))
 }
 
+export function applyBrowserStoreUpdate(
+  recipe: (store: ResearchStore) => ResearchStore,
+): { ok: true; store: ResearchStore } | { ok: false } {
+  try {
+    const result = loadBrowserStore()
+    if (!result.ok) return { ok: false }
+    const next = recipe(result.store)
+    writeBrowserStore(next)
+    return { ok: true, store: next }
+  } catch {
+    return { ok: false }
+  }
+}
+
 export function readDraft(surveyId: string): AnswerDraft | null {
   const raw = localStorage.getItem(`${DRAFT_PREFIX}${surveyId}`)
   if (!raw) return null

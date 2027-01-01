@@ -20,6 +20,25 @@ export function answerFor<T extends AnswerValue['type']>(
   return value as Extract<AnswerValue, { type: T }>
 }
 
+export function compatibleAnswer(
+  question: Question,
+  answer: AnswerValue | undefined,
+): AnswerValue | undefined {
+  return answer && answer.type === question.type ? answer : undefined
+}
+
+export function compatibleDraftAnswers(
+  questions: Question[],
+  answers: Record<string, AnswerValue>,
+): Record<string, AnswerValue> {
+  const next: Record<string, AnswerValue> = {}
+  for (const question of questions) {
+    const answer = compatibleAnswer(question, answers[question.id])
+    if (answer) next[question.id] = answer
+  }
+  return next
+}
+
 export function isAnswered(question: Question, answer: AnswerValue | undefined): boolean {
   if (!answer || answer.type !== question.type) return false
   switch (answer.type) {

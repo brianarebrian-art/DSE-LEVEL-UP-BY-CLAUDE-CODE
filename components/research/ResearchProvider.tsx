@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { seedStore } from '@/lib/research/seed'
-import { clearDrafts, loadBrowserStore, writeBrowserStore } from '@/lib/research/storage'
+import { applyBrowserStoreUpdate, clearDrafts, loadBrowserStore, STORE_KEY, writeBrowserStore } from '@/lib/research/storage'
 import type { PreviewMode, ResearchStore } from '@/lib/research/types'
 import { EmptyState, ErrorState, LoadingState } from '@/components/research/ui'
 
@@ -54,18 +54,23 @@ export function ResearchProvider({ children }: { children: ReactNode }) {
     refresh()
   }, [refresh])
 
+  useEffect(() => {
+    function onStorage(event: StorageEvent) {
+      if (event.key === STORE_KEY || event.key == null) refresh()
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [refresh])
+
   const update = useCallback((recipe: (current: ResearchStore) => ResearchStore) => {
-    const prev = storeRef.current
-    if (!prev) return false
-    const next = recipe(prev)
-    try {
-      writeBrowserStore(next)
-    } catch {
+    const result = applyBrowserStoreUpdate(recipe)
+    if (!result.ok) {
       setPhase('error')
       return false
     }
-    storeRef.current = next
-    setStore(next)
+    storeRef.current = result.store
+    setStore(result.store)
+    setPhase('ready')
     return true
   }, [])
 

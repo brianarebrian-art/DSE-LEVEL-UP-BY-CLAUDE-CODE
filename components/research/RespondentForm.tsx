@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { questionError } from '@/lib/research/metrics'
+import { compatibleDraftAnswers, questionError } from '@/lib/research/metrics'
 import { formatDay } from '@/lib/research/labels'
 import { createId, nextRespondentCode } from '@/lib/research/surveys'
 import { clearDraft, readDraft, writeDraft } from '@/lib/research/storage'
@@ -44,18 +44,20 @@ export function RespondentForm({
   const [saveError, setSaveError] = useState(false)
 
   useEffect(() => {
+    if (hydrated) return
     if (!commit) {
       setHydrated(true)
       return
     }
     const draft = readDraft(surveyId)
     if (draft) {
-      setAnswers(draft.answers)
+      const questions = store?.surveys.find((item) => item.id === surveyId)?.questions ?? []
+      setAnswers(compatibleDraftAnswers(questions, draft.answers))
       setStep(draft.step)
       setRestored(true)
     }
     setHydrated(true)
-  }, [commit, surveyId])
+  }, [commit, hydrated, store, surveyId])
 
   useEffect(() => {
     if (!commit || !hydrated) return
@@ -128,22 +130,26 @@ export function RespondentForm({
       setPreviewDone(true)
       return
     }
-    const code = nextRespondentCode((store?.responses ?? []).map((item) => item.respondentCode))
-    const saved = update((current) => ({
-      ...current,
-      responses: [
-        {
-          id: createId('rp'),
-          surveyId,
-          respondentCode: code,
-          submittedAt: new Date().toISOString(),
-          answers,
-          tags: [],
-          status: 'pending',
-        },
-        ...current.responses,
-      ],
-    }))
+    const submitted = compatibleDraftAnswers(survey.questions, answers)
+    let code = ''
+    const saved = update((current) => {
+      code = nextRespondentCode(current.responses.map((item) => item.respondentCode))
+      return {
+        ...current,
+        responses: [
+          {
+            id: createId('rp'),
+            surveyId,
+            respondentCode: code,
+            submittedAt: new Date().toISOString(),
+            answers: submitted,
+            tags: [],
+            status: 'pending',
+          },
+          ...current.responses,
+        ],
+      }
+    })
     if (!saved) {
       setSaveError(true)
       return

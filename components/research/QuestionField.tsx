@@ -75,7 +75,7 @@ export function QuestionField({
   )
 
   let body = null
-  if (question.type === 'single' && (value == null || value.type === 'single')) {
+  if (question.type === 'single') {
     body = (
       <div className="space-y-2">
         {question.options.map((option) => (
@@ -90,7 +90,7 @@ export function QuestionField({
         ))}
       </div>
     )
-  } else if (question.type === 'multiple' && (value == null || value.type === 'multiple')) {
+  } else if (question.type === 'multiple') {
     const selected = value?.type === 'multiple' ? value.optionIds : []
     body = (
       <div className="space-y-2">
@@ -111,11 +111,11 @@ export function QuestionField({
         ))}
       </div>
     )
-  } else if (question.type === 'likert' && (value == null || value.type === 'likert')) {
+  } else if (question.type === 'likert') {
     body = scale(1, 5, LIKERT_HINT, value?.type === 'likert' ? value.score : null, (score) => onChange({ type: 'likert', score }))
-  } else if (question.type === 'nps' && (value == null || value.type === 'nps')) {
+  } else if (question.type === 'nps') {
     body = scale(0, 10, NPS_HINT, value?.type === 'nps' ? value.score : null, (score) => onChange({ type: 'nps', score }))
-  } else if (question.type === 'task' && (value == null || value.type === 'task')) {
+  } else if (question.type === 'task') {
     body = (
       <div className="space-y-2">
         {(Object.keys(TASK_LABEL) as TaskValue[]).map((task) => (
@@ -130,7 +130,7 @@ export function QuestionField({
         ))}
       </div>
     )
-  } else if (question.type === 'text' && (value == null || value.type === 'text')) {
+  } else if (question.type === 'text') {
     const text = value?.type === 'text' ? value.text : ''
     body = (
       <div>
@@ -144,7 +144,7 @@ export function QuestionField({
         <p aria-live="polite" className="mt-1 text-sm text-ink-muted">已寫 {text.length} 字</p>
       </div>
     )
-  } else if (question.type === 'sus' && (value == null || value.type === 'sus')) {
+  } else if (question.type === 'sus') {
     const scores = value?.type === 'sus' ? value.scores : Array.from({ length: 10 }, () => 0)
     body = (
       <ol className="space-y-4">
