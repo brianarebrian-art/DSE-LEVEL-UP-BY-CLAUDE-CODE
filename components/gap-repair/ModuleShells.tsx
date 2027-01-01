@@ -243,7 +243,7 @@ export default function ModuleShell({ kind }: { kind: ShellFlag }) {
   }, [en, kind])
 
   return (
-    <section className="space-y-4 rounded-2xl border border-line bg-surface-raised p-5">
+    <section className="space-y-4 rounded-2xl border border-line bg-surface-raised p-5 pb-24">
       <h1 className="text-2xl font-medium">{title}</h1>
       <DoesNot en={en} />
       <ExtraTimeControl />

@@ -30,7 +30,7 @@ export default function GapRepairPreviewClient() {
 
   return (
     <div className="min-h-screen bg-surface px-4 py-8 text-ink">
-      <div className="mx-auto max-w-3xl space-y-6">
+      <div className="mx-auto max-w-3xl space-y-6 pb-24">
         <header>
           <h1 className="text-2xl font-medium">{en ? 'Form preview' : '題型預覽'}</h1>
           <p className="mt-2 text-sm text-ink-muted">

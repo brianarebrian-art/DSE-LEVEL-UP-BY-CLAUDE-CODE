@@ -26,7 +26,8 @@ Two pre-existing checks also failed on this checkout and were not caused by this
 | 4 | `cc18158a` | Per-subject coverage cards from typed fixtures |
 | 5 | `51cd1963` | Non-written shells behind flags that default off |
 | 6 | `1f078660` | Elective-path coverage matrix from fixtures |
-| 7 | this commit | Preview wiring, screenshots, and this report |
+| 7 | `26f70e2e` | Preview wiring, screenshots, and this report |
+| 7b | this commit | Extra bottom padding so the reading-settings button does not cover shell copy |
 
 ## Files touched
 
