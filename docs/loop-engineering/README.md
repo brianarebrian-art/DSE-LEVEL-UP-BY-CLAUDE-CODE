@@ -72,7 +72,11 @@ npm run loop:query -- --subject math --grade unscored --count
 
 ## 首輪 A／B／C（未經驗證）
 
-`npm run loop:first-pass-abc` 會為全部在練題寫下一輪 A／B／C。方法、版本與限制見 `docs/loop-engineering/first-pass-abc-zh-hk.md`。這輪沒有再按首輪分級收起任何題。預覽頁 `/dev/first-pass-grades` 在正式環境回 404。
+`npm run loop:first-pass-abc` 會為全部在練題寫下一輪 A／B／C。方法、版本與限制見 `docs/loop-engineering/first-pass-abc-zh-hk.md`。這輪沒有再按首輪分級收起任何題。預覽頁 `/dev/first-pass-grades` 在正式環境回 404。這些產物是 `first-pass-abc-v1` 的歷史，不是 `rubric-100-v1` 的分數，不得用作上架依據。
+
+## rubric-100-v1 預覽（未經驗證，不上正式站）
+
+`npm run loop:rubric-100-v1` 用 2026-12-03 的 100 分方法重評在練題。分數未經驗證、未經教師審核，不是官方統計，也不是已驗證的難度提升。載入器不讀這些分級。預覽頁 `/dev/rubric-100-grades` 在正式環境回 404，不進學生導航。規格見 `docs/loop-engineering/rubric-100-v1-zh-hk.md`。
 
 ## 試跑怎麼讀
 
