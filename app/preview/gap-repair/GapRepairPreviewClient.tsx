@@ -11,6 +11,13 @@ import {
   WRITTEN_FORM_FIXTURES,
 } from '@/lib/gap-repair/practice-fixtures'
 import { TASK_FORM_LABELS } from '@/lib/gap-repair/taxonomy'
+import CoverageCard from '@/components/gap-repair/CoverageCard'
+import ElectiveCoverageMatrix from '@/components/gap-repair/ElectiveCoverageMatrix'
+import { SHELL_FLAGS, writeLocalShellFlag } from '@/lib/gap-repair/flags'
+import HotlineCard from '@/components/HotlineCard'
+import Link from 'next/link'
+import { FIXTURE_AUDIT_RECORDS } from '@/lib/gap-repair/audit-fixtures'
+import { validateAuditRecord } from '@/lib/gap-repair/validate-audit-record'
 
 export default function GapRepairPreviewClient() {
   const { locale } = useLocale()
@@ -86,6 +93,47 @@ export default function GapRepairPreviewClient() {
             />
           ) : null}
         </section>
+
+        <CoverageCard subject="music" />
+        <ElectiveCoverageMatrix subject="physics" />
+
+        <section className="rounded-2xl border border-line p-4">
+          <h2 className="mb-2 text-lg font-medium">{en ? 'Local shell flags' : '本機模組開關'}</h2>
+          <p className="mb-3 text-sm text-ink-muted">
+            {en
+              ? 'Defaults stay off. These toggles work on this local preview only.'
+              : '預設關閉。這些開關只在本機預覽生效。'}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {SHELL_FLAGS.map((flag) => (
+              <button
+                key={flag}
+                type="button"
+                className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm"
+                onClick={() => writeLocalShellFlag(flag, true)}
+              >
+                {en ? `Turn on ${flag}` : `開啟 ${flag}`}
+              </button>
+            ))}
+          </div>
+          <ul className="mt-3 space-y-1 text-sm">
+            {SHELL_FLAGS.map((flag) => (
+              <li key={flag}>
+                <Link className="text-accent underline" href={`/practice/modules/${flag}`}>
+                  {flag}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <p className="text-sm text-ink-muted">
+          {en
+            ? `Fixture audit records passing validation: ${FIXTURE_AUDIT_RECORDS.filter((record) => validateAuditRecord(record).ok).length} / ${FIXTURE_AUDIT_RECORDS.length}.`
+            : `通過驗證的示範審核紀錄：${FIXTURE_AUDIT_RECORDS.filter((record) => validateAuditRecord(record).ok).length} / ${FIXTURE_AUDIT_RECORDS.length}。`}
+        </p>
+
+        <HotlineCard />
       </div>
     </div>
   )

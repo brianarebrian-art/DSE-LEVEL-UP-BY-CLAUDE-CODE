@@ -32,14 +32,16 @@ export default function ElectiveCoverageMatrix({ subject }: { subject: string })
         <div className="rounded-xl border-2 border-ink/30 p-3">
           <p className="text-sm font-medium text-ink">
             <span className="mr-2 rounded border border-line px-2 py-0.5 text-xs">{en ? 'Compulsory' : '必修'}</span>
-            {en ? 'Compulsory route: taken by every student of this subject.' : '必修路徑：本科每位學生都要修讀。'}
+            {' '}
+            {en ? 'Taken by every student of this subject.' : '本科每位學生都要修讀。'}
           </p>
         </div>
 
         <div className="rounded-xl border border-dashed border-ink/40 p-3">
           <p className="mb-3 text-sm font-medium text-ink">
             <span className="mr-2 rounded border border-line px-2 py-0.5 text-xs">{en ? 'Optional' : '選修'}</span>
-            {en ? 'Optional route: choose the required number of paths.' : '選修路徑：按規定數目選取。'}
+            {' '}
+            {en ? 'Choose the required number of paths.' : '按規定數目選取。'}
           </p>
           {strand ? (
             <p className="mb-2 text-sm text-ink-soft">
