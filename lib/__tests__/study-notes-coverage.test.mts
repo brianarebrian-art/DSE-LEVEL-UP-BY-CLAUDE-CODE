@@ -64,28 +64,41 @@ describe('topic notes structured data', () => {
       const imported = await import('./app/notes/[subject]/[topic]/page.tsx');
       const route = imported.default?.default ? imported.default : imported;
       const page = route.default;
-      function findH1(node) {
+      // 可見 h1 喺 client 組件 NotesTopicDetailClient 入面（有 hooks，唔可以
+      // 直接 call）。改為喺 element tree 搵帶 note props 嘅組件節點：headline
+      // 必須由同一份 note 標題砌出嚟，同可見 h1 同源，唔可以另抄一份。
+      function findNote(node) {
         if (!node || typeof node !== 'object') return null;
-        if (node.type === 'h1') return node.props.children;
+        if (node.props?.note?.titleZh && node.props?.note?.titleEn) return node.props.note;
         for (const child of [node.props?.children].flat()) {
-          const found = findH1(child);
+          const found = findNote(child);
           if (found) return found;
         }
         return null;
       }
-      for (const params of route.generateStaticParams()) {
+      for (const params of await route.generateStaticParams()) {
         const metadata = await route.generateMetadata({ params: Promise.resolve(params) });
         const descriptionLength = Array.from(metadata.description).length;
-        assert.ok(descriptionLength >= 150 && descriptionLength <= 160, params.subject + '/' + params.topic + ': description length ' + descriptionLength);
+        assert.ok(descriptionLength >= 65 && descriptionLength <= 80, params.subject + '/' + params.topic + ': description length ' + descriptionLength);
         assert.equal(metadata.alternates.canonical, 'https://www.dselevelup.com/notes/' + params.subject + '/' + params.topic);
         const element = await page({ params: Promise.resolve(params) });
         const graph = element.props.children[0].props.data['@graph'];
         const article = graph.find((item) => item['@type'] === 'TechArticle');
         assert.ok(article, params.subject + '/' + params.topic + ': TechArticle required');
-        assert.equal(article.headline, findH1(element));
+        const note = findNote(element);
+        assert.ok(note, params.subject + '/' + params.topic + ': note props required');
+        // headline 同 SSR 可見 H1 同源：跟內容語言，英文／英語文學用英文，
+        // 其餘用中文，唔再中英並列（2026-12-22 SEO smoke 修復）。
+        const englishContent = params.subject === 'english' || params.subject === 'english-literature';
+        assert.equal(article.headline, englishContent
+          ? note.titleEn + ' revision notes'
+          : note.titleZh + '自學筆記');
         assert.equal(article.url, 'https://www.dselevelup.com/notes/' + params.subject + '/' + params.topic);
       }
     `], { env: { ...process.env, NODE_ENV: 'test' }, encoding: 'utf8' })
     assert.equal(result.status, 0, result.stderr)
+    const client = readFileSync('app/notes/[subject]/[topic]/NotesTopicDetailClient.tsx', 'utf8')
+    assert.match(client, /<h1[^>]*>\s*\{title\}/)
+    assert.match(client, /sr-only">\{noteTitleSuffix\(contentLang\)\}/)
   })
 })

@@ -37,7 +37,7 @@ export default function StepHints({ subjectId }: { subjectId: string }) {
 
   return (
     <div className="border border-gold/25 bg-gold/[0.05] rounded-xl p-4">
-      <p className="text-[11px] text-ink-muted mb-3 leading-relaxed">
+      <p className="text-xs text-ink-muted mb-3 leading-relaxed">
         {en
           ? 'Each step is a question for you, not an answer. Nothing here is marked, and stopping costs nothing.'
           : '每一步都係一條問你嘅問題，唔係答案。呢度冇任何嘢會被批改，幾時停都冇代價。'}
@@ -46,7 +46,7 @@ export default function StepHints({ subjectId }: { subjectId: string }) {
       <ol className="space-y-3">
         {steps.slice(0, opened).map((s, i) => (
           <li key={i} className="blindspot-in flex items-start gap-2.5">
-            <span className="shrink-0 w-5 h-5 rounded-md bg-surface-sunken border border-gold/40 text-gold text-[11px] font-medium flex items-center justify-center mt-0.5">
+            <span className="shrink-0 w-5 h-5 rounded-md bg-surface-sunken border border-gold/40 text-gold text-xs font-medium flex items-center justify-center mt-0.5">
               {i + 1}
             </span>
             <span className="min-w-0">
@@ -68,7 +68,7 @@ export default function StepHints({ subjectId }: { subjectId: string }) {
           {en ? 'Next step' : '下一步'}
         </button>
       ) : (
-        <p className="mt-4 text-[11px] text-ink-muted">
+        <p className="mt-4 text-xs text-ink-muted">
           {en
             ? 'That is the whole ladder. Your working is yours — compare it with the model answer below and judge it yourself.'
             : '成條階梯就係咁多。你寫嘅嘢係你嘅 —— 對住下面嘅參考答案，自己評估。'}

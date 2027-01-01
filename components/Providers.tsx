@@ -8,6 +8,7 @@ import SettingsSync from '@/components/SettingsSync'
 import ThemeProvider from '@/components/ThemeProvider'
 import { AuthProvider } from '@/lib/auth/session'
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister'
+import OfflineBanner from '@/components/OfflineBanner'
 
 // LanguageProvider wraps everything so the whole UI can switch 中/EN client-side.
 // AuthProvider mounts Supabase Auth session listener and exposes useAuthSession()
@@ -30,6 +31,8 @@ export default function Providers({ children }: { children: React.ReactNode }) {
             <SettingsSync>{children}</SettingsSync>
             {/* 離線層登記（唔 render 任何嘢）—— 見 components/ServiceWorkerRegister.tsx */}
             <ServiceWorkerRegister />
+            {/* 站內離線提示＋重試（唔掂 SW／PWA 開關） */}
+            <OfflineBanner />
           </SyncProvider>
         </AuthProvider>
       </LanguageProvider>

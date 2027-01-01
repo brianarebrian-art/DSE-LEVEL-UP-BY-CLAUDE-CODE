@@ -1,10 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import { useAuthSession } from '@/lib/auth/session'
 import { signInWithGoogle } from '@/lib/auth/google-auth'
+import { trackAggregateEvent } from '@/lib/attribution'
 
 const DISMISS_KEY = 'dse_sync_invite_off'
 
@@ -35,7 +36,15 @@ export default function PracticeSyncInvite({
     }
   })
 
-  if (!open || hidden || status === 'authenticated' || user) return null
+  const visible = open && !hidden && status !== 'authenticated' && !user
+  const viewedRef = useRef(false)
+  useEffect(() => {
+    if (!visible || viewedRef.current) return
+    viewedRef.current = true
+    trackAggregateEvent('signup_prompt_view', { placement: 'practice_sync_invite' })
+  }, [visible])
+
+  if (!visible) return null
 
   const copy =
     questionCount === 10
@@ -47,6 +56,9 @@ export default function PracticeSyncInvite({
         : `想喺第二部裝置繼續？可用 Google 同步呢份進度（可選）。唔同步都得，而家呢 ${questionCount} 題唔會中斷。`
 
   const dismiss = () => {
+    trackAggregateEvent('signup_prompt_dismiss', {
+      placement: 'practice_sync_invite', secondary_action: 'close',
+    })
     setHidden(true)
     try {
       sessionStorage.setItem(DISMISS_KEY, '1')

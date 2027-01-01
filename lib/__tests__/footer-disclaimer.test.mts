@@ -76,7 +76,10 @@ test('兩個語言都唔可以留空', () => {
   }
 })
 
-test('版權行保留非商業聲明（憲章：100% 免費、非商業）', () => {
-  assert.match(dictionary.zh.footer.copyright, /非商業用途/)
-  assert.match(dictionary.en.footer.copyright, /Non-commercial/i)
+test('版權行講清免費／收費邊界（P0 審計 2026-12-16：唔再寫非商業）', () => {
+  assert.match(dictionary.zh.footer.copyright, /基本功能免費，冇廣告/)
+  assert.match(dictionary.zh.footer.copyright, /列印卷同付費筆記收費/)
+  assert.doesNotMatch(dictionary.zh.footer.copyright, /非商業用途/)
+  assert.match(dictionary.en.footer.copyright, /Core features free, no ads/i)
+  assert.doesNotMatch(dictionary.en.footer.copyright, /Non-commercial/i)
 })

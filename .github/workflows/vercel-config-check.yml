@@ -1,29 +1,42 @@
 name: Vercel Config & Build Guard
 
+# 分工：呢個 workflow 只驗 vercel.json 設定，唔再重複 tsc＋build
+# （CI workflow 已做 typecheck／lint／test／build／SEO smoke，Vercel 本身
+# 負責部署）。只喺設定相關檔案改動時觸發，慳 runner 時間。
 on:
   push:
     branches: [main]
+    paths:
+      - vercel.json
+      - package.json
+      - .github/workflows/vercel-config-check.yml
   pull_request:
+    paths:
+      - vercel.json
+      - package.json
+      - .github/workflows/vercel-config-check.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-config-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   validate-vercel-and-build:
     name: Validate Vercel Config & Build
     runs-on: ubuntu-latest
-    env:
-      NODE_OPTIONS: --max-old-space-size=4096
-      NEXT_DISABLE_SOURCEMAP: "1"
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      # 只需要 node 跑驗證 script，唔使 npm ci。
       - name: Setup Node.js (26.x)
         uses: actions/setup-node@v7
         with:
           node-version: '26.x'
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Validate vercel.json against official schema & reject NODE_VERSION
         run: |
@@ -66,9 +79,3 @@ jobs:
               console.warn("Network error fetching Vercel schema: " + err.message + ", local keys checked.");
             });
           '
-
-      - name: TypeScript check
-        run: npx tsc --noEmit
-
-      - name: Next.js build check
-        run: npm run build

@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { THEME_KEY, readPref, resolveTheme, sunTimes, type ThemeName, type ThemePref } from '@/lib/theme'
+import { markSyncExtraChanged, CLOUD_EXTRA_EVENT } from '@/lib/syncMark'
 
 // 主題狀態。與語言完全獨立：各自一個 localStorage 鍵、各自一個 Provider，
 // 切換其中一樣不會影響另一樣（Brian 2026-07-29 要求「語言轉換隔離」）。
@@ -34,12 +35,18 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   const [sun, setSun] = useState({ sunrise: 6, sunset: 18 })
 
   useEffect(() => {
-    const p = readPref()
-    setPrefState(p)
-    const t = resolveTheme(p)
-    setTheme(t)
-    apply(t)
+    const read = () => {
+      const p = readPref()
+      setPrefState(p)
+      const t = resolveTheme(p)
+      setTheme(t)
+      apply(t)
+    }
+    read()
     setSun(sunTimes(new Date()))
+    // 雲端合併寫入新主題（另一部機改咗）即時跟。
+    window.addEventListener(CLOUD_EXTRA_EVENT, read)
+    return () => window.removeEventListener(CLOUD_EXTRA_EVENT, read)
   }, [])
 
   // 自動模式下要跟住日夜走：頁面長開（例如通宵溫書跨過日出）亦要正確切換。
@@ -62,6 +69,7 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   const setPref = useCallback((p: ThemePref) => {
     setPrefState(p)
     window.localStorage.setItem(THEME_KEY, p)
+    markSyncExtraChanged(THEME_KEY)
     const t = resolveTheme(p)
     setTheme(t)
     apply(t)

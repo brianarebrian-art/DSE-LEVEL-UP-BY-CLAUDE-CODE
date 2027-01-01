@@ -22,7 +22,7 @@ function Delta({ now, before }: { now: number; before: number }) {
   // 顏色兩邊一致（都係 ink-muted）—— 用綠／紅分好壞就係喺度做判斷。
   const sign = d > 0 ? '+' : d < 0 ? '−' : '±'
   return (
-    <span className="text-[11px] text-ink-muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
+    <span className="text-xs text-ink-muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
       {sign}
       {Math.abs(d)}
     </span>
@@ -45,7 +45,7 @@ function Row({
         <span className="text-sm text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>
           {now}
         </span>
-        <span className="text-[11px] text-ink-muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
+        <span className="text-xs text-ink-muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
           ← {before}
         </span>
         <Delta now={now} before={before} />

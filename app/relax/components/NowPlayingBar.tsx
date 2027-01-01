@@ -10,7 +10,7 @@ export default function NowPlayingBar({ name, onStop }: { name: string | null; o
   return (
     <div className="sticky bottom-4 rounded-xl bg-surface-raised border border-line px-4 py-3 flex items-center gap-3">
       <span className="w-2 h-2 rounded-full bg-accent animate-pulse motion-reduce:animate-none shrink-0" aria-hidden />
-      <span className="flex-1 text-sm text-ink truncate">{en ? 'Now playing: ' : '正在播放：'}{name}</span>
+      <span className="flex-1 line-clamp-2 break-words text-sm text-ink">{en ? 'Now playing: ' : '正在播放：'}{name}</span>
       <button
         onClick={onStop}
         aria-label={en ? 'Stop playback' : '停止播放'}

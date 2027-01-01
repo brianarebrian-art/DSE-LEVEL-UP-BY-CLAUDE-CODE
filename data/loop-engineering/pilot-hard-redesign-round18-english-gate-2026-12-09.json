@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round18-english-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:59:57.608Z",
+  "inputCount": 1,
+  "acceptedCount": 1,
+  "rejectedCount": 0,
+  "accepted": [
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "Yesterday, the curator, together with two assistants, ___ the report after the conservator ___ the restoration; the three test panels, ___ were photographed before ___ to the archive, were then returned. Choose the sequence that completes all four blanks correctly.",
+      "options": [
+        "submitted / had completed / which / being sent",
+        "submitted / completed / who / being sent",
+        "submit / had completed / which / to be sent",
+        "had submitted / has completed / that / sending"
+      ],
+      "correctIndex": 0,
+      "explanation": "The singular subject curator takes submitted despite the added phrase. The restoration was already complete, so had completed fits. Which refers to panels in a non-defining clause; before takes the passive gerund being sent.",
+      "sourceId": "en_gr_3",
+      "modelScore": 100,
+      "modelEvidence": [
+        "The singular head noun curator controls agreement; together with two assistants does not change it.",
+        "The sentence places completion of the restoration before yesterday's report submission.",
+        "The commas make the panels clause non-defining, and which refers to the panels.",
+        "Before is followed by the passive gerund phrase being sent."
+      ]
+    }
+  ],
+  "rejected": []
+}

@@ -18,8 +18,9 @@ test('對應值：en → en；zh → zh-HK（同 layout.tsx 伺服器端預設�
   const m = code.match(/export function htmlLang\(locale: Locale\): string \{\s*return ([^\n]+)\n/)
   assert.ok(m, '搵唔到 htmlLang()')
   const layout = readFileSync(fileURLToPath(new URL('../../app/layout.tsx', import.meta.url)), 'utf8')
-  const serverLang = layout.match(/<html lang="([^"]+)"/)?.[1]
-  assert.equal(serverLang, 'zh-HK')
+  // 2026-12-12：伺服器端 lang 跟 server locale（cookie/Accept-Language），
+  // 冇明確選擇時仍然係 zh-HK —— 預設唔變，揀咗英文嘅學生首次繪製就係 en。
+  assert.match(layout, /<html lang=\{serverLocale === 'en' \? 'en' : 'zh-HK'\}/)
   assert.match(m[1], /locale === 'en' \? 'en' : 'zh-HK'/)
 })
 

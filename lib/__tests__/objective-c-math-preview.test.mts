@@ -52,7 +52,28 @@ test('the two objective-C maths items stay in storage and leave every student lo
   assert.match(bookmarks, /DUPLICATE_STEM/)
   assert.match(bookmarks, /收藏會保留/)
   assert.match(bookmarks, /isWithdrawn\(bm\.subjectId, bm\.questionId\)/)
-  assert.match(readFileSync('app/api/practice/check/route.ts', 'utf8'), /loadBank\(subjectId\)/)
+  // 證明新路徑仍隔離，唔靠舊 loadBank regex：check route 改用單題
+  // loadBankQuestion；離線退回 loadBank→loadSubjectQuestions（上面已實證
+  // 兩題唔喺 loaded 入面），生產 Supabase 單題／按 id RPC 都經
+  // withoutWithheld 過濾。行為上直接驗 withoutWithheld 丟走兩題、留鄰題。
+  const rawById = new Map(raw.map((q: { id: string; topic: string }) => [q.id, q]))
+  const probe = ['math_fl_ns04', 'mb_n1_5_2', STILL_SERVED].map((id) => {
+    const q = rawById.get(id)
+    assert.ok(q, `${id} missing from raw maths bank`)
+    return q
+  })
+  const filtered = H.withoutWithheld('math', probe)
+  assert.deepEqual(filtered.map((q: { id: string }) => q.id), [STILL_SERVED])
+  assert.match(readFileSync('app/api/practice/check/route.ts', 'utf8'), /loadBankQuestion\(subjectId, questionId\)/)
+  const bankCache = readFileSync('lib/practice/bankCache.ts', 'utf8')
+  assert.match(bankCache, /export async function loadBankQuestion\(/)
+  assert.match(bankCache, /const bank = await loadBank\(subjectId\)\s*return bank\.find\(\(q\) => q\.id === questionId\)/)
+  const supabaseBank = readFileSync('lib/practice/supabaseBank.ts', 'utf8')
+  assert.match(supabaseBank, /export async function loadQuestionFromSupabase\(/)
+  assert.ok(
+    (supabaseBank.match(/withoutWithheld\(/g) ?? []).length >= 3,
+    'full pool, single-question and by-ids RPC paths all filter withheld items',
+  )
   assert.match(readFileSync('app/api/paper/build/route.ts', 'utf8'), /loadMcBank/)
   assert.match(readFileSync('lib/practice/bankCache.ts', 'utf8'), /loadSubjectQuestions\(subjectId\)/)
   assert.match(readFileSync('lib/recommendNext.ts', 'utf8'), /Published topics/)

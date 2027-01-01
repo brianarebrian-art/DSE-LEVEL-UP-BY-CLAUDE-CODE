@@ -1,6 +1,10 @@
 import { NextResponse } from 'next/server'
 import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
-import { getSyncUserId } from '@/lib/auth/server'
+import { getAuthUser } from '@/lib/auth/server'
+import { adminFromUser, parseAllowlist } from '@/lib/auth/adminIdentity'
+import { emailVerifiedFromAuthUser, isFounderEmail } from '@/lib/auth/founderIdentity'
+import { cohortKey, hongKongDay } from '@/lib/cohort'
+import { hasCurrentPolicyConsent } from '@/lib/privacy/consentServer'
 import { parsePracticeCount, toRpcArgs, PRACTICE_COUNTS_ENABLED } from '@/lib/practiceCount'
 import {
   hongKongCalendarDay,
@@ -37,9 +41,23 @@ export async function POST(request: Request) {
 
   // Guests must not invoke Supabase RPC (Fluid Active CPU). Soft-skip, not 401 —
   // the practice UI treats counting as best-effort.
-  const userId = await getSyncUserId()
-  if (!userId) {
+  const user = await getAuthUser()
+  if (!user) {
     return NextResponse.json({ ok: true, counted: false, reason: 'sign_in_required' })
+  }
+  const userId = user.id
+  // 創辦人／管理員測試唔入正式統計。只用 server session 判斷，唔儲存身分欄位。
+  const emailVerified = emailVerifiedFromAuthUser(user)
+  const internal =
+    emailVerified &&
+    ((user.email ? isFounderEmail(user.email) : false) ||
+      adminFromUser(
+        { email: user.email, emailVerified },
+        parseAllowlist(process.env.ADMIN_EMAILS),
+        { requireVerifiedEmail: true },
+      ) !== null)
+  if (internal) {
+    return NextResponse.json({ ok: true, counted: false, reason: 'internal' })
   }
 
   const read = await readJsonLimited(request, BODY_LIMIT.small)
@@ -52,7 +70,7 @@ export async function POST(request: Request) {
     // Only a finished set can wake, and only when the operator has configured
     // the destination. Started events, and every request while env is unset,
     // skip the extra read.
-    const webhook = parsed.value.event === 'completed' ? readPracticeWebhookConfig() : null
+    const webhook = parsed.value.event === 'completed' && parsed.value.mode === 'full' ? readPracticeWebhookConfig() : null
     let priorCompletedSessions: number | null = null
     let day = ''
     if (webhook) {
@@ -66,6 +84,24 @@ export async function POST(request: Request) {
       const missing = error.code === 'PGRST202' || error.code === '42883'
       safeLog('error', 'api/practice-count rpc', error)
       return NextResponse.json({ error: missing ? 'unavailable' : 'internal error' }, { status: missing ? 503 : 500 })
+    }
+
+    // Cohort（方案 B）：只計完整練習，要現行私隱同意，secret 未設就唔寫。
+    // 失敗唔影響學生，亦唔令聚合計數變成錯誤。
+    if (parsed.value.mode === 'full') {
+      try {
+        const key = cohortKey(userId, process.env.COHORT_HASH_SECRET)
+        if (key && (await hasCurrentPolicyConsent(supabase, userId))) {
+          const { error: cohortError } = await supabase.rpc('record_practice_cohort', {
+            p_cohort_key: key,
+            p_event: parsed.value.event,
+            p_day: hongKongDay(new Date()),
+          })
+          if (cohortError) safeLog('warn', 'api/practice-count cohort', cohortError)
+        }
+      } catch (e) {
+        safeLog('warn', 'api/practice-count cohort', e)
+      }
     }
 
     if (webhook) {

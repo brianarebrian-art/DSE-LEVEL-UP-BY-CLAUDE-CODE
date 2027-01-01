@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:11:55.124Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round25-math-input-2026-12-09.json",
+  "count": 3,
+  "eligibleCount": 2,
+  "rejectedCount": 0,
+  "errorCount": 1,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "數學",
+          "topic": "二次方程",
+          "difficulty": "hard",
+          "question": "兩款長方形展板的闊度均為 x cm。設計資料如下：\n\n| 方案 | 長度與闊度的關係 | 面積 | 配用包邊帶長度 |\n|---|---|---:|---:|\n| P | 長度比闊度多一倍再減 5 cm，即長度為 (2x−5) cm | 42 cm² | 30 cm |\n| Q | 長度比闊度多 3 cm，即長度為 (x+3) cm | 40 cm² | 27 cm |\n\n每款展板均須預留 2 cm 包邊帶作接合。假設展板闊度及長度皆為正數，哪個判斷正確？",
+          "options": [
+            "只有方案 P 可行",
+            "只有方案 Q 可行",
+            "方案 P 和 Q 均可行",
+            "方案 P 和 Q 均不可行"
+          ],
+          "correctIndex": 0,
+          "explanation": "P：x(2x−5)=42，正根 x=6，尺寸為 6×7，周界 26 cm；可用包邊帶為 30−2=28 cm，故可行。Q：x(x+3)=40，正根 x=5，尺寸為 5×8，周界 26 cm；可用帶長 27−2=25 cm，不足。",
+          "difficultyDelta": "須分別列式解二次方程、排除負根、求兩款周界，再扣除接合預留量比較可行性；較直接求根多個互相依賴步驟。",
+          "originalityNote": "改用全新展板設計情境、數據與選項，未沿用原題措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "P 方程可因式分解為 (2x+7)(x−6)=0，正尺寸取 x=6。",
+          "Q 方程可因式分解為 (x+8)(x−5)=0，正尺寸取 x=5。",
+          "P 周界 26 cm、可用帶長 28 cm；Q 周界 26 cm、可用帶長 25 cm。",
+          "題目以二次方程求尺寸，並加入周界及接合預留量比較。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3925,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 3257,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1369
+        },
+        "total_tokens": 5297,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": null,
+      "usage": {
+        "completion_tokens": 4096,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 4096,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1234
+        },
+        "total_tokens": 5333,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 2,
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "m2",
+          "topic": "differentiation",
+          "difficulty": "hard",
+          "question": "設 f(x)=x³+ax²+bx+2，其中 a、b 為常數。已知 f′(1)=0 及 f′(3)=4。以下哪項完整結論正確？",
+          "options": [
+            "a=−5、b=7；x=1 為局部極大點且 f(1)=5，x=7/3 為局部極小點且 f(7/3)=103/27；f′(2)=−1。",
+            "a=−5、b=7；x=1 為局部極小點且 f(1)=5，x=7/3 為局部極大點且 f(7/3)=103/27；f′(2)=−1。",
+            "a=−5、b=7；x=1 為局部極大點且 f(1)=5，x=7/3 為局部極小點且 f(7/3)=103/27；f′(2)=1。",
+            "a=−4、b=5；x=1 為局部極大點且 f(1)=4，x=5/3 為局部極小點；f′(2)=1。"
+          ],
+          "correctIndex": 0,
+          "explanation": "由 f′(x)=3x²+2ax+b 及兩條件得 a=−5、b=7。此時 f′=(x−1)(3x−7)，f″(1)<0、f″(7/3)>0；代入得極值 5、103/27，且 f′(2)=−1。",
+          "difficultyDelta": "由單次求導提升至聯立求參數、判定兩個駐點性質、計算極值並檢查指定位置斜率；步驟互相依賴，算術保持簡潔。",
+          "originalityNote": "改用全新三次函數情境、條件組合及選項結構；未沿用輸入題目的措辭或表面形式。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 99
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由兩個導數條件可解得 a=−5、b=7。",
+          "因 f′(x)=(x−1)(3x−7)，駐點為 1 及 7/3；二階導數符號分別為負及正。",
+          "直接代入函數得 f(1)=5、f(7/3)=103/27，並得 f′(2)=−1。",
+          "四個選項互異，只有第一項符合全部計算結果。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2858,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2133,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1294
+        },
+        "total_tokens": 4155,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

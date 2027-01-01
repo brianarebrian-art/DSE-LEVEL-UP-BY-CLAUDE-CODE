@@ -29,7 +29,8 @@ export interface SoundRule {
   /** 廣東話嗰邊變成咩 */
   toZh: string
   toEn: string
-  examples: { zh: string; pu: string; jyut: string }[]
+  /** en：英文解。英文介面嘅學生唔識普通話都知個例子係咩意思。 */
+  examples: { zh: string; pu: string; jyut: string; en: string }[]
   /** 例外。一條扮到冇例外嘅規律，學生一撞到就會覺得成套嘢唔可信。 */
   exceptionZh: string
   exceptionEn: string
@@ -88,11 +89,11 @@ export const SOUND_RULES: SoundRule[] = [
     toZh: '廣東話有一批字以 -p、-t、-k 收尾，聲音戛然而止，拖唔長',
     toEn: 'Cantonese has syllables ending in -p, -t, -k that stop dead and cannot be held',
     examples: [
-      { zh: '十', pu: 'shí（拖得長）', jyut: 'sap6' },
-      { zh: '一', pu: 'yī（拖得長）', jyut: 'jat1' },
-      { zh: '食', pu: 'shí（拖得長）', jyut: 'sik6' },
-      { zh: '六', pu: 'liù（拖得長）', jyut: 'luk6' },
-      { zh: '北', pu: 'běi（拖得長）', jyut: 'bak1' },
+      { zh: '十', pu: 'shí（拖得長）', jyut: 'sap6', en: 'ten' },
+      { zh: '一', pu: 'yī（拖得長）', jyut: 'jat1', en: 'one' },
+      { zh: '食', pu: 'shí（拖得長）', jyut: 'sik6', en: 'to eat' },
+      { zh: '六', pu: 'liù（拖得長）', jyut: 'luk6', en: 'six' },
+      { zh: '北', pu: 'běi（拖得長）', jyut: 'bak1', en: 'north' },
     ],
     exceptionZh:
       '呢個唔係例外多唔多嘅問題，係要留意收尾個音【唔出聲】—— sap6 個 p 唔會爆出嚟，' +
@@ -109,10 +110,10 @@ export const SOUND_RULES: SoundRule[] = [
     toZh: 'z、c、s（舌尖平放，同 j、q、x 嗰組合併）',
     toEn: 'z, c, s (tongue flat)',
     examples: [
-      { zh: '知', pu: 'zhī', jyut: 'zi1' },
-      { zh: '茶', pu: 'chá', jyut: 'caa4' },
-      { zh: '書', pu: 'shū', jyut: 'syu1' },
-      { zh: '是', pu: 'shì', jyut: 'si6' },
+      { zh: '知', pu: 'zhī', jyut: 'zi1', en: 'to know' },
+      { zh: '茶', pu: 'chá', jyut: 'caa4', en: 'tea' },
+      { zh: '書', pu: 'shū', jyut: 'syu1', en: 'book' },
+      { zh: '是', pu: 'shì', jyut: 'si6', en: 'to be / yes' },
     ],
     exceptionZh: '廣東話完全冇捲舌音，所以呢條係少數真係冇例外嘅規律 —— 捲住舌頭講廣東話一定唔啱。',
     exceptionEn: 'Cantonese has no retroflex sounds at all, so this one really has no exceptions.',
@@ -125,9 +126,9 @@ export const SOUND_RULES: SoundRule[] = [
     toZh: '廣東話兩個係唔同字，撈亂咗人哋會聽錯',
     toEn: 'In Cantonese they are different words — merging them gets you misheard',
     examples: [
-      { zh: '新 vs 星', pu: 'xīn / xīng', jyut: 'san1 / sing1' },
-      { zh: '晚 vs 網', pu: 'wǎn / wǎng', jyut: 'maan5 / mong5' },
-      { zh: '身 vs 生', pu: 'shēn / shēng', jyut: 'san1 / saang1' },
+      { zh: '新 vs 星', pu: 'xīn / xīng', jyut: 'san1 / sing1', en: 'new vs star' },
+      { zh: '晚 vs 網', pu: 'wǎn / wǎng', jyut: 'maan5 / mong5', en: 'late vs net' },
+      { zh: '身 vs 生', pu: 'shēn / shēng', jyut: 'san1 / saang1', en: 'body vs to be born' },
     ],
     exceptionZh: '收 -m 嘅字（心 sam1、三 saam1、點 dim2）係第三種收尾，普通話已經冇咗，唔好併入 -n。',
     exceptionEn:
@@ -148,7 +149,7 @@ export const TRAPS: Trap[] = [
       '收咗利是講「唔該」會好怪。「唔該」同時係「唔好意思，借借」嘅意思 —— ' +
       '喺人多嘅地方想行過，就係講呢兩個字。',
     bodyEn:
-      'Someone did something for you → 唔該. Someone gave you something → 多謝. ' +
+      'Someone did something for you → 唔該 (m4 goi1). Someone gave you something → 多謝 (do1 ze6). ' +
       '唔該 also means “excuse me, coming through” — it is what you say to get past people in a crowd.',
   },
   {
@@ -168,7 +169,7 @@ export const TRAPS: Trap[] = [
       '呀（aa3）、啦（laa1）、喎（wo3）、囉（lo1）、嘅（ge3）—— 冇咗佢哋，' +
       '每句都會聽落好硬、好似命令。「幾點走」同「幾點走呀？」差好遠：前者似查問，後者先似傾偈。',
     bodyEn:
-      'Without 呀, 啦, 喎, 囉, 嘅, every sentence lands as a command. ' +
+      'Without the particles 呀 (aa3), 啦 (laa1), 喎 (wo3), 囉 (lo1), 嘅 (ge3), every sentence lands as a command. ' +
       '「幾點走」sounds like an interrogation; 「幾點走呀？」sounds like a conversation.',
   },
   {

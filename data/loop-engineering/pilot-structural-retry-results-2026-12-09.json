@@ -1,0 +1,477 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:00:22.089Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-structural-retry-input-2026-12-09.json",
+  "count": 7,
+  "eligibleCount": 4,
+  "rejectedCount": 2,
+  "errorCount": 1,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "physics",
+          "topic": "力學：牛頓第二定律與合力",
+          "difficulty": "medium",
+          "question": "一部質量為 3 kg 的小車受 14 N 向右的推力，同時受到 5 N 向左的阻力。小車的加速度是甚麼？",
+          "options": [
+            "向右 3.0 m/s²",
+            "向右 4.7 m/s²",
+            "向右 6.3 m/s²",
+            "向左 1.7 m/s²"
+          ],
+          "correctIndex": 0,
+          "explanation": "合力為 14−5＝9 N，故加速度為 9÷3＝3.0 m/s²，方向向右。",
+          "difficultyDelta": "比原題多一步：先比較相反方向的力以求合力，再用牛頓第二定律求加速度。",
+          "originalityNote": "採用小車受推力與阻力的新情境，並改變所求量、數字及選項設計。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目提供質量及兩個反方向的力，可直接求合力與加速度。",
+          "依牛頓第二定律，合力為 9 N，加速度為 3.0 m/s²，方向向右。",
+          "四個選項互異，且均以方向和加速度表示。",
+          "新題改用不同情境、數字與提問，未明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1145,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 692,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1040
+        },
+        "total_tokens": 2188,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 1013,
+        "prompt_tokens_details": {},
+        "total_tokens": 3213,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 2,
+      "sourceId": "zh_fc_1",
+      "subject": "chinese",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "chinese",
+          "topic": "文言文閱讀理解",
+          "difficulty": "medium",
+          "question": "某社團討論活動安排，成員已約定依次發言。一名同學想插話反駁，想起儒家重視先端正自身言行，並依合宜規範與人相處。以下哪項做法最能體現這種想法？",
+          "options": [
+            "先說出自己的看法，要求其他成員遷就其發言習慣",
+            "按約定次序輪流發言，並留意自己的言行是否合宜",
+            "退出討論，避免因意見不合而與其他成員交談",
+            "爭取主持討論，以便由自己決定發言次序和方向"
+          ],
+          "correctIndex": 1,
+          "explanation": "按約定次序發言，並約束自己的言行，兼顧自我修養與合宜規範，最能體現題意。",
+          "difficultyDelta": "比原題多一步情境應用：須把自我約束及遵循合宜規範的概念，辨認並套用到社團討論行為。",
+          "originalityNote": "改用社團討論情境及全新選項，測試概念遷移；未沿用原題措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 19,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 94
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目聚焦自我約束及按合宜規範行事的文言文理解。",
+          "四項選擇各異，第二項同時符合情境中的兩個要求。",
+          "新題未複用原題的引文或問句結構。",
+          "難度增量是把概念應用於新情境，而非單純增加文字。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1647,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1130,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1097
+        },
+        "total_tokens": 2747,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "REJECTED",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 3,
+      "sourceId": "econ_oc_1",
+      "subject": "economics",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "economics",
+          "topic": "basic_concepts",
+          "difficulty": "medium",
+          "question": "某插畫師星期日下午只可安排一項活動。她選擇參加免費陶藝體驗；另外兩項可行選擇是替網店設計圖案（收入240元，材料支出35元），或到花圃協助整理（收入190元，交通支出10元）。若以收入扣除直接支出計算工作的淨收益，這項選擇的機會成本是多少？",
+          "options": [
+            "180元",
+            "205元",
+            "240元",
+            "385元"
+          ],
+          "correctIndex": 1,
+          "explanation": "網店設計的淨收益為240−35＝205元；花圃工作的淨收益為190−10＝180元。放棄的最佳選項是網店設計，因此機會成本為205元。",
+          "difficultyDelta": "比原題多一步計算：先扣除兩項工作的直接支出，再比較淨收益以找出最佳放棄選項。",
+          "originalityNote": "採用全新人物、活動、數據和題目結構，只考查相同的機會成本概念。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目提供兩項工作的收入及直接支出，可各自算出淨收益。",
+          "兩項淨收益分別為205元及180元，最高的放棄選項是205元。",
+          "四個選項互不相同，且使用「元」而非貨幣符號。",
+          "新題更換了情境、人物、數據與問法。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1855,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1269,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1262
+        },
+        "total_tokens": 3120,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 4,
+      "sourceId": "csd_oc_1",
+      "subject": "csd",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "csd",
+          "topic": "hk_constitution",
+          "difficulty": "medium",
+          "question": "某組同學整理香港特區憲制資料，提出三項說法：\nI. 《基本法》由全國人大依據《憲法》制定。\nII. 特區在《基本法》授權範圍內享有高度自治。\nIII. 特區可因《基本法》適用於本地而不受《憲法》約束。\n哪個組合全部正確？",
+          "options": [
+            "只有 I",
+            "只有 II",
+            "I 和 II",
+            "II 和 III"
+          ],
+          "correctIndex": 2,
+          "explanation": "I 符合《基本法》的制定依據；II 符合特區自治安排。III 錯在把《基本法》適用於本地理解成可排除《憲法》。",
+          "difficultyDelta": "由辨認單一憲制基礎，提升至判斷三項相關說法，並分辨自治授權與憲制依據。",
+          "originalityNote": "改用學生整理資料的情境及多項說法組合；未明顯複製輸入題目的措辭或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目考查《憲法》、《基本法》與特區自治安排的關係。",
+          "三項說法中 I、II 正確，III 錯誤，因此唯一答案為 I 和 II。",
+          "四個選項互異，且均為簡短組合式答案。",
+          "已將單句辨認改為多項說法判斷，以回應 pilot draft 的結構要求。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1710,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1209,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1056
+        },
+        "total_tokens": 2769,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 5,
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "output": {
+        "status": "REJECT",
+        "rejectionReasons": [
+          "reviewFeedback 指出課題無法對應已註冊課題，但輸入未提供可用的註冊課題清單；因此無法核實或逐項修正課題映射。"
+        ],
+        "rewritten": {
+          "subject": "ethics-religious",
+          "topic": "倫理學中的後果考量",
+          "difficulty": "medium",
+          "question": "社區中心要決定是否延長晚間開放時間。延長後，估計多數使用者會受惠，但附近少數居民可能更受噪音影響。若以效益主義作判斷，最相關的考慮是甚麼？",
+          "options": [
+            "比較各受影響者的整體福祉，選擇預期總效益較大的方案",
+            "遵守一項不因結果而改變的道德義務",
+            "判斷負責人是否展現值得稱許的品格",
+            "依照宗教命令決定哪項安排必須實行"
+          ],
+          "correctIndex": 0,
+          "explanation": "效益主義以行為預期帶來的整體福祉作判準，因此要比較方案對所有受影響者的總體影響。",
+          "difficultyDelta": "比原題多一步：須把效益主義原則應用於有利與不利影響並存的情境。",
+          "originalityNote": "採用全新社區安排情境及重新設計的選項；未照用原題句式。"
+        },
+        "scores": {
+          "curriculum_alignment": 8,
+          "originality_copyright": 19,
+          "logic_correctness": 19,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 2,
+          "total": 77
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": false,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": false
+        },
+        "evidence": [
+          "原題提供效益主義以整體後果及幸福作判準的概念。",
+          "新題以不同情境測試如何比較受影響者的整體福祉。",
+          "四個選項互異，只有第一項符合題幹所述的效益主義判準。",
+          "未提供已註冊課題清單，無法核實新課題名稱是否符合映射要求。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 1178,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 516,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1058
+        },
+        "total_tokens": 2239,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "REJECTED",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": false,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    },
+    {
+      "index": 6,
+      "sourceId": "dt_dp_1",
+      "subject": "design-tech",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "design-tech",
+          "topic": "design_process",
+          "difficulty": "medium",
+          "question": "美術室有24把共用剪刀，常被散放；收納用品必須放進30×20 cm的抽屜。下列哪項最適合作為開始構思前的設計任務描述？",
+          "options": [
+            "為美術室設計木製壁掛架，逐把掛起24把剪刀，並固定在牆上，不比較其他方案。",
+            "為美術室使用者改善剪刀的收納和取用，容納24把並放進指定抽屜。",
+            "為美術室製作外觀鮮明的收納用品，容納24把剪刀，但不考慮抽屜尺寸或使用者需要。",
+            "為老師清點24把剪刀並記錄每日位置和使用次數，再整理成一份清單存檔。"
+          ],
+          "correctIndex": 1,
+          "explanation": "此描述連結使用者、收納問題、容量和抽屜尺寸；其他選項過早指定方案、忽略限制，或只提出資料搜集工作。",
+          "difficultyDelta": "比原題高約10%：須同時比對使用者、問題、容量和尺寸限制，並排除過早指定解決方案的描述。",
+          "originalityNote": "改用美術室剪刀收納情境、全新條件及選項，只考查設計任務描述的功能。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目明示使用者情境、24把剪刀及抽屜尺寸。",
+          "正解涵蓋收納問題、使用者、容量和尺寸限制。",
+          "四個選項各自不同，篇幅和句式大致相近。",
+          "已按 feedback 避免正解明顯長於干擾項。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2175,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1541,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1053
+        },
+        "total_tokens": 3231,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 'use client'
 
+import PracticeEstimateWarning from '@/components/PracticeEstimateWarning'
 import { useEffect, useState } from 'react'
 import { useLocale } from '@/lib/i18n'
 import {
@@ -51,6 +52,7 @@ export default function MasteryEstimate({
  <Heading className="font-medium text-ink mb-1">
           {heading ?? <>📐 {en ? 'Where your practice sits' : '你嘅練習表現落喺邊'}</>}
  </Heading>
+        <div className="mt-2"><PracticeEstimateWarning /></div>
  <p className="text-sm text-ink mt-2 leading-relaxed">
           {block === 'no-mc-exam'
             ? (en
@@ -77,6 +79,7 @@ export default function MasteryEstimate({
  <Heading className="font-medium text-ink mb-1">
         {heading ?? <>📐 {en ? 'Where your practice sits' : '你嘅練習表現落喺邊'}</>}
  </Heading>
+        <div className="mt-2"><PracticeEstimateWarning /></div>
 
       {band && !revealed ? (
         <div className="mt-2">

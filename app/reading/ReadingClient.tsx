@@ -1,10 +1,11 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { BookOpenCheck, CheckCircle, Lightbulb, Brain } from 'lucide-react'
+import { CheckCircle, Lightbulb, Brain } from 'lucide-react'
 import { readingPassages } from '@/data/reading'
 import { useLocale } from '@/lib/i18n'
+import { optionsHaveFixedLabels } from '@/lib/optionNotes'
 
 // Light-first migration (Kate/Leo 2026-07-21, task #97): 清晨圖書館 palette.
 // English accent = purple #7C3AED; part badge gold #B8860B; correct = teal #008B84,
@@ -71,7 +72,8 @@ export default function ReadingClient() {
     for (const p of readingPassages) {
       p.questions.forEach((q, i) => {
         const key = `${p.id}-${i}`
-        map[key] = seededShuffle(q.options.map((text, idx) => ({ text, correct: idx === 0 })), key)
+        const mapped = q.options.map((text, idx) => ({ text, correct: idx === 0 }))
+        map[key] = optionsHaveFixedLabels(q.options) ? mapped : seededShuffle(mapped, key)
       })
     }
     return map
@@ -80,14 +82,24 @@ export default function ReadingClient() {
   // Which option text the student picked, per question key.
   const [picked, setPicked] = useState<Record<string, string>>({})
 
+  // 完成狀態：全部題答晒先計分，唔預測等級，只講揀中幾多題同下一步。
+  const allQuestions = readingPassages.flatMap((p) => p.questions.map((q, i) => ({ key: `${p.id}-${i}`, answer: q.options[0] })))
+  const answeredCount = allQuestions.filter(({ key }) => picked[key] !== undefined).length
+  const correctCount = allQuestions.filter(({ key, answer }) => picked[key] === answer).length
+  const finished = answeredCount === allQuestions.length && allQuestions.length > 0
+  const resultRef = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    if (!finished) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    resultRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+  }, [finished])
+
   return (
     <div className="min-h-screen px-4 py-12 bg-surface text-ink-soft">
  <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="mb-8">
- <div className="inline-flex items-center gap-2 text-xs text-violet bg-surface-sunken border border-violet/25 px-3 py-1 rounded-full mb-3">
- <BookOpenCheck size={13} /> {tr('英文卷一・閱讀理解', 'English Paper 1 · Reading')}
-          </div>
+ <p className="text-sm text-ink-muted mb-2">{tr('英文卷一・閱讀理解', 'English Paper 1 · Reading')}</p>
  <h1 className="text-2xl sm:text-3xl font-medium text-ink mb-2">
             {tr('原創平行對齊閱讀篇章', 'Original Parallel Reading Passages')}
           </h1>
@@ -99,18 +111,17 @@ export default function ReadingClient() {
           </p>
  </div>
 
+        <p className="mb-6 text-sm text-ink-muted" role="status">
+          {tr(`已答 ${answeredCount} / ${allQuestions.length} 題`, `Answered ${answeredCount} / ${allQuestions.length}`)}
+        </p>
+
  <div className="space-y-8">
           {readingPassages.map((p) => (
  <article key={p.id} className="bg-surface-raised border border-line rounded-2xl p-6 sm:p-8">
               {/* Passage meta */}
-              <div className="flex items-center gap-2 flex-wrap mb-3">
- <span className="text-[11px] font-medium text-gold bg-surface-sunken border border-gold/25 px-2.5 py-0.5 rounded-full">
-                  {tr(p.partZh, p.part)}
-                </span>
-                <span className="text-[11px] font-medium text-violet bg-surface-sunken border border-violet/25 px-2.5 py-0.5 rounded-full">
-                  {tr(p.skillZh, p.skill)}
-                </span>
- </div>
+              <p className="text-sm text-ink-muted mb-3">
+                {tr(p.partZh, p.part)} · {tr(p.skillZh, p.skill)}
+              </p>
  <h2 className="text-xl font-medium text-ink mb-4">{p.title}</h2>
 
               {/* Passage body */}
@@ -180,8 +191,52 @@ export default function ReadingClient() {
  ))}
  </div>
 
+        {finished && (
+          <section
+            ref={resultRef}
+            aria-labelledby="reading-result-heading"
+            className="animate-slide-up no-print mt-8 rounded-2xl border border-accent/30 bg-surface-raised p-6 text-center"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/illustrations/mascot-celebrate.svg" alt="" aria-hidden width={640} height={515} loading="lazy" className="mascot mx-auto mb-3 w-52 rounded-2xl object-cover" />
+            <h2 id="reading-result-heading" className="font-serif text-2xl font-bold text-ink">
+              {tr('閱讀完成', 'Reading complete')}
+            </h2>
+            <p className="mt-3 text-4xl font-semibold text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>
+              {correctCount} / {allQuestions.length}
+            </p>
+            <p className="mt-1 text-sm text-ink-muted">
+              {tr('呢個只係今次練習嘅結果，唔係等級預測。', 'This is just this practice result, not a grade prediction.')}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setPicked({})
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+                className="inline-flex min-h-12 items-center rounded-xl bg-accent-strong px-5 text-sm font-medium text-on-accent hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {tr('再做一次', 'Do it again')}
+              </button>
+              <Link
+                href="/subjects/english"
+                className="inline-flex min-h-12 items-center px-3 text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {tr('返英文科', 'Back to English')}
+              </Link>
+              <Link
+                href="/writing"
+                className="inline-flex min-h-12 items-center px-3 text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {tr('去寫作自評', 'Writing self-assessment')}
+              </Link>
+            </div>
+          </section>
+        )}
+
  <div className="no-print mt-8">
- <Link href="/subjects/english" className="text-violet hover:text-violet-strong text-sm inline-flex items-center gap-1">
+ <Link href="/subjects/english" className="text-violet hover:text-violet-strong text-sm inline-flex min-h-11 items-center gap-1">
             {tr('← 返回英文科', '← Back to English')}
           </Link>
  </div>

@@ -13,6 +13,7 @@
 import type { Question, MCQuestion, AnyQuestion, WrittenQuestion } from '@/data/questions/types'
 import { isWrittenQuestion } from '@/data/questions/types'
 import { SITE_ORIGIN } from '@/lib/site'
+import { optionsHaveFixedLabels } from '@/lib/optionNotes'
 
 export interface PaperSpec {
   subject: string
@@ -26,23 +27,38 @@ export interface PaperSpec {
    * 之前印出嘅四段式卷號逐字不變，張紙照樣開得返同一份卷。
    */
   written?: number
+  /**
+   * 難度分佈 preset。省略／'balanced' = 既有 3:5:2，卷號唔加段，
+   * 舊紙逐字不變；其他 preset 加 `d<id>` 段（見 encodePaperCode）。
+   */
+  diff?: PaperDifficultyPreset
 }
+
+/** 甲部難度分佈 preset：easy:medium:hard。 */
+export const PAPER_DIFFICULTY_PRESETS = {
+  balanced: { easy: 0.3, medium: 0.5, hard: 0.2 },
+  foundation: { easy: 0.5, medium: 0.4, hard: 0.1 },
+  challenge: { easy: 0.1, medium: 0.4, hard: 0.5 },
+} as const
+export type PaperDifficultyPreset = keyof typeof PAPER_DIFFICULTY_PRESETS
 
 export interface PaperItem {
   question: MCQuestion
   options: string[] // 已按 seed 洗牌（顯示次序）
   optionsEn: string[]
   answerIndex: number // 正確答案喺【洗牌後】嘅位置
+  optionOrder: number[] // 顯示次序對應原選項 index，歷史快照用
 }
 
 const SEP = '~'
 export const PAPER_SIZES = [10, 20, 30, 40] as const
 const MAX_SIZE = 40
 
-// 乙部書寫題。上限 3 條，同 `DEFAULT_LONG_SESSION` 一致 —— 一條長題目建議用時
-// 5–15 分鐘，四條以上就唔再係「一份可以坐低做完嘅卷」。
-export const WRITTEN_SIZES = [0, 1, 2, 3] as const
-const MAX_WRITTEN = 3
+// 乙部書寫題。上限 15 條，接近完整卷嘅書寫量（甲部 MC 上限維持 40 條）。
+// 細份練習照揀 1–3 條；揀到 10／15 條就係成份卷咁做，建議時限會跟住
+// 每題 suggestedMinutes 累計，唔會扮短卷。題庫存量唔夠時取到幾多得幾多。
+export const WRITTEN_SIZES = [0, 1, 2, 3, 6, 10, 15] as const
+export const MAX_WRITTEN = 15
 
 // ── 確定性 PRNG（mulberry32）——同一 seed 永遠同一序列，跨裝置一致。
 function rngFrom(seedStr: string): () => number {
@@ -77,8 +93,9 @@ export function newSeed(): string {
 // ── code ⇄ spec。code 印喺紙上，學生打得返、掃得返，唔含任何個人資料。
 export function encodePaperCode(spec: PaperSpec): string {
   const parts = [spec.subject, spec.topic || 'all', String(spec.size), spec.seed]
-  // 第 5 段只喺有乙部先加，冇乙部嘅卷號同舊格式逐字相同（見 PaperSpec.written）。
+  // 附加段只喺偏離預設先加：冇乙部＋balanced 難度嘅卷號同舊格式逐字相同。
   if (spec.written && spec.written > 0) parts.push(`w${Math.min(spec.written, MAX_WRITTEN)}`)
+  if (spec.diff && spec.diff !== 'balanced') parts.push(`d${spec.diff}`)
   return parts.join(SEP)
 }
 
@@ -95,30 +112,54 @@ export function answerSheetUrl(spec: PaperSpec): string {
 }
 
 export function decodePaperCode(code: string): PaperSpec | null {
-  const parts = String(code ?? '').trim().toLowerCase().split(SEP)
-  if (parts.length !== 4 && parts.length !== 5) return null
-  const [subject, topic, sizeRaw, seed, writtenRaw] = parts
+  // 卷號容錯：學生可能貼成條對答案連結、全形「～」、卷號前後有空格或大寫。
+  // 只做表面正規化，舊卷號逐字照舊解得返，唔改任何已印出嘅 code 格式。
+  let raw = String(code ?? '').trim()
+  const fromUrl = /[?&]p=([^&\s]+)/.exec(raw)
+  if (fromUrl) {
+    try { raw = decodeURIComponent(fromUrl[1]) } catch { raw = fromUrl[1] }
+  }
+  const parts = raw.toLowerCase().replace(/[～〜]/g, SEP).replace(/\s+/g, '').split(SEP)
+  if (parts.length < 4 || parts.length > 6) return null
+  const [subject, topic, sizeRaw, seed, ...extras] = parts
   const size = Number(sizeRaw)
   if (!subject || !seed || !Number.isInteger(size) || size < 1 || size > MAX_SIZE) return null
 
-  const base = { subject, topic: topic === 'all' ? '' : topic, size, seed }
-  if (parts.length === 4) return base // 四段式 = 冇乙部，`written` 索性唔出現
-
-  const m = /^w(\d+)$/.exec(writtenRaw ?? '')
-  if (!m) return null
-  const written = Number(m[1])
-  if (written < 1 || written > MAX_WRITTEN) return null
-  return { ...base, written }
+  const spec: PaperSpec = { subject, topic: topic === 'all' ? '' : topic, size, seed }
+  // 附加段：w<1-15>（乙部題數）、d<preset>（難度分佈），各最多出現一次。
+  // 格式錯一律當無效，唔靜靜當預設 —— 學生張紙有乙部，開返嚟唔可以話冇。
+  for (const extra of extras) {
+    const w = /^w(\d+)$/.exec(extra)
+    if (w) {
+      if (spec.written !== undefined) return null
+      const written = Number(w[1])
+      if (written < 1 || written > MAX_WRITTEN) return null
+      spec.written = written
+      continue
+    }
+    const d = /^d([a-z]+)$/.exec(extra)
+    if (d && d[1] in PAPER_DIFFICULTY_PRESETS && d[1] !== 'balanced') {
+      if (spec.diff !== undefined) return null
+      spec.diff = d[1] as PaperDifficultyPreset
+      continue
+    }
+    return null
+  }
+  return spec
 }
 
-// ── 3:5:2 分層抽題。刻意【唔】用 localStorage 嘅「做過未」排序（practice 先要），
+// ── 分層抽題（預設 3:5:2，可揀 foundation／challenge preset）。
+// 刻意【唔】用 localStorage 嘅「做過未」排序（practice 先要），
 // 因為一份卷必須喺任何裝置都重建到同一結果 —— 排序只可以由 seed 決定。
-const DIFF_RATIO = { easy: 0.3, medium: 0.5, hard: 0.2 } as const
-
-function pickByDifficulty(ordered: MCQuestion[], size: number): MCQuestion[] {
+function pickByDifficulty(
+  ordered: MCQuestion[],
+  size: number,
+  preset: PaperDifficultyPreset = 'balanced',
+): MCQuestion[] {
   if (ordered.length <= size) return ordered
-  const easy = Math.round(size * DIFF_RATIO.easy)
-  const hard = Math.round(size * DIFF_RATIO.hard)
+  const ratio = PAPER_DIFFICULTY_PRESETS[preset]
+  const easy = Math.round(size * ratio.easy)
+  const hard = Math.round(size * ratio.hard)
   const target = { easy, hard, medium: size - easy - hard }
 
   const buckets: Record<string, MCQuestion[]> = { easy: [], medium: [], hard: [] }
@@ -173,20 +214,23 @@ export function buildWrittenSection(spec: PaperSpec, pool: AnyQuestion[]): Writt
 export function buildPaper(spec: PaperSpec, pool: Question[]): PaperItem[] {
   const mc = pool.filter((q): q is MCQuestion => q.type === 'mc')
   const rnd = rngFrom(`${spec.subject}|${spec.topic}|${spec.size}|${spec.seed}`)
-  const picked = pickByDifficulty(shuffled(mc, rnd), Math.min(spec.size, MAX_SIZE))
+  const picked = pickByDifficulty(shuffled(mc, rnd), Math.min(spec.size, MAX_SIZE), spec.diff ?? 'balanced')
 
   return picked.map((q) => {
     // 每題自己一條 seed 流，令選項次序同樣可重建。
     const optRnd = rngFrom(`${spec.seed}|${q.id}`)
-    const order = shuffled(
-      q.options.map((_, i) => i),
-      optRnd,
-    )
+    const order = optionsHaveFixedLabels(q.options, q.optionsEn)
+      ? q.options.map((_, i) => i)
+      : shuffled(
+          q.options.map((_, i) => i),
+          optRnd,
+        )
     return {
       question: q,
       options: order.map((i) => q.options[i]),
       optionsEn: order.map((i) => q.optionsEn?.[i] ?? q.options[i]),
       answerIndex: order.indexOf(q.correctIndex),
+      optionOrder: order,
     }
   })
 }

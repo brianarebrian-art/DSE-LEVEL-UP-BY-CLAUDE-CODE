@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import PracticeEstimateWarning from '@/components/PracticeEstimateWarning'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronLeft, Share2, RotateCcw, ClipboardCopy, ClipboardCheck } from 'lucide-react'
 import { getPracticePerformanceBand, PRACTICE_BAND_LABEL } from '@/lib/practiceBand'
@@ -13,12 +14,11 @@ import { getSubject } from '@/data/subjects'
 import { useLocale } from '@/lib/i18n'
 import { useAuthSession } from '@/lib/auth/session'
 import { signInWithGoogle } from '@/lib/auth/google-auth'
-import Mascot from '@/components/Mascot'
 import { SITE_ORIGIN, OFFICIAL_SOCIAL } from '@/lib/site'
 import ExternalLinkGate from '@/components/ExternalLinkGate'
 import SignInNote from '@/components/SignInNote'
+import { SignInBenefits, GuestStorageNote } from '@/components/SignInBenefits'
 import SessionFeedback from '@/components/SessionFeedback'
-import { StudentBankDisclosure } from '@/components/practice/StudentBankDisclosure'
 import { upcomingReviews, type DueItem } from '@/lib/reviewSchedule'
 import EncouragementWall from '@/components/EncouragementWall'
 import { useQuiet } from '@/lib/quietMode'
@@ -26,11 +26,13 @@ import ShareStatsCardButton from '@/components/ShareStatsCardButton'
 import { type DailyStatsCardData } from '@/components/DailyStatsCard'
 import { buildCauseCardData } from '@/lib/causeCard'
 import { resultNextSteps } from '@/lib/resultNextSteps'
+import { breakdownFromLegacy, weakestFromBreakdown, type TopicBreakdown } from '@/lib/resultSummary'
 import { withFromResult } from '@/lib/practiceCount'
 import { isAuthUiEnabled, mayStartGuestPractice } from '@/lib/guestPracticeQuota'
 import { getReverseLog } from '@/lib/reverseLog'
 import { formatStudyDay, hkDayString } from '@/lib/hkTime'
 import SpotIcon from '@/src/components/ui/SpotIcon'
+import { trackAggregateEvent } from '@/lib/attribution'
 
 interface TopicResult {
   topic: string
@@ -56,6 +58,9 @@ interface StoredResult {
   submitted?: { questionId: string; selectedZh: string | null }[]
   /** 課題顯示名稱 → 課題 id（2026-09-30 起）。舊記錄冇呢欄，就唔出「練返最弱課題」。 */
   topicIds?: Record<string, string>
+  wrong?: number
+  skipped?: number
+  topicBreakdown?: TopicBreakdown[]
 }
 
 /**
@@ -193,16 +198,21 @@ export default function ResultPageClient() {
   }, [status])
 
   const displayScore = useCountUp(result?.score ?? 0, 280) // Phase 4：短 enter，唔慶祝
-  const displayPct = useCountUp(
-    result ? Math.round((result.score / result.total) * 100) : 0,
-    280
-  )
 
   // After the free unsigned set, practise-again must go through Google (Fluid CPU).
   const guestMustSignIn =
     isAuthUiEnabled() &&
     status === 'unauthenticated' &&
     !mayStartGuestPractice({ authStatus: status, authUiEnabled: true })
+
+  // 聚合量度：未登入結果頁登入／同步提示出現一次；dismiss 只計明確次要行動。
+  const signupPromptViewedRef = useRef(false)
+  useEffect(() => {
+    if (signupPromptViewedRef.current) return
+    if (!checked || !result || status !== 'unauthenticated') return
+    signupPromptViewedRef.current = true
+    trackAggregateEvent('signup_prompt_view', { placement: 'result_signup_prompt' })
+  }, [checked, result, status])
 
   if (!checked) {
     return (
@@ -246,10 +256,30 @@ export default function ResultPageClient() {
     )
   }
 
-  const barWidth = Math.round((result.score / result.total) * 100)
+  // 跳過唔係答錯：新記錄有 wrong/skipped；舊記錄用 submitted 數跳過；
+  // 再舊就冇得拆，照舊 wrong = total - score、skipped = 0，唔估。
+  const submittedSkipped = Array.isArray(result.submitted)
+    ? result.submitted.filter((s) => s.selectedZh === null).length
+    : null
+  const skippedCount =
+    typeof result.skipped === 'number' && typeof result.wrong === 'number' &&
+    result.score + result.wrong + result.skipped === result.total
+      ? result.skipped
+      : submittedSkipped !== null && submittedSkipped <= result.total - result.score
+        ? submittedSkipped
+        : 0
+  const wrongCount = result.total - result.score - skippedCount
+  const answeredCount = result.score + wrongCount
+  const breakdown: TopicBreakdown[] =
+    Array.isArray(result.topicBreakdown) &&
+    result.topicBreakdown.reduce((n, r) => n + r.correct + r.wrong + r.skipped, 0) === result.total
+      ? result.topicBreakdown
+      : breakdownFromLegacy(result.topicResults)
+  const weakest = weakestFromBreakdown(breakdown)
+  const barWidth = answeredCount > 0 ? Math.round((result.score / answeredCount) * 100) : 0
   // 2026-09-30（改進循環 2）：原本由十題推出 DSE 等級（5**、5* …），又畫等級刻度、
   // 「距離下一級差幾分」。十題改寫題撐唔起一個考評局等級，所以改為只講本節表現。
-  const band = getPracticePerformanceBand(result.score, result.total)
+  const band = getPracticePerformanceBand(result.score, answeredCount)
   const bandLabel = locale === 'en' ? PRACTICE_BAND_LABEL[band].en : PRACTICE_BAND_LABEL[band].zh
   const formatTime = (s: number) => `${Math.floor(s / 60)}${r.timeMin}${s % 60}${r.timeSec}`
 
@@ -270,28 +300,29 @@ export default function ResultPageClient() {
   // 戰績卡真數據 —— 只用 REAL session 數據；無虛構 JUPAS/搶分數/streak。
   // Morandi share colours（同 DailyStatsCard SHARE_CARD_COLORS；html2canvas 要字面 hex）
   const tierMeta: { key: TierKey; label: string; color: string }[] = [
-    { key: 'easy', label: locale === 'en' ? 'Foundation' : '補底', color: '#7A9E7E' },
-    { key: 'medium', label: locale === 'en' ? 'Standard' : '普通', color: '#B8956F' },
-    { key: 'hard', label: locale === 'en' ? 'Top-tier' : '拔尖', color: '#8A9FB8' },
+    { key: 'easy', label: locale === 'en' ? 'Foundation questions' : '基礎題', color: '#7A9E7E' },
+    { key: 'medium', label: locale === 'en' ? 'Standard questions' : '標準題', color: '#B8956F' },
+    { key: 'hard', label: locale === 'en' ? 'Harder questions' : '較難題', color: '#8A9FB8' },
   ]
   const cardTiers = dr
     ? tierMeta.filter((m) => dr[m.key].total > 0).map((m) => ({ label: m.label, correct: dr[m.key].correct, total: dr[m.key].total, color: m.color }))
     : []
-  const ratioSorted = [...result.topicResults].filter((tt) => tt.total > 0).sort((a, b) => b.correct / b.total - a.correct / a.total)
-  const bestTopic = ratioSorted[0]
-  const worstTopic = ratioSorted[ratioSorted.length - 1]
+  const bestTopic = breakdown.find(
+    (r) => r.correct > 0 && r.wrong === 0 && r.topic !== weakest?.topic,
+  )
+  const worstTopic = weakest ?? undefined
   const cardData: DailyStatsCardData = {
     date: formatStudyDay(studyAt ?? 0, locale === 'en'),
     subject: subjName,
     questionsDone: result.total,
-    accuracy: Math.round((result.score / result.total) * 100),
+    accuracy: answeredCount > 0 ? Math.round((result.score / answeredCount) * 100) : 0,
     correctCount: result.score,
     totalCount: result.total,
     timeSpent: formatTime(result.elapsed),
     avgPerQuestion: formatTime(Math.round(result.elapsed / Math.max(1, result.total))),
     tiers: cardTiers,
-    strengthTopic: bestTopic && bestTopic.correct === bestTopic.total && bestTopic.topic !== worstTopic?.topic ? bestTopic.topic : undefined,
-    focusTopic: worstTopic && worstTopic.correct < worstTopic.total ? worstTopic.topic : undefined,
+    strengthTopic: bestTopic?.topic,
+    focusTopic: worstTopic?.topic,
     siteUrl: siteHost || SITE_ORIGIN.replace(/^https:\/\//, ''),
   }
   // UX audit A2 (c): the cause card, shared instead of the score card by default.
@@ -304,13 +335,10 @@ export default function ResultPageClient() {
   // Name/Class stay as blanks for the student to complete.
   const buildTeacherReport = (): string => {
     const divider = '-'.repeat(50)
-    const pct = Math.round((result.score / result.total) * 100)
     const date = hkDayString(studyAt ?? 0)
-    const ranked = [...result.topicResults].sort(
-      (a, b) => a.correct / a.total - b.correct / b.total
- )
- const weak = ranked.filter((tr) => tr.correct / tr.total < 1)
-    const weakLines = (weak.length ? weak : ranked).slice(0, 2)
+    const weakLines = weakest
+      ? [{ topic: weakest.topic, correct: weakest.correct, total: weakest.correct + weakest.wrong }]
+      : []
     const en = locale === 'en'
     const weaknesses = weakLines.length
       ? weakLines.map((tr) => `- ${tr.topic} (${tr.correct}/${tr.total})`).join('\n')
@@ -318,24 +346,24 @@ export default function ResultPageClient() {
     const topWeak = weakLines[0]?.topic
     const actions = topWeak
       ? en
-        ? `Practise ${weakLines.map((w) => w.topic).join(' and ')} next; read the worked solutions, then try another set on the same topic.`
-        : `下一步集中練習 ${weakLines.map((w) => w.topic).join('、')}；先重溫詳解，再做一組同課題練習。`
+        ? `Read the worked solutions for ${weakLines.map((w) => w.topic).join(' and ')} next, then try another set on the same topic, step by step. A wrong answer is not failure. It is a chance to see clearly.`
+        : `下一步先睇 ${weakLines.map((w) => w.topic).join('、')} 嘅詳解，再一步一步做一組同課題練習。答錯唔係失敗，係睇清楚嘅機會。`
       : en
         ? 'Keep going: try a timed set to practise exam pacing.'
         : '保持節奏：試做一份計時練習，練習考試步速。'
     return [
-      en ? '[DSE Level Up — Student Diagnostic Report]' : '【DSE Level Up — 學生診斷報告】',
+      en ? '[DSE Level Up — Practice record to share with my teacher]' : '【DSE Level Up — 練習紀錄，分享畀老師】',
       divider,
       en ? 'Student Name: ____________________' : '學生姓名：____________________',
       en ? 'Class & No.: ____________________' : '班別及學號：____________________',
       `${en ? 'Date' : '日期'}: ${date}`,
       `${en ? 'Subject Evaluated' : '評估科目'}: ${subjName}`,
       divider,
-      `${en ? 'Correct' : '答對'}: ${result.score}/${result.total} (${pct}%)`,
+      `${en ? 'Chosen' : '揀中'}: ${result.score}/${answeredCount}${skippedCount ? ` (${en ? 'skipped' : '跳過'} ${skippedCount})` : ''}`,
       `${en ? 'This session' : '本節表現'}: ${bandLabel}`,
-      en ? 'Core Blind Spots Identified:' : '已識別核心盲點：',
+      en ? 'Topics I would like to revisit together:' : '我想一齊重溫嘅課題：',
       weaknesses,
-      `${en ? 'Recommended Actions' : '建議行動'}: ${actions}`,
+      `${en ? 'One next step I can take' : '我可以行嘅下一步'}: ${actions}`,
       divider,
       en ? '*Generated by DSE Level Up — free DSE practice for everyone.' : '*由 DSE Level Up 生成 —— 免費 DSE 練習，人人可用。',
     ].join('\n')
@@ -357,7 +385,7 @@ export default function ResultPageClient() {
             <ChevronLeft size={20} aria-hidden />
             {locale === 'en' ? 'Home' : '主頁'}
           </Link>
-          <p className="min-w-0 truncate text-sm font-semibold text-ink">{subjName}</p>
+          <p className="min-w-0 line-clamp-2 break-words text-right text-sm font-semibold text-ink">{subjName}</p>
         </div>
         <div
           className="grid gap-1"
@@ -369,72 +397,82 @@ export default function ResultPageClient() {
           aria-label={locale === 'en' ? 'Progress' : '進度'}
         >
           {Array.from({ length: result.total }, (_, i) => (
-            <span key={i} className="h-2 rounded-full bg-accent" />
+            <span key={i} className="fill-bar h-2 origin-left rounded-full bg-accent" style={{ animationDelay: `${i * 40}ms` }} />
           ))}
         </div>
         <p className="-mt-4 text-right text-xs text-ink-muted">{result.total} / {result.total}</p>
 
-        <section className="rounded-[var(--radius-card)] border border-line bg-surface-raised px-5 pb-6 pt-6 text-center">
-          <div className="mx-auto mb-3 flex h-[88px] w-[88px] items-center justify-center rounded-full bg-surface-sunken">
-            <Mascot pose="reading" height={64} />
-          </div>
+        <section className="achievement-pop rounded-[var(--radius-card)] border border-line bg-surface-raised px-5 pb-6 pt-6 text-center">
+          {/* 官方吉祥物慶祝姿勢（綠 hoodie，跟首頁同一隻） */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/mascot-celebrate.svg" alt="" aria-hidden width={640} height={515} className="mascot mx-auto mb-2 w-44 rounded-2xl object-cover sm:w-52" />
           <h1 className="font-serif text-[1.875rem] font-bold leading-snug text-ink">
             {locale === 'en'
-              ? `These ${result.total} questions are done.`
-              : `呢份 ${result.total} 題已完成。`}
+              ? `These ${result.total} questions are done. You took this step.`
+              : `呢份 ${result.total} 題已完成。你已經行咗呢一步。`}
           </h1>
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="mt-5 grid grid-cols-3 gap-3">
             <div className="rounded-[var(--radius-control)] bg-surface-sunken px-2 py-3">
               <b className="block text-[2.125rem] font-semibold leading-tight text-success">{result.score}</b>
               <span className="text-sm text-ink-muted">{locale === 'en' ? 'Chosen' : '揀中'}</span>
             </div>
             <div className="rounded-[var(--radius-control)] bg-surface-sunken px-2 py-3">
-              <b className="block text-[2.125rem] font-semibold leading-tight text-ink">{result.total - result.score}</b>
+              <b className="block text-[2.125rem] font-semibold leading-tight text-ink">{wrongCount}</b>
               <span className="text-sm text-ink-muted">{locale === 'en' ? 'Not chosen' : '未揀中'}</span>
             </div>
+            <div className="rounded-[var(--radius-control)] bg-surface-sunken px-2 py-3">
+              <b className="block text-[2.125rem] font-semibold leading-tight text-ink">{skippedCount}</b>
+              <span className="text-sm text-ink-muted">{locale === 'en' ? 'Skipped' : '跳過'}</span>
+            </div>
           </div>
-          {guestMustSignIn ? (
-            <button
-              type="button"
-              onClick={() => {
-                void signInWithGoogle(
-                  result.subjectId
-                    ? `/practice?subject=${encodeURIComponent(result.subjectId)}`
-                    : '/practice',
-                )
-              }}
-              className="mt-5 flex h-14 w-full items-center justify-center rounded-[var(--radius-control)] bg-accent-strong text-[17px] font-bold text-on-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {locale === 'en' ? 'Sign in with Google to continue' : '登入 Google 後繼續練習'}
-            </button>
-          ) : (
-            <Link
-              href={result.subjectId ? `/practice?subject=${encodeURIComponent(result.subjectId)}` : '/#quick-start'}
-              className="mt-5 flex h-14 w-full items-center justify-center rounded-[var(--radius-control)] bg-accent-strong text-[17px] font-bold text-on-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {locale === 'en' ? `Another ${result.total}` : `再開 ${result.total} 題`}
-            </Link>
+          {skippedCount > 0 && (
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              {locale === 'en'
+                ? `You skipped ${skippedCount} this session. Skips do not count as wrong. Pick one and read its explanation slowly.`
+                : `今節跳過咗 ${skippedCount} 題，唔計答錯。可以揀一題慢慢睇解析。`}
+            </p>
           )}
-          <Link
-            href="/subjects"
-            className="mt-5 inline-flex min-h-12 items-center font-bold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {locale === 'en' ? 'Pick another subject' : '揀其他科目'}
-            <span aria-hidden>{' →'}</span>
-          </Link>
+          <a href="#result-review" className="mt-5 flex h-14 w-full items-center justify-center rounded-[var(--radius-control)] bg-accent-strong text-[17px] font-bold text-on-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent">
+            {locale === 'en' ? 'Review the explanations' : '睇返解析'}
+          </a>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+            {!guestMustSignIn && (
+              <Link href={result.subjectId ? `/practice?subject=${encodeURIComponent(result.subjectId)}` : '/#quick-start'} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
+                {locale === 'en' ? 'Practise another set' : '再練一節'}
+              </Link>
+            )}
+            <Link href="/subjects" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
+              {locale === 'en' ? 'Pick another topic' : '揀其他課題'}
+            </Link>
+          </div>
+          {guestMustSignIn && (
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+              {locale === 'en' ? 'Visitors get one set of 10 questions a day. ' : '訪客每日 1 節 10 題。'}
+              <button type="button" onClick={() => { void signInWithGoogle(result.subjectId ? `/practice?subject=${encodeURIComponent(result.subjectId)}` : '/practice') }} className="inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4">
+                {locale === 'en' ? 'Sign in for unlimited practice and, after you agree, sync' : '登入後無限練習，同意後先同步'}
+              </button>
+              {locale === 'en' ? ', or come back tomorrow. Mood records are never uploaded.' : '，或者明日再嚟。情緒記錄唔上雲。'}
+            </p>
+          )}
         </section>
 
         <section className="rounded-[var(--radius-card)] border border-line bg-surface-sunken p-4 pr-16 text-sm leading-relaxed text-ink-muted">
           <p>
             {guestMustSignIn
               ? locale === 'en'
-                ? 'You have finished the free trial set. Sign in with Google to keep practising for free and save progress across devices.'
-                : '你已完成免費試用額度。登入 Google 帳戶後可繼續免費練習，並保存跨裝置進度。'
+                ? 'Today’s free set is done. Sign in for unlimited practice, or come back tomorrow.'
+                : '今日免費嗰節做完喇。登入後無限練習，或者明日再嚟。'
               : locale === 'en'
                 ? 'To keep this progress, sync with Google. Skipping is fine — you can start another set whenever you want.'
                 : '想記住進度，可用 Google 同步。唔同步都得，隨時可以再開另一份。'}
           </p>
-          {status !== 'authenticated' && !user && (
+          {guestMustSignIn && (
+            <>
+              <SignInBenefits en={locale === 'en'} className="mt-3" />
+              <GuestStorageNote en={locale === 'en'} className="mt-3" />
+            </>
+          )}
+          {status !== 'authenticated' && !user && !guestMustSignIn && (
             <button
               type="button"
               onClick={() => { void signInWithGoogle('/result') }}
@@ -462,11 +500,9 @@ export default function ResultPageClient() {
         <div className="bg-surface-raised border border-line rounded-2xl p-8 text-center">
           {/* 2026-09-30（LOOP 42）：此頁原本冇 h1，讀屏用戶以標題導航時由 h2 開始。 */}
           <p className="mb-2 text-sm font-medium text-ink-muted">{locale === 'en' ? 'This session' : '本節分數'}</p>
- <div className="text-5xl sm:text-6xl font-medium mb-1 text-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>
- <span className="sr-only">{locale === 'en' ? 'Correct: ' : '正確：'}</span>
-            {displayScore} / {result.total}
-          </div>
- <div className="text-ink-muted mb-4" style={{ fontVariantNumeric: 'tabular-nums' }}>{displayPct}%</div>
+ <p className="text-ink-muted mb-4 text-sm" style={{ fontVariantNumeric: 'tabular-nums' }}>
+            {locale === 'en' ? `${displayScore} of ${answeredCount} answered chosen` : `答咗嘅題入面揀中 ${displayScore} / ${answeredCount}`}
+          </p>
 
  <p className="mb-2 text-base text-ink">
             {r.bandLead}
@@ -475,9 +511,7 @@ export default function ResultPageClient() {
  <p className="max-w-md mx-auto mb-6 text-xs leading-relaxed text-ink-muted">
             {band === 'insufficient' ? r.bandTooFew : r.bandNote}
           </p>
-          <div className="mx-auto mb-2 max-w-md text-left">
-            <StudentBankDisclosure />
-          </div>
+          <div className="mx-auto mb-6 max-w-md"><PracticeEstimateWarning /></div>
 
           {/* 服務端覆核結果。語氣係【安心】唔係【監察】—— 呢個數係核對過嘅，
               你可以信。對唔上時亦唔指控學生（答案庫本身就喺瀏覽器，覆核擋唔到
@@ -502,15 +536,19 @@ export default function ResultPageClient() {
         {/* 下一步（UX 循環 LOOP 7，2026-09-30）：原本在頁底、教師報告及 IG 卡之後（360×800 實測 y≈2,470）。
             現在緊接分數之後。規則見 lib/resultNextSteps.ts。 */}
         {(() => {
-          const steps = resultNextSteps({ ...result, log: getReverseLog() })
+          const steps = resultNextSteps({
+            ...result,
+            topicResults: breakdown.map((r) => ({ topic: r.topic, correct: r.correct, total: r.correct + r.wrong })),
+            log: getReverseLog(),
+          })
           const en = locale === 'en'
           if (guestMustSignIn) {
             return (
               <nav aria-label={en ? 'Next steps' : '下一步'} className="no-print space-y-3">
                 <p className="text-sm leading-relaxed text-ink-muted">
                   {en
-                    ? 'Sign in with Google to open another practice set. It stays free.'
-                    : '登入 Google 後即可再開一節練習，仍然完全免費。'}
+                    ? 'Today’s free set is done. Sign in for unlimited practice, or come back tomorrow for another free set. Basic features are free with no ads, and signing in never starts a charge.'
+                    : '今日免費嗰節做完喇。登入後無限練習，或者明日再嚟做多一節。基本功能免費，冇廣告，登入唔會自動收費。'}
                 </p>
                 <button
                   type="button"
@@ -520,10 +558,18 @@ export default function ResultPageClient() {
                   {en ? 'Continue with Google' : '用 Google 繼續'}
                 </button>
                 <Link
-                  href={steps.topicsHref}
+                  href="/notes"
+                  onClick={() => trackAggregateEvent('signup_prompt_dismiss', { placement: 'result_signup_prompt', secondary_action: 'notes' })}
                   className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface-raised py-3 text-ink-soft transition-[colors,transform] duration-100 hover:bg-surface-sunken"
                 >
-                  {r.pickTopic} <ArrowRight size={16} aria-hidden />
+                  {en ? 'Read subject notes (no sign-in needed)' : '睇學科筆記（唔使登入）'} <ArrowRight size={16} aria-hidden />
+                </Link>
+                <Link
+                  href={result.subjectId ? `/paper-warrior?subject=${encodeURIComponent(result.subjectId)}` : '/paper-warrior'}
+                  onClick={() => trackAggregateEvent('print_entry_click', { placement: 'result', ...(result.subjectId ? { subject: result.subjectId } : {}) })}
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface-raised px-4 py-3 text-center text-ink-soft transition-[colors,transform] duration-100 hover:bg-surface-sunken"
+                >
+                  {en ? 'Try the same subject on paper. Every account gets 1 free trial printable paper.' : '用紙筆做同一科。每個帳戶有 1 份列印卷免費試。'}
                 </Link>
               </nav>
             )
@@ -576,6 +622,13 @@ export default function ResultPageClient() {
                   {r.pickTopic} <ArrowRight size={16} aria-hidden />
  </Link>
  </div>
+ <Link
+                  href={result.subjectId ? `/paper-warrior?subject=${encodeURIComponent(result.subjectId)}` : '/paper-warrior'}
+                  onClick={() => trackAggregateEvent('print_entry_click', { placement: 'result', ...(result.subjectId ? { subject: result.subjectId } : {}) })}
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface-raised px-4 py-3 text-center text-ink-soft transition-[colors,transform] duration-100 hover:bg-surface-sunken"
+                >
+                  {en ? 'Try the same subject on paper. Every account gets 1 free trial printable paper.' : '用紙筆做同一科。每個帳戶有 1 份列印卷免費試。'}
+                </Link>
  </nav>
           )
         })()}
@@ -616,60 +669,62 @@ export default function ResultPageClient() {
  </div>
  <div className="flex justify-between text-xs text-ink-muted tabular-nums">
  <span>0</span>
- <span>{result.total}</span>
+ <span>{answeredCount}</span>
  </div>
  <div className="mt-4 text-xs text-ink-muted text-center">
             {r.timeUsedA}{formatTime(result.elapsed)}
           </div>
  </div>
 
- <DiscoveryStrip startedAt={result.startedAt} en={locale === 'en'} attempted={result.total} />
+ <DiscoveryStrip startedAt={result.startedAt} en={locale === 'en'} attempted={answeredCount} />
 
         {/* 聽日有嘢等你 —— 回訪鉤子。擺喺發現卡之後：先講「今日你搞明白咗乜」，
             再講「聽日有咩等緊你」，順序同學生嘅情緒節奏一致。 */}
         <TomorrowStrip en={locale === 'en'} />
 
         {/* Topic breakdown */}
-        <div className="bg-surface-raised border border-line rounded-2xl p-6">
+        <div id="result-review" className="scroll-mt-24 bg-surface-raised border border-line rounded-2xl p-6">
  <div className="text-sm font-medium text-ink mb-4">{r.topicAnalysis}</div>
  <div className="space-y-3">
-            {result.topicResults.map((tr) => {
-              const pct = Math.round((tr.correct / tr.total) * 100)
+            {breakdown.map((tr) => {
+              const answered = tr.correct + tr.wrong
+              const pct = answered > 0 ? Math.round((tr.correct / answered) * 100) : 0
+              const en = locale === 'en'
               return (
                 <div key={tr.topic}>
- <div className="flex justify-between text-sm mb-1">
- <span className="text-ink-soft">{tr.topic}</span>
- <span
-                      className={pct >= 80 ? 'text-accent' : pct >= 50 ? 'text-gold' : 'text-rose'}
-                    >
-                      {tr.correct}/{tr.total}
+                  <div className="flex justify-between gap-3 text-sm mb-1">
+                    <span className="text-ink-soft">{tr.topic}</span>
+                    <span className={answered === 0 ? 'text-ink-muted' : pct >= 80 ? 'text-accent' : pct >= 50 ? 'text-gold' : 'text-rose'}>
+                      {en
+                        ? `Chosen ${tr.correct} · Wrong ${tr.wrong} · Skipped ${tr.skipped}`
+                        : `揀中 ${tr.correct} · 答錯 ${tr.wrong} · 跳過 ${tr.skipped}`}
                     </span>
- </div>
- <div className="h-1.5 bg-line rounded-full overflow-hidden">
- <div
-                      className={`h-full w-full origin-left rounded-full ${pct >= 80 ? 'bg-accent' : pct >= 50 ? 'bg-gold' : 'bg-rose'}`}
-                      style={{ transform: `scaleX(${pct / 100})` }}
-                    />
- </div>
- </div>
- )
- })}
- </div>
-
-          {/* Weakest topic recommendation */}
-          {(() => {
-            const weak = [...result.topicResults].sort(
-              (a, b) => a.correct / a.total - b.correct / b.total
- )[0]
- if (weak && weak.correct / weak.total < 0.8) {
-              return (
-                <div className="mt-4 p-3 bg-surface-sunken border-l-[3px] border-gold rounded-xl text-sm text-ink">
-                  {r.weakAdviceA}<strong>{weak.topic}</strong>{r.weakAdviceB}{weak.correct}/{weak.total}{r.weakAdviceC}
+                  </div>
+                  {answered > 0 && (
+                    <div className="h-1.5 bg-line rounded-full overflow-hidden">
+                      <div
+                        className={`h-full w-full origin-left rounded-full ${pct >= 80 ? 'bg-accent' : pct >= 50 ? 'bg-gold' : 'bg-rose'}`}
+                        style={{ transform: `scaleX(${pct / 100})` }}
+                      />
+                    </div>
+                  )}
                 </div>
- )
- }
- })()}
- </div>
+              )
+            })}
+          </div>
+
+          {weakest ? (
+            <div className="mt-4 p-3 bg-surface-sunken border-l-[3px] border-gold rounded-xl text-sm text-ink">
+              {r.weakAdviceA}<strong>{weakest.topic}</strong>{r.weakAdviceB}{weakest.correct}/{weakest.correct + weakest.wrong}{r.weakAdviceC}
+            </div>
+          ) : skippedCount > 0 ? (
+            <div className="mt-4 p-3 bg-surface-sunken border-l-[3px] border-gold rounded-xl text-sm text-ink">
+              {locale === 'en'
+                ? 'No topic needs strengthening from this session yet. The skipped questions are a good place to start reading explanations.'
+                : '今節未有課題要特別加強。跳過咗嘅題，可以做睇解析嘅起點。'}
+            </div>
+          ) : null}
+        </div>
 
         {/* Teacher hand-in tool — copies the fixed report template to clipboard */}
         <button
@@ -724,6 +779,22 @@ export default function ResultPageClient() {
 
         {/* 過來人打氣牆（Sarah — 完成練習嘅情緒時刻） */}
         {!quiet && <EncouragementWall />}
+
+        {/* Peak-End：最後印象係「今日行咗一步，休息都得」，
+            唔係催再做一節、唔係推銷。下一步上面已經俾咗，呢度只收尾。 */}
+        <section className="ux-peak-end" aria-label={locale === 'en' ? 'A gentle close' : '溫柔收尾'}>
+          <p className="text-base font-semibold text-ink">
+            {locale === 'en' ? 'You showed up and finished this set. That counts.' : '你嚟咗，仲做完咗呢節。呢一步算數。'}
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+            {locale === 'en'
+              ? 'Stopping here is a complete choice. Rest is part of learning.'
+              : '喺呢度停，係一個完整嘅選擇。休息係學習嘅一部分。'}
+          </p>
+          <Link href="/relax" prefetch={false} className="btn-text mt-2 !px-0 text-sm font-semibold">
+            {locale === 'en' ? 'Take a breathing break' : '去呼吸空間抖一抖'}
+          </Link>
+        </section>
 
         {/* Disclaimer */}
         <p className="text-xs text-ink-muted text-center">

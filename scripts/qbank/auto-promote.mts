@@ -33,9 +33,19 @@
 // ============================================================================
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { basename } from 'node:path'
+import { createRequire } from 'node:module'
 import { gateRow, toReviewedQuestion, norm } from './_gate.mjs'
-import { loadSubjectQuestions } from '../../data/questions/load.ts'
-import { getSubjectTopics } from '../../data/questions/index.ts'
+
+// tsx 4 runs this .mts file as ESM while the repository's .ts banks expose
+// CommonJS-compatible exports. Use the same bridge as the agent smoke harness;
+// otherwise --dry fails before the duplicate/topic gates execute.
+const require = createRequire(import.meta.url)
+const { loadSubjectQuestions } = require('../../data/questions/load.ts') as {
+  loadSubjectQuestions: (subjectId: string) => Promise<unknown[]>
+}
+const { getSubjectTopics } = require('../../data/questions/index.ts') as {
+  getSubjectTopics: (subjectId: string) => { id: string; zh: string; en?: string }[]
+}
 
 const args = process.argv.slice(2)
 const arg = (n: string, d: string | null = null) => {

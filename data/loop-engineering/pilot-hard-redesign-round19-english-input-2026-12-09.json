@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T05:01:00Z",
+  "items": [
+    {
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "topic": "grammar",
+      "topicZh": "Grammar",
+      "difficulty": "hard",
+      "year": 2024,
+      "question": "Identify the sentence with correct subject–verb agreement:",
+      "options": [
+        "The team of researchers has published its findings.",
+        "The team of researchers have published its findings.",
+        "The team of researchers has published their findings.",
+        "The team of researchers having published its findings."
+      ],
+      "correctIndex": 0,
+      "explanation": "Treated as a single unit, \"the team\" takes a singular verb \"has\" and singular pronoun \"its\". Mixing \"has\" with \"their\" or \"have\" with \"its\" creates inconsistency.",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "第十八輪獨立 validator=88；difficulty_realism=11、randomization=7。雖然答案唯一，但 distractors 有明顯 tense/pronoun 錯誤，易靠表面排除。",
+          "第十九輪改為四個完整 proofreading 版本，而不是單純填空；每個版本要有至少四個互相依賴語法點，包括主謂一致、時態／時態先後、關係代詞、被動或分詞結構。",
+          "四個版本的錯誤要細微且分散，不能一眼看出；上下文清楚提供時間、先行詞和句法關係，只有一個版本全部正確。",
+          "維持 standard English grammar、原創、DSE 公平、自然英文；逐項 explanation 必須可驗證，若有歧義就 reject。"
+        ]
+      }
+    }
+  ]
+}

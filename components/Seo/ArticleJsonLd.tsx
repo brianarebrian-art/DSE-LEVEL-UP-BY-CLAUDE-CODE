@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { SITE_ORIGIN } from '@/lib/site'
 import { ARTICLE_DATES } from '@/lib/articleDates'
 import { JsonLd } from '@/components/Seo/JsonLd'
+import type { Locale } from '@/lib/dictionary'
 
 // 文章型頁面嘅 Article 結構化資料 ＋ 頁底可見日期（server component）。
 //
@@ -11,8 +12,7 @@ import { JsonLd } from '@/components/Seo/JsonLd'
 // 點解日期要【可見】：JSON-LD 係畀機器讀嘅，讀者睇唔到。一個只喺 JSON-LD 聲稱
 // 「2026-09-15 更新」而頁面冇講嘅日期，讀者核實唔到 —— 同一句話要兩邊都講。
 //
-// publisher 冇 logo：Google 對 Article 嘅 logo 係「建議」唔係「必須」，而本站
-// 唯一嘅標誌係 SVG（public/icons/owl.svg），唔確定會唔會被接受。寧願唔填，都唔填
+// publisher 冇 logo：Google 對 Article 嘅 logo 係「建議」唔係「必須」。寧願唔填，都唔填
 // 一個可能無效嘅值。image 用 app/opengraph-image.tsx 生成嘅 PNG。
 
 /** YYYY-MM-DD → YYYY-MM-DD（驗證過格式）。規格：new Date(d).toISOString().split('T')[0] */
@@ -24,6 +24,7 @@ export default function ArticleJsonLd({
   route,
   meta,
   visibleHeadline,
+  locale = 'zh',
 }: {
   /** 例如 '/about' —— 用嚟查日期同組 URL */
   route: string
@@ -31,6 +32,8 @@ export default function ArticleJsonLd({
   meta: Metadata
   /** Use the visible H1 where it differs from the search title. */
   visibleHeadline?: string
+  /** metadata 嘅語言，決定 JSON-LD inLanguage。預設 zh，同改版前一樣。 */
+  locale?: Locale
 }) {
   const dates = ARTICLE_DATES[route]
   if (!dates) return null
@@ -53,7 +56,7 @@ export default function ArticleJsonLd({
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
     image: `${SITE_ORIGIN}/opengraph-image`,
-    inLanguage: 'zh-HK',
+    inLanguage: locale === 'en' ? 'en-HK' : 'zh-HK',
   }
 
   return (

@@ -25,7 +25,7 @@ export const TIERS: readonly Difficulty[] = ['easy', 'medium', 'hard'] as const
 export interface StreakState {
   /** 連續答對數（答錯即歸零） */
   correct: number
-  /** 連續答錯數（答啱即歸零） */
+  /** 連續答錯數（揀中即歸零） */
   wrong: number
 }
 

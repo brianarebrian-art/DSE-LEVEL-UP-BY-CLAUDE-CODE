@@ -1,39 +1,39 @@
 import { PageBreadcrumb } from '@/components/Seo/SeoNavigation'
 import { completeSeoMetadata } from '@/lib/seo'
+import { getServerLocale } from '@/lib/serverLocale'
 import { getActiveSubjects } from '@/data/subjects'
-import { SUBJECT_SUMMARY, TOTAL_QUESTIONS } from '@/data/questions/summary.generated'
 import { SITE_ORIGIN } from '@/lib/site'
 import { JsonLd } from '@/components/Seo/JsonLd'
 import SubjectsView from './SubjectsView'
 
 const active = getActiveSubjects()
-const SUBJECT_COUNT = active.length
 
-export const metadata = completeSeoMetadata({
-  title: '科目總覽 | DSE Level Up', // i18n-exempt: zh-Hant fixed search metadata
-  // 150 Unicode chars at current SUBJECT_COUNT／TOTAL_QUESTIONS（seo description gate）。
-  description: `瀏覽 DSE Level Up 提供的 ${SUBJECT_COUNT} 個香港 DSE 學科練習入口（合共 ${TOTAL_QUESTIONS} 條原創改寫題），按科目查看課題範圍與可用題型；不同科目的內容和考核形式並不相同，頁面會以實際題庫為準，不把未提供的卷別或技能宣稱為已涵蓋，材料均非 HKEAA 官方試題或評分安排。學生可由此選科後開始練習。`, // i18n-exempt: zh-Hant fixed search metadata
-}, '/subjects')
+export async function generateMetadata() {
+  const locale = await getServerLocale()
+  const en = locale === 'en'
+  return completeSeoMetadata({
+    title: en ? 'HKDSE subjects | Diploma subject practice | DSE Level Up' : 'HKDSE 科目總覽｜文憑試科目練習 | DSE Level Up',
+    description: en ? 'HKDSE subjects overview: choose original practice by subject and topic and see the question types available. Core features free, no ads; not HKEAA papers.' : 'HKDSE 文憑試科目總覽：按科目與課題選擇原創練習，查看可用題型與課題範圍。基本功能免費、無廣告，並非考評局官方試題，請配合課本與教師指引溫習。',
+  }, '/subjects', locale)
+}
 
-export default function SubjectsPage() {
+export default async function SubjectsPage() {
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     '@id': `${SITE_ORIGIN}/subjects#list`,
     name: 'HKDSE subjects on DSE Level Up',
-    numberOfItems: active.length,
     itemListElement: active.map((s, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: s.name,
       url: `${SITE_ORIGIN}/subjects/${s.id}`,
-      description: `${SUBJECT_SUMMARY[s.id]?.mc ?? 0} MC, ${SUBJECT_SUMMARY[s.id]?.written ?? 0} written`,
     })),
   }
 
   return (
     <>
-      <PageBreadcrumb path="/subjects" title={String(metadata.title).replace(/\s*\|\s*DSE Level Up$/, '')} />
+      <PageBreadcrumb path="/subjects" title={(await getServerLocale()) === 'en' ? 'Subjects' : '科目總覽'} />
       <JsonLd data={itemList} />
       <SubjectsView />
     </>
