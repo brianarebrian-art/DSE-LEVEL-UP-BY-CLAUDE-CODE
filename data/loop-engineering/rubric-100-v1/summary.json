@@ -222,11 +222,9 @@
   ],
   "reasonCounts": {
     "display_shuffle_fixed_stem": 25529,
-    "duplicate_stem": 169,
-    "machine_internal_check_no_register": 26451,
+    "machine_internal_check_no_register": 26620,
     "no_unverifiable_data_claim": 4797,
     "numbers_not_recomputed": 21823,
-    "positional_rationale": 2,
     "readable_unverified": 26398,
     "score_70_banded_as_C": 74,
     "sen_lexicon_clear_not_full_marks": 26620,
@@ -237,7 +235,7 @@
     "syllabus_topic_partial": 1177,
     "syllabus_topic_prerequisite": 329,
     "unbalanced_math": 222,
-    "unique_longest_correct": 8152,
+    "unique_longest_correct": 7740,
     "written_no_option_shuffle": 1091
   },
   "syllabusMap": {
