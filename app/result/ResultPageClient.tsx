@@ -189,7 +189,22 @@ export default function ResultPageClient() {
         // 唔一致：既然文案講「以伺服器為準」，畫面就要真係跟伺服器 ——
         // 大字留住舊數、細字話你聽真數，等於同一版嘢自己講兩個答案。
         setVerify({ ok: false, score: v.score, total: v.total })
-        setResult({ ...data, score: v.score, total: v.total })
+        // 統一全頁分數：wrong/skipped 跟伺服器 score/total 重算，
+        // 課題／難度拆分唔知邊題改咗，寧願收起都唔出矛盾數字。
+        const skipped = Math.min(
+          typeof data.skipped === 'number' ? data.skipped : (data.submitted?.filter((s) => s.selectedZh === null).length ?? 0),
+          Math.max(0, v.total - v.score),
+        )
+        setResult({
+          ...data,
+          score: v.score,
+          total: v.total,
+          skipped,
+          wrong: Math.max(0, v.total - v.score - skipped),
+          topicBreakdown: undefined,
+          difficultyResults: undefined,
+          topicResults: [],
+        })
       })
       .catch(() => {
         /* 離線／中斷 —— 覆核係額外保障，唔係必要條件 */
@@ -359,7 +374,7 @@ export default function ResultPageClient() {
       `${en ? 'Date' : '日期'}: ${date}`,
       `${en ? 'Subject Evaluated' : '評估科目'}: ${subjName}`,
       divider,
-      `${en ? 'Chosen' : '揀中'}: ${result.score}/${answeredCount}${skippedCount ? ` (${en ? 'skipped' : '跳過'} ${skippedCount})` : ''}`,
+      `${en ? 'Chosen' : '揀中'}: ${result.score}/${result.total}${skippedCount ? ` (${en ? 'skipped' : '跳過'} ${skippedCount})` : ''}`,
       `${en ? 'This session' : '本節表現'}: ${bandLabel}`,
       en ? 'Topics I would like to revisit together:' : '我想一齊重溫嘅課題：',
       weaknesses,
@@ -501,7 +516,7 @@ export default function ResultPageClient() {
           {/* 2026-09-30（LOOP 42）：此頁原本冇 h1，讀屏用戶以標題導航時由 h2 開始。 */}
           <p className="mb-2 text-sm font-medium text-ink-muted">{locale === 'en' ? 'This session' : '本節分數'}</p>
  <p className="text-ink-muted mb-4 text-sm" style={{ fontVariantNumeric: 'tabular-nums' }}>
-            {locale === 'en' ? `${displayScore} of ${answeredCount} answered chosen` : `答咗嘅題入面揀中 ${displayScore} / ${answeredCount}`}
+            {locale === 'en' ? `${displayScore} of ${result.total} chosen` : `揀中 ${displayScore} / ${result.total}`}
           </p>
 
  <p className="mb-2 text-base text-ink">
