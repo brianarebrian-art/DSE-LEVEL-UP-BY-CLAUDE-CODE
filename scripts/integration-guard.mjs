@@ -25,6 +25,8 @@ const ROOT = process.cwd()
 /** 明示豁免：唔應該有站內連結嘅路由，逐條寫低理由。 */
 const ALLOW_UNLINKED = {
   '/admin': '題目審批後台，只俾管理員直接輸入網址入',
+  '/preview/gap-repair': '本機預覽原創示範題型與模組外殼，只供擁有者覆核，不向學生導航',
+  '/practice/modules/[kind]': '非筆試模組外殼，預設關閉，學生導航不連過去',
   '/calm-demo': '僅 development 可用的 UI 示範，production／preview 回 404，不應加入學生入口',
   '/dev/answer-cards': '開發用預覽頁，唔屬於學生流程',
   '/dev/long-session': '開發用預覽頁，唔屬於學生流程',

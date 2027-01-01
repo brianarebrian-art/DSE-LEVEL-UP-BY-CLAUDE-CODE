@@ -30,6 +30,9 @@ import WrittenFormatInput, {
   isRenderableStimulus,
 } from '@/components/WrittenFormatInput'
 import type { WrittenKeyResult } from '@/lib/practice/publicQuestion'
+import WrittenFormSupport from '@/components/gap-repair/WrittenFormSupport'
+import { readBlueprint } from '@/lib/gap-repair/blueprint'
+import { taskFormLabel } from '@/lib/gap-repair/taxonomy'
 
 // 長題目 — multi-line structured working with optional live KaTeX preview. Same HONESTY
 // rule: no auto-grading. After submit we reveal the model answer + marking scheme
@@ -177,7 +180,12 @@ export default function LongQuestionCard({
  <Clock size={12} aria-hidden /> {en ? `~${q.suggestedMinutes} min` : `建議用時 ${q.suggestedMinutes} 分鐘`}
           </span>
  ) : null}
+        {readBlueprint(q) ? (
+          <span className="text-xs text-ink-muted">{taskFormLabel(readBlueprint(q)!.task_form, en)}</span>
+        ) : null}
  </div>
+
+      <WrittenFormSupport question={q} submitted={submitted} />
 
  <div className="text-sm sm:text-base text-ink leading-relaxed mb-4 whitespace-pre-line">
  <MathText>{practiceText(q.subject, q.content, q.contentEn, locale)}</MathText>

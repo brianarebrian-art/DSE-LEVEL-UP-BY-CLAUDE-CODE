@@ -124,6 +124,7 @@ function prepareQuestion(q: PublicMc): PreparedQuestion {
     content: q.content,
     contentEn: q.contentEn,
     image: q.image,
+    blueprint: q.blueprint,
     options: q.options,
     optionsEn: q.optionsEn,
     correctIndex: -1,
@@ -1289,6 +1290,11 @@ export default function PracticeSession({
 
  </p>
           <QuestionMedia image={currentQ.image} en={locale === 'en'} />
+          {currentQ.blueprint?.concept_diagnosis_only ? (
+            <p className="mb-3 rounded-lg border border-line bg-surface-sunken px-3 py-2 text-sm text-ink-soft" role="note">
+              {tr('只作概念診斷。這不是本科官方考試題型。', 'Concept diagnosis only. This is not the official exam form for this subject.')}
+            </p>
+          ) : null}
 
           {answerState === null && (
             <div className="mb-5">

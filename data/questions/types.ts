@@ -1,3 +1,5 @@
+import type { PublicBlueprint, QuestionBlueprint } from '@/lib/gap-repair/blueprint'
+
 export type Difficulty = 'easy' | 'medium' | 'hard'
 
 /**
@@ -77,6 +79,8 @@ export interface MCQuestion {
   param_template?: string
   param_safe_ranges?: Record<string, unknown>
   distractor_rules?: string[]
+  /** Optional form/modality labels. Missing on older questions; never a crash. */
+  blueprint?: QuestionBlueprint | PublicBlueprint
 }
 
 // ── 表格題（data.format = 'table'，WP-024F §4）───────────────────────────────
@@ -532,6 +536,8 @@ export interface TextQuestion {
   difficulty_level?: number
   question_subtype?: 'calculation' | 'concept' | 'scenario'
   expected_seconds?: number
+  /** Optional form/modality labels. Missing on older questions; never a crash. */
+  blueprint?: QuestionBlueprint | PublicBlueprint
 }
 
 // ── Long / structured response ──────────────────────────────────────────────────
@@ -607,6 +613,8 @@ export interface LongQuestion {
   difficulty_level?: number
   question_subtype?: 'calculation' | 'concept' | 'scenario'
   expected_seconds?: number
+  /** Optional form/modality labels. Missing on older questions; never a crash. */
+  blueprint?: QuestionBlueprint | PublicBlueprint
 }
 
 // `Question` 為 MC 的別名，保留給明確只處理客觀題的呼叫點（練習流程、答題卡、

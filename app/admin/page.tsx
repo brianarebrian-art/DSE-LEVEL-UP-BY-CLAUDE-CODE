@@ -253,6 +253,12 @@ export default async function AdminPage() {
             >
               返 Founder OS{/* i18n-exempt: admin */}
             </a>
+            <a
+              href="/admin/blueprint"
+              className="inline-flex min-h-11 items-center rounded-lg border border-line-strong bg-surface-raised px-3 py-2 text-sm text-ink-soft hover:border-accent hover:text-accent"
+            >
+              題目藍圖本機閘{/* i18n-exempt: admin */}
+            </a>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4" role="status" aria-live="polite">
             <StatCard label="全站 Live 題數" /* i18n-exempt: admin */ value={<LiveBankCount />} className="text-accent" />
