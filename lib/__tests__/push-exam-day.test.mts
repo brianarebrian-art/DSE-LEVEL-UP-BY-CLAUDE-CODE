@@ -129,7 +129,7 @@ test('冇設環境變數 = 功能收埋，唔係錯誤', () => {
 const require_ = createRequire(import.meta.url)
 const { decideNotification } = require_('../../public/sw.js') as {
   decideNotification: (
-    cfg: Record<string, unknown> | null, hour: number, today: string, tomorrow: string,
+    cfg: Record<string, unknown> | null, hour: number, today: string, tomorrow: string, nowMs?: number,
   ) => { slot: string; title: string; body: string } | null
 }
 const TODAY = '2027-04-22'
@@ -179,4 +179,18 @@ test('通知文字唔可以講「即時」—— Hobby cron 一日行一次，�
   for (const word of ['即時', '實時', 'instant', 'real-time', 'realtime']) {
     assert.ok(!all.toLowerCase().includes(word.toLowerCase()), `通知文字唔可以出現「${word}」`)
   }
+})
+
+test('測試推送：testUntil 未過期先出，過期唔出', () => {
+  const now = Date.parse('2026-12-16T12:00:00+08:00')
+  const r = decideNotification({ ...on, examDate: null, testUntil: now + 60000 }, 12, TODAY, TOMORROW, now)
+  assert.equal(r?.slot, 'test')
+  assert.ok(r!.title.includes('測試'))
+  assert.equal(decideNotification({ ...on, examDate: null, testUntil: now - 1 }, 12, TODAY, TOMORROW, now), null)
+})
+
+test('測試推送英文版', () => {
+  const now = Date.now()
+  const r = decideNotification({ ...on, lang: 'en', testUntil: now + 60000 }, 12, TODAY, TOMORROW, now)
+  assert.ok(/test/i.test(r!.title))
 })

@@ -5,11 +5,9 @@ import { CalendarDays } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 import { EXAM_COUNTDOWN_EVENT, isExamCountdownOn } from '@/lib/examCountdown'
 
-// HKDSE exam start date.
-// ⚠️ UPDATE EACH YEAR with the official HKEAA date once it is announced. This is an
-// ESTIMATE (HKDSE core written papers usually begin early April), which is why the
-// banner says "約 / About" — never present it as the exact official count.
-const DSE_EXAM_DATE = new Date('2027-04-08T00:00:00+08:00')
+// HKDSE written exams start 6 Apr 2027 (HKEAA circular DSE/CR 3/2026,
+// checked 2026-12-16). Core subjects start 8 Apr.
+const DSE_EXAM_DATE = new Date('2027-04-06T00:00:00+08:00')
 
 // A calm, encouraging countdown (因材施教 tone) — a daily-habit nudge, NOT an alarm.
 // Returns null until mounted so the day count never causes an SSR/CSR mismatch.
@@ -51,16 +49,16 @@ export default function CountdownBanner() {
     // 1.36:1、text-amber-300 更只有 1.33:1 —— 即係首頁頂第一眼睇到嘅倒數日數
     // 【實際上係睇唔到】。已全部改用主題 token，兩個主題都達 AA。
     <div className="border-b border-gold/25 bg-gold/[0.06]">
-      <div className="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-center gap-3 text-sm flex-wrap">
-        <CalendarDays size={15} className="text-gold shrink-0" />
-        <span className="text-ink-soft">
-          {en ? 'About ' : '距 '}
+ <div className="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-center gap-3 text-sm flex-wrap">
+ <CalendarDays size={15} className="text-gold shrink-0" />
+ <span className="text-ink-soft">
+          {en ? '' : '距 '}
           <span className="font-bold text-gold">{days}</span>
-          {en ? ' days to HKDSE 2027' : ' 日 · 2027 DSE 開考'}
+          {en ? ' days to HKDSE 2027 written exams' : ' 日 · 2027 DSE 筆試開始'}
         </span>
-        <span className="text-ink-muted hidden sm:inline">·</span>
-        <span className="text-ink-muted">{note}</span>
-      </div>
-    </div>
+ <span className="text-ink-muted hidden sm:inline">·</span>
+ <span className="text-ink-muted">{note}</span>
+ </div>
+ </div>
   )
 }

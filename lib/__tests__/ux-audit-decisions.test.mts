@@ -11,7 +11,8 @@ const read = (p: string) => readFileSync(p, 'utf8')
 // ── A1 (b): keep the IG link on the share card, say the group is off-site ─────
 test('A1: community safety says the Instagram group is not part of this site', () => {
   const card = read('app/result/ResultPageClient.tsx') + read('components/DailyStatsCard.tsx')
-  const page = read('app/community-safety/CommunitySafetyClient.tsx')
+  // 學生安全段已併入 /transparency#student-safety（2026-12-11），舊檔刪除，改掃新頁。
+  const page = read('app/transparency/TransparencyClient.tsx')
   if (!/ig\.me\//.test(card)) return // link removed from the card: nothing to explain
   assert.ok(page.includes('IG 溫書群組唔屬於本站'), 'Chinese section missing')
   assert.ok(page.includes('The Instagram group is not part of this site'), 'English section missing')
@@ -49,7 +50,7 @@ test('B4: an explicit hide still hides; turning the clock on is remembered', () 
 test('B4: the practice page hides the running clock unless the student chose to show it', () => {
   const ps = read('app/practice/PracticeSession.tsx')
   assert.match(ps, /const showElapsed = timerPref === 'show' && !quiet/)
-  // The elapsed clock may carry extra classes (text-xs, hidden on narrow phones) but must stay inside showElapsed.
+  // Wave 2 sticky top bar: elapsed clock is sm+ only (hidden on narrow phones).
   assert.match(
     ps,
     /\{showElapsed && \(\s*<span className="(?:hidden sm:)?(?:inline-)?flex items-center gap-1[^"]*">\s*<Clock/,
@@ -86,7 +87,7 @@ test('B1: the dashboard shows a full rest page on a rest day, before any task or
   assert.match(src, /addEventListener\('dse-rest-day', read\)/)
   const branch = src.indexOf('if (restDay) {')
   assert.ok(branch > 0, 'rest-day branch missing')
-  assert.ok(branch < src.indexOf('const accuracyPct'), 'the rest page must return before stats are rendered')
+  assert.ok(branch < src.indexOf('const deviceDone'), 'the rest page must return before stats are rendered')
   const page = src.slice(branch, branch + 2500)
   assert.match(page, /今日想做少少都得/, 'keep the small "do one anyway" link')
   assert.match(page, /href="\/relax"/)
@@ -95,10 +96,29 @@ test('B1: the dashboard shows a full rest page on a rest day, before any task or
 // ── C1 (a): a bank that fails to load says so instead of spinning forever ────
 test('C1: both bank loads have a catch that leads to an error screen', () => {
   const gate = read('app/practice/PracticeGate.tsx')
-  assert.match(gate, /loadWrittenQuestions\(subjectId\)\.then\([^\n]*\)\.catch\(fail\)/)
-  assert.match(gate, /loadSubjectMCQuestions\(subjectId\)\.then\([^\n]*\)\.catch\(fail\)/)
-  assert.match(gate, /if \(loadFailed\) return <BankLoadError subjectId=\{subjectId\} \/>/)
-  assert.match(gate, /呢科未存喺部機/)
+  // 混合模式加入後 kind 三分；書寫／選擇題分流不變。
+  assert.match(gate, /kind = mixed \? 'mixed' : long \? 'written' : 'mc'/)
+  // Catalog query is built with URLSearchParams (subject/kind/size/exclude),
+  // not a hand-written query string.
+  assert.match(gate, /params\.set\('subject', subjectId\)/)
+  assert.match(gate, /params\.set\('kind', kind\)/)
+  assert.match(gate, /fetch\(`\/api\/practice\/catalog\?\$\{params\.toString\(\)\}`\)/)
+  // Every failure path lands on the error screen, never an endless skeleton:
+  // 404 (bank not ready), 429 (rate limited) and network/other errors.
+  assert.match(gate, /res\.status === 404[\s\S]*?setLoadError\('empty'\)/)
+  assert.match(gate, /res\.status === 429[\s\S]*?setLoadError\('rate_limited'\)/)
+  assert.match(gate, /\.catch\(\(\) => \{[\s\S]*?if \(alive\) setLoadError\('network'\)/)
+  assert.match(gate, /if \(loadError\) return <BankLoadError subjectId=\{subjectId\} reason=\{loadError\} \/>/)
+  // 載入失敗唔准怪學生部機冇網：文案要講明係伺服器嗰邊（中英同步），
+  // 錯誤畫面同載入畫面都要有看得見嘅返回揀科掣。
+  assert.match(gate, /題目暫時載入唔到，唔係你部機冇網/)
+  assert.match(gate, /it's not your connection/)
+  assert.match(gate, /返回揀科/)
+  assert.match(gate, /Back to subjects/)
+  assert.doesNotMatch(gate, /呢科未存喺部機/)
+  // 暫時性 5xx 自動重試一次先至彈錯誤畫面。
+  assert.match(gate, /res\.status >= 500 && retriesLeft > 0/)
+  assert.match(gate, /attempt\(1\)/)
 })
 
 test('C1: the version check gives up after a few seconds only when a local copy exists', () => {
@@ -114,10 +134,10 @@ test('B5: the dashboard score line and stat cards are hidden in quiet mode, afte
   const src = read('app/dashboard/DashboardPageClient.tsx')
   assert.match(src, /const quiet = useQuiet\(\)/)
   assert.match(src, /\{!quiet && \(\s*<p className="text-ink-muted text-sm">\s*\{d\.subtitleA\}/, 'score line must depend on quiet')
-  assert.match(src, /\{!quiet && \(\s*<div className="grid grid-cols-2 lg:grid-cols-4[^"]*">\s*\{statCards\.map/, 'stat cards must depend on quiet')
+  assert.match(src, /\{!quiet && \(\s*<section aria-labelledby="dashboard-summary"/, 'summary numbers must depend on quiet')
   const toggle = src.indexOf('<QuietModeToggle />')
-  const cards = src.indexOf('{statCards.map')
-  assert.ok(toggle > 0 && toggle < cards, 'the toggle must come before the stat cards')
+  const detailed = src.indexOf('<PracticePerformance')
+  assert.ok(toggle > 0 && toggle < detailed, 'the toggle must come before the detailed records')
 })
 
 test('B5: quiet mode also hides the practice clock and the encouragement wall', () => {

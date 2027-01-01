@@ -42,7 +42,9 @@ test('written self-check wording is the same on every written-answer entry point
 
 test('brand names are secondary labels, never the feature name on their own', () => {
   const subject = strip(readFileSync('app/subjects/[subject]/SubjectDetailView.tsx', 'utf8'))
-  assert.match(subject, /知識卡・SENSEI/)
+  assert.match(subject, /喺筆記查概念/)
+  assert.match(subject, /Look up a concept in the notes/)
+  assert.doesNotMatch(subject, /SENSEI/)
   assert.doesNotMatch(subject, /'SENSEI・概念檢索'/)
   assert.doesNotMatch(strip(readFileSync('app/answer-sheet/page.tsx', 'utf8')), /「紙筆戰士」/)
 })

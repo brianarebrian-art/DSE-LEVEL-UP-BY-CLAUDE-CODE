@@ -48,6 +48,8 @@ test('① 只攔同源 GET 頁面同靜態資源；/api、跨域、HMR、sw.js �
   assert.equal(shouldHandle(req(`${O}/practice?subject=math`), O), true)
   assert.equal(shouldHandle(req(`${O}/_next/static/chunks/app/page-abc.js`), O), true)
   assert.equal(shouldHandle(req(`${O}/api/progress`), O), false, '/api 被攔 —— 斷網時同步會食舊回應')
+  assert.equal(shouldHandle(req(`${O}/api/bank-counts`), O), false, 'Live inventory must never use the offline cache')
+  assert.equal(shouldHandle(req(`${O}/api/bank-counts?refresh=1`), O), false)
   assert.equal(shouldHandle(req(`${O}/api/sync/session`, 'POST'), O), false)
   assert.equal(shouldHandle(req(`${O}/practice`, 'POST'), O), false, '非 GET 被攔')
   assert.equal(
@@ -107,4 +109,15 @@ test('⑤ 只存正常同源回應（唔存 404、重新導向、opaque）', () 
 
 test('⑥ sw.js 要 no-cache —— 回滾靠學生部機攞到新版', () => {
   assert.match(read('next.config.ts'), /source: '\/sw\.js', headers: \[\{ key: 'Cache-Control', value: 'no-cache' \}\]/)
+})
+
+test('⑦ 離線 503 頁「去練習」要去 /practice，唔好去 /subjects', () => {
+  // networkFirst 用 ignoreSearch 對 /practice?subject=… 同 /practice。
+  // /subjects 係另一個 pathname，離線時往往未快取，撳完又返同一個 503。
+  const i = SW.indexOf('function offlinePage()')
+  assert.ok(i > 0, 'offlinePage 冇咗')
+  const body = SW.slice(i, SW.indexOf('\n}\n', i))
+  assert.match(body, /href="\/practice"/)
+  assert.doesNotMatch(body, /href="\/subjects"/)
+  assert.match(SW, /caches\.match\(req,\s*\{\s*ignoreSearch:\s*true\s*\}/)
 })

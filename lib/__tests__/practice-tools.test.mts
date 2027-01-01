@@ -43,9 +43,10 @@ test('the panel has its own ruler switch that the ruler overlay listens to', () 
 })
 
 test('the ruler chip is rendered only while the ruler is on', () => {
-  const at = ruler.indexOf('className="fixed floating-bottom floating-left-2')
+  const at = ruler.indexOf('data-reading-ruler-fab')
   assert.ok(at > 0, 'ruler chip container')
   assert.match(ruler.slice(0, at), /\{on && \(\s*<div\s*$/, 'the chip container must sit inside {on && ( … )}')
+  assert.match(ruler, /data-reading-ruler-fab className="fixed floating-bottom floating-left-2/)
 })
 
 test('今日夠了 sits in practice tools (More menu / long header) and opens the one dialog', () => {
@@ -65,10 +66,13 @@ test('the dialog is announced as a dialog and closes with Escape', () => {
   assert.match(support, /e\.key === 'Escape'/)
 })
 
-test('the emotional-support button is still on every page except /relax', () => {
+test('emotional-support entry lives in shell navigation, with no floating button', () => {
   const sos = code('components/GlobalA11y.tsx')
-  assert.match(sos, /aria-label=\{en \? 'Emotional support' : '情緒支援'\}/)
-  assert.match(sos, /fixed floating-bottom right-4/)
+  assert.doesNotMatch(sos, /Emotional support|fixed floating-bottom/)
+  assert.match(code('components/BottomNav.tsx'), /href: '\/relax'/)
+  assert.match(code('components/Sidebar.tsx'), /href: '\/relax'/)
+  assert.match(code('components/Footer.tsx'), /href="\/relax"/)
+  assert.match(code('components/PracticeMoreMenu.tsx'), /休息吓/)
 })
 
 test('negative self-test: a chip outside {on && …} would be caught', () => {

@@ -3,14 +3,17 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { Menu, X, BookOpen } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
+import Icon from '@/src/components/ui/Icon'
 import AuthButton from '@/components/AuthButton'
-import SignInNote from '@/components/SignInNote'
 import Greeting from '@/components/Greeting'
-import LanguageToggle from '@/components/LanguageToggle'
 import ThemeToggle from '@/components/ThemeToggle'
-import { A11yButton } from '@/components/A11yPanel'
+import { showsStudentLanguageControl } from '@/lib/localePreference'
+import LanguageToggle from '@/components/LanguageToggle'
+import { A11yButton } from '@/components/A11yButton'
+import SignInNote from '@/components/SignInNote'
 import { useT, useLocale } from '@/lib/i18n'
+import { navTabForPath } from '@/lib/navActive'
 
 // Phase 2 Task 1（Kate/Leo 2026-07-18）：light-first 清晨圖書館。純白底 + #1A1A1A 文字
 // + 青色 accent；實心青掣用 accent-strong。
@@ -49,16 +52,28 @@ import { useT, useLocale } from '@/lib/i18n'
 // 同手機底欄嘅關係：三條相同（練習／進度／收藏），第四條刻意唔同 ——
 // 桌面第四條係「筆記」，手機係「帳戶」。因為桌面右上角已經有 Google 登入掣，
 // 再放「帳戶」係重複；手機底欄嗰四格拇指夠得到嘅位置就冇登入掣，所以要有。
-const navLinks: {
+// 次要殼層路由：關閉 Link 預取，避免首頁首屏同練習主 CTA 搶帶寬
+//（PERF-HOME-PREFETCH-2026-10-29；稽核僅 lab TTFB/FCP，無偽造 Lighthouse 分）。
+const NAV_PREFETCH_OFF = new Set([
+  '/dashboard',
+  '/bookmarks',
+  '/account',
+  '/notes',
+  '/about',
+])
+
+// IA：四格跨裝置同名（練習·進度·收藏·帳戶）—— 漢堡主列同底欄一字不差。
+// 筆記降入「更多」，不再與第四格搶位（以前桌面第四是筆記、手機第四是帳戶）。
+// 2026-11-20：非 DSE 趣味內容入口已刪，此處不再保留。
+const primaryLinks: {
   href: string
-  key: 'subjects' | 'progress' | 'tabSaved' | 'notes' | 'offSyllabus'
+  key: 'tabPractice' | 'tabNotes' | 'tabPrint' | 'tabMine' | 'tabCompanion'
 }[] = [
-  { href: '/subjects', key: 'subjects' },
-  { href: '/dashboard', key: 'progress' },
-  { href: '/bookmarks', key: 'tabSaved' },
-  { href: '/notes', key: 'notes' },
-  // 2026-09-26 Yuna：非 DSE 範圍嘅內容（例如新來港廣東話）只由呢度入，唔放首頁。
-  { href: '/off-syllabus', key: 'offSyllabus' },
+  { href: '/subjects', key: 'tabPractice' },
+  { href: '/notes', key: 'tabNotes' },
+  { href: '/paper-warrior', key: 'tabPrint' },
+  { href: '/dashboard', key: 'tabMine' },
+  { href: '/relax', key: 'tabCompanion' },
 ]
 
 export default function Navbar() {
@@ -67,6 +82,9 @@ export default function Navbar() {
   const t = useT()
   const { locale } = useLocale()
   const en = locale === 'en'
+  // 語言切換入頂欄本身（compact 版），唔再用 fixed 浮掣＋預留空位——
+  // 浮掣曾遮住手機無障礙掣同漢堡選單，實際撳唔到（2026-12-11 審計）。
+  const showLanguage = showsStudentLanguageControl(pathname)
 
   // 轉頁自動收埋（比逐個 Link onClick 可靠：瀏覽器上一頁／程式導航都收到）
   useEffect(() => {
@@ -85,65 +103,70 @@ export default function Navbar() {
 
   // left 要跟側欄讓位。position:fixed 係對住 viewport，唔係對住父層 ——
   // 所以喺 AppShell 包一個有 padding 嘅 div 推唔郁佢，一定要喺呢度出。
+  // 2026-12-12 真機修復：頂欄改實色 bg-surface-raised（跟主題 token），
+  // 唔再用半透明 chrome-material，捲動文字唔透出重疊。
   return (
     <nav className="fixed top-0 right-0 left-0 z-50 border-b border-line bg-surface-raised md:left-20 xl:left-[260px]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 flex items-center justify-between h-16">
+ <div className="flex h-16 items-center gap-1 pl-2 sm:gap-2 sm:pl-8">
         {/* Logo */}
-        <div className="flex items-center gap-2">
-          {/* lg 起側欄自己有品牌區（規格 §3.1.1），呢度再出一次就係重複；
-              頂部欄嗰個位規格 §3.2 係留畀問候語嘅。 */}
-          <div className="hidden lg:block">
-            <Greeting />
-          </div>
-          {/* md 起左側圖示列已有品牌標誌（2026-09-30 改進循環 2），這裏只在手機顯示。 */}
-          <Link href="/" className="min-h-11 flex items-center gap-2 font-medium text-lg text-ink md:hidden">
-            <BookOpen size={22} className="text-accent" />
-            <span className="whitespace-nowrap">
-              DSE <span className="text-accent">Level Up</span>
-            </span>
-          </Link>
-        </div>
+        <div className="flex shrink-0 items-center gap-2">
+ <div className="hidden shrink-0 2xl:block">
+ <Greeting />
+ </div>
+ <Link href="/" aria-label="DSE Level Up" className="btn-text !no-underline flex min-h-11 min-w-11 items-center gap-2 text-sm font-semibold leading-tight text-ink sm:text-lg md:hidden!">
+ {/* eslint-disable-next-line @next/next/no-img-element -- static local logo, fixed 32px size */}
+ <img src="/icons/logo-owl.png" alt="" aria-hidden width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
+ <span className="hidden min-w-0 whitespace-nowrap sm:inline">
+            DSE <span className="text-accent">Level{'\u00A0'}Up</span>
+ </span>
+ </Link>
+ </div>
 
         {/* 橫向導航條 —— 只喺真係夠位（≥1280px）先出，否則寧願用漢堡都唔好斷行 */}
         {/* 2026-09-30（改進循環 2，prompt §25）：原本 lg 起才出，768–1023px 平板同時有側欄及漢堡選單。
             改為 md 起出，漢堡只留給手機。 */}
-        <div className="hidden md:flex items-center gap-3 lg:gap-6">
-          {/* 2026-09-03：橫向連結搬咗落側欄（規格 §3.1）。同一組連結出兩次，
-              學生要諗「呢兩個係咪同一樣嘢」，而且選中態要維護兩處。
-              <lg 冇側欄，所以漢堡選單面板嗰份【原封不動】保留。 */}
-          {/* 2026-09-30（LOOP 31）改去 /start：回訪學生直接繼續或開新一節，初次來的學生仍到 /subjects。
-              全科入口 —— 2026-08-09 由 /subjects/math 改為 /subjects：「開始練習」
-              屬通用行動呼籲，直接導向數學科等於代學生選定科目。路由為複數。 */}
+        <div className="hidden min-w-0 flex-1 items-center justify-end gap-3 md:flex lg:gap-5">
           <Link
-            href="/start"
-            className="ml-2 min-h-11 inline-flex items-center whitespace-nowrap bg-accent-strong hover:bg-accent-hover text-on-accent font-medium text-sm px-4 py-2 rounded-lg transition-colors"
+            href="/subjects"
+            className="pressable min-h-11 shrink-0 whitespace-nowrap px-3.5 py-2 text-sm font-medium text-ink-soft hover:text-accent flex items-center gap-2 rounded-[10px] border border-[var(--btn-primary)] bg-surface-raised hover:bg-surface-sunken transition-colors"
+            aria-label={en ? 'Search subjects' : '搜尋科目'}
+            title={en ? 'Search subjects' : '搜尋科目'}
+          >
+            <Icon name="search" size={16} label={en ? 'Search subjects' : '搜尋科目'} />
+            <span className="whitespace-nowrap">{en ? 'Search subjects' : '搜尋科目'}</span>
+          </Link>
+          <Link
+            href="/#quick-start"
+            className={`${pathname === '/' ? 'btn-secondary' : 'btn-primary'} pressable ml-1 shrink-0 whitespace-nowrap text-sm`}
           >
             {t.nav.startPractice}
           </Link>
-          {/* compact 單掣：三段式會令英文版超出 xl 斷點，重新出現標籤���行 */}
-          <ThemeToggle compact />
-          <LanguageToggle />
-          <AuthButton />
-        </div>
+ </div>
 
+        <div className="ml-auto flex shrink-0 items-center gap-1 pr-2 sm:gap-2 sm:pr-4">
+          {showLanguage && <LanguageToggle compact />}
+          {!pathname?.startsWith('/practice') && <A11yButton />}
+          <div className="hidden items-center gap-2 border-l border-line pl-2 md:flex">
+            <ThemeToggle compact />
+            <AuthButton />
+          </div>
         {/* 漢堡掣 —— 手機同平板都係佢（<1280px） */}
         <div className="md:hidden flex items-center gap-1">
-          {/* 手機的無障礙入口（2026-09-30 Yuna 決定 1）：放在漢堡掣旁邊，
-              左下角浮動掣在手機上因此收起。平板及以上不顯示，維持浮動掣。 */}
-          <A11yButton />
+          {/* 閱讀設定入口在上面右側常駐（連可見文字），唔用浮動掣遮內容。 */}
           {/* FIX: [C12類] icon-only 掣冇無障礙名，VoiceOver/TalkBack 用戶開唔到選單；
               順手補 44px 觸控目標（B10 標準）+ aria-expanded + aria-controls */}
           <button
-            className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-ink-soft hover:text-accent hover:bg-line transition-colors"
+            className="btn-icon min-h-11 min-w-11 flex items-center justify-center rounded-[10px] text-ink-soft hover:text-accent hover:bg-line transition-colors"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="site-menu"
             aria-label={en ? (open ? 'Close menu' : 'Open menu') : open ? '關閉選單' : '開啟選單'}
           >
             {open ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
+ </button>
+ </div>
+ </div>
+ </div>
 
       {/* 選單面板 —— 內容同橫向條完全一致。手機單欄、平板雙欄（唔會拉到成版咁長）。 */}
       {open && (
@@ -151,76 +174,77 @@ export default function Navbar() {
           id="site-menu"
           className="md:hidden border-t border-line bg-surface-raised px-4 sm:px-8 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 max-h-[calc(100vh-4rem)] overflow-y-auto"
         >
-          <div className="mx-auto max-w-6xl">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
-              {navLinks.map((l) => (
-                <Link
+ <div className="mx-auto max-w-6xl">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+              {primaryLinks.map((l) => (
+ <Link
                   key={l.href}
                   href={l.href}
+                  prefetch={NAV_PREFETCH_OFF.has(l.href) ? false : undefined}
                   onClick={() => setOpen(false)}
                   className={`min-h-11 flex items-center border-b border-line text-sm ${
-                    pathname === l.href ? 'text-accent font-medium' : 'text-ink-soft hover:text-accent'
-                  }`}
+ navTabForPath(pathname) === l.href
+ ? 'text-accent font-medium'
+ : 'text-ink-soft hover:text-accent'
+ }`}
                 >
                   {t.nav[l.key]}
                 </Link>
-              ))}
-            </div>
+ ))}
+ </div>
 
-            <div className="mt-4 border-t border-line pt-3">
-              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-ink-muted">
-                {t.footer.aboutHeading}
+ <div className="mt-4 border-t border-line pt-3">
+ <p className="mb-1 text-xs font-medium uppercase tracking-wide text-ink-muted">
+                {t.nav.more}
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
-                <Link
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+ <Link
                   href="/about"
+                  prefetch={false}
                   onClick={() => setOpen(false)}
                   className={`min-h-11 flex items-center border-b border-line text-sm ${
-                    pathname === '/about' ? 'text-accent font-medium' : 'text-ink-soft hover:text-accent'
-                  }`}
+ pathname === '/about' ? 'text-accent font-medium' : 'text-ink-soft hover:text-accent'
+ }`}
                 >
                   {t.footer.aboutUs}
                 </Link>
-                <Link
-                  href="/credits"
+ <Link
+                  href="/about#guardians"
+                  prefetch={false}
                   onClick={() => setOpen(false)}
                   className={`min-h-11 flex items-center border-b border-line text-sm ${
-                    pathname === '/credits' ? 'text-accent font-medium' : 'text-ink-soft hover:text-accent'
-                  }`}
+ pathname === '/about' ? 'text-accent font-medium' : 'text-ink-soft hover:text-accent'
+ }`}
                 >
                   {en ? 'Guardians' : '守護者致謝名單'}
                 </Link>
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* 漢堡選單內容須與橫向條完全一致 —— 連目標路由亦然。 */}
             <Link
-              href="/start"
+              href="/#quick-start"
               onClick={() => setOpen(false)}
-              className="mt-4 min-h-11 flex items-center justify-center bg-accent-strong hover:bg-accent-hover text-on-accent font-medium text-sm py-2.5 rounded-lg transition-colors"
+              className="btn-primary mt-4 flex w-full text-sm"
             >
               {t.nav.startPractice}
             </Link>
 
-            {/* 語言切換同登入 —— 手機／平板一樣搵得到（之前橫向條斷行時就係呢兩樣最易失蹤） */}
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2">
-              <div className="flex items-center gap-1">
-                <span className="text-xs text-ink-muted">{en ? 'Language' : '語言'}</span>
-                <LanguageToggle />
-              </div>
-              <AuthButton onAction={() => setOpen(false)} />
-            </div>
-            <SignInNote className="mt-2" />
+            {/* 語言切換喺頂欄常駐（選單開合都撳到），不放進選單。登入仍與橫向列一致。 */}
+            <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-line pt-2">
+ <AuthButton onAction={() => setOpen(false)} />
+ </div>
+ <SignInNote className="mt-2" />
 
             {/* 主題：選單內出完整三段式（自動／淺色／深色），選項一目了然。
                 同語言切換分開兩行，避免學生以為兩者相關。 */}
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2">
-              <span className="text-xs text-ink-muted">{en ? 'Theme' : '主題'}</span>
-              <ThemeToggle />
-            </div>
-          </div>
-        </div>
-      )}
-    </nav>
+ <span className="text-xs text-ink-muted">{en ? 'Theme' : '主題'}</span>
+ <ThemeToggle />
+ </div>
+ </div>
+ </div>
+ )}
+ </nav>
   )
 }

@@ -1,0 +1,1129 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:08:27.335Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-consolidated-20-2026-12-09.json",
+  "count": 20,
+  "passCount": 1,
+  "rejectCount": 19,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "方程為 t² = 3t + 10，解得 t = 5 或 t = −2，對應選項 2。",
+          "四個選項清晰，且只有一個答案符合；題目屬二次方程範圍。",
+          "題目安全、可驗證；難度偏基礎，額外推理要求有限。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 7,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 86
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "「平方比三倍多 10」可列式 t² = 3t + 10。",
+          "因式分解得 (t − 5)(t + 2) = 0，故兩根為 5 和 −2。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 454,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 182,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 645,
+        "prompt_tokens_details": {},
+        "total_tokens": 1099,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "答案為 C(7,3)−5=30，且只有一個選項符合。",
+          "題目屬中學數學排列組合範圍，條件清楚。",
+          "四個選項有效，未見敏感內容或明顯抄襲措辭。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 9,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 88
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "全部選法有 C(7,3)=35 種。",
+          "甲乙同時入選時，第三人可從其餘5人中選，故有5種不合條件的選法。",
+          "合規選法為35−5=30種，對應選項「30 種」。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 467,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 195,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 642,
+        "prompt_tokens_details": {},
+        "total_tokens": 1109,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "導數計算正確，唯一答案為 −8。",
+          "題目符合微分範圍，四個選項均有效。"
+        ],
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 95
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "g′(t)=12t³−4t。",
+          "g′(−1)=−12+4=−8，對應選項二。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 406,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 206,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 621,
+        "prompt_tokens_details": {},
+        "total_tokens": 1027,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_PASS",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 3,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "NH₃ 為 1 mol，CO₂ 為 0.5 mol，相差 0.5 mol。",
+          "四個選項清晰，只有一個符合計算結果。",
+          "屬於基本摩爾計算，難度偏低但符合課程範圍。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 6,
+          "randomization_anti_memorization": 4,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 81
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "17 g ÷ 17 g/mol = 1 mol NH₃。",
+          "22 g ÷ 44 g/mol = 0.5 mol CO₂。",
+          "NH₃ 樣本多 0.5 mol，對應選項 1。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 502,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 245,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 695,
+        "prompt_tokens_details": {},
+        "total_tokens": 1197,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 4,
+      "sourceId": "bio_cells_1",
+      "subject": "biology",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "細胞膜選擇性通透屬細胞課題範圍。",
+          "結果最支持細胞膜對不同物質通過具有選擇性。",
+          "四個選項有效，且只有一個最合理答案。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 18,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 84
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "甲進入細胞而乙留在細胞外，支持細胞膜對不同物質通過具有選擇性。",
+          "其餘選項均作出過於絕對或不符合細胞膜功能的描述。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 412,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 169,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 684,
+        "prompt_tokens_details": {},
+        "total_tokens": 1096,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 5,
+      "sourceId": "bafs_env_1",
+      "subject": "bafs",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "獨資經營者一般須以個人資產承擔業務債務。",
+          "股份已全數繳付且無個人擔保時，有限公司股東一般不須以個人資產清償公司債務。",
+          "選項 A 是唯一最恰當答案，題目及選項清晰。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 9,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 88
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "正確答案為選項 A，與公司有限責任及獨資無限責任的基本概念一致。",
+          "題目屬 BAFS 商業環境中企業形式及法律責任範圍。",
+          "股份已繳足及沒有個人擔保的條件，支持有限公司股東一般毋須額外承擔個人責任。",
+          "題目為常見概念情境，未見明顯複製特定措辭；難度屬基礎理解。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 591,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 257,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 799,
+        "prompt_tokens_details": {},
+        "total_tokens": 1390,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 6,
+      "sourceId": "geo_hz_1",
+      "subject": "geography",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "答案唯一：斷層鎖定期間累積應力，破裂時釋放，最能解釋地震。",
+          "題目及概念符合地理科板塊構造與地震災害範圍。",
+          "四個選項完整，錯誤選項與正確解釋清楚區分。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 5,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 85
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "斷層兩側持續移動而斷層段少有滑動，符合鎖定斷層累積彈性應變與應力的情況。",
+          "斷層破裂並釋放累積應力，是強烈地震的合理成因；其餘選項不符合地震成因。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 533,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 237,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 747,
+        "prompt_tokens_details": {},
+        "total_tokens": 1280,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 7,
+      "sourceId": "hist_w1_1",
+      "subject": "history",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "刺殺事件發生於1914年6月，先於其後的最後通牒、宣戰及德軍進入比利時。",
+          "題目及選項清楚，只有一項符合「引發七月危機的最初事件」。"
+        ],
+        "scores": {
+          "curriculum_alignment": 17,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 5,
+          "randomization_anti_memorization": 5,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 80
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "斐迪南大公於1914年6月28日在塞拉耶佛遇刺，通常視為引發七月危機的導火線。",
+          "其餘三項均發生於刺殺事件之後。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 466,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 220,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 724,
+        "prompt_tokens_details": {},
+        "total_tokens": 1190,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 8,
+      "sourceId": "chist_pq_1",
+      "subject": "chinese-history",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "封建分封及諸侯義務符合先秦政治課題範圍。",
+          "根據題幹，選項一最能概括以受封者協助管治和防衛的目的。",
+          "選項「地方宗族」略欠精確，但不影響答案唯一性。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 18,
+          "difficulty_realism": 10,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 5,
+          "total": 86
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "受封者世襲其地，並須朝見及出兵，支持以諸侯協助維持王室統治的解讀。",
+          "其餘選項所述的中央官員直接任免、考試選官及獨立外交權，均不符合題幹安排。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 790,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 516,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 728,
+        "prompt_tokens_details": {},
+        "total_tokens": 1518,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 9,
+      "sourceId": "ict_b2d_1",
+      "subject": "ict",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "二進位讀數分別為 22 和 33，增加 11；選項 B 正確。",
+          "題目屬資訊及通訊科技的數據表示範圍，題意清楚且答案唯一。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 5,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 86
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "00010110₂ = 22；00100001₂ = 33。",
+          "33 − 22 = 11，對應選項「11 次」。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 397,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 177,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 627,
+        "prompt_tokens_details": {},
+        "total_tokens": 1024,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 10,
+      "sourceId": "ths_in_1",
+      "subject": "ths",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "C 是導賞遊覽活動；其餘選項分別屬交通、住宿及旅行中介。",
+          "題目答案明確，四個選項有效，符合旅遊與款待服務分類的入門範圍。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 7,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 87
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "C 描述導賞員帶領旅客遊覽歷史街區，直接提供遊覽體驗。",
+          "A 為交通、B 為住宿、D 為旅行中介服務，與「景點與活動」區別清楚。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 503,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 258,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 669,
+        "prompt_tokens_details": {},
+        "total_tokens": 1172,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 11,
+      "sourceId": "tl_nu_1",
+      "subject": "technology-living",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "乙的線索明確指向蛋白質，答案唯一。",
+          "題目屬營養課題，概念及解釋正確。",
+          "屬基礎辨認題，額外推理有限。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 6,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 85
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "蛋白質提供合成酵素及更新組織所需的原料。",
+          "其餘選項不符合乙的兩項主要線索；四個選項均為有效營養素類別。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 549,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 314,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 685,
+        "prompt_tokens_details": {},
+        "total_tokens": 1234,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 12,
+      "sourceId": "hm_hc_2",
+      "subject": "health-management",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "B 是最恰當答案：題幹列出的睡眠、專注力和社交參與可從多方面理解健康。",
+          "其餘選項把健康因素說成互不相關或完全無關，過於絕對。",
+          "題目簡單直接，額外推理有限。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 7,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 85
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "選項 B 將身體狀況、心智表現與社交參與一併考慮，符合多方面理解健康的觀點。",
+          "四個選項均完整，且只有 B 符合題幹所問。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 466,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 204,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 697,
+        "prompt_tokens_details": {},
+        "total_tokens": 1163,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 13,
+      "sourceId": "econ_oc_1",
+      "subject": "economics",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "最佳放棄選項是網店設計，淨收益為240−35＝205元。",
+          "四個選項有效，答案唯一；題目屬基本機會成本概念。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 9,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 89
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "花圃工作的淨收益為190−10＝180元，低於網店設計的205元。",
+          "機會成本是放棄的最佳可行選項之淨收益，即205元。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 433,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 206,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 704,
+        "prompt_tokens_details": {},
+        "total_tokens": 1137,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 14,
+      "sourceId": "csd_oc_1",
+      "subject": "csd",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "I、II 正確；III 錯誤，唯一答案為「I 和 II」。",
+          "題目屬香港憲制範圍，四個選項有效，措辭沒有明顯歧義。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 85
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "《基本法》由全國人大依據《憲法》制定，特區在《基本法》授權範圍內享有高度自治。",
+          "《基本法》適用於香港不代表香港不受《憲法》約束；故只有 I 和 II 正確。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 653,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 399,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 706,
+        "prompt_tokens_details": {},
+        "total_tokens": 1359,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 15,
+      "sourceId": "dt_dp_1",
+      "subject": "design-tech",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "選項1符合設計任務描述，涵蓋使用者、需要、容量及抽屜限制。",
+          "其餘選項分別過早指定方案、忽略限制，或只描述資料搜集工作。",
+          "題意清楚，四個選項有效，沒有敏感或危險內容。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 11,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 90
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "題幹提供24把剪刀及指定抽屜尺寸，選項1明確保留容量和收納限制。",
+          "選項2聚焦改善使用者的收納與取用，未預先限定解決方案。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 623,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 364,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 760,
+        "prompt_tokens_details": {},
+        "total_tokens": 1383,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 16,
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "output": {
+        "verdict": "REJECT",
+        "reasons": [
+          "題幹未說明拉力方向；若拉力不水平，11 N 只代表其水平分量，拉力大小無法確定。",
+          "因此答案不唯一，且無法僅憑題幹確認所列正解。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 10,
+          "difficulty_realism": 5,
+          "randomization_anti_memorization": 3,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 2,
+          "total": 66
+        },
+        "gates": {
+          "answer_unique": false,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": false,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": false
+        },
+        "evidence": [
+          "若假設拉力水平向東，則水平合力為 ma = 4 × 2 = 8 N，拉力為 8 + 3 = 11 N。",
+          "題幹未明確作出上述假設；若拉力有垂直分量，其大小不能由已知資料確定。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 689,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 425,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 650,
+        "prompt_tokens_details": {},
+        "total_tokens": 1339,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": false,
+        "verdictPass": false
+      }
+    },
+    {
+      "index": 17,
+      "sourceId": "zh_fc_1",
+      "subject": "chinese",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "A最能體現克制及尊重他人的待人之道。",
+          "四個選項清晰，A是最佳答案。",
+          "題目屬《論仁、論孝、論君子》的思想應用。"
+        ],
+        "scores": {
+          "curriculum_alignment": 17,
+          "originality_copyright": 18,
+          "logic_correctness": 18,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 4,
+          "total": 81
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "A先聽完再平和說理，兼顧克制與尊重。",
+          "B帶有嘲諷，C不顧討論次序，均不及A恰當。",
+          "D雖避免衝突，卻放棄表達，並非最能體現題目所問的修養。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 587,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 323,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 750,
+        "prompt_tokens_details": {},
+        "total_tokens": 1337,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 18,
+      "sourceId": "er_th_1",
+      "subject": "ethics-religious",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "甲淨增16點，乙淨增14點，按題設應選甲。",
+          "題幹明確限定共同尺度及已列出所有影響，答案唯一。",
+          "題目屬效益主義的基本應用，但計算及推理較直接。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 7,
+          "randomization_anti_memorization": 5,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 85
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "甲：6×3−2×1＝16；乙：4×5−3×2＝14。",
+          "其餘選項分別以未扣損失的增益、受益人數或最大單人增益作判斷，均不符合題設下的整體幸福比較。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 662,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 394,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 793,
+        "prompt_tokens_details": {},
+        "total_tokens": 1455,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 19,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "選項 A 唯一同時符合兩處主謂一致。",
+          "題目清楚測試關係子句及主句中的動詞一致。"
+        ],
+        "scores": {
+          "curriculum_alignment": 17,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 11,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 89
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "選項 A：who 指複數 volunteers，故用 arrive；主句主語 roster 為單數，故用 is posted。",
+          "其餘選項各至少有一處主謂不一致；題目及選項均無敏感或危險內容。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 850,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 617,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 627,
+        "prompt_tokens_details": {},
+        "total_tokens": 1477,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

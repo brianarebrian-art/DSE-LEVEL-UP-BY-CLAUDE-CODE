@@ -1,0 +1,391 @@
+/*
+  Morandi System — DSE Level Up design tokens (2026-10-31).
+  Overturns Apple system blue (#0071E3) Clear System accent.
+  Low-saturation, grey-tinted palette. Semantic roles only.
+  Variants: Light (default), Dark ([data-theme=cyber]), Increase Contrast
+  ([data-contrast=more] or prefers-contrast: more).
+  Status must not rely on colour alone (pair with icon / label / shape / pattern).
+
+  Accent family (grey-blue / grey-green):
+  · Soft decorative (never sole text): #7C9AA6 / #8AA6A1
+  · Light text/fill (AA on warm whites): #4A656C (same hue, deepened)
+  · Dark text/fill: #8AA6A1 with dark on-accent
+  · IC light / dark: #3A545C / #A3C0BB
+*/
+
+@theme {
+  --font-sans: var(--font-noto), 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei',
+    'Noto Sans CJK TC', sans-serif;
+  --font-serif: var(--font-garamond), 'Songti TC', 'PMingLiU', 'Noto Serif TC',
+    'Noto Serif CJK TC', 'Source Han Serif TC', Georgia, serif;
+
+  --breakpoint-desk: 90rem;
+
+  /* ── Light (Morandi warm white) ───────────────────────────────────── */
+  --color-surface: #f4f0ea;
+  --color-surface-raised: #fffdf9;
+  --color-surface-sunken: #f0ebe3;
+  --color-ink: #2c2a29;
+  --color-ink-soft: #3d3a38;
+  --color-ink-muted: #69635f; /* ≥4.5:1 on four light grounds */
+  --color-ink-faint: #9c958d; /* disabled / decorative only */
+
+  /* Primary accent — deepened grey-blue (hue of #7C9AA6); soft #7C9AA6 is decorative. */
+  --color-accent: #4a656c;
+  --color-accent-strong: #4a656c;
+  --color-accent-hover: #3e555b;
+  --color-accent-soft: #7c9aa6; /* borders / chart marks — not sole text */
+  --color-on-accent: #ffffff;
+
+  --color-line: rgba(44, 42, 41, 0.08);
+  --color-line-strong: rgba(44, 42, 41, 0.16);
+  --color-scrim: rgba(44, 42, 41, 0.72);
+  --color-scrim-soft: rgba(44, 42, 41, 0.42);
+
+  /* Semantic status (Morandi) — always pair with icon/label */
+  --color-success: #566953;
+  --color-success-strong: #4a5c48;
+  --color-on-success: #ffffff;
+  --color-warning: #706347;
+  --color-warning-strong: #5f5144;
+  --color-on-warning: #ffffff;
+  --color-error: #845956;
+  --color-error-strong: #724d3d;
+  --color-on-error: #ffffff;
+  --color-info: #4d667e;
+  --color-info-strong: #3f5468;
+  --color-on-info: #ffffff;
+
+  /* Legacy semantic aliases (gold→warning, rose→error, violet→info) */
+  --color-gold: #706347;
+  --color-gold-soft: #b7a6a3;
+  --color-gold-strong: #5f5144;
+  --color-violet: #5b666f;
+  --color-violet-strong: #4a545c;
+  --color-on-violet: #ffffff;
+  --color-rose: #845956;
+  --color-rose-strong: #724d3d;
+
+  --color-material: rgba(255, 253, 249, 0.78);
+  --color-material-heavy: rgba(244, 240, 234, 0.9);
+
+  --color-paper: #f5e7c8;
+  --color-paper-ink: #2c2a29;
+  --color-paper-muted: #4a4642;
+  --color-paper-warn: #6b2b2b;
+
+  --color-subj-sage: #57685c;
+  --color-subj-moss: #566953;
+  --color-subj-mist: #4d667e;
+  --color-subj-clay: #706347;
+  --color-subj-rose: #845956;
+  --color-subj-stone: #666557;
+
+  /* Export-only neons (charter: not for live UI) */
+  --color-neon-cyan: #00f5d4;
+  --color-neon-pink: #ff006e;
+  --color-neon-yellow: #fee440;
+  --color-neon-purple: #9b5de5;
+
+  /* ml-* compat → Morandi */
+  --color-ml-canvas: #f4f0ea;
+  --color-ml-surface: #fffdf9;
+  --color-ml-muted: #f0ebe3;
+  --color-ml-ink: #2c2a29;
+  --color-ml-ink-soft: #69635f;
+  --color-ml-sage: #4a656c;
+  --color-ml-clay: #706347;
+  --color-ml-warn: #845956;
+  --color-ml-good: #566953;
+  --color-ml-line: #8a8377;
+  --color-ml-on-brand: #ffffff;
+  --color-ml-rose: #b7a6a3;
+  --color-ml-mist: #7c9aa6;
+
+  /* Chart series (pure SVG; distinguish by hue + stroke pattern in CSS) */
+  --color-chart-1: #4a656c;
+  --color-chart-2: #706347;
+  --color-chart-3: #845956;
+  --color-chart-4: #566953;
+  --color-chart-5: #5b666f;
+  --color-chart-6: #8a8377;
+
+  --grade-5ss: #9a5b06;
+  --grade-5s: #846208;
+  --grade-5: #16793a;
+  --grade-4: #4d667e;
+  --grade-3: #706347;
+  --grade-2: #666557;
+  --grade-1: #3d3a38;
+  --grade-u: #845956;
+
+  --text-caption: 0.75rem;
+  --text-footnote: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-callout: 1rem;
+  --text-title: 1.25rem;
+  --text-headline: 1.75rem;
+  --text-display: 2.5rem;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.55;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --duration-press: 120ms;
+  --duration-ui: 200ms;
+  --duration-panel: 280ms;
+
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-sheet: 20px;
+  --shadow-float: 0 1px 0 rgba(44, 42, 41, 0.04), 0 8px 24px rgba(44, 42, 41, 0.08);
+}
+
+:root {
+  --color-surface: #f4f0ea;
+  --color-surface-raised: #fffdf9;
+  --color-surface-sunken: #f0ebe3;
+  --color-ink: #2c2a29;
+  --color-ink-soft: #3d3a38;
+  --color-ink-muted: #69635f;
+  --color-ink-faint: #9c958d;
+  --color-accent: #4a656c;
+  --color-accent-strong: #4a656c;
+  --color-accent-hover: #3e555b;
+  --color-accent-soft: #7c9aa6;
+  --color-on-accent: #ffffff;
+  --color-line: rgba(44, 42, 41, 0.08);
+  --color-line-strong: rgba(44, 42, 41, 0.16);
+  --color-scrim: rgba(44, 42, 41, 0.72);
+  --color-scrim-soft: rgba(44, 42, 41, 0.42);
+  --color-success: #566953;
+  --color-success-strong: #4a5c48;
+  --color-on-success: #ffffff;
+  --color-warning: #706347;
+  --color-warning-strong: #5f5144;
+  --color-on-warning: #ffffff;
+  --color-error: #845956;
+  --color-error-strong: #724d3d;
+  --color-on-error: #ffffff;
+  --color-info: #4d667e;
+  --color-info-strong: #3f5468;
+  --color-on-info: #ffffff;
+  --color-gold: #706347;
+  --color-gold-soft: #b7a6a3;
+  --color-gold-strong: #5f5144;
+  --color-violet: #5b666f;
+  --color-violet-strong: #4a545c;
+  --color-on-violet: #ffffff;
+  --color-rose: #845956;
+  --color-rose-strong: #724d3d;
+  --color-material: rgba(255, 253, 249, 0.78);
+  --color-material-heavy: rgba(244, 240, 234, 0.9);
+  --color-ml-canvas: #f4f0ea;
+  --color-ml-surface: #fffdf9;
+  --color-ml-muted: #f0ebe3;
+  --color-ml-ink: #2c2a29;
+  --color-ml-ink-soft: #69635f;
+  --color-ml-sage: #4a656c;
+  --color-ml-clay: #706347;
+  --color-ml-warn: #845956;
+  --color-ml-good: #566953;
+  --color-ml-line: #8a8377;
+  --color-ml-on-brand: #ffffff;
+  --color-ml-rose: #b7a6a3;
+  --color-ml-mist: #7c9aa6;
+  --color-chart-1: #4a656c;
+  --color-chart-2: #706347;
+  --color-chart-3: #845956;
+  --color-chart-4: #566953;
+  --color-chart-5: #5b666f;
+  --color-chart-6: #8a8377;
+  --sidebar-w: 0px;
+  color-scheme: light;
+}
+
+/* Dark — warm charcoal / deep grey-green; ThemeProvider keeps data-theme=cyber */
+:root[data-theme='cyber'] {
+  --color-surface: #1a1917;
+  --color-surface-raised: #252422;
+  --color-surface-sunken: #2f2e2c;
+  --color-ink: #f0e8dc;
+  --color-ink-soft: #c1bab0;
+  --color-ink-muted: #a8a095;
+  --color-ink-faint: #6b6560;
+  /* Grey-green accent; fills use dark on-accent (white on #8AA6A1 fails AA). */
+  --color-accent: #8aa6a1;
+  --color-accent-strong: #8aa6a1;
+  --color-accent-hover: #6b8f8a;
+  --color-accent-soft: #7c9aa6;
+  --color-on-accent: #1a1917;
+  --color-line: rgba(232, 224, 212, 0.06);
+  --color-line-strong: rgba(232, 224, 212, 0.12);
+  --color-scrim: rgba(10, 9, 9, 0.78);
+  --color-scrim-soft: rgba(10, 9, 9, 0.5);
+  --color-success: #a0b39b;
+  --color-success-strong: #8aa68a;
+  --color-on-success: #1a1917;
+  --color-warning: #b8956f;
+  --color-warning-strong: #c4a484;
+  --color-on-warning: #1a1917;
+  --color-error: #c49a9a;
+  --color-error-strong: #b89191;
+  --color-on-error: #1a1917;
+  --color-info: #7c9aa6;
+  --color-info-strong: #8aa6b0;
+  --color-on-info: #1a1917;
+  --color-gold: #b8956f;
+  --color-gold-soft: #e6ba8b;
+  --color-gold-strong: #d4ab80;
+  --color-violet: #8a9fb8;
+  --color-violet-strong: #a8c2e0;
+  --color-on-violet: #1a1917;
+  --color-rose: #c49a9a;
+  --color-rose-strong: #b89191;
+  --color-material: rgba(37, 36, 34, 0.78);
+  --color-material-heavy: rgba(26, 25, 23, 0.9);
+  --color-ml-canvas: #1a1917;
+  --color-ml-surface: #252422;
+  --color-ml-muted: #2f2e2c;
+  --color-ml-ink: #f0e8dc;
+  --color-ml-ink-soft: #a8a095;
+  --color-ml-sage: #8aa6a1;
+  --color-ml-clay: #b8956f;
+  --color-ml-warn: #c49a9a;
+  --color-ml-good: #a0b39b;
+  --color-ml-line: #918a7e;
+  --color-ml-on-brand: #1a1917;
+  --color-ml-rose: #c49a9a;
+  --color-ml-mist: #7c9aa6;
+  --color-chart-1: #8aa6a1;
+  --color-chart-2: #b8956f;
+  --color-chart-3: #c49a9a;
+  --color-chart-4: #a0b39b;
+  --color-chart-5: #8a9fb8;
+  --color-chart-6: #918a7e;
+  --color-paper: #ddd3c6;
+  --color-paper-ink: #2c2a29;
+  --color-paper-muted: #4a4642;
+  color-scheme: dark;
+}
+
+/* Increase Contrast — OS preference or manual data-contrast=more */
+@media (prefers-contrast: more) {
+  :root {
+    --color-ink: #141414;
+    --color-ink-soft: #1a1816;
+    --color-ink-muted: #4a4541;
+    --color-accent: #3a545c;
+    --color-accent-strong: #3a545c;
+    --color-accent-hover: #2f454c;
+    --color-on-accent: #ffffff;
+    --color-success: #3f5340;
+    --color-warning: #5a4a35;
+    --color-error: #6b4040;
+    --color-info: #3a545c;
+    --color-line: rgba(20, 20, 20, 0.45);
+    --color-line-strong: rgba(20, 20, 20, 0.7);
+    --color-material: #fffdf9;
+    --color-material-heavy: #f4f0ea;
+  }
+  :root[data-theme='cyber'] {
+    --color-ink: #fff8f0;
+    --color-ink-soft: #f0e8dc;
+    --color-ink-muted: #d4ccc0;
+    --color-accent: #a3c0bb;
+    --color-accent-strong: #a3c0bb;
+    --color-accent-hover: #b5cec9;
+    --color-on-accent: #1a1917;
+    --color-success: #b5c9b0;
+    --color-warning: #d4ab80;
+    --color-error: #d4a8a8;
+    --color-info: #a3c0bb;
+    --color-line: rgba(255, 248, 240, 0.55);
+    --color-line-strong: rgba(255, 248, 240, 0.8);
+    --color-material: #252422;
+    --color-material-heavy: #1a1917;
+  }
+}
+
+html[data-contrast='more'] {
+  --color-ink: #141414;
+  --color-ink-soft: #1a1816;
+  --color-ink-muted: #4a4541;
+  --color-accent: #3a545c;
+  --color-accent-strong: #3a545c;
+  --color-accent-hover: #2f454c;
+  --color-on-accent: #ffffff;
+  --color-success: #3f5340;
+  --color-warning: #5a4a35;
+  --color-error: #6b4040;
+  --color-info: #3a545c;
+  --color-line: rgba(20, 20, 20, 0.45);
+  --color-line-strong: rgba(20, 20, 20, 0.7);
+  --color-material: #fffdf9;
+  --color-material-heavy: #f4f0ea;
+}
+html[data-contrast='more'][data-theme='cyber'] {
+  --color-ink: #fff8f0;
+  --color-ink-soft: #f0e8dc;
+  --color-ink-muted: #d4ccc0;
+  --color-accent: #a3c0bb;
+  --color-accent-strong: #a3c0bb;
+  --color-accent-hover: #b5cec9;
+  --color-on-accent: #1a1917;
+  --color-success: #b5c9b0;
+  --color-warning: #d4ab80;
+  --color-error: #d4a8a8;
+  --color-info: #a3c0bb;
+  --color-line: rgba(255, 248, 240, 0.55);
+  --color-line-strong: rgba(255, 248, 240, 0.8);
+  --color-material: #252422;
+  --color-material-heavy: #1a1917;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+button,
+a,
+[role='button'],
+.tappable {
+  touch-action: manipulation;
+}
+
+button,
+[role='button'],
+.tab,
+.chip {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-press: 1ms;
+    --duration-ui: 1ms;
+    --duration-panel: 1ms;
+  }
+}

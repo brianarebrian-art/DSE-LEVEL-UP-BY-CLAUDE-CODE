@@ -6,14 +6,17 @@ import { safeLog } from '@/lib/safeLog'
 
 // POST /api/report — a question problem report (audit #7, founders' reply "a", 2026-10-04).
 //
-// Stores only the question id, category and interface language (lib/questionReport.ts).
-// No sign-in is needed and none is read: the route never looks up the session, the IP address
-// or the user agent, so a report cannot be linked to a student. Abuse is limited per IP in
-// proxy.ts (in memory only, never written down).
+// Anonymous ticket (2026-12-16): no sign-in needed. Stores only the question id,
+// category and interface language (lib/questionReport.ts) — no account, IP
+// address, user agent or free text, so a report cannot be traced to a student.
+// Abuse is limited per IP in proxy.ts (route class `report`, in memory only,
+// never written down).
 //
-// The button treats anything other than { ok: true } as "not sent" and offers email instead.
-// If the table has not been created yet (migration 0020 not applied), the answer is 503 and
-// the student is pointed to email, so a report is never silently lost.
+// On success the response carries `reference`, an unguessable UUID the student
+// keeps to check status at GET /api/report/status. It is not the sequential
+// row id and links to no account. If the table has not been created yet
+// (migration 0020 not applied), the answer is 503 and the student is pointed
+// to email, so a report is never silently lost.
 
 export const dynamic = 'force-dynamic'
 
@@ -26,14 +29,26 @@ export async function POST(request: Request) {
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 })
 
   try {
-    const { error } = await getServiceSupabase().from(TABLE).insert(toRow(parsed.value))
+    // 回條編號係資料庫生成嘅不可猜 UUID（reference 欄），唔係順序數字 id：
+    // 數字 id 可以逐個試，查到其他人嘅報告。編號唔連帳戶，只用嚟查狀態。
+    const { data, error } = await getServiceSupabase()
+      .from(TABLE)
+      .insert(toRow(parsed.value))
+      .select('reference')
+      .single()
     if (error) {
-      // PGRST205 / 42P01: the table does not exist yet.
-      const missing = error.code === 'PGRST205' || error.code === '42P01'
       safeLog('error', 'api/report insert', error)
-      return NextResponse.json({ error: missing ? 'unavailable' : 'internal error' }, { status: missing ? 503 : 500 })
+      const missing = error.code === 'PGRST205' || error.code === '42P01'
+      return NextResponse.json(
+        { error: missing ? 'unavailable' : 'internal error' },
+        { status: missing ? 503 : 500 },
+      )
     }
-    return NextResponse.json({ ok: true })
+    const reference = (data as { reference?: string } | null)?.reference ?? null
+    return NextResponse.json(
+      reference ? { ok: true, reference, status: 'received' } : { ok: true },
+      { status: 200 },
+    )
   } catch (e) {
     // Never echo the raw error: a Postgres message can name tables, columns or constraints.
     safeLog('error', 'api/report', e)

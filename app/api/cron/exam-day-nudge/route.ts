@@ -37,10 +37,21 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
 
-  const vapid = vapidFromEnv()
-  if (!vapid) return NextResponse.json({ error: 'push-not-configured' }, { status: 503 })
-
   const supabase = getServiceSupabase()
+
+  // Cohort 保留期清理（30 日）：掛喺呢條現有 cron 度，唔加新 cron job。
+  // 私隱頁承諾紀錄最多保留 30 日，呢步就係兌現嗰句。清理失敗唔擋推送，
+  // 但要 log 低，唔可以扮刪咗。
+  let cohortCleaned: number | null = null
+  const { data: cleaned, error: cleanupError } = await supabase.rpc('cleanup_practice_cohort')
+  if (cleanupError) {
+    safeLog('error', 'cron/cohort-cleanup', cleanupError)
+  } else {
+    cohortCleaned = typeof cleaned === 'number' ? cleaned : null
+  }
+
+  const vapid = vapidFromEnv()
+  if (!vapid) return NextResponse.json({ error: 'push-not-configured', cohortCleaned }, { status: 503 })
   const { data, error } = await supabase
     .from('push_subscriptions')
     .select('endpoint, fail_count')
@@ -88,5 +99,5 @@ export async function GET(req: Request) {
   }
 
   // 只回數字，唔回端點 —— 端點係裝置識別碼，唔應該出現喺任何回應度。
-  return NextResponse.json({ total: rows.length, sent, failed, removed: dead.length })
+  return NextResponse.json({ total: rows.length, sent, failed, removed: dead.length, cohortCleaned })
 }

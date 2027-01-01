@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:04:16.573Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round22-english-independent-input-2026-12-09.json",
+  "count": 1,
+  "passCount": 0,
+  "rejectCount": 0,
+  "errorCount": 1,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "error": "Cannot read properties of null (reading 'scores')",
+      "pipelineStatus": "ERROR"
+    }
+  ]
+}

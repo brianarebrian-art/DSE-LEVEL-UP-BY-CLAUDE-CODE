@@ -30,6 +30,7 @@
 // ============================================================================
 
 import { unsubscribePush } from '@/lib/push/client'
+import { expiredLocaleCookieString } from '@/lib/localePreference'
 
 /** 瀏覽器冇 indexedDB.databases() 嗰陣嘅回落名單。測試守住佢唔會漏。 */
 export const KNOWN_DBS = ['dse-qbank', 'dse-exam-day'] as const
@@ -100,6 +101,9 @@ export async function wipeThisDevice(): Promise<WipeReport> {
   try {
     localStorage.clear()
     sessionStorage.clear()
+    // 語言 cookie（dse_locale，metadata 用）都要清：唔清嘅話學生刪完資料
+    // reload，介面會由 cookie 復活返舊語言，「本機資料已清空」就係大話。
+    document.cookie = expiredLocaleCookieString()
     r.done.push('storage')
   } catch {
     r.failed.push('storage')

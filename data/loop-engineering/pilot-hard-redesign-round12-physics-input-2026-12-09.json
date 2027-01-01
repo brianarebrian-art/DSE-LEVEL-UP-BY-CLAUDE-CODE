@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T04:45:30Z",
+  "items": [
+    {
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "topic": "mechanics",
+      "topicZh": "力學",
+      "difficulty": "hard",
+      "year": 2019,
+      "question": "質量 $2\\,\\text{kg}$ 的物體受合力後加速度為 $3\\,\\text{m/s}^2$，求合力。",
+      "options": [
+        "$6\\,\\text{N}$",
+        "$5\\,\\text{N}$",
+        "$1.5\\,\\text{N}$",
+        "$12\\,\\text{N}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$F = ma = 2 \\times 3 = 6\\,\\text{N}$。",
+      "reviewFeedback": {
+        "previousCandidate": {
+          "id": "selfrev-v2-phy_fma_1",
+          "type": "mc",
+          "topicId": "mechanics",
+          "topic": "力學",
+          "difficulty": "hard",
+          "question": "質量 4.0 kg 的木塊 A 在傾角 30° 的粗糙斜面上，經理想輕繩和理想滑輪連接質量 3.0 kg 的懸掛木塊 B。兩木塊持續滑動，動摩擦係數為 0.20，取 g = 10 m/s²。某一瞬間 B 正向下以 0.20 m/s 運動；此後 B 再向下移動 0.80 m，速度計顯示其速率為 0.86 m/s（讀數準確至 0.01 m/s）。忽略空氣阻力。以下哪一項同時正確描述受力方向、兩木塊的運動方程，並符合速度計讀數？",
+          "options": [
+            "A 沿斜面向上，摩擦力沿斜面向下：T−4g sin30°−0.20(4g cos30°)=4a；3g−T=3a。得 a=0.44 m/s²、T=28.7 N，末速約 0.86 m/s。",
+            "A 沿斜面向上，摩擦力也沿斜面向上：T−4g sin30°+0.20(4g cos30°)=4a；3g−T=3a。得 a=2.42 m/s²、T=22.7 N，末速約 1.98 m/s。",
+            "A 沿斜面向上，摩擦力沿斜面向下，但忽略摩擦力：T−4g sin30°=4a；3g−T=3a。得 a=1.43 m/s²、T=25.7 N，末速約 1.52 m/s。",
+            "A 沿斜面向上，摩擦力沿斜面向下：T−4g sin30°−0.20(4g cos30°)=4a；3g−T=3a。得 a=0.44 m/s²、T=28.7 N，末速約 0.84 m/s。"
+          ],
+          "correctIndex": 0,
+          "explanation": "摩擦力為 6.93 N，兩式得 a=0.439 m/s²、T=28.68 N。用 v²=u²+2as 得 v=0.862 m/s，符合 0.86 m/s。",
+          "sourceId": "phy_fma_1",
+          "modelScore": 97,
+          "modelEvidence": [
+            "受力分解得法向力為 4g cos30°，動摩擦力約為 6.93 N。",
+            "取 B 向下、A 沿斜面向上為正，兩物體方程得 a 約 0.439 m/s²、T 約 28.68 N。",
+            "以初速 0.20 m/s 和位移 0.80 m 計算，末速約 0.862 m/s。",
+            "四個選項各有不同的方向、摩擦處理或運動學計算問題；正確結果只有一項符合讀數。"
+          ],
+          "subject": "physics"
+        },
+        "validatorFeedback": [
+          "上輪雖然答案及計算正確，但獨立評分只有 92/100，difficulty_realism 僅 12/15，未達 95 閘門。",
+          "不得只改數字或加長題面；必須改變題型／推理結構。",
+          "新題至少需要四個互相依賴的推理步驟，並加入足以防止一眼套公式的多條件數據或取捨。",
+          "所有必要條件、方向定義、讀數精度及可驗證數據必須自足；答案必須唯一，四個選項不可只靠單一錯誤排除。",
+          "必須維持 mechanics 課程範圍、原創及可公平作答，不得引用真實 DSE 題面。"
+        ]
+      }
+    }
+  ]
+}

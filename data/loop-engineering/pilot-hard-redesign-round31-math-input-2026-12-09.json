@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T05:22:55Z",
+  "items": [
+    {
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "topic": "quadratic_equations",
+      "topicZh": "二次方程",
+      "difficulty": "hard",
+      "year": 2023,
+      "question": "解方程 $x^2 - 4x + 3 = 0$，求 $x$ 的值。",
+      "options": [
+        "$x = 1$ 或 $x = 3$",
+        "$x = -1$ 或 $x = -3$",
+        "$x = 1$ 或 $x = -3$",
+        "$x = -1$ 或 $x = 3$"
+      ],
+      "correctIndex": 0,
+      "explanation": "因式分解為 $(x - 1)(x - 3) = 0$。陷阱：由 $(x - 1) = 0$ 移項，$x = 1$（要變號），並非 $-1$。故 $x = 1$ 或 $x = 3$ —— 四個選項全部是符號陷阱，要逐個根驗清楚。",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "round30 validator 88/100，未達95；difficulty_realism 9/15、randomization_anti_memorization 7/10、originality 18/20。",
+          "研究報告第20-23頁要求數學必修卷二MC，題型可用條件判斷、反例／估算、數據足夠性；保持二次方程課題。",
+          "round31 不得只由兩個表格數值解 a,b 再判斷一個根。請設計一條完整原創MC：至少三筆互相依賴數據／條件，先重建二次式或判別式，再處理根的範圍／整數／符號條件，最後判斷一個反例或「必然／可能／不可能」結論。",
+          "四個選項必須分別源於不同中間錯誤，不能靠長度、字眼或簡單二選一猜中；難度比真實DSE約高10%，但保持卷二合理作答時間。",
+          "所有 hard gates pass、答案唯一、原創、只抽取研究報告卷別能力框架，不抄示範題。"
+        ]
+      }
+    }
+  ]
+}

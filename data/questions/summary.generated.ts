@@ -21,26 +21,26 @@ export interface SubjectSummary {
 
 export const SUBJECT_SUMMARY: Record<string, SubjectSummary> = {
   "math": {
-    "total": 1624,
-    "mc": 1594,
-    "written": 30,
+    "total": 1831,
+    "mc": 1771,
+    "written": 60,
     "topics": 25
   },
   "m2": {
-    "total": 1019,
-    "mc": 1002,
+    "total": 983,
+    "mc": 966,
     "written": 17,
     "topics": 10
   },
   "m1": {
-    "total": 993,
-    "mc": 976,
+    "total": 898,
+    "mc": 881,
     "written": 17,
     "topics": 12
   },
   "physics": {
-    "total": 1161,
-    "mc": 1087,
+    "total": 1120,
+    "mc": 1046,
     "written": 74,
     "topics": 13
   },
@@ -57,14 +57,14 @@ export const SUBJECT_SUMMARY: Record<string, SubjectSummary> = {
     "topics": 11
   },
   "english": {
-    "total": 1051,
-    "mc": 1036,
+    "total": 1049,
+    "mc": 1034,
     "written": 15,
     "topics": 12
   },
   "chinese": {
-    "total": 1147,
-    "mc": 1019,
+    "total": 1101,
+    "mc": 973,
     "written": 128,
     "topics": 19
   },
@@ -182,9 +182,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "轉化思維",
       "frameworkEn": "Transformative Thinking",
       "emoji": "🔄",
-      "count": 284,
-      "mcCount": 282,
-      "writtenCount": 2
+      "count": 295,
+      "mcCount": 291,
+      "writtenCount": 4
     },
     {
       "id": "probability",
@@ -193,9 +193,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "條件分解",
       "frameworkEn": "Condition Decomposition",
       "emoji": "🎯",
-      "count": 44,
-      "mcCount": 42,
-      "writtenCount": 2
+      "count": 54,
+      "mcCount": 50,
+      "writtenCount": 4
     },
     {
       "id": "functions",
@@ -204,8 +204,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "建模能力",
       "frameworkEn": "Modelling",
       "emoji": "🏗️",
-      "count": 52,
-      "mcCount": 52,
+      "count": 59,
+      "mcCount": 59,
       "writtenCount": 0
     },
     {
@@ -215,9 +215,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "轉化思維",
       "frameworkEn": "Transformative Thinking",
       "emoji": "🔄",
-      "count": 47,
-      "mcCount": 45,
-      "writtenCount": 2
+      "count": 56,
+      "mcCount": 52,
+      "writtenCount": 4
     },
     {
       "id": "statistics",
@@ -226,9 +226,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "條件分解",
       "frameworkEn": "Condition Decomposition",
       "emoji": "🎯",
-      "count": 44,
-      "mcCount": 41,
-      "writtenCount": 3
+      "count": 53,
+      "mcCount": 47,
+      "writtenCount": 6
     },
     {
       "id": "logarithms",
@@ -237,9 +237,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "轉化思維",
       "frameworkEn": "Transformative Thinking",
       "emoji": "🔄",
-      "count": 44,
-      "mcCount": 42,
-      "writtenCount": 2
+      "count": 54,
+      "mcCount": 50,
+      "writtenCount": 4
     },
     {
       "id": "sequences",
@@ -248,9 +248,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "數列規律",
       "frameworkEn": "Sequence Patterns",
       "emoji": "🔢",
-      "count": 85,
-      "mcCount": 84,
-      "writtenCount": 1
+      "count": 94,
+      "mcCount": 92,
+      "writtenCount": 2
     },
     {
       "id": "percentage",
@@ -259,9 +259,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "建模能力",
       "frameworkEn": "Modelling",
       "emoji": "🏗️",
-      "count": 45,
-      "mcCount": 43,
-      "writtenCount": 2
+      "count": 54,
+      "mcCount": 50,
+      "writtenCount": 4
     },
     {
       "id": "coordinate_geometry",
@@ -270,9 +270,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "幾何直覺",
       "frameworkEn": "Geometric Intuition",
       "emoji": "📐",
-      "count": 57,
-      "mcCount": 55,
-      "writtenCount": 2
+      "count": 67,
+      "mcCount": 63,
+      "writtenCount": 4
     },
     {
       "id": "inequalities",
@@ -281,8 +281,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "條件分解",
       "frameworkEn": "Condition Decomposition",
       "emoji": "🎯",
-      "count": 44,
-      "mcCount": 44,
+      "count": 52,
+      "mcCount": 52,
       "writtenCount": 0
     },
     {
@@ -292,9 +292,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "幾何直覺",
       "frameworkEn": "Geometric Intuition",
       "emoji": "📐",
-      "count": 44,
-      "mcCount": 42,
-      "writtenCount": 2
+      "count": 53,
+      "mcCount": 49,
+      "writtenCount": 4
     },
     {
       "id": "trig_3d",
@@ -303,9 +303,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "幾何直覺",
       "frameworkEn": "Geometric Intuition",
       "emoji": "📐",
-      "count": 44,
-      "mcCount": 43,
-      "writtenCount": 1
+      "count": 51,
+      "mcCount": 49,
+      "writtenCount": 2
     },
     {
       "id": "permutation_combination",
@@ -314,9 +314,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "條件分解",
       "frameworkEn": "Condition Decomposition",
       "emoji": "🎯",
-      "count": 44,
-      "mcCount": 43,
-      "writtenCount": 1
+      "count": 53,
+      "mcCount": 51,
+      "writtenCount": 2
     },
     {
       "id": "locus",
@@ -325,8 +325,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "幾何直覺",
       "frameworkEn": "Geometric Intuition",
       "emoji": "📐",
-      "count": 70,
-      "mcCount": 70,
+      "count": 77,
+      "mcCount": 77,
       "writtenCount": 0
     },
     {
@@ -336,9 +336,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "幾何直覺",
       "frameworkEn": "Geometric Intuition",
       "emoji": "📐",
-      "count": 47,
-      "mcCount": 46,
-      "writtenCount": 1
+      "count": 55,
+      "mcCount": 53,
+      "writtenCount": 2
     },
     {
       "id": "similar_solids",
@@ -347,9 +347,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "幾何直覺",
       "frameworkEn": "Geometric Intuition",
       "emoji": "📐",
-      "count": 44,
-      "mcCount": 43,
-      "writtenCount": 1
+      "count": 51,
+      "mcCount": 49,
+      "writtenCount": 2
     },
     {
       "id": "variation",
@@ -358,9 +358,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "建模能力",
       "frameworkEn": "Modelling",
       "emoji": "🏗️",
-      "count": 65,
-      "mcCount": 64,
-      "writtenCount": 1
+      "count": 72,
+      "mcCount": 70,
+      "writtenCount": 2
     },
     {
       "id": "approximation",
@@ -369,8 +369,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "基礎運算",
       "frameworkEn": "Foundation Computation",
       "emoji": "🧮",
-      "count": 44,
-      "mcCount": 44,
+      "count": 51,
+      "mcCount": 51,
       "writtenCount": 0
     },
     {
@@ -380,8 +380,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "基礎運算",
       "frameworkEn": "Foundation Computation",
       "emoji": "🧮",
-      "count": 44,
-      "mcCount": 44,
+      "count": 49,
+      "mcCount": 49,
       "writtenCount": 0
     },
     {
@@ -391,9 +391,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "基礎運算",
       "frameworkEn": "Foundation Computation",
       "emoji": "🧮",
-      "count": 64,
-      "mcCount": 63,
-      "writtenCount": 1
+      "count": 72,
+      "mcCount": 70,
+      "writtenCount": 2
     },
     {
       "id": "linear_functions",
@@ -402,8 +402,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "基礎運算",
       "frameworkEn": "Foundation Computation",
       "emoji": "🧮",
-      "count": 76,
-      "mcCount": 76,
+      "count": 83,
+      "mcCount": 83,
       "writtenCount": 0
     },
     {
@@ -413,8 +413,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "基礎運算",
       "frameworkEn": "Foundation Computation",
       "emoji": "🧮",
-      "count": 44,
-      "mcCount": 44,
+      "count": 51,
+      "mcCount": 51,
       "writtenCount": 0
     },
     {
@@ -424,9 +424,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "代數思維",
       "frameworkEn": "Algebraic Thinking",
       "emoji": "🔢",
-      "count": 142,
-      "mcCount": 140,
-      "writtenCount": 2
+      "count": 151,
+      "mcCount": 147,
+      "writtenCount": 4
     },
     {
       "id": "geometric_sequence",
@@ -435,9 +435,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "代數思維",
       "frameworkEn": "Algebraic Thinking",
       "emoji": "🔢",
-      "count": 45,
-      "mcCount": 44,
-      "writtenCount": 1
+      "count": 53,
+      "mcCount": 51,
+      "writtenCount": 2
     },
     {
       "id": "polynomials",
@@ -446,9 +446,9 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "代數思維",
       "frameworkEn": "Algebraic Thinking",
       "emoji": "🔢",
-      "count": 61,
-      "mcCount": 58,
-      "writtenCount": 3
+      "count": 71,
+      "mcCount": 65,
+      "writtenCount": 6
     }
   ],
   "m2": [
@@ -481,8 +481,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "轉化思維",
       "frameworkEn": "Transformative Thinking",
       "emoji": "🔄",
-      "count": 103,
-      "mcCount": 102,
+      "count": 87,
+      "mcCount": 86,
       "writtenCount": 1
     },
     {
@@ -492,8 +492,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "條件分解",
       "frameworkEn": "Condition Decomposition",
       "emoji": "🎯",
-      "count": 105,
-      "mcCount": 103,
+      "count": 93,
+      "mcCount": 91,
       "writtenCount": 2
     },
     {
@@ -503,8 +503,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "幾何直覺",
       "frameworkEn": "Geometric Intuition",
       "emoji": "📐",
-      "count": 98,
-      "mcCount": 96,
+      "count": 94,
+      "mcCount": 92,
       "writtenCount": 2
     },
     {
@@ -558,8 +558,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "代數",
       "frameworkEn": "Algebra",
       "emoji": "🔢",
-      "count": 103,
-      "mcCount": 101,
+      "count": 99,
+      "mcCount": 97,
       "writtenCount": 2
     }
   ],
@@ -582,8 +582,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "條件分解",
       "frameworkEn": "Condition Decomposition",
       "emoji": "🎯",
-      "count": 85,
-      "mcCount": 84,
+      "count": 81,
+      "mcCount": 80,
       "writtenCount": 1
     },
     {
@@ -626,8 +626,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "建模能力",
       "frameworkEn": "Modelling",
       "emoji": "🏗️",
-      "count": 80,
-      "mcCount": 79,
+      "count": 57,
+      "mcCount": 56,
       "writtenCount": 1
     },
     {
@@ -637,8 +637,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "建模能力",
       "frameworkEn": "Modelling",
       "emoji": "🏗️",
-      "count": 63,
-      "mcCount": 61,
+      "count": 59,
+      "mcCount": 57,
       "writtenCount": 2
     },
     {
@@ -670,8 +670,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "微積分",
       "frameworkEn": "Calculus",
       "emoji": "📈",
-      "count": 144,
-      "mcCount": 142,
+      "count": 100,
+      "mcCount": 98,
       "writtenCount": 2
     },
     {
@@ -681,8 +681,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "微積分",
       "frameworkEn": "Calculus",
       "emoji": "📈",
-      "count": 80,
-      "mcCount": 79,
+      "count": 70,
+      "mcCount": 69,
       "writtenCount": 1
     },
     {
@@ -692,8 +692,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "統計",
       "frameworkEn": "Statistics",
       "emoji": "📊",
-      "count": 71,
-      "mcCount": 70,
+      "count": 61,
+      "mcCount": 60,
       "writtenCount": 1
     }
   ],
@@ -716,8 +716,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "電路分析",
       "frameworkEn": "Circuit Analysis",
       "emoji": "⚡",
-      "count": 222,
-      "mcCount": 213,
+      "count": 181,
+      "mcCount": 172,
       "writtenCount": 9
     },
     {
@@ -1129,8 +1129,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "Usage",
       "frameworkEn": "Usage",
       "emoji": "✏️",
-      "count": 93,
-      "mcCount": 91,
+      "count": 91,
+      "mcCount": 89,
       "writtenCount": 2
     },
     {
@@ -1340,8 +1340,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "語文運用",
       "frameworkEn": "Language Use",
       "emoji": "✍️",
-      "count": 53,
-      "mcCount": 53,
+      "count": 49,
+      "mcCount": 49,
       "writtenCount": 0
     },
     {
@@ -1461,8 +1461,8 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
       "framework": "文言閱讀",
       "frameworkEn": "Classical Chinese Reading",
       "emoji": "🏯",
-      "count": 52,
-      "mcCount": 52,
+      "count": 10,
+      "mcCount": 10,
       "writtenCount": 0
     }
   ],
@@ -3483,22 +3483,26 @@ export const SUBJECT_TOPICS: Record<string, Topic[]> = {
 }
 
 /** 全站題目總數（學生練習得到的題目，即 CONTENT_STATS.published）。 */
-export const TOTAL_QUESTIONS = 26633
+export const TOTAL_QUESTIONS = 26620
 
 /**
- * 題庫各狀態題數，全站唯一來源。每條已編寫的題目只屬一個狀態，四項相加等於 totalAuthored。
- * 只有 published 會出現在練習中。狀態定義見 data/questions/hidden-topics.ts 的 contentStatus。
+ * 題庫各狀態題數，全站唯一來源。每條已編寫的題目只屬一個狀態，五項相加等於 totalAuthored。
+ * 只有 published 會出現在預設練習。machineRestored 是程式重算後未經人手覆核、已暫停放入練習的題目，
+ * 與 pendingReview（位置詞未能判斷的 13 條）不是同一批。
+ * 狀態定義見 data/questions/hidden-topics.ts 的 contentStatus。
  */
 export const CONTENT_STATS = {
-  "totalAuthored": 27481,
-  "published": 26633,
-  "withdrawn": 616,
+  "totalAuthored": 27648,
+  "published": 26620,
+  "withdrawn": 624,
   "withheldTopic": 219,
-  "pendingReview": 13
+  "pendingReview": 13,
+  "machineRestored": 172
 } as const
 
 /**
- * 因發現錯誤而收起的題數（首頁使用）。不包括以 PURE_RECALL 收起的題目：那些題目並無錯誤，
- * 已逐條由情境應用題取代（創辦人回覆 49a–55a）。
+ * 因發現錯誤而收起的題數（首頁使用）。不包括兩類並非答案錯誤的收起：
+ * PURE_RECALL（已逐條由情境應用題取代，創辦人回覆 49a–55a）與 DUPLICATE_STEM
+ * （題幹重複的客觀 C 級題，題目仍在倉庫）。透明度頁仍列出全部收起。
  */
 export const WITHDRAWN_FOR_FAULT = 461

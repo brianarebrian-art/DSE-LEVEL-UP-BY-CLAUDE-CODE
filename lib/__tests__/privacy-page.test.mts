@@ -88,32 +88,51 @@ test('頁面聲稱「心情記錄唔會上傳」—— 佢真係唔喺上雲清�
   // 移走佢唔等於呢條測試鬆咗：上面 `dse_emotion_log` 嗰句仍然係最硬嗰條，
   // 下面三個亦原封不動。條界線由「答題內容一律唔上」改成
   // 「你【揀】嘅可以上，你【寫】嘅永遠唔上」。
-  for (const k of ['dse_bookmarks', 'dse_writing_draft', 'dse_result']) {
+  // dse_bookmarks 2026-12-16 起會上傳（何善恒 Brian 批准審計修復 P2），
+  // 私隱頁已改為明文講明只存指標。
+  // 2026-12-20 何善恒 Brian 批准 B：寫作草稿同邏輯日誌文字同意後同步，
+  // 私隱頁同同意書已明文；下面兩個仍然永不上傳。
+  for (const k of ['dse_capsule', 'dse_result']) {
     assert.ok(!cloudKeys.includes(k), `/privacy 寫住 ${k} 唔上傳，但佢已經喺上雲清單`)
   }
 })
 
-// 2026-10-02 創辦人決定裝 Vercel Web Analytics（同源 script，唔加套件）。私隱頁已照實寫明；
-// 除此之外照舊一個都唔准，而且唔准用 npm 套件版（@vercel/analytics），以免違反「唔加套件」。
-test('只有 Vercel Web Analytics（同源 script），私隱頁有寫明；其他追蹤器一個都冇', () => {
+// 2026-10-02 創辦人決定裝 Vercel Web Analytics（同源 script）。
+// Speed Insights（@vercel/speed-insights）亦只喺 production 載入 —— 必須同私隱頁對齊，
+// 否則 CI「追蹤掃描」會同 layout 打架（WP-CI-SPEEDINSIGHTS）。
+// 仍然禁止 npm 套件版 @vercel/analytics 同其他廣告／產品分析 SDK。
+test('Vercel Web Analytics＋Speed Insights 只喺 production，私隱頁有寫明', () => {
   const layout = stripComments(fs.readFileSync('app/layout.tsx', 'utf8'))
   assert.match(layout, /process\.env\.VERCEL_ENV === 'production' && \(\s*<Script src="\/_vercel\/insights\/script\.js"/)
+  assert.match(layout, /@vercel\/speed-insights\/next/)
+  assert.match(layout, /process\.env\.VERCEL_ENV === 'production' && <SpeedInsights/)
   const page = fs.readFileSync(PAGE, 'utf8')
-  assert.match(page, /我哋用一個分析服務：Vercel Web Analytics/)
-  assert.match(page, /唔用 cookie/)
+  assert.match(page, /Vercel Web Analytics/)
+  assert.match(page, /Vercel Speed Insights/)
+  assert.match(page, /我哋用兩個嚟自 Vercel/)
 })
 
-test('頁面聲稱「除 Vercel Web Analytics 外冇其他分析／追蹤 SDK」—— 掃全站確認', () => {
+test('頁面聲稱「除已披露嘅 Vercel／Sentry 外冇其他分析／追蹤 SDK」—— 掃全站確認', () => {
   // Sentry is allowed only as disclosed error monitoring (no Session Replay).
+  // @vercel/speed-insights is allowed only when disclosed (see layout + privacy copy).
   // Other analytics / ad / product-analytics SDKs remain forbidden.
   const TRACKERS =
-    /\bgtag\b|google-analytics|googletagmanager|posthog|mixpanel|hotjar|\bfbq\b|plausible|umami|@vercel\/analytics|speed-insights/i
+    /\bgtag\b|google-analytics|googletagmanager|posthog|mixpanel|hotjar|\bfbq\b|\bplausible\b|\bumami\b|@vercel\/analytics/i
   const hits = sources.filter(
     (f) => !PRIVACY_OWN_FILES.has(f) && TRACKERS.test(stripComments(fs.readFileSync(f, 'utf8'))),
   )
-  assert.deepEqual(hits, [], `裝咗追蹤／分析 SDK，但 /privacy 寫住「一個都冇」：\n  ${hits.join('\n  ')}`)
+  assert.deepEqual(hits, [], `裝咗未披露追蹤／分析 SDK：\n  ${hits.join('\n  ')}`)
   const pkg = fs.readFileSync('package.json', 'utf8')
-  assert.doesNotMatch(pkg, TRACKERS, 'package.json 出現追蹤／分析套件，但 /privacy 寫住「一個都冇」')
+  assert.doesNotMatch(pkg, TRACKERS, 'package.json 出現未披露追蹤／分析套件')
+  assert.match(pkg, /@vercel\/speed-insights/, 'Speed Insights 套件必須存在且已披露')
+
+  const speedHits = sources.filter(
+    (f) =>
+      f !== 'app/layout.tsx' &&
+      !PRIVACY_OWN_FILES.has(f) &&
+      /speed-insights|SpeedInsights/i.test(stripComments(fs.readFileSync(f, 'utf8'))),
+  )
+  assert.deepEqual(speedHits, [], `Speed Insights 只准喺 app/layout.tsx：\n  ${speedHits.join('\n  ')}`)
 
   const usesSentry =
     /@sentry\/nextjs/.test(pkg) ||
@@ -135,21 +154,30 @@ test('頁面聲稱「除 Vercel Web Analytics 外冇其他分析／追蹤 SDK」
   }
 })
 
-test('頁面聲稱「唔會將學生 email 寫入資料庫」—— 掃寫入路徑確認', () => {
-  // 只容許內部審題人／版主嗰兩欄（唔係學生資料）。
-  const ALLOWED = /reviewer_email|moderator_email/
+test('Supabase Auth 會寫 profiles.email —— 私隱頁必須 storesEmail=true 並有對應文案', () => {
+  const shell = fs.readFileSync(SHELL, 'utf8')
+  assert.match(shell, /storesEmail=\{true\}/, 'Google／profiles 存電郵時必須 storesEmail=true')
+  const page = fs.readFileSync(PAGE, 'utf8')
+  assert.match(page, /storesEmail\s*\?/, 'PrivacyClient 要按 storesEmail 分支')
+  // 只容許：profiles upsert 嘅 email、內部審題人／版主欄、以及 Founder OS 審計 actor。
+  const ALLOWED = /reviewer_email|moderator_email|actor_email|founder_audit|profiles|display_name|avatar_url/
   const bad: string[] = []
   for (const f of sources) {
     const src = fs.readFileSync(f, 'utf8')
     for (const m of src.matchAll(/\.(insert|upsert|update)\(([\s\S]{0,220}?)\)/g)) {
       const payload = m[2]
-      if (/\bemail\b/.test(payload) && !ALLOWED.test(payload)) {
+      if (/\bemail\b/.test(payload) && !ALLOWED.test(payload) && !ALLOWED.test(f)) {
+        // profiles upsert in auth callback is expected when storesEmail=true
+        if (f.includes('auth/callback') && /email:\s*user\.email/.test(payload)) continue
+        // Founder OS 審計寫創辦人電郵（唔係學生）—— 檔名／欄位已標 actor_email。
+        if (f.includes('lib/founder/audit') && /actor_email/.test(payload)) continue
         bad.push(`${f} → ${payload.replace(/\s+/g, ' ').slice(0, 80)}`)
       }
     }
   }
-  assert.deepEqual(bad, [], `有路徑將 email 寫入資料庫，但 /privacy 寫住冇：\n  ${bad.join('\n  ')}`)
+  assert.deepEqual(bad, [], `未披露嘅 email 寫入路徑：\n  ${bad.join('\n  ')}`)
 })
+
 
 test('/privacy 必須由頁尾去到，並且喺 sitemap', () => {
   assert.match(fs.readFileSync('components/Footer.tsx', 'utf8'), /href="\/privacy"/, '頁尾冇私隱政策連結')
@@ -158,7 +186,8 @@ test('/privacy 必須由頁尾去到，並且喺 sitemap', () => {
 
 test('頁面有獨立 metadata（唔用泛用 title）', () => {
   const shell = fs.readFileSync(SHELL, 'utf8')
-  assert.match(shell, /export const metadata/, '欠獨立 metadata')
-  assert.match(shell, /title:\s*'私隱政策/, 'title 必須具體')
-  assert.match(shell, /description:/, '欠 description —— 家長／學校係由搜尋結果撳入嚟')
+  // 中英雙版 metadata：generateMetadata 按伺服器語言出 title／description。
+  assert.match(shell, /export async function generateMetadata/, '欠獨立 metadata')
+  assert.match(shell, /title: en \? 'Privacy policy[^']*\| DSE Level Up' : '私隱政策[^']*\| DSE Level Up'/, 'title 必須具體而且雙版')
+  assert.match(shell, /description: en \?/, '欠 description —— 家長／學校係由搜尋結果撳入嚟')
 })

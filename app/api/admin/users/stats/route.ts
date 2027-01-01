@@ -34,7 +34,7 @@ import { SESSION_SIZE } from '@/lib/entitlements'
 // 聚合數字用途係量度平台自己，唔會、亦唔准提供畀任何第三方（約束 2）。
 //
 // ── 「即時睇住學生做緊邊條題」點解唔喺呢度（2026-09-07）────────────────
-// 要做到逐個學生、逐條題、即時見到答啱定答錯，需要 `dse_active_session`
+// 要做到逐個學生、逐條題、即時見到揀中定未揀中，需要 `dse_active_session`
 // （入面有 questionIds、answers[].selectedZh、answers[].isCorrect、current）。
 // 三條條文各自獨立擋住：
 //   · §16.E 約束 5 —— 答案原文禁止上雲，2026-09-04 修訂明文【不】涵蓋此項
@@ -155,13 +155,13 @@ export async function GET() {
     let sessions30d = 0
 
     const practisers = new Set<string>()
-    const active7d = new Set<string>()
-    const active30d = new Set<string>()
-    const sessionCount = new Map<string, number>()
-    const daysSeen = new Map<string, Set<string>>()
-    const daily = new Map<string, { users: Set<string>; sessions: number; questions: number }>()
-    const bySubject = new Map<string, { sessions: number; users: Set<string>; q: number; c: number }>()
-    const byTier = new Map<string, { answered: number; correct: number }>()
+ const active7d = new Set<string>()
+ const active30d = new Set<string>()
+ const sessionCount = new Map<string, number>()
+ const daysSeen = new Map<string, Set<string>>()
+ const daily = new Map<string, { users: Set<string>; sessions: number; questions: number }>()
+ const bySubject = new Map<string, { sessions: number; users: Set<string>; q: number; c: number }>()
+ const byTier = new Map<string, { answered: number; correct: number }>()
     let difficultySample = 0
 
     // 香港日界。HK 全年無夏令時間，所以字串比較即等同時區比較。
@@ -306,8 +306,8 @@ export async function GET() {
       live: (() => {
         const ages = rows
           .map((r) => (r.updated_at ? now - Date.parse(r.updated_at) : NaN))
-          .filter((n) => Number.isFinite(n) && n >= 0)
-        const within = (ms: number) => ages.filter((a) => a <= ms).length
+ .filter((n) => Number.isFinite(n) && n >= 0)
+ const within = (ms: number) => ages.filter((a) => a <= ms).length
         return {
           min2: within(2 * 60_000),
           min15: within(15 * 60_000),

@@ -1,0 +1,81 @@
+name: Vercel Config & Build Guard
+
+# 分工：呢個 workflow 只驗 vercel.json 設定，唔再重複 tsc＋build
+# （CI workflow 已做 typecheck／lint／test／build／SEO smoke，Vercel 本身
+# 負責部署）。只喺設定相關檔案改動時觸發，慳 runner 時間。
+on:
+  push:
+    branches: [main]
+    paths:
+      - vercel.json
+      - package.json
+      - .github/workflows/vercel-config-check.yml
+  pull_request:
+    paths:
+      - vercel.json
+      - package.json
+      - .github/workflows/vercel-config-check.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-config-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  validate-vercel-and-build:
+    name: Validate Vercel Config & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # 只需要 node 跑驗證 script，唔使 npm ci。
+      - name: Setup Node.js (26.x)
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26.x'
+
+      - name: Validate vercel.json against official schema & reject NODE_VERSION
+        run: |
+          node -e '
+            const fs = require("fs");
+            const https = require("https");
+
+            if (!fs.existsSync("vercel.json")) {
+              console.log("No vercel.json found, skipping check.");
+              process.exit(0);
+            }
+
+            const raw = fs.readFileSync("vercel.json", "utf8");
+            const config = JSON.parse(raw);
+
+            if ("NODE_VERSION" in config) {
+              console.error("::error file=vercel.json::vercel.json must NOT contain NODE_VERSION! Pin node version using package.json engines or .nvmrc instead.");
+              process.exit(1);
+            }
+
+            https.get("https://openapi.vercel.sh/vercel.json", (res) => {
+              if (res.statusCode !== 200) {
+                console.warn("Unable to fetch remote Vercel schema (HTTP " + res.statusCode + "), skipping remote schema validation.");
+                process.exit(0);
+              }
+              let data = "";
+              res.on("data", chunk => data += chunk);
+              res.on("end", () => {
+                const schema = JSON.parse(data);
+                const allowedKeys = new Set(Object.keys(schema.properties || {}));
+                allowedKeys.add("$schema");
+                const disallowed = Object.keys(config).filter(key => !allowedKeys.has(key));
+                if (disallowed.length > 0) {
+                  console.error("::error file=vercel.json::vercel.json contains disallowed properties: " + disallowed.join(", "));
+                  process.exit(1);
+                }
+                console.log("vercel.json successfully validated against official Vercel schema!");
+              });
+            }).on("error", (err) => {
+              console.warn("Network error fetching Vercel schema: " + err.message + ", local keys checked.");
+            });
+          '

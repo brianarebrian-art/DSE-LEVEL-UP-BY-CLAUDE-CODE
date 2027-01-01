@@ -45,15 +45,17 @@ test('the session scrolls to the feedback after an answer, and respects reduced 
   assert.match(fx, /prefers-reduced-motion: reduce/)
   assert.match(fx, /classList\.contains\('no-motion'\)/)
   // R2-11: the region is focusable (tabIndex -1) so lost focus can land there.
-  assert.match(session, /<div ref=\{feedbackRef\} tabIndex=\{-1\} className="animate-slide-up focus:outline-none">/)
+  assert.match(session, /<div ref=\{feedbackRef\} tabIndex=\{-1\} className="animate-slide-up practice-feedback pb-28 lg:pb-0">/)
+  assert.doesNotMatch(session, /outline-none/)
 })
 
 test('the result is announced from a live region that exists before the answer', () => {
-  const at = session.indexOf('aria-live="polite"')
-  assert.ok(at > 0)
+  // Loading 狀態亦有 aria-live；答題結果必須係常駐嘅 sr-only 區。
+  const at = session.indexOf('className="sr-only" aria-live="polite"')
+  assert.ok(at > 0, 'missing sr-only polite live region for answer result')
   // The region must not sit inside {answerState !== null && …}, or it would be
   // inserted together with its text and screen readers would skip it.
-  const before = session.slice(session.lastIndexOf('{/*', at), at)
+  const before = session.slice(Math.max(0, at - 200), at)
   assert.doesNotMatch(before, /answerState !== null &&/)
-  assert.match(session.slice(at, at + 400), /answerState === null\s*\?\s*''/)
+  assert.match(session.slice(at, at + 500), /answerState === null\s*\?\s*['"]{2}/)
 })

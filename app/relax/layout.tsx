@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
-import EmergencyBanner from './components/EmergencyBanner'
-import ExitBar from './components/ExitBar'
+import RelaxChrome from './components/RelaxChrome'
 
 // 🫁 呼吸空間（前身「化城避風港」→「Buff 補給艙」，CEO 指令 2026-07-15 統一命名）—
 // 情緒安全網原封不動：Sarah 緊急熱線橫幅（每頁必現，NON-NEGOTIABLE）+ Emma 感官菜單
@@ -9,7 +8,7 @@ import ExitBar from './components/ExitBar'
 
 export const metadata = {
   // FIX: [A1] 頁面標題統一為「呼吸空間」
-  title: '🫁 呼吸空間 | DSE Level Up', // i18n-exempt: 靜態 SEO <title>，Next.js metadata 唔跟 client locale 切換
+  title: ' 呼吸空間 | DSE Level Up', // i18n-exempt: 靜態 SEO <title>，Next.js metadata 唔跟 client locale 切換
   // FIX: [A1][A3] 副標移除 MP／補血補藍
   description: '溫書攰咗？入嚟唞一唞：聽聲、回氣、傾偈。你唔係一個人。', // i18n-exempt: 靜態 SEO meta description
 }
@@ -17,15 +16,14 @@ export const metadata = {
 export default function RelaxLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-surface text-ink">
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        {/* 一鍵離開（SEN 要求：任何頁面一 click 返 Dashboard） */}
-        <ExitBar />
+ <div className="max-w-2xl mx-auto px-4 py-8">
+        {/* 頂欄（標誌＋一鍵離開）＋緊急熱線橫幅。/relax/breathing 嘅實色
+            全屏層會蓋住 layout 呢份，嗰頁由層內自己 render（RelaxChrome
+            內有根因註釋，2026-12-12 真機重測）。 */}
+        <RelaxChrome />
 
         {children}
-
-        {/* Sarah 嘅得獎方案：緊急熱線橫幅 — /relax/** 每一頁都必須出現 */}
-        <EmergencyBanner />
-      </div>
-    </div>
+ </div>
+ </div>
   )
 }

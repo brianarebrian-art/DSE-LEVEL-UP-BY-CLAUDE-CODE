@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:40:25.095Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round9-independent-input-2026-12-09.json",
+  "count": 2,
+  "passCount": 0,
+  "rejectCount": 2,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "計算結果為鹽酸限量、理論 CO₂ 體積 1.44 dm³、產率 75.0%、剩餘 CaCO₃ 2.00 g。",
+          "四個選項均格式有效，且只有 A 符合全部結果。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 93
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "純 CaCO₃ 為 8.00 g，即 0.0800 mol；HCl 為 0.120 mol，故 HCl 限量並消耗 0.0600 mol CaCO₃。",
+          "理論 CO₂ 為 0.0600 × 24.0 = 1.44 dm³；產率為 1.08 ÷ 1.44 = 75.0%。",
+          "剩餘 CaCO₃ 為 0.0800 − 0.0600 = 0.0200 mol，即 2.00 g。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 623,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 294,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 991,
+        "prompt_tokens_details": {},
+        "total_tokens": 1614,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "選項 A 符合五項條件，答案唯一。",
+          "集體名詞、關係子句、時態及分詞片語用法均正確。"
+        ],
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 11,
+          "randomization_anti_memorization": 8,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 5,
+          "total": 90
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "A 中 committee 作單一單位，搭配 meets、releases 及 its。",
+          "Who 指 editors，因此用 review；clerk has entered 使用現在完成式。",
+          "A 的句首分詞片語修飾 committee；D 的片語則修飾 clerk。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 999,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 764,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 862,
+        "prompt_tokens_details": {},
+        "total_tokens": 1861,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

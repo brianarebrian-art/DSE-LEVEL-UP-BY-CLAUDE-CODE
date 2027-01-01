@@ -32,12 +32,19 @@ test('proxy sets the policy on pages and overwrites any client-sent nonce', () =
   assert.match(proxy, /headers\.set\('content-security-policy', csp\)/)
   assert.match(proxy, /response\.headers\.set\('Content-Security-Policy', csp\)/)
   assert.match(proxy, /process\.env\.NODE_ENV === 'production' \? createNonce\(\) : null/)
-  // Matcher must not skip HTML pages. Allowed exclusions: Next build assets, the
-  // Sentry tunnel path (`monitoring`), and any URL that ends in a file extension.
+  // Matcher must not skip HTML pages. Exclusions: Next build assets and URLs that
+  // end in a file extension. `/monitoring` must stay *inside* the matcher (Sentry
+  // tunnel hardening) so arbitrary subpaths cannot bypass CSP／rate-limit.
   assert.match(
     proxy,
-    /matcher:\s*\[[\s\S]*_next\/static[\s\S]*_next\/image[\s\S]*monitoring[\s\S]*\.\*\\\\\.\[a-zA-Z0-9\]\+\$[\s\S]*\]/,
+    /matcher:\s*\[[\s\S]*_next\/static[\s\S]*_next\/image[\s\S]*\.\*\\\\\.\[a-zA-Z0-9\]\+\$[\s\S]*\]/,
   )
+  assert.doesNotMatch(
+    proxy,
+    /matcher:\s*\[[\s\S]*\|monitoring\|/,
+    'matcher must not negative-lookahead-skip /monitoring',
+  )
+  assert.match(proxy, /Keep \/monitoring in the matcher/)
   assert.doesNotMatch(proxy, /matcher:[\s\S]*admin/, 'matcher must not blanket-skip app routes like /admin')
 })
 
@@ -64,5 +71,12 @@ test('no route opts back into static rendering', () => {
     }
   }
   walk('app')
-  assert.deepEqual(offenders, [])
+  // sitemap-questions.xml 係 XML route handler，唔係 HTML、無 script，proxy matcher
+  // 本身排除副檔名路徑，唔經 nonce 流程；靜態化正確。豁免只限呢一檔，
+  // 並鎖住佢唔准借豁免出 HTML。
+  const STATIC_OK = new Set(['app/sitemap-questions.xml/route.ts'])
+  assert.deepEqual(offenders.filter((p) => !STATIC_OK.has(p)), [])
+  const sitemapQuestions = read('app/sitemap-questions.xml/route.ts')
+  assert.match(sitemapQuestions, /application\/xml/)
+  assert.doesNotMatch(sitemapQuestions, /<script|text\/html/)
 })

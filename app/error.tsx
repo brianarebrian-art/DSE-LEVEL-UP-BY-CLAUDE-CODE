@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import { useLocale } from '@/lib/i18n'
+import Illustration from '@/src/components/ui/Illustration'
 
 // 路由層錯誤邊界（App Router `error.tsx`）。
 //
@@ -67,7 +68,10 @@ export default function RouteError({
 
   return (
     <div role="alert" className="flex min-h-[60vh] items-center justify-center px-4 py-16">
-      <div className="w-full max-w-md text-center">
+      <div className="w-full max-w-md text-center flex flex-col items-center">
+        <div className="mb-4">
+          <Illustration name="error-state" width={144} height={112} className="text-warning" />
+        </div>
         <h1
           ref={headingRef}
           tabIndex={-1}
@@ -79,8 +83,8 @@ export default function RouteError({
             改為講學生實際做得到嘅嘢。 */}
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           {en
-            ? 'Your practice progress is stored on this device and is not affected. Try again — if it keeps happening, tell us and we will look at it.'
-            : '你嘅練習紀錄存喺呢部裝置度，冇受影響。試多次先；如果一直都係咁，話我哋知，我哋會睇。'}
+            ? 'This is not your fault. Your practice progress is stored on this device and is not affected. Try again. If it keeps happening, tell us and we will look at it together.'
+            : '呢個唔係你嘅錯。你嘅練習紀錄存喺呢部裝置度，冇受影響。試多次先；如果一直都係咁，話我哋知，我哋一齊睇。'}
         </p>
 
         <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -101,11 +105,11 @@ export default function RouteError({
 
         {/* 錯誤編號 —— 貼得返畀我哋就對得返伺服器日誌。冇編號時唔留空位。 */}
         {error.digest && (
-          <p className="mt-6 font-mono text-[11px] text-ink-muted">
+          <p className="mt-6 font-mono text-xs text-ink-muted">
             {en ? 'Error ID' : '錯誤編號'}: {error.digest}
           </p>
         )}
-        <p className="mt-2 text-[11px] text-ink-muted">
+        <p className="mt-2 text-xs text-ink-muted">
           <a href={mailto} className="text-accent hover:underline">
             {en ? 'Tell us what happened' : '話我哋知發生咗咩事'}
           </a>

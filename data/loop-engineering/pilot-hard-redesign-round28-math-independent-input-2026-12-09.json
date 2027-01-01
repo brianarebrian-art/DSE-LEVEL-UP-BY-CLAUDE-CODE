@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "independent-input.v1",
+  "items": [
+    {
+      "id": "pilot-v28-math_quad_1",
+      "type": "mc",
+      "subject": "math",
+      "topicId": "quadratic_equations",
+      "topic": "quadratic_equations",
+      "difficulty": "hard",
+      "question": "三個長方形方案的短邊長為 x 米，長邊分別按表中所示計算。每個方案均須符合 3≤x≤5，且 x 確為短邊。施工時要預留 2 米出入口；可用圍欄不多於 22 米，覆蓋材料不多於 30 平方米。只在符合兩項資源限制的方案中，選擇面積最大的方案。應選哪個？\n\n| 方案 | 關於 x 的方程 | 長邊（米） |\n|---|---|---|\n| 甲 | x²−11x+28=0 | 11−x |\n| 乙 | x²−11x+24=0 | 11−x |\n| 丙 | x²−13x+36=0 | 13−x |",
+      "options": [
+        "甲方案，面積 28 平方米",
+        "乙方案，面積 24 平方米",
+        "丙方案，面積 36 平方米",
+        "沒有方案符合兩項限制"
+      ],
+      "correctIndex": 0,
+      "explanation": "按短邊及範圍取根，甲、乙、丙尺寸分別為 4×7、3×8、4×9。所需圍欄為 20、20、24 米，面積為 28、24、36 平方米。丙超限；甲乙可行，甲面積較大。",
+      "sourceId": "math_quad_1",
+      "reportBasis": "研究報告第20-23頁：卷二45題MC，題型包括條件判斷、數據足夠性；本題為二次方程應用MC。"
+    }
+  ]
+}

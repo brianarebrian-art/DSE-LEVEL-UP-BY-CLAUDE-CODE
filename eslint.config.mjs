@@ -1,3 +1,4 @@
+import "./scripts/eslint-typescript6-resolve.mjs";
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
@@ -28,6 +29,14 @@ const eslintConfig = defineConfig([
     // (CI) never has the directory. The sources it is built from are still linted.
     "ds-bundle/**",
   ]),
+  {
+    // CommonJS skill scripts. require() is the module system, not a TypeScript import.
+    files: ["**/*.cjs"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+    },
+  },
   {
     // This app deliberately hydrates localStorage in mount effects across many
     // components (a low-cost, intentional pattern, e.g. usePlan / dashboard / sync).

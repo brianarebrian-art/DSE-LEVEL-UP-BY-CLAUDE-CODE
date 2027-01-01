@@ -7,11 +7,14 @@ export interface SubjectMeta {
   nameEn: string
   short: string // 短標籤（中）
   shortEn: string // 短標籤（英）
+  /** @deprecated Cleared 2026-10-30 — site-wide emoji ban; use SubjectMark. */
   emoji: string
   category: SubjectCategory
   priority: Priority
   hasMC: boolean
   isActive: boolean
+  /** 'coming-soon' = 成科未開放：卡／科目頁／練習入口一律如實顯示未上線，唔靠題量推斷、唔寫死日期。缺省即已上線。（音樂 2026-12-12 已上線。） */
+  status?: 'live' | 'coming-soon'
   launchDate?: string // 「即將推出」預計上線日期
   description: string
   descriptionEn: string
@@ -30,7 +33,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Mathematics (Compulsory)',
     short: '數學',
     shortEn: 'Math',
-    emoji: '🔢',
+    emoji: '',
     category: 'core',
     priority: 'P0',
     hasMC: true,
@@ -45,7 +48,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Mathematics Extended M2',
     short: 'M2',
     shortEn: 'M2',
-    emoji: '📐',
+    emoji: '',
     category: 'extended',
     priority: 'P0',
     hasMC: true,
@@ -60,7 +63,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Mathematics Extended M1',
     short: 'M1',
     shortEn: 'M1',
-    emoji: '📊',
+    emoji: '',
     category: 'extended',
     priority: 'P0',
     hasMC: true,
@@ -77,7 +80,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Physics',
     short: '物理',
     shortEn: 'Physics',
-    emoji: '⚡',
+    emoji: '',
     category: 'elective',
     priority: 'P1',
     hasMC: true,
@@ -92,7 +95,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Chemistry',
     short: '化學',
     shortEn: 'Chemistry',
-    emoji: '⚗️',
+    emoji: '',
     category: 'elective',
     priority: 'P1',
     hasMC: true,
@@ -107,7 +110,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Biology',
     short: '生物',
     shortEn: 'Biology',
-    emoji: '🧬',
+    emoji: '',
     category: 'elective',
     priority: 'P1',
     hasMC: true,
@@ -122,7 +125,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'English Language',
     short: '英文',
     shortEn: 'English',
-    emoji: '🇬🇧',
+    emoji: '',
     category: 'core',
     priority: 'P1',
     hasMC: true,
@@ -139,7 +142,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Chinese Language',
     short: '中文',
     shortEn: 'Chinese',
-    emoji: '🇨🇳',
+    emoji: '',
     category: 'core',
     priority: 'P2',
     hasMC: true,
@@ -154,7 +157,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'BAFS',
     short: 'BAFS',
     shortEn: 'BAFS',
-    emoji: '💼',
+    emoji: '',
     category: 'elective',
     priority: 'P2',
     hasMC: true,
@@ -169,7 +172,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'ICT',
     short: 'ICT',
     shortEn: 'ICT',
-    emoji: '💻',
+    emoji: '',
     category: 'elective',
     priority: 'P2',
     hasMC: true,
@@ -184,7 +187,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Economics',
     short: '經濟',
     shortEn: 'Econ',
-    emoji: '📈',
+    emoji: '',
     category: 'elective',
     priority: 'P2',
     hasMC: true,
@@ -199,7 +202,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Citizenship & Social Development',
     short: '公民',
     shortEn: 'CSD',
-    emoji: '🏛️',
+    emoji: '',
     category: 'core',
     priority: 'P2',
     hasMC: true,
@@ -216,7 +219,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Chinese History',
     short: '中史',
     shortEn: 'Chi Hist',
-    emoji: '📜',
+    emoji: '',
     category: 'elective',
     priority: 'P3',
     hasMC: true,
@@ -232,7 +235,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'History',
     short: '歷史',
     shortEn: 'History',
-    emoji: '🌍',
+    emoji: '',
     category: 'elective',
     priority: 'P3',
     hasMC: true,
@@ -248,7 +251,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Geography',
     short: '地理',
     shortEn: 'Geog',
-    emoji: '🗺️',
+    emoji: '',
     category: 'elective',
     priority: 'P3',
     hasMC: true,
@@ -263,7 +266,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Chinese Literature',
     short: '中文學',
     shortEn: 'Chi Lit',
-    emoji: '✍️',
+    emoji: '',
     category: 'elective',
     priority: 'P3',
     hasMC: true,
@@ -279,7 +282,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Literature in English',
     short: '英文學',
     shortEn: 'Eng Lit',
-    emoji: '📖',
+    emoji: '',
     category: 'elective',
     priority: 'P3',
     hasMC: true,
@@ -295,7 +298,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Ethics & Religious Studies',
     short: '倫宗',
     shortEn: 'E&RS',
-    emoji: '🕊️',
+    emoji: '',
     category: 'elective',
     priority: 'P3',
     hasMC: true,
@@ -312,7 +315,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Tourism & Hospitality',
     short: 'THS',
     shortEn: 'THS',
-    emoji: '✈️',
+    emoji: '',
     category: 'elective',
     priority: 'P4',
     hasMC: true,
@@ -328,7 +331,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Health Management & Social Care',
     short: '健社',
     shortEn: 'HMSC',
-    emoji: '❤️‍🩹',
+    emoji: '',
     category: 'elective',
     priority: 'P4',
     hasMC: true,
@@ -344,7 +347,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Design & Applied Technology',
     short: 'DAT',
     shortEn: 'DAT',
-    emoji: '🛠️',
+    emoji: '',
     category: 'elective',
     priority: 'P4',
     hasMC: true,
@@ -360,7 +363,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Visual Arts',
     short: '視藝',
     shortEn: 'VA',
-    emoji: '🎨',
+    emoji: '',
     category: 'elective',
     priority: 'P4',
     hasMC: true,
@@ -376,14 +379,13 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Music',
     short: '音樂',
     shortEn: 'Music',
-    emoji: '🎵',
+    emoji: '',
     category: 'elective',
     priority: 'P4',
     hasMC: true,
     isActive: true,
-    launchDate: '2027 年',
-    description: '聆聽、創作、演奏知識。',
-    descriptionEn: 'Listening, composing and performing knowledge.',
+    description: '西洋與中國音樂、指定曲目知識題（無音頻，非聆聽練習）、創作與演奏知識。',
+    descriptionEn: 'Western and Chinese music and set-work knowledge questions (no audio; not listening practice), plus composing and performing knowledge.',
     accent: 'stone',
   },
   {
@@ -392,7 +394,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Physical Education',
     short: '體育',
     shortEn: 'PE',
-    emoji: '🏃',
+    emoji: '',
     category: 'elective',
     priority: 'P4',
     hasMC: true,
@@ -408,7 +410,7 @@ export const subjects: SubjectMeta[] = [
     nameEn: 'Technology and Living',
     short: '科生',
     shortEn: 'Tech&Living',
-    emoji: '🍳',
+    emoji: '',
     category: 'elective',
     priority: 'P4',
     hasMC: true,
@@ -432,7 +434,14 @@ export function getSubject(id: string): SubjectMeta | undefined {
  * no ads or paid tier (charter §1.3).
  */
 export function subjectMetaDescription(s: SubjectMeta): string {
+  if (s.status === 'coming-soon') {
+    return `${s.name}：${s.description}開放後會喺呢度公佈，唔好當而家有練習。`
+  }
   return `${s.name}免費 MC 練習：${s.description}每題附解析，無廣告。`
+}
+
+export function isComingSoon(s: SubjectMeta): boolean {
+  return s.status === 'coming-soon'
 }
 
 export function getActiveSubjects(): SubjectMeta[] {

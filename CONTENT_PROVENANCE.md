@@ -55,6 +55,7 @@
 | `lib/electives.ts` | `data/dse-paper-formats.ts` | 選修規則 |
 | `app/subjects/[subject]/SubjectDetailView.tsx` | `data/dse-paper-formats.ts` | 科目頁「考卷結構」 |
 | `lib/notPractisedHere.ts` | `data/dse-paper-formats.ts` | 科目頁「本站練唔到」一句（2026-10-04，創辦人回覆 22a）：只讀已有的卷別、題型及比重，不新增考評局資料 |
+| `lib/levelEstimatePolicy.ts` | `data/dse-paper-formats.ts` | 只讀既有 `hasMC`，用以隱藏沒有選擇題科目的累積等級範圍；不新增考評局資料 |
 | `scripts/qbank/dse-conformance.mts` | `data/dse-paper-formats.ts` | 題庫檢查腳本（不上線） |
 | `scripts/qbank/review-scope-difficulty.mts` | `data/dse-paper-formats.ts` | 題庫檢查腳本（不上線） |
 
@@ -69,6 +70,7 @@
 | 中文科十二篇指定文言範文 | 公有領域文言原文 | 題目分析為原創。 |
 | `data/sensei/`（知識卡） | 本站編寫的知識卡 | 檢索已批准的卡片，不生成新內容（見 `data/sensei/README.md`）。 |
 | `data/quotes.ts`、`data/heroContent.ts` | 本站文案 | — |
+| `data/loop-engineering/` | 本站在練題經盤點腳本產生的完整度地圖、試點分數與未發佈試跑 | 檔內「考評局」只出現在否定句：這些分數不是考評局統計。沒有官方試題原文，也沒有新的考評局出版物抽取。基準讀法沿用本檔第 3 節已記錄的卷別事實，不新增考評局資料。未接入學生頁面。法律狀態：待確認。 |
 
 ## 5. 不做的事
 

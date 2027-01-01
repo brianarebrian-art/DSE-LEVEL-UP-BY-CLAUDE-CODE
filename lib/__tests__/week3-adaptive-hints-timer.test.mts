@@ -25,12 +25,20 @@ function withStorage(store: Record<string, string>, fn: () => void) {
   const g = globalThis as unknown as { localStorage?: unknown; window?: unknown }
   const pl = g.localStorage
   const pw = g.window
-  g.localStorage = {
+  const ls = {
     getItem: (k: string) => (k in store ? store[k] : null),
     setItem: (k: string, v: string) => { store[k] = v },
     removeItem: (k: string) => { delete store[k] },
   }
-  g.window = g.window ?? {}
+  g.localStorage = ls
+  // C1: progress is window memory — seed from legacy test fixture key if present.
+  let mem: unknown[] = []
+  try {
+    mem = store.dse_progress ? (JSON.parse(store.dse_progress) as unknown[]) : []
+  } catch {
+    mem = []
+  }
+  g.window = { localStorage: ls, dispatchEvent: () => true, __dse_progress_mem: mem }
   try { fn() } finally { g.localStorage = pl; g.window = pw }
 }
 
@@ -62,7 +70,7 @@ test('未夠連續次數就冇偏好 —— 唔可以一答錯就即刻降', () 
   assert.equal(preferredTier('easy', s), null)
 })
 
-test('答啱會清走連續答錯，反之亦然', () => {
+test('揀中會清走連續答錯，反之亦然', () => {
   let s = EMPTY_STREAK
   s = advanceStreak(s, false)
   s = advanceStreak(s, false)
@@ -251,7 +259,7 @@ test('數字跌咗唔可以用紅色 —— 平台冇資格幫呢件事定性', 
   // （「not a worse you」呢句係反過嚟安慰，所以唔可以純粹掃 worse 呢個字。）
   const delta = code.match(/function Delta\([\s\S]*?\n\}/)?.[0] ?? ''
   assert.ok(delta.length > 0, '搵唔到 Delta 組件')
-  const colourClasses = [...delta.matchAll(/text-[a-z-]+/g)].map((m) => m[0])
+  const colourClasses = [...delta.matchAll(/text-[a-z-]+/g)].map((m) => m[0]).filter((c) => !/^text-(xs|sm|base|lg|xl)$/.test(c))
   assert.equal(new Set(colourClasses).size, 1, `差額用咗多過一隻字色：${colourClasses.join(' / ')}`)
   assert.ok(!/d > 0 \?[^\n]*text-/.test(delta), '差額顏色跟正負變')
 })

@@ -1,66 +1,44 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Brain, Zap } from 'lucide-react'
-import BlindTestQuestion from '@/components/BlindTestQuestion'
+import { usePathname } from 'next/navigation'
 import CountdownBanner from '@/components/CountdownBanner'
 import InstallHint from '@/components/InstallHint'
 import ContinueCard from '@/components/ContinueCard'
-import { subjects, getActiveSubjects } from '@/data/subjects'
-// 只攞簽名狀態，唔攞內容 —— 首頁唔需要 48 條對照，攞咗就白白 build 入 bundle。
-// 由 summary.generated.ts 攞總數，唔好 import barrel ——
-// barrel 靜態 import 齊 25 科題庫，喺 'use client' 檔掂親就會將 2.2MB 題目
-// build 入首頁（2026-09-05 生產站實測：首頁載入 28 個題庫 chunk，涵蓋 23 科，
-// 一條都冇顯示過）。呢一頁只係想要一個總數。
-import { TOTAL_QUESTIONS, WITHDRAWN_FOR_FAULT } from '@/data/questions/summary.generated'
+import { getActiveSubjects } from '@/data/subjects'
+import { useLiveBankCounts } from '@/lib/counts/useLiveBankCounts'
+import BankCountScope from '@/components/BankCountScope'
 import { SESSION_SIZE, sessionMinutes } from '@/lib/entitlements'
 import { quickStartSubjects, quickStartHref } from '@/lib/quickStart'
 import { useLocale } from '@/lib/i18n'
-// 方向一：季節性 Hero（純前端按月切換文案；light-first 不變）
 import { getCurrentSeason } from '@/utils/season'
 import { getSeasonalHero } from '@/data/heroContent'
-import Mascot from '@/components/Mascot'
+import BlindTestQuestion from '@/components/BlindTestQuestion'
+import FAQSection from '@/components/FAQSection'
+import SharePracticeButton from '@/components/SharePracticeButton'
+import { currentSearch, trackAggregateEvent, withAttribution } from '@/lib/attribution'
 
-// UI/UX 憲章 §3「清晨圖書館」light-first 首階段：landing 自足淺色（自帶背景，
-// 唔郁全域 body），故內頁暗色維持不變、零爆版。全域 toggle + 內頁 migrate = Phase 2。
-// 色板取憲章 §3.2：暖白底 #FAFAF8／卡片白／降飽和青 #00A8A0／暗金 #D4A017。
-// 字重只用 400/500（憲章 §3.3），強調靠字級同顏色而非粗體。
+// 首頁區塊次序（階段 5 架構表）：Hero（主視覺＋開始）→科目快選→點解咁設計
+// →盲測示範→筆記／列印／呼吸次要入口→信任摘要→FAQ。先做嘢，後解釋。
+// 科目快選緊貼 hero 文字、喺貓頭鷹之前（手機版單欄時 quick-start 唔會俾
+// 主視覺推走出第一屏；桌面版貓頭鷹喺右欄）。
 
 const activeSubjects = getActiveSubjects()
-const totalSubjects = subjects.length
 const quickSubjects = quickStartSubjects()
 const sessionMins = sessionMinutes()
 
-// 首頁規格牆三個大數字。
-//
-// 2026-08-20：題數由硬編「120+」改為即時由題庫計算。
-// 2026-09-29：另外兩個數字撤下，因為兩者均無資料支持（憲章 §8 不虛構數據）：
-//   ①「10 年 · 年份分析（2014–2023）」—— 當日實測，題庫大部分題目沒有年份欄位，
-//     有年份者全屬 2019–2025，沒有任何一題標示 2014–2018。
-//   ②「25 個核心思維框架」—— 數值其實是科目數目，並非框架數目；
-//     數學科頁面實際列出的框架只有七個。
-// 改為三個可由程式碼推導、學生關心的數字：題數、一節題數（SESSION_SIZE）、費用。
-const statNums = [TOTAL_QUESTIONS, SESSION_SIZE, 0]
-
-// 首頁示範的幾條算式用純文字（2026-09-30，UX 循環 LOOP 38）。原本經 MathText 用 KaTeX 排版，
-// 令首頁要下載 256KB（未壓縮）的 KaTeX，只為六條固定算式。上標「²」讀屏軟件會讀作 squared。
-function M({ children }: { children: string }) {
-  return <span className="whitespace-nowrap font-serif italic">{children}</span>
-}
-
-/** 四個核心科目，一撳開始一節（首頁頂部及底部共用，audit loop T09）。 */
-function QuickStartGrid({ labelledBy, en }: { labelledBy: string; en: boolean }) {
+function QuickStartGrid({ labelledBy, en, search }: { labelledBy: string; en: boolean; search: string }) {
   return (
-    <ul aria-labelledby={labelledBy} className="grid grid-cols-4 gap-2 sm:gap-3">
+    <ul aria-labelledby={labelledBy} className="grid grid-cols-2 gap-3">
       {quickSubjects.map((s) => (
         <li key={s.id}>
           <Link
-            href={quickStartHref(s.id)}
+            href={withAttribution(quickStartHref(s.id), search)}
+            onClick={() => trackAggregateEvent('practice_start_click', { placement: 'home_quick', subject: s.id })}
             aria-label={en ? `${s.shortEn}: start ${SESSION_SIZE} questions` : `${s.short}：開始 ${SESSION_SIZE} 題`}
-            className="flex min-h-[64px] flex-col items-center justify-center gap-0.5 rounded-xl bg-accent-strong px-1 text-base font-medium text-on-accent transition-colors duration-200 hover:bg-accent-hover"
+            className="btn-secondary pressable flex !min-h-[56px] w-full items-center justify-center py-2 [overflow-wrap:anywhere] text-center text-lg font-semibold tracking-wide"
           >
-            <span aria-hidden className="text-lg leading-none">{s.emoji}</span>
             {en ? s.shortEn : s.short}
           </Link>
         </li>
@@ -69,380 +47,359 @@ function QuickStartGrid({ labelledBy, en }: { labelledBy: string; en: boolean })
   )
 }
 
+/**
+ * 首頁真實介面示範（P2）：用同練習頁一樣嘅版式講價值，
+ * 唔用假見證、假排名、Grade Predictor。題目係示範題，標明示範，唔計分。
+ * 學生撳「開始練習」先入真題庫；呢度唔扮截圖、唔扮真學生數據。
+ */
+function PracticeDemo({ en }: { en: boolean }) {
+  const options = en
+    ? ['It must be true', 'It cannot be true', 'It may or may not be true', 'There is not enough information in the question']
+    : ['一定啱', '一定唔啱', '可能啱，可能唔啱', '題目資料唔夠判斷']
+  return (
+    <div className="rounded-2xl border border-line bg-surface-raised p-5 text-left sm:p-6">
+      <div className="question-meta-row">
+        <span className="ds-badge ds-badge-info">{en ? 'Demo screen' : '示範畫面'}</span>
+        <span className="ds-badge">{en ? 'Question 3 of 10' : '第 3 / 10 題'}</span>
+      </div>
+      <p className="question-stem">
+        {en
+          ? 'Every student in a class handed in the homework. Mei is in that class. “Mei handed in the homework” — which is right?'
+          : '一班同學全部交咗功課。小美係呢班嘅同學。「小美交咗功課」呢句點睇？'}
+      </p>
+      <ul className="mt-5 space-y-3" aria-label={en ? 'Demo options' : '示範選項'}>
+        {options.map((opt, i) => (
+          <li
+            key={opt}
+            className={`flex min-h-12 items-center gap-3 rounded-[10px] border px-4 py-3 ${
+              i === 0 ? 'border-2 border-accent bg-surface-sunken' : 'border-line-strong'
+            }`}
+          >
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-sunken text-sm font-bold text-ink-muted">
+              {['A', 'B', 'C', 'D'][i]}
+            </span>
+            <span className="question-option-text text-ink-soft">{opt}</span>
+            {i === 0 && <span className="ds-badge ds-badge-success ml-auto shrink-0">{en ? 'Answer' : '答案'}</span>}
+          </li>
+        ))}
+      </ul>
+      <div className="question-explanation mt-5 border-t border-line pt-4 text-ink-soft">
+        <p className="font-semibold text-ink">{en ? 'How the explanation walks with you' : '解析點陪你行'}</p>
+        <p>
+          {en
+            ? 'First mark the condition: everyone in the class handed it in. Then place Mei inside that group. The conclusion follows step by step, with no guessing.'
+            : '先圈條件：全班都交咗。再將小美放返入呢班入面。結論一步一步跟住嚟，唔使估。'}
+        </p>
+        <p className="ds-progress-note">
+          {en
+            ? 'Demo question, not scored. In real practice you see which question you are on, and after the set you choose one next step.'
+            : '示範題，唔計分。真練習會講清第幾題，做完一節再揀下一步。'}
+        </p>
+      </div>
+      <div className="question-cta-row mt-5">
+        <Link href="/subjects" onClick={() => trackAggregateEvent('practice_start_click', { placement: 'home_demo' })} className="btn-primary flex-1 text-base font-bold">
+          {en ? 'Start practising' : '開始練習'}
+        </Link>
+        <Link href="/paper-warrior" prefetch={false} className="btn-secondary flex-1 text-base">
+          {en ? 'Printable papers' : '列印練習卷'}
+        </Link>
+      </div>
+    </div>
+  )
+}
+
 export default function HomePage() {
   const { t, locale } = useLocale()
   const h = t.home
+  const counts = useLiveBankCounts()
   const en = locale === 'en'
-  const rootRef = useRef<HTMLDivElement>(null)
-  // 季節性 Hero 文案（按月份，deterministic → SSR/CSR 一致，無 hydration mismatch）
   const hero = getSeasonalHero(getCurrentSeason(), locale === 'en')
+  const pathname = usePathname()
+  const [search, setSearch] = useState('')
+  useEffect(() => { setSearch(currentSearch()) }, [])
 
-  const stats = [
-    { num: statNums[0], prefix: '', unit: '', label: h.statsItems[0].label },
-    { num: statNums[1], prefix: '', unit: locale === 'en' ? '' : '題', label: h.statsItems[1].label },
-    { num: statNums[2], prefix: locale === 'en' ? 'HK$' : '', unit: locale === 'en' ? '' : '元', label: h.statsItems[2].label },
+  // /start is rewritten to this same document. Scroll here; do not navigate again.
+  useEffect(() => {
+    const browserPath = window.location.pathname.replace(/\/$/, '') || '/'
+    if (browserPath !== '/start' && pathname !== '/start') return
+    document.getElementById('quick-start')?.scrollIntoView({ block: 'start' })
+  }, [pathname])
+
+  const secondaryEntries = [
+    {
+      href: '/notes',
+      img: '/illustrations/notes-entry-crop.svg',
+      title: en ? 'Subject notes and concept lookup' : '學科筆記同查概念',
+      body: en ? 'Read one topic at a time, or look up a concept when a question raises it. We work through it with you, step by step.' : '一次睇一個課題，或者做題時查一個概念。我哋陪你一步一步拆清楚。',
+    },
+    {
+      href: '/paper-warrior',
+      img: '/illustrations/empty-print.svg',
+      title: en ? 'Printable practice papers' : '列印練習卷',
+      body: en ? 'Print one set and work through it on paper, at your own pace. Today, just this small step is enough.' : '印一份出嚟，用紙筆慢慢做。今日先做好呢一小步，已經足夠。',
+    },
+    {
+      href: '/relax',
+      img: '/illustrations/sound-lofi.svg',
+      title: en ? 'Breathing space' : '呼吸空間',
+      body: en ? 'Breathing, sounds, grounding and the time capsule. Resting is part of learning.' : '呼吸、聲音、落地練習同時間囊。休息係學習嘅一部分。',
+    },
   ]
 
-  // 純 CSS + Intersection Observer 進場動畫 + 大數字 count-up（憲章 §5，只觸發一次）。
-  useEffect(() => {
-    const root = rootRef.current
-    if (!root) return
-    const els = Array.from(root.querySelectorAll('.animate-on-scroll'))
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
-      els.forEach((el) => el.classList.add('visible'))
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          entry.target.classList.add('visible')
-          entry.target.querySelectorAll<HTMLElement>('[data-count]').forEach((counter) => {
-            const target = parseInt(counter.getAttribute('data-count') || '0', 10)
-            const suffix = counter.getAttribute('data-suffix') || ''
-            // 由 0 數上去係【裝飾】。真數已經喺 SSR 出咗，所以動畫中途改寫成
-            // 細數之後，一定要保證回得返真數 —— 用 setTimeout 兜底：rAF 喺隱藏
-            // 分頁完全唔行，setTimeout 只會被節流。缺咗呢個保險，用戶喺動畫途中
-            // 切走再返嚟，就會永遠停喺一個中途數字。
-            // 千位分隔與信任列一致（規格牆以前顯示不帶逗號的數字）。
-            const settle = () => { counter.textContent = target.toLocaleString('en-US') + suffix }
-            const start = performance.now()
-            const step = (now: number) => {
-              const p = Math.min((now - start) / 1400, 1)
-              counter.textContent = Math.floor(p * target).toLocaleString('en-US') + (p >= 1 ? suffix : '')
-              if (p < 1) requestAnimationFrame(step)
-            }
-            if (document.hidden) { settle() } else {
-              requestAnimationFrame(step)
-              setTimeout(settle, 1400 + 250)
-            }
-          })
-          io.unobserve(entry.target)
-        }
-      },
-      { threshold: 0.2, rootMargin: '0px 0px -40px 0px' },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [])
-
   return (
-    <div ref={rootRef} className="min-h-screen bg-surface text-ink-soft">
+    <div className="min-h-[100svh] bg-surface text-ink-soft">
       <CountdownBanner />
-      {/* 「加到主畫面」輕提示：已裝／撳過唔使／瀏覽器唔支援都唔出（見組件檔頭） */}
+
+      {/* ── Hero ＋ 科目快選 ── */}
+      <section id="homepage-hero" aria-labelledby="homepage-heading" className="relative px-4 pb-10 pt-5 sm:pb-14 sm:pt-8">
+        <div className="relative z-10 mx-auto grid max-w-5xl items-start gap-8 md:grid-cols-[1.1fr_0.9fr] md:gap-14">
+          <div className="hero-rise text-left">
+            {/* 手機首屏：吉祥物細尺寸伴隨 h1（六項大改①），快選位置不變、唔推落摺疊下 */}
+            <div className="flex items-center justify-start gap-2 md:block">
+              <h1 id="homepage-heading" className={`font-serif heading-balance mb-4 min-w-0 flex-1 font-black leading-[1.12] tracking-normal text-ink ${en ? 'text-[clamp(1.75rem,6vw,3rem)]' : 'text-[clamp(2rem,9vw,4.25rem)]'}`}>
+                {/* tracking-normal（唔用 tight）：全形句號前唔好留空位（「唔係背答案 。」）。
+                    唔用 whitespace-nowrap：200% 字級下整句 nowrap 會撐爆 320px；
+                    cjk-keep 令短語唔喺詞中斷、真係唔夠位先斷。 */}
+                {en ? (<><span className="hero-line cjk-keep block">Master the logic,</span><span className="hero-line hero-line-2 cjk-keep block">not memorised answers.</span></>) : (<><span className="hero-line cjk-keep block">掌握邏輯<span className="-ml-[0.36em]">，</span></span><span className="hero-line hero-line-2 cjk-keep block">唔係背<span className="whitespace-nowrap">答案<span className="-ml-[0.36em]">。</span></span></span></>)}
+              </h1>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/illustrations/mascot-owl.svg" alt="" aria-hidden width={714} height={581} className="mascot mb-3 w-14 shrink-0 sm:w-20 md:hidden" />
+            </div>
+            <div aria-hidden className="hero-line hero-line-3 mb-5 h-[3px] w-14 bg-[var(--color-terracotta)]" />
+            <p className="hero-line hero-line-3 reading-pretty mb-3 max-w-xl text-base leading-relaxed text-ink-muted">
+              {en
+                ? `DSE multiple-choice practice · one set of ${SESSION_SIZE} questions a day, about ${sessionMins} minutes, at your own pace.`
+                : `DSE 選擇題練習 · 每日 1 節 ${SESSION_SIZE} 題，約 ${sessionMins} 分鐘。唔使趕，按自己節奏就可以。`}
+            </p>
+            <p className="hero-line hero-line-4 reading-pretty mb-3 max-w-xl text-sm leading-relaxed text-ink-muted">
+              {en
+                ? 'Core features are free, with no ads. Larger text, wider line spacing and a quiet mode are built in.'
+                : '基本功能免費，冇廣告。可以調大字、疏行距，開安靜模式。'}
+            </p>
+            <div className="mb-4">
+              <ContinueCard />
+            </div>
+            <div id="quick-start" className="max-w-md scroll-mt-24 text-left">
+              <p id="quick-start-label" className="mb-2 text-lg font-bold text-ink">
+                {en ? 'Quick start: pick one subject' : '好快開始：揀一科就做得'}
+              </p>
+              <p className="mb-2 text-sm leading-relaxed text-ink-muted">
+                {en ? 'No questionnaire. Tap one subject and begin. You can stop whenever you need. Your practice is not a test of your worth.' : '唔使填問卷，撳一科就開始。需要時隨時可以停。練習唔代表你嘅能力或價值。'}
+              </p>
+              {/* Miller＋Hick：三步講清流程，學生唔使估下一步去邊。 */}
+              <ol className="ux-steps" aria-label={en ? 'How it works: three steps' : '點開始：三步'}>
+                <li><b aria-hidden>1</b>{en ? 'Pick one subject' : '揀一科'}</li>
+                <li><b aria-hidden>2</b>{en ? `Do ${SESSION_SIZE} questions` : `做 ${SESSION_SIZE} 題`}</li>
+                <li><b aria-hidden>3</b>{en ? 'See why, choose next' : '睇解析，揀下一步'}</li>
+              </ol>
+              <p className="mb-4 text-balance text-sm font-medium leading-relaxed text-ink">
+                {en
+                  ? `Visitors: one free set of ${SESSION_SIZE} every day. Sign in for unlimited practice. `
+                  : `訪客每日免費試 1 節 ${SESSION_SIZE} 題；登入後無限練習。`}
+                <Link href={withAttribution('/paper-warrior', search)} prefetch={false} onClick={() => trackAggregateEvent('print_entry_click', { placement: 'home_print' })} className="font-semibold text-accent underline underline-offset-2">
+                  {en ? 'Prefer pen and paper? Sign in for 1 free trial printable paper.' : '想用紙筆做？登入後有 1 份列印練習卷免費試。'}
+                </Link>
+              </p>
+              <p className="mb-4 text-balance text-sm leading-relaxed text-ink-muted">
+                {en
+                  ? 'Pick a subject, then a topic, and start straight away. Bookmark questions you get wrong and come back to them later.'
+                  : '揀科、揀課題、即刻做。未揀中嘅題可以收藏起嚟，之後返嚟再睇。'}
+              </p>
+              <Link href={withAttribution('/subjects', search)} onClick={() => trackAggregateEvent('practice_start_click', { placement: 'home_hero' })} className="btn-primary mb-3 flex min-h-14 w-full text-lg font-bold">{en ? 'Start practising' : '開始練習'}</Link>
+              <QuickStartGrid labelledBy="quick-start-label" en={en} search={search} />
+              <div className="mt-4 flex flex-wrap items-center justify-start gap-2">
+                <Link href="/subjects" className="btn-text text-sm font-semibold">{en ? `All ${activeSubjects.length} subjects` : `睇晒 ${activeSubjects.length} 科`}</Link>
+                <Link
+                  href="/dashboard"
+                  prefetch={false}
+                  className="btn-text text-sm"
+                >
+                  {en ? 'See my progress' : '睇我的進度'}
+                </Link>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <SharePracticeButton en={en} />
+                <Link href={withAttribution('/paper-warrior', search)} className="btn-secondary pressable min-h-12 text-sm font-semibold">
+                  {en ? 'Invite a friend: 5 papers each' : '推薦朋友：雙方各送 5 份卷'}
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-mascot hero-rise hero-rise-2 relative mx-auto hidden w-full max-w-sm justify-center md:flex md:max-w-none">
+            {/* 桌面拱形底襯（品牌綠裝飾底，唔載字） */}
+            <div className="relative w-full max-w-[240px] sm:max-w-[340px] md:max-w-[440px]">
+              {/* 吉祥物主視覺（Ho 提供原圖，去黑底透明底） */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/illustrations/mascot-owl.svg"
+                alt={en ? 'The DSE Level Up owl mascot in a green hoodie, reading a book' : 'DSE Level Up 吉祥物貓頭鷹著綠色 hoodie 睇書'}
+                width={714}
+                height={581}
+                className="mascot relative w-full"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 安裝提示唔再推低 hero：第一次入嚟先見標題、快選同吉祥物。 */}
       <InstallHint />
 
-      {/* ── HERO ──
-          2026-09-29 手機首屏重排。375×812 實測：主 CTA「開始練習」原位於 y=807，
-          而底部導航由 y=755 開始 —— 在最多人使用的裝置上，第一屏看不到主按鈕。
-          ① 吉祥物在手機縮小（高約 104px），徽章在手機隱藏（與 h1 內容重複）；
-          ② CTA 移到副標題之後，「DSE 舊生 + AI」及信任標記移到 CTA 之下；
-          ③ 進場動畫改用純 CSS（.hero-rise，見 globals.css），不再等待 JavaScript
-             hydrate 才由 opacity 0 變為可見。
-          2026-09-30（UX 循環 LOOP 2）：桌面頂部留白及徽章、副標題下方間距各減一級，
-          令 1280×800 手提電腦的首屏亦見到「揀其他科目」。 */}
-      <section className="relative px-4 pt-8 pb-16 sm:pt-12 sm:pb-24">
-        {/* 裝飾光暈。w-full max-w-[560px]：以前寫死 w-[560px]，喺 375px 機上左右各爆 93px，
-            令 Chrome 將版面視窗由 375 撐大到 467（＝成頁自動縮細 20%，字細咗一圈，
-            對讀寫障礙同弱視考生尤其傷）。改成流體寬度後桌面版一模一樣，手機版啱啱好。 */}
-        <div className="pointer-events-none absolute left-1/2 top-24 h-[280px] w-full max-w-[560px] -translate-x-1/2 rounded-full bg-accent/[0.06] blur-3xl" />
-        <div className="relative z-10 mx-auto max-w-5xl text-center">
-          {/* 回訪學生：一按即繼續上次練習（沒有紀錄則不顯示，初次訪客所見不變）。 */}
-          <ContinueCard />
-
-          {/* 吉祥物擺喺標題之上 —— 訪客見到嘅第一件嘢。
-              擺呢隻嘅目的係認得出個網站，所以佢應該喺最強嗰個位，
-              唔係收埋喺頁尾做裝飾。揀「讀緊書」呢個姿勢而唔係滑板嗰隻：
-              首屏要一眼講到呢度係做咩嘅。
-              priority：佢喺 LCP 範圍，唔標會拖慢首屏。 */}
-          <div className="hero-mascot hero-rise mb-4 flex justify-center">
-            {/* 以外層闊度控制尺寸（手機 128px ≈ 高 104px；桌面 176px ≈ 高 142px。
-                2026-09-30 由 208px 縮小，令 1024×768 首屏容得下快速開始及「揀其他科目」）。
-                不能在 img 上用 h-[…]：globals.css 有一條不在 @layer 內的 `img { height: auto }`，
-                優先級高於所有 Tailwind 工具類，高度類別會被靜默覆蓋（2026-09-29 production 實測）。 */}
-            <div className="w-[128px] sm:w-[176px]">
-              <Mascot pose="reading" height={168} priority className="w-full" />
-            </div>
-          </div>
-
-          <div className="hero-rise hero-rise-1 mb-6 hidden items-center gap-2 rounded-full border border-accent/25 bg-surface-sunken px-4 py-2 text-sm font-medium text-accent sm:inline-flex">
-            <span className="inline-block h-2 w-2 rounded-full bg-accent" />
-            {hero.badge}
-          </div>
-
-          <h1 className="hero-rise hero-rise-1 mb-4 text-4xl font-medium leading-[1.1] tracking-tight text-ink sm:mb-6 sm:text-5xl md:text-6xl">
-            {hero.headline1}
-            <br />
-            <span className="bg-gradient-to-r from-accent to-accent bg-clip-text text-transparent">{hero.headline2}</span>
-          </h1>
-
-          <p className="hero-rise hero-rise-2 mx-auto mb-6 max-w-2xl text-lg text-ink-muted sm:mb-6 sm:text-xl">{hero.subhead.replaceAll('{mins}', String(sessionMins))}</p>
-
-          {/* 快速開始（UX 循環 LOOP 2，2026-09-30）。
-              以前主按鈕「開始練習」只通往科目列表，新訪客要經過科目列表、科目頁、「立即開始」
-              三頁才見到第一題。現在四個核心科目直接開始一節練習；其他科目及季節性副入口
-              改為同一屏的文字連結，副入口（放榜季是 /waiting、/relax）仍然在首屏。 */}
-          <div className="hero-rise hero-rise-2 mx-auto mb-6 max-w-md">
-            <p id="quick-start-label" className="mb-3 text-base font-medium text-ink">
-              {en ? `Pick a subject, start ${SESSION_SIZE} questions` : `揀一科，開始 ${SESSION_SIZE} 題`}
-            </p>
-            {/* 四格一行（手機亦然）：兩行兩格會把「揀其他科目」推到 375×812 首屏底部，
-                被左下角無障礙按鈕及右下角情緒支援按鈕遮住。 */}
-            <QuickStartGrid labelledBy="quick-start-label" en={en} />
-            <p className="mt-2 text-sm text-ink-muted">
-              {en ? `About ${sessionMins} minutes · no sign-in needed · free` : `約 ${sessionMins} 分鐘 · 唔使登入 · 免費`}
-            </p>
-            <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4">
-              <Link
-                href={hero.ctaStartHref}
-                className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent-strong underline underline-offset-4"
-              >
-                {en ? `All ${activeSubjects.length} subjects` : `揀其他科目（共 ${activeSubjects.length} 科）`}
-                <ArrowRight size={14} aria-hidden />
-              </Link>
-              <Link
-                href={hero.ctaSecHref}
-                className="inline-flex min-h-11 items-center gap-1 text-sm text-ink-soft underline underline-offset-4"
-              >
-                <Brain size={14} aria-hidden className="text-accent" /> {hero.ctaSecLabel}
-              </Link>
-            </div>
-          </div>
-
-          <p className="hero-rise hero-rise-3 mx-auto mb-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
-            {locale === 'en'
-              ? 'Built by DSE alumni with AI — free, unpacking the core logic behind common exam points with you, one question at a time.'
-              : '由 DSE 舊生 + AI 協作，免費同你逐題拆解常見考點背後嘅核心邏輯。'}
-          </p>
-
-          {/* 信任標記：手機自動換行，不用「·」分隔 —— 分隔點在窄屏會單獨落到下一行。 */}
-          <ul className="hero-rise hero-rise-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-ink-muted">
-            <li>{h.trust1}</li>
-            <li>{h.trust2}</li>
-            <li>{h.trust3}</li>
-          </ul>
-          {/* 覆核狀態（創辦人決定 6）：一句講實情，連去透明度頁的細節。
-              2026-10-02 創辦人決定刪去「未經逐題人手覆核」半句，保留「經自動檢查」（憲章 §12.1 約束 1）。
-              2026-10-04（審計 #9，創辦人回覆 10a）：加「未經註冊教師審定」及已收起題數。收起數由
-              summary.generated 計，0 條時不顯示。同日收起 36 條設定有誤的化學題（回覆 15a），
-              原因不再只是解析，字眼改為「發現有錯」。2026-10-09：以 PURE_RECALL 收起並由應用題取代的
-              題目並無錯誤，不計入此數（WITHDRAWN_FOR_FAULT）。 */}
-          <p className="hero-rise hero-rise-3 mt-2 text-xs text-ink-muted">
-            {locale === 'en'
-              ? `Questions go live after automated checks and have not been reviewed by registered teachers${WITHDRAWN_FOR_FAULT > 0 ? `; another ${WITHDRAWN_FOR_FAULT.toLocaleString()} have been withdrawn because errors were found` : ''}. `
-              : `題目經自動檢查上線，未經註冊教師審定${WITHDRAWN_FOR_FAULT > 0 ? `；另有 ${WITHDRAWN_FOR_FAULT.toLocaleString()} 條發現有錯暫時收起` : ''}。`}
-            <Link href="/transparency" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-accent-strong">
-              {locale === 'en' ? 'How it works' : '點樣做'}
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      {/* ── 信任列 ──
-          Hero 之後第一件事就係講清楚邊界。呢條列唔賣任何嘢，佢答緊訪客第一個
-          真正嘅問題：「呢個係咩嚟？可唔可以信？」
-
-          三個數全部即時由題庫算（同 /trust、/transparency 同一個來源）——
-          硬編一個「5,201」落去，加減題嗰日呢度就會靜靜哋講錯，而首頁係最多人
-          睇、最少人記得更新嗰版。今年 8 月首頁三個數顯示成 0 就係咁樣嚟。 */}
-      <section className="border-y border-line bg-surface-sunken px-4 py-4">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center text-xs text-ink-muted">
-          <span>
-            {TOTAL_QUESTIONS.toLocaleString()}
-            {locale === 'en' ? ' rewritten questions' : ' 條改寫題目'}
-          </span>
-          <span aria-hidden className="text-ink-faint">·</span>
-          <span>
-            {activeSubjects.length}
-            {locale === 'en' ? ' subjects' : ' 科'}
-          </span>
-          <span aria-hidden className="text-ink-faint">·</span>
-          <span>{locale === 'en' ? 'Not affiliated with the HKEAA' : '與考評局無從屬關係'}</span>
-          <span aria-hidden className="text-ink-faint">·</span>
-          <Link href="/trust" className="inline-flex min-h-11 items-center font-medium text-accent-strong underline underline-offset-2">
-            {locale === 'en' ? 'Check any of this' : '逐項查得到'}
-          </Link>
-        </div>
-      </section>
-
-      {/* 2026-09-26：新來港廣東話卡已由首頁移走（Yuna：「唔好擺咁當眼位置」）。
-          入口改為三橫選單同側欄嘅「不考之地」（/off-syllabus）。 */}
-
-      {/* ── 盲測黑題 —— 深色「終端」卡刻意做淺底對比 ── */}
-      <section className="bg-surface-raised px-4 py-14">
-        <div className="mx-auto max-w-md">
-          <h2 className="animate-on-scroll mb-2 text-center text-2xl font-medium text-ink sm:text-3xl">
-            {locale === 'en' ? 'Can you see the exam point?' : '你睇唔睇穿考點？'}
+      {/* ── 點解咁設計 ── */}
+      <section aria-labelledby="homepage-why" className="border-t border-line px-4 py-12 sm:py-16">
+        <div className="mx-auto max-w-2xl">
+          <h2 id="homepage-why" className="heading-balance font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            {en ? 'Learning can be gentler' : '學習可以溫柔啲'}
           </h2>
-          <p className="animate-on-scroll stagger-1 mb-7 text-center text-sm text-ink-muted">
-            {locale === 'en' ? 'The numbers are blacked out; only the logic remains. See the exam point, and you don’t have to memorise.' : '數字塗黑，淨返邏輯。睇穿考點，就唔使死記硬背。'}
+          <p className="reading-pretty mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+            {en
+              ? 'Ten considered questions, not endless drills. No leaderboards, streak pressure or comparison. We talk through each answer with you: what you understood, where it got hard, and one next step you can take.'
+              : '十題重判斷，唔使無止境操卷。無排行榜、無連續打卡壓力，亦唔比較同學。我哋同你一齊睇每一題：你明咗邊度、邊度卡住、下一步可以點行。'}
           </p>
-          <div className="animate-on-scroll stagger-2">
-            <BlindTestQuestion />
-          </div>
-        </div>
-      </section>
-
-      {/* ── 三步拆解 ── */}
-      <section className="bg-surface-sunken px-4 py-16">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="animate-on-scroll mb-3 text-center text-2xl font-medium text-ink sm:text-3xl">{h.demoTitle}</h2>
-          <p className="animate-on-scroll stagger-1 mb-12 text-center text-ink-muted">{h.demoSub}</p>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            <div className="animate-on-scroll stagger-1 rounded-2xl border border-line bg-surface-raised p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
-              <div className="mb-4 flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-sunken text-xs font-medium text-ink-muted">1</span>
-                <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">{h.step1Label}</span>
-              </div>
-              <div className="mb-3 font-mono text-xs text-accent">{h.demoArchetype}</div>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                {h.demoSolve}<M>2x² + 3x − 5 = 0</M>{h.demoFind}<M>x</M>{h.demoValueEnd}
-              </p>
-              <div className="mt-4 border-t border-line pt-4 text-xs text-ink-muted">
-                {h.demoAnswer}<M>x = 1</M>{h.demoOr}<M>x = −5/2</M>
-              </div>
-            </div>
-
-            <div className="animate-on-scroll stagger-2 rounded-2xl border border-accent/25 bg-surface-raised p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
-              <div className="mb-4 flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-sunken border border-accent/40 text-xs font-medium text-accent">2</span>
-                <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">{h.step2Label}</span>
-              </div>
-              <div className="mb-3 flex items-center gap-2">
-                <span className="text-lg">🔄</span>
-                <span className="text-sm font-medium text-accent">{h.step2Framework}</span>
-              </div>
-              <p className="text-sm leading-relaxed text-ink-muted">{h.step2Desc}</p>
-            </div>
-
-            <div className="animate-on-scroll stagger-3 rounded-2xl border border-gold-soft/30 bg-surface-raised p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
-              <div className="mb-4 flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-sunken border border-gold/40 text-xs font-medium text-gold">3</span>
-                <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">{h.step3Label}</span>
-              </div>
-              <div className="mb-3 flex items-center gap-2">
-                <Zap size={14} className="text-gold" />
-                <span className="text-sm font-medium text-gold">{h.step3Tag}</span>
-              </div>
-              <p className="mb-4 text-sm leading-relaxed text-ink-soft">
-                {h.demoSolve}<M>3x² + 5x − 2 = 0</M>{h.demoFind}<M>x</M>{h.demoValueEnd}
-              </p>
-              <Link
-                href="/subjects/math"
-                className="flex min-h-11 items-center justify-center rounded-lg border border-accent/30 bg-surface-sunken text-center text-sm text-accent transition-all duration-200 hover:bg-surface-sunken"
-              >
-                {h.step3Cta}
-              </Link>
-            </div>
-          </div>
-
-          <p className="animate-on-scroll mt-6 text-center text-sm text-ink-muted">{h.demoNote}</p>
-        </div>
-      </section>
-
-      {/* ── 規格牆（大數字 count-up）── */}
-      <section className="bg-surface-raised px-4 py-16">
-        <div className="mx-auto max-w-3xl">
-          <div className="grid grid-cols-3 gap-4 text-center sm:gap-8">
-            {stats.map((s, i) => {
-              return (
-                <div key={i} className={`animate-on-scroll stagger-${i + 1}`}>
-                  <div className="mb-1 text-2xl font-medium text-accent tabular-nums sm:text-5xl">
-                    {s.prefix && <span className="text-lg sm:text-2xl">{s.prefix}</span>}
-                    {/* SSR 初始值必須係【真數】而唔係 0：requestAnimationFrame 喺隱藏分頁
-                        完全唔 fire，動畫唔行嗰陣呢個值就係學生（同搜尋引擎、社交預覽）
-                        見到嘅嘢。以前寫死 0，即係首頁隨時顯示「0 年 0 題 0 個」。 */}
-                    <span data-count={s.num}>{s.num.toLocaleString('en-US')}</span>
-                    <span className="text-lg sm:text-2xl">{s.unit}</span>
-                  </div>
-                  <div className="text-sm text-ink-muted">{s.label}</div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 使命：完全免費 ── */}
-      <section className="bg-surface-sunken px-4 py-16">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 className="animate-on-scroll mb-3 text-2xl font-medium text-ink sm:text-3xl">
-            {locale === 'en' ? 'Why it’s completely free' : '點解完全免費'}
-          </h2>
-          <p className="animate-on-scroll stagger-1 mx-auto mb-10 max-w-2xl leading-relaxed text-ink-muted">
-            {locale === 'en'
-              ? 'The practice you need for marks shouldn’t sit behind a wall. So everything here is open, free, with no conditions.'
-              : '攞分要用嘅練習，唔應該被牆擋住。所以我哋全部開放，無條件免費。'}
-          </p>
-          <div className="grid gap-4 text-left sm:grid-cols-3">
-            {[
-              { icon: '🧠', title: locale === 'en' ? 'Efficient' : '高效', body: locale === 'en' ? 'Unpack the logic under common question types — not memorise answers that won’t come back.' : '拆穿常見題型底層邏輯——唔係死背唔會再出嘅答案。' },
-              { icon: '⚖️', title: locale === 'en' ? 'Fair' : '公平', body: locale === 'en' ? 'Completely free. Not only people who can afford expensive courses — every student gets the same practice.' : '完全免費。唔止俾得起昂貴課程嘅人——每一個學生都用到同一套練習。' },
-              { icon: '🤝', title: locale === 'en' ? 'Why we started' : '初心', body: locale === 'en' ? 'The energy that would have gone into the tutoring wall stays for real practice. That is what we set out to do.' : '本來要花喺補習牆上嘅力氣，留返嚟真正練功。呢個先係我哋想做到嘅事。' },
-            ].map((c, i) => (
-              <div key={i} className={`animate-on-scroll stagger-${i + 1} rounded-2xl border border-line bg-surface-raised p-5`}>
-                <div className="mb-2 text-2xl">{c.icon}</div>
-                <div className="mb-1 font-medium text-ink">{c.title}</div>
-                <p className="text-sm leading-relaxed text-ink-muted">{c.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 科目 ── */}
-      <section className="bg-surface-raised px-4 py-16">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="animate-on-scroll mb-3 text-center text-2xl font-medium text-ink sm:text-3xl">{h.subjectsTitle}</h2>
-          <p className="animate-on-scroll stagger-1 mb-12 text-center text-ink-muted">{activeSubjects.length}{h.subjectsSubA}</p>
-
-          <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {activeSubjects.map((s, i) => (
-              <Link
-                key={s.id}
-                href={`/subjects/${s.id}`}
-                className={`animate-on-scroll stagger-${(i % 4) + 1} group rounded-xl border border-line bg-surface-raised p-5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_8px_30px_rgba(0,168,160,0.08)]`}
-              >
-                <div className="mb-2 text-3xl">{s.emoji}</div>
-                <div className="mb-1 text-sm font-medium text-ink-soft">{locale === 'en' ? s.shortEn : s.short}</div>
-                <div className="flex items-center justify-center gap-1 text-[11px] text-accent">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" /> {t.common.live}
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="text-center">
-            <Link href="/subjects" className="inline-flex min-h-11 items-center gap-2 text-sm text-accent transition-colors hover:text-accent">
-              {h.roadmapA}{totalSubjects}{h.roadmapB} <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section className="bg-surface px-4 py-24">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="animate-on-scroll mb-4 text-3xl font-medium text-ink sm:text-4xl">{h.ctaTitle}</h2>
-          <p className="animate-on-scroll stagger-1 mb-3 text-ink-muted">{h.ctaSub.replaceAll('{mins}', String(sessionMins))}</p>
-          <p id="quick-start-label-bottom" className="animate-on-scroll stagger-1 mb-8 text-base font-medium text-ink">
-            {en ? `Start ${SESSION_SIZE} questions` : `開始 ${SESSION_SIZE} 題`}
-          </p>
-          {/* audit loop T09（2026-10-02）：原本係一個去 /subjects 嘅大掣，要再揀一次科目。
-              改為同頁頂一樣嘅四科快捷掣，一撳就開始；其他科目用下面文字連結。 */}
-          <div className="animate-on-scroll stagger-2 mx-auto max-w-md">
-            <QuickStartGrid labelledBy="quick-start-label-bottom" en={en} />
+          <p className="mt-4">
             <Link
-              href="/subjects"
-              className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent-strong underline underline-offset-4"
+              href="/about#method"
+              prefetch={false}
+              className="btn-secondary pressable text-sm"
             >
-              {en ? `See all ${activeSubjects.length} subjects` : `睇晒 ${activeSubjects.length} 科`}
-              <ArrowRight size={14} aria-hidden />
+              {en ? 'Sources & checks' : '題庫來源同核對'}
             </Link>
-          </div>
-          <p className="animate-on-scroll stagger-3 mt-4 text-sm text-ink-muted">{h.ctaNote}</p>
+          </p>
+        </div>
+      </section>
+
+      {/* ── 真實介面示範（P2）：真練習版式，標明示範 ── */}
+      <section aria-labelledby="homepage-demo" className="border-t border-line px-4 py-12 sm:py-16">
+        <div className="mx-auto max-w-2xl">
+          <h2 id="homepage-demo" className="heading-balance font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            {en ? 'See how one HKDSE practice question feels' : '睇吓一題 HKDSE 練習點做'}
+          </h2>
+          <p className="reading-pretty mb-6 mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+            {en
+              ? 'This is the real practice layout with a demo question. One question at a time, a clear explanation, then one next step you choose.'
+              : '呢個係真練習版式，題目係示範。一次一題，解析講清楚，做完再由你揀下一步。'}
+          </p>
+          <PracticeDemo en={en} />
+        </div>
+      </section>
+
+      {/* ── 盲測示範 ── */}
+      <section aria-labelledby="homepage-blind-test" className="border-t border-line px-4 py-12 sm:py-16">
+        <div className="mx-auto max-w-xl">
+          <h2 id="homepage-blind-test" className="heading-balance font-serif text-2xl font-bold tracking-tight text-ink">
+            {en ? 'Try one blind question' : '試一題盲測'}
+          </h2>
+          <p className="mb-6 mt-2 text-sm leading-relaxed text-ink-muted">
+            {en ? 'One question, no sign-in. Not choosing the answer is fine. See how the explanation walks with you to the next step.' : '唔使登入，做一題。未揀中都冇問題，睇吓解析點陪你行到下一步。'}
+          </p>
+          <BlindTestQuestion />
+        </div>
+      </section>
+
+      {/* ── 次要入口：筆記／列印／呼吸 ── */}
+      <section aria-labelledby="homepage-more" className="border-t border-line px-4 py-12 sm:py-16">
+        <div className="mx-auto max-w-2xl">
+          <h2 id="homepage-more" className="heading-balance font-serif text-2xl font-bold tracking-tight text-ink">
+            {en ? 'HKDSE notes and printable papers, at your pace' : 'HKDSE 學科筆記同列印練習卷，按你節奏'}
+          </h2>
+          <ul className="mt-4 divide-y divide-line border-y border-line">
+            {secondaryEntries.map((entry) => (
+              <li key={entry.href}>
+                <Link
+                  href={entry.href}
+                  prefetch={false}
+                  className="group flex items-center gap-4 py-4 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {/* eager 載入修正審計量到嘅 naturalWidth 0：
+                      chinese.svg／sound-lofi.svg naturalWidth 0（lazy 未載入／wrapper
+                      解碼唔可靠）。三張共約 16KB、fetchPriority low，eager 載入唔搶
+                      首屏，捲到落嚟已經有圖。 */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={entry.img} alt="" aria-hidden width={320} height={214} loading="eager" fetchPriority="low" decoding="async" className="h-14 w-20 shrink-0 rounded-lg bg-surface-sunken object-contain transition-transform duration-200 group-hover:-translate-y-0.5" />
+                  <span className="min-w-0">
+                    <span className="block text-base font-medium text-ink">{entry.title}</span>
+                    <span className="reading-pretty mt-0.5 block text-sm leading-relaxed text-ink-muted">{entry.body}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+            {/* 季節副 CTA（放榜季去 /waiting 等）——同上面三項唔重複先出，
+                情緒支援入口唔可以因為版面重排而斷。 */}
+            {!secondaryEntries.some((entry) => entry.href === hero.ctaSecHref) && (
+              <li>
+                <Link
+                  href={hero.ctaSecHref}
+                  prefetch={false}
+                  className="block py-4 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <span className="block text-base font-medium text-ink">{hero.ctaSecLabel}</span>
+                </Link>
+              </li>
+            )}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── 信任摘要 ──
+          統計載入唔到就唔顯示數字（唔出「— 條」佔位）。 */}
+      <section aria-labelledby="homepage-trust" className="border-t border-line bg-surface-sunken px-4 py-12">
+        <div className="mx-auto max-w-2xl">
+          <h2 id="homepage-trust" className="heading-balance font-serif text-xl font-bold tracking-tight text-ink">
+            {en ? 'What we can and cannot promise' : '我哋做到同做唔到嘅嘢'}
+          </h2>
+          {counts !== null && (
+            <p className="reading-pretty mt-3 text-sm leading-relaxed text-ink-muted">
+              {counts.total.toLocaleString()}
+              {en ? ' published rewritten questions' : ' 條已上線改寫題目'}
+              <span aria-hidden> · </span>
+              {counts.mc.toLocaleString()}
+              {en ? ' marked instantly' : ' 條即時批改'}
+              <span aria-hidden> · </span>
+              {counts.written.toLocaleString()}
+              {en ? ' self-assessed' : ' 條自評'}
+              <span aria-hidden> · </span>
+              {activeSubjects.filter((s) => (counts.subjects[s.id]?.total ?? 0) > 0).length}
+              {en ? ' subjects with practice' : ' 科有練習'}
+              <span aria-hidden> · </span>
+              {en ? 'Not affiliated with the HKEAA' : '與考評局無從屬關係'}
+            </p>
+          )}
+          {counts !== null && <div className="mt-2"><BankCountScope counts={counts} /></div>}
+          <p className="reading-pretty mt-3 text-sm leading-relaxed text-ink-muted">
+            {en
+              ? 'Questions go live after automated checks and have not been reviewed by registered teachers. Withdrawn questions are not necessarily answer errors: reasons include replaced pure-recall items and duplicate stems. Program-recomputed items without individual review are kept out of practice.'
+              : '題目經自動檢查上線，未經註冊教師審定。收起原因不一定係答案錯誤，亦包括已換走的純背誦題同重複題幹。由程式重算、未經逐題人手覆核嘅題目唔會放入練習。'}
+          </p>
+          <p className="reading-pretty mt-3 text-xs leading-relaxed text-ink-muted">
+            {h.trust1.trim()}
+            <span aria-hidden> · </span>
+            {/* 唔用 dictionary trust2「全部功能免費」——同品牌紅線衝突。 */}
+            {en ? 'Core features are free, with no ads' : '基本功能免費，冇廣告'}
+          </p>
+          <p className="mt-2 flex flex-wrap gap-x-4">
+            <Link
+              href="/transparency"
+              prefetch={false}
+              className="btn-text text-sm font-semibold"
+            >
+              {en ? 'Check any of this' : '逐項查得到'}
+            </Link>
+            <Link
+              href="/transparency"
+              prefetch={false}
+              className="btn-text text-sm font-semibold"
+            >
+              {en ? 'Trust page' : '信任頁'}
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ── FAQ ── */}
+      <section aria-label={en ? 'Frequently asked questions' : '常見問題'} className="px-4 pb-16 pt-4">
+        <div className="mx-auto max-w-2xl">
+          <FAQSection />
         </div>
       </section>
     </div>

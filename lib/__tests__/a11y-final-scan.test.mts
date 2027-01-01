@@ -23,8 +23,8 @@ test('/writing: the draft has a label and the 1–7 ratings expose their state',
   assert.match(s, /className=\{`min-h-11 py-2 rounded-lg/)
 })
 
-test('/sensei search field and button are 44px tall', () => {
-  const s = code('app/sensei/SenseiClient.tsx')
+test('/notes#concept-search search field and button are 44px tall', () => {
+  const s = code('components/KnowledgeCardSearch.tsx')
   assert.match(s, /className="min-h-11 flex-1 min-w-0 rounded-lg/)
   assert.match(s, /type="submit"[\s\S]{0,80}className="inline-flex min-h-11/)
 })
@@ -53,11 +53,16 @@ test('links inside visually hidden blocks are not in the Tab order', async () =>
   assert.deepEqual(bad, [])
 })
 
-// Keyboard (R2-11): the chosen option becomes disabled, so focus fell back to <body>.
-test('after answering, lost focus moves to the feedback region without scrolling', () => {
+// Revealed options stay focusable (aria-disabled). Focus is not moved onto the
+// explanation, and the feedback region does not remove its outline.
+test('after answering, focus stays on the chosen option', () => {
   const s = code('app/practice/PracticeSession.tsx')
-  assert.match(s, /if \(!active \|\| active === document\.body \|\| active\.disabled\) el\.focus\(\{ preventScroll: true \}\)/)
-  assert.match(s, /<div ref=\{feedbackRef\} tabIndex=\{-1\} className="animate-slide-up focus:outline-none">/)
+  assert.match(s, /aria-disabled=\{answerState !== null\}/)
+  assert.match(s, /picked\?\.focus\(\{ preventScroll: true \}\)/)
+  // pb-28 lg:pb-0：手機俾 sticky 下一題欄留位，桌面並排唔使。
+  assert.match(s, /<div ref=\{feedbackRef\} tabIndex=\{-1\} className="animate-slide-up practice-feedback pb-28 lg:pb-0">/)
+  assert.doesNotMatch(s, /outline-none/)
+  assert.doesNotMatch(s, /(?<!aria-)disabled=\{answerState !== null\}/)
 })
 
 // 2026-10-02：錯因自診已刪除（憲章 §7.2），答完之後焦點由上面嗰條規則交畀回饋區。

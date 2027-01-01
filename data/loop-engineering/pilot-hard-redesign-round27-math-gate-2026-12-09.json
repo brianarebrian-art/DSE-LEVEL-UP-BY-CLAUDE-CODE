@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round27-math-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T05:15:22.866Z",
+  "inputCount": 3,
+  "acceptedCount": 2,
+  "rejectedCount": 1,
+  "accepted": [
+    {
+      "id": "selfrev-v2-math_quad_1",
+      "type": "mc",
+      "topicId": "quadratic_equations",
+      "topic": "二次方程",
+      "difficulty": "hard",
+      "question": "小型展覽需要為長方形展示區裝上邊框，並留一段 2 米闊的出入口。方案 A 的長、闊分別為 20−x 米及 x 米，面積為 96 平方米，且 x 是較短的一邊；方案 B 所需的邊框長度已列於表中。邊框料不可拼接或補購。\n\n| 方案 | 可用邊框料 | 其他資料 |\n|---|---:|---|\n| A | 39 米 | 長、闊為 20−x 米及 x 米，面積 96 平方米 |\n| B | 36.5 米 | 扣除出入口後需 37 米邊框 |\n\n哪項判斷正確？",
+      "options": [
+        "只可採用 A；A 用後餘 1 米邊框料。",
+        "只可採用 A；A 用後餘 3 米邊框料。",
+        "只可採用 B；B 用後餘 0.5 米邊框料。",
+        "兩個方案都不可採用；A 尚欠 1 米邊框料。"
+      ],
+      "correctIndex": 0,
+      "explanation": "A 的尺寸滿足 x(20−x)=96，故 x=8（取較短邊），另一邊為12米。周長40米，扣除2米出入口需38米；39米可用，餘1米。B 的37米需求超出36.5米。",
+      "sourceId": "math_quad_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "由面積條件得 x²−20x+96=0，根為8及12；較短邊限定 x=8。",
+        "方案 A 周長為40米，扣除2米出入口後需38米，39米供料剩1米。",
+        "方案 B 需37米而只有36.5米，短缺0.5米，不能採用。",
+        "新題有四個互異選項，且每項均對應方案判斷或中間計算錯誤。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-m1_ncr_1",
+      "type": "mc",
+      "topicId": "permutation_combination",
+      "topic": "排列與組合",
+      "difficulty": "hard",
+      "question": "某校要組成一隊四人小組，候選人資料如下：\n\n| 組別 | 候選人數 |\n|---|---:|\n| 甲組 | 4 |\n| 乙組 | 3 |\n| 丙組 | 3 |\n\n小組必須恰有兩名甲組成員，並至少有一名乙組及一名丙組成員。以符合這些條件的組合總數為基準，若再規定甲組的阿朗與阿晴不能同時入選，且丙組的阿欣不在候選名單內，合資格組合會減少多少個？",
+      "options": [
+        "24 個",
+        "18 個",
+        "6 個",
+        "30 個"
+      ],
+      "correctIndex": 0,
+      "explanation": "基準數為 C(4,2)×3×3=54。新限制下甲組有 5 種配對、乙組 3 種、丙組 2 種，共 30 種；減少 54−30=24 種。",
+      "sourceId": "m1_ncr_1",
+      "modelScore": 97,
+      "modelEvidence": [
+        "四人中恰有兩名甲組，且乙、丙兩組各至少一人，因此兩組各選一人。",
+        "基準組合數為 C(4,2)×3×3=54。",
+        "新限制下甲組配對有 5 種，丙組可選 2 人，合計 5×3×2=30 種。",
+        "兩者相差 24；其餘三個選項分別對應未計限制效果或誤報剩餘數量。"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "reasons": [
+        "topic 無法對應已註冊課題：微分法：多項式係數、駐點及極值"
+      ]
+    }
+  ]
+}

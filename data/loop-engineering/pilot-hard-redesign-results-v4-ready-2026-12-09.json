@@ -1,0 +1,955 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:23:24.107Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-input-2026-12-09.json",
+  "count": 16,
+  "eligibleCount": 11,
+  "rejectedCount": 1,
+  "errorCount": 4,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "error": "Unterminated string in JSON at position 111 (line 1 column 112)",
+      "pipelineStatus": "ERROR",
+      "subject": "math"
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "數學",
+          "topic": "permutation_combination",
+          "difficulty": "hard",
+          "question": "某活動要從三隊義工中選出4人，並確保每隊至少有一人。各隊人數如下：\n\n隊伍｜A隊｜B隊｜C隊\n人數｜5｜4｜3\n\nA隊隊長M與B隊隊長N不能同時入選。共有多少個不同選法？",
+          "options": [
+            "189 種",
+            "246 種",
+            "249 種",
+            "270 種"
+          ],
+          "correctIndex": 1,
+          "explanation": "人數分配(2,1,1)、(1,2,1)、(1,1,2)共270種。兩隊長同選時，另外兩人須含C隊：3×7+C(3,2)=24，故為246。270忽略限制；249漏計兩名C隊；189漏掉(1,1,2)。",
+          "difficultyDelta": "比原題多一隊，須先枚舉三種隊伍人數分配，再按各隊代表限制計算違規選法，最後扣除；推理步驟互相依賴。",
+          "originalityNote": "改用三隊義工情境、四人名額及隊長限制，題幹與選項均重新設計。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "四人且每隊至少一人，隊伍人數分配只有(2,1,1)、(1,2,1)、(1,1,2)。",
+          "隊長同選時，另外兩人須含C隊，共有3×7+C(3,2)=24種違規選法。",
+          "總數為270，扣除24得246；其餘選項分別對應忽略限制或漏算情況。",
+          "新題未明顯複製輸入措辭，且未聲稱外部查證或測試。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2905,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2240,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1389,
+          "cached_tokens": 1389
+        },
+        "total_tokens": 4297,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "m1"
+    },
+    {
+      "index": 2,
+      "sourceId": "m2_dpow_1",
+      "error": "Expected double-quoted property name in JSON at position 1278 (line 37 column 4)",
+      "pipelineStatus": "ERROR",
+      "subject": "m2"
+    },
+    {
+      "index": 3,
+      "sourceId": "phy_fma_1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "物理",
+          "topic": "mechanics",
+          "difficulty": "hard",
+          "question": "兩部質量均為 10 kg 的小車由同一位置靜止出發，沿水平直線軌道行駛。每部車先受表中所列的推力，持續指定時間；其後推力消失，小車只受 8 N 的阻力，直至停下。推力階段的阻力為 6 N，所有阻力均與運動方向相反且保持不變。距起點 58 m 有一條標線。哪項正確描述兩車的停止位置？\n\n| 小車 | 推力 | 推力持續時間 |\n|---|---:|---:|\n| P | 26 N | 4 s |\n| Q | 22 N | 5 s |",
+          "options": [
+            "P 停在標線前；Q 越過標線後才停下。",
+            "P 和 Q 均停在標線前。",
+            "P 越過標線後才停下；Q 停在標線前。",
+            "P 和 Q 均越過標線後才停下。"
+          ],
+          "correctIndex": 0,
+          "explanation": "P：a=2 m/s²，v=8 m/s，推力階段行16 m；停車距離40 m，總距離56 m。Q：a=1.6 m/s²，v=8 m/s，總距離20+40=60 m。故只有P在58 m前停下。",
+          "difficultyDelta": "原題只需求合力及加速度；新題須分別計算兩階段的加速度、速度與路程，再比較停止位置和標線限制。",
+          "originalityNote": "改用雙車分階段運動及停止位置比較；未明顯複製輸入題目的措辭或表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "P 的推力階段合力為 20 N，加速度為 2 m/s²，4 s 後速度為 8 m/s。",
+          "P 推力階段路程為 16 m，之後減速度為 0.8 m/s²，停止距離為 40 m。",
+          "Q 的推力階段加速度為 1.6 m/s²，5 s 後速度同為 8 m/s；總路程為 60 m。",
+          "兩車停止位置分別為 56 m 和 60 m，與 58 m 標線比較後只有選項一成立。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2561,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1764,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1421,
+          "cached_tokens": 1421
+        },
+        "total_tokens": 3985,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "physics"
+    },
+    {
+      "index": 4,
+      "sourceId": "chem_nmM_1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "化學",
+          "topic": "stoichiometry",
+          "difficulty": "hard",
+          "question": "某石灰石樣本只有碳酸鈣會與鹽酸反應，雜質不反應。反應為 CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O。資料如下：\n\n| 項目 | 數值 |\n|---|---:|\n| 樣本質量 | 15.0 g |\n| 樣本中 CaCO₃ 的質量百分率 | 80.0% |\n| 鹽酸濃度 | 1.00 mol dm⁻³ |\n| 生成的 CO₂ 中被收集的比例 | 80.0% |\n| 室溫下氣體摩爾體積 | 24.0 dm³ mol⁻¹ |\n\n假設反應進行至其中一種反應物耗盡，且收集比例固定。至少要加入多少鹽酸，才能收集到 1.92 dm³ CO₂？",
+          "options": [
+            "160 cm³",
+            "240 cm³",
+            "100 cm³",
+            "200 cm³"
+          ],
+          "correctIndex": 3,
+          "explanation": "純 CaCO₃ 為 12.0 g，即 0.120 mol。收集 1.92 dm³ 需生成 1.92÷(24.0×0.80)=0.100 mol CO₂，需 HCl 0.200 mol，即 200 cm³；CaCO₃ 足量。",
+          "difficultyDelta": "由直接判定限量試劑提升至純度換算、收集率修正、化學計量及反應物足量核對；各步互相依賴，仍可由題內數據求解。",
+          "originalityNote": "採用石灰石與鹽酸的全新情境、反應及多條件計算；未見明顯複製輸入措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由題給質量百分率得 CaCO₃ 為 12.0 g，即 0.120 mol。",
+          "按收集比例及氣體摩爾體積，達標需生成 0.100 mol CO₂。",
+          "反應比例要求 0.200 mol HCl，題給濃度對應 200 cm³；CaCO₃ 足量。",
+          "四個選項互異，其他數值分別可由忽略收集率、忽略係數或要求耗盡 CaCO₃ 得出。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3816,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 3106,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1504,
+          "cached_tokens": 1504
+        },
+        "total_tokens": 5323,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "chemistry"
+    },
+    {
+      "index": 5,
+      "sourceId": "en_gr_3",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "English Language",
+          "topic": "grammar",
+          "difficulty": "hard",
+          "question": "A storage record states: one crate contains six maps; each map displays a different trail; two guides have checked every map; the crate is marked ready for storage. Choose the sentence that matches the record and uses correct verb agreement throughout.",
+          "options": [
+            "The crate containing six maps, each of which display a different trail, along with a report from the two guides who have checked every map, is ready for storage.",
+            "The crate containing six maps, each of which displays a different trail, along with a report from the two guides who has checked every map, is ready for storage.",
+            "The crate containing six maps, each of which displays a different trail, along with a report from the two guides who have checked every map, are ready for storage.",
+            "The crate containing six maps, each of which displays a different trail, along with a report from the two guides who have checked every map, is ready for storage."
+          ],
+          "correctIndex": 3,
+          "explanation": "Each map → displays; two guides → have; the head noun crate remains singular despite the added phrases → is. Only D is correct.",
+          "difficultyDelta": "小幅提升：須判斷三處一致關係，並辨認長修飾語中的先行詞及主語中心；仍聚焦同一文法概念。",
+          "originalityNote": "採用全新倉儲情境、句式與干擾項；未明顯複製輸入措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題目明列四項記錄，答案須同時符合資料與三處動詞一致。",
+          "crate 是主句中心詞；each of which 指 maps；who 指 guides。",
+          "四個選項互異，並分別測試地圖、導覽員及主句主語的動詞形式。",
+          "解釋可由題內名詞數及句子結構自行核對。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 4078,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 3533,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1413,
+          "cached_tokens": 1413
+        },
+        "total_tokens": 5494,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "english"
+    },
+    {
+      "index": 6,
+      "sourceId": "bafs_env_1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "企業、會計與財務概論",
+          "topic": "business_env",
+          "difficulty": "hard",
+          "question": "澄禾有限公司與青嶼獨資商號各有一筆未償還的營運貸款。資料如下：\n\n| 業務 | 貸款餘額 | 可用於償還該貸款的營業資產 | 個人安排 |\n|---|---:|---:|---|\n| 澄禾有限公司 | $100,000 | $62,000 | 一名已繳足股本的股東提供個人擔保，上限為 $25,000 |\n| 青嶼獨資商號 | $80,000 | $30,000 | 東主沒有另設個人擔保上限 |\n\n假設營業資產先用於償還貸款，且沒有其他債權人或額外擔保；有限公司股東的擔保只適用於公司以資產還款後的餘額。哪項正確列出兩人的個人付款責任？",
+          "options": [
+            "有限公司股東最多付 $25,000；獨資東主須個人承擔 $50,000。",
+            "有限公司股東須付 $38,000；獨資東主須個人承擔 $50,000。",
+            "有限公司股東最多付 $25,000；獨資東主須個人承擔 $80,000。",
+            "有限公司股東毋須個人付款；獨資東主須個人承擔 $50,000。"
+          ],
+          "correctIndex": 0,
+          "explanation": "有限公司尚欠 $100,000−$62,000=$38,000，擔保上限令股東最多付 $25,000；獨資餘額 $80,000−$30,000=$50,000，由東主個人承擔。",
+          "difficultyDelta": "由直接比較責任形式，提升至先計兩筆貸款餘額，再套用擔保上限及獨資責任原則；各條件互相影響答案。",
+          "originalityNote": "改用全新企業名稱、貸款數據、表格情境及責任上限設計；沒有明顯複製輸入措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "有限公司貸款餘額扣除可用資產後為 $38,000，個人擔保上限為 $25,000。",
+          "獨資商號貸款餘額扣除可用資產後為 $50,000，題設未設個人責任上限。",
+          "四個選項分別呈現擔保上限、餘額計算或有限責任概念的不同錯誤。",
+          "題幹明示資產還款次序、擔保範圍及無其他債權人或額外擔保。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2336,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1537,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1676,
+          "cached_tokens": 1676
+        },
+        "total_tokens": 4015,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "bafs"
+    },
+    {
+      "index": 7,
+      "sourceId": "geo_hz_1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "地理",
+          "topic": "plate_hazards",
+          "difficulty": "hard",
+          "question": "某海溝以東是大陸。研究員以每年平均位移量測兩側板塊，並記錄海溝以東的地震震源及火山位置。假設向東為正，資料如下：\n\n| 觀測項目 | 結果 |\n|---|---|\n| 海溝以西的洋板塊 GPS 站 | 每年向東移 3 cm |\n| 海溝以東的大陸板塊 GPS 站 | 每年向西移 1 cm |\n| 海溝以東 20、80、140 km 處的地震震源深度 | 15、55、105 km |\n| 火山帶位置 | 海溝以東約 180 km |\n\n哪項結論最能同時解釋這些資料？",
+          "options": [
+            "兩板塊每年靠攏 2 cm；洋板塊向東俯衝至大陸板塊下方，內陸火山帶與此相符。",
+            "兩板塊每年靠攏 4 cm；大陸板塊向西俯衝至洋板塊下方，內陸火山帶與此相符。",
+            "兩板塊每年靠攏 4 cm；洋板塊向東俯衝至大陸板塊下方，但火山帶應在海溝旁，故位置不符。",
+            "兩板塊每年靠攏 4 cm；洋板塊向東俯衝至大陸板塊下方，震源加深方向及內陸火山帶均與此相符。"
+          ],
+          "correctIndex": 3,
+          "explanation": "兩站相向移動，靠攏速率為 3+1=4 cm/年。震源向陸側加深，支持洋板塊向東俯衝；內陸火山帶亦符合俯衝帶特徵。",
+          "difficultyDelta": "較原題約高10%：須依次合併 GPS 位移、判讀震源深度方向，再核對火山帶位置。",
+          "originalityNote": "採用新設海溝觀測情境、數據組合及干擾選項；未明顯複製輸入措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 19,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "GPS 兩站位移方向相反且相向，速率合計為每年 4 cm。",
+          "震源隨距海溝向東距離增加而加深，支持向東傾斜的俯衝板塊。",
+          "火山帶在海溝以東，與俯衝帶的火山分布相符。",
+          "新題有四個互異選項，干擾項分別涉及速率、俯衝方向及火山位置判讀。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3523,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2712,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1528,
+          "cached_tokens": 1528
+        },
+        "total_tokens": 5054,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "geography"
+    },
+    {
+      "index": 8,
+      "sourceId": "hist_w1_1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "歷史",
+          "topic": "ww1",
+          "difficulty": "hard",
+          "question": "以下是本題提供的簡化資料；請只根據表內日期與條款推論。\n\n| 日期 | 事件 |\n|---|---|\n| 1914年7月28日 | 奧匈帝國向塞爾維亞宣戰 |\n| 7月30日 | 俄國宣布總動員 |\n| 8月1日 | 德國向俄國宣戰 |\n| 8月3日 | 德國向法國宣戰 |\n| 8月4日 | 德軍進入比利時；英國向德國宣戰 |\n\n| 協定 | 表列條款 |\n|---|---|\n| 法俄協定 | 若德國向其中一國宣戰，另一國須提供軍事支援 |\n| 比利時中立安排 | 英國承諾在比利時中立遭侵犯時採取行動 |\n\n哪一項最準確地串連了區域衝突擴大的次序與兩項協定的作用？",
+          "options": [
+            "奧塞戰事後俄國總動員；德國向俄國宣戰牽動法俄協定；德軍侵犯比利時則觸發英國行動。",
+            "奧塞戰事後俄國總動員；德國向俄國宣戰牽動比利時安排；德軍侵犯比利時則觸發法國支援。",
+            "奧塞戰事後俄國總動員；俄國動員牽動英國的比利時承諾；德國向法國宣戰則觸發英國行動。",
+            "奧塞戰事後俄國總動員；德國先侵犯比利時再向俄國宣戰；英國行動則由法俄協定觸發。"
+          ],
+          "correctIndex": 0,
+          "explanation": "先依日期確定俄國動員及德國宣戰的先後，再套用法俄條款；比利時遭侵犯後，英國依另一項承諾行動。",
+          "difficultyDelta": "原題只需按日期排序；新題須整理時間線、辨認兩項協定各自的觸發條件，再配對擴大戰事的路徑。",
+          "originalityNote": "改用協定條款與事件資料作推論，沒有沿用原題的排序題幹或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 4,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "題幹列出五個日期事件及兩項協定條款，可據此重建次序並判斷觸發條件。",
+          "正確選項分別配對德國向俄國宣戰與法俄條款、侵犯比利時與英國承諾。",
+          "其餘選項錯配條款作用或顛倒資料所列次序。",
+          "新題改為資料綜合與條件推論，並非單純日期排序。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2827,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1906,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1648,
+          "cached_tokens": 1648
+        },
+        "total_tokens": 4478,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "history"
+    },
+    {
+      "index": 9,
+      "sourceId": "chist_pq_1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "歷史",
+          "topic": "preqin_polity",
+          "difficulty": "hard",
+          "question": "某先秦政權以四個地區作制度演練，記錄兩種治理安排的表現。下表為演練數據，並非歷史實測；「上繳」指按期把地方收入送交中央。\n\n| 安排 | 各地平均應變日數 | 按期上繳地區 | 地方首長由世襲承接 |\n|---|---:|---:|---:|\n| 封國式分封 | 2、3、2、3日 | 2/4 | 4/4 |\n| 中央任官治理 | 4、5、4、5日 | 4/4 | 0/4 |\n\n政權訂下三項要求：平均應變日數不多於3日、至少3/4地區按期上繳、地方首長不得世襲。哪項結論最有根據？",
+          "options": [
+            "封國式分封平均應變2.5日，已符合全部要求；其餘兩項可由王室聯繫補足。",
+            "中央任官平均應變4.5日，且另兩項達標；可把4.5日視作符合應變要求。",
+            "兩種安排都未達全部要求；可先以中央任官為基礎，試行非世襲的快速支援安排再評估。",
+            "兩種安排都未達全部要求；應混合世襲封國與中央任官，並視作已符合不得世襲的要求。"
+          ],
+          "correctIndex": 2,
+          "explanation": "封國式平均2.5日，但僅2/4上繳且全數世襲；中央任官平均4.5日，另兩項達標。兩者均未全達標，應改進應變安排並再評估。",
+          "difficultyDelta": "由直接比較制度特徵提升至三步判斷：計算平均、逐項核對門檻，再依制度限制提出可驗證的改進方向。",
+          "originalityNote": "採用虛構演練數據、明確門檻及新決策情境；未沿用原題的情境或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 13,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "封國式四個應變日數平均為2.5日；上繳比例為2/4，且4/4首長世襲。",
+          "中央任官式平均應變日數為4.5日；上繳比例為4/4，世襲比例為0/4。",
+          "依題定三項門檻，兩種安排各有未達項目；正解沒有聲稱改進後必定達標。",
+          "新題以自設表格和政策門檻組成；未見明顯複製輸入措辭。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3161,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2369,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1548,
+          "cached_tokens": 1548
+        },
+        "total_tokens": 4712,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "chinese-history"
+    },
+    {
+      "index": 10,
+      "sourceId": "ict_b2d_1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "資訊及通訊科技",
+          "topic": "data_representation",
+          "difficulty": "hard",
+          "question": "某控制器把表中的兩個 6 位元無號二進位讀數相減，所得差值要存入 5 位元無號欄位。控制器只會在差值可儲存的記錄中，選取差值最大的一筆。5 位元無號欄位的範圍是 0 至 31。哪項正確指出被選取的記錄及其差值？\n\n| 記錄 | 較大讀數 | 較小讀數 |\n|---|---|---|\n| A | 100101₂ | 000110₂ |\n| B | 101010₂ | 000111₂ |\n| C | 110000₂ | 010010₂ |",
+          "options": [
+            "選取記錄 A；差值為 31。",
+            "選取記錄 B；差值為 35。",
+            "選取記錄 C；差值為 30。",
+            "選取記錄 A；差值為 30。"
+          ],
+          "correctIndex": 0,
+          "explanation": "A：37−6=31；B：42−7=35，超出範圍；C：48−18=30。A、C可儲存，而31較大，因此選A。",
+          "difficultyDelta": "較原題增加二進位解碼、求差、套用欄位範圍及比較可儲存結果等互相依賴步驟，難度約提升一成。",
+          "originalityNote": "改用全新表格情境、讀數及選取規則；未刻意沿用來源題句式或選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 96
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "逐項解碼可得 A 為 37−6=31、B 為 42−7=35、C 為 48−18=30。",
+          "五位元無號範圍為 0 至 31，因此只有 A、C 可儲存，且 A 的差值較大。",
+          "新題加入資料表、差值計算、範圍判斷及取捨，回應 feedback 所列推理要求。",
+          "四個選項互異，並分別呈現越界、選錯可儲存記錄或差值計算錯誤。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2193,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1529,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1458,
+          "cached_tokens": 1458
+        },
+        "total_tokens": 3654,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "ict"
+    },
+    {
+      "index": 11,
+      "sourceId": "ths_in_1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "旅遊與款待業",
+          "topic": "旅遊中介與直接服務提供者",
+          "difficulty": "hard",
+          "question": "某旅行社出售週末行程，包含以下服務：\n\n| 服務 | 標價 | 旅行社佣金率 |\n|---|---:|---:|\n| 巴士接送 | $800 | 10% |\n| 旅館住宿 | $1,700 | 8% |\n| 景點參觀 | $500 | 20% |\n\n旅行社另向顧客收取$120安排費。佣金從各服務標價中扣除後支付予旅行社；顧客報團時支付三項標價總和及安排費。若顧客直接向各服務提供者預訂，則只付三項標價，不付安排費，也不涉及旅行社佣金。以下哪項結論正確？",
+          "options": [
+            "旅行社收入為$436，服務提供者共收$2,684；直接預訂費用為$3,000，旅行社不再擔任中介。",
+            "旅行社收入為$316，服務提供者共收$2,684；直接預訂費用為$3,000，旅行社不再擔任中介。",
+            "旅行社收入為$436，服務提供者共收$2,564；直接預訂費用為$3,000，旅行社不再擔任中介。",
+            "旅行社收入為$436，服務提供者共收$2,684；直接預訂費用仍為$3,120，旅行社不再擔任中介。"
+          ],
+          "correctIndex": 0,
+          "explanation": "佣金為$80+$136+$100=$316；加安排費後旅行社收入$436。提供者收$3,000−$316=$2,684；直接預訂免$120安排費，合共$3,000。",
+          "difficultyDelta": "由直接辨認中介，提升至須計算三項佣金、分辨服務費與佣金的來源，再比較直接預訂的收費及中介角色。",
+          "originalityNote": "採用新的行程資料、金額、佣金安排及反事實比較，未沿用原題的選項結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 93
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由題內佣金率可得$80、$136及$100，合計$316。",
+          "安排費另收，故旅行社收入為$436，提供者合收$2,684。",
+          "題目明訂直接預訂免佣金及安排費，費用合共$3,000。",
+          "四個選項各自呈現漏計安排費、錯扣費用或沿用安排費等不同計算錯誤。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2656,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1916,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1490,
+          "cached_tokens": 1490
+        },
+        "total_tokens": 4149,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "REJECTED",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "ths"
+    },
+    {
+      "index": 12,
+      "sourceId": "csd_oc_1",
+      "output": null,
+      "usage": {
+        "completion_tokens": 4096,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 4096,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1537,
+          "cached_tokens": 1537
+        },
+        "total_tokens": 5636,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR",
+      "subject": "csd"
+    },
+    {
+      "index": 13,
+      "sourceId": "er_th_1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "倫理與宗教",
+          "topic": "ethical_theories",
+          "difficulty": "hard",
+          "question": "某委員會以效用總和比較四項社區計劃，並加設保障：只有每個居民組別的「人均期望效用變化」均不少於零，計劃才合資格；合資格者中選全體居民期望效用總和最高的一項。表內數值為每人的效用變化及其發生機率。三組居民人數分別為甲組40人、乙組30人、丙組20人。\n\n計劃A：甲組 80%為+2、20%為−1；乙組 50%為+2、50%為−2；丙組 50%為+1、50%為−3。\n計劃B：甲組 50%為+2、50%為0；乙組 75%為+2、25%為−2；丙組 50%為+2、50%為0。\n計劃C：甲組 90%為+3、10%為−3；乙組 50%為+1、50%為−1；丙組必定為0。\n計劃D：每組均有 50%為+1、50%為0。\n\n按上述規則，哪項判斷正確？",
+          "options": [
+            "選計劃A：其全體期望效用總和為36，故即使丙組期望效用為負仍可入選。",
+            "選計劃B：其全體期望效用總和為90，是合資格計劃中最高。",
+            "選計劃C：其全體期望效用總和為96，且三組人均期望效用均不少於零。",
+            "選計劃D：其全體期望效用總和為45，因每組期望效用相同而最符合規則。"
+          ],
+          "correctIndex": 2,
+          "explanation": "先計人均期望值，再乘組別人數並加總。A的丙組為−1而不合資格；B、C、D總和分別為90、96、45，故選C。",
+          "difficultyDelta": "由直接計算總效用提升至先算各組期望值、按人數加權、檢查資格限制，再比較合資格方案，包含多個互相依賴步驟。",
+          "originalityNote": "以全新社區計劃、機率資料、組別人數及選項推理設計；只沿用效用權衡概念，未明顯複製輸入措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 18,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 15,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 98
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "甲、乙、丙、丁組人數及各項機率結果均在題目中提供。",
+          "計劃A的人均期望變化為1.4、0、−1，因此不合資格。",
+          "計劃B、C、D的加權總效用分別為90、96、45，且均合資格。",
+          "四個選項互異，只有計劃C同時符合資格並達到最高總效用。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3404,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2542,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1465,
+          "cached_tokens": 1465
+        },
+        "total_tokens": 4872,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "ethics-religious"
+    },
+    {
+      "index": 14,
+      "sourceId": "tl_nu_1",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "健康管理與社會關懷",
+          "topic": "nutrition",
+          "difficulty": "hard",
+          "question": "一名學生的每日蛋白質目標為45克，現已攝取27克。他可從下表選取恰好三份食品（同款可重複），並希望在新增能量不超過300千卡的前提下，盡量增加蛋白質攝取。哪個方案符合條件，且蛋白質攝取量最高？\n\n| 食品 | 每份蛋白質 | 每份能量 |\n|---|---:|---:|\n| A | 5克 | 80千卡 |\n| B | 8克 | 125千卡 |\n| C | 6克 | 90千卡 |",
+          "options": [
+            "A＋B＋C：19克蛋白質、295千卡",
+            "A＋A＋B：18克蛋白質、285千卡",
+            "C＋C＋C：18克蛋白質、270千卡",
+            "B＋C＋C：20克蛋白質、305千卡"
+          ],
+          "correctIndex": 0,
+          "explanation": "尚需18克蛋白質。A＋B＋C提供19克、295千卡，符合兩項限制；其餘選項蛋白質較少，或超出能量上限。",
+          "difficultyDelta": "原題只需乘法和減法；新題須先求剩餘蛋白質，再計算組合的蛋白質與能量，最後同時套用限制並比較合規方案。",
+          "originalityNote": "改用三種食品的自創標籤數據及受能量上限約束的組合選擇情境，未沿用原題表面結構。"
+        },
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 9,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 97
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "原題給出每日目標、已攝取量及單一食品每份蛋白質含量。",
+          "新題明列三款食品每份蛋白質與能量，以及三份、蛋白質和能量限制。",
+          "A＋B＋C為19克及295千卡；在符合兩項限制的選項中蛋白質最多。",
+          "四個選項組合互異，且均列出可由表格加總的數值。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 2594,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 1958,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_read_input_tokens": 1419,
+          "cached_tokens": 1419
+        },
+        "total_tokens": 4016,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      },
+      "subject": "technology-living"
+    },
+    {
+      "index": 15,
+      "sourceId": "hm_hc_2",
+      "error": "Unterminated string in JSON at position 1479 (line 42 column 22)",
+      "pipelineStatus": "ERROR",
+      "subject": "health-management"
+    }
+  ]
+}

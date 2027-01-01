@@ -7,24 +7,24 @@
 // 隨機揀選的命中率約為四分之一。長度以 scripts/qbank/_gate.mjs 的 visualLength 量度。
 // 日期只在數字改變時更新。
 
-export const OPTION_LENGTH_MEASURED_AT = '2026-10-09'
+export const OPTION_LENGTH_MEASURED_AT = '2026-12-04'
 
 export const LONGEST_OPTION: Record<string, { unique: number; correct: number }> = {
   "math": {
-    "unique": 560,
-    "correct": 44
+    "unique": 689,
+    "correct": 79
   },
   "m2": {
-    "unique": 462,
-    "correct": 86
+    "unique": 444,
+    "correct": 84
   },
   "m1": {
-    "unique": 599,
-    "correct": 57
+    "unique": 539,
+    "correct": 49
   },
   "physics": {
-    "unique": 720,
-    "correct": 78
+    "unique": 685,
+    "correct": 76
   },
   "chemistry": {
     "unique": 529,
@@ -35,12 +35,12 @@ export const LONGEST_OPTION: Record<string, { unique: number; correct: number }>
     "correct": 107
   },
   "english": {
-    "unique": 957,
-    "correct": 343
+    "unique": 955,
+    "correct": 342
   },
   "chinese": {
-    "unique": 785,
-    "correct": 732
+    "unique": 742,
+    "correct": 690
   },
   "bafs": {
     "unique": 452,
@@ -51,7 +51,7 @@ export const LONGEST_OPTION: Record<string, { unique: number; correct: number }>
     "correct": 148
   },
   "economics": {
-    "unique": 551,
+    "unique": 550,
     "correct": 168
   },
   "csd": {
@@ -59,8 +59,8 @@ export const LONGEST_OPTION: Record<string, { unique: number; correct: number }>
     "correct": 716
   },
   "chinese-history": {
-    "unique": 1060,
-    "correct": 1004
+    "unique": 800,
+    "correct": 592
   },
   "history": {
     "unique": 335,

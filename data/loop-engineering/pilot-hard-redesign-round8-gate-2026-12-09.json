@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "pilot-structural-gate.v1",
+  "source": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round8-results-2026-12-09.json",
+  "generatedAt": "2026-12-09T04:37:54.223Z",
+  "inputCount": 4,
+  "acceptedCount": 2,
+  "rejectedCount": 2,
+  "accepted": [
+    {
+      "id": "selfrev-v2-en_gr_3",
+      "type": "mc",
+      "topicId": "grammar",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "question": "A publishing team uses the rules below. Which sentence follows every rule?\n\n| Clause | Reference and timing | Required form |\n|---|---|---|\n| who-clause | “editors” (plural); a recurring weekly action | present simple, plural verb |\n| main clause | “panel” (treated as one unit); a recurring action | singular verb and singular pronoun |\n| after-clause | “panel”; checking is complete before each shortlist is issued | present perfect |\n\nThe panel of editors who ___ each entry weekly ___ its shortlist only after it ___ every score.",
+      "options": [
+        "The panel of editors who review each entry weekly publishes its shortlist only after it has verified every score.",
+        "The panel of editors who reviews each entry weekly publishes its shortlist only after it has verified every score.",
+        "The panel of editors who review each entry weekly publish its shortlist only after it has verified every score.",
+        "The panel of editors who review each entry weekly publishes its shortlist only after it verifies every score."
+      ],
+      "correctIndex": 0,
+      "explanation": "who 指向複數 editors，故用 review；panel 作單一單位，故用 publishes 和 its；完成於發布前的核分按規則用 has verified。",
+      "sourceId": "en_gr_3",
+      "modelScore": 96,
+      "modelEvidence": [
+        "題目提供每類子句的指涉對象、時間特性及指定形式。",
+        "正解依規則表分別使用複數 review、單數 publishes/its 及 has verified。",
+        "三個干擾選項各自違反一項表列規則。",
+        "四個選項互異，且未見明顯複製來源題措辭。"
+      ]
+    },
+    {
+      "id": "selfrev-v2-ict_b2d_1",
+      "type": "mc",
+      "topicId": "data_representation",
+      "topic": "資料表示與處理",
+      "difficulty": "hard",
+      "question": "四筆資料均為 5-bit 無符號二進位數：P=01101，Q=11011，R=10110，S=00000。先把各值換算為十進位；其後的 AND、XOR 均按位元運算。對每筆資料 x，只有在 x AND 00100 = 00100，且 (x XOR 00101) + 00011 不超過 31 時才保留。加法超過 31 即屬 overflow，不作截斷。從保留資料中，選出 x XOR 00101 的十進位值最大者。應選哪一項？",
+      "options": [
+        "P，8",
+        "Q，30",
+        "R，19",
+        "S，5"
+      ],
+      "correctIndex": 2,
+      "explanation": "P、Q、R、S 分別為 13、27、22、0。AND 條件排除 S；Q 的 XOR 值 30 加 3 得 33，溢出。P、R 的 XOR 值為 8、19，故選 R。",
+      "sourceId": "ict_b2d_1",
+      "modelScore": 96,
+      "modelEvidence": [
+        "P、Q、R、S 換算為十進位分別是 13、27、22、0。",
+        "AND 條件保留 P、Q、R；S 的 AND 結果為 00000。",
+        "Q 的 XOR 結果 11110 為 30，加 3 得 33，超出 5-bit 無符號上限。",
+        "P、R 的合資格 XOR 值為 8、19，最大值唯一是 R 的 19。"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "sourceId": "phy_fma_1",
+      "subject": "physics",
+      "reasons": [
+        "topic 無法對應已註冊課題：力學：合力、牛頓第二定律及直線運動"
+      ]
+    },
+    {
+      "sourceId": "chem_nmM_1",
+      "subject": "chemistry",
+      "reasons": [
+        "topic 無法對應已註冊課題：摩爾概念：純度、限量試劑及產率"
+      ]
+    }
+  ]
+}

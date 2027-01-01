@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:28:04.163Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round33-math-input-2026-12-09.json",
+  "count": 1,
+  "eligibleCount": 1,
+  "rejectedCount": 0,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "status": "PASS",
+        "rejectionReasons": [],
+        "rewritten": {
+          "subject": "math",
+          "topic": "quadratic_equations",
+          "difficulty": "hard",
+          "question": "某測量模型的輸出為 y=x²+ax+b，其中 a、b 為常數。三次記錄如下：\n\n| x | -2 | 1 | 4 |\n|---|---:|---:|---:|\n| y | 3 | -3 | 9 |\n\n根據這些記錄，哪項判斷必然成立？",
+          "options": [
+            "記錄唯一確定 y=x²−x−3；兩根分別在(-2,-1)及(2,3)。",
+            "記錄不足以唯一確定 a、b，故不能判斷根的數目或範圍。",
+            "記錄唯一確定 y=x²+x−3；兩根分別在(-3,-2)及(1,2)。",
+            "記錄唯一確定 y=x²−x+3；判別式為負，沒有實根。"
+          ],
+          "correctIndex": 0,
+          "explanation": "由 x=-2、1 兩列解得 a=-1、b=-3；x=4 的記錄亦吻合。判別式為13。代入端點，f(-2)>0>f(-1)、f(2)<0<f(3)，故兩區間各有一根；二次式只有兩根。",
+          "difficultyDelta": "約提升10%：先由資料重建係數並檢查一致性，再判斷判別式及根的區間。",
+          "originalityNote": "改用全新測量情境、資料表及多步推理，未沿用原題措辭。"
+        },
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 20,
+          "logic_correctness": 20,
+          "difficulty_realism": 14,
+          "randomization_anti_memorization": 10,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 99
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "academic_correctness_pass": true
+        },
+        "evidence": [
+          "由兩列不同 x 值可唯一解出 a=-1、b=-3。",
+          "第三列符合所得二次式，資料彼此一致。",
+          "判別式為13，端點函數值符號變化確認兩個根的區間。",
+          "四個選項互異，正解由題內資料可自行驗證。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 3911,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 3225,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1425
+        },
+        "total_tokens": 5339,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ELIGIBLE_DRAFT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": true,
+        "allHardGatesPass": true,
+        "fourDistinctOptions": true,
+        "correctIndexValid": true,
+        "hasRejectionReasonWhenRejected": true
+      }
+    }
+  ]
+}

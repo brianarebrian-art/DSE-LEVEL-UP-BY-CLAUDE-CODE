@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useLocale } from '@/lib/i18n'
+import SpotIcon, { type SpotIconName } from '@/src/components/ui/SpotIcon'
 import { loadSensoryPref } from './SensoryMenu'
 
 // 5-4-3-2-1 落地練習（grounding）—— SEN-07 靜態安全網（創辦人 2026-07-21 拍板：只做靜態版）。
@@ -15,7 +16,7 @@ import { loadSensoryPref } from './SensoryMenu'
 
 type Sense = {
   n: number
-  icon: string
+  icon: SpotIconName
   zh: string
   en: string
   hintZh: string
@@ -23,11 +24,11 @@ type Sense = {
 }
 
 const SENSES: Sense[] = [
-  { n: 5, icon: '👀', zh: '望一望四周，搵 5 樣你而家見到嘅嘢', en: 'Look around and find 5 things you can see', hintZh: '一枝筆、你隻手、窗、盞燈……乜都得，慢慢數。', hintEn: 'A pen, your hand, a window, a light… anything counts. Take your time.' },
-  { n: 4, icon: '👂', zh: '靜一靜，留意 4 樣你而家聽到嘅聲音', en: 'Get still and notice 4 things you can hear', hintZh: '風扇聲、街外車聲、自己嘅呼吸……', hintEn: 'A fan, traffic outside, your own breathing…' },
-  { n: 3, icon: '✋', zh: '感受 3 樣你而家掂到嘅嘢', en: 'Feel 3 things you can touch', hintZh: '你坐緊嘅櫈、枱面、衫嘅質感。', hintEn: 'The chair you sit on, the desk, the texture of your clothes.' },
-  { n: 2, icon: '👃', zh: '慢慢深呼吸，留意 2 樣你聞到嘅氣味', en: 'Breathe in slowly and notice 2 things you can smell', hintZh: '如果聞唔到，諗返一陣你鍾意嘅氣味都得。', hintEn: 'If you can’t smell anything, recall two scents you like.' },
-  { n: 1, icon: '🫁', zh: '最後，感受 1 樣 —— 你自己嘅呼吸', en: 'Finally, notice 1 thing — your own breath', hintZh: '一吸一呼，你已經返到當下喇。', hintEn: 'One breath in, one breath out. You’re back in the present now.' },
+  { n: 5, icon: 'eye', zh: '望一望四周，搵 5 樣你而家見到嘅嘢', en: 'Look around and find 5 things you can see', hintZh: '一枝筆、你隻手、窗、盞燈……乜都得，慢慢數。', hintEn: 'A pen, your hand, a window, a light… anything counts. Take your time.' },
+  { n: 4, icon: 'ear', zh: '靜一靜，留意 4 樣你而家聽到嘅聲音', en: 'Get still and notice 4 things you can hear', hintZh: '風扇聲、街外車聲、自己嘅呼吸……', hintEn: 'A fan, traffic outside, your own breathing…' },
+  { n: 3, icon: 'hand', zh: '感受 3 樣你而家掂到嘅嘢', en: 'Feel 3 things you can touch', hintZh: '你坐緊嘅櫈、枱面、衫嘅質感。', hintEn: 'The chair you sit on, the desk, the texture of your clothes.' },
+  { n: 2, icon: 'scent', zh: '慢慢深呼吸，留意 2 樣你聞到嘅氣味', en: 'Breathe in slowly and notice 2 things you can smell', hintZh: '如果聞唔到，諗返一陣你鍾意嘅氣味都得。', hintEn: 'If you can’t smell anything, recall two scents you like.' },
+  { n: 1, icon: 'breath', zh: '最後，感受 1 樣 —— 你自己嘅呼吸', en: 'Finally, notice 1 thing — your own breath', hintZh: '一吸一呼，你已經返到當下喇。', hintEn: 'One breath in, one breath out. You’re back in the present now.' },
 ]
 
 export default function GroundingExercise() {
@@ -53,7 +54,9 @@ export default function GroundingExercise() {
     <div>
       {/* 導引說明（非臨床框架） */}
       <div className="text-center mb-6">
-        <div className="text-3xl mb-2" aria-hidden>🧭</div>
+        <div className="mb-2 flex justify-center text-accent" aria-hidden>
+          <SpotIcon name="hand" size={36} />
+        </div>
         <h1 className="text-2xl font-bold text-ink">
           {en ? '5-4-3-2-1 Grounding' : '5-4-3-2-1 落地練習'}
         </h1>
@@ -89,7 +92,9 @@ export default function GroundingExercise() {
           role="group"
           aria-label={en ? `Step, notice ${current.n}` : `第 ${current.n} 步`}
         >
-          <div className="text-4xl mb-4" aria-hidden>{current.icon}</div>
+          <div className="mb-4 flex justify-center text-accent" aria-hidden>
+            <SpotIcon name={current.icon} size={40} />
+          </div>
           <div className="text-accent text-5xl font-bold mb-3 tabular-nums">{current.n}</div>
           <p className="text-ink text-base leading-relaxed mb-2">
             {en ? current.en : current.zh}
@@ -120,7 +125,9 @@ export default function GroundingExercise() {
       ) : (
         // 收結畫面：安定語（同苦化城・常不輕菩薩），零指標、零評分
         <div className={`rounded-2xl bg-surface-raised border border-accent/20 p-8 text-center ${anim}`}>
-          <div className="text-4xl mb-4" aria-hidden>🕊️</div>
+          <div className="mb-4 flex justify-center text-accent" aria-hidden>
+            <SpotIcon name="calm-done" size={40} />
+          </div>
           <p className="text-ink text-lg leading-relaxed mb-2">
             {en ? 'You are safe. You are here, in this moment.' : '你係安全嘅，你係而家呢一刻。'}
           </p>
