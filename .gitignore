@@ -63,5 +63,8 @@ skills-lock.json
 graphify-out/
 .graphify/
 
+# Preview questionnaire responses (local only; never commit, never deploy)
+.data/
+
 # Local/CI diagnostics (uploaded by Actions)
 /artifacts/
