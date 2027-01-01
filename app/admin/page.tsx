@@ -4,8 +4,7 @@ import { join } from 'node:path'
 import { redirect } from 'next/navigation'
 import { requireAdmin } from '@/lib/auth/adminAllowlist'
 import { getServiceSupabase } from '@/utils/supabase/server'
-import { getSubjectQuestions } from '@/data/questions'
-import { subjects } from '@/data/subjects'
+import LiveBankCount from '@/components/LiveBankCount'
 import { safeLog } from '@/lib/safeLog'
 import { ReviewPanel, type Batch, type HistoryRow } from './ReviewPanel'
 import UserOverview from '@/components/admin/UserOverview'
@@ -76,8 +75,17 @@ function loadSenseiBatches(): Batch[] {
     for (const file of readdirSync(dir).filter((f) => f.endsWith('.json') && !f.endsWith('.decisions.json')).sort()) {
       const stem = file.replace(/\.json$/, '')
       try {
-        const rows = JSON.parse(readFileSync(join(dir, file), 'utf8')) as CardRow[]
-        if (!Array.isArray(rows) || rows.length === 0) continue
+        const parsed = JSON.parse(readFileSync(join(dir, file), 'utf8')) as CardRow[]
+        if (!Array.isArray(parsed) || parsed.length === 0) continue
+        const rows = parsed.filter((r) => typeof r?.id === 'string' && typeof r?.topic === 'string')
+        const invalid = parsed.filter((r) => !(typeof r?.id === 'string' && typeof r?.topic === 'string'))
+        if (invalid.length > 0) {
+          safeLog(
+            'warn',
+            `admin: skipped ${invalid.length} invalid sensei card(s) in ${subject}/${file}: ${invalid.map((r) => String(r?.id ?? '?')).join(', ')}`,
+          )
+        }
+        if (rows.length === 0) continue
         let local: Record<string, string> = {}
         const decPath = join(dir, `${stem}.decisions.json`)
         if (existsSync(decPath)) local = (JSON.parse(readFileSync(decPath, 'utf8'))?.decisions ?? {}) as Record<string, string>
@@ -114,7 +122,11 @@ function loadSenseiBatches(): Batch[] {
 function loadBatches(): Batch[] {
   let files: string[] = []
   try {
-    files = readdirSync(DRAFTS_DIR).filter((f) => f.endsWith('.json') && !f.endsWith('.decisions.json'))
+    // *.decisions.json = 本地決定；*.rejected.json = 閘門退回報告（只有 {id, reasons}，冇題目內容）。
+    // 兩者都唔係草稿批次，唔可以入覆核隊列。
+    files = readdirSync(DRAFTS_DIR).filter(
+      (f) => f.endsWith('.json') && !f.endsWith('.decisions.json') && !f.endsWith('.rejected.json'),
+    )
   } catch (e) {
     safeLog('warn', 'admin: drafts dir unreadable', e)
     return []
@@ -123,8 +135,18 @@ function loadBatches(): Batch[] {
   for (const file of files.sort()) {
     const stem = file.replace(/\.json$/, '')
     try {
-      const rows = JSON.parse(readFileSync(join(DRAFTS_DIR, file), 'utf8')) as DraftRow[]
-      if (!Array.isArray(rows) || rows.length === 0) continue
+      const parsed = JSON.parse(readFileSync(join(DRAFTS_DIR, file), 'utf8')) as DraftRow[]
+      if (!Array.isArray(parsed) || parsed.length === 0) continue
+      // 唔合格嘅列（冇 id／question）唔入隊列，但要留低警告，唔好靜默吞咗。
+      const rows = parsed.filter((r) => typeof r?.id === 'string' && typeof r?.question === 'string')
+      const invalid = parsed.filter((r) => !(typeof r?.id === 'string' && typeof r?.question === 'string'))
+      if (invalid.length > 0) {
+        safeLog(
+          'warn',
+          `admin: skipped ${invalid.length} invalid draft row(s) in ${file}: ${invalid.map((r) => String(r?.id ?? '?')).join(', ')}`,
+        )
+      }
+      if (rows.length === 0) continue
       // 本地已有嘅 decisions（review.html 匯出流程）都計入狀態
       let local: Record<string, string> = {}
       const decPath = join(DRAFTS_DIR, `${stem}.decisions.json`)
@@ -164,14 +186,8 @@ export default async function AdminPage() {
   const admin = await requireAdmin()
   if (!admin) redirect('/')
 
-  // ── 全站覆蓋率（實時由真題庫計，唔寫死數字）─────────────────────────────
-  let liveTotal = 0
-  let reviewedTotal = 0
-  for (const s of subjects) {
-    const qs = getSubjectQuestions(s.id)
-    liveTotal += qs.length
-    reviewedTotal += qs.filter((q) => q.framework === 'reviewed').length
-  }
+  // Live inventory does not include review provenance; do not mix a repository
+  // signature snapshot with the live denominator to invent current coverage.
 
   // ── 隊列 + 歷史（Supabase 未配置時降級為「本地 decisions only」照用）────
   const batches = [...loadBatches(), ...loadSenseiBatches()]
@@ -207,7 +223,6 @@ export default async function AdminPage() {
   }
 
   const pendingCount = batches.reduce((n, b) => n + b.rows.filter((r) => r.status === 'pending').length, 0)
-  const pct = liveTotal > 0 ? ((reviewedTotal / liveTotal) * 100).toFixed(2) : '0'
 
   return (
     // Light-first（憲章 §3，2026-07-22 遷移）：/admin 係最後一個仍為深色霓虹嘅內部工具，
@@ -240,11 +255,14 @@ export default async function AdminPage() {
             </a>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4" role="status" aria-live="polite">
-            <StatCard label="全站 Live 題數" /* i18n-exempt: admin */ value={liveTotal.toLocaleString()} className="text-accent" />
-            <StatCard label="人手簽名題數" /* i18n-exempt: admin */ value={reviewedTotal.toLocaleString()} className="text-violet" />
-            <StatCard label="覆蓋率" /* i18n-exempt: admin */ value={`${pct}%`} className="text-gold" />
+            <StatCard label="全站 Live 題數" /* i18n-exempt: admin */ value={<LiveBankCount />} className="text-accent" />
+            <StatCard label="人手簽名題數" /* i18n-exempt: admin */ value="—" className="text-violet" />
+            <StatCard label="覆蓋率" /* i18n-exempt: admin */ value="—" className="text-gold" />
             <StatCard label="待審題數" /* i18n-exempt: admin */ value={pendingCount.toLocaleString()} className="text-rose" />
           </div>
+          <p className="mt-2 text-xs text-ink-muted">
+            人手簽名題數與覆蓋率暫未有即時聚合資料，不以本地題庫估算。{/* i18n-exempt: admin */}
+          </p>
           {!dbOk && (
             <div
               className="mt-3 rounded-lg border border-gold/30 bg-surface-sunken p-3 text-sm text-gold-strong"
@@ -272,7 +290,7 @@ export default async function AdminPage() {
   )
 }
 
-function StatCard({ label, value, className }: { label: string; value: string; className: string }) {
+function StatCard({ label, value, className }: { label: string; value: React.ReactNode; className: string }) {
   return (
     <div className="rounded-xl border border-line bg-surface-raised px-4 py-3">
       <div className={`text-2xl font-semibold ${className}`}>{value}</div>

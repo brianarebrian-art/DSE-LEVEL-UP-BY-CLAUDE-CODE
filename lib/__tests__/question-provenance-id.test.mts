@@ -33,6 +33,18 @@ test('the question type has no per-question syllabus or revision field to show',
 
 test('the transparency page says both are not recorded', () => {
   const page = read('app/transparency/TransparencyClient.tsx')
-  assert.match(page, /題目紀錄冇逐題記低對照邊一年嘅課綱、幾時最後修訂/)
-  assert.match(page, /do not store, question by question, which syllabus year/)
+  // Wording updated with the per-question label: unknown where no record exists.
+  assert.match(page, /課題層面對照、未逐題驗證，更新日期唔係逐題修訂日期/)
+  assert.match(page, /topic-level mapping, not verified question by question, and not a per-question revision date/)
+})
+
+test('AI draft and no registered-teacher review are stated, bilingually', () => {
+  const page = read('app/transparency/TransparencyClient.tsx')
+  assert.match(page, /AI 協作嘅初稿/)
+  assert.match(page, /AI-assisted draft/)
+  assert.match(page, /題目未經註冊教師審定/)
+  assert.match(page, /not been reviewed by registered teachers/)
+  const label = read('lib/questionProvenance.ts')
+  assert.match(label, /AI 協作初稿，經自動檢查；未經註冊教師逐題審定/)
+  assert.match(label, /AI-assisted draft, automated checks only; not reviewed question by question by a registered teacher/)
 })

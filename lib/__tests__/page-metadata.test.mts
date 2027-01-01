@@ -18,10 +18,14 @@ import path from 'node:path'
 /** 唔需要獨立 metadata 嘅頁，每個要有理由。 */
 const EXEMPT: { route: string; why: string }[] = [
   { route: 'app/page.tsx', why: '首頁 —— title/description 由 app/layout.tsx 嘅預設提供，本身就係最貼切嗰個。' },
-  { route: 'app/dev/answer-cards/page.tsx', why: '開發用內部頁，唔喺 sitemap、唔會出現喺搜尋結果。' },
-  { route: 'app/dev/long-session/page.tsx', why: '開發用內部頁，唔喺 sitemap、唔會出現喺搜尋結果。' },
   { route: 'app/admin/page.tsx', why: '管理員後台，noindex，唔會出現喺搜尋結果。' },
+  { route: 'app/notes-pack/page.tsx', why: '純轉址頁（2026-12-18 合併入 /notes#paid-notes）：唔 render 內容、喺 lib/seoPolicy.ts noindex 名單、唔入 sitemap，metadata 冇搜尋或社交預覽用途。' },
 ]
+
+/** Founder OS 全部子頁共用 app/founder/layout.tsx（noindex）；唔使每頁重複 metadata。 */
+function isFounderOsPage(route: string): boolean {
+  return route === 'app/founder/page.tsx' || route.startsWith('app/founder/')
+}
 
 function pages(dir: string, out: string[] = []): string[] {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -37,9 +41,15 @@ function pages(dir: string, out: string[] = []): string[] {
 const all = pages('app')
 
 test('每一版都有獨立 metadata（或者喺豁免名單並寫明理由）', () => {
+  // layout 必須真係有 noindex metadata，先至准批量豁免 founder 子頁。
+  const founderLayout = fs.readFileSync('app/founder/layout.tsx', 'utf8')
+  assert.match(founderLayout, /robots:\s*\{[^}]*index:\s*false/, 'founder layout 必須 noindex')
+  assert.match(founderLayout, /completeSeoMetadata|export const metadata/, 'founder layout 必須有 metadata')
+
   const missing: string[] = []
   for (const f of all) {
     if (EXEMPT.some((e) => e.route === f)) continue
+    if (isFounderOsPage(f)) continue
     const src = fs.readFileSync(f, 'utf8')
     // 動態路由由 generateMetadata 提供，一樣算數。
     if (/export const metadata|export async function generateMetadata|export function generateMetadata/.test(src)) continue
@@ -52,6 +62,13 @@ test('每一版都有獨立 metadata（或者喺豁免名單並寫明理由）',
       "client component 加唔到 metadata —— 要拆成「殼（server + metadata）＋ 內容（client）」，" +
       '參考 app/privacy/page.tsx。',
   )
+
+  // notes-pack 豁免只成立喺佢仍然係純轉址：有一日佢 render 返內容，
+  // 豁免即刻失效，要補返 metadata，唔可以靠舊豁免矇混過關。
+  const notesPack = fs.readFileSync('app/notes-pack/page.tsx', 'utf8')
+  assert.match(notesPack, /redirect\(`\/notes/, 'notes-pack 唔再轉址去 /notes —— 豁免失效，要加 metadata')
+  assert.doesNotMatch(notesPack, /return\s*[(<]/, 'notes-pack 開始 render 內容 —— 豁免失效，要加 metadata')
+  assert.match(fs.readFileSync('lib/seoPolicy.ts', 'utf8'), /'\/notes-pack'/, 'notes-pack 唔喺 noindex 名單')
 })
 
 test('title 唔可以係泛用嘅 —— 要講返呢版係咩', () => {
@@ -87,15 +104,21 @@ test('豁免名單每項都真實存在，並且有實質理由', () => {
   }
 })
 
-// 2026-10-09: the founders set the homepage title shown in search results. The homepage has
-// no metadata of its own, so the layout's title, OG title and Twitter title are all this one.
+// 2026-10-09: the founders set the homepage title shown in search results.
+// 2026-12-12: metadata became generateMetadata with a server-locale English
+// variant. The Chinese title is still the founders' one, byte for byte, in
+// both the layout fallback and the homepage; the English title is locked too
+// so the two cannot drift apart. Page/OG/Twitter all read the same `title`
+// variable, which is SITE_TITLE unless the server locale is English.
 test('the homepage title is the one the founders chose, everywhere it is published', () => {
   const src = fs.readFileSync(path.join(process.cwd(), 'app/layout.tsx'), 'utf8')
   assert.match(src, /const SITE_TITLE = 'DSE Level Up \| DSE 溫習平台 \| 選擇題練判斷'/)
+  assert.match(src, /const SITE_TITLE_EN = 'DSE Level Up \| DSE revision platform \| Master the logic, not memorised answers'/)
+  assert.match(src, /const title = en \? SITE_TITLE_EN : SITE_TITLE/)
   const home = fs.readFileSync(path.join(process.cwd(), 'app/page.tsx'), 'utf8')
-  assert.match(home, /title: 'DSE Level Up \| DSE 溫習平台 \| 選擇題練判斷'/)
-  for (const key of ['  title', '    title']) {
-    assert.ok(src.split('\n').some((l) => l.startsWith(`${key}: SITE_TITLE,`)), `${key.trim()} uses SITE_TITLE`)
-  }
-  assert.equal(src.match(/title: SITE_TITLE,/g)?.length, 3, 'page, OG and Twitter titles')
+  assert.match(home, /'DSE Level Up \| DSE 溫習平台 \| 選擇題練判斷'/)
+  assert.match(home, /'DSE Level Up \| DSE revision platform \| Master the logic, not memorised answers'/)
+  // Page title, OG title and Twitter title: three bare `title,` entries fed by
+  // the one variable above — no second literal to drift.
+  assert.equal(src.match(/^\s+title,$/gm)?.length, 3, 'page, OG and Twitter titles')
 })

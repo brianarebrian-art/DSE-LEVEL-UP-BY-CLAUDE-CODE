@@ -1,9 +1,10 @@
 import 'server-only'
 import { getServiceSupabase } from '@/utils/supabase/server'
 import { getActiveSubjects, subjects } from '@/data/subjects'
-import { getSubjectQuestions } from '@/data/questions'
+import { readLiveBankCounts } from '@/lib/counts/server'
 import { safeLog } from '@/lib/safeLog'
 import { getFounderDeployEnv, founderAiConfigured } from '@/lib/founder/env'
+import { probeFounderOsSchema } from '@/lib/founder/schemaProbe'
 
 /** 指標元資料 —— 每個數字都要講清計算方式。 */
 export type MetricMeta = {
@@ -29,7 +30,7 @@ export type SubjectNode = {
   name: string
   nameEn: string
   isActive: boolean
-  questionCount: number
+  questionCount: number | null
   /** 近 30 日練習節數（已登入雲端進度聚合）；冇資料 = null，唔當 0。 */
   sessions30d: number | null
 }
@@ -110,38 +111,30 @@ function dayKeyHkt(ms: number): string {
 export async function loadPlatformOverview(): Promise<PlatformOverview> {
   const updatedAt = nowIso()
   const activeSubjects = getActiveSubjects()
-  let questionTotal = 0
+  const counts = await readLiveBankCounts().catch(() => null)
   const subjectNodes: SubjectNode[] = subjects.map((s) => {
-    let count = 0
-    try {
-      count = getSubjectQuestions(s.id).length
-    } catch {
-      count = 0
-    }
-    if (s.isActive) questionTotal += count
     return {
       id: s.id,
       name: s.name,
       nameEn: s.nameEn,
       isActive: s.isActive,
-      questionCount: count,
+      questionCount: counts ? counts.subjects[s.id]?.total ?? 0 : null,
       sessions30d: null,
     }
   })
 
-  const questionBankTotal: MetricValue = {
-    state: 'ok',
-    value: questionTotal,
-    meta: meta({
+  const countMeta = meta({
       id: 'question_bank_total',
-      label: '題庫題數（活躍科目）',
-      formula: '活躍科目 getSubjectQuestions().length 合計（靜態 barrel；唔含草稿）',
+      label: '題庫題數（即時）',
+      formula: '即時題庫 published 題數聚合',
       timeRange: '即時快照',
-      source: 'data/questions',
-      sampleSize: activeSubjects.length,
-      missingRule: '科目讀取失敗計 0 題並仍列出科目',
-    }),
-  }
+      source: 'live question bank',
+      sampleSize: counts ? activeSubjects.length : null,
+      missingRule: '讀取失敗顯示無法計算；不回退靜態題数或 0',
+  })
+  const questionBankTotal: MetricValue = counts
+    ? { state: 'ok', value: counts.total, meta: countMeta }
+    : { state: 'unavailable', reason: '未能讀取即時題庫題數', meta: countMeta }
 
   let activeStudents7d: MetricValue = {
     state: 'unavailable',
@@ -166,7 +159,7 @@ export async function loadPlatformOverview(): Promise<PlatformOverview> {
       timeRange: '滾動 7 日',
       source: 'user_progress',
       sampleSize: null,
-      missingRule: 'Auth.js 無註冊日；只知首次練習',
+      missingRule: '唔將註冊當活躍；只知首次練習時間',
     }),
   }
   let practiceSessions30d: MetricValue = {
@@ -185,6 +178,28 @@ export async function loadPlatformOverview(): Promise<PlatformOverview> {
 
   const sessionsBySubject = new Map<string, number>()
   const intel: IntelItem[] = []
+
+  // Phase 0：0029 未套用時審計／任務寫入會 silent fail —— 必須喺指揮中心可見。
+  const founderSchema = await probeFounderOsSchema()
+  if (!founderSchema.ready) {
+    const missing = [
+      !founderSchema.auditEvents ? 'founder_audit_events' : null,
+      !founderSchema.operationalTasks ? 'founder_operational_tasks' : null,
+      !founderSchema.featureFlags ? 'founder_feature_flags' : null,
+    ].filter(Boolean)
+    intel.push({
+      id: 'founder-os-schema-missing',
+      severity: 'alert',
+      title: 'Founder OS 營運表未就緒（migration 0029）',
+      impact: `缺少：${missing.join('、')}。審計寫入會失敗且以往只記 log；套用前請先讀 docs/ops/APPLY-0029-FOUNDER-OS.md 並由創辦人批准。`,
+      firstSeenAt: founderSchema.auditedAt,
+      updatedAt: founderSchema.auditedAt,
+      owner: '創辦人',
+      status: 'blocked',
+      href: '/founder/settings/audit',
+      fingerprint: 'founder-os-schema-0029',
+    })
+  }
 
   try {
     const supabase = getServiceSupabase()
@@ -247,7 +262,7 @@ export async function loadPlatformOverview(): Promise<PlatformOverview> {
         timeRange: '滾動 7 日',
         source: 'user_progress',
         sampleSize: firstSeen.size,
-        missingRule: 'Auth.js 無註冊日；只知首次練習',
+        missingRule: '唔將註冊當活躍；只知首次練習時間',
       }),
     }
     practiceSessions30d = {
@@ -534,7 +549,12 @@ export async function loadPlatformOverview(): Promise<PlatformOverview> {
 
   const anyData =
     activeStudents7d.state === 'ok' || openReports.state === 'ok' || questionBankTotal.state === 'ok'
-  const platformStatus: PlatformOverview['platformStatus'] = anyData ? 'optimal' : 'unknown'
+  // 有靜態題庫就報 optimal 會掩蓋 0029／審計缺口；schema 未就緒一律 degraded。
+  const platformStatus: PlatformOverview['platformStatus'] = !founderSchema.ready
+    ? 'degraded'
+    : anyData
+      ? 'optimal'
+      : 'unknown'
 
   return {
     updatedAt,
@@ -560,7 +580,7 @@ export async function loadPlatformOverview(): Promise<PlatformOverview> {
       },
       {
         metric: '註冊人數',
-        reason: 'Auth.js JWT strategy 唔寫用戶表；唔將註冊當活躍。',
+        reason: '唔將註冊當活躍：活躍只計已登入且有練習紀錄嘅用戶；Auth 帳戶數 ≠ 活躍。',
       },
       {
         metric: '官方 DSE 等級',

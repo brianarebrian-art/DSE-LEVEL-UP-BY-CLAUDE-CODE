@@ -20,12 +20,13 @@ test('no "all live" claim remains', () => {
 
 test('the intro names what exists and what does not, in both languages', () => {
   assert.match(dict, /introLiveA: ' 科都有選擇題練習',/)
-  assert.match(dict, /introB: '本站未有聆聽、說話、實作同校本評核練習。全部免費，無限次做。',/)
+  assert.match(dict, /introB: '本站未有聆聽、說話、實作同校本評核練習。基本功能免費，冇廣告；訪客每日可以做 1 節 10 題練習，登入後無限練習。',/)
   assert.match(dict, /introB: 'There is no listening, speaking, practical or school-based assessment practice here\./)
 })
 
-test('the written-question range comes from the bank summary, not a typed number', () => {
-  assert.match(view, /SUBJECT_SUMMARY\[s\.id\]\?\.written \?\? 0/)
+test('the written-question range comes from the live snapshot, not static summary', () => {
+  assert.match(view, /subjectInventory\(counts, s\.id\)!\.written/)
+  assert.doesNotMatch(view.replace(/^\s*\/\/.*$/gm, ''), /SUBJECT_SUMMARY/)
   assert.match(view, /\{tl\.introWrittenA\}\{writtenMin\}\{tl\.introWrittenB\}\{writtenMax\}\{tl\.introWrittenC\}/)
   for (const k of ['introWrittenA', 'introWrittenB', 'introWrittenC']) {
     assert.equal((dict.match(new RegExp(`${k}: '[^']*\\d`, 'g')) ?? []).length, 0, `${k} has no digits`)

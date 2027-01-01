@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "self-review-pilot-result.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T04:19:47.240Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-input-2026-12-09.json",
+  "count": 16,
+  "eligibleCount": 0,
+  "rejectedCount": 0,
+  "errorCount": 16,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1433
+        },
+        "total_tokens": 3636,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "error": "Unterminated string in JSON at position 493 (line 16 column 67)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 2,
+      "sourceId": "m2_dpow_1",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1474
+        },
+        "total_tokens": 3677,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 3,
+      "sourceId": "phy_fma_1",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1421
+        },
+        "total_tokens": 3624,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 4,
+      "sourceId": "chem_nmM_1",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1504
+        },
+        "total_tokens": 3707,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 5,
+      "sourceId": "en_gr_3",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1413
+        },
+        "total_tokens": 3616,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 6,
+      "sourceId": "bafs_env_1",
+      "error": "Unterminated string in JSON at position 1119 (line 1 column 1120)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 7,
+      "sourceId": "geo_hz_1",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1528
+        },
+        "total_tokens": 3731,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 8,
+      "sourceId": "hist_w1_1",
+      "error": "Unterminated string in JSON at position 228 (line 8 column 87)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 9,
+      "sourceId": "chist_pq_1",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1548
+        },
+        "total_tokens": 3751,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 10,
+      "sourceId": "ict_b2d_1",
+      "error": "Unterminated string in JSON at position 1080 (line 1 column 1081)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 11,
+      "sourceId": "ths_in_1",
+      "error": "Unterminated string in JSON at position 260 (line 8 column 117)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 12,
+      "sourceId": "csd_oc_1",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1537
+        },
+        "total_tokens": 3740,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 13,
+      "sourceId": "er_th_1",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1465
+        },
+        "total_tokens": 3668,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 14,
+      "sourceId": "tl_nu_1",
+      "error": "Unterminated string in JSON at position 204 (line 1 column 205)",
+      "pipelineStatus": "ERROR"
+    },
+    {
+      "index": 15,
+      "sourceId": "hm_hc_2",
+      "output": null,
+      "usage": {
+        "completion_tokens": 2200,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 2200,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3,
+        "prompt_tokens_details": {
+          "cache_creation_input_tokens": 1546
+        },
+        "total_tokens": 3749,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "ERROR"
+    }
+  ]
+}

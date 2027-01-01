@@ -88,7 +88,11 @@ test('頁面聲稱「心情記錄唔會上傳」—— 佢真係唔喺上雲清�
   // 移走佢唔等於呢條測試鬆咗：上面 `dse_emotion_log` 嗰句仍然係最硬嗰條，
   // 下面三個亦原封不動。條界線由「答題內容一律唔上」改成
   // 「你【揀】嘅可以上，你【寫】嘅永遠唔上」。
-  for (const k of ['dse_bookmarks', 'dse_writing_draft', 'dse_result']) {
+  // dse_bookmarks 2026-12-16 起會上傳（何善恒 Brian 批准審計修復 P2），
+  // 私隱頁已改為明文講明只存指標。
+  // 2026-12-20 何善恒 Brian 批准 B：寫作草稿同邏輯日誌文字同意後同步，
+  // 私隱頁同同意書已明文；下面兩個仍然永不上傳。
+  for (const k of ['dse_capsule', 'dse_result']) {
     assert.ok(!cloudKeys.includes(k), `/privacy 寫住 ${k} 唔上傳，但佢已經喺上雲清單`)
   }
 })
@@ -113,7 +117,7 @@ test('頁面聲稱「除已披露嘅 Vercel／Sentry 外冇其他分析／追蹤
   // @vercel/speed-insights is allowed only when disclosed (see layout + privacy copy).
   // Other analytics / ad / product-analytics SDKs remain forbidden.
   const TRACKERS =
-    /\bgtag\b|google-analytics|googletagmanager|posthog|mixpanel|hotjar|\bfbq\b|plausible|umami|@vercel\/analytics/i
+    /\bgtag\b|google-analytics|googletagmanager|posthog|mixpanel|hotjar|\bfbq\b|\bplausible\b|\bumami\b|@vercel\/analytics/i
   const hits = sources.filter(
     (f) => !PRIVACY_OWN_FILES.has(f) && TRACKERS.test(stripComments(fs.readFileSync(f, 'utf8'))),
   )
@@ -155,8 +159,8 @@ test('Supabase Auth 會寫 profiles.email —— 私隱頁必須 storesEmail=tru
   assert.match(shell, /storesEmail=\{true\}/, 'Google／profiles 存電郵時必須 storesEmail=true')
   const page = fs.readFileSync(PAGE, 'utf8')
   assert.match(page, /storesEmail\s*\?/, 'PrivacyClient 要按 storesEmail 分支')
-  // 只容許：profiles upsert 嘅 email、以及內部審題人／版主欄。
-  const ALLOWED = /reviewer_email|moderator_email|profiles|display_name|avatar_url/
+  // 只容許：profiles upsert 嘅 email、內部審題人／版主欄、以及 Founder OS 審計 actor。
+  const ALLOWED = /reviewer_email|moderator_email|actor_email|founder_audit|profiles|display_name|avatar_url/
   const bad: string[] = []
   for (const f of sources) {
     const src = fs.readFileSync(f, 'utf8')
@@ -165,6 +169,8 @@ test('Supabase Auth 會寫 profiles.email —— 私隱頁必須 storesEmail=tru
       if (/\bemail\b/.test(payload) && !ALLOWED.test(payload) && !ALLOWED.test(f)) {
         // profiles upsert in auth callback is expected when storesEmail=true
         if (f.includes('auth/callback') && /email:\s*user\.email/.test(payload)) continue
+        // Founder OS 審計寫創辦人電郵（唔係學生）—— 檔名／欄位已標 actor_email。
+        if (f.includes('lib/founder/audit') && /actor_email/.test(payload)) continue
         bad.push(`${f} → ${payload.replace(/\s+/g, ' ').slice(0, 80)}`)
       }
     }
@@ -180,7 +186,8 @@ test('/privacy 必須由頁尾去到，並且喺 sitemap', () => {
 
 test('頁面有獨立 metadata（唔用泛用 title）', () => {
   const shell = fs.readFileSync(SHELL, 'utf8')
-  assert.match(shell, /export const metadata/, '欠獨立 metadata')
-  assert.match(shell, /title:\s*'私隱政策/, 'title 必須具體')
-  assert.match(shell, /description:/, '欠 description —— 家長／學校係由搜尋結果撳入嚟')
+  // 中英雙版 metadata：generateMetadata 按伺服器語言出 title／description。
+  assert.match(shell, /export async function generateMetadata/, '欠獨立 metadata')
+  assert.match(shell, /title: en \? 'Privacy policy[^']*\| DSE Level Up' : '私隱政策[^']*\| DSE Level Up'/, 'title 必須具體而且雙版')
+  assert.match(shell, /description: en \?/, '欠 description —— 家長／學校係由搜尋結果撳入嚟')
 })

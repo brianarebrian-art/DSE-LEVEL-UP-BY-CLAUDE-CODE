@@ -20,6 +20,8 @@ test('DOC_ONLY matches governance paths and rejects app code', () => {
   assert.ok(DOC_ONLY.test('docs/tokens.md'))
   assert.ok(DOC_ONLY.test('.cursor/skills/apple-design/SKILL.md'))
   assert.ok(DOC_ONLY.test('scripts/vercel-ignore-build.mjs'))
+  assert.ok(DOC_ONLY.test('.graphifyignore'))
+  assert.ok(DOC_ONLY.test('.gitignore'))
   assert.ok(!DOC_ONLY.test('app/page.tsx'))
   assert.ok(!DOC_ONLY.test('components/Navbar.tsx'))
   assert.ok(!DOC_ONLY.test('scripts/emoji-guard.mjs'))
@@ -27,14 +29,23 @@ test('DOC_ONLY matches governance paths and rejects app code', () => {
 
 test('shouldSkipDocsOnly only when every path is docs-only', () => {
   assert.equal(shouldSkipDocsOnly(['docs/a.md', 'README.md']), true)
+  assert.equal(
+    shouldSkipDocsOnly([
+      'docs/ops/FUNCTIONS-STORAGE-APPROVAL-2026-11-19.md',
+      '.cursor/rules/graphify.mdc',
+      '.graphifyignore',
+      '.gitignore',
+    ]),
+    true,
+  )
   assert.equal(shouldSkipDocsOnly(['docs/a.md', 'app/page.tsx']), false)
   assert.equal(shouldSkipDocsOnly(null), false)
   assert.equal(shouldSkipDocsOnly([]), false)
 })
 
 test('changedPaths prefers origin/main...HEAD over tip-only commands', () => {
-  const calls = []
-  const exec = (cmd) => {
+  const calls: string[] = []
+  const exec = (cmd: string) => {
     calls.push(cmd)
     if (cmd.includes('origin/main...HEAD')) {
       return 'app/page.tsx\ndocs/note.md\n'
@@ -47,7 +58,7 @@ test('changedPaths prefers origin/main...HEAD over tip-only commands', () => {
 })
 
 test('without main refs, changedPaths unions shallow-root diffs (not tip only)', () => {
-  const exec = (cmd) => {
+  const exec = (cmd: string) => {
     if (cmd.includes('origin/main') || cmd === 'git diff --name-only main...HEAD') {
       throw new Error('missing main')
     }
@@ -72,7 +83,7 @@ test('without main refs, changedPaths unions shallow-root diffs (not tip only)',
 test('docs-only tip on top of app history must not skip (regression for Bugbot)', () => {
   // Simulate the buggy tip-only world: HEAD^ would return only docs.
   // Our shallow-root union still sees the earlier app path.
-  const exec = (cmd) => {
+  const exec = (cmd: string) => {
     if (cmd.includes('origin/main') || cmd.includes('main...HEAD')) throw new Error('no main')
     if (cmd === 'git rev-list --max-parents=0 HEAD') return 'shallowRoot\n'
     if (cmd === 'git diff --name-only shallowRoot HEAD') {

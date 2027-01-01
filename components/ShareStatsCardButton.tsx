@@ -59,7 +59,7 @@ export default function ShareStatsCardButton({
           title:
             variant === 'cause'
               ? en ? 'What tripped me up today' : '今日我搵到嘅錯因'
-              : en ? 'My DSE Level Up daily stats' : '我嘅 DSE LEVEL UP 今日戰績',
+              : en ? 'My DSE Level Up daily stats' : '我嘅 DSE LEVEL UP 今日練習紀錄',
         })
       } else {
         const url = URL.createObjectURL(blob)

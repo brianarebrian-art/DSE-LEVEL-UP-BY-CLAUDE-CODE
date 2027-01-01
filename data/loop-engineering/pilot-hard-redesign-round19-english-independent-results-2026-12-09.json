@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:01:06.930Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round19-english-independent-input-2026-12-09.json",
+  "count": 1,
+  "passCount": 0,
+  "rejectCount": 1,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "en_gr_3",
+      "subject": "english",
+      "output": {
+        "verdict": "REJECT",
+        "reasons": [
+          "Options 0 and 2 are both grammatical: in option 2, “that” can refer to the singular “collection.”",
+          "The two valid readings also fit the stated timeline, so the keyed answer is not unique."
+        ],
+        "scores": {
+          "curriculum_alignment": 16,
+          "originality_copyright": 18,
+          "logic_correctness": 8,
+          "difficulty_realism": 8,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 3,
+          "total": 70
+        },
+        "gates": {
+          "answer_unique": false,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": false,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": false
+        },
+        "evidence": [
+          "In option 0, “that were donated” refers to the plural “letters.”",
+          "In option 2, “that was donated” can refer to the singular “collection,” making the sentence grammatical."
+        ]
+      },
+      "usage": {
+        "completion_tokens": 631,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 409,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 746,
+        "prompt_tokens_details": {},
+        "total_tokens": 1377,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": false,
+        "verdictPass": false
+      }
+    }
+  ]
+}

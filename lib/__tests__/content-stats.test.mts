@@ -38,18 +38,24 @@ test('the generated counts match a recount of the real bank', () => {
   assert.deepEqual({ ...CONTENT_STATS }, c, 'run npm run gen:summary')
 })
 
-test('the homepage count of questions withdrawn for a fault leaves out the pure-recall replacements', async () => {
+test('the homepage count of questions withdrawn for a fault leaves out non-fault withdrawals', async () => {
   const { WITHDRAWN_FOR_FAULT } = await import('../../data/questions/summary.generated.ts')
   let fault = 0
+  let notFault = 0
   let recall = 0
   for (const s of active) for (const q of getSubjectQuestionsRaw(s.id)) {
     if (HT.contentStatus(s.id, q) !== 'withdrawn') continue
-    if (HT.withdrawnReason(s.id, q.id) === 'PURE_RECALL') recall++
-    else fault++
+    const reason = HT.withdrawnReason(s.id, q.id)
+    if (reason === 'PURE_RECALL') recall++
+    if (HT.countsAsWithdrawnFault(reason)) fault++
+    else notFault++
   }
   assert.equal(WITHDRAWN_FOR_FAULT, fault, 'run npm run gen:summary')
-  assert.equal(fault + recall, CONTENT_STATS.withdrawn)
+  assert.equal(fault + notFault, CONTENT_STATS.withdrawn)
   assert.ok(recall >= 100, 'the 2026-10-09 pure-recall withdrawals are counted')
+  assert.equal(HT.countsAsWithdrawnFault('DUPLICATE_STEM'), false)
+  assert.equal(HT.countsAsWithdrawnFault('PURE_RECALL'), false)
+  assert.equal(HT.countsAsWithdrawnFault('IMPOSSIBLE_PREMISE'), true)
 })
 
 test('no student-facing pool contains a question that is not published', () => {
@@ -77,15 +83,15 @@ test('pending review is exactly the class C list the positional check could not 
   assert.equal(CONTENT_STATS.pendingReview, want.length)
 })
 
-test('transparency shows the breakdown from the same source, passed from the server', () => {
+test('transparency shows only the live published total and omits unavailable status totals', () => {
   const page = read('app/transparency/page.tsx')
-  assert.match(page, /import \{ CONTENT_STATS \} from '@\/data\/questions\/summary\.generated'/)
-  assert.match(page, /content=\{CONTENT_STATS\}/)
+  assert.doesNotMatch(page, /CONTENT_STATS|content=|repairStats\(/)
   const client = read('app/transparency/TransparencyClient.tsx')
-  assert.doesNotMatch(client, /from '@\/data\/questions\/summary\.generated'/, 'the client gets numbers only, not the topic lists')
-  for (const k of ['published', 'withdrawn', 'withheldTopic', 'pendingReview', 'machineRestored', 'totalAuthored']) {
-    assert.match(client, new RegExp(`n\\(content\\.${k}\\)`), k)
-  }
+  assert.match(client, /import \{ useLiveBankCounts \} from '@\/lib\/counts\/useLiveBankCounts'/)
+  assert.match(client, /counts !== null && \(/)
+  assert.match(client, /\{counts\.total\.toLocaleString\(\)\}/)
+  assert.doesNotMatch(client, /summary\.generated|content\.|stats\.|WITHDRAWN_COUNT/)
+  assert.match(client, /Current withdrawn, held-topic, pending-review and program-recomputed totals are not available/)
   const visible = client.replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
   assert.doesNotMatch(visible, /照常出題|stay in practice until/, 'old copy said unclear questions stayed live')
 })

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "pilot-input.v1",
+  "generatedAt": "2026-12-09T05:24:20Z",
+  "items": [
+    {
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "topic": "quadratic_equations",
+      "topicZh": "二次方程",
+      "difficulty": "hard",
+      "year": 2023,
+      "question": "解方程 $x^2 - 4x + 3 = 0$，求 $x$ 的值。",
+      "options": [
+        "$x = 1$ 或 $x = 3$",
+        "$x = -1$ 或 $x = -3$",
+        "$x = 1$ 或 $x = -3$",
+        "$x = -1$ 或 $x = 3$"
+      ],
+      "correctIndex": 0,
+      "explanation": "因式分解為 $(x - 1)(x - 3) = 0$。陷阱：由 $(x - 1) = 0$ 移項，$x = 1$（要變號），並非 $-1$。故 $x = 1$ 或 $x = 3$ —— 四個選項全部是符號陷阱，要逐個根驗清楚。",
+      "reviewFeedback": {
+        "validatorFeedback": [
+          "round31 validator 88/100，未達95，全面重做。",
+          "研究報告2027第20-23頁：Math卷二45題MC，條件判斷／反例／估算／數據足夠性；保持二次方程。",
+          "設計參數型題：建立含參數二次方程→判實根／根範圍→整數或符號限制→判斷必然／可能／不可能；至少四步，四個選項對應不同錯誤。",
+          "只比真實DSE高約10%，原創、唯一答案、hard gates全過，總分必須≥95。"
+        ]
+      }
+    }
+  ]
+}

@@ -67,11 +67,11 @@ export default function PracticeRankCard({ className = '' }: { className?: strin
   if (low) {
     return (
       <div className={`border border-line rounded-xl bg-surface-raised p-4 sm:p-5 ${className}`}>
-        <p className="text-[11px] text-ink-muted mb-0.5">{en ? 'Practice rank' : '練習段位'}</p>
+        <p className="text-xs text-ink-muted mb-0.5">{en ? 'Practice rank' : '練習段位'}</p>
         <p className="text-sm text-ink-soft leading-relaxed">
           {en
-            ? 'This session is under half correct, so rank and EXP stay hidden for now.'
-            : '呢節答對未夠一半，段位同 EXP 暫時收起。'}
+            ? 'Rank is not shown for this session.'
+            : '今節段位暫時唔顯示'}
         </p>
         <button
           type="button"
@@ -94,7 +94,7 @@ export default function PracticeRankCard({ className = '' }: { className?: strin
       <div className="relative flex items-center gap-4">
         <MetallicRing progress={a.progress} label={ringLabel} />
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] text-ink-muted mb-0.5">
+          <p className="text-xs text-ink-muted mb-0.5">
             {en ? 'Practice rank' : '練習段位'}
           </p>
           <p className="text-lg font-semibold text-ink leading-tight">
@@ -113,14 +113,14 @@ export default function PracticeRankCard({ className = '' }: { className?: strin
                   style={{ transform: `scaleX(${a.progress})`, transition: 'transform 700ms var(--ease-spring-settle)' }}
                 />
               </div>
-              <p className="text-[11px] text-ink-muted mt-1.5" style={{ fontVariantNumeric: 'tabular-nums' }}>
+              <p className="text-xs text-ink-muted mt-1.5" style={{ fontVariantNumeric: 'tabular-nums' }}>
                 {en
                   ? `${a.toNext} EXP to ${a.next.en}`
                   : `再 ${a.toNext} EXP 就到「${a.next.zh}」`}
               </p>
             </>
           ) : (
-            <p className="text-[11px] text-ink-muted mt-2">
+            <p className="text-xs text-ink-muted mt-2">
               {/* 到頂唔係終點 —— 唔可以令學生覺得「做完喇，唔使再練」 */}
               {en ? 'Top tier reached — keep the habit going.' : '已到最高一級 —— 保持住個習慣就得。'}
             </p>

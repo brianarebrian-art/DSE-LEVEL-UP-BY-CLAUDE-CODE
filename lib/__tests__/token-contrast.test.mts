@@ -105,28 +105,33 @@ function contrast(fg: string, bg: string): number {
 // 來源：2026-09-11 localhost:3001 /dashboard，getComputedStyle(documentElement)
 // 逐個 --color-* 讀出。呢啲唔係從 CSS 抄落嚟嘅 —— 係瀏覽器行完成個串聯之後
 // 嘅結果。解析器同佢對得上，先代表下面嘅比值講緊真實畫面。
-// Clear System（2026-10-30 UI reset）。錨對住 CLEAR-SYSTEM-WIN（globals.css 檔尾）。
+// Morandi System（2026-10-31）之後再疊兩層，錨跟住最後生效嗰層：
+// Design pass（2026-12-13）淺色 cream 底 + 深青 accent；
+// 深色對比修復（2026-12-14）cyber ink 調亮、accent 淺青 + 深 on-accent；
+// cyber surface-raised 2026-12-16 調至 #2A2825。
+// 2026-12-22 更新錨：逐層追 globals.css 最後定義（唔係抄解析器輸出），
+// 對比是否過 AA 由下面 ② 之後嘅測試用新值重算，唔係靠錨本身保證。
 const MEASURED = {
   light: {
-    surface: '#F2F2F7', 'surface-raised': '#FFFFFF', 'surface-sunken': '#E5E5EA',
-    ink: '#1C1C1E', 'ink-soft': '#3A3A3C', 'ink-muted': '#636366',
-    accent: '#0055AA', 'accent-strong': '#0071E3', 'on-accent': '#FFFFFF',
+    surface: '#F6F1E7', 'surface-raised': '#FFFDF8', 'surface-sunken': '#EFE7D8',
+    ink: '#2C2A29', 'ink-soft': '#3D3A38', 'ink-muted': '#69635F',
+    accent: '#0E4F4A', 'accent-strong': '#0E4F4A', 'on-accent': '#FFFFFF',
   },
   cyber: {
-    surface: '#000000', 'surface-raised': '#1C1C1E', 'surface-sunken': '#2C2C2E',
-    ink: '#F5F5F7', 'ink-soft': '#EBEBF5', 'ink-muted': '#98989D',
-    accent: '#409CFF', 'accent-strong': '#0071E3', 'on-accent': '#FFFFFF',
+    surface: '#1A1917', 'surface-raised': '#2A2825', 'surface-sunken': '#2F2E2C',
+    ink: '#F5EFE4', 'ink-soft': '#E3DDD2', 'ink-muted': '#C9C2B8',
+    accent: '#8FC1B8', 'accent-strong': '#8FC1B8', 'on-accent': '#10201D',
   },
 } as const
 
-test('① 解析器重現 Clear System token 值（CLEAR-SYSTEM-WIN）', () => {
+test('① 解析器重現現行 token 值（MORANDI-WIN + design pass + 深色修復）', () => {
   for (const [theme, raw] of [['light', LIGHT_RAW], ['cyber', CYBER_RAW]] as const) {
     for (const [short, want] of Object.entries(MEASURED[theme])) {
       assert.equal(
         tok(raw, short), want,
         `${theme} --color-${short}：解析得 ${tok(raw, short)}，錨係 ${want}。\n` +
         `兩者唔同代表解析器行錯 CSS 串聯（最常見：抓咗 @theme 而唔係後面覆寫嘅 :root），\n` +
-        `或者 Clear System 真係改咗值 —— 改完要同步更新 MEASURED。`,
+        `或者 Morandi 真係改咗值 —— 改完要同步更新 MEASURED。`,
       )
     }
   }
@@ -414,6 +419,9 @@ test('⑧ 全站同 className 內嘅 token 配搭全部過 AA', () => {
 const OPAQUE_BG_BASELINE: Record<string, number> = {
   // 載入骨架：純裝飾、冇文字、唔涉及對比。
   'components/AuthButton.tsx': 1,
+  // 課題抽屜遮罩（scrim）：冇文字疊喺上面，兩個主題都要係暗色先壓得住
+  // 背景；跟主題嘅 ink token 喺 cyber 會變淺色，遮罩反而洗白畫面。
+  'app/notes/[subject]/[topic]/NotesTopicChrome.tsx': 1,
 }
 
 test('⑨ 寫死嘅 bg-black/N · bg-white/N 不得超出基線', () => {

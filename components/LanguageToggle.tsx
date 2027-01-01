@@ -3,18 +3,29 @@
 import { Languages } from 'lucide-react'
 import { useLocale } from '@/lib/i18n'
 
-// Flips the whole UI between 中文 and English. The label shows the language you
-// would switch TO, not the current one.
-export default function LanguageToggle() {
+// 固定按鈕同時標示「語言」及切換目標，學生毋須靠猜測或進入選單尋找。
+export default function LanguageToggle({ className = '', compact = false }: { className?: string; compact?: boolean }) {
   const { locale, toggle } = useLocale()
+  const label = locale === 'zh' ? 'English' : '中文'
+  const controlLabel = locale === 'zh' ? '語言 / Language' : 'Language / 語言'
   return (
     <button
+      type="button"
       onClick={toggle}
-      aria-label={locale === 'zh' ? 'Switch to English' : '切換至中文'}
-      className="min-h-11 min-w-11 flex items-center justify-center gap-1.5 text-sm font-medium text-ink-muted hover:text-accent transition-colors"
+      aria-label={
+        locale === 'zh'
+          ? '語言 / Language：切換介面至 English（英文）'
+          : 'Language / 語言: switch interface to 中文（Chinese）'
+      }
+      title={controlLabel}
+      className={`btn-secondary !min-h-[44px] shrink-0 touch-manipulation select-none whitespace-nowrap text-sm ${className}`}
     >
-      <Languages size={16} />
-      {locale === 'zh' ? 'EN' : '中'}
+      <Languages aria-hidden="true" className="size-4 shrink-0" />
+      {/* compact（頂欄內）：只顯示切換目標，完整名稱保留喺 aria-label／title，
+          手機頂欄先至同時擺得落無障礙掣同漢堡選單，唔使浮掣遮住佢哋。 */}
+      {!compact && <span>{controlLabel}</span>}
+      {!compact && <span aria-hidden="true" className="text-ink-muted">{' · '}</span>}
+      <span className={`font-semibold ${compact ? 'hidden sm:inline md:hidden lg:inline' : ''}`}>{label}</span>
     </button>
   )
 }

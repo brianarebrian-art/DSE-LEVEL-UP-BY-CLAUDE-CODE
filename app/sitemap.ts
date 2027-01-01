@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getActiveSubjects } from '@/data/subjects'
+import { SUBJECT_TOPICS } from '@/data/questions/summary.generated'
 
 // ── sitemap.xml（2026-07-29，Brian greenlight）────────────────────────────────
 // 原則：**只收錄真實存在、且對爬蟲有內容可讀的公開頁**。
@@ -17,7 +18,8 @@ import { getActiveSubjects } from '@/data/subjects'
 // ④ `/admin`、`/sign-in`、`/sign-up`：權限／登入頁。搜尋可見性由 metadata
 //    robots noindex 控制（lib/seoPolicy.ts），不是 robots.txt Disallow ——
 //    Disallow ≠ 登入閘，亦唔代替授權。robots.ts 只 Disallow `/api/`。
-// ⑤ 任務外殼（`/practice`、`/relax`、`/paper-warrior`、`/answer-sheet`、`/waiting`、
+// ⑤ 任務外殼（`/practice` 等）刻意 noindex；`/trust`、`/community-safety` 已永久轉去 `/transparency`，故只列 `/transparency`，唔列 redirect。
+// 任務外殼（`/practice`、`/relax`、`/paper-warrior`、`/answer-sheet`、`/waiting`、
 //    `/capsule`、`/sensei`、`/ai/*`）同編輯草稿：`shouldNoIndex` —— **唔寫入**
 //    STATIC_ROUTES，避免清單同政策打架（過濾 alone 唔夠做文件）。
 //
@@ -26,7 +28,6 @@ import { SITE_ORIGIN as DOMAIN } from '@/lib/site'
 import { sourceLabEntries } from '@/data/history-sources'
 import { ARTICLE_DATES } from '@/lib/articleDates'
 import { BANK_UPDATED_AT } from '@/data/questions/bank-dates.generated'
-import { CATEGORIES } from '@/data/offSyllabus'
 import { shouldNoIndex } from '@/lib/seoPolicy'
 import { SCENE_IDS } from '@/data/cantonese'
 
@@ -42,20 +43,24 @@ const STATIC_ROUTES: { path: string; priority: number; freq: MetadataRoute.Sitem
   { path: '/dse-english', priority: 0.9, freq: 'weekly' },
   { path: '/subjects', priority: 0.9, freq: 'weekly' },
   { path: '/notes', priority: 0.8, freq: 'weekly' },
-  { path: '/methodology', priority: 0.8, freq: 'monthly' },
+  { path: '/paper-warrior', priority: 0.9, freq: 'weekly' },
+  { path: '/feedback', priority: 0.5, freq: 'monthly' },
   { path: '/about', priority: 0.6, freq: 'monthly' },
   { path: '/transparency', priority: 0.6, freq: 'monthly' },
+  { path: '/guardians', priority: 0.6, freq: 'monthly' },
+  { path: '/accessibility', priority: 0.6, freq: 'monthly' },
   { path: '/privacy', priority: 0.6, freq: 'monthly' },
   { path: '/terms', priority: 0.5, freq: 'monthly' },
-  { path: '/community-safety', priority: 0.6, freq: 'monthly' },
-  { path: '/prediction-method', priority: 0.6, freq: 'monthly' },
-  { path: '/trust', priority: 0.7, freq: 'monthly' },
   { path: '/reading', priority: 0.6, freq: 'monthly' },
   { path: '/source-lab', priority: 0.6, freq: 'monthly' },
-  { path: '/off-syllabus', priority: 0.7, freq: 'weekly' },
   { path: '/writing', priority: 0.6, freq: 'monthly' },
   { path: '/cantonese', priority: 0.4, freq: 'monthly' },
   { path: '/cantonese/learn', priority: 0.4, freq: 'monthly' },
+  { path: '/relax', priority: 0.6, freq: 'monthly' },
+  { path: '/relax/breathing', priority: 0.6, freq: 'monthly' },
+  { path: '/relax/grounding', priority: 0.6, freq: 'monthly' },
+  { path: '/relax/solo', priority: 0.5, freq: 'monthly' },
+  { path: '/relax/group', priority: 0.5, freq: 'monthly' },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -76,16 +81,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...subjectIds.map((id) => ({
       url: `${DOMAIN}/notes/${id}`,
+      ...(BANK_UPDATED_AT[id] ? { lastModified: BANK_UPDATED_AT[id].date } : {}),
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     })),
+    // 每課題自學筆記（SEO／AEO 可索引正文）
+    ...subjectIds.flatMap((id) =>
+      (SUBJECT_TOPICS[id] ?? []).map((t) => ({
+        url: `${DOMAIN}/notes/${id}/${t.id}`,
+        ...(BANK_UPDATED_AT[id] ? { lastModified: BANK_UPDATED_AT[id].date } : {}),
+        changeFrequency: 'weekly' as const,
+        priority: 0.65,
+      })),
+    ),
     ...sourceLabEntries.map((e) => ({
       url: `${DOMAIN}/source-lab/${e.id}`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    })),
-    ...CATEGORIES.map((c) => ({
-      url: `${DOMAIN}/off-syllabus/${c.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
@@ -94,5 +104,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.4,
     })),
+    // 逐題 SEO 精解頁面由 /sitemap-questions.xml 專責輸出，避免主 sitemap
+    // 同專用 sitemap 重複；專用 sitemap 只列 12 題公開樣本，唔列全題庫，
+    // 以免爬蟲索引到非樣本題嘅正解同解析。
   ]
 }

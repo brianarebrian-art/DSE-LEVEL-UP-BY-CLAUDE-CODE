@@ -1,4 +1,9 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "npm ci --ignore-scripts",
+  "ignoreCommand": "bash scripts/vercel-ignore-build.sh",
+  "regions": ["hkg1"],
   "crons": [
     { "path": "/api/cron/exam-day-nudge", "schedule": "0 14 * * *" },
     { "path": "/api/cron/exam-day-nudge", "schedule": "30 22 * * *" }

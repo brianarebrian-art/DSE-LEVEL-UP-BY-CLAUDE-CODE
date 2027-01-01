@@ -1,6 +1,7 @@
 import { practiceHref } from '@/lib/sessionResume'
 import { causeHasMaterial, causePracticeHref } from '@/lib/causeMode'
 import type { ReverseCause, ReverseLogEntry } from '@/lib/reverseLog'
+import { breakdownFromLegacy, weakestFromBreakdown } from '@/lib/resultSummary'
 
 // What to do after a session, shown under the score on /result (UX loop 7, 2026-09-30).
 //
@@ -52,9 +53,9 @@ const TOPIC_ID = /^[A-Za-z0-9_-]{1,80}$/
 
 /** Lowest correct ratio below 80%, or null. Same rule as the advice line on /result. */
 export function weakestTopic(results: readonly TopicTally[]): TopicTally | null {
-  const ranked = results.filter((t) => t.total > 0).sort((a, b) => a.correct / a.total - b.correct / b.total)
-  const weak = ranked[0]
-  return weak && weak.correct / weak.total < 0.8 ? weak : null
+  const weak = weakestFromBreakdown(breakdownFromLegacy(results))
+  if (!weak) return null
+  return results.find((t) => t.topic === weak.topic) ?? null
 }
 
 export function resultNextSteps(r: {

@@ -8,6 +8,7 @@ import StoredDataInspector from '@/components/StoredDataInspector'
 import RestDayPicker from '@/components/RestDayPicker'
 import ExamCountdownToggle from '@/components/ExamCountdownToggle'
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton'
+import SpotIcon from '@/src/components/ui/SpotIcon'
 
 // Account settings — the PDPO one-click erasure (bilingual via useLocale). Deletes the
 // user's server-side data (cloud progress) and clears local data.
@@ -78,9 +79,17 @@ export default function AccountPageClient() {
  <h1 className="text-2xl font-medium mb-6 text-ink">{en ? 'Account' : '帳戶'}</h1>
 
  <p className="text-sm text-ink-muted mb-6 leading-relaxed">
-          {en
-            ? 'Unsigned practice stays in this browser tab only. Sign in with Google to keep progress in the cloud across devices.'
-            : '未登入練習只留喺呢個分頁。用 Google 登入之後，進度會存雲端、跨裝置同步。'}
+          {status === 'authenticated'
+            ? en
+              ? 'You are signed in. After you agree to the current privacy policy, your progress, exam-day choices, preferences, writing draft and logic-log notes sync across devices. See the sync card on My progress for the last sync time.'
+              : '你已登入。你同意現行私隱政策之後，進度、考試日選擇、偏好、寫作草稿同邏輯日誌備註會跨裝置同步。上次同步時間喺「我的進度」同步卡睇到。'
+            : status === 'unauthenticated'
+              ? en
+                ? 'Without signing in: this session’s result and topic tallies stay on this device; the full progress log lives in this browser tab only, and saved questions stay on this device. Visitors get one set of 10 questions a day; sign in with Google for unlimited practice. Progress and saved questions sync across devices only after you sign in and agree, and mood records are never uploaded — signing in never starts a charge.'
+                : '未登入時：今節結果同課題統計留喺呢部裝置，完整進度紀錄只留喺呢個分頁，收藏只留喺呢部裝置。訪客每日 1 節 10 題；用 Google 登入後無限練習，登入並同意後先跨裝置同步進度同收藏，情緒記錄唔上雲，唔會自動收費。'
+              : en
+                ? 'Checking your sign-in status…'
+                : '確認緊登入狀態…'}
         </p>
 
         {/* 休息日護盾。擺喺數據檢視之前 ——
@@ -107,8 +116,10 @@ export default function AccountPageClient() {
 
         {done ? (
           <div className="bg-surface-raised border border-line rounded-2xl p-6 text-center">
- <div className="text-4xl mb-3" aria-hidden></div>
- <p className="text-ink font-bold mb-2">{en ? 'Your data has been deleted' : '已刪除你的資料'}</p>
+            <div className="mb-3 flex justify-center text-accent" aria-hidden>
+              <SpotIcon name="calm-done" size={40} />
+            </div>
+            <p className="text-ink font-bold mb-2">{en ? 'Your data has been deleted' : '已刪除你的資料'}</p>
  <p className="text-ink-muted text-sm leading-relaxed mb-3">
               {cloudCleared
                 ? en
@@ -126,14 +137,14 @@ export default function AccountPageClient() {
               </p>
             )}
             {report && report.queued.length > 0 && (
- <p className="text-[11px] text-ink-muted mb-3">
+ <p className="text-xs text-ink-muted mb-3">
                 {en
                   ? 'Some stored data finishes clearing when you leave this page.'
                   : '有部分儲存會喺你離開呢頁之後先清完。'}
               </p>
             )}
             {cloudCleared && (
-              <p className="text-[11px] text-ink-muted mb-5">
+              <p className="text-xs text-ink-muted mb-5">
                 {en
                   ? 'Exam reminders on your other devices are not linked to your account — turn them off on each device.'
                   : '其他裝置上嘅考試提醒冇同帳戶連結，要喺嗰部機逐部關。'}
@@ -141,7 +152,7 @@ export default function AccountPageClient() {
  )}
  <button
               onClick={leave}
-              className="inline-flex items-center gap-2 bg-accent-strong hover:bg-accent-hover text-on-accent font-bold px-5 py-2.5 rounded-xl transition-all"
+              className="btn-primary"
             >
               {en ? 'Back to home' : '返回首頁'}
             </button>
@@ -161,24 +172,24 @@ export default function AccountPageClient() {
  <button
                   onClick={wipeLocalOnly}
                   disabled={busy}
-                  className="bg-rose-strong hover:bg-rose text-on-accent font-bold px-4 py-2.5 rounded-xl text-sm transition-all disabled:opacity-50"
+                  className="btn-danger-confirm order-2 text-sm"
                 >
                   {busy ? (en ? 'Clearing…' : '清除中…') : en ? 'Confirm' : '確定清除'}
                 </button>
- <button onClick={() => setConfirming(false)} disabled={busy} className="min-h-11 px-2 text-ink-muted hover:text-ink text-sm">
+ <button onClick={() => setConfirming(false)} disabled={busy} className="btn-secondary order-1 text-sm">
                   {en ? 'Cancel' : '取消'}
                 </button>
  </div>
  ) : (
  <button
                 onClick={() => setConfirming(true)}
-                className="min-h-11 border border-rose/40 text-rose hover:bg-surface-sunken font-medium px-4 py-2.5 rounded-xl text-sm transition-all"
+                className="btn-danger text-sm"
               >
                 {en ? 'Clear this device' : '清除呢部機嘅資料'}
               </button>
  )}
  <div className="mt-4 space-y-2">
- <p className="text-[11px] text-ink-muted leading-relaxed">
+ <p className="text-xs text-ink-muted leading-relaxed">
                 {en ? 'Synced progress from another device?' : '喺其他裝置登入過同步？'}
               </p>
  <GoogleSignInButton next="/account" />
@@ -199,14 +210,14 @@ export default function AccountPageClient() {
  <button
                   onClick={del}
                   disabled={busy}
-                  className="bg-rose-strong hover:bg-rose text-on-accent font-bold px-4 py-2.5 rounded-xl text-sm transition-all disabled:opacity-50"
+                  className="btn-danger-confirm order-2 text-sm"
                 >
                   {busy ? (en ? 'Deleting…' : '刪除中…') : en ? 'Confirm delete' : '確定刪除'}
                 </button>
  <button
                   onClick={() => setConfirming(false)}
                   disabled={busy}
-                  className="text-ink-muted hover:text-ink text-sm"
+                  className="btn-secondary order-1 text-sm"
                 >
                   {en ? 'Cancel' : '取消'}
                 </button>
@@ -214,7 +225,7 @@ export default function AccountPageClient() {
  ) : (
  <button
                 onClick={() => setConfirming(true)}
-                className="min-h-11 border border-rose/40 text-rose hover:bg-surface-sunken font-medium px-4 py-2.5 rounded-xl text-sm transition-all"
+                className="btn-danger text-sm"
               >
                 {en ? 'Delete my data' : '刪除我的資料'}
               </button>

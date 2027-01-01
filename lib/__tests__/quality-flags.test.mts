@@ -67,10 +67,11 @@ test('④「待核」只可以由 FLAGGED 觸發，而且按介面語言分開',
   assert.equal(code.split("'待核'").length - 1, 1, '「待核」出現多過一次 —— 有另一條路徑可以貼呢個標籤')
 })
 
-test('⑤ /transparency 嘅待核數字由 FLAGGED 計，唔寫死', () => {
+test('⑤ /transparency omits pending counts without a live source', () => {
   const src = read('app', 'transparency', 'TransparencyClient.tsx')
-  assert.match(src, /const PENDING_ZH = Object\.values\(FLAGGED\)/, '中文待核數寫死咗')
-  assert.match(src, /const PENDING_EN = Object\.values\(FLAGGED\)/, '英文待核數寫死咗')
+  assert.doesNotMatch(src, /FLAGGED|PENDING_ZH|PENDING_EN/)
+  assert.match(src, /pending-review and program-recomputed totals are not available/)
+  assert.match(src, /useLiveBankCounts\(\)/)
 })
 
 test('⑥ 生成器嘅 pattern 同 check-posref.mjs 一致', () => {

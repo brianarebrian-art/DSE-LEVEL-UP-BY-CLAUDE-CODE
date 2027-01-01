@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "independent-validator.v1",
+  "model": "gpt-6-luna",
+  "generatedAt": "2026-12-09T05:08:50.537Z",
+  "inputPath": "/home/ubuntu/work-dse-level-up-pipeline/data/loop-engineering/pilot-hard-redesign-round24-math-independent-input-2026-12-09.json",
+  "count": 3,
+  "passCount": 0,
+  "rejectCount": 3,
+  "errorCount": 0,
+  "items": [
+    {
+      "index": 0,
+      "sourceId": "math_quad_1",
+      "subject": "math",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "甲的正闊度為7米，周界38米，符合兩項限制。",
+          "乙的正闊度為8米，周界46米，超出上限1米；只有選項A正確。",
+          "題目屬二次方程的實際應用，題幹及選項清晰。"
+        ],
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 10,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 89
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "甲：w(w+5)=84，正根w=7，長12，周界38，尚餘1米。",
+          "乙：w(w+7)=120，正根w=8，長15，周界46，超出1米。",
+          "最低闊度條件兩者均達到；只有甲同時符合圍欄上限。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 629,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 338,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 887,
+        "prompt_tokens_details": {},
+        "total_tokens": 1516,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 1,
+      "sourceId": "m1_ncr_1",
+      "subject": "m1",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "原規則有 82 個合資格委員會，新規則有 28 個，差額為 54。",
+          "四個選項有效，且只有一個選項符合答案。"
+        ],
+        "scores": {
+          "curriculum_alignment": 19,
+          "originality_copyright": 19,
+          "logic_correctness": 20,
+          "difficulty_realism": 12,
+          "randomization_anti_memorization": 6,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 91
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "選 2 名機械人學會成員： (C(5,2)−1)C(4,2)=54。",
+          "選 3 名機械人學會成員： (C(5,3)−C(3,1))C(4,1)=28。",
+          "原規則總數為 54+28=82；新規則為 28，少 54 個。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 588,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 319,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 761,
+        "prompt_tokens_details": {},
+        "total_tokens": 1349,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    },
+    {
+      "index": 2,
+      "sourceId": "m2_dpow_1",
+      "subject": "m2",
+      "output": {
+        "verdict": "PASS",
+        "reasons": [
+          "由條件解得 a=-4、b=5，故 f'(x)=3x²-8x+5。",
+          "f'(1)=0 且 f''(1)=-2，故 x=1 是局部極大點；f'(2)=1。",
+          "只有選項 A 同時符合兩項結論，題目清晰且屬微積分範圍。"
+        ],
+        "scores": {
+          "curriculum_alignment": 20,
+          "originality_copyright": 18,
+          "logic_correctness": 20,
+          "difficulty_realism": 10,
+          "randomization_anti_memorization": 7,
+          "sen_emotional_safety": 5,
+          "ux_exam_realism": 5,
+          "verifiability": 5,
+          "total": 90
+        },
+        "gates": {
+          "answer_unique": true,
+          "curriculum_scope": true,
+          "copyright_safe": true,
+          "ambiguity_free": true,
+          "safety_privacy_ok": true,
+          "options_valid": true,
+          "logic_correctness_pass": true
+        },
+        "evidence": [
+          "聯立 3+2a+b=0 與 27+6a+b=8，得 a=-4、b=5。",
+          "f''(x)=6x-8，故 f''(1)=-2；而 f'(2)=12-16+5=1。"
+        ]
+      },
+      "usage": {
+        "completion_tokens": 767,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "reasoning_tokens": 480,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 735,
+        "prompt_tokens_details": {},
+        "total_tokens": 1502,
+        "traffic_type": "on_demand"
+      },
+      "pipelineStatus": "INDEPENDENT_REJECT",
+      "programmatic": {
+        "scoreSumMatches": true,
+        "scoreAtLeast95": false,
+        "allHardGatesPass": true,
+        "verdictPass": true
+      }
+    }
+  ]
+}

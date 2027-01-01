@@ -8,8 +8,20 @@ import { readFileSync } from 'node:fs'
 const home = readFileSync('app/HomePageClient.tsx', 'utf8')
 
 test('the home page imports neither MathText nor katex', () => {
+  // Clear／Morandi 首頁已唔再放 demo 公式；閘只守「唔拉 KaTeX 入 landing」。
   assert.doesNotMatch(home, /from '@\/components\/MathText'|from 'katex'/)
-  assert.match(home, /<M>2x² \+ 3x − 5 = 0<\/M>/)
+  assert.doesNotMatch(home, /\bMathText\b|\bkatex\b/i)
+})
+
+test('root layout does not globally load katex CSS', () => {
+  const layout = readFileSync('app/layout.tsx', 'utf8')
+  assert.doesNotMatch(layout, /katex\/dist\/katex\.min\.css/)
+  assert.match(layout, /preferredRegion/)
+})
+
+test('MathText loads katex CSS locally', () => {
+  const src = readFileSync('components/MathText.tsx', 'utf8')
+  assert.match(src, /katex\/dist\/katex\.min\.css/)
 })
 
 test('components the home page renders do not import KaTeX either', () => {

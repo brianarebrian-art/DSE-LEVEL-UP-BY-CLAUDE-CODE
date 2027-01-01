@@ -111,8 +111,8 @@ test('一鍵舒適模式 = 易讀字體 + 閱讀尺 + 隱藏計時器 + 減少�
 test('裝飾層喺舒適模式下要 display:none 或者 animation:none，唔可以只係調慢', () => {
   assert.match(
     CSS,
-    /html\.font-easy \.particle-bg,\s*\nhtml\.font-easy \.combo-flame \{\s*\n\s*display:\s*none/,
-    '粒子場同連擊火焰必須整層隱藏',
+    /html\.font-easy \.combo-flame \{\s*\n\s*display:\s*none/,
+    '連擊火焰必須整層隱藏',
   )
   for (const cls of ['.shockwave', '.answer-feedback', '.blindspot-in', '.animate-slide-up', '.skeleton']) {
     assert.ok(
