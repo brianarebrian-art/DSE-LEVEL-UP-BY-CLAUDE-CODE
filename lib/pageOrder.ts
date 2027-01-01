@@ -95,6 +95,7 @@ export const EXCLUDED: Record<string, string> = {
   '/dse-physics/motion-equations': '物理教學稿，使用麵包屑、相關筆記及科目練習入口',
   // 主流程／陪伴頁（2026-12-22 分類）：唔加前／後頁導航打擾
   '/practice': '練習主流程，做題中唔加前／後頁導航打擾',
+  '/practice/modules/[kind]': '非筆試模組外殼，預設關閉，不屬學生主循環',
   '/preview/gap-repair': '本機題型與模組預覽，示範資料，不屬學生主循環',
   '/paper-warrior': '列印練習卷主流程，組卷同付款中途唔加前／後頁導航打擾',
   '/answer-sheet': '紙筆對答案流程頁，由卷號入，對答案中途唔加前／後頁導航打擾',
