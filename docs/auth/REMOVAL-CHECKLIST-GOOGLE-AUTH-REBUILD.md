@@ -1,7 +1,7 @@
 # 移除驗收清單（舊 Google／Auth.js／Better Auth）
 
 配合 `docs/auth/SUPABASE-GOOGLE-REBUILD-DESIGN.md`、`docs/auth/PUBLISH-RUNBOOK-SUPABASE-GOOGLE-2026-10-30.md`。  
-**狀態：** 批准發布進行中 — DB／部分 Vercel 已做；Google Console＋Supabase Provider＋刪舊 env 要人手。
+**狀態：** 程式已上線（PR #144）。2027-01-01 只讀核實 Google OAuth 會跳去 Google 登入頁。Vercel 退役鍵仍在，刪除要創辦人批准。人手 smoke 登入後流程仍未喺今次核實。
 
 ## 程式／依賴
 
@@ -24,13 +24,13 @@
 
 ## Google Cloud Console
 
-- [ ] Redirect **只**指向 `https://aegekxapxgcfdrkzisis.supabase.co/auth/v1/callback`
-- [ ] 移除舊 `.../api/auth/callback/google`
+- [x] Redirect **只**指向 `https://aegekxapxgcfdrkzisis.supabase.co/auth/v1/callback`（2027-01-01 只讀：authorize 302 去 Google，無 mismatch）
+- [ ] 移除舊 `.../api/auth/callback/google`（今次只核實現行 authorize 用 Supabase callback，未登入 Google Console 睇清單）
 
 ## Supabase Auth
 
-- [ ] Providers → Google 開啓＋Client ID／Secret
-- [ ] URL config：Site URL + `/auth/callback` allowlist
+- [x] Providers → Google 開啓＋Client ID／Secret（2027-01-01 只讀：authorize 帶 Google client_id）
+- [ ] URL config：Site URL + `/auth/callback` allowlist（完整登入回跳未人手 smoke）
 
 ## 文件
 

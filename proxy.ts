@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { createServerClient } from '@supabase/ssr'
 import { apiRouteClass, createLimiter, isUnmeteredApiPath, limitForRouteClass } from '@/lib/rateLimit'
+import { applyAuthCookies, hasSupabaseAuthCookie, type PendingAuthCookie } from '@/lib/auth/refreshSession'
 import { buildCsp, createNonce } from '@/lib/csp'
 import { canonicalSiteRedirectUrl } from '@/lib/site'
 import { paidNotesProxyBlock } from '@/lib/notesPack/proxyGate'
@@ -66,7 +68,50 @@ function withCsp(request: NextRequest) {
   return response
 }
 
-export function proxy(request: NextRequest) {
+async function refreshSignedInSession(request: NextRequest): Promise<{
+  cookies: PendingAuthCookie[]
+  headers: Record<string, string>
+}> {
+  const pending = { cookies: [] as PendingAuthCookie[], headers: {} as Record<string, string> }
+  if (!hasSupabaseAuthCookie(request.cookies.getAll())) return pending
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!url || !key) return pending
+
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll()
+      },
+      setAll(cookiesToSet, headers) {
+        for (const cookie of cookiesToSet) {
+          request.cookies.set(cookie.name, cookie.value)
+          pending.cookies.push(cookie)
+        }
+        Object.assign(pending.headers, headers)
+      },
+    },
+  })
+
+  // getClaims() verifies the JWT and refreshes cookies when the access token expired.
+  try {
+    await supabase.auth.getClaims()
+  } catch {
+    /* A refresh miss must not take down the page; the route still sees the old cookies. */
+  }
+  return pending
+}
+
+function withAuthCookies(
+  response: NextResponse,
+  pending: { cookies: PendingAuthCookie[]; headers: Record<string, string> },
+) {
+  applyAuthCookies(response, pending.cookies, pending.headers)
+  return response
+}
+
+export async function proxy(request: NextRequest) {
   // 生產站舊域／非 www → 永久導向 https://www.dselevelup.com（保留 path／query）
   const host = request.headers.get('x-forwarded-host') || request.headers.get('host')
   const canonical = canonicalSiteRedirectUrl(host, request.url)
@@ -74,32 +119,33 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(canonical, 308)
   }
 
+  const pending = await refreshSignedInSession(request)
   const { pathname } = request.nextUrl
 
   // 收費筆記 flag 關時，喺 streaming 前回真 404，唔洩漏功能存在。
   const notesBlocked = paidNotesProxyBlock(pathname, request.url)
-  if (notesBlocked) return notesBlocked
+  if (notesBlocked) return withAuthCookies(notesBlocked, pending)
 
   // Hardening for CVE-2026-114139 tunnelRoute bypass:
   // Sentry tunnelRoute uses exact '/monitoring'. Any subpath like '/monitoring/*' must be rejected with 404.
   if (pathname === '/monitoring' || pathname === '/monitoring/') {
     // Exact tunnel endpoint allowed for Sentry SDK telemetry forwarding
-    return NextResponse.next()
+    return withAuthCookies(NextResponse.next(), pending)
   }
   if (pathname.startsWith('/monitoring/')) {
-    return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    return withAuthCookies(NextResponse.json({ error: 'Not found' }, { status: 404 }), pending)
   }
 
   // OAuth callback + migrate: strict auth bucket (see isAuthSensitivePath).
   if (pathname === '/auth/callback' || pathname.startsWith('/auth/callback/')) {
-    return rateLimit(request)
+    return withAuthCookies(rateLimit(request), pending)
   }
   if (pathname === '/api' || pathname.startsWith('/api/')) {
     // 公開健康探測唔計入限流。429 會被 Uptime Kuma 當成服務故障。
-    if (isUnmeteredApiPath(pathname)) return NextResponse.next()
-    return rateLimit(request)
+    if (isUnmeteredApiPath(pathname)) return withAuthCookies(NextResponse.next(), pending)
+    return withAuthCookies(rateLimit(request), pending)
   }
-  return withCsp(request)
+  return withAuthCookies(withCsp(request), pending)
 }
 
 // Everything except build assets and files with an extension (images, sw.js, robots.txt,

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { safeInternalPath } from '@/lib/auth/safeRedirect'
+import { oauthCallbackFailure, signInErrorRedirect } from '@/lib/auth/oauthCallback'
 import { safeLog } from '@/lib/safeLog'
 
 export const dynamic = 'force-dynamic'
@@ -17,35 +18,41 @@ export async function GET(request: Request) {
   const next = safeInternalPath(url.searchParams.get('next'), '/dashboard')
   const origin = url.origin
 
-  if (!code) {
-    return NextResponse.redirect(`${origin}/sign-in?error=oauth`)
+  const failure = oauthCallbackFailure(url.searchParams)
+  if (failure) {
+    return NextResponse.redirect(signInErrorRedirect(origin, failure, next))
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!supabaseUrl || !supabaseKey) {
     safeLog('error', 'auth/callback: missing supabase env')
-    return NextResponse.redirect(`${origin}/sign-in?error=oauth`)
+    return NextResponse.redirect(signInErrorRedirect(origin, 'oauth', next))
   }
 
   const cookieStore = await cookies()
+  const redirect = NextResponse.redirect(`${origin}${next}`)
   const supabase = createServerClient(supabaseUrl, supabaseKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll()
       },
-      setAll(cookiesToSet) {
+      setAll(cookiesToSet, headers) {
         for (const { name, value, options } of cookiesToSet) {
           cookieStore.set(name, value, options)
+          redirect.cookies.set(name, value, options)
+        }
+        for (const [key, value] of Object.entries(headers)) {
+          redirect.headers.set(key, value)
         }
       },
     },
   })
 
-  const { error } = await supabase.auth.exchangeCodeForSession(code)
+  const { error } = await supabase.auth.exchangeCodeForSession(code!)
   if (error) {
     safeLog('error', 'auth/callback: exchangeCodeForSession failed')
-    return NextResponse.redirect(`${origin}/sign-in?error=oauth`)
+    return NextResponse.redirect(signInErrorRedirect(origin, 'oauth', next))
   }
 
   const {
@@ -95,5 +102,5 @@ export async function GET(request: Request) {
     }
   }
 
-  return NextResponse.redirect(`${origin}${next}`)
+  return redirect
 }
