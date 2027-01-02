@@ -95,10 +95,10 @@ export async function listHistory(userId: string): Promise<HistoryEntry[]> {
 export async function getHistorySnapshot(
   userId: string,
   code: string,
-): Promise<{ spec: PaperSpec; snapshot: PaperSnapshot } | null> {
+): Promise<{ spec: PaperSpec; snapshot: PaperSnapshot; optionOrders: unknown } | null> {
   const { data, error } = await getServiceSupabase()
     .from('print_paper_history')
-    .select('spec,snapshot')
+    .select('spec,snapshot,option_orders')
     .eq('user_id', userId)
     .eq('paper_code', code)
     .eq('status', 'active')
@@ -107,7 +107,12 @@ export async function getHistorySnapshot(
     .maybeSingle()
   if (error) throw new Error(`print_history_get:${error.code ?? 'unknown'}`)
   if (!data) return null
-  return { spec: data.spec as PaperSpec, snapshot: data.snapshot as PaperSnapshot }
+  return {
+    spec: data.spec as PaperSpec,
+    snapshot: data.snapshot as PaperSnapshot,
+    // 舊快照解析字母係儲存次序，讀取時靠 option_orders 補重寫。
+    optionOrders: data.option_orders as unknown,
+  }
 }
 
 export async function deleteHistory(userId: string, code: string): Promise<boolean> {

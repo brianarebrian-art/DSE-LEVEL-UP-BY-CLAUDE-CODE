@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { loadBankQuestion } from '@/lib/practice/bankCache'
-import { checkMc, writtenKey } from '@/lib/practice/publicQuestion'
+import { checkMc, optionOrderForStudent, writtenKey } from '@/lib/practice/publicQuestion'
+import { safeLog } from '@/lib/safeLog'
 import { isMCQuestion, isWrittenQuestion } from '@/data/questions/types'
 import { checkCatalogRateLimit, STUDENT_SEED_COOKIE } from '@/lib/practice/antiCheat'
 import { getSyncUserId } from '@/lib/auth/server'
@@ -102,7 +103,21 @@ export async function POST(request: Request) {
       typeof rawDur === 'number' && Number.isFinite(rawDur) && rawDur >= 0 && rawDur <= 3_600_000
         ? rawDur
         : undefined
-    const graded = checkMc(question, chosenText, { durationMs })
+    // 解析字母重寫要重算 catalog 嗰個顯示次序，seed 公式同 catalog
+    // 一字不差：登入 u:id、訪客 g:dse_pseed cookie。訪客 cookie
+    // 缺失／唔合格式就唔重寫（唔可以用 ip fallback 扮 seed），記錄低。
+    const studentSeed = authUserId
+      ? `u:${authUserId}`
+      : seedCookie && /^[a-f0-9]{16,64}$/i.test(seedCookie)
+        ? `g:${seedCookie}`
+        : null
+    const order = optionOrderForStudent(question, studentSeed)
+    if (order === null) {
+      safeLog('warn', 'practice check label rewrite fallback', {
+        code: 'missing_guest_seed_cookie',
+      })
+    }
+    const graded = checkMc(question, chosenText, { durationMs, order })
     if (!graded) {
       return NextResponse.json({ error: 'unknown_option' }, { status: 400 })
     }

@@ -153,7 +153,7 @@ function hashSeed(s: string): number {
 export function shuffleOptions(
   q: MCQuestion,
   rng: () => number,
-): { options: string[]; optionsEn?: string[]; correctShuffledIndex: number } {
+): { options: string[]; optionsEn?: string[]; correctShuffledIndex: number; order: number[] } {
   const idx = [...q.options.keys()]
   // Fixed-label options keep stored order; still draw the same rng values so
   // replay of later questions in the session does not shift.
@@ -166,7 +166,8 @@ export function shuffleOptions(
   const options = idx.map((i) => q.options[i])
   const optionsEn = q.optionsEn ? idx.map((i) => q.optionsEn![i]) : undefined
   const correctShuffledIndex = idx.indexOf(q.correctIndex)
-  return { options, optionsEn, correctShuffledIndex }
+  // order（顯示位置 → 原 index）只俾 server 判分後重寫解析字母，唔入 public payload。
+  return { options, optionsEn, correctShuffledIndex, order: idx }
 }
 
 /** Replay pool pick + option shuffles from seed. Returns null if bank drift. */
@@ -174,7 +175,7 @@ export function replaySessionItems(
   seed: string,
   itemIds: string[],
   bank: MCQuestion[],
-): Array<{ q: MCQuestion; correctShuffledIndex: number; public: PublicSessionItem }> | null {
+): Array<{ q: MCQuestion; correctShuffledIndex: number; order: number[]; public: PublicSessionItem }> | null {
   const rng = mulberry32(hashSeed(seed))
   const pool = [...bank]
   for (let i = pool.length - 1; i > 0; i--) {
@@ -191,6 +192,7 @@ export function replaySessionItems(
     return {
       q,
       correctShuffledIndex: sh.correctShuffledIndex,
+      order: sh.order,
       public: {
         id: q.id,
         content: q.content,
@@ -300,6 +302,8 @@ export function gradeSession(
   total: number
   details: GradeDetail[]
   answeredIds: string[]
+  /** 逐題顯示次序（顯示位置 → 原 index），server 內部用嚟重寫解析字母，唔好原樣回 client。 */
+  optionOrders: Record<string, number[]>
 } | { ok: false; error: string } {
   if (!Array.isArray(answers) || answers.length === 0) {
     return { ok: false, error: 'empty_answers' }
@@ -322,6 +326,7 @@ export function gradeSession(
             return {
               q,
               correctShuffledIndex: sh.correctShuffledIndex,
+              order: sh.order,
               public: {
                 id: q.id,
                 content: q.content,
@@ -366,7 +371,9 @@ export function gradeSession(
       details.push({ id: row.q.id, correct: false, answered: false })
     }
   }
-  return { ok: true, score, total: replayed.length, details, answeredIds }
+  const optionOrders: Record<string, number[]> = {}
+  for (const row of replayed) optionOrders[row.q.id] = row.order
+  return { ok: true, score, total: replayed.length, details, answeredIds, optionOrders }
 }
 
 /** Keys that must never appear in pre-grade API JSON (including inside token payload). */

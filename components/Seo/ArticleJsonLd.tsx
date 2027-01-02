@@ -63,10 +63,12 @@ export default function ArticleJsonLd({
     <>
       <JsonLd data={schema} />
       <p className="max-w-3xl mx-auto px-4 pb-10 text-xs text-ink-muted">
-        {/* server component 冇 locale hook，雙語並列（同 skip-link 一樣嘅做法） */}
-        發布 Published：<time dateTime={published}>{published}</time>{/* i18n-exempt: 雙語已並列（server component 冇 locale） */}
+        {/* locale 由 caller 傳入：英文版全英文；中文版維持雙語並列原樣。 */}
+        {locale === 'en' ? 'Published: ' : '發布 Published：'}{/* i18n-exempt: 中文版雙語並列（英文版全英文） */}
+        <time dateTime={published}>{published}</time>
         {' · '}
-        最後更新 Updated：<time dateTime={modified}>{modified}</time>{/* i18n-exempt: 雙語已並列（server component 冇 locale） */}
+        {locale === 'en' ? 'Updated: ' : '最後更新 Updated：'}{/* i18n-exempt: 中文版雙語並列（英文版全英文） */}
+        <time dateTime={modified}>{modified}</time>
       </p>
     </>
   )

@@ -22,14 +22,17 @@ import { useLocale } from '@/lib/i18n'
 // 對比度（實測值見 app/globals.css）：ink-soft 落卡底 12.59／10.65；
 // ink-muted 落 surface-sunken 5.82／7.71；accent 落 surface-sunken 4.76／13.99。
 //
-// 金句刻意【兩個語言都保留原文廣東話】—— 係當事人自己講嘅話，唔代他翻譯。
+// 金句中文版保留原文廣東話；英文版出英文譯文（2027-01-02 英文殘留修復，
+// 取代舊「兩個語言都保留原文」做法）。
 
 interface Guardian {
   name: string
   /** 貢獻項目。zh 為原文（不可改），en 為譯文，供英文版讀者理解。 */
   contributions: { zh: string; en: string }[]
-  /** 原文金句，兩個語言都照樣顯示。 */
+  /** 原文金句，中文版照樣顯示。 */
   quoteZh: string
+  /** 金句英文譯文，英文版顯示。 */
+  quoteEn: string
   github: string
   githubLabel: string
 }
@@ -44,6 +47,7 @@ const guardians: Guardian[] = [
       { zh: '提出 localStorage 篡改防禦方案', en: 'Proposed a localStorage tamper-defence approach' },
     ],
     quoteZh: '掌握邏輯，唔係背答案。寫 code 同溫書，其實都係同一個道理。',
+    quoteEn: 'Master the logic, not memorised answers. Writing code and revising are really the same principle.',
     github: 'https://github.com/hugow0528',
     githubLabel: 'github.com/hugow0528',
   },
@@ -81,7 +85,7 @@ export default function GuardianCredits() {
  <li key={c.zh}>· {en ? c.en : c.zh}</li>
  ))}
  </ul>
- <p className="text-base text-ink-muted italic mb-4 leading-[1.8]">「{g.quoteZh}」</p>
+ <p className="text-base text-ink-muted italic mb-4 leading-[1.8]">{en ? `“${g.quoteEn}”` : `「${g.quoteZh}」`}</p>
  <ExternalLinkGate
             href={g.github}
             platform="GitHub"

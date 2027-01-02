@@ -11,6 +11,7 @@ import {
 import { loadBank, loadBankByIds } from '@/lib/practice/bankCache'
 import { PREDICTION_DISCLOSURE_ZH } from '@/lib/loop-engineering/disclosure'
 import type { MCQuestion } from '@/data/questions/types'
+import { rewriteOptionLabelsMaybe } from '@/lib/practice/rewriteOptionLabels'
 
 export const dynamic = 'force-dynamic'
 
@@ -88,8 +89,15 @@ export async function POST(request: Request) {
   let explanations: Record<string, { zh: string; en?: string }> | undefined
   if (read.value?.includeExplanations === true) {
     const answered = new Set(graded.answeredIds)
+    // session 選項已洗牌，解析字母按逐題 order 重寫先出。
     const map = new Map(
-      mc.map((q) => [q.id, { zh: q.explanation, en: q.explanationEn }]),
+      mc.map((q) => [
+        q.id,
+        {
+          zh: rewriteOptionLabelsMaybe(q.explanation, graded.optionOrders[q.id], 'zh') ?? q.explanation,
+          en: rewriteOptionLabelsMaybe(q.explanationEn, graded.optionOrders[q.id], 'en'),
+        },
+      ]),
     )
     explanations = {}
     for (const id of answered) {

@@ -220,9 +220,9 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
         {/* P1-3 WCAG：跳至主要內容連結（鍵盤/螢幕閱讀器用戶第一下 Tab 就見到，
-            滑鼠用戶完全睇唔到）。Server component 冇 locale hook，雙語並列。 */}
+            滑鼠用戶完全睇唔到）。跟伺服器語言：英文版全英文，中文版雙語並列原樣。 */}
         <a href="#main-content" className="skip-link">
-          跳至主要內容 · Skip to main content{/* i18n-exempt: 雙語已並列（server component 冇 locale） */}
+          {serverLocale === 'en' ? 'Skip to main content' : '跳至主要內容 · Skip to main content'}{/* i18n-exempt: 中文版雙語並列原樣，英文版全英文 */}
         </a>
  <Providers>
           {/* AppShell 負責全屏任務模式（/practice 等）隱藏 Navbar／Footer 同收起
