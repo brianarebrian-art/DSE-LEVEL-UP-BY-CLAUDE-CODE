@@ -42,3 +42,8 @@ test('業務碼唔再依賴 next-auth / better-auth', () => {
   assert.doesNotMatch(callback, /next-auth|better-auth/)
   assert.doesNotMatch(googleAuth, /next-auth|better-auth/)
 })
+
+test('callback 將 session cookie 寫入 redirect response', () => {
+  assert.match(callback, /redirect\.cookies\.set/)
+  assert.match(callback, /exchangeCodeForSession/)
+})

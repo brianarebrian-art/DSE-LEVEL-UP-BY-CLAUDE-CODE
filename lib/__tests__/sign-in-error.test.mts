@@ -16,9 +16,12 @@ function assertNoIndex(metadata: { robots?: unknown }) {
   assert.equal(robots.googleBot?.index, false, 'Googlebot must receive the same noindex directive')
 }
 
-test('OAuth failures land on /sign-in with error query (Supabase Auth)', () => {
+test('OAuth failures land on /sign-in with error query (Supabase Auth)', async () => {
   assert.match(read('lib/auth/session.tsx'), /\/sign-in\?error=/)
-  assert.match(read('app/auth/callback/route.ts'), /\/sign-in\?error=oauth/)
+  assert.match(read('app/auth/callback/route.ts'), /signInErrorRedirect/)
+  const { signInErrorRedirect } = await import('../auth/oauthCallback.ts')
+  const href = signInErrorRedirect('https://www.dselevelup.com', 'oauth', '/dashboard')
+  assert.match(href, /\/sign-in\?error=oauth/)
   assert.ok(!existsSync('auth.ts'), 'Auth.js auth.ts must stay removed')
 })
 

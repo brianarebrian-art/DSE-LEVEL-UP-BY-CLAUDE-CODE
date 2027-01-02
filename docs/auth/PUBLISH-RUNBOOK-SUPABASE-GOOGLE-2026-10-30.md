@@ -8,8 +8,8 @@
 | Apply `0031_revoke_handle_new_user_profile_execute` | ✅ |
 | 核實：`profiles_legacy` 6 行、`user_progress` 236 行保留；新 `profiles` 空 | ✅ |
 | Vercel：`NEXT_PUBLIC_SUPABASE_URL`／`ANON_KEY` 擴到 production+preview+development | ✅ |
-| Production deploy from `cursor/supabase-google-auth-impl-fc22` | ⏳ 進行中（見 Vercel） |
-| Merge PR #144 → `main` | ⏳ 創辦人／CI 綠後 |
+| Production deploy from `cursor/supabase-google-auth-impl-fc22` | ✅ 已上 `www.dselevelup.com` |
+| Merge PR #144 → `main` | ✅ 2026-10-30 已合併 |
 
 ## 必須人手（登入先至可用）
 
@@ -62,6 +62,8 @@
 2. Google 登入 → 到 `/dashboard` → `profiles` 有一行
 3. 舊 Google 帳戶：`auth_identity_map`／`learning_progress` 有遷移跡象（best-effort）
 4. 登出 → 再登入唔複製 profile
+
+**2027-01-01 覆核（只讀）：** Supabase `/auth/v1/authorize?provider=google` 會 302 去 Google 登入頁，`redirect_uri` 係 `https://aegekxapxgcfdrkzisis.supabase.co/auth/v1/callback`，冇 `redirect_uri_mismatch`。完整人手 smoke（真帳戶登入、profile、遷移）今次未做。Vercel 仍保留退役鍵 `AUTH_GOOGLE_*`／`AUTH_SECRET`／`AUTH_URL`，刪除要另一次創辦人批准。
 
 ## Rollback（高風險，唔鼓勵）
 

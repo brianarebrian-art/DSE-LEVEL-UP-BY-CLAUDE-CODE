@@ -22,7 +22,7 @@ export async function getSupabaseServer(): Promise<SupabaseClient> {
             cookieStore.set(name, value, options)
           }
         } catch {
-          /* Called from a Server Component — middleware/proxy refresh will persist. */
+          /* Called from a Server Component — proxy.ts refresh persists the cookies. */
         }
       },
     },

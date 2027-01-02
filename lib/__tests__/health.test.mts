@@ -94,7 +94,7 @@ test('路由唔把資料庫錯誤原文寫入 JSON，而且 proxy 豁免限流',
   assert.ok(apiBlockStart > -1, 'proxy 要處理 /api')
   const apiBlock = proxy.slice(apiBlockStart)
   const exempt = apiBlock.indexOf('isUnmeteredApiPath(pathname)')
-  const limit = apiBlock.indexOf('return rateLimit(request)')
+  const limit = apiBlock.indexOf('rateLimit(request)')
   assert.ok(exempt > -1, 'proxy 要呼叫 isUnmeteredApiPath')
   assert.ok(limit > exempt, '豁免要發生喺計限流之前')
 })
