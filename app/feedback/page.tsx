@@ -10,7 +10,7 @@ export async function generateMetadata() {
   const en = locale === 'en'
   return completeSeoMetadata({
     title: en ? 'Feedback | HKDSE practice platform | DSE Level Up' : '意見回饋｜HKDSE 文憑試練習平台 | DSE Level Up', // i18n-exempt: 中文 SEO title（英文版喺三元前半）
-    description: en ? 'HKDSE practice platform feedback: report a question error or suggest an improvement. Saved only after sign-in, without account, email or IP recorded.' : 'HKDSE 文憑試練習平台意見回饋：報告題目錯誤或提出改善建議。意見可不填寫，登入後才保存，內容不記錄帳戶、電郵或 IP，送出後沒有分數。', // i18n-exempt: 中文 SEO description（英文版喺三元前半）
+    description: en ? 'HKDSE practice platform feedback: optional notes on features, comfort and whether you would mention the site. Saved only after sign-in, without account, email or IP, and with no score.' : 'HKDSE 文憑試練習平台意見回饋：可講功能、答題舒唔舒服同會否提起。意見可不填寫，登入後才保存，不記錄帳戶、電郵或 IP，沒有分數。', // i18n-exempt: 中文 SEO description（英文版喺三元前半）
   }, '/feedback', locale)
 }
 

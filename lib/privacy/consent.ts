@@ -104,8 +104,11 @@
  * 2026-12-30.v2 —— 我的列印卷歷史（何善恒 Brian 批准真歷史表）：
  * 生成列印卷後存卷號、規格、題目快照同生成時間入帳戶，關頁再入
  * 搵得返。未同意現行版本唔寫歷史，生成照常。屬新增採集類別，bump。
+ *
+ * 2027-01-01.v1 —— 匿名意見披露補上可以留空嘅「舒服唔舒服」同「口碑」。
+ * 仍然要登入先保存，唔記帳戶、電郵、IP，亦唔記分數。披露文案改咗，所以 bump。
  */
-export const POLICY_VERSION = '2026-12-30.v2'
+export const POLICY_VERSION = '2027-01-01.v1'
 
 /** 同意狀態。`unknown` = 未問過或者查緊。 */
 export type ConsentState = 'unknown' | 'granted' | 'declined'

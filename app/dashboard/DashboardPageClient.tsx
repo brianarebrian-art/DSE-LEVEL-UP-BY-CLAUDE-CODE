@@ -454,7 +454,7 @@ export default function DashboardPageClient() {
               {
                 href: '#practice-performance',
                 Icon: ChartColumnIncreasing,
-                title: en ? 'Practice performance' : '練習表現',
+                title: en ? 'Practice estimate (not an official grade)' : '練習表現估算（唔係官方等級）',
                 body: en ? 'A range, not a label and not a promise, per subject.' : '每科一個範圍，唔係標籤，唔係承諾。',
                 cta: en ? 'Have a look' : '睇吓',
                 tone: 'bg-accent/15 text-accent',

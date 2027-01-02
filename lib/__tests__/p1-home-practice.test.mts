@@ -32,6 +32,18 @@ test('homepage primary path is the no-sign-in subject picker; secondary is outli
   assert.doesNotMatch(grid, /prefetch=\{false\}/)
 })
 
+test('homepage keeps one solid start path and does not style 繼續練習 as a second primary', () => {
+  const pageNav = read('components/PageNav.tsx')
+  assert.match(pageNav, /pathname === '\/'/)
+  assert.match(pageNav, /bg-accent-strong text-on-accent/)
+  assert.match(pageNav, /border border-line-strong bg-transparent/)
+  const dashboard = read('app/dashboard/DashboardPageClient.tsx')
+  assert.match(dashboard, /練習表現估算（唔係官方等級）/)
+  assert.match(dashboard, /Practice estimate \(not an official grade\)/)
+  assert.doesNotMatch(dashboard, /title: en \? 'Practice performance' : '練習表現'/)
+  assert.doesNotMatch(read('components/Sidebar.tsx'), /href: '\/predictor'/)
+})
+
 test('header 開始練習 and the hero picker are one guest path', () => {
   const nav = read('components/Navbar.tsx')
   assert.equal((nav.match(/href="\/#quick-start"/g) ?? []).length, 2)
