@@ -6,6 +6,7 @@ import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
 import { decodePaperCode, encodePaperCode } from '@/lib/paper/paper'
 import { listHistory, getHistorySnapshot, deleteHistory } from '@/lib/paper/printHistory'
 import { safeLog } from '@/lib/safeLog'
+import { rewriteSnapshotPaperItems } from '@/lib/practice/publicQuestion'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -49,7 +50,9 @@ export async function POST(request: Request) {
         spec: found.spec,
         code: encodePaperCode(found.spec),
         withExplain,
-        items: withExplain ? found.snapshot.itemsKey : found.snapshot.items,
+        items: withExplain
+          ? rewriteSnapshotPaperItems(found.snapshot.itemsKey, found.optionOrders)
+          : found.snapshot.items,
         writtenItems: withExplain ? found.snapshot.writtenItemsKey : found.snapshot.writtenItems,
         historySaved: true,
       },

@@ -107,7 +107,7 @@ export default function Navbar() {
   // 2026-12-12 真機修復：頂欄改實色 bg-surface-raised（跟主題 token），
   // 唔再用半透明 chrome-material，捲動文字唔透出重疊。
   return (
-    <nav className="fixed top-0 right-0 left-0 z-50 border-b border-line bg-surface-raised md:left-20 xl:left-[260px]">
+    <nav className="fixed top-0 right-0 left-0 z-[60] border-b border-line bg-surface-raised md:left-20 xl:left-[260px]">
  <div className="flex h-16 items-center gap-1 pl-2 sm:gap-2 sm:pl-8">
         {/* Logo */}
         <div className="flex shrink-0 items-center gap-2">
@@ -170,14 +170,17 @@ export default function Navbar() {
  </div>
  </div>
 
-      {/* 選單面板 —— 內容同橫向條完全一致。手機單欄、平板雙欄（唔會拉到成版咁長）。 */}
+      {/* 選單面板 —— 內容同橫向條完全一致。2027-01-02 真機：面板同底部導航欄
+          同為 z-50，底欄後渲染遮住面板下半部，主題選項要捲先睇全。修法：頂欄
+          z-[60] 高過底欄、max-height 用 dvh、連結雙欄令全部選項一屏可見可撳；
+          矮屏仍可喺面板內捲動，底部 padding 留 safe-area。 */}
       {open && (
         <div
           id="site-menu"
-          className="md:hidden border-t border-line bg-surface-raised px-4 sm:px-8 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 max-h-[calc(100vh-4rem)] overflow-y-auto"
+          className="md:hidden border-t border-line bg-surface-raised px-4 sm:px-8 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 max-h-[calc(100dvh-4rem)] overflow-y-auto"
         >
  <div className="mx-auto max-w-6xl">
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+ <div className="grid grid-cols-2 gap-x-6">
               {primaryLinks.map((l) => (
  <Link
                   key={l.href}
@@ -199,7 +202,7 @@ export default function Navbar() {
  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-ink-muted">
                 {t.nav.more}
               </p>
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+ <div className="grid grid-cols-2 gap-x-6">
  <Link
                   href="/about"
                   prefetch={false}

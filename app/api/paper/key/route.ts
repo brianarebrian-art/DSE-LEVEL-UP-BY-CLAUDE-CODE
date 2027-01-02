@@ -3,7 +3,7 @@ import { BODY_LIMIT, readJsonLimited } from '@/lib/api/readJson'
 import { loadMcBank, loadWrittenBank } from '@/lib/practice/bankCache'
 import { buildPaper, buildWrittenSection, decodePaperCode, encodePaperCode } from '@/lib/paper/paper'
 import { getHistorySnapshot } from '@/lib/paper/printHistory'
-import { projectPaperMc, projectPaperWritten } from '@/lib/practice/publicQuestion'
+import { projectPaperMc, projectPaperWritten, rewriteSnapshotPaperItems, toAnswerSheetPaperItems } from '@/lib/practice/publicQuestion'
 import { checkCatalogRateLimit } from '@/lib/practice/antiCheat'
 import { resolveTopicAlias } from '@/lib/practice/subjectMap'
 import { getAuthUser } from '@/lib/auth/server'
@@ -87,7 +87,14 @@ export async function POST(request: Request) {
     const found = await getHistorySnapshot(user.id, encodePaperCode(spec))
     if (found) {
       return NextResponse.json(
-        { spec: found.spec, items: found.snapshot.itemsKey, writtenItems: found.snapshot.writtenItemsKey },
+        {
+          spec: found.spec,
+          // 舊快照解析未重寫過，按存低嘅 option_orders 補換；新快照有標記唔再換。
+          items: toAnswerSheetPaperItems(
+            rewriteSnapshotPaperItems(found.snapshot.itemsKey, found.optionOrders),
+          ),
+          writtenItems: found.snapshot.writtenItemsKey,
+        },
         { headers: { 'cache-control': 'no-store' } },
       )
     }
@@ -111,7 +118,7 @@ export async function POST(request: Request) {
     : rawItems.length === 0
       ? { ...spec, written: Math.min(spec.size, 3) }
       : spec
-  const items = rawItems.map((item) => projectPaperMc(item, true))
+  const items = toAnswerSheetPaperItems(rawItems.map((item) => projectPaperMc(item, true)))
   const writtenItems = buildWrittenSection(writtenSpec, writtenPool).map((q) =>
     projectPaperWritten(q, true),
   )

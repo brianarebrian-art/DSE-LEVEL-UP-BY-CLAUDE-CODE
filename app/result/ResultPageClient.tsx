@@ -95,41 +95,6 @@ export function readStoredResult(raw: string | null): StoredResult | null {
 /** 服務端覆核狀態。null = 未覆核／覆核唔到（一律靜靜收起，唔嘈學生）。 */
 type VerifyState = { ok: true } | { ok: false; score: number; total: number } | null
 
-function useCountUp(target: number, duration = 1500) {
-  const [val, setVal] = useState(0)
-  useEffect(() => {
-    // ⚠️ 滾動計數【只係裝飾】，個數字本身係事實 —— 唔可以因為動畫冇行完而顯示錯。
-    //
-    // 2026-08-20 實測到嘅缺陷：requestAnimationFrame 喺分頁隱藏時完全唔會 fire，
-    // 而最終值以前只由動畫最後一幀寫入。所以學生做完卷、結果頁一載入就切走去覆
-    // message，返嚟會見到「0 / 20．0%」—— 一個話佢攞零分嘅結果頁。
-    //
-    // 三重保障：① 隱藏分頁直接落最終值，唔開動畫；② 尊重減少動態偏好（同
-    // globals.css 嘅 prefers-reduced-motion 一致，亦係 SEN 要求）；③ 就算動畫
-    // 中途被節流，到期一定用 setTimeout 落定最終值。
-    if (typeof window === 'undefined') { setVal(target); return }
-
-    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
-    if (reduceMotion || document.hidden) { setVal(target); return }
-
-    let raf = 0
-    let start: number | null = null
-    const step = (ts: number) => {
-      if (start === null) start = ts
-      const progress = Math.min((ts - start) / duration, 1)
-      setVal(Math.round(progress * target))
-      if (progress < 1) raf = requestAnimationFrame(step)
-    }
-    raf = requestAnimationFrame(step)
-
-    // 保險網：setTimeout 喺隱藏分頁只會被節流，唔會完全唔行。
-    const settle = setTimeout(() => setVal(target), duration + 250)
-
-    return () => { cancelAnimationFrame(raf); clearTimeout(settle) }
-  }, [target, duration])
-  return val
-}
-
 export default function ResultPageClient() {
   const { t, locale } = useLocale()
   const { user, status } = useAuthSession()
@@ -212,7 +177,8 @@ export default function ResultPageClient() {
     return () => ctrl.abort()
   }, [status])
 
-  const displayScore = useCountUp(result?.score ?? 0, 280) // Phase 4：短 enter，唔慶祝
+  // 本節分數首幀即真分數：唔用 count-up 動畫。動畫中途嘅數字（例如 8 分先顯示
+  // 6/10）會同上方揀中／未揀中／跳過矛盾，學生會以為分數錯（2027-01-02 真機）。
 
   // After the free unsigned set, practise-again must go through Google (Fluid CPU).
   const guestMustSignIn =
@@ -516,7 +482,7 @@ export default function ResultPageClient() {
           {/* 2026-09-30（LOOP 42）：此頁原本冇 h1，讀屏用戶以標題導航時由 h2 開始。 */}
           <p className="mb-2 text-sm font-medium text-ink-muted">{locale === 'en' ? 'This session' : '本節分數'}</p>
  <p className="text-ink-muted mb-4 text-sm" style={{ fontVariantNumeric: 'tabular-nums' }}>
-            {locale === 'en' ? `${displayScore} of ${result.total} chosen` : `揀中 ${displayScore} / ${result.total}`}
+            {locale === 'en' ? `${result.score} of ${result.total} chosen` : `揀中 ${result.score} / ${result.total}`}
           </p>
 
  <p className="mb-2 text-base text-ink">

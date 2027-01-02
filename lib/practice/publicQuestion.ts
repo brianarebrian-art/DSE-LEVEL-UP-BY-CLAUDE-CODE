@@ -55,6 +55,7 @@ import { evaluateTimingFlag, seededOptionOrder, type TimingFlag } from './antiCh
 import { safeFrameworkLabel } from './safeLabel'
 import { sanitizeQuestionImage } from './questionImage'
 import { optionsHaveFixedLabels } from '@/lib/optionNotes'
+import { rewriteOptionLabels, rewriteOptionLabelsMaybe } from './rewriteOptionLabels'
 import type { QuestionImage } from '@/data/questions/types'
 
 export type PublicMc = {
@@ -202,6 +203,9 @@ export type PublicPaperMc = {
   id: string
   displayId?: string
   marks: number
+  topic?: string
+  topicZh?: string
+  difficulty?: Difficulty
   content: string
   contentEn?: string
   /** 題目附圖（已過白名單；alt 唔載答案）。 */
@@ -211,6 +215,12 @@ export type PublicPaperMc = {
   answerIndex?: number
   explanation?: string
   explanationEn?: string
+  /**
+   * 解析字母已經係顯示次序（projectPaperMc 按 optionOrder 重寫咗）。
+   * 列印歷史快照讀返嚟時靠呢個標記分辨舊快照（原文、要補重寫）
+   * 同新快照（已重寫、唔可以再換一次）。
+   */
+  labelsInDisplayOrder?: true
 }
 
 function shuffle<T>(list: readonly T[], random: () => number): T[] {
@@ -435,10 +445,27 @@ export function toPublicWritten(q: WrittenQuestion): PublicWritten {
   }
 }
 
+/**
+ * 學生見到嘅選項次序（顯示位置 → 原 index），同 catalog 嘅
+ * toPublicMcSeeded 一字不差：固定標籤題恆等；其餘用 studentSeed
+ * 重算 seededOptionOrder。studentSeed 攞唔到（訪客 cookie 缺失／
+ * 唔合格式）回 null，caller 唔重寫解析字母並記錄，唔好估。
+ */
+export function optionOrderForStudent(
+  q: Pick<MCQuestion, 'id' | 'options' | 'optionsEn'>,
+  studentSeed: string | null,
+): number[] | null {
+  if (optionsHaveFixedLabels(q.options, q.optionsEn)) {
+    return q.options.map((_, i) => i)
+  }
+  if (!studentSeed) return null
+  return seededOptionOrder(studentSeed, q.id, q.options.length)
+}
+
 export function checkMc(
   q: MCQuestion,
   chosenText: string,
-  opts?: { durationMs?: number | null },
+  opts?: { durationMs?: number | null; order?: readonly number[] | null },
 ): McCheckResult | null {
   let matchedIndex = q.options.indexOf(chosenText)
   if (matchedIndex === -1 && Array.isArray(q.optionsEn)) {
@@ -457,7 +484,10 @@ export function checkMc(
   }
   const correctText = q.options[q.correctIndex]
   const correct = matchedIndex === q.correctIndex
-  const optionNotes = notesFor(q)
+  // 解析字母指儲存次序；學生見到嘅係洗牌次序。有 order 先重寫，
+  // 冇（訪客 cookie 缺失）就原文返回，caller 已記錄 fallback。
+  const order = opts?.order ?? null
+  const optionNotes = notesFor(q, order)
   const timing = evaluateTimingFlag({
     durationMs: opts?.durationMs,
     expectedSeconds: q.expected_seconds,
@@ -468,24 +498,33 @@ export function checkMc(
     correct,
     correctText,
     correctOptionId: q.correctIndex,
-    explanation: q.explanation,
-    explanationEn: q.explanationEn,
-    steps: q.steps,
-    stepsEn: q.stepsEn,
-    mcHack: q.mcHack,
-    mcHackEn: q.mcHackEn,
+    explanation: rewriteOptionLabelsMaybe(q.explanation, order, 'zh') ?? q.explanation,
+    explanationEn: rewriteOptionLabelsMaybe(q.explanationEn, order, 'en'),
+    steps: order ? q.steps?.map((s) => rewriteOptionLabels(s, order, 'zh')) : q.steps,
+    stepsEn: order ? q.stepsEn?.map((s) => rewriteOptionLabels(s, order, 'en')) : q.stepsEn,
+    mcHack: rewriteOptionLabelsMaybe(q.mcHack, order, 'zh'),
+    mcHackEn: rewriteOptionLabelsMaybe(q.mcHackEn, order, 'en'),
     optionNotes,
     timingFlag: timing.timingFlag,
   }
 }
 
-function notesFor(q: MCQuestion): OptionNotePublic[] | undefined {
+function notesFor(
+  q: MCQuestion,
+  order?: readonly number[] | null,
+): OptionNotePublic[] | undefined {
   if (!q.optionNotes?.length) return undefined
   const out: OptionNotePublic[] = []
   for (const note of q.optionNotes) {
     const optionText = q.options[note.optionId]
     if (!optionText) continue
-    out.push({ optionText, zh: note.zh, en: note.en })
+    // note 內文寫嘅字母（例如「Option A: …」）同解析一樣指儲存次序，
+    // 跟同一 order 重寫；note 本身掛邊個選項靠 optionText 對映，唔受影響。
+    out.push({
+      optionText,
+      zh: rewriteOptionLabelsMaybe(note.zh, order, 'zh') ?? note.zh,
+      en: rewriteOptionLabelsMaybe(note.en, order, 'en'),
+    })
   }
   return out.length ? out : undefined
 }
@@ -627,13 +666,22 @@ export function notesInSeenOrder(
 }
 
 export function projectPaperMc(
-  item: { question: MCQuestion; options: string[]; optionsEn: string[]; answerIndex: number },
+  item: {
+    question: MCQuestion
+    options: string[]
+    optionsEn: string[]
+    answerIndex: number
+    optionOrder?: readonly number[]
+  },
   withExplain: boolean,
 ): PublicPaperMc {
   const base: PublicPaperMc = {
     id: item.question.id,
     displayId: item.question.displayId,
     marks: item.question.marks,
+    topic: item.question.topic,
+    topicZh: item.question.topicZh,
+    difficulty: item.question.difficulty,
     content: item.question.content,
     contentEn: item.question.contentEn,
     image: sanitizeQuestionImage(item.question.image),
@@ -641,16 +689,119 @@ export function projectPaperMc(
     optionsEn: item.optionsEn,
   }
   if (!withExplain) return base
+  // 列印卷選項已按 seed 洗牌，答案字母用 answerIndex（顯示位置）；
+  // 解析字母要跟同一 optionOrder 重寫，先至同紙上字母對得上。
+  const order = item.optionOrder ?? null
   return {
     ...base,
     answerIndex: item.answerIndex,
-    explanation: item.question.explanation,
-    explanationEn: item.question.explanationEn,
+    explanation:
+      rewriteOptionLabelsMaybe(item.question.explanation, order, 'zh') ??
+      item.question.explanation,
+    explanationEn: rewriteOptionLabelsMaybe(item.question.explanationEn, order, 'en'),
+    ...(order ? { labelsInDisplayOrder: true as const } : {}),
   }
+}
+
+/**
+ * 列印歷史舊快照補重寫：2027-01-02 之前存嘅 itemsKey 解析係原文
+ * （儲存字母），但快照同時存咗 option_orders，讀返嚟嗰陣可以補換。
+ * 新快照有 labelsInDisplayOrder 標記，唔再換（換多次會錯返轉頭）。
+ * 形狀唔合／冇對應 order 嘅 item 原樣保留，唔估。
+ */
+export function rewriteSnapshotPaperItems(
+  items: readonly unknown[],
+  optionOrders: unknown,
+): unknown[] {
+  if (!Array.isArray(optionOrders)) return [...items]
+  return items.map((item, i) => {
+    const order = optionOrders[i]
+    if (
+      !item ||
+      typeof item !== 'object' ||
+      !Array.isArray(order) ||
+      !order.every((v) => Number.isInteger(v))
+    ) {
+      return item
+    }
+    const row = item as Record<string, unknown>
+    if (row.labelsInDisplayOrder === true) return item
+    if (typeof row.explanation === 'string' || typeof row.explanationEn === 'string') {
+      return {
+        ...row,
+        explanation:
+          typeof row.explanation === 'string'
+            ? rewriteOptionLabels(row.explanation, order, 'zh')
+            : row.explanation,
+        explanationEn:
+          typeof row.explanationEn === 'string'
+            ? rewriteOptionLabels(row.explanationEn, order, 'en')
+            : row.explanationEn,
+        labelsInDisplayOrder: true,
+      }
+    }
+    const question = row.question
+    if (question && typeof question === 'object') {
+      const q = question as Record<string, unknown>
+      if (typeof q.explanation === 'string' || typeof q.explanationEn === 'string') {
+        return {
+          ...row,
+          question: {
+            ...q,
+            explanation:
+              typeof q.explanation === 'string'
+                ? rewriteOptionLabels(q.explanation, order, 'zh')
+                : q.explanation,
+            explanationEn:
+              typeof q.explanationEn === 'string'
+                ? rewriteOptionLabels(q.explanationEn, order, 'en')
+                : q.explanationEn,
+          },
+          labelsInDisplayOrder: true,
+        }
+      }
+    }
+    return item
+  })
 }
 
 export function projectPaperWritten(q: WrittenQuestion, withExplain: boolean): PublicWritten | (PublicWritten & WrittenKeyResult) {
   const base = toPublicWritten(q)
   if (!withExplain) return base
   return { ...base, ...writtenKey(q) }
+}
+
+/**
+ * 對答案頁（AnswerSheetClient）食 PaperItem 巢狀形狀
+ * （item.question.* + item.options + item.answerIndex），但列印投影
+ * 同歷史快照係扁平 PublicPaperMc。唔轉形狀，開卷第一步讀
+ * item.question.id 就會拋錯，成頁出唔到。呢度做最小轉換：
+ * 扁平轉巢狀、已係巢狀原樣、唔識形狀原樣（唔估）。
+ * 舊快照冇 topic／topicZh／difficulty，留空俾 client 自己 fallback。
+ */
+export function toAnswerSheetPaperItems(items: readonly unknown[]): unknown[] {
+  return items.map((item) => {
+    if (!item || typeof item !== 'object') return item
+    const row = item as Record<string, unknown>
+    if (row.question && typeof row.question === 'object') return item
+    if (typeof row.id !== 'string' || !Array.isArray(row.options)) return item
+    return {
+      question: {
+        id: row.id,
+        displayId: row.displayId,
+        marks: row.marks,
+        topic: row.topic ?? '',
+        topicZh: row.topicZh ?? '',
+        difficulty: row.difficulty ?? 'medium',
+        content: row.content,
+        contentEn: row.contentEn,
+        image: row.image,
+        explanation: row.explanation,
+        explanationEn: row.explanationEn,
+      },
+      options: row.options,
+      optionsEn: row.optionsEn,
+      answerIndex: row.answerIndex,
+    }
+  })
 }
